@@ -11,6 +11,10 @@ abstract final class ClientProfilePaths {
   static const String dataExport = '/data-export';
   static const String deleteAccount = '/delete-account';
 
+  /// Root paths: the registration walls a guest meets (BRQ-01 S11).
+  static const String profileWall = '/profile-wall/:userId';
+  static const String requestWall = '/request-wall/:requestId';
+
   /// A root path: the notice of a pending deletion, for a guest only. It opens
   /// above whatever the guest sees; "Back to the app" closes it.
   static const String deletionNotice = '/deletion-notice';
@@ -20,6 +24,12 @@ abstract final class ClientProfilePaths {
 
   static String requestDetailOf(String requestId) =>
       buildClientPath(requestDetail, params: {'requestId': requestId});
+
+  static String profileWallOf(String userId) =>
+      buildClientPath(profileWall, params: {'userId': userId});
+
+  static String requestWallOf(String requestId) =>
+      buildClientPath(requestWall, params: {'requestId': requestId});
 
   /// [dueOn] is an ISO 8601 date.
   static String deletionNoticeDue({String? dueOn}) =>

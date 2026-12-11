@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/app/app.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
@@ -146,13 +145,13 @@ const List<PathRow> _rows = [
     signedIn: Content([RequestDetailRoute.name, MyRequestsRoute.name]),
   ),
   PathRow(
-    ClientAppPaths.profileWall,
+    ClientProfilePaths.profileWall,
     brq: 'BRQ-01 S11 (the wall is for a guest)',
     guest: Wall(ProfileWallRoute.name),
     signedIn: Refused(),
   ),
   PathRow(
-    ClientAppPaths.requestWall,
+    ClientProfilePaths.requestWall,
     brq: 'BRQ-02 A18 (the wall is for a guest)',
     guest: Wall(RequestWallRoute.name),
     signedIn: Refused(),

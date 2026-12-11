@@ -86,8 +86,6 @@ void main() {
       isSignedIn: () => signedIn,
       isPhoneVerified: () => phoneVerified,
       pendingWriter: writer,
-      profileWallName: ProfileWallRoute.name,
-      requestWallName: RequestWallRoute.name,
       accountStatus: () => statusOf,
       sessionEnded: () => sessionEnded,
       nextFrame: () {
@@ -152,8 +150,8 @@ void main() {
     final cases = <String, String>{
       ClientEventsPaths.eventPageOf('e1'): EventPageRoute.name,
       ClientProfilePaths.publicProfileOf('u1'): PublicProfileRoute.name,
-      ClientAppPaths.profileWallOf('u1'): ProfileWallRoute.name,
-      ClientAppPaths.requestWallOf('r1'): RequestWallRoute.name,
+      ClientProfilePaths.profileWallOf('u1'): ProfileWallRoute.name,
+      ClientProfilePaths.requestWallOf('r1'): RequestWallRoute.name,
       ClientAuthPaths.signInWith(): AuthWrapperRoute.name,
       ClientAuthPaths.signUp: RegistrationRoute.name,
       ClientProfilePaths.deletionNoticeDue(): DeletionNoticeRoute.name,
@@ -178,7 +176,7 @@ void main() {
 
     test('the user id reaches the wall and the profile', () {
       for (final path in [
-        ClientAppPaths.profileWallOf('u-1_x'),
+        ClientProfilePaths.profileWallOf('u-1_x'),
         ClientProfilePaths.publicProfileOf('u-1_x'),
       ]) {
         expect(
@@ -360,7 +358,7 @@ void main() {
       final proceeds = await navigate(ClientProfilePaths.publicProfileOf('u1'));
 
       expect(proceeds, isFalse);
-      expect(pushedPath(), ClientAppPaths.profileWallOf('u1'));
+      expect(pushedPath(), ClientProfilePaths.profileWallOf('u1'));
       verifyNever(() => stackRouter.removeWhere(any()));
     });
 
@@ -368,7 +366,7 @@ void main() {
       final proceeds = await navigate(ClientProfilePaths.requestDetailOf('r1'));
 
       expect(proceeds, isFalse);
-      expect(pushedPath(), ClientAppPaths.requestWallOf('r1'));
+      expect(pushedPath(), ClientProfilePaths.requestWallOf('r1'));
     });
 
     test('reports through the complaint channel, query kept', () async {
@@ -473,8 +471,8 @@ void main() {
         'BRQ-07 A2)', () async {
       for (final path in [
         ClientEventsPaths.privateInviteOf('tok'),
-        ClientAppPaths.profileWallOf('u1'),
-        ClientAppPaths.requestWallOf('r1'),
+        ClientProfilePaths.profileWallOf('u1'),
+        ClientProfilePaths.requestWallOf('r1'),
       ]) {
         expect(await navigate(path), isTrue, reason: path);
       }
@@ -590,8 +588,8 @@ void main() {
         expect(await navigate(path), isTrue, reason: path);
       }
       for (final path in [
-        ClientAppPaths.profileWallOf('u1'),
-        ClientAppPaths.requestWallOf('r1'),
+        ClientProfilePaths.profileWallOf('u1'),
+        ClientProfilePaths.requestWallOf('r1'),
       ]) {
         expect(await navigate(path), isFalse, reason: path);
       }

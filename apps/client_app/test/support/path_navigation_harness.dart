@@ -59,8 +59,6 @@ class PathNavigationHarness {
       isSignedIn: () => signedIn,
       isPhoneVerified: () => false,
       pendingWriter: writer,
-      profileWallName: ProfileWallRoute.name,
-      requestWallName: RequestWallRoute.name,
       accountStatus: () => status,
       sessionEnded: () => sessionEnded,
       nextFrame: () {

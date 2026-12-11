@@ -5,8 +5,6 @@ import 'package:client_app/src/common/presentation/screens/main_navigation_scree
 import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/notifications_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/profile_tab_screen.dart';
-import 'package:client_app/src/common/presentation/screens/profile_wall_screen.dart';
-import 'package:client_app/src/common/presentation/screens/request_wall_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
@@ -19,8 +17,6 @@ import 'package:client_notifications/client_notifications.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
-import 'package:flutter/widgets.dart';
-import 'package:shared/shared.dart';
 
 part 'client_app_router.gr.dart';
 
@@ -43,8 +39,8 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed for the risk acknowledgment (Story 104.1).
     ...clientAuthRiskAcknowledgmentRoutes,
     // Over the whole app, opened by path (`ClientProfilePaths`, Story 102.2,
-    // D2): the public profile, or the wall for a guest; the deletion notice
-    // for a guest only.
+    // D2): the public profile or the request, or the wall for a guest; the
+    // deletion notice for a guest only.
     ...clientFeedRoutes,
     ...clientProfilePublicRoutes,
     // Over the whole app, opened by path (`ClientEventsPaths`, Story 103.2,
@@ -64,8 +60,6 @@ class ClientAppRouter extends RootStackRouter {
     // The sign-in flow and the registration (`ClientAuthPaths.signIn`,
     // `signUp`): real root routes above whatever the person sees.
     ...clientAuthFlowRoutes,
-    AutoRoute(page: ProfileWallRoute.page, path: ClientAppPaths.profileWall),
-    AutoRoute(page: RequestWallRoute.page, path: ClientAppPaths.requestWall),
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',

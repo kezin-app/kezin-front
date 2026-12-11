@@ -6,6 +6,8 @@ import 'package:client_auth/client_auth.dart'
     show AuthPhoneRoute, RegistrationConsentsRoute;
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_profile/client_profile.dart'
+    show ProfileWallRoute, RequestWallRoute;
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
@@ -49,8 +51,6 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     required this.isSignedIn,
     required this.isPhoneVerified,
     required this.pendingWriter,
-    required this.profileWallName,
-    required this.requestWallName,
     this.accountStatus,
     this.sessionEnded,
     Future<void> Function()? nextFrame,
@@ -86,11 +86,6 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     await done;
   }
 
-  /// Route names of the registration walls (`ProfileWallRoute.name`,
-  /// `RequestWallRoute.name`).
-  final String profileWallName;
-  final String requestWallName;
-
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
     final route = resolver.route;
@@ -112,31 +107,31 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         }
         AuthFlowRoutes.close(router);
         resolver.next();
-      case ClientAppPaths.profileWall || ClientAppPaths.requestWall:
+      case ClientProfilePaths.profileWall || ClientProfilePaths.requestWall:
         // The walls are for a guest; a signed-in user never sees one.
         resolver.next(!isSignedIn());
       case ClientProfilePaths.publicProfile:
         if (isSignedIn()) {
-          router.removeWhere((r) => r.name == profileWallName);
+          router.removeWhere((r) => r.name == ProfileWallRoute.name);
           resolver.next();
           return;
         }
         resolver.next(false);
         unawaited(
           router.pushPath(
-            ClientAppPaths.profileWallOf(params.getString('userId')),
+            ClientProfilePaths.profileWallOf(params.getString('userId')),
           ),
         );
       case ClientProfilePaths.requestDetail:
         if (isSignedIn()) {
-          router.removeWhere((r) => r.name == requestWallName);
+          router.removeWhere((r) => r.name == RequestWallRoute.name);
           resolver.next();
           return;
         }
         resolver.next(false);
         unawaited(
           router.pushPath(
-            ClientAppPaths.requestWallOf(params.getString('requestId')),
+            ClientProfilePaths.requestWallOf(params.getString('requestId')),
           ),
         );
       case ClientSafetyPaths.reportForm:

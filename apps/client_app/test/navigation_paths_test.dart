@@ -18,8 +18,6 @@ void main() {
         isSignedIn: () => true,
         isPhoneVerified: () => false,
         pendingWriter: _MockPendingWriter(),
-        profileWallName: ProfileWallRoute.name,
-        requestWallName: RequestWallRoute.name,
       ),
     );
   });

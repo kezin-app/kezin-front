@@ -1,6 +1,6 @@
 import 'package:client_app/app/app.dart';
-import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
@@ -22,9 +22,6 @@ Future<void> _deliver(WidgetTester tester, String url) async {
   );
   await settleApp(tester);
 }
-
-Future<ClientAppLocalizations> _l10n() =>
-    ClientAppLocalizations.delegate.load(const Locale('en'));
 
 /// One kind of Kezin link (BRQ-12 S1, BRQ-03 A8, BRQ-07; spec 103-8) and what
 /// it opens for a guest and for a signed-in user.
@@ -136,7 +133,9 @@ void main() {
 
     testWidgets('a profile link for a guest: the wall keeps the profile as '
         'the pending destination', (tester) async {
-      final l10n = await _l10n();
+      final l10n = await ClientProfileLocalizations.delegate.load(
+        const Locale('en'),
+      );
       final app = await pumpClientApp(tester, app: const App());
 
       await _deliver(tester, 'https://kezin.kz/u/u-2');

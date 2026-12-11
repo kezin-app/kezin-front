@@ -101,13 +101,6 @@
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
   },
-  "otherProfileWallTitle": "Профильді ашу үшін тіркеліңіз",
-  "otherProfileWallDescription": "Адамдардың профильдерін тек Kezin қатысушылары көреді. Тіркелу бірнеше минутты алады.",
-  "otherProfileWallBenefitProfiles": "Ұйымдастырушылардың профильдері мен статистикасы",
-  "otherProfileWallBenefitJoin": "Кездесулерге жазылу және күту тізімі",
-  "otherProfileWallBenefitChats": "Кездесу чаттары мен еске салулар",
-  "requestWallTitle": "Сұранысты ашу үшін тіркеліңіз",
-  "requestWallDescription": "Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады.",
   "requestActionDownload": "Жүктеу",
   "pendingActionCreateEvent": "кездесу құру",
   "requestActionCancelRequest": "Сұранысты болдырмау",

@@ -239,8 +239,6 @@ void main() {
         isSignedIn: () => userState.user != null,
         isPhoneVerified: () => false,
         pendingWriter: pendingWriter,
-        profileWallName: ProfileWallRoute.name,
-        requestWallName: RequestWallRoute.name,
         sessionEnded: () => coordinator.sessionEnded,
       ),
     );
@@ -597,8 +595,6 @@ void main() {
         isSignedIn: () => true,
         isPhoneVerified: () => false,
         pendingWriter: _MockPendingWriter(),
-        profileWallName: ProfileWallRoute.name,
-        requestWallName: RequestWallRoute.name,
       ),
     );
     addTearDown(bareRouter.dispose);
@@ -631,8 +627,6 @@ void main() {
         isSignedIn: () => true,
         isPhoneVerified: () => false,
         pendingWriter: _MockPendingWriter(),
-        profileWallName: ProfileWallRoute.name,
-        requestWallName: RequestWallRoute.name,
       ),
     );
     addTearDown(bareRouter.dispose);

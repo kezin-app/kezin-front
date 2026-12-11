@@ -7,7 +7,9 @@ import 'package:client_profile/src/features/data_export/presentation/screens/dat
 import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
+import 'package:client_profile/src/features/my_requests/presentation/screens/request_wall_screen.dart';
 import 'package:client_profile/src/features/profile_editor/presentation/screens/profile_editor_screen.dart';
+import 'package:client_profile/src/features/public_profile/presentation/screens/profile_wall_screen.dart';
 import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -46,6 +48,16 @@ final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: DeleteAccountRoute.page,
     path: ClientProfilePaths.deleteAccount,
+  ),
+  // The registration walls a guest meets instead of a profile or a request
+  // (BRQ-01 S11).
+  AutoRoute(
+    page: ProfileWallRoute.page,
+    path: ClientProfilePaths.profileWall,
+  ),
+  AutoRoute(
+    page: RequestWallRoute.page,
+    path: ClientProfilePaths.requestWall,
   ),
   // The notice of a pending deletion for a guest, above whatever the guest
   // sees (BRQ-01 A19).
