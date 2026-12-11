@@ -21,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 /// `Shared/SearchBar` of page `01 — Base · Shared`: the search field.
 ///
 /// Fills the width of its parent and hugs its height: a `Surface Container`
-/// pill at least 56 high, padding 4 · 16, gap 12, with a 20 dp search icon
+/// pill at least 48 high, padding 4 · 16, gap 12, with a 20 dp search icon
 /// and one line of `body/large` text. Figma `Value` Empty/Filled follows the
 /// text; `Interaction` (hover, focus) is runtime state.
 ///
@@ -103,8 +103,8 @@ class _KezinSearchBarState extends State<KezinSearchBar>
     final loading = widget.loading;
     final showClear = enabled && !loading && controller.text.isNotEmpty;
 
-    // The 48 clear button must not make the bar higher than the buttons and
-    // fields beside it on desktop.
+    // Around the text only: the 48 clear button must not make the bar higher
+    // when it appears.
     final verticalPadding =
         KezinDesktopTheme.of(context) || KezinFilterScope.of(context)
         ? KezinSpacing.spacing0
@@ -115,9 +115,7 @@ class _KezinSearchBarState extends State<KezinSearchBar>
         enabled: enabled,
         padding: EdgeInsetsDirectional.only(
           start: KezinSpacing.spacing16,
-          top: verticalPadding,
           end: showClear ? KezinSpacing.spacing4 : KezinSpacing.spacing16,
-          bottom: verticalPadding,
         ),
         child: Row(
           spacing: KezinSpacing.spacing12,
@@ -128,23 +126,26 @@ class _KezinSearchBarState extends State<KezinSearchBar>
               color: colors.onSurfaceVariant,
             ),
             Expanded(
-              child: KezinFieldInput(
-                controller: controller,
-                focusNode: focusNode,
-                availability: enabled
-                    ? KezinFieldAvailability.enabled
-                    : KezinFieldAvailability.disabled,
-                label: widget.semanticLabel ?? widget.placeholder,
-                inputColor: colors.onSurface,
-                placeholderColor: colors.onSurfaceVariant,
-                placeholder: widget.placeholder,
-                onChanged: widget.onChanged,
-                onSubmitted: widget.onSubmitted,
-                keyboardType: TextInputType.text,
-                textInputAction: widget.textInputAction,
-                autofocus: widget.autofocus,
-                // Inside a panel: whether its results are showing.
-                expanded: KezinSearchPanelScope.maybeOf(context)?.expanded,
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: verticalPadding),
+                child: KezinFieldInput(
+                  controller: controller,
+                  focusNode: focusNode,
+                  availability: enabled
+                      ? KezinFieldAvailability.enabled
+                      : KezinFieldAvailability.disabled,
+                  label: widget.semanticLabel ?? widget.placeholder,
+                  inputColor: colors.onSurface,
+                  placeholderColor: colors.onSurfaceVariant,
+                  placeholder: widget.placeholder,
+                  onChanged: widget.onChanged,
+                  onSubmitted: widget.onSubmitted,
+                  keyboardType: TextInputType.text,
+                  textInputAction: widget.textInputAction,
+                  autofocus: widget.autofocus,
+                  // Inside a panel: whether its results are showing.
+                  expanded: KezinSearchPanelScope.maybeOf(context)?.expanded,
+                ),
               ),
             ),
             if (loading)

@@ -99,28 +99,17 @@ void main() {
         await _openSearch(tester);
         final l10n = await feedL10n(const Locale('en'));
         expect(_field(), findsOneWidget);
-        expect(find.text(l10n.searchBack), findsNothing, reason: 'an icon');
+        expect(find.text(l10n.searchCancel), findsOneWidget);
         expect(
-          find.text(l10n.searchPopularTitle),
-          findsOneWidget,
-          reason: 'BRQ-03 S4 step 1: popular categories',
+          find.text(l10n.filtersButton),
+          findsNothing,
+          reason: 'filters belong to the results',
         );
-      });
-
-      testWidgets('the popular categories are the first 8 of the catalog', (
-        tester,
-      ) async {
-        final env = await ClientFakeEnvironment.create(viewer: viewer);
-        addTearDown(env.dispose);
-        sl<FakeCatalogRemoteDataSource>().seededCategories.add((
-          id: 'cat-extra',
-          slug: 'extra',
-          names: (en: 'Ninth', ru: 'Девятая', kk: 'Тоғызыншы'),
-        ));
-        await _openSearch(tester);
-        expect(find.byType(KezinAssistChip), findsNWidgets(8));
-        expect(find.text('Ninth'), findsNothing);
-        expect(find.text('Sport'), findsOneWidget);
+        expect(
+          find.text(l10n.searchFrequentTitle),
+          findsOneWidget,
+          reason: 'BRQ-03 S4 step 1: frequent queries',
+        );
       });
 
       testWidgets('one character asks nothing; two after the pause search '
@@ -193,7 +182,7 @@ void main() {
         await tester.tap(find.text(l10n.searchClear));
         await settleClient(tester);
         expect(find.text(l10n.searchEmptyTitle), findsNothing);
-        expect(find.text(l10n.searchPopularTitle), findsOneWidget);
+        expect(find.text(l10n.searchFrequentTitle), findsOneWidget);
       });
 
       testWidgets('no results with filters: "Reset filters" too (A4)', (
@@ -278,7 +267,7 @@ void main() {
         await _submit(tester);
         final l10n = await feedL10n(const Locale('en'));
         // Back to the idle panel.
-        await tester.tap(find.byType(KezinIconButton).first);
+        await tester.tap(find.text(l10n.searchCancel));
         await settleClient(tester);
         await tester.tap(find.byType(FeedSearchEntry));
         await settleClient(tester);
@@ -413,20 +402,36 @@ void main() {
     expect(sl<FakeEventSaver>().requests, isEmpty);
   });
 
-  testWidgets('a popular category becomes an interest filter and closes the '
-      'search (D1)', (tester) async {
+  testWidgets('a frequent query is searched as text and leaves the feed '
+      'filters alone (S4 step 1)', (tester) async {
     final env = await ClientFakeEnvironment.create();
     addTearDown(env.dispose);
     _feed.seed(_events());
-    await _openSearch(tester);
-    await tester.tap(find.text('Board games'));
+    await _openSearch(tester, locale: const Locale('ru'));
+    final l10n = await feedL10n(const Locale('ru'));
+    await tester.tap(find.text(l10n.searchFrequentVolleyball));
     await settleClient(tester);
     expect(
-      find.byType(FeedSearchScreen),
-      findsNothing,
-      reason: 'search closed',
+      tester.widget<EditableText>(_field()).controller.text,
+      l10n.searchFrequentVolleyball,
     );
-    expect(_feed.listRequests.last.categoryIds, ['cat-board-games']);
+    expect(_feed.searchRequests.map((r) => r.text), [
+      l10n.searchFrequentVolleyball,
+    ]);
+    expect(find.text('Волейбол на траве'), findsOneWidget);
+    expect(find.text(l10n.filtersButton), findsOneWidget);
+
+    await tester.tap(find.text(l10n.searchCancel));
+    await settleClient(tester);
+    expect(find.byType(FeedSearchScreen), findsNothing);
+    expect(
+      tester
+          .element(find.byType(FeedSearchEntry))
+          .read<FeedFiltersBloc>()
+          .state
+          .filters,
+      FeedFilters.empty,
+    );
   });
 
   testWidgets('the search screen in ru has its texts', (tester) async {
@@ -435,7 +440,7 @@ void main() {
     _feed.seed(_events());
     await _openSearch(tester, locale: const Locale('ru'));
     final l10n = await feedL10n(const Locale('ru'));
-    expect(find.text(l10n.searchPopularTitle), findsOneWidget);
+    expect(find.text(l10n.searchFrequentTitle), findsOneWidget);
     await _type(tester, 'zzz');
     await tester.pump(const Duration(milliseconds: 400));
     await settleClient(tester);

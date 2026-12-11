@@ -30,6 +30,7 @@ void main() {
     'SearchBar': KezinSearchBar,
     'SearchQuickResults': KezinSearchQuickResults,
     'SearchPanel': KezinSearchPanel,
+    'SearchHeader': KezinSearchHeader,
   };
 
   List<WidgetbookComponent> components() => [
@@ -64,6 +65,7 @@ void main() {
       'Error',
       'Disabled',
     ]);
+    expect(useCases['SearchHeader'], ['Default']);
   });
 
   /// Checks that each use case renders its Figma variant.

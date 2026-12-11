@@ -323,7 +323,7 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get searchPlaceholder => 'Search events';
 
   @override
-  String get searchBack => 'Back';
+  String get searchCancel => 'Cancel';
 
   @override
   String get searchRecentTitle => 'Recent searches';
@@ -332,11 +332,31 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get searchClearHistory => 'Clear history';
 
   @override
-  String get searchPopularTitle => 'Popular categories';
+  String get searchFrequentTitle => 'Frequent searches';
 
   @override
-  String get searchHint =>
-      'Type at least 2 characters to search events by title or description.';
+  String get searchFrequentKokZhailau => 'Kok-Zhailau';
+
+  @override
+  String get searchFrequentMedeu => 'Medeu';
+
+  @override
+  String get searchFrequentHike => 'Hike';
+
+  @override
+  String get searchFrequentVolleyball => 'Volleyball';
+
+  @override
+  String get searchFrequentBoardGames => 'Board games';
+
+  @override
+  String get searchFrequentRun => 'Run';
+
+  @override
+  String get searchFrequentYoga => 'Yoga';
+
+  @override
+  String get searchFrequentEnglish => 'English';
 
   @override
   String get searchEmptyTitle => 'Nothing found';

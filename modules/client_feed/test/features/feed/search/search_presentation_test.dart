@@ -321,7 +321,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
 
-    testWidgets('opens with recent queries and popular categories', (
+    testWidgets('opens with recent and frequent queries', (
       tester,
     ) async {
       when(
@@ -334,9 +334,8 @@ void main() {
       expect(find.text('chess club'), findsOneWidget);
       expect(find.text('volleyball'), findsOneWidget);
       expect(find.text('Clear history'), findsOneWidget);
-      expect(find.text('Popular categories'), findsOneWidget);
-      expect(find.text('Running'), findsOneWidget);
-      expect(find.text('Chess'), findsOneWidget);
+      expect(find.text('Frequent searches'), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
     });
 
     testWidgets('a recent query is searched at once', (tester) async {
@@ -429,7 +428,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.text('Recent searches'), findsNothing);
-      expect(find.text('Popular categories'), findsOneWidget);
+      expect(find.text('Frequent searches'), findsOneWidget);
     });
 
     testWidgets('a rate limit shows its message with Retry', (tester) async {
@@ -459,16 +458,31 @@ void main() {
       verify(() => search(const SearchEventsParams(text: 'sun'))).called(2);
     });
 
-    testWidgets('a popular category becomes an interest filter', (
-      tester,
-    ) async {
+    testWidgets('a frequent query is searched at once', (tester) async {
       await pump(tester);
 
-      await tester.tap(find.text('Chess'));
+      await tester.tap(find.text('Kok-Zhailau'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
-      expect(filtersBloc.state.filters.categoryIds, ['chess']);
+      verify(
+        () => search(
+          const SearchEventsParams(text: 'Kok-Zhailau', remember: true),
+        ),
+      ).called(1);
+      expect(find.text('Sunday hike e-1'), findsOneWidget);
+      expect(filtersBloc.state.filters, FeedFilters.empty);
+    });
+
+    testWidgets('the filters show with the results only', (tester) async {
+      await pump(tester, stored: const FeedFilters(hasFreeSeats: true));
+      expect(find.text('Filters (1)'), findsNothing);
+      expect(find.text('Has free seats'), findsNothing);
+
+      await type(tester, 'sun');
+      await afterPause(tester);
+      expect(find.text('Filters (1)'), findsOneWidget);
+      expect(find.text('Has free seats'), findsOneWidget);
     });
 
     testWidgets('ru is complete', (tester) async {

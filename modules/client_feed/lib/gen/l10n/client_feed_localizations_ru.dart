@@ -331,7 +331,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get searchPlaceholder => 'Поиск встреч';
 
   @override
-  String get searchBack => 'Назад';
+  String get searchCancel => 'Отмена';
 
   @override
   String get searchRecentTitle => 'Недавние запросы';
@@ -340,11 +340,31 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get searchClearHistory => 'Очистить историю';
 
   @override
-  String get searchPopularTitle => 'Популярные категории';
+  String get searchFrequentTitle => 'Частые запросы';
 
   @override
-  String get searchHint =>
-      'Введите не меньше 2 символов, чтобы искать встречи по названию и описанию.';
+  String get searchFrequentKokZhailau => 'Кок-Жайляу';
+
+  @override
+  String get searchFrequentMedeu => 'Медеу';
+
+  @override
+  String get searchFrequentHike => 'Поход';
+
+  @override
+  String get searchFrequentVolleyball => 'Волейбол';
+
+  @override
+  String get searchFrequentBoardGames => 'Настолки';
+
+  @override
+  String get searchFrequentRun => 'Пробежка';
+
+  @override
+  String get searchFrequentYoga => 'Йога';
+
+  @override
+  String get searchFrequentEnglish => 'Английский';
 
   @override
   String get searchEmptyTitle => 'Ничего не найдено';
