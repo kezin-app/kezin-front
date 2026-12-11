@@ -23,7 +23,7 @@ class AppSupportItemsList extends StatelessWidget {
           onTap: onFAQTap,
           title: context.l10n.profileSupportFaq,
           leadingIcon: KezinIcons.info,
-          leadingTone: KezinSettingsLeadingTone.secondary,
+          leadingTone: KezinSettingsLeadingTone.primary,
         ),
         KezinSettingsRow(
           onTap: onSupportTap,

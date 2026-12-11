@@ -1235,20 +1235,14 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @complianceEntryAppConfig.
   ///
   /// In en, this message translates to:
-  /// **'App versions and map'**
+  /// **'App versions'**
   String get complianceEntryAppConfig;
 
   /// No description provided for @complianceEntryAppConfigDescription.
   ///
   /// In en, this message translates to:
-  /// **'The latest and minimum app version per platform and the OpenStreetMap tile configuration.'**
+  /// **'The latest and minimum app version per platform.'**
   String get complianceEntryAppConfigDescription;
-
-  /// No description provided for @appConfigTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'App versions and map'**
-  String get appConfigTitle;
 
   /// No description provided for @appConfigUpdated.
   ///
@@ -1267,18 +1261,6 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'The minimum version cannot be above the latest version.'**
   String get appConfigErrorVersionOrder;
-
-  /// No description provided for @appConfigErrorTileUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'The tile address must contain \'{z}\', \'{x}\' and \'{y}\' and no other placeholder.'**
-  String get appConfigErrorTileUrl;
-
-  /// No description provided for @appConfigErrorAttribution.
-  ///
-  /// In en, this message translates to:
-  /// **'The attribution must contain «© OpenStreetMap contributors».'**
-  String get appConfigErrorAttribution;
 
   /// No description provided for @appConfigErrorKeyUnknown.
   ///
@@ -1399,96 +1381,6 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Enter the version as three numbers, for example 1.4.0.'**
   String get appVersionFormatError;
-
-  /// No description provided for @mapConfigTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Map'**
-  String get mapConfigTitle;
-
-  /// No description provided for @mapConfigRulesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'OpenStreetMap only'**
-  String get mapConfigRulesTitle;
-
-  /// No description provided for @mapConfigRulesMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The tile address needs \'{z}\', \'{x}\' and \'{y}\', and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.'**
-  String get mapConfigRulesMessage;
-
-  /// No description provided for @mapConfigTileUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Tile address template'**
-  String get mapConfigTileUrl;
-
-  /// No description provided for @mapConfigTileUrlHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example https://tile.openstreetmap.org/\'{z}\'/\'{x}\'/\'{y}\'.png'**
-  String get mapConfigTileUrlHelper;
-
-  /// No description provided for @mapConfigAttribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Attribution'**
-  String get mapConfigAttribution;
-
-  /// No description provided for @mapConfigAttributionHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Must contain «© OpenStreetMap contributors».'**
-  String get mapConfigAttributionHelper;
-
-  /// No description provided for @mapConfigAttributionUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Attribution link'**
-  String get mapConfigAttributionUrl;
-
-  /// No description provided for @mapConfigMinZoom.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum zoom'**
-  String get mapConfigMinZoom;
-
-  /// No description provided for @mapConfigMaxZoom.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum zoom'**
-  String get mapConfigMaxZoom;
-
-  /// No description provided for @mapConfigCenterLat.
-  ///
-  /// In en, this message translates to:
-  /// **'Default centre, latitude'**
-  String get mapConfigCenterLat;
-
-  /// No description provided for @mapConfigCenterLng.
-  ///
-  /// In en, this message translates to:
-  /// **'Default centre, longitude'**
-  String get mapConfigCenterLng;
-
-  /// No description provided for @mapConfigNumberError.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.'**
-  String get mapConfigNumberError;
-
-  /// No description provided for @mapConfigSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save map'**
-  String get mapConfigSave;
-
-  /// No description provided for @mapConfigSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Map configuration saved.'**
-  String get mapConfigSaved;
 
   /// No description provided for @complianceEntryServerConfig.
   ///

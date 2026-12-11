@@ -9,20 +9,16 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// «Место встречи» and «Точка сбора» as the event page shows them, in the
-/// editor (Figma `Editor/Place`): the catalog place card and the map with
-/// the Meeting Point. Shown once a place is chosen; every heading carries
-/// «Изменить», which opens the «Где» sheet.
+/// editor (Figma `Editor/Place`): the catalog place card and the Event
+/// Location with the Meeting Point. Shown once a place is chosen; every
+/// heading carries «Изменить», which opens the «Где» sheet.
 class EventEditorPlaceBlock extends StatelessWidget {
   const EventEditorPlaceBlock({
     required this.onOpen,
-    this.mapLayerBuilder,
     super.key,
   });
 
   final VoidCallback onOpen;
-
-  /// Replaces the OpenStreetMap layer in tests.
-  final EventMapLayerBuilder? mapLayerBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +33,6 @@ class EventEditorPlaceBlock extends StatelessWidget {
       location: previewLocation(draft),
       meetingPoint: previewMeetingPoint(draft),
       place: previewPlace(draft, place),
-      mapLayerBuilder: mapLayerBuilder,
       actionLabel: context.l10n.eventEditorChange,
       onAction: onOpen,
     );

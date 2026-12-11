@@ -7,7 +7,7 @@ import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Product / Common / Events` and `Places`: EventCard,
-/// AttendanceConfirmation, QRCode, LocationCard and MapPreview of page
+/// AttendanceConfirmation, QRCode, LocationCard and PlaceRoute of page
 /// `04 — Product · Shared` (story 14b), one use case per Figma variant.
 /// Sample texts are catalogue content in the Figma copy (register «вы»),
 /// not app text.
@@ -22,7 +22,7 @@ abstract final class ProductEventsPlaces {
   ];
 
   /// `Product / Common / Places`.
-  static const List<String> placesFamilies = ['LocationCard', 'MapPreview'];
+  static const List<String> placesFamilies = ['LocationCard', 'PlaceRoute'];
 
   /// Cards: Figma 358 and the narrowest 320.
   static const List<double> cardWidths = [358, 320];
@@ -37,8 +37,8 @@ abstract final class ProductEventsPlaces {
     KezinSize.locationCardTileWidth,
   ];
 
-  /// MapPreview: Figma 560 and the narrowest 320.
-  static const List<double> mapWidths = [560, 320];
+  /// PlaceRoute: 560 and the narrowest 320.
+  static const List<double> routeWidths = [560, 320];
 
   static const String eventTitle = 'На Көк-Жайлау вместе';
   static const String eventDate = '7 ноября · 08:00';
@@ -104,7 +104,7 @@ abstract final class ProductEventsPlaces {
     _attendanceConfirmation(),
     _qrCode(),
     _locationCard(),
-    _mapPreview(),
+    _placeRoute(),
   ];
 
   static double _width(BuildContext context, List<double> widths) =>
@@ -270,63 +270,31 @@ abstract final class ProductEventsPlaces {
     ],
   );
 
-  static WidgetbookComponent _mapPreview() => WidgetbookComponent(
-    name: 'MapPreview',
+  static WidgetbookComponent _placeRoute() => WidgetbookComponent(
+    name: 'PlaceRoute',
     useCases: [
-      for (final target in KezinMapTarget.values)
+      for (final (name, meet, visit) in const [
+        ('Visit', false, true),
+        ('Meet', true, false),
+        ('Both', true, true),
+        ('RouteOnly', false, false),
+      ])
         WidgetbookUseCase(
-          name: _variant(target),
+          name: name,
           builder: (context) {
-            // Widgetbook knob name. hardcoded-ui-text: allow
-            final map = _flag(context, 'Map available');
             // Route label without a callback hides the button.
             // hardcoded-ui-text: allow
             final routeCallback = _flag(context, 'Route callback');
             return ActionStage(
-              width: _width(context, mapWidths),
-              child: KezinMapPreview(
-                target: target,
-                map: map ? _SampleMap(target: target) : null,
-                meetLabel: meetLabel,
-                visitLabel: visitLabel,
+              width: _width(context, routeWidths),
+              child: KezinPlaceRoute(
+                meetLabel: meet ? meetLabel : null,
+                visitLabel: visit ? visitLabel : null,
                 routeLabel: route,
                 onRoute: routeCallback ? () {} : null,
-                onAttributionTap: () {},
               ),
             );
           },
-        ),
-    ],
-  );
-}
-
-/// Stands in for the feature's OpenStreetMap layer: the markers on an empty
-/// area (the catalogue requests no tiles).
-class _SampleMap extends StatelessWidget {
-  const _SampleMap({required this.target});
-
-  final KezinMapTarget target;
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    children: [
-      if (target != KezinMapTarget.visit)
-        const PositionedDirectional(
-          start: KezinSpacing.spacing64,
-          bottom: KezinSpacing.spacing64,
-          child: KezinMapMarker(
-            kind: KezinMapMarkerKind.meet,
-            semanticLabel: ProductEventsPlaces.meetLabel,
-          ),
-        ),
-      if (target != KezinMapTarget.meet)
-        const PositionedDirectional(
-          end: KezinSpacing.spacing64,
-          top: KezinSpacing.spacing32,
-          child: KezinMapMarker(
-            kind: KezinMapMarkerKind.visit,
-            semanticLabel: ProductEventsPlaces.visitLabel,
-          ),
         ),
     ],
   );

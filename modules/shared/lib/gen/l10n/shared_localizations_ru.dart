@@ -141,12 +141,6 @@ class SharedLocalizationsRu extends SharedLocalizations {
   String get qrCodeLoading => 'QR-код загружается';
 
   @override
-  String get mapAttribution => '© OpenStreetMap contributors';
-
-  @override
-  String get mapUnavailable => 'Карта недоступна';
-
-  @override
   String get locationSelected => 'Выбрано';
 
   @override

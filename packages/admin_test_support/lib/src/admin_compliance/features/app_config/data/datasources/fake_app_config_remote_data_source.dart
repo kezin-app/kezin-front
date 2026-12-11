@@ -8,14 +8,10 @@ import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded test double for the app version and map configuration operations
-/// until the app_configs backend serves them. It plays the server: every role
-/// reads, only super admin and admin write (`FORBIDDEN` otherwise), a minimum
-/// above the latest is `APP_CONFIG_VERSION_ORDER_INVALID`, a tile template
-/// without `{z}`, `{x}` and `{y}` or with a user placeholder is
-/// `APP_CONFIG_TILE_URL_INVALID` and an attribution without
-/// «© OpenStreetMap contributors» is `APP_CONFIG_ATTRIBUTION_REQUIRED`
-/// (BRQ-01 S9, R15; BRQ-14 S3 step 4, R7).
+/// A seeded test double for the app version operations. It plays the server:
+/// every role reads, only super admin and admin write (`FORBIDDEN`
+/// otherwise), and a minimum above the latest is
+/// `APP_CONFIG_VERSION_ORDER_INVALID` (BRQ-01 S9, R15).
 class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
   FakeAppConfigRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(
@@ -41,15 +37,6 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
       ClientPlatform.web: _Version('1.4.0', '1.0.0', null),
     });
     _updatedAt = now.subtract(const Duration(days: 3));
-    _map = AdminAppMapConfig(
-      tileUrlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      attributionText: '© OpenStreetMap contributors',
-      attributionUrl: 'https://www.openstreetmap.org/copyright',
-      minZoom: 3,
-      maxZoom: 19,
-      defaultCenter: const GeoPoint(lat: 43.238949, lng: 76.889709),
-      updatedAt: _updatedAt,
-    );
   }
 
   final DateTime Function() _now;
@@ -61,12 +48,9 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
   /// The operations a test holds, counts or fails with `FakeCallControl`.
   static const listVersionsOp = 'compliance.app_config.listVersions';
   static const updateVersionOp = 'compliance.app_config.updateVersion';
-  static const getMapConfigOp = 'compliance.app_config.getMapConfig';
-  static const updateMapConfigOp = 'compliance.app_config.updateMapConfig';
 
   final Map<ClientPlatform, _Version> _versions = {};
   late DateTime _updatedAt;
-  late AdminAppMapConfig _map;
 
   void _guard(String method, String path, {required bool write}) {
     final staff = _session.currentStaff;
@@ -150,45 +134,6 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
       updatedAt: _now().toUtc(),
     );
     return _view(platform);
-  }
-
-  @override
-  Future<AdminAppMapConfig> getMapConfig() async {
-    await FakeCallControl.instance.enter(getMapConfigOp);
-    await _wait();
-    _guard('GET', '$_path/map', write: false);
-    return _map;
-  }
-
-  @override
-  Future<AdminAppMapConfig> updateMapConfig(
-    AdminAppMapConfigUpdateRequest body,
-  ) async {
-    await FakeCallControl.instance.enter(updateMapConfigOp);
-    await _wait();
-    const path = '$_path/map';
-    _guard('PUT', path, write: true);
-    final template = body.tileUrlTemplate;
-    final names = {
-      for (final match in RegExp(r'\{([^{}]*)\}').allMatches(template))
-        match.group(1) ?? '',
-    };
-    if (!names.containsAll(const {'z', 'x', 'y'}) ||
-        names.any((name) => !const {'z', 'x', 'y', 's', 'r'}.contains(name))) {
-      _fail('PUT', path, 422, 'APP_CONFIG_TILE_URL_INVALID');
-    }
-    if (!body.attributionText.contains('© OpenStreetMap contributors')) {
-      _fail('PUT', path, 422, 'APP_CONFIG_ATTRIBUTION_REQUIRED');
-    }
-    return _map = AdminAppMapConfig(
-      tileUrlTemplate: template,
-      attributionText: body.attributionText,
-      attributionUrl: body.attributionUrl,
-      minZoom: body.minZoom,
-      maxZoom: body.maxZoom,
-      defaultCenter: body.defaultCenter,
-      updatedAt: _now().toUtc(),
-    );
   }
 }
 

@@ -78,6 +78,74 @@ String toString() {
 /// @nodoc
 
 
+class _CategoriesRequested implements PlaceListEvent {
+  const _CategoriesRequested(this.languageCode);
+  
+
+ final  String languageCode;
+
+/// Create a copy of PlaceListEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CategoriesRequestedCopyWith<_CategoriesRequested> get copyWith => __$CategoriesRequestedCopyWithImpl<_CategoriesRequested>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoriesRequested&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,languageCode);
+}
+
+@override
+String toString() {
+    return 'PlaceListEvent.categoriesRequested(languageCode: $languageCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CategoriesRequestedCopyWith<$Res> implements $PlaceListEventCopyWith<$Res> {
+  factory _$CategoriesRequestedCopyWith(_CategoriesRequested value, $Res Function(_CategoriesRequested) _then) = __$CategoriesRequestedCopyWithImpl;
+@useResult
+$Res call({
+ String languageCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$CategoriesRequestedCopyWithImpl<$Res>
+    implements _$CategoriesRequestedCopyWith<$Res> {
+  __$CategoriesRequestedCopyWithImpl(this._self, this._then);
+
+  final _CategoriesRequested _self;
+  final $Res Function(_CategoriesRequested) _then;
+
+/// Create a copy of PlaceListEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,}) {
+  return _then(_CategoriesRequested(
+null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class _QueryChanged implements PlaceListEvent {
   const _QueryChanged(this.query);
   
@@ -146,40 +214,78 @@ as String,
 /// @nodoc
 
 
-class _CategoryFilterToggled implements PlaceListEvent {
-  const _CategoryFilterToggled();
+class _CategorySelected implements PlaceListEvent {
+  const _CategorySelected(this.categoryId);
   
 
+ final  String? categoryId;
 
-
+/// Create a copy of PlaceListEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CategorySelectedCopyWith<_CategorySelected> get copyWith => __$CategorySelectedCopyWithImpl<_CategorySelected>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategoryFilterToggled);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CategorySelected&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,categoryId);
+}
 
 @override
 String toString() {
-    return 'PlaceListEvent.categoryFilterToggled()';
+    return 'PlaceListEvent.categorySelected(categoryId: $categoryId)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$CategorySelectedCopyWith<$Res> implements $PlaceListEventCopyWith<$Res> {
+  factory _$CategorySelectedCopyWith(_CategorySelected value, $Res Function(_CategorySelected) _then) = __$CategorySelectedCopyWithImpl;
+@useResult
+$Res call({
+ String? categoryId
+});
 
 
+
+
+}
+/// @nodoc
+class __$CategorySelectedCopyWithImpl<$Res>
+    implements _$CategorySelectedCopyWith<$Res> {
+  __$CategorySelectedCopyWithImpl(this._self, this._then);
+
+  final _CategorySelected _self;
+  final $Res Function(_CategorySelected) _then;
+
+/// Create a copy of PlaceListEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? categoryId = freezed,}) {
+  return _then(_CategorySelected(
+freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
 
 /// @nodoc
 mixin _$PlaceListState {
 
- StateStatus get status; List<PlaceSummary> get places; String get query;/// The event category narrows the list (BRQ-04 S7.1).
- bool get filterByCategory; String? get categoryId;
+ StateStatus get status; List<PlaceSummary> get places; String get query;/// The [places] answer a name search, so they are shown as one list.
+ bool get isSearchResult;/// The categories to filter by; empty until they load or when they fail.
+ List<CatalogCategory> get categories;/// The category that narrows the list (BRQ-04 S7.1); null is "All".
+ String? get categoryId;
 /// Create a copy of PlaceListState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -191,20 +297,20 @@ $PlaceListStateCopyWith<PlaceListState> get copyWith => _$PlaceListStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PlaceListState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceListState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.places, _this.places)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.filterByCategory, _this.filterByCategory) || other.filterByCategory == _this.filterByCategory)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceListState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.places, _this.places)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.isSearchResult, _this.isSearchResult) || other.isSearchResult == _this.isSearchResult)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PlaceListState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.places),_this.query,_this.filterByCategory,_this.categoryId);
+  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.places),_this.query,_this.isSearchResult,const DeepCollectionEquality().hash(_this.categories),_this.categoryId);
 }
 
 @override
 String toString() {
   final _this = this as PlaceListState;
-  return 'PlaceListState(status: ${_this.status}, places: ${_this.places}, query: ${_this.query}, filterByCategory: ${_this.filterByCategory}, categoryId: ${_this.categoryId})';
+  return 'PlaceListState(status: ${_this.status}, places: ${_this.places}, query: ${_this.query}, isSearchResult: ${_this.isSearchResult}, categories: ${_this.categories}, categoryId: ${_this.categoryId})';
 }
 
 
@@ -215,7 +321,7 @@ abstract mixin class $PlaceListStateCopyWith<$Res>  {
   factory $PlaceListStateCopyWith(PlaceListState value, $Res Function(PlaceListState) _then) = _$PlaceListStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, List<PlaceSummary> places, String query, bool filterByCategory, String? categoryId
+ StateStatus status, List<PlaceSummary> places, String query, bool isSearchResult, List<CatalogCategory> categories, String? categoryId
 });
 
 
@@ -232,13 +338,14 @@ class _$PlaceListStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? places = null,Object? query = null,Object? filterByCategory = null,Object? categoryId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? places = null,Object? query = null,Object? isSearchResult = null,Object? categories = null,Object? categoryId = freezed,}) {
   return _then(PlaceListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,places: null == places ? _self.places : places // ignore: cast_nullable_to_non_nullable
 as List<PlaceSummary>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,filterByCategory: null == filterByCategory ? _self.filterByCategory : filterByCategory // ignore: cast_nullable_to_non_nullable
-as bool,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String,isSearchResult: null == isSearchResult ? _self.isSearchResult : isSearchResult // ignore: cast_nullable_to_non_nullable
+as bool,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as List<CatalogCategory>,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -260,7 +367,7 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _PlaceListState implements PlaceListState {
-  const _PlaceListState({this.status = const StateStatus.initial(),  List<PlaceSummary> places = const <PlaceSummary>[], this.query = '', this.filterByCategory = false, this.categoryId}): _places = places;
+  const _PlaceListState({this.status = const StateStatus.initial(),  List<PlaceSummary> places = const <PlaceSummary>[], this.query = '', this.isSearchResult = false,  List<CatalogCategory> categories = const <CatalogCategory>[], this.categoryId}): _places = places,_categories = categories;
   
 
 @override@JsonKey() final  StateStatus status;
@@ -272,8 +379,18 @@ class _PlaceListState implements PlaceListState {
 }
 
 @override@JsonKey() final  String query;
-/// The event category narrows the list (BRQ-04 S7.1).
-@override@JsonKey() final  bool filterByCategory;
+/// The [places] answer a name search, so they are shown as one list.
+@override@JsonKey() final  bool isSearchResult;
+/// The categories to filter by; empty until they load or when they fail.
+ final  List<CatalogCategory> _categories;
+/// The categories to filter by; empty until they load or when they fail.
+@override@JsonKey() List<CatalogCategory> get categories {
+  if (_categories is EqualUnmodifiableListView) return _categories;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_categories);
+}
+
+/// The category that narrows the list (BRQ-04 S7.1); null is "All".
 @override final  String? categoryId;
 
 /// Create a copy of PlaceListState
@@ -286,18 +403,18 @@ _$PlaceListStateCopyWith<_PlaceListState> get copyWith => __$PlaceListStateCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.places, _places)&&(identical(other.query, query) || other.query == query)&&(identical(other.filterByCategory, filterByCategory) || other.filterByCategory == filterByCategory)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.places, _places)&&(identical(other.query, query) || other.query == query)&&(identical(other.isSearchResult, isSearchResult) || other.isSearchResult == isSearchResult)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_places),query,filterByCategory,categoryId);
+    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_places),query,isSearchResult,const DeepCollectionEquality().hash(_categories),categoryId);
 }
 
 @override
 String toString() {
-    return 'PlaceListState(status: $status, places: $places, query: $query, filterByCategory: $filterByCategory, categoryId: $categoryId)';
+    return 'PlaceListState(status: $status, places: $places, query: $query, isSearchResult: $isSearchResult, categories: $categories, categoryId: $categoryId)';
 }
 
 
@@ -308,7 +425,7 @@ abstract mixin class _$PlaceListStateCopyWith<$Res> implements $PlaceListStateCo
   factory _$PlaceListStateCopyWith(_PlaceListState value, $Res Function(_PlaceListState) _then) = __$PlaceListStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, List<PlaceSummary> places, String query, bool filterByCategory, String? categoryId
+ StateStatus status, List<PlaceSummary> places, String query, bool isSearchResult, List<CatalogCategory> categories, String? categoryId
 });
 
 
@@ -325,13 +442,14 @@ class __$PlaceListStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? places = null,Object? query = null,Object? filterByCategory = null,Object? categoryId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? places = null,Object? query = null,Object? isSearchResult = null,Object? categories = null,Object? categoryId = freezed,}) {
   return _then(_PlaceListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,places: null == places ? _self._places : places // ignore: cast_nullable_to_non_nullable
 as List<PlaceSummary>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,filterByCategory: null == filterByCategory ? _self.filterByCategory : filterByCategory // ignore: cast_nullable_to_non_nullable
-as bool,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String,isSearchResult: null == isSearchResult ? _self.isSearchResult : isSearchResult // ignore: cast_nullable_to_non_nullable
+as bool,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as List<CatalogCategory>,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

@@ -340,10 +340,8 @@ missing, keep the test as a named `skip:` and report it.
   `google_sign_in`, `sign_in_with_apple`, `image_cropper`)
   are not mocked here; a screen that calls one in a test needs a platform
   channel mock or a seam in the module (tell the coordinator).
-- **Maps** (`flutter_map`) and **network images** fetch tiles and
-  images over the network; widget tests get HTTP 400 for them. Expect image
-  error placeholders and keep map screens to what the module's
-  existing tests do.
+- **Network images** load over the network; widget tests get HTTP 400 for
+  them. Expect image error placeholders.
 - **Routes needing app-level providers** the pump does not give:
   `PendingTabSelection` (a class of `apps/client_app`, read only by the app
   shell), the app update and maintenance scopes. Pass what a screen needs with

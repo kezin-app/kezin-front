@@ -3,6 +3,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/address_
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_categories_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart';
@@ -24,6 +25,8 @@ import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/place_fixtures.dart';
 
 class _MockList extends Mock implements ListEventPlacesUseCase {}
+
+class _MockCategories extends Mock implements ListEventCategoriesUseCase {}
 
 class _MockSearch extends Mock implements SearchEventAddressesUseCase {}
 
@@ -72,7 +75,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('A plateau above the city.'), findsOneWidget);
-      expect(find.text('3 meetups'), findsOneWidget);
+      expect(find.text('3 meetups here'), findsOneWidget);
       expect(find.textContaining('As of'), findsOneWidget);
 
       await tester.tap(find.text('Kok-Zhailau'));
@@ -124,36 +127,72 @@ void main() {
     });
   });
 
+  testWidgets('a venue names the event date its hours are for (S7.2)', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      // 01:00 on Sunday, 6 December in Almaty.
+      PlaceTile(place: venue(), eventAt: DateTime.utc(2026, 12, 5, 20)),
+    );
+
+    expect(
+      find.textContaining('Sun, Dec 6 · Open 10:00–00:00'),
+      findsOneWidget,
+    );
+  });
+
   group('PlaceListView', () {
     late _MockList list;
+    late _MockCategories categories;
 
-    setUp(() => list = _MockList());
+    const food = CatalogCategory(
+      id: 'c-1',
+      slug: 'food',
+      name: 'Food',
+      position: 1,
+    );
+    const hikes = CatalogCategory(
+      id: 'c-2',
+      slug: 'hikes',
+      name: 'Hikes',
+      position: 0,
+    );
+
+    setUp(() {
+      list = _MockList();
+      categories = _MockCategories();
+      when(
+        () => categories(any()),
+      ).thenAnswer((_) async => const Right([hikes, food]));
+    });
 
     Future<PlaceListBloc> pumpList(
       WidgetTester tester, {
-      bool canFilter = true,
+      String? categoryId = 'c-1',
       List<PlaceSummary>? opened,
-      VoidCallback? onAddress,
     }) async {
       final bloc = PlaceListBloc(
-        const ListEventPlacesParams(categoryId: 'c-1'),
+        ListEventPlacesParams(categoryId: categoryId),
         list,
+        categories,
       );
       addTearDown(bloc.close);
       await pump(
         tester,
         BlocProvider.value(
-          value: bloc..add(const PlaceListEvent.started()),
-          child: PlaceListView(
-            canFilterByCategory: canFilter,
-            onOpen: (place) => opened?.add(place),
-            onEnterAddress: onAddress ?? () {},
-          ),
+          value: bloc
+            ..add(const PlaceListEvent.started())
+            ..add(const PlaceListEvent.categoriesRequested('en')),
+          child: PlaceListView(onOpen: (place) => opened?.add(place)),
         ),
       );
       await tester.pump(const Duration(milliseconds: 50));
       return bloc;
     }
+
+    KezinChoiceChip chip(WidgetTester tester, String label) =>
+        tester.widget(find.widgetWithText(KezinChoiceChip, label));
 
     testWidgets('groups the places Nature and Venues', (tester) async {
       when(() => list(any())).thenAnswer(
@@ -163,6 +202,7 @@ void main() {
       await pumpList(tester, opened: opened);
 
       expect(find.text('Nature'), findsOneWidget);
+      expect(find.text('Mountains, trails, parks, lakes'), findsOneWidget);
       expect(find.text('Venues'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Nature')).dy,
@@ -173,48 +213,90 @@ void main() {
       expect(opened, [venue()]);
     });
 
-    testWidgets('the category filter reloads the list', (tester) async {
+    testWidgets('the event category comes first and is selected; "All" '
+        'lists every place', (tester) async {
       when(() => list(any())).thenAnswer((_) async => Right([nature()]));
       final bloc = await pumpList(tester);
 
-      await tester.tap(find.text('Fits my category'));
+      expect(chip(tester, 'Food').selected, isTrue);
+      expect(chip(tester, 'All').selected, isFalse);
+      expect(
+        tester.getTopLeft(find.text('Food')).dx,
+        lessThan(tester.getTopLeft(find.text('Hikes')).dx),
+      );
+
+      await tester.tap(find.text('All'));
       await tester.pump(const Duration(milliseconds: 50));
 
-      expect(bloc.state.filterByCategory, isTrue);
+      expect(bloc.state.categoryId, isNull);
+      expect(chip(tester, 'All').selected, isTrue);
     });
 
-    testWidgets('the filter is hidden without an event category', (
+    testWidgets('without an event category "All" is selected', (
       tester,
     ) async {
       when(() => list(any())).thenAnswer((_) async => Right([nature()]));
-      await pumpList(tester, canFilter: false);
+      await pumpList(tester, categoryId: null);
 
-      expect(find.text('Fits my category'), findsNothing);
+      expect(chip(tester, 'All').selected, isTrue);
+      expect(find.text('Hikes'), findsOneWidget);
     });
 
-    testWidgets('no places offers Enter address', (tester) async {
+    testWidgets('categories that did not load keep the active filter '
+        'visible', (tester) async {
+      when(() => list(any())).thenAnswer((_) async => Right([nature()]));
+      when(() => categories(any())).thenAnswer(
+        (_) async => const Left(UnknownFailure(source: 'test')),
+      );
+      await pumpList(tester);
+
+      expect(chip(tester, 'Fits my category').selected, isTrue);
+      expect(find.text('All'), findsOneWidget);
+    });
+
+    testWidgets('a name search shows one list, how many were found and the '
+        'way to an address', (tester) async {
+      when(() => list(any())).thenAnswer((_) async => Right([nature()]));
+      await pumpList(tester);
+
+      await tester.enterText(find.byType(EditableText), 'kok');
+      await tester.pump(PlaceListBloc.debounce);
+      await tester.pump();
+
+      expect(find.text('1 place found'), findsOneWidget);
+      expect(find.text('Nature'), findsNothing);
+      expect(find.textContaining('Tap “Enter address”'), findsOneWidget);
+    });
+
+    testWidgets('no places in the category points to "All"', (tester) async {
       when(() => list(any())).thenAnswer((_) async => const Right([]));
-      var address = 0;
-      await pumpList(tester, onAddress: () => address++);
+      await pumpList(tester);
 
       expect(find.text('No places found'), findsOneWidget);
-      await tester.tap(find.text('Enter address'));
-      expect(address, 1);
+      expect(
+        find.text('Choose “All” or enter an address.'),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('a failing catalog keeps Enter address and Retry (A21)', (
-      tester,
-    ) async {
+    testWidgets('a failing catalog offers Retry, without search and chips '
+        '(A21)', (tester) async {
       when(() => list(any())).thenAnswer(
         (_) async => const Left(UnknownFailure(source: 'test')),
       );
-      var address = 0;
-      await pumpList(tester, onAddress: () => address++);
+      await pumpList(tester);
 
-      expect(find.text('Places did not load'), findsOneWidget);
-      expect(find.text('Try again'), findsOneWidget);
-      await tester.tap(find.text('Enter address'));
-      expect(address, 1);
+      expect(find.text('The place catalog did not load'), findsOneWidget);
+      expect(find.byType(KezinChoiceChip), findsNothing);
+      expect(
+        tester.widget<KezinSearchBar>(find.byType(KezinSearchBar)).enabled,
+        isFalse,
+      );
+
+      when(() => list(any())).thenAnswer((_) async => Right([nature()]));
+      await tester.tap(find.text('Try again'));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
     });
   });
 
@@ -330,6 +412,8 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
       expect(find.text('Medeu · Almaty, Kok-Zhailau'), findsOneWidget);
       expect(find.text('3 meetups'), findsOneWidget);
+      // The directions carry the route button and no map (BRQ-14 S3).
+      expect(find.text('Route'), findsOneWidget);
       expect(find.text('The place is closed at this time'), findsNothing);
 
       await tester.tap(find.text('Choose this place'));

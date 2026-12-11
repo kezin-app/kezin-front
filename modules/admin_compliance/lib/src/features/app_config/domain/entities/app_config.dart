@@ -81,78 +81,12 @@ final class AppVersionEdit extends Equatable {
   ];
 }
 
-/// The OpenStreetMap tile configuration (BRQ-14 S3 step 4, R7). Requests to
-/// the tile provider carry only tiles and the places shown, never a user
-/// identifier.
-final class MapConfig extends Equatable {
-  const MapConfig({
-    required this.tileUrlTemplate,
-    required this.attributionText,
-    required this.attributionUrl,
-    required this.minZoom,
-    required this.maxZoom,
-    required this.centerLat,
-    required this.centerLng,
-    this.updatedAt,
-  });
-
-  /// With `{z}`, `{x}` and `{y}`.
-  final String tileUrlTemplate;
-
-  /// Contains «© OpenStreetMap contributors».
-  final String attributionText;
-  final String attributionUrl;
-  final int minZoom;
-  final int maxZoom;
-
-  /// The default centre of the map.
-  final double centerLat;
-  final double centerLng;
-
-  /// When the server saved it; null for what was just typed.
-  final DateTime? updatedAt;
-
-  @override
-  List<Object?> get props => [
-    tileUrlTemplate,
-    attributionText,
-    attributionUrl,
-    minZoom,
-    maxZoom,
-    centerLat,
-    centerLng,
-    updatedAt,
-  ];
-}
-
-/// The map configuration and whether the role may change it.
-final class MapConfigView extends Equatable {
-  const MapConfigView({required this.config, this.canWrite = false});
-
-  final MapConfig config;
-  final bool canWrite;
-
-  @override
-  List<Object?> get props => [config, canWrite];
-}
-
-/// The rules of the app configuration forms (BRQ-01 R15; BRQ-14 R7).
+/// The rules of the app configuration forms (BRQ-01 R15).
 abstract final class AppConfigRules {
-  /// What the attribution must say (BRQ-14 S3 step 4; OSM licence).
-  static const requiredAttribution = '© OpenStreetMap contributors';
-  static const tileUrlMaxLength = 500;
-  static const attributionMaxLength = 200;
   static const urlMaxLength = 500;
-  static const zoomMin = 0;
-  static const zoomMax = 22;
 
   /// `major.minor.patch`.
   static final semverPattern = RegExp(r'^\d+\.\d+\.\d+$');
-
-  /// The placeholders a tile template may use: the tile coordinates, the
-  /// subdomain and the retina suffix. Any other placeholder could carry a
-  /// user identifier (BRQ-14 R7) and is refused.
-  static const allowedPlaceholders = {'z', 'x', 'y', 's', 'r'};
 
   /// Compares two `major.minor.patch` versions.
   static int compareVersions(String a, String b) {

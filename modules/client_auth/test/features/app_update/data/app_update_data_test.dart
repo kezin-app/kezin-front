@@ -82,7 +82,6 @@ void main() {
     test('the full contract response decodes, extra keys included', () {
       final response = AppConfigResponse.fromJson({
         'version_gate': {..._gate('optional'), 'added_later': true},
-        'map': {'tile_url_template': 'https://tile.example/{z}/{x}/{y}.png'},
         'limits': {'otp_code_length': 6, 'added_later': 1},
         'fetched_at': '2026-11-28T10:00:00Z',
         'added_later': {'x': 1},

@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
 import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
-import 'package:client_events/src/common/event_view/presentation/helpers/event_map_links.dart';
-import 'package:client_events/src/common/event_view/presentation/widgets/event_page_map_layer.dart';
+import 'package:client_events/src/common/event_view/presentation/helpers/event_route_links.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/failures/event_not_found_failure.dart';
@@ -39,8 +38,6 @@ void main() {
   late _MockUseCase useCase;
   late int backs;
   late List<EventMapPoint> routes;
-  late int attributions;
-  late List<EventMapMarkerSpec> mapMarkers;
 
   setUpAll(() => registerFallbackValue(const GetEventPageParams('x')));
 
@@ -48,39 +45,14 @@ void main() {
     useCase = _MockUseCase();
     backs = 0;
     routes = [];
-    attributions = 0;
-    mapMarkers = [];
   });
 
   void answer(Either<Failure, EventPageDetail> result) =>
       when(() => useCase(any())).thenAnswer((_) async => result);
 
-  /// A map layer without network: the real markers on a plain box.
-  Widget fakeMap(
-    BuildContext context,
-    List<EventMapMarkerSpec> markers,
-    VoidCallback onUnavailable,
-  ) {
-    mapMarkers = markers;
-    return Wrap(
-      children: [
-        for (final marker in markers)
-          KezinMapMarker(
-            kind: marker.kind,
-            semanticLabel: marker.semanticLabel,
-          ),
-        TextButton(
-          onPressed: onUnavailable,
-          child: const Text('tiles failed'),
-        ),
-      ],
-    );
-  }
-
   Future<EventPageBloc> pump(
     WidgetTester tester, {
     String locale = 'en',
-    bool withMap = true,
   }) async {
     tester.view.physicalSize = const Size(600, 4000);
     tester.view.devicePixelRatio = 1;
@@ -104,9 +76,7 @@ void main() {
           home: Scaffold(
             body: EventPageView(
               onBack: () => backs++,
-              mapLayerBuilder: fakeMap,
               onRoute: routes.add,
-              onAttributionTap: () => attributions++,
             ),
           ),
         ),
@@ -290,53 +260,38 @@ void main() {
     });
   });
 
-  group('map', () {
-    testWidgets(
-      'two distinct labelled markers, attribution and the route button',
-      (tester) async {
-        answer(Right(eventDetail()));
-        await pump(tester);
+  group('where', () {
+    testWidgets('both places with their labels and the route button, no map '
+        '(BRQ-14 AC7)', (tester) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
 
-        expect(
-          mapMarkers.map((marker) => marker.kind),
-          [KezinMapMarkerKind.meet, KezinMapMarkerKind.visit],
-        );
-        expect(
-          mapMarkers.map((marker) => marker.semanticLabel).toSet(),
-          hasLength(2),
-        );
-        expect(
-          text('Meeting point: Medeu parking (at the main gate)'),
-          findsOneWidget,
-        );
-        expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
-        expect(text('© OpenStreetMap contributors'), findsOneWidget);
-      },
-    );
+      expect(
+        text('Meeting point: Medeu parking (at the main gate)'),
+        findsOneWidget,
+      );
+      expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
+      expect(text('Route'), findsOneWidget);
+      expect(find.textContaining('OpenStreetMap'), findsNothing);
+    });
 
-    testWidgets('an event without a Meeting Point has one marker', (
+    testWidgets('an event without a Meeting Point shows its location only', (
       tester,
     ) async {
       answer(Right(eventDetail(meetingPoint: null)));
       await pump(tester);
 
-      expect(mapMarkers.map((marker) => marker.kind), [
-        KezinMapMarkerKind.visit,
-      ]);
+      expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
       expect(find.textContaining('Meeting point'), findsNothing);
     });
 
-    testWidgets('Route opens the Meeting Point, attribution its page', (
-      tester,
-    ) async {
+    testWidgets('Route opens the Meeting Point', (tester) async {
       answer(Right(eventDetail()));
       await pump(tester);
 
       await tester.tap(text('Route'));
-      await tester.tap(text('© OpenStreetMap contributors'));
 
       expect(routes.single.address, 'Medeu parking');
-      expect(attributions, 1);
     });
 
     testWidgets('Route opens the Event Location without a Meeting Point', (
@@ -348,21 +303,6 @@ void main() {
       await tester.tap(text('Route'));
 
       expect(routes.single.address, 'Kok-Zhailau, Almaty');
-    });
-
-    testWidgets('when the map fails the address text stays', (tester) async {
-      answer(Right(eventDetail()));
-      await pump(tester);
-
-      await tester.tap(text('tiles failed'));
-      await tester.pump();
-
-      expect(text('Map unavailable'), findsOneWidget);
-      expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
-      expect(
-        text('Meeting point: Medeu parking (at the main gate)'),
-        findsOneWidget,
-      );
     });
 
     testWidgets('a catalog place shows the hours of the event date', (
@@ -509,19 +449,66 @@ void main() {
       longitude: 77.06,
     );
 
-    test('Android and others use a geo URI with only the destination', () {
+    const twoGis = 'dgis://2gis.ru/routeSearch/rsType/car/to/77.06,43.15';
+
+    test('2GIS comes first, with only the destination, longitude first', () {
+      for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+        expect(routeUris(point, platform: platform).first.toString(), twoGis);
+      }
+    });
+
+    test('Android and others fall back to a geo URI', () {
       expect(
-        routeUri(point, platform: TargetPlatform.android).toString(),
+        routeUris(point, platform: TargetPlatform.android).last.toString(),
         'geo:43.15,77.06?q=43.15,77.06',
       );
     });
 
-    test('iOS uses Apple Maps with only the destination', () {
+    test('iOS falls back to Apple Maps', () {
       expect(
-        routeUri(point, platform: TargetPlatform.iOS).toString(),
+        routeUris(point, platform: TargetPlatform.iOS).last.toString(),
         'https://maps.apple.com/?daddr=43.15%2C77.06',
       );
     });
+
+    test('with 2GIS installed nothing else opens', () async {
+      final opened = <Uri>[];
+      await openRoute(
+        point,
+        launch: (uri) async {
+          opened.add(uri);
+          return true;
+        },
+      );
+      expect(opened.map((uri) => uri.scheme), ['dgis']);
+    });
+
+    test('without 2GIS the map app opens', () async {
+      final opened = <Uri>[];
+      await openRoute(
+        point,
+        launch: (uri) async {
+          opened.add(uri);
+          return uri.scheme != 'dgis';
+        },
+      );
+      expect(opened, routeUris(point));
+    });
+
+    test(
+      'an error of the first app still tries the next; no app is quiet',
+      () async {
+        final opened = <Uri>[];
+        await openRoute(
+          point,
+          launch: (uri) {
+            opened.add(uri);
+            throw Exception('no app');
+          },
+        );
+        expect(opened, hasLength(2));
+      },
+    );
   });
 
   group('accessibility (NFR-06)', () {

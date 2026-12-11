@@ -240,12 +240,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPageRoute => 'Маршрут';
 
   @override
-  String get eventPageMeetMarker => 'Место сбора';
-
-  @override
-  String get eventPageVisitMarker => 'Место встречи';
-
-  @override
   String eventPagePlaceHoursOpen(String intervals) {
     return 'Открыто $intervals';
   }
@@ -447,13 +441,10 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPlaceTitle => 'Место встречи';
 
   @override
-  String get eventPlaceTabPlaces => 'Популярные места';
+  String get eventPlaceEnterAddress => 'Ввести адрес';
 
   @override
-  String get eventPlaceTabAddress => 'Ввести адрес';
-
-  @override
-  String get eventPlaceSearchLabel => 'Поиск по названию';
+  String get eventPlaceSearchLabel => 'Название места';
 
   @override
   String get eventPlaceFitsCategory => 'Подходит к моей категории';
@@ -493,6 +484,60 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get eventPlaceAllCategories => 'Все';
+
+  @override
+  String get eventPlaceGroupNatureHint => 'Горы, тропы, парки, озёра';
+
+  @override
+  String get eventPlaceGroupVenuesHint => 'Кафе, антикафе, студии, залы';
+
+  @override
+  String eventPlaceFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Найдено $count места',
+      many: 'Найдено $count мест',
+      few: 'Найдено $count места',
+      one: 'Найдено $count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceNotInCatalog =>
+      'Не нашли нужное место? Нажмите «Ввести адрес» — встреча будет показана с адресом без карточки места.';
+
+  @override
+  String get eventPlaceEmptyCategoryDescription =>
+      'Выберите «Все» или введите адрес.';
+
+  @override
+  String get eventPlaceCatalogErrorTitle => 'Каталог мест не загрузился';
+
+  @override
+  String get eventPlaceCatalogErrorDescription =>
+      'Проверьте интернет и повторите. Адрес можно ввести вручную — кнопка внизу.';
+
+  @override
+  String eventPlaceMeetupsHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count встречи здесь',
+      many: '$count встреч здесь',
+      few: '$count встречи здесь',
+      one: '$count встреча здесь',
+      zero: 'Встреч пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceAddressTitle => 'Адрес встречи';
 
   @override
   String eventPlaceHoursOpen(String hours) {

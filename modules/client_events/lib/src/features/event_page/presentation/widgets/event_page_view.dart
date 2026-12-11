@@ -1,5 +1,4 @@
 import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
-import 'package:client_events/src/common/event_view/presentation/widgets/event_page_where.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_content.dart';
@@ -14,9 +13,7 @@ import 'package:material_ui/material_ui.dart';
 class EventPageView extends StatelessWidget {
   const EventPageView({
     required this.onBack,
-    this.mapLayerBuilder,
     this.onRoute,
-    this.onAttributionTap,
     this.actionBuilder,
     this.membersBuilder,
     super.key,
@@ -24,9 +21,7 @@ class EventPageView extends StatelessWidget {
 
   /// Leaves the screen.
   final VoidCallback onBack;
-  final EventMapLayerBuilder? mapLayerBuilder;
   final ValueChanged<EventMapPoint>? onRoute;
-  final VoidCallback? onAttributionTap;
 
   /// The action area under the content (Epic 104); the screen supplies it.
   final Widget Function(BuildContext context, EventPageDetail event)?
@@ -44,9 +39,7 @@ class EventPageView extends StatelessWidget {
         if (event != null) {
           final content = EventPageContent(
             event: event,
-            mapLayerBuilder: mapLayerBuilder,
             onRoute: onRoute,
-            onAttributionTap: onAttributionTap,
             membersSection: event.isMemberView
                 ? membersBuilder?.call(context, event)
                 : null,

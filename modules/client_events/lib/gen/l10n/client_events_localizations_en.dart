@@ -234,12 +234,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageRoute => 'Route';
 
   @override
-  String get eventPageMeetMarker => 'Meeting point';
-
-  @override
-  String get eventPageVisitMarker => 'Event location';
-
-  @override
   String eventPagePlaceHoursOpen(String intervals) {
     return 'Open $intervals';
   }
@@ -444,13 +438,10 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPlaceTitle => 'Event location';
 
   @override
-  String get eventPlaceTabPlaces => 'Popular places';
+  String get eventPlaceEnterAddress => 'Enter address';
 
   @override
-  String get eventPlaceTabAddress => 'Enter address';
-
-  @override
-  String get eventPlaceSearchLabel => 'Search by name';
+  String get eventPlaceSearchLabel => 'Place name';
 
   @override
   String get eventPlaceFitsCategory => 'Fits my category';
@@ -488,6 +479,56 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get eventPlaceAllCategories => 'All';
+
+  @override
+  String get eventPlaceGroupNatureHint => 'Mountains, trails, parks, lakes';
+
+  @override
+  String get eventPlaceGroupVenuesHint => 'Cafés, anticafés, studios, halls';
+
+  @override
+  String eventPlaceFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places found',
+      one: '1 place found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceNotInCatalog =>
+      'Can\'t find the place? Tap “Enter address”: the event will show the address without a place card.';
+
+  @override
+  String get eventPlaceEmptyCategoryDescription =>
+      'Choose “All” or enter an address.';
+
+  @override
+  String get eventPlaceCatalogErrorTitle => 'The place catalog did not load';
+
+  @override
+  String get eventPlaceCatalogErrorDescription =>
+      'Check your connection and try again. You can enter an address with the button below.';
+
+  @override
+  String eventPlaceMeetupsHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meetups here',
+      one: '1 meetup here',
+      zero: 'No meetups yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceAddressTitle => 'Event address';
 
   @override
   String eventPlaceHoursOpen(String hours) {

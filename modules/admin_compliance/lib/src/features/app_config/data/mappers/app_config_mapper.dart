@@ -16,28 +16,3 @@ extension AppVersionMapper on api.AdminAppVersion {
     updatedAt: updatedAt,
   );
 }
-
-extension MapConfigMapper on api.AdminAppMapConfig {
-  MapConfig toEntity() => MapConfig(
-    tileUrlTemplate: tileUrlTemplate,
-    attributionText: attributionText,
-    attributionUrl: attributionUrl,
-    minZoom: minZoom,
-    maxZoom: maxZoom,
-    centerLat: defaultCenter.lat.toDouble(),
-    centerLng: defaultCenter.lng.toDouble(),
-    updatedAt: updatedAt,
-  );
-}
-
-extension MapConfigApiX on MapConfig {
-  api.AdminAppMapConfigUpdateRequest toRequest() =>
-      api.AdminAppMapConfigUpdateRequest(
-        tileUrlTemplate: tileUrlTemplate,
-        attributionText: attributionText,
-        attributionUrl: attributionUrl,
-        minZoom: minZoom,
-        maxZoom: maxZoom,
-        defaultCenter: api.GeoPoint(lat: centerLat, lng: centerLng),
-      );
-}
