@@ -459,7 +459,6 @@ void main() {
         id: 'p-1',
         name: 'Central Park',
         kindLabel: 'Nature · park',
-        address: 'Gogol St 1',
       ),
       PopularPlace(id: 'p-2', name: 'Chess Cafe'),
     ];
@@ -537,6 +536,11 @@ void main() {
       expect(text('No events yet'), findsNWidgets(2));
       expect(text('Be the first'), findsOneWidget);
       expect(find.byType(KezinLocationCard), findsNWidgets(2));
+      // The Figma tile, with the kind, the name and the count only.
+      expect(
+        tester.getSize(find.byType(KezinLocationCard).first).width,
+        KezinSize.locationCardTileWidth,
+      );
       // Search and filters stay above.
       expect(find.byType(FeedSearchEntry), findsOneWidget);
       expect(
@@ -547,7 +551,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(text('Create an event here').first);
+      await tester.tap(text('Create here').first);
       expect(created, ['p-1']);
     });
 
@@ -567,7 +571,7 @@ void main() {
       await pump(tester, places: places);
 
       expect(text('Central Park'), findsOneWidget);
-      expect(text('Create an event here'), findsNothing);
+      expect(text('Create here'), findsNothing);
       expect(text('Be the first'), findsNothing);
     });
 

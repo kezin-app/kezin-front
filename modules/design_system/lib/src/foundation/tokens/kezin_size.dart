@@ -628,6 +628,16 @@ abstract final class KezinSize {
   /// gives no width.
   static const double locationCardWidth = 320;
 
+  /// Figma width of `Product/Shared/LocationCard` as a tile of a horizontal
+  /// row of places (the feed's «Популярные места»).
+  static const double locationCardTileWidth = 176;
+
+  /// Length of one dash of the divider of `Product/Shared/LocationCard`.
+  static const double locationCardDash = 4;
+
+  /// Gap between the dashes of the divider of `Product/Shared/LocationCard`.
+  static const double locationCardDashGap = 6;
+
   /// Padding of the plate of `Product/Shared/QRCode` around the code.
   static const double qrPlatePadding = 32;
 

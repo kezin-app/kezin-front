@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/internal/kezin_location_card_divider.dart';
 
 import '../../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../../support/product_harness.dart';
@@ -89,6 +90,24 @@ void main() {
     expect(find.text(_hours), findsNothing);
   });
 
+  testWidgets('a dashed divider sits above the footer', (tester) async {
+    await pumpProduct(tester, _card(picker: false), width: 320);
+    expect(find.byType(KezinLocationCardDivider), findsOneWidget);
+    expect(find.byType(KezinDivider), findsNothing);
+  });
+
+  testWidgets('no activity label: no footer, unless selected', (tester) async {
+    await pumpProduct(tester, const KezinLocationCard(title: _title));
+    expect(find.byType(KezinLocationCardDivider), findsNothing);
+    expect(find.byType(KezinIcon), findsNothing);
+    await pumpProduct(
+      tester,
+      const KezinLocationCard(title: _title, selected: true),
+    );
+    expect(find.byType(KezinLocationCardDivider), findsOneWidget);
+    expect(find.text('Выбрано'), findsOneWidget);
+  });
+
   testWidgets('one button: tap and Enter; null onTap is static', (
     tester,
   ) async {
@@ -168,6 +187,19 @@ void main() {
     expect(kind.center.dx, greaterThan(box.center.dx));
     expect(mark.center.dx, lessThan(box.center.dx));
   });
+
+  productGoldens(
+    'location_card_tile',
+    () => Align(
+      alignment: AlignmentDirectional.topStart,
+      heightFactor: 1,
+      child: SizedBox(
+        width: KezinSize.locationCardTileWidth,
+        child: _card(picker: false),
+      ),
+    ),
+    width: 320,
+  );
 
   productGoldens(
     'location_card',

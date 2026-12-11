@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
 /// "Popular places" of the feed (BRQ-03 S1 step 6, A12): a section header and
-/// a horizontal carousel of place cards with the kind, the name and the
+/// a horizontal carousel of place tiles with the kind, the name and the
 /// number of upcoming events ("No events yet" at none). The cards are not
 /// tappable (there is no place page yet). With [onCreateHere] each card has
 /// "Create an event here" under it, which starts the event at that place
@@ -18,9 +18,6 @@ class PopularPlacesSection extends StatelessWidget {
     super.key,
   });
 
-  /// The share of the width a card takes, so the next card peeks in.
-  static const double cardWidthFactor = 0.8;
-
   final List<PopularPlace> places;
   final ValueChanged<String>? onCreateHere;
 
@@ -29,7 +26,7 @@ class PopularPlacesSection extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
@@ -40,23 +37,21 @@ class PopularPlacesSection extends StatelessWidget {
             description: l10n.popularPlacesSubtitle,
           ),
         ),
-        LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(
-              horizontal: KezinSpacing.spacing16,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing12,
-              children: [
-                for (final place in places)
-                  SizedBox(
-                    width: constraints.maxWidth * cardWidthFactor,
-                    child: _PlaceTile(place: place, onCreateHere: onCreateHere),
-                  ),
-              ],
-            ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(
+            horizontal: KezinSpacing.spacing16,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: KezinSpacing.spacing12,
+            children: [
+              for (final place in places)
+                SizedBox(
+                  width: KezinSize.locationCardTileWidth,
+                  child: _PlaceTile(place: place, onCreateHere: onCreateHere),
+                ),
+            ],
           ),
         ),
       ],
@@ -85,8 +80,6 @@ class _PlaceTile extends StatelessWidget {
               ? l10n.popularPlacesEventsCount(count)
               : l10n.popularPlacesNoEvents,
           kindLabel: place.kindLabel,
-          address: place.address,
-          description: place.description,
           cover: _cover(context),
           coverAlt: place.coverAlt,
         ),
@@ -110,7 +103,7 @@ class _PlaceTile extends StatelessWidget {
       url,
       baseUrl: Env.api.url,
       version: url,
-      maxWidth: mediaDecodeSize(context, 320),
+      maxWidth: mediaDecodeSize(context, KezinSize.locationCardTileWidth),
     );
   }
 }

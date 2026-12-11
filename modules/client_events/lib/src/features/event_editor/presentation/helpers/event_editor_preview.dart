@@ -52,6 +52,7 @@ EventCatalogPlace? previewPlace(EventDraft draft, PlaceSummary? place) {
   return EventCatalogPlace(
     name: place.name,
     kindLabel: place.kindLabel,
+    upcomingEvents: place.upcomingEvents,
     cover: cover == null
         ? null
         : EventImage(url: cover, altText: place.coverAlt ?? place.name),

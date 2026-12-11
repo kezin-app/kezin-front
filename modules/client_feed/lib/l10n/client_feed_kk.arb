@@ -107,7 +107,7 @@
   "feedBeFirstDescription": "Қалаңызда жақын арада кездесулер әлі жоқ. Біріншісін құрыңыз, басқалар қосыла алады.",
   "popularPlacesTitle": "Танымал орындар",
   "popularPlacesNoEvents": "Кездесулер әлі жоқ",
-  "popularPlacesCreateHere": "Осы жерде кездесу құру",
+  "popularPlacesCreateHere": "Осында құру",
   "popularPlacesCreateHereFor": "Кездесу құру: {place}",
   "feedSaveFailedAdd": "Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.",
   "feedSaveFailedRemove": "Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.",

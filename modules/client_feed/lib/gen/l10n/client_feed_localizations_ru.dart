@@ -386,7 +386,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get popularPlacesNoEvents => 'Пока нет встреч';
 
   @override
-  String get popularPlacesCreateHere => 'Создать встречу здесь';
+  String get popularPlacesCreateHere => 'Создать здесь';
 
   @override
   String popularPlacesCreateHereFor(String place) {

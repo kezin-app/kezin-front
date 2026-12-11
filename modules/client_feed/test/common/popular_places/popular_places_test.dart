@@ -30,8 +30,6 @@ const _place = PopularPlace(
   id: 'p-1',
   name: 'Central Park',
   kindLabel: 'Nature · park',
-  address: 'Gogol St 1',
-  description: 'The old park',
   coverUrl: '/media/park.jpg',
   coverAlt: 'The park',
   upcomingEventsCount: 0,
@@ -52,7 +50,7 @@ void main() {
       repository = PopularPlacesRepositoryImpl(remote);
     });
 
-    test('maps a place card with its address and cover', () async {
+    test('maps a place card with its kind, cover and count', () async {
       when(
         () => remote.listPlaces(
           limit: any(named: 'limit'),
@@ -90,7 +88,6 @@ void main() {
       expect(places, hasLength(2));
       expect(places.first, _place);
       expect(places.last.coverUrl, isNull);
-      expect(places.last.address, isNull);
       verify(
         () => remote.listPlaces(
           limit: PopularPlacesRepository.limit,
