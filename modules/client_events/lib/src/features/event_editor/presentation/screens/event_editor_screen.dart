@@ -420,8 +420,9 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                       onHome: () => context.router.popUntilRoot(),
                     )
                   : switch (state.phase) {
-                      EventEditorPhase.loading ||
-                      EventEditorPhase.draftOffer => KezinAnswerPage(
+                      // Nothing loads while the alert waits for an answer.
+                      EventEditorPhase.draftOffer => const SizedBox.shrink(),
+                      EventEditorPhase.loading => KezinAnswerPage(
                         status: KezinAnswerPageStatus.loading,
                         title: l10n.eventEditorLoadingTitle,
                         description: '',
