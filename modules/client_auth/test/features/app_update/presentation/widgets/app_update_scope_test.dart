@@ -1,5 +1,3 @@
-import 'package:client_app/src/common/presentation/widgets/app_update_lifecycle_observer.dart';
-import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,12 +21,9 @@ void main() {
   });
 
   Future<void> pump(WidgetTester tester) => tester.pumpWidget(
-    BlocProvider<AppUpdateBloc>.value(
-      value: bloc,
-      child: const Directionality(
-        textDirection: TextDirection.ltr,
-        child: AppUpdateLifecycleObserver(child: SizedBox()),
-      ),
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: AppUpdateScope(bloc: bloc, child: const SizedBox()),
     ),
   );
 

@@ -248,60 +248,6 @@ abstract class ClientAppLocalizations {
   /// **'OK'**
   String get sessionRevokedOk;
 
-  /// Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2).
-  ///
-  /// In en, this message translates to:
-  /// **'A new version is available'**
-  String get appUpdateBannerTitle;
-
-  /// Action that opens the app store page to update the app.
-  ///
-  /// In en, this message translates to:
-  /// **'Update'**
-  String get appUpdateAction;
-
-  /// Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3).
-  ///
-  /// In en, this message translates to:
-  /// **'Update the app'**
-  String get appUpdateRequiredTitle;
-
-  /// Explanation on the blocking update screen.
-  ///
-  /// In en, this message translates to:
-  /// **'This version of Kezin is no longer supported. Update the app to keep using it.'**
-  String get appUpdateRequiredDescription;
-
-  /// Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again.
-  ///
-  /// In en, this message translates to:
-  /// **'We couldn\'t open the store. Try again, or find Kezin in your app store.'**
-  String get appUpdateStoreFailedDescription;
-
-  /// Banner while a maintenance window is near or running, within one day (BRQ-01 S9 step 5, R19). Times are Asia/Almaty.
-  ///
-  /// In en, this message translates to:
-  /// **'Planned maintenance {date} {start}–{end}'**
-  String maintenanceBannerTitle(String date, String start, String end);
-
-  /// Banner for a window that crosses midnight; start and end each carry a date and time.
-  ///
-  /// In en, this message translates to:
-  /// **'Planned maintenance {start} – {end}'**
-  String maintenanceBannerTitleMultiDay(String start, String end);
-
-  /// Title of the blocking state shown while the service is down inside the window; {end} is a date and time in Asia/Almaty.
-  ///
-  /// In en, this message translates to:
-  /// **'Kezin is under maintenance until {end}'**
-  String maintenanceBlockingTitle(String end);
-
-  /// Explanation on the maintenance screen; the action reads Try again.
-  ///
-  /// In en, this message translates to:
-  /// **'Your unsaved changes are kept. Try again in a moment.'**
-  String get maintenanceBlockingDescription;
-
   /// Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.
   ///
   /// In en, this message translates to:

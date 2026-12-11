@@ -55,30 +55,6 @@
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
   "sessionRevokedOk": "Понятно",
-  "appUpdateBannerTitle": "Доступна новая версия",
-  "@appUpdateBannerTitle": {
-    "description": "Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2)."
-  },
-  "appUpdateAction": "Обновить",
-  "@appUpdateAction": {
-    "description": "Action that opens the app store page to update the app."
-  },
-  "appUpdateRequiredTitle": "Обновите приложение",
-  "@appUpdateRequiredTitle": {
-    "description": "Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3)."
-  },
-  "appUpdateRequiredDescription": "Эта версия Kezin больше не поддерживается. Обновите приложение, чтобы продолжить.",
-  "@appUpdateRequiredDescription": {
-    "description": "Explanation on the blocking update screen."
-  },
-  "appUpdateStoreFailedDescription": "Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.",
-  "@appUpdateStoreFailedDescription": {
-    "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
-  },
-  "maintenanceBannerTitle": "Плановые работы {date} {start}–{end}",
-  "maintenanceBannerTitleMultiDay": "Плановые работы {start} – {end}",
-  "maintenanceBlockingTitle": "Kezin на техническом обслуживании до {end}",
-  "maintenanceBlockingDescription": "Несохранённые изменения не потеряются. Повторите попытку чуть позже.",
   "pendingActionTitle": "Продолжить: {action}?",
   "@pendingActionTitle": {
     "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",

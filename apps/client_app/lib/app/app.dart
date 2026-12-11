@@ -21,10 +21,6 @@ import 'package:client_app/src/common/presentation/navigation/session_end_coordi
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
-import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
-import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
-import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
-import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
