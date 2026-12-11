@@ -46,11 +46,11 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get onboardingLoadingDescription => 'Минуту.';
 
   @override
-  String get nearYouExplanationTitle => 'Показать события рядом?';
+  String get nearYouExplanationTitle => 'Показать встречи рядом?';
 
   @override
   String get nearYouExplanationBody =>
-      'Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие события выше. Оно остаётся на телефоне и не сохраняется.';
+      'Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Оно остаётся на телефоне и не сохраняется.';
 
   @override
   String get nearYouExplanationAllow => 'Разрешить';
@@ -63,7 +63,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get districtPickerDescription =>
-      'События этого района будут выше в ленте.';
+      'Встречи этого района будут выше в ленте.';
 
   @override
   String get districtPickerLoading => 'Загружаем районы';
@@ -82,7 +82,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get districtPickerEmptyDescription =>
-      'В ленте показаны события всего города.';
+      'В ленте показаны встречи всего города.';
 
   @override
   String get nearYouSettingsTitle => 'Геолокация для Kezin выключена';
@@ -328,7 +328,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get feedFiltersReset => 'Сбросить фильтры';
 
   @override
-  String get searchPlaceholder => 'Поиск встреч';
+  String get searchPlaceholder => 'Найти встречу, место или занятие';
 
   @override
   String get searchCancel => 'Отмена';
@@ -407,11 +407,11 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get feedSaveFailedAdd =>
-      'Не удалось сохранить событие. Попробуйте ещё раз.';
+      'Не удалось сохранить встречу. Попробуйте ещё раз.';
 
   @override
   String get feedSaveFailedRemove =>
-      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+      'Не удалось убрать встречу из сохранённых. Попробуйте ещё раз.';
 
   @override
   String get feedGreetingMorning => 'Доброе утро';
@@ -495,4 +495,9 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   @override
   String get feedEndDescription =>
       'Не нашли своё? Соберите людей сами — это займёт минуту.';
+
+  @override
+  String feedGreetingNamed(String greeting, String name) {
+    return '$greeting, $name';
+  }
 }

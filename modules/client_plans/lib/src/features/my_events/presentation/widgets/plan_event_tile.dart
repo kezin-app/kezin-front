@@ -8,7 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
 /// One item of My events: the event card with its status and, under it, the
-/// next action and the chat entry (BRQ-08 S1). Tapping the card opens the
+/// chat entry and the next action (BRQ-08 S1). Tapping the card opens the
 /// event page, or the event form for the Draft of this device (BRQ-04 S1.3).
 class PlanEventTile extends StatelessWidget {
   const PlanEventTile({required this.item, super.key});
@@ -46,8 +46,7 @@ class PlanEventTile extends StatelessWidget {
             ),
           ),
         ),
-        _NextAction(item: item),
-        _ChatEntry(item: item),
+        _TileActions(item: item),
       ],
     );
   }
@@ -116,47 +115,70 @@ String _statusLabel(BuildContext context, PlanItem item) {
   };
 }
 
-/// "I'm coming", "Show QR", "Scan QR" (BRQ-08 S1 step 1) and «Отметить, кто
-/// был» of an own event until end + 24 h (S1 step 2, R2). "I'm coming" is
-/// confirmed on the event page; the QR and check-off screens are opened by
-/// path (`ClientAttendancePaths`).
-class _NextAction extends StatelessWidget {
-  const _NextAction({required this.item});
+/// The chat and the next action on one line under the card; the action moves
+/// to the next line when both do not fit (large text, long labels).
+class _TileActions extends StatelessWidget {
+  const _TileActions({required this.item});
 
   final PlanItem item;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final event = ClientEventsPaths.eventPageOf(item.eventId);
-    final checkOff =
-        item.nextAction == PlanNextAction.checkOff ||
-        (item.role == PlanRole.organizer && item.checkOff == PlanCheckOff.open);
-    final action = checkOff
-        ? (
-            l10n.planActionCheckOff,
-            ClientAttendancePaths.checkOffOf(item.eventId),
-          )
-        : switch (item.nextAction) {
-            PlanNextAction.confirmAttendance => (l10n.planActionConfirm, event),
-            PlanNextAction.showQr => (
-              l10n.planActionShowQr,
-              ClientAttendancePaths.eventQrOf(item.eventId),
-            ),
-            PlanNextAction.scanQr => (
-              l10n.planActionScanQr,
-              ClientAttendancePaths.scannerOf(item.eventId),
-            ),
-            _ => null,
-          };
-    if (action == null) return const SizedBox.shrink();
-    return KezinButton(
-      label: action.$1,
-      type: KezinButtonType.secondary,
-      size: KezinButtonSize.small,
-      onPressed: () => unawaited(context.router.pushPath(action.$2)),
+    final action = _nextAction(context, item);
+    final hasChat = item.chat != null && !item.isDeviceDraft;
+    if (action == null && !hasChat) return const SizedBox.shrink();
+    return Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: KezinSpacing.spacing8,
+      runSpacing: KezinSpacing.spacing8,
+      children: [
+        if (hasChat) _ChatEntry(item: item),
+        if (action != null)
+          KezinButton(
+            label: action.label,
+            size: KezinButtonSize.small,
+            expand: false,
+            onPressed: () => unawaited(context.router.pushPath(action.path)),
+          ),
+      ],
     );
   }
+}
+
+/// "I'm coming", "Show QR", "Scan QR" (BRQ-08 S1 step 1) and «Отметить, кто
+/// был» of an own event until end + 24 h (S1 step 2, R2); null when there is
+/// nothing to do. "I'm coming" is confirmed on the event page; the QR and
+/// check-off screens are opened by path (`ClientAttendancePaths`).
+({String label, String path})? _nextAction(
+  BuildContext context,
+  PlanItem item,
+) {
+  final l10n = context.l10n;
+  final checkOff =
+      item.nextAction == PlanNextAction.checkOff ||
+      (item.role == PlanRole.organizer && item.checkOff == PlanCheckOff.open);
+  if (checkOff) {
+    return (
+      label: l10n.planActionCheckOff,
+      path: ClientAttendancePaths.checkOffOf(item.eventId),
+    );
+  }
+  return switch (item.nextAction) {
+    PlanNextAction.confirmAttendance => (
+      label: l10n.planActionConfirm,
+      path: ClientEventsPaths.eventPageOf(item.eventId),
+    ),
+    PlanNextAction.showQr => (
+      label: l10n.planActionShowQr,
+      path: ClientAttendancePaths.eventQrOf(item.eventId),
+    ),
+    PlanNextAction.scanQr => (
+      label: l10n.planActionScanQr,
+      path: ClientAttendancePaths.scannerOf(item.eventId),
+    ),
+    _ => null,
+  };
 }
 
 /// The chat entry of an item (BRQ-08 S1 steps 3-4, A10, AC12, AC13): only
@@ -208,8 +230,10 @@ class _ChatButton extends StatelessWidget {
       label: unread > 0
           ? l10n.planChatEntryUnread(unread > 99 ? '99+' : '$unread')
           : l10n.planChatEntry,
-      type: KezinButtonType.outlined,
+      type: KezinButtonType.text,
       size: KezinButtonSize.small,
+      leadingIcon: KezinIcons.chatsOutline,
+      expand: false,
       onPressed: onPressed,
     );
   }

@@ -27,24 +27,6 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get profilePreferencesNotificationsAndSounds => 'Уведомления и звуки';
-
-  @override
-  String get profilePreferencesAppearance => 'Внешний вид';
-
-  @override
-  String get profilePreferencesLanguage => 'Язык';
-
-  @override
-  String get profilePreferencesDevices => 'Устройства';
-
-  @override
-  String get profileSupportFaq => 'Частые вопросы';
-
-  @override
-  String get profileSupportSupport => 'Поддержка';
-
-  @override
   String appVersionWithBuild(String version, String buildNumber) {
     return 'Версия $version ($buildNumber)';
   }
@@ -91,4 +73,13 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Понятно';
+
+  @override
+  String get profileSettings => 'Настройки';
+
+  @override
+  String get commercialScreenTitle => 'Коммерческая деятельность';
+
+  @override
+  String get commercialLoading => 'Загружаем';
 }

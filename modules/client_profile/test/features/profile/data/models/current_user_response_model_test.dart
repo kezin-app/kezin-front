@@ -30,6 +30,7 @@ void main() {
         status: UserStatus.active,
         isVerified: true,
         createdAt: DateTime.utc(2026, 11, 27, 10),
+        displayName: 'Aruzhan',
       ),
     );
   });

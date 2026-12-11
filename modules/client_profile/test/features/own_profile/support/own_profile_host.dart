@@ -1,8 +1,10 @@
 // The own profile is hosted in an app tab (`UserProfileScreen` of
 // `apps/client_app`), so the module has no route for it. This is the same
-// composition, test-only: the three blocs the tab creates, the photo actions,
-// the own profile, the "I organize commercially" group and pull to refresh,
-// behind a route the pump can open. Edit and Settings go through the router
+// composition, test-only: the blocs the tab creates, the photo actions, the
+// own profile and pull to refresh, behind a route the pump can open. The
+// commercial host adds the "I organize commercially" group of the app's
+// `CommercialScreen` under it, so a test sees the switch and its label
+// together. Edit and Settings go through the router
 // like in the app.
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
@@ -16,6 +18,7 @@ import 'package:shared/shared.dart';
 /// Settings is recorded by the shell as an unknown path).
 abstract final class OwnProfileTestPaths {
   static const host = '/own-profile-host';
+  static const commercial = '/commercial-host';
   static const editor = '/profile-editor-host';
   static const settings = '/settings-host';
 }
@@ -26,9 +29,18 @@ final NamedRouteDef ownProfileHostRoute = NamedRouteDef(
   builder: (context, data) => const OwnProfileHost().wrappedRoute(context),
 );
 
-/// The Profile tab body (`UserProfileScreen`) without the settings rows.
+final NamedRouteDef commercialHostRoute = NamedRouteDef(
+  name: 'CommercialHostRoute',
+  path: OwnProfileTestPaths.commercial,
+  builder: (context, data) =>
+      const OwnProfileHost(commercial: true).wrappedRoute(context),
+);
+
+/// The Profile tab body (`UserProfileScreen`) without "My requests".
 class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
-  const OwnProfileHost({super.key});
+  const OwnProfileHost({this.commercial = false, super.key});
+
+  final bool commercial;
 
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
@@ -80,9 +92,10 @@ class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
                 ),
               ),
             ),
-            const SliverToBoxAdapter(
-              child: KezinListView(groups: [_CommercialGroup()]),
-            ),
+            if (commercial)
+              const SliverToBoxAdapter(
+                child: KezinListView(groups: [_CommercialGroup()]),
+              ),
           ],
         ),
       ),
@@ -90,8 +103,7 @@ class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
   }
 }
 
-/// The group under the profile, only once the profile is loaded
-/// (`_CommercialGroup` of the Profile tab).
+/// The group, only once the profile is loaded.
 class _CommercialGroup extends StatelessWidget implements KezinGroupedRow {
   const _CommercialGroup();
 

@@ -31,13 +31,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get profileEditLogout => 'Log out';
 
   @override
-  String get profileEditLogoutDialogMessage =>
-      'You will need to sign in again to access your account.';
-
-  @override
-  String get profileEditLogoutDialogTitle => 'Log out?';
-
-  @override
   String get profileEditTitle => 'Edit Profile';
 
   @override

@@ -506,6 +506,8 @@ void main() {
         ClientProfilePaths.myRequests,
         ClientProfilePaths.dataExport,
         ClientProfilePaths.deleteAccount,
+        ClientProfilePaths.devices,
+        ClientProfilePaths.commercial,
         ClientSafetyPaths.blockedUsers,
         ClientNotificationsPaths.settings,
       ]) {
@@ -581,6 +583,8 @@ void main() {
         ClientProfilePaths.myRequests,
         ClientProfilePaths.dataExport,
         ClientProfilePaths.deleteAccount,
+        ClientProfilePaths.devices,
+        ClientProfilePaths.commercial,
         ClientSafetyPaths.blockedUsers,
         ClientAttendancePaths.eventQrOf('e1'),
         ClientSafetyPaths.appealOf('a1'),

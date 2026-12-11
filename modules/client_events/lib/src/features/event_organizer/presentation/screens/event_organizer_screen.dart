@@ -94,20 +94,92 @@ class EventOrganizerScreen extends StatelessWidget implements AutoRouteWrapper {
         title: context.l10n.eventOrganizerTitle,
         onBack: () => unawaited(context.router.maybePop()),
       ),
-      body: const SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(KezinSpacing.spacing16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              JoinRequestsSection(),
-              RosterSection(),
-              WaitlistSection(),
-            ],
-          ),
-        ),
-      ),
+      body: const SafeArea(child: _PeopleTabs()),
     ),
+  );
+}
+
+/// Requests · Participants · Waitlist with their counts. It opens on the
+/// participants, or on the requests when some wait for a decision; after
+/// that the Organizer picks the tab.
+class _PeopleTabs extends StatefulWidget {
+  const _PeopleTabs();
+
+  @override
+  State<_PeopleTabs> createState() => _PeopleTabsState();
+}
+
+class _PeopleTabsState extends State<_PeopleTabs> {
+  static const int _requestsTab = 0;
+  static const int _participantsTab = 1;
+
+  int _tab = _participantsTab;
+
+  /// The first tab is settled: by the first loaded requests or by a tap.
+  bool _settled = false;
+
+  void _select(int index) => setState(() {
+    _tab = index;
+    _settled = true;
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final requests = context.select<JoinRequestsBloc, int>(
+      (bloc) => bloc.state.requests.length,
+    );
+    final participants = context.select<RosterBloc, int>(
+      (bloc) => bloc.state.entries.length,
+    );
+    final waitlist = context.select<WaitlistBloc, int>(
+      (bloc) => bloc.state.entries.length,
+    );
+    return BlocListener<JoinRequestsBloc, JoinRequestsState>(
+      listenWhen: (previous, current) =>
+          !_settled && current.status is SuccessStateStatus,
+      listener: (context, state) =>
+          _select(state.requests.isEmpty ? _tab : _requestsTab),
+      child: Column(
+        children: [
+          KezinTabs(
+            tabs: [
+              KezinTab(label: _counted(l10n.eventRequestsTab, requests)),
+              KezinTab(label: _counted(l10n.eventRosterTab, participants)),
+              KezinTab(label: _counted(l10n.eventWaitlistTab, waitlist)),
+            ],
+            selectedIndex: _tab,
+            onChanged: _select,
+            semanticLabel: l10n.eventOrganizerTitle,
+          ),
+          Expanded(
+            child: IndexedStack(
+              index: _tab,
+              sizing: StackFit.expand,
+              children: const [
+                _TabPage(child: JoinRequestsSection()),
+                _TabPage(child: RosterSection()),
+                _TabPage(child: WaitlistSection()),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _counted(String label, int count) =>
+      count == 0 ? label : '$label $count';
+}
+
+class _TabPage extends StatelessWidget {
+  const _TabPage({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.all(KezinSpacing.spacing16),
+    child: child,
   );
 }

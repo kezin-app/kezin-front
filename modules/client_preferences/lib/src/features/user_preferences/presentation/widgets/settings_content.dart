@@ -1,5 +1,6 @@
 import 'package:client_preferences/src/common/presentation/extensions/client_preferences_context_x.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_kind.dart';
+import 'package:client_preferences/src/features/user_preferences/domain/entities/settings_data.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/settings/settings_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -7,8 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The body of the Settings screen: navigation rows, the feed switch and the
-/// consent checkboxes, with loading, offline and error states with Retry.
+/// The body of the Settings screen: navigation rows, the feed switch, the
+/// consent checkboxes and the account rows, with loading, offline and error
+/// states with Retry.
 class SettingsContent extends StatelessWidget {
   const SettingsContent({
     required this.languageName,
@@ -20,6 +22,9 @@ class SettingsContent extends StatelessWidget {
     required this.onWithdrawPersonalData,
     this.onReportProblem,
     this.onBlockedUsers,
+    this.onCommercial,
+    this.onDevices,
+    this.onSignOut,
     super.key,
   });
 
@@ -45,60 +50,44 @@ class SettingsContent extends StatelessWidget {
   /// "Blocked users" (BRQ-11 S3 step 2); shown when the app can open it.
   final VoidCallback? onBlockedUsers;
 
+  /// "Commercial activity" (BRQ-02 S7); shown when the app can open it.
+  final VoidCallback? onCommercial;
+
+  /// "Devices" (BRQ-01 A19); shown when the app can open it.
+  final VoidCallback? onDevices;
+
+  /// "Log out" (BRQ-01 FR-010); the screen asks first.
+  final VoidCallback? onSignOut;
+
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
     return BlocBuilder<SettingsBloc, SettingsState>(
       builder: (context, state) {
-        final bloc = context.read<SettingsBloc>();
         final data = state.data;
-        final navigation = KezinListView(
-          groups: [
-            KezinListGroup(
-              rounded: true,
-              children: [
-                KezinSettingsRow(
-                  title: l10n.languageTitle,
-                  value: languageName,
-                  onTap: onLanguageTap,
-                ),
-                KezinSettingsRow(
-                  title: l10n.appearanceTitle,
-                  onTap: onAppearanceTap,
-                ),
-                KezinSettingsRow(
-                  title: l10n.notificationsTitle,
-                  onTap: onNotificationsTap,
-                ),
-              ],
-            ),
-            if (data != null)
-              KezinListGroup(
-                rounded: true,
-                children: [
-                  KezinSettingsRow(
-                    title: l10n.settingsFeedTitle,
-                    description: l10n.settingsFeedDescription,
-                    accessory: KezinSettingsAccessory.toggle,
-                    selected: !data.feedPersonalized,
-                    loading: state.saving.contains(SettingsChange.feed),
-                    onSwitchChanged: (off) => bloc.add(
-                      SettingsEvent.feedChanged(personalized: !off),
-                    ),
-                  ),
-                ],
-              ),
-          ],
+        final preferences = _PreferencesGroup(
+          languageName: languageName,
+          onLanguageTap: onLanguageTap,
+          onAppearanceTap: onAppearanceTap,
+          onNotificationsTap: onNotificationsTap,
         );
+        final account = [
+          _AccountGroup(
+            onCommercial: onCommercial,
+            onDevices: onDevices,
+            onBlockedUsers: onBlockedUsers,
+            onDownloadData: onDownloadData,
+            onReportProblem: onReportProblem,
+          ),
+          _LeaveGroup(onSignOut: onSignOut, onDeleteAccount: onDeleteAccount),
+        ];
         if (data == null) {
-          // The load state gets what is left of the screen below the rows that
-          // need no data, so its Retry is in view (not squeezed into a box).
-          return Column(
-            children: [
-              navigation,
-              Expanded(
+          // The load state fills what is left of the screen below the rows
+          // that need no data, so its Retry is in view; signing out and the
+          // account rows stay reachable below it.
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: KezinListView(groups: [preferences])),
+              SliverFillRemaining(
                 child: _LoadState(
                   failure: switch (state.loadStatus) {
                     ErrorStateStatus(:final failure) => failure,
@@ -106,111 +95,254 @@ class SettingsContent extends StatelessWidget {
                     _ => null,
                   },
                   retrying: state.loadStatus.isLoading,
-                  onRetry: () => bloc.add(const SettingsEvent.started()),
+                  onRetry: () => context.read<SettingsBloc>().add(
+                    const SettingsEvent.started(),
+                  ),
                 ),
               ),
+              SliverToBoxAdapter(child: KezinListView(groups: account)),
             ],
           );
         }
-        return ListView(
-          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing32),
-          children: [
-            navigation,
-            Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing12,
-                children: [
-                  Text(
-                    l10n.settingsConsentsTitle,
-                    style: text.titleMedium?.copyWith(
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                  KezinCheckbox(
-                    selection: data.personalData.granted
-                        ? KezinCheckboxSelection.checked
-                        : KezinCheckboxSelection.unchecked,
-                    label: l10n.settingsConsentPersonalDataLabel,
-                    description: l10n.settingsConsentPersonalDataDescription,
-                    // Only unticking does anything: it asks to delete the
-                    // account (A7); the box stays ticked meanwhile.
-                    onChanged: (granted) {
-                      if (!granted) onWithdrawPersonalData();
-                    },
-                  ),
-                  KezinCheckbox(
-                    selection: data.location.granted
-                        ? KezinCheckboxSelection.checked
-                        : KezinCheckboxSelection.unchecked,
-                    label: l10n.settingsConsentLocationLabel,
-                    description: l10n.settingsConsentLocationDescription,
-                    availability: state.saving.contains(SettingsChange.location)
-                        ? KezinFieldAvailability.disabled
-                        : KezinFieldAvailability.enabled,
-                    onChanged: (granted) => bloc.add(
-                      SettingsEvent.consentChanged(
-                        kind: ConsentKind.location,
-                        granted: granted,
-                      ),
-                    ),
-                  ),
-                  KezinCheckbox(
-                    selection: data.marketing.granted
-                        ? KezinCheckboxSelection.checked
-                        : KezinCheckboxSelection.unchecked,
-                    label: l10n.settingsConsentMarketingLabel,
-                    description: [
-                      l10n.settingsConsentMarketingDescription(
-                        data.marketingMaxPerWeek,
-                      ),
-                      // The text changed materially: the consent was
-                      // switched off and the user is told why (BRQ-10 A8).
-                      if (data.marketing.resetForNewText)
-                        l10n.settingsConsentMarketingReset,
-                    ].join('\n'),
-                    availability:
-                        state.saving.contains(SettingsChange.marketing)
-                        ? KezinFieldAvailability.disabled
-                        : KezinFieldAvailability.enabled,
-                    onChanged: (granted) => bloc.add(
-                      SettingsEvent.consentChanged(
-                        kind: ConsentKind.marketing,
-                        granted: granted,
-                      ),
-                    ),
-                  ),
-                  KezinListGroup(
-                    rounded: true,
-                    children: [
-                      KezinSettingsRow(
-                        title: l10n.settingsDownloadData,
-                        onTap: onDownloadData,
-                      ),
-                      if (onBlockedUsers case final onBlocked?)
-                        KezinSettingsRow(
-                          title: l10n.settingsBlockedUsers,
-                          onTap: onBlocked,
-                        ),
-                      if (onReportProblem case final onReport?)
-                        KezinSettingsRow(
-                          title: l10n.settingsReportProblem,
-                          onTap: onReport,
-                        ),
-                      KezinListAction(
-                        title: l10n.settingsDeleteAccount,
-                        tone: KezinActionTone.destructive,
-                        onPressed: onDeleteAccount,
-                      ),
-                    ],
-                  ),
-                ],
+        return SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
+          child: KezinListView(
+            groups: [
+              preferences,
+              _FeedGroup(
+                personalized: data.feedPersonalized,
+                saving: state.saving.contains(SettingsChange.feed),
               ),
-            ),
-          ],
+              _ConsentsSection(
+                data: data,
+                saving: state.saving,
+                onWithdrawPersonalData: onWithdrawPersonalData,
+              ),
+              ...account,
+            ],
+          ),
         );
       },
+    );
+  }
+}
+
+/// Language, appearance and notifications: they need no loaded settings.
+class _PreferencesGroup extends StatelessWidget {
+  const _PreferencesGroup({
+    required this.languageName,
+    required this.onLanguageTap,
+    required this.onAppearanceTap,
+    required this.onNotificationsTap,
+  });
+
+  final String languageName;
+  final VoidCallback onLanguageTap;
+  final VoidCallback onAppearanceTap;
+  final VoidCallback onNotificationsTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KezinListGroup(
+      rounded: true,
+      children: [
+        KezinSettingsRow(
+          title: l10n.notificationsTitle,
+          leadingIcon: KezinIcons.bell,
+          leadingTone: KezinSettingsLeadingTone.primary,
+          onTap: onNotificationsTap,
+        ),
+        KezinSettingsRow(
+          title: l10n.appearanceTitle,
+          leadingIcon: KezinIcons.visibility,
+          leadingTone: KezinSettingsLeadingTone.primary,
+          onTap: onAppearanceTap,
+        ),
+        KezinSettingsRow(
+          title: l10n.languageTitle,
+          leadingIcon: KezinIcons.text,
+          leadingTone: KezinSettingsLeadingTone.primary,
+          value: languageName,
+          onTap: onLanguageTap,
+        ),
+      ],
+    );
+  }
+}
+
+/// The non-personalized feed switch (BRQ-02 S4 step 2).
+class _FeedGroup extends StatelessWidget {
+  const _FeedGroup({required this.personalized, required this.saving});
+
+  final bool personalized;
+  final bool saving;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KezinListGroup(
+      rounded: true,
+      children: [
+        KezinSettingsRow(
+          title: l10n.settingsFeedTitle,
+          description: l10n.settingsFeedDescription,
+          accessory: KezinSettingsAccessory.toggle,
+          selected: !personalized,
+          loading: saving,
+          onSwitchChanged: (off) => context.read<SettingsBloc>().add(
+            SettingsEvent.feedChanged(personalized: !off),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The consents as checkboxes, never switches (BRQ-02 S4 step 2, R6).
+class _ConsentsSection extends StatelessWidget {
+  const _ConsentsSection({
+    required this.data,
+    required this.saving,
+    required this.onWithdrawPersonalData,
+  });
+
+  final SettingsData data;
+  final Set<SettingsChange> saving;
+  final VoidCallback onWithdrawPersonalData;
+
+  static KezinCheckboxSelection _selection({required bool granted}) => granted
+      ? KezinCheckboxSelection.checked
+      : KezinCheckboxSelection.unchecked;
+
+  KezinFieldAvailability _availability(SettingsChange change) =>
+      saving.contains(change)
+      ? KezinFieldAvailability.disabled
+      : KezinFieldAvailability.enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<SettingsBloc>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        Text(
+          l10n.settingsConsentsTitle,
+          style: context.kezinText.titleMedium?.copyWith(
+            color: context.kezinColors.onSurface,
+          ),
+        ),
+        KezinCheckbox(
+          selection: _selection(granted: data.personalData.granted),
+          label: l10n.settingsConsentPersonalDataLabel,
+          description: l10n.settingsConsentPersonalDataDescription,
+          // Only unticking does anything: it asks to delete the account (A7);
+          // the box stays ticked meanwhile.
+          onChanged: (granted) {
+            if (!granted) onWithdrawPersonalData();
+          },
+        ),
+        KezinCheckbox(
+          selection: _selection(granted: data.location.granted),
+          label: l10n.settingsConsentLocationLabel,
+          description: l10n.settingsConsentLocationDescription,
+          availability: _availability(SettingsChange.location),
+          onChanged: (granted) => bloc.add(
+            SettingsEvent.consentChanged(
+              kind: ConsentKind.location,
+              granted: granted,
+            ),
+          ),
+        ),
+        KezinCheckbox(
+          selection: _selection(granted: data.marketing.granted),
+          label: l10n.settingsConsentMarketingLabel,
+          description: [
+            l10n.settingsConsentMarketingDescription(data.marketingMaxPerWeek),
+            // The text changed materially: the consent was switched off and
+            // the user is told why (BRQ-10 A8).
+            if (data.marketing.resetForNewText)
+              l10n.settingsConsentMarketingReset,
+          ].join('\n'),
+          availability: _availability(SettingsChange.marketing),
+          onChanged: (granted) => bloc.add(
+            SettingsEvent.consentChanged(
+              kind: ConsentKind.marketing,
+              granted: granted,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The account pages. A row shows only when the app can open its page.
+class _AccountGroup extends StatelessWidget {
+  const _AccountGroup({
+    required this.onDownloadData,
+    this.onCommercial,
+    this.onDevices,
+    this.onBlockedUsers,
+    this.onReportProblem,
+  });
+
+  final VoidCallback onDownloadData;
+  final VoidCallback? onCommercial;
+  final VoidCallback? onDevices;
+  final VoidCallback? onBlockedUsers;
+  final VoidCallback? onReportProblem;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KezinListGroup(
+      rounded: true,
+      children: [
+        if (onCommercial case final onCommercial?)
+          KezinSettingsRow(
+            title: l10n.settingsCommercial,
+            description: l10n.settingsCommercialDescription,
+            onTap: onCommercial,
+          ),
+        if (onDevices case final onDevices?)
+          KezinSettingsRow(title: l10n.settingsDevices, onTap: onDevices),
+        if (onBlockedUsers case final onBlocked?)
+          KezinSettingsRow(title: l10n.settingsBlockedUsers, onTap: onBlocked),
+        KezinSettingsRow(
+          title: l10n.settingsDownloadData,
+          onTap: onDownloadData,
+        ),
+        if (onReportProblem case final onReport?)
+          KezinSettingsRow(title: l10n.settingsReportProblem, onTap: onReport),
+      ],
+    );
+  }
+}
+
+/// Signing out and deleting the account, apart from the rest.
+class _LeaveGroup extends StatelessWidget {
+  const _LeaveGroup({required this.onDeleteAccount, this.onSignOut});
+
+  final VoidCallback onDeleteAccount;
+  final VoidCallback? onSignOut;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KezinListGroup(
+      rounded: true,
+      children: [
+        if (onSignOut case final onSignOut?)
+          KezinListAction(title: l10n.settingsSignOut, onPressed: onSignOut),
+        KezinListAction(
+          title: l10n.settingsDeleteAccount,
+          tone: KezinActionTone.destructive,
+          onPressed: onDeleteAccount,
+        ),
+      ],
     );
   }
 }

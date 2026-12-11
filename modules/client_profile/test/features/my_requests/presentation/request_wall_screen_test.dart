@@ -58,7 +58,7 @@ void main() {
   });
 
   for (final (locale, title) in [
-    ('ru', 'Зарегистрируйтесь, чтобы открыть запрос'),
+    ('ru', 'Зарегистрируйтесь, чтобы открыть заявку'),
     ('kk', 'Сұранысты ашу үшін тіркеліңіз'),
   ]) {
     testWidgets('is translated in $locale', (tester) async {

@@ -30,7 +30,8 @@ void main() {
     '/home/profile': UserProfileRoute.name,
     '/home/profile/appearance': UserPreferencesAppearanceRoute.name,
     '/home/profile/locale': UserPreferencesLocaleRoute.name,
-    '/home/profile/devices': SessionsRoute.name,
+    '/devices': SessionsRoute.name,
+    '/commercial': CommercialRoute.name,
   };
 
   test('the phone verification sits on the root router', () {

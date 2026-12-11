@@ -11,6 +11,7 @@ class User extends Equatable {
     required this.status,
     required this.isVerified,
     required this.createdAt,
+    this.displayName,
     this.restriction,
   });
   final String id;
@@ -19,6 +20,9 @@ class User extends Equatable {
   final UserStatus status;
   final bool isVerified;
   final DateTime createdAt;
+
+  /// The name others see; null when the source does not carry it.
+  final String? displayName;
 
   /// Why the account is suspended or banned; null for any other status.
   final AccountRestriction? restriction;
@@ -31,6 +35,7 @@ class User extends Equatable {
     status: status,
     isVerified: isVerified,
     createdAt: createdAt,
+    displayName: displayName,
     restriction: restriction,
   );
 
@@ -42,6 +47,7 @@ class User extends Equatable {
     status,
     isVerified,
     createdAt,
+    displayName,
     restriction,
   ];
 }

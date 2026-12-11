@@ -379,8 +379,8 @@ void main() {
       await tapAndSettle(tester, buttonLabelled(l10n.eventLeaveConfirm).last);
       expect(buttonLabelled(l10n.eventActionJoin), findsOneWidget);
       expect(textOf(l10n.eventMembersTitle), findsNothing);
-      expect(buttonLabelled(l10n.eventPageChatEntry), findsNothing);
-      expect(buttonLabelled(l10n.eventCalendarAdd), findsNothing);
+      expect(rowLabelled(l10n.eventPageChatEntry), findsNothing);
+      expect(rowLabelled(l10n.eventCalendarAdd), findsNothing);
       expect(_event().relation, FakeEventRelation.none);
     });
 
@@ -710,7 +710,7 @@ void main() {
         viewer: _member,
         seed: (world) => world.seedEvent(relation: FakeEventRelation.going),
       );
-      await tapAndSettle(tester, buttonLabelled(l10n.eventCalendarAdd));
+      await tapAndSettle(tester, rowLabelled(l10n.eventCalendarAdd));
       final entry = sl<FakeDeviceCalendar>().entries.single;
       expect(entry.title, 'Sunday hike to Kok-Zhailau');
       expect(entry.startAt.toUtc(), _event().startAt.toUtc());
@@ -730,9 +730,9 @@ void main() {
         seed: (world) => world.seedEvent(relation: FakeEventRelation.going),
       );
       sl<FakeDeviceCalendar>().saves = false;
-      await tapAndSettle(tester, buttonLabelled(l10n.eventCalendarAdd));
+      await tapAndSettle(tester, rowLabelled(l10n.eventCalendarAdd));
       expect(textOf(l10n.eventCalendarNotAdded), findsOneWidget);
-      expect(buttonLabelled(l10n.eventCalendarAdd), findsOneWidget);
+      expect(rowLabelled(l10n.eventCalendarAdd), findsOneWidget);
       expect(textOf(l10n.eventActionGoing), findsOneWidget);
     });
   });
@@ -944,7 +944,7 @@ void main() {
         viewer: _member,
         seed: (world) => world.seedEvent(relation: FakeEventRelation.going),
       );
-      await tapAndSettle(tester, buttonLabelled(l10n.eventPageChatEntry));
+      await tapAndSettle(tester, rowLabelled(l10n.eventPageChatEntry));
       expect(shell.pushedPaths.single, ClientChatsPaths.chatOf('e-1'));
     });
   });

@@ -54,7 +54,12 @@ class AppVersionView extends StatelessWidget {
                 style: textStyle,
               ),
           ],
-          const SizedBox(height: KezinSpacing.spacing32),
+          // The page runs under the floating main navigation: the text stays
+          // above the bar.
+          SizedBox(
+            height:
+                KezinSpacing.spacing16 + MediaQuery.paddingOf(context).bottom,
+          ),
         ],
       ),
     );

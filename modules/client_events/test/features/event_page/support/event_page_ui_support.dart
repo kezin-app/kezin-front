@@ -27,6 +27,12 @@ Finder buttonLabelled(String label) => find.byWidgetPredicate(
   description: 'KezinButton "$label"',
 );
 
+/// The settings row titled [label] (chat, calendar and the author's actions).
+Finder rowLabelled(String label) => find.byWidgetPredicate(
+  (widget) => widget is KezinSettingsRow && widget.title == label,
+  description: 'KezinSettingsRow "$label"',
+);
+
 /// The icon button with the semantic label [label].
 Finder iconButtonLabelled(String label) => find.byWidgetPredicate(
   (widget) => widget is KezinIconButton && widget.semanticLabel == label,

@@ -9,6 +9,7 @@ class CurrentUserResponseModel {
     required this.status,
     required this.phoneVerified,
     required this.createdAt,
+    this.displayName,
   });
 
   /// Throws a [FormatException] when a required field is missing or wrong.
@@ -17,6 +18,7 @@ class CurrentUserResponseModel {
     final status = json['status'];
     final phoneVerified = json['phone_verified'];
     final createdAt = json['created_at'];
+    final displayName = json['display_name'];
     if (userId is! String ||
         status is! String ||
         phoneVerified is! bool ||
@@ -28,6 +30,7 @@ class CurrentUserResponseModel {
       status: status,
       phoneVerified: phoneVerified,
       createdAt: DateTime.parse(createdAt),
+      displayName: displayName is String ? displayName : null,
     );
   }
 
@@ -37,6 +40,7 @@ class CurrentUserResponseModel {
   final String status;
   final bool phoneVerified;
   final DateTime createdAt;
+  final String? displayName;
 
   /// The restriction details are not part of this response: the profile
   /// use case adds the held ones (Story 101.6, D2).
@@ -54,5 +58,6 @@ class CurrentUserResponseModel {
     },
     isVerified: phoneVerified,
     createdAt: createdAt,
+    displayName: displayName,
   );
 }

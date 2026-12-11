@@ -52,10 +52,6 @@ class JoinRequestsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing8,
           children: [
-            Text(
-              l10n.eventRequestsTitle,
-              style: context.kezinTextEmphasized.titleMedium,
-            ),
             switch (state.status) {
               ErrorStateStatus() => KezinCallout(
                 title: l10n.eventRequestsLoadError,

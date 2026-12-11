@@ -31,13 +31,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get profileEditLogout => 'Шығу';
 
   @override
-  String get profileEditLogoutDialogMessage =>
-      'Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.';
-
-  @override
-  String get profileEditLogoutDialogTitle => 'Шығу керек пе?';
-
-  @override
   String get profileEditTitle => 'Профильді өңдеу';
 
   @override

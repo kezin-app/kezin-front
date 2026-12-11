@@ -27,25 +27,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get profilePreferencesNotificationsAndSounds =>
-      'Хабарландырулар мен дыбыстар';
-
-  @override
-  String get profilePreferencesAppearance => 'Сыртқы көрініс';
-
-  @override
-  String get profilePreferencesLanguage => 'Тіл';
-
-  @override
-  String get profilePreferencesDevices => 'Құрылғылар';
-
-  @override
-  String get profileSupportFaq => 'Жиі қойылатын сұрақтар';
-
-  @override
-  String get profileSupportSupport => 'Қолдау';
-
-  @override
   String appVersionWithBuild(String version, String buildNumber) {
     return 'Нұсқа $version ($buildNumber)';
   }
@@ -92,4 +73,13 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Түсінікті';
+
+  @override
+  String get profileSettings => 'Баптаулар';
+
+  @override
+  String get commercialScreenTitle => 'Коммерциялық қызмет';
+
+  @override
+  String get commercialLoading => 'Жүктелуде';
 }

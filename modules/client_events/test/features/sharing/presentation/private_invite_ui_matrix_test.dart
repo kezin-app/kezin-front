@@ -49,7 +49,7 @@ void main() {
     expect(find.textContaining('Kok-Zhailau trail head'), findsNothing);
     expect(find.textContaining('Medeu parking'), findsNothing);
     expect(textOf(l10nOf(_en).eventMembersTitle), findsNothing);
-    expect(buttonLabelled(l10nOf(_en).eventPageChatEntry), findsNothing);
+    expect(rowLabelled(l10nOf(_en).eventPageChatEntry), findsNothing);
     expect(find.textContaining('Dana Seitkali'), findsNothing);
   }
 

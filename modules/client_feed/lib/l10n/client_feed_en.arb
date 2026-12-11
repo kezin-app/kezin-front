@@ -405,7 +405,7 @@
   "@feedFiltersReset": {
     "description": "Action of the filtered empty feed."
   },
-  "searchPlaceholder": "Search events",
+  "searchPlaceholder": "Find an event, place or activity",
   "@searchPlaceholder": {
     "description": "Placeholder of the search bar (BRQ-03 S4)."
   },
@@ -614,5 +614,17 @@
   "feedEndDescription": "Didn't find yours? Bring people together yourself: it takes a minute.",
   "@feedEndDescription": {
     "description": "Description of the block at the end of the feed (A11)."
+  },
+  "feedGreetingNamed": "{greeting}, {name}",
+  "@feedGreetingNamed": {
+    "description": "The greeting by the hour with the first name of the user.",
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

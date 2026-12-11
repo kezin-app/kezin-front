@@ -16,7 +16,7 @@ class ClientNotificationsLocalizationsKk
   String get notificationsTitle => 'Хабарландырулар';
 
   @override
-  String get notificationsMarkAllRead => 'Барлығын оқылды деп белгілеу';
+  String get notificationsMarkAllRead => 'Барлығын оқу';
 
   @override
   String get notificationsToday => 'Бүгін';

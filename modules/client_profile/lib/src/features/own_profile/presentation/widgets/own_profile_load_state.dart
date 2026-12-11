@@ -13,6 +13,7 @@ class OwnProfileLoadState extends StatelessWidget {
     required this.onRetry,
     this.failure,
     this.retrying = false,
+    this.loading = const OwnProfileSkeleton(),
     super.key,
   });
 
@@ -20,12 +21,15 @@ class OwnProfileLoadState extends StatelessWidget {
   final bool retrying;
   final VoidCallback onRetry;
 
+  /// Stands in for the content on the first load.
+  final Widget loading;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return const OwnProfileSkeleton();
+      return loading;
     }
     final offline = failure is NoConnectionFailure;
     return KezinAnswerPage(

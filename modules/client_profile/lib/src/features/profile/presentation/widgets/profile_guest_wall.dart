@@ -1,4 +1,5 @@
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -15,9 +16,9 @@ class ProfileGuestWall extends StatelessWidget {
       title: l10n.profileWallTitle,
       description: l10n.profileWallDescription,
       benefits: [
-        l10n.profileWallBenefitProfile,
-        l10n.profileWallBenefitEvents,
-        l10n.profileWallBenefitSettings,
+        (icon: KezinIcons.person, label: l10n.profileWallBenefitProfile),
+        (icon: KezinIcons.add, label: l10n.profileWallBenefitEvents),
+        (icon: KezinIcons.settings, label: l10n.profileWallBenefitSettings),
       ],
       destination: const PendingDestination.tab(ClientMainTab.profile),
     );

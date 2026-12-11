@@ -11,7 +11,7 @@
   "languageEnglish": "English",
   "languageEnglishNative": "English",
   "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ",
+  "languageKazakhNative": "Қазақша",
   "languageSystemDefault": "System default",
   "@languageSystemDefault": {
     "description": "Interface language option that follows the device language; Russian when it is not supported (BRQ-02 R11)."
@@ -71,31 +71,63 @@
     "description": "Retry action of the Settings load state."
   },
   "settingsLoadingDescription": "Just a moment.",
-  "@settingsLoadingDescription": {"description": "Description while the settings load."},
+  "@settingsLoadingDescription": {
+    "description": "Description while the settings load."
+  },
   "settingsConsentPersonalDataLabel": "Personal data processing",
-  "@settingsConsentPersonalDataLabel": {"description": "Consent C1 checkbox label (given at registration)."},
+  "@settingsConsentPersonalDataLabel": {
+    "description": "Consent C1 checkbox label (given at registration)."
+  },
   "settingsConsentPersonalDataDescription": "Needed to have an account. Withdrawing it deletes your account.",
-  "@settingsConsentPersonalDataDescription": {"description": "Consent C1 checkbox description (BRQ-02 A7)."},
+  "@settingsConsentPersonalDataDescription": {
+    "description": "Consent C1 checkbox description (BRQ-02 A7)."
+  },
   "settingsWithdrawTitle": "Withdraw this consent?",
-  "@settingsWithdrawTitle": {"description": "Title of the Dialog shown when C1 is unticked."},
+  "@settingsWithdrawTitle": {
+    "description": "Title of the Dialog shown when C1 is unticked."
+  },
   "settingsWithdrawMessage": "Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.",
-  "@settingsWithdrawMessage": {"description": "Message of the Dialog shown when C1 is unticked."},
+  "@settingsWithdrawMessage": {
+    "description": "Message of the Dialog shown when C1 is unticked."
+  },
   "settingsWithdrawContinue": "Continue",
-  "@settingsWithdrawContinue": {"description": "Continues into the account deletion flow."},
+  "@settingsWithdrawContinue": {
+    "description": "Continues into the account deletion flow."
+  },
   "settingsDeleteAccount": "Delete account",
-  "@settingsDeleteAccount": {"description": "Destructive row that opens the account deletion flow."},
+  "@settingsDeleteAccount": {
+    "description": "Destructive row that opens the account deletion flow."
+  },
   "dismiss": "Cancel",
-  "@dismiss": {"description": "Closes a Dialog without doing anything."},
+  "@dismiss": {
+    "description": "Closes a Dialog without doing anything."
+  },
   "settingsDownloadData": "Download my data",
-  "@settingsDownloadData": {"description": "Row that opens the data export (BRQ-02 S6)."},
+  "@settingsDownloadData": {
+    "description": "Row that opens the data export (BRQ-02 S6)."
+  },
   "settingsReportProblem": "Report a problem",
   "settingsBlockedUsers": "Blocked users",
   "settingsGuestTitle": "Sign in to open settings",
-  "@settingsGuestTitle": {"description": "Title of Settings for a guest (BRQ-14: a guest does not open settings)."},
+  "@settingsGuestTitle": {
+    "description": "Title of Settings for a guest (BRQ-14: a guest does not open settings)."
+  },
   "settingsGuestDescription": "Settings belong to your account.",
-  "@settingsGuestDescription": {"description": "Description of Settings for a guest."},
+  "@settingsGuestDescription": {
+    "description": "Description of Settings for a guest."
+  },
   "settingsGuestAction": "Sign in",
-  "@settingsGuestAction": {"description": "Action of Settings for a guest: opens sign-in."},
+  "@settingsGuestAction": {
+    "description": "Action of Settings for a guest: opens sign-in."
+  },
   "settingsConsentMarketingReset": "The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.",
-  "@settingsConsentMarketingReset": {"description": "Explanation under the marketing checkbox when the consent was reset because its text changed (BRQ-10 A8)."}
+  "@settingsConsentMarketingReset": {
+    "description": "Explanation under the marketing checkbox when the consent was reset because its text changed (BRQ-10 A8)."
+  },
+  "settingsSignOut": "Log out",
+  "settingsSignOutDialogTitle": "Log out?",
+  "settingsSignOutDialogMessage": "You will need to sign in again to access your account.",
+  "settingsCommercial": "Commercial activity",
+  "settingsCommercialDescription": "If you charge for your events",
+  "settingsDevices": "Devices"
 }

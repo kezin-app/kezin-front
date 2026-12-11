@@ -5,12 +5,6 @@
   "mainNavigationCreate": "Create",
   "mainNavigationNotifications": "Notifications",
   "mainNavigationProfile": "Profile",
-  "profilePreferencesNotificationsAndSounds": "Notifications and sounds",
-  "profilePreferencesAppearance": "Appearance",
-  "profilePreferencesLanguage": "Language",
-  "profilePreferencesDevices": "Devices",
-  "profileSupportFaq": "FAQ",
-  "profileSupportSupport": "Support",
   "appVersionWithBuild": "Version {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
@@ -54,5 +48,8 @@
   "sessionExpiredNotNow": "Not now",
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
-  "sessionRevokedOk": "OK"
+  "sessionRevokedOk": "OK",
+  "profileSettings": "Settings",
+  "commercialScreenTitle": "Commercial activity",
+  "commercialLoading": "Loading"
 }

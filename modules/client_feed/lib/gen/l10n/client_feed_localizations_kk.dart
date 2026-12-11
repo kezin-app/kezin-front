@@ -321,7 +321,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get feedFiltersReset => 'Сүзгілерді қалпына келтіру';
 
   @override
-  String get searchPlaceholder => 'Кездесулерді іздеу';
+  String get searchPlaceholder => 'Кездесу, орын немесе іс табу';
 
   @override
   String get searchCancel => 'Бас тарту';
@@ -486,4 +486,9 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   @override
   String get feedEndDescription =>
       'Өзіңізге керегін таппадыңыз ба? Адамдарды өзіңіз жинаңыз — бір минут жеткілікті.';
+
+  @override
+  String feedGreetingNamed(String greeting, String name) {
+    return '$greeting, $name';
+  }
 }

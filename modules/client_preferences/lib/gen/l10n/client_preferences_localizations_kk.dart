@@ -45,7 +45,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
   String get languageRussianNative => 'Русский';
 
   @override
-  String get languageKazakhNative => 'Қазақ';
+  String get languageKazakhNative => 'Қазақша';
 
   @override
   String get languageSystemDefault => 'Жүйедегідей';
@@ -137,4 +137,23 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
   @override
   String get settingsConsentMarketingReset =>
       'Бұл келісімнің мәтіні өзгерді, сондықтан ол өшірілді. Жаңа мәтінмен келіссеңіз, оны қайта белгілеңіз.';
+
+  @override
+  String get settingsSignOut => 'Шығу';
+
+  @override
+  String get settingsSignOutDialogTitle => 'Шығу керек пе?';
+
+  @override
+  String get settingsSignOutDialogMessage =>
+      'Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.';
+
+  @override
+  String get settingsCommercial => 'Коммерциялық қызмет';
+
+  @override
+  String get settingsCommercialDescription => 'Кездесулерді ақылы өткізсеңіз';
+
+  @override
+  String get settingsDevices => 'Құрылғылар';
 }

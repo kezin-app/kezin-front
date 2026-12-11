@@ -21,6 +21,7 @@ class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
   const OwnProfileView({
     this.onSettings,
     this.onEdit,
+    this.requestsRow,
     this.photos,
     super.key,
   });
@@ -30,6 +31,9 @@ class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
 
   /// The Edit action next to the avatar.
   final VoidCallback? onEdit;
+
+  /// The "My requests" row under the reliability.
+  final Widget? requestsRow;
 
   /// The photo actions (Story 102.4); see [OwnProfilePhotos].
   final OwnProfilePhotos? photos;
@@ -65,6 +69,7 @@ class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
             profile: profile,
             onSettings: onSettings,
             onEdit: onEdit,
+            requestsRow: requestsRow,
             photos: photos,
             refreshing: state.status.isLoading,
           );

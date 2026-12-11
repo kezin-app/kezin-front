@@ -11,10 +11,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// (null leaves the cards static), [onOpenAllPlaces] the whole catalog
 /// (null hides "All").
 class FeedDiscovery extends StatelessWidget {
-  const FeedDiscovery({this.onOpenPlace, this.onOpenAllPlaces, super.key});
+  const FeedDiscovery({
+    this.onOpenPlace,
+    this.onOpenAllPlaces,
+    this.showNearYou = true,
+    super.key,
+  });
 
   final ValueChanged<String>? onOpenPlace;
   final VoidCallback? onOpenAllPlaces;
+
+  /// False in a city without events: there is nothing near to rank.
+  final bool showNearYou;
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +37,11 @@ class FeedDiscovery extends StatelessWidget {
             onOpenPlace: onOpenPlace,
             onOpenAll: onOpenAllPlaces,
           ),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
-          child: FeedNearYouSection(),
-        ),
+        if (showNearYou)
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
+            child: FeedNearYouSection(),
+          ),
       ],
     );
   }

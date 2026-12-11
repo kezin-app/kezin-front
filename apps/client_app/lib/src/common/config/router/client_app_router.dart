@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
+import 'package:client_app/src/common/presentation/screens/commercial_screen.dart';
 import 'package:client_app/src/common/presentation/screens/feed_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.dart';
@@ -17,6 +18,7 @@ import 'package:client_notifications/client_notifications.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
+import 'package:shared/shared.dart';
 
 part 'client_app_router.gr.dart';
 
@@ -43,6 +45,9 @@ class ClientAppRouter extends RootStackRouter {
     // deletion notice for a guest only.
     ...clientFeedRoutes,
     ...clientProfilePublicRoutes,
+    // Commercial activity joins the own profile with its switch, so the app
+    // composes it (BRQ-02 S7).
+    AutoRoute(page: CommercialRoute.page, path: ClientProfilePaths.commercial),
     // Over the whole app, opened by path (`ClientEventsPaths`, Story 103.2,
     // D5): guests and users open the same event page.
     ...clientChatsRoutes,
@@ -102,7 +107,6 @@ class ClientAppRouter extends RootStackRouter {
                 ),
                 AutoRoute(page: ProfileEditorRoute.page, path: 'editor'),
                 ...clientPreferencesRoutes,
-                AutoRoute(page: SessionsRoute.page, path: 'devices'),
               ],
             ),
           ],

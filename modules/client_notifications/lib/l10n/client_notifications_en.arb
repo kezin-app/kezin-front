@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "notificationsTitle": "Notifications",
-  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsMarkAllRead": "Read all",
   "notificationsToday": "Today",
   "notificationsEarlier": "Earlier",
   "notificationsEmptyTitle": "Nothing new yet",

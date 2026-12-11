@@ -11,7 +11,7 @@
   "languageEnglish": "Ағылшынша",
   "languageEnglishNative": "English",
   "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ",
+  "languageKazakhNative": "Қазақша",
   "languageSystemDefault": "Жүйедегідей",
   "settingsTitle": "Баптаулар",
   "settingsFeedTitle": "Жекелендірілмеген лента",
@@ -39,5 +39,11 @@
   "settingsGuestTitle": "Баптауларды ашу үшін кіріңіз",
   "settingsGuestDescription": "Баптаулар аккаунтыңызға қатысты.",
   "settingsGuestAction": "Кіру",
-  "settingsConsentMarketingReset": "Бұл келісімнің мәтіні өзгерді, сондықтан ол өшірілді. Жаңа мәтінмен келіссеңіз, оны қайта белгілеңіз."
+  "settingsConsentMarketingReset": "Бұл келісімнің мәтіні өзгерді, сондықтан ол өшірілді. Жаңа мәтінмен келіссеңіз, оны қайта белгілеңіз.",
+  "settingsSignOut": "Шығу",
+  "settingsSignOutDialogTitle": "Шығу керек пе?",
+  "settingsSignOutDialogMessage": "Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.",
+  "settingsCommercial": "Коммерциялық қызмет",
+  "settingsCommercialDescription": "Кездесулерді ақылы өткізсеңіз",
+  "settingsDevices": "Құрылғылар"
 }

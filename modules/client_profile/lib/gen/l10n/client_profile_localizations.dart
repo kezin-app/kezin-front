@@ -140,18 +140,6 @@ abstract class ClientProfileLocalizations {
   /// **'Log out'**
   String get profileEditLogout;
 
-  /// No description provided for @profileEditLogoutDialogMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You will need to sign in again to access your account.'**
-  String get profileEditLogoutDialogMessage;
-
-  /// No description provided for @profileEditLogoutDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Log out?'**
-  String get profileEditLogoutDialogTitle;
-
   /// No description provided for @profileEditTitle.
   ///
   /// In en, this message translates to:

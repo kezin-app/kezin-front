@@ -1,6 +1,7 @@
 import 'package:design_system/src/common/actions/internal/kezin_action_style.dart';
 import 'package:design_system/src/common/selection/internal/kezin_chip_frame.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,9 +9,9 @@ import 'package:material_ui/material_ui.dart';
 /// feed. No icon.
 ///
 /// Selected is `On Surface` with a `Surface Container Lowest` label;
-/// unselected is `Surface Container Low` with an `On Surface Variant`
-/// label. A tap, Space or Enter calls [onSelected] with the opposite of
-/// [selected].
+/// unselected is outlined (`Outline`, `Outline Variant` while disabled)
+/// with an `On Surface Variant` label. A tap, Space or Enter calls
+/// [onSelected] with the opposite of [selected].
 ///
 /// Exception to "never by color alone": Figma `Shared/Chip/Filter` has no
 /// icon, so the selection is shown by the fill swap only. The selected and
@@ -54,7 +55,12 @@ class KezinFilterChip extends StatelessWidget {
       );
     } else {
       style = KezinActionStyle(
-        background: scheme.surfaceContainerLow,
+        border: BorderSide(
+          color: enabled ? scheme.outline : scheme.outlineVariant,
+          // The token decides the width, not Flutter's default.
+          // ignore: avoid_redundant_argument_values
+          width: KezinSize.strokeDefault,
+        ),
         content: enabled ? scheme.onSurfaceVariant : disabledContent,
         stateLayer: scheme.onSurfaceVariant,
         focusRing: scheme.primary,

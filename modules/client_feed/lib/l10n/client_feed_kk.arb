@@ -89,7 +89,7 @@
   "feedFilteredEmptyTitle": "Сүзгілеріңізге сай кездесу жоқ",
   "feedFilteredEmptyDescription": "Сүзгілерді өзгертіңіз немесе қалпына келтіріңіз.",
   "feedFiltersReset": "Сүзгілерді қалпына келтіру",
-  "searchPlaceholder": "Кездесулерді іздеу",
+  "searchPlaceholder": "Кездесу, орын немесе іс табу",
   "searchCancel": "Бас тарту",
   "searchRecentTitle": "Соңғы сұраныстар",
   "searchClearHistory": "Тарихты тазалау",
@@ -138,5 +138,17 @@
   "feedModeBannerTitle": "Уақыт бойынша лента",
   "feedModeBannerMessage": "Қызығушылықтар мен әрекеттерді ескермей — тек қала мен аудан.",
   "feedModeBannerAction": "Менің лентамды қайтару",
-  "feedEndDescription": "Өзіңізге керегін таппадыңыз ба? Адамдарды өзіңіз жинаңыз — бір минут жеткілікті."
+  "feedEndDescription": "Өзіңізге керегін таппадыңыз ба? Адамдарды өзіңіз жинаңыз — бір минут жеткілікті.",
+  "feedGreetingNamed": "{greeting}, {name}",
+  "@feedGreetingNamed": {
+    "description": "The greeting by the hour with the first name of the user.",
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

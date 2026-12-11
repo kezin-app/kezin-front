@@ -14,16 +14,43 @@ import 'package:shared/shared.dart';
 
 import 'organizer_test_support.dart';
 
-Finder _row(String name) => find.widgetWithText(KezinParticipantRow, name);
+// The three lists are tabs, all kept alive: the finders see every tab, and
+// [_tap] opens the tab of its target first, like the organizer does.
+Finder _text(String text) => find.text(text, skipOffstage: false);
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _rows() => find.byType(KezinParticipantRow, skipOffstage: false);
+
+Finder _row(String name) => find.widgetWithText(
+  KezinParticipantRow,
+  name,
+  skipOffstage: false,
+);
+
+Finder _button(String label) =>
+    find.widgetWithText(KezinButton, label, skipOffstage: false);
 
 Finder _moreOf(String name) => find.descendant(
   of: _row(name),
-  matching: find.byType(KezinIconButton),
+  matching: find.byType(KezinIconButton, skipOffstage: false),
+  skipOffstage: false,
 );
 
+Finder _tab(int index) => find
+    .descendant(of: find.byType(KezinTabs), matching: find.byType(Text))
+    .at(index);
+
+int _selectedTab(WidgetTester tester) =>
+    tester.widget<KezinTabs>(find.byType(KezinTabs)).selectedIndex;
+
+/// Whether [finder] sits on the tab that is open (or above the tabs).
+bool _isOnOpenTab(WidgetTester tester, Finder finder) =>
+    Visibility.of(tester.element(finder));
+
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  for (var tab = 0; tab < 3 && !_isOnOpenTab(tester, finder); tab++) {
+    await tester.tap(_tab(tab));
+    await settleClient(tester);
+  }
   await tester.ensureVisible(finder);
   await tester.tap(finder);
   await settleClient(tester);
@@ -74,13 +101,13 @@ List<ShownWhen<ClientViewer>> _viewerMatrix(ClientEventsLocalizations l10n) => [
     'the requests load error',
     brq: "BRQ-04 4.2 (organizer view is the organizer's)",
     when: {otherUser, ClientViewer.guest},
-    finder: () => find.text(l10n.eventRequestsLoadError),
+    finder: () => _text(l10n.eventRequestsLoadError),
   ),
   ShownWhen(
     'the roster load error',
     brq: "BRQ-04 4.2 (organizer view is the organizer's)",
     when: {otherUser, ClientViewer.guest},
-    finder: () => find.text(l10n.eventRosterLoadError),
+    finder: () => _text(l10n.eventRosterLoadError),
   ),
 ];
 
@@ -156,19 +183,19 @@ List<ShownWhen<_Status>> _statusMatrix(ClientEventsLocalizations l10n) => [
       _Status.underReview,
       _Status.returnedToDraft,
     },
-    finder: () => find.text(l10n.eventRequestsEmpty),
+    finder: () => _text(l10n.eventRequestsEmpty),
   ),
   ShownWhen(
     'the nobody-joined text',
     brq: 'BRQ-04 S4, A11 (an unpublished event has no participants)',
     when: {_Status.underReview, _Status.returnedToDraft},
-    finder: () => find.text(l10n.eventRosterEmpty),
+    finder: () => _text(l10n.eventRosterEmpty),
   ),
   ShownWhen(
     'the empty waitlist text',
     brq: 'BRQ-04 S4, A11 (an unpublished event has no waitlist)',
     when: {_Status.underReview, _Status.returnedToDraft},
-    finder: () => find.text(l10n.eventWaitlistEmpty),
+    finder: () => _text(l10n.eventWaitlistEmpty),
   ),
 ];
 
@@ -189,7 +216,7 @@ void main() {
           expectShownWhen(_viewerMatrix(l10n), viewer);
           if (viewer != organizer) {
             expect(
-              find.byType(KezinParticipantRow),
+              _rows(),
               findsNothing,
               reason: '$viewer must never see a person of the event',
             );
@@ -239,7 +266,7 @@ void main() {
           seed: (events) => _seedStatus(events, status),
         );
         final l10n = await l10nOf(const Locale('en'));
-        expect(find.text(l10n.eventRosterCounts(1, 1)), findsOneWidget);
+        expect(_text(l10n.eventRosterCounts(1, 1)), findsOneWidget);
         expect(_row(confirmedName), findsOneWidget);
         expect(_row(unconfirmedName), findsOneWidget);
         expect(_row(waitlistedName), findsOneWidget);
@@ -319,9 +346,9 @@ void main() {
       );
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _button(l10n.eventReleaseAction));
-      expect(find.text(l10n.eventReleaseTitle), findsOneWidget);
+      expect(_text(l10n.eventReleaseTitle), findsOneWidget);
       await _tap(tester, _button(l10n.eventReleaseCancel));
-      expect(find.text(l10n.eventReleaseTitle), findsNothing);
+      expect(_text(l10n.eventReleaseTitle), findsNothing);
       expect(
         FakeCallControl.instance.calls(
           FakeEventRosterRemoteDataSource.releaseOp,
@@ -351,7 +378,7 @@ void main() {
         await _tap(tester, _button(l10n.eventReleaseAction));
         await _tap(tester, _button(l10n.eventReleaseConfirm));
         await settleClient(tester);
-        expect(find.text(l10n.eventReleaseDone(1)), findsOneWidget);
+        expect(_text(l10n.eventReleaseDone(1)), findsOneWidget);
         // The server moved the unconfirmed person to the waitlist (BRQ-05 R8):
         // the screen shows the current people, not the ones it read before.
         expect(_row(unconfirmedName), findsOneWidget);
@@ -380,7 +407,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _button(l10n.eventReleaseAction));
       await _tap(tester, _button(l10n.eventReleaseConfirm));
-      expect(find.text(l10n.eventReleaseNotYet), findsOneWidget);
+      expect(_text(l10n.eventReleaseNotYet), findsOneWidget);
     });
   });
 
@@ -396,14 +423,14 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _button(l10n.eventRequestsApprove));
       expect(
-        find.text(l10n.eventRequestsApproved(requesterName)),
+        _text(l10n.eventRequestsApproved(requesterName)),
         findsOneWidget,
       );
       expect(_button(l10n.eventRequestsApprove), findsNothing);
-      expect(find.text(l10n.eventRequestsEmpty), findsOneWidget);
+      expect(_text(l10n.eventRequestsEmpty), findsOneWidget);
       // They joined: the roster of the same screen counts them (S4 step 2).
       expect(_row(requesterName), findsOneWidget);
-      expect(find.text(l10n.eventRosterCounts(1, 2)), findsOneWidget);
+      expect(_text(l10n.eventRosterCounts(1, 2)), findsOneWidget);
     });
 
     testWidgets('approve on a full event: the person goes to the top of the '
@@ -418,7 +445,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _button(l10n.eventRequestsApprove));
       expect(
-        find.text(l10n.eventRequestsApprovedWaitlist(requesterName)),
+        _text(l10n.eventRequestsApprovedWaitlist(requesterName)),
         findsOneWidget,
       );
       expect(_row(requesterName), findsOneWidget);
@@ -427,6 +454,7 @@ void main() {
           (w) =>
               w is KezinParticipantRow &&
               w.role == KezinParticipantRole.waitlisted,
+          skipOffstage: false,
         ),
       );
       expect(waitlist.first.name, requesterName);
@@ -443,11 +471,11 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _button(l10n.eventRequestsDecline));
       expect(
-        find.text(l10n.eventRequestsDeclined(requesterName)),
+        _text(l10n.eventRequestsDeclined(requesterName)),
         findsOneWidget,
       );
       expect(_row(requesterName), findsNothing);
-      expect(find.text(l10n.eventRosterCounts(1, 1)), findsOneWidget);
+      expect(_text(l10n.eventRosterCounts(1, 1)), findsOneWidget);
     });
 
     testWidgets('a request decided meanwhile reloads the list', (tester) async {
@@ -463,7 +491,7 @@ void main() {
       event.requests.clear();
       await _tap(tester, _button(l10n.eventRequestsApprove));
       expect(_row(requesterName), findsNothing);
-      expect(find.text(l10n.eventRequestsEmpty), findsOneWidget);
+      expect(_text(l10n.eventRequestsEmpty), findsOneWidget);
     });
 
     testWidgets('an event that started meanwhile says requests can no longer '
@@ -479,7 +507,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       event.startAt = alreadyStarted();
       await _tap(tester, _button(l10n.eventRequestsApprove));
-      expect(find.text(l10n.eventRequestsClosed), findsOneWidget);
+      expect(_text(l10n.eventRequestsClosed), findsOneWidget);
     });
 
     testWidgets('while one decision runs, its row sends no second request', (
@@ -528,7 +556,7 @@ void main() {
       await _tap(tester, _button(l10n.eventRequestsApprove));
       expect(_row(requesterName), findsOneWidget);
       expect(
-        find.text(l10n.eventRequestsApproved(requesterName)),
+        _text(l10n.eventRequestsApproved(requesterName)),
         findsNothing,
       );
     });
@@ -578,7 +606,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _moreOf(waitlistedName));
       expect(
-        find.text(l10n.eventWaitlistPromoteTitle(waitlistedName)),
+        _text(l10n.eventWaitlistPromoteTitle(waitlistedName)),
         findsOneWidget,
       );
       await _tap(tester, _button(l10n.eventReleaseCancel));
@@ -605,11 +633,11 @@ void main() {
       await _tap(tester, _moreOf(waitlistedName));
       await _tap(tester, _button(l10n.eventWaitlistPromote));
       expect(
-        find.text(l10n.eventWaitlistPromoted(waitlistedName)),
+        _text(l10n.eventWaitlistPromoted(waitlistedName)),
         findsOneWidget,
       );
-      expect(find.text(l10n.eventWaitlistEmpty), findsOneWidget);
-      expect(find.text(l10n.eventRosterCounts(1, 2)), findsOneWidget);
+      expect(_text(l10n.eventWaitlistEmpty), findsOneWidget);
+      expect(_text(l10n.eventRosterCounts(1, 2)), findsOneWidget);
     });
 
     testWidgets('promotion with no free seat says so', (tester) async {
@@ -623,7 +651,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await _tap(tester, _moreOf(waitlistedName));
       await _tap(tester, _button(l10n.eventWaitlistPromote));
-      expect(find.text(l10n.eventWaitlistFull), findsOneWidget);
+      expect(_text(l10n.eventWaitlistFull), findsOneWidget);
       expect(_row(waitlistedName), findsOneWidget);
     });
 
@@ -642,7 +670,7 @@ void main() {
       event.startAt = alreadyStarted();
       await _tap(tester, _moreOf(waitlistedName));
       await _tap(tester, _button(l10n.eventWaitlistPromote));
-      expect(find.text(l10n.eventWaitlistClosed), findsOneWidget);
+      expect(_text(l10n.eventWaitlistClosed), findsOneWidget);
     });
 
     for (final failure in [false, true]) {
@@ -754,14 +782,14 @@ void main() {
       unawaited(shell.root.push(EventOrganizerRoute(eventId: 'e-1')));
       await settleClient(tester);
       final l10n = await l10nOf(const Locale('en'));
-      expect(find.text(l10n.eventRequestsLoadError), findsOneWidget);
-      expect(find.text(l10n.eventRosterLoadError), findsNWidgets(2));
-      expect(find.byType(KezinParticipantRow), findsNothing);
+      expect(_text(l10n.eventRequestsLoadError), findsOneWidget);
+      expect(_text(l10n.eventRosterLoadError), findsNWidgets(2));
+      expect(_rows(), findsNothing);
       // Retrying the requests brings back only the requests.
       await _tap(tester, _button(l10n.eventRequestsRetry).first);
       expect(_row(requesterName), findsOneWidget);
-      expect(find.text(l10n.eventRequestsLoadError), findsNothing);
-      expect(find.text(l10n.eventRosterLoadError), findsNWidgets(2));
+      expect(_text(l10n.eventRequestsLoadError), findsNothing);
+      expect(_text(l10n.eventRosterLoadError), findsNWidgets(2));
     });
 
     testWidgets('the first load shows a skeleton while the lists are read', (
@@ -778,7 +806,7 @@ void main() {
       );
       unawaited(shell.root.push(EventOrganizerRoute(eventId: 'e-1')));
       await settleClient(tester);
-      expect(find.byType(KezinSkeleton), findsWidgets);
+      expect(find.byType(KezinSkeleton, skipOffstage: false), findsWidgets);
       FakeCallControl.instance.release(FakeJoinRequestRemoteDataSource.listOp);
       await settleClient(tester);
       expect(_row(requesterName), findsOneWidget);
@@ -793,9 +821,55 @@ void main() {
         seed: (events) => events.seed(startAt: beforeReleaseWindow()),
       );
       final l10n = await l10nOf(const Locale('en'));
-      expect(find.text(l10n.eventRequestsEmpty), findsOneWidget);
-      expect(find.text(l10n.eventRosterEmpty), findsOneWidget);
-      expect(find.text(l10n.eventWaitlistEmpty), findsOneWidget);
+      expect(_text(l10n.eventRequestsEmpty), findsOneWidget);
+      expect(_text(l10n.eventRosterEmpty), findsOneWidget);
+      expect(_text(l10n.eventWaitlistEmpty), findsOneWidget);
+    });
+  });
+
+  group('the tabs', () {
+    testWidgets('open on the requests while some wait, with the counts', (
+      tester,
+    ) async {
+      await pumpOrganizerScreen(
+        tester,
+        viewer: organizer,
+        seed: (events) =>
+            seedPeople(events.seed(startAt: beforeReleaseWindow())),
+      );
+      final l10n = await l10nOf(const Locale('en'));
+      expect(_selectedTab(tester), 0);
+      expect(find.text('${l10n.eventRequestsTab} 1'), findsOneWidget);
+      expect(find.text('${l10n.eventRosterTab} 2'), findsOneWidget);
+      expect(find.text('${l10n.eventWaitlistTab} 1'), findsOneWidget);
+    });
+
+    testWidgets('open on the participants when no request waits', (
+      tester,
+    ) async {
+      await pumpOrganizerScreen(
+        tester,
+        viewer: organizer,
+        seed: (events) => seedPeople(
+          events.seed(startAt: beforeReleaseWindow()),
+          requests: false,
+        ),
+      );
+      final l10n = await l10nOf(const Locale('en'));
+      expect(_selectedTab(tester), 1);
+      expect(find.text(l10n.eventRequestsTab), findsOneWidget);
+    });
+
+    testWidgets('deciding the last request keeps its tab open', (tester) async {
+      await pumpOrganizerScreen(
+        tester,
+        viewer: organizer,
+        seed: (events) =>
+            seedPeople(events.seed(startAt: beforeReleaseWindow())),
+      );
+      final l10n = await l10nOf(const Locale('en'));
+      await _tap(tester, _button(l10n.eventRequestsApprove));
+      expect(_selectedTab(tester), 0);
     });
   });
 
@@ -838,7 +912,7 @@ void main() {
         shell.root.push(EventOrganizerRoute(eventId: 'e-1', startAt: start)),
       );
       await settleClient(tester);
-      expect(find.byType(KezinParticipantRow), findsWidgets);
+      expect(_rows(), findsWidgets);
     });
   });
 }

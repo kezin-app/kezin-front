@@ -214,6 +214,8 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     ClientProfilePaths.myRequests,
     ClientProfilePaths.dataExport,
     ClientProfilePaths.deleteAccount,
+    ClientProfilePaths.devices,
+    ClientProfilePaths.commercial,
     ClientSafetyPaths.blockedUsers,
     ClientNotificationsPaths.settings,
   };

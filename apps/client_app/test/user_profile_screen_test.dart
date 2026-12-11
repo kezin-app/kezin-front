@@ -20,21 +20,11 @@ class _MockOwnProfileBloc extends Mock implements OwnProfileBloc {}
 
 class _MockProfilePhotosBloc extends Mock implements ProfilePhotosBloc {}
 
-class _MockCommercialBloc extends Mock implements CommercialBloc {}
-
 class _MockSummaryBloc extends Mock implements RequestsSummaryBloc {}
 
 _MockSummaryBloc _summaryBloc() {
   final bloc = _MockSummaryBloc();
   when(() => bloc.state).thenReturn(const RequestsSummaryState());
-  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
-  when(bloc.close).thenAnswer((_) async {});
-  return bloc;
-}
-
-_MockCommercialBloc _commercialBloc() {
-  final bloc = _MockCommercialBloc();
-  when(() => bloc.state).thenReturn(const CommercialState());
   when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
   when(bloc.close).thenAnswer((_) async {});
   return bloc;
@@ -143,7 +133,6 @@ void main() {
               BlocProvider<UserProfileBloc>.value(value: bloc),
               BlocProvider<OwnProfileBloc>.value(value: ownProfile),
               BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
-              BlocProvider<CommercialBloc>.value(value: _commercialBloc()),
               BlocProvider<RequestsSummaryBloc>.value(value: _summaryBloc()),
             ],
             child: const UserProfileScreen(),
@@ -190,7 +179,6 @@ void main() {
           BlocProvider<UserProfileBloc>.value(value: _userProfileBloc()),
           BlocProvider<OwnProfileBloc>.value(value: own),
           BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
-          BlocProvider<CommercialBloc>.value(value: _commercialBloc()),
           BlocProvider<RequestsSummaryBloc>.value(value: _summaryBloc()),
           BlocProvider<CoreNavigationBloc>.value(value: navigation),
         ],
@@ -220,7 +208,6 @@ void main() {
         () => OwnProfileBloc(useCase, OwnProfileChanges()),
       );
       GetIt.instance.registerFactory<ProfilePhotosBloc>(_photosBloc);
-      GetIt.instance.registerFactory<CommercialBloc>(_commercialBloc);
       GetIt.instance.registerFactory<RequestsSummaryBloc>(_summaryBloc);
       addTearDown(GetIt.instance.reset);
 

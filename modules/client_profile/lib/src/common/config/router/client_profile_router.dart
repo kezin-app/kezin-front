@@ -49,6 +49,10 @@ final List<AutoRoute> clientProfilePublicRoutes = [
     page: DeleteAccountRoute.page,
     path: ClientProfilePaths.deleteAccount,
   ),
+  AutoRoute(
+    page: SessionsRoute.page,
+    path: ClientProfilePaths.devices,
+  ),
   // The registration walls a guest meets instead of a profile or a request
   // (BRQ-01 S11).
   AutoRoute(

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -21,9 +22,15 @@ class RequestWallScreen extends StatelessWidget {
       title: l10n.requestWallTitle,
       description: l10n.requestWallDescription,
       benefits: [
-        l10n.otherProfileWallBenefitProfiles,
-        l10n.otherProfileWallBenefitJoin,
-        l10n.otherProfileWallBenefitChats,
+        (icon: KezinIcons.person, label: l10n.otherProfileWallBenefitProfiles),
+        (
+          icon: KezinIcons.plansOutline,
+          label: l10n.otherProfileWallBenefitJoin,
+        ),
+        (
+          icon: KezinIcons.chatsOutline,
+          label: l10n.otherProfileWallBenefitChats,
+        ),
       ],
       destination: PendingDestination.request(requestId),
     );

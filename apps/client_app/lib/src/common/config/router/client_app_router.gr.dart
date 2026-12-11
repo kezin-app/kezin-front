@@ -11,6 +11,22 @@
 part of 'client_app_router.dart';
 
 /// generated route for
+/// [CommercialScreen]
+class CommercialRoute extends PageRouteInfo<void> {
+  const CommercialRoute({List<PageRouteInfo>? children})
+    : super(CommercialRoute.name, initialChildren: children);
+
+  static const String name = 'CommercialRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const CommercialScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [FeedTabScreen]
 class FeedTabRoute extends PageRouteInfo<void> {
   const FeedTabRoute({List<PageRouteInfo>? children})

@@ -16,7 +16,7 @@ class ClientNotificationsLocalizationsEn
   String get notificationsTitle => 'Notifications';
 
   @override
-  String get notificationsMarkAllRead => 'Mark all as read';
+  String get notificationsMarkAllRead => 'Read all';
 
   @override
   String get notificationsToday => 'Today';

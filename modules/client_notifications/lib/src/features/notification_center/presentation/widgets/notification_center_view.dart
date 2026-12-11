@@ -246,21 +246,21 @@ class _HeaderActions extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      // The label ellipsizes rather than overflow the line.
-      Flexible(
-        child: KezinButton(
-          label: context.l10n.notificationsMarkAllRead,
-          type: KezinButtonType.text,
-          size: KezinButtonSize.small,
-          expand: false,
-          loading: markingAll,
-          onPressed: canMarkAll
-              ? () => context.read<NotificationCenterBloc>().add(
-                  const NotificationsMarkAllPressed(),
-                )
-              : null,
+      // Nothing to read, nothing to offer. The label ellipsizes rather than
+      // overflow the line.
+      if (canMarkAll || markingAll)
+        Flexible(
+          child: KezinButton(
+            label: context.l10n.notificationsMarkAllRead,
+            type: KezinButtonType.text,
+            size: KezinButtonSize.small,
+            expand: false,
+            loading: markingAll,
+            onPressed: () => context.read<NotificationCenterBloc>().add(
+              const NotificationsMarkAllPressed(),
+            ),
+          ),
         ),
-      ),
       KezinIconButton(
         icon: KezinIcons.settings,
         semanticLabel: context.l10n.notificationSettingsOpen,

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/app/app.dart';
+import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
@@ -217,6 +218,18 @@ const List<PathRow> _rows = [
     brq: 'BRQ-01 R1, S11; BRQ-02 S5',
     guest: SignIn(pending: _profileTabIntent),
     signedIn: Content([DeleteAccountRoute.name]),
+  ),
+  PathRow(
+    ClientProfilePaths.devices,
+    brq: 'BRQ-01 R1, S11, A19',
+    guest: SignIn(pending: _profileTabIntent),
+    signedIn: Content([SessionsRoute.name]),
+  ),
+  PathRow(
+    ClientProfilePaths.commercial,
+    brq: 'BRQ-01 R1, S11; BRQ-02 S7',
+    guest: SignIn(pending: _profileTabIntent),
+    signedIn: Content([CommercialRoute.name]),
   ),
   PathRow(
     ClientSafetyPaths.blockedUsers,
@@ -484,12 +497,6 @@ const List<PathRow> _rows = [
   PathRow(
     '/home/profile/locale',
     brq: 'BRQ-01 R1; BRQ-14',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/home/profile/devices',
-    brq: 'BRQ-01 R1; BRQ-01 S9',
     guest: Refused(),
     signedIn: Refused(),
   ),

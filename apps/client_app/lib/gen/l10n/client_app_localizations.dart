@@ -134,42 +134,6 @@ abstract class ClientAppLocalizations {
   /// **'Profile'**
   String get mainNavigationProfile;
 
-  /// No description provided for @profilePreferencesNotificationsAndSounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications and sounds'**
-  String get profilePreferencesNotificationsAndSounds;
-
-  /// No description provided for @profilePreferencesAppearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get profilePreferencesAppearance;
-
-  /// No description provided for @profilePreferencesLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get profilePreferencesLanguage;
-
-  /// No description provided for @profilePreferencesDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get profilePreferencesDevices;
-
-  /// No description provided for @profileSupportFaq.
-  ///
-  /// In en, this message translates to:
-  /// **'FAQ'**
-  String get profileSupportFaq;
-
-  /// No description provided for @profileSupportSupport.
-  ///
-  /// In en, this message translates to:
-  /// **'Support'**
-  String get profileSupportSupport;
-
   /// No description provided for @appVersionWithBuild.
   ///
   /// In en, this message translates to:
@@ -247,6 +211,24 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get sessionRevokedOk;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @commercialScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial activity'**
+  String get commercialScreenTitle;
+
+  /// No description provided for @commercialLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commercialLoading;
 }
 
 class _ClientAppLocalizationsDelegate

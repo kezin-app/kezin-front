@@ -5,12 +5,6 @@
   "mainNavigationCreate": "Құру",
   "mainNavigationNotifications": "Хабарлар",
   "mainNavigationProfile": "Профиль",
-  "profilePreferencesNotificationsAndSounds": "Хабарландырулар мен дыбыстар",
-  "profilePreferencesAppearance": "Сыртқы көрініс",
-  "profilePreferencesLanguage": "Тіл",
-  "profilePreferencesDevices": "Құрылғылар",
-  "profileSupportFaq": "Жиі қойылатын сұрақтар",
-  "profileSupportSupport": "Қолдау",
   "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
@@ -54,5 +48,8 @@
   "sessionExpiredNotNow": "Қазір емес",
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
-  "sessionRevokedOk": "Түсінікті"
+  "sessionRevokedOk": "Түсінікті",
+  "profileSettings": "Баптаулар",
+  "commercialScreenTitle": "Коммерциялық қызмет",
+  "commercialLoading": "Жүктелуде"
 }

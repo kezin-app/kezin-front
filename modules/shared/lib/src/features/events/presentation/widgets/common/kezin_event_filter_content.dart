@@ -10,12 +10,7 @@ import 'package:shared/src/features/events/presentation/widgets/common/internal/
 /// filter panel.
 ///
 /// A column (gap 24) of `Shared/FilterGroup`s separated by
-/// `Shared/Divider`s, in the BRQ order (decision F7):
-/// - City — one city (`Shared/Radio`s; BRQ-03 4.7 `filters.city` is one
-///   value and the feed request always carries a city, so there is no
-///   "any city" option; null [selectedCityId] is only the initial state
-///   before the screen knows the city, decision F5);
-/// - Interests — any number of `Shared/Chip/Filter`s;
+/// `Shared/Divider`s, the ones people change most first, as in Figma:
 /// - Date — one `Shared/Chip/Choice` («Сегодня», «Завтра», «Выходные»,
 ///   «Свои даты»); a repeated tap on the selected chip does nothing (Reset
 ///   of the panel clears it; null is "any date"). The own-dates chip
@@ -24,9 +19,14 @@ import 'package:shared/src/features/events/presentation/widgets/common/internal/
 ///   `KezinDateRangePicker` overlay and, once a range is chosen, selects
 ///   [customDateId] and puts the range in that option's label (decision
 ///   F6);
+/// - Interests — any number of `Shared/Chip/Filter`s;
 /// - Event language — any number of chips with an optional helper («Можно
 ///   выбрать несколько»);
-/// - Has free seats — a `Shared/Switch` with label and description.
+/// - Has free seats — a `Shared/Switch` with label and description;
+/// - City — one city (`Shared/Radio`s; BRQ-03 4.7 `filters.city` is one
+///   value and the feed request always carries a city, so there is no
+///   "any city" option; null [selectedCityId] is only the initial state
+///   before the screen knows the city, decision F5).
 ///
 /// Each chip group is announced as a group named by its title. An empty
 /// Interests or Language list hides that group. There is no gender or age
@@ -149,19 +149,16 @@ class KezinEventFilterContent extends StatelessWidget {
       spacing: KezinSpacing.spacing24,
       children: [
         KezinFilterGroup(
-          title: cityTitle,
-          content: KezinRadioGroup<String>(
-            groupValue: selectedCityId,
-            onChanged: onCityChanged,
-            semanticLabel: cityTitle,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final option in cityOptions)
-                  KezinRadio<String>(value: option.id, label: option.label),
-              ],
-            ),
+          title: dateTitle,
+          content: KezinChoiceChipWrap(
+            semanticLabel: dateTitle,
+            options: dateOptions,
+            selectedId: selectedDateId,
+            onSelected: (id) => id == customDateId && onCustomDateTap != null
+                ? onCustomDateTap()
+                : onDateChanged(id),
+            reselectableId: customDateId,
+            onReselected: onCustomDateTap,
           ),
         ),
         const KezinDivider(),
@@ -177,20 +174,6 @@ class KezinEventFilterContent extends StatelessWidget {
           ),
           const KezinDivider(),
         ],
-        KezinFilterGroup(
-          title: dateTitle,
-          content: KezinChoiceChipWrap(
-            semanticLabel: dateTitle,
-            options: dateOptions,
-            selectedId: selectedDateId,
-            onSelected: (id) => id == customDateId && onCustomDateTap != null
-                ? onCustomDateTap()
-                : onDateChanged(id),
-            reselectableId: customDateId,
-            onReselected: onCustomDateTap,
-          ),
-        ),
-        const KezinDivider(),
         if (languageOptions.isNotEmpty) ...[
           KezinFilterGroup(
             title: languageTitle,
@@ -216,6 +199,23 @@ class KezinEventFilterContent extends StatelessWidget {
                 freeSeatsDescription == null || freeSeatsDescription.isEmpty
                 ? null
                 : freeSeatsDescription,
+          ),
+        ),
+        const KezinDivider(),
+        KezinFilterGroup(
+          title: cityTitle,
+          content: KezinRadioGroup<String>(
+            groupValue: selectedCityId,
+            onChanged: onCityChanged,
+            semanticLabel: cityTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final option in cityOptions)
+                  KezinRadio<String>(value: option.id, label: option.label),
+              ],
+            ),
           ),
         ),
       ],

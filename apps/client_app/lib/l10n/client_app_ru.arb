@@ -5,12 +5,6 @@
   "mainNavigationCreate": "Создать",
   "mainNavigationNotifications": "Уведомления",
   "mainNavigationProfile": "Профиль",
-  "profilePreferencesNotificationsAndSounds": "Уведомления и звуки",
-  "profilePreferencesAppearance": "Внешний вид",
-  "profilePreferencesLanguage": "Язык",
-  "profilePreferencesDevices": "Устройства",
-  "profileSupportFaq": "Частые вопросы",
-  "profileSupportSupport": "Поддержка",
   "appVersionWithBuild": "Версия {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
@@ -54,5 +48,8 @@
   "sessionExpiredNotNow": "Не сейчас",
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
-  "sessionRevokedOk": "Понятно"
+  "sessionRevokedOk": "Понятно",
+  "profileSettings": "Настройки",
+  "commercialScreenTitle": "Коммерческая деятельность",
+  "commercialLoading": "Загружаем"
 }
