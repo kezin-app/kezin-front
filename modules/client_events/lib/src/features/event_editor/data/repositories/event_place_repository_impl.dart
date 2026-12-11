@@ -1,7 +1,9 @@
 import 'package:client_events/src/features/event_editor/data/datasources/event_place_remote_data_source.dart';
+import 'package:client_events/src/features/event_editor/data/mappers/place_event_mapper.dart';
 import 'package:client_events/src/features/event_editor/data/mappers/place_mapper.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/address_suggestion.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_events_page.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/repositories/event_place_repository.dart';
 import 'package:core/core.dart';
@@ -13,6 +15,8 @@ class EventPlaceRepositoryImpl implements EventPlaceRepository {
   EventPlaceRepositoryImpl(this._remote);
 
   final EventPlaceRemoteDataSource _remote;
+
+  static const _eventsPageSize = 20;
 
   static String? _utc(DateTime? time) => time?.toUtc().toIso8601String();
 
@@ -59,6 +63,19 @@ class EventPlaceRepositoryImpl implements EventPlaceRepository {
       placeId,
       startAt: _utc(startAt),
       endAt: _utc(endAt),
+    )).toEntity(),
+  );
+
+  @override
+  FutureEither<PlaceEventsPage> listPlaceEvents(
+    String placeId, {
+    required int page,
+  }) => _guard(
+    'listPlaceEvents',
+    () async => (await _remote.listPlaceEvents(
+      placeId,
+      page: page,
+      limit: _eventsPageSize,
     )).toEntity(),
   );
 

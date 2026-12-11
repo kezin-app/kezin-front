@@ -541,6 +541,30 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPlaceCreateHere => 'Создать встречу здесь';
 
   @override
+  String get eventPlaceEventsTitle => 'Ближайшие встречи здесь';
+
+  @override
+  String get eventPlaceEventWaitlist => 'Лист ожидания';
+
+  @override
+  String eventPlaceEventWaitlistPosition(int position) {
+    return 'Лист ожидания: №$position';
+  }
+
+  @override
+  String eventPlaceEventOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count встречи',
+      many: '$count встреч',
+      few: '$count встречи',
+      one: '$count встреча',
+    );
+    return '$_temp0 · явка $rate';
+  }
+
+  @override
   String get eventPlacePageErrorTitle => 'Место не загрузилось';
 
   @override

@@ -63,6 +63,7 @@ class FakeEventPlaceRemoteDataSource implements EventPlaceRemoteDataSource {
   /// The operations a test holds, counts or fails with `FakeCallControl`.
   static const listPlacesOp = 'event_places.list';
   static const getPlaceOp = 'event_places.get';
+  static const listPlaceEventsOp = 'event_places.list_events';
   static const searchAddressesOp = 'event_places.search_addresses';
 
   /// The catalog, in popularity order.
@@ -108,6 +109,10 @@ class FakeEventPlaceRemoteDataSource implements EventPlaceRemoteDataSource {
       longitude: 76.95,
     ),
   ];
+
+  /// The upcoming events at each place by its id, nearest start first; a
+  /// place has none until a test adds them.
+  final Map<String, List<EventCard>> eventsAtPlace = {};
 
   static const _almatyOffset = Duration(hours: 5);
 
@@ -236,6 +241,25 @@ class FakeEventPlaceRemoteDataSource implements EventPlaceRemoteDataSource {
             ),
       howToGet: 'Take bus 12.',
       tips: 'Bring water.',
+    );
+  }
+
+  @override
+  Future<EventViewerCardPage> listPlaceEvents(
+    String placeId, {
+    required int page,
+    required int limit,
+  }) async {
+    await FakeCallControl.instance.enter(listPlaceEventsOp);
+    final events = eventsAtPlace[placeId] ?? const [];
+    final start = (page - 1) * limit;
+    return EventViewerCardPage(
+      items: events.skip(start).take(limit).toList(),
+      pagination: PaginationMeta(
+        page: page,
+        hasNext: start + limit < events.length,
+        totalItems: events.length,
+      ),
     );
   }
 

@@ -2,7 +2,7 @@
 
 import 'package:dio/dio.dart' as transport;
 
-import 'exports.dart' as clients show GeoClient, PlacesClient;
+import 'exports.dart' as clients show EventsClient, GeoClient, PlacesClient;
 
 export 'exports.dart';
 
@@ -19,6 +19,7 @@ final class KezinEventPlacesApi {
   KezinEventPlacesApi(this._client);
   final transport.Dio _client;
 
+  late final clients.EventsClient events = clients.EventsClient(_client);
   late final clients.GeoClient geo = clients.GeoClient(_client);
   late final clients.PlacesClient places = clients.PlacesClient(_client);
 }

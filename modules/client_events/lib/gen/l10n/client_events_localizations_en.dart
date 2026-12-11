@@ -536,6 +536,28 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPlaceCreateHere => 'Create an event here';
 
   @override
+  String get eventPlaceEventsTitle => 'Upcoming meetups here';
+
+  @override
+  String get eventPlaceEventWaitlist => 'Waitlist';
+
+  @override
+  String eventPlaceEventWaitlistPosition(int position) {
+    return 'Waitlist: #$position';
+  }
+
+  @override
+  String eventPlaceEventOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '$count event',
+    );
+    return '$_temp0 · attendance $rate';
+  }
+
+  @override
   String get eventPlacePageErrorTitle => 'The place did not load';
 
   @override
