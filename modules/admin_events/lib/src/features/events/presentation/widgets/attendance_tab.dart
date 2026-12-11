@@ -97,6 +97,7 @@ class _AttendanceTabState extends State<AttendanceTab> {
                   : offline
                   ? l10n.eventsOfflineDescription
                   : l10n.eventsErrorDescription,
+              expandAction: false,
               actionLabel: unavailable ? null : l10n.eventsRetry,
               onAction: unavailable
                   ? null
@@ -206,7 +207,7 @@ class _AttendanceContentState extends State<AttendanceContent> {
     final rows = _rows;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: KezinSpacing.spacing24,
       children: [
         if (refreshing) KezinProgress(semanticLabel: l10n.attendanceLoading),
         if (caseId != null) _CaseBanner(caseId: caseId),
@@ -252,7 +253,6 @@ class _AttendanceContentState extends State<AttendanceContent> {
             recordColumn: l10n.attendanceColumnRecord,
             methodsColumn: l10n.attendanceColumnMethods,
             createdByColumn: l10n.attendanceColumnCreatedBy,
-            createdAtColumn: l10n.attendanceColumnCreatedAt,
             correctionsColumn: l10n.attendanceColumnCorrections,
             emptyValue: l10n.eventsEmptyValue,
             noCorrections: l10n.attendanceNoCorrections,

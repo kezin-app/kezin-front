@@ -39,7 +39,7 @@ Future<void> _applyState(
 ) async {
   if (_button(l10n.eventsFiltersApply).evaluate().isEmpty) {
     await tester.tap(_button(l10n.eventsFilters));
-    await tester.pump();
+    await settleAdmin(tester);
   }
   await tester.tap(find.widgetWithText(KezinChoiceChip, state.label(l10n)));
   await tester.pump();
@@ -317,7 +317,7 @@ void main() {
     Future<void> open(WidgetTester tester) async {
       await pumpEvents(tester, role: AdminStaffRole.moderator, path: listPath);
       await tester.tap(_button(l10n.eventsFilters));
-      await tester.pump();
+      await settleAdmin(tester);
       await tester.tap(find.widgetWithText(KezinChoiceChip, draft.label(l10n)));
       await tester.pump();
     }
@@ -390,7 +390,7 @@ void main() {
           locale: locale,
         );
         await tester.tap(_button(_l10n(locale).eventsFilters));
-        await tester.pump();
+        await settleAdmin(tester);
         await settleAdmin(tester);
         expect(find.byType(KezinTable<EventSummary>), findsOneWidget);
         expect(tester.takeException(), isNull);

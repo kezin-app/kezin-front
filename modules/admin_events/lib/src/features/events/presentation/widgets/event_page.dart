@@ -54,59 +54,49 @@ class _EventPageState extends State<EventPage> {
     // A cancelled event has no Attendance tab (BRQ-13 A20).
     final showAttendance = event.hasAttendanceTab && _tab == _attendance;
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              EventHeader(
-                event: event,
-                actions: [
-                  KezinButton(
-                    label: l10n.eventRefresh,
-                    type: KezinButtonType.text,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    loading: refreshing,
-                    onPressed: () => context.read<EventBloc>().add(
-                      const EventRefreshedEvent(),
-                    ),
-                  ),
-                  KezinButton(
-                    label: l10n.eventBack,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () => context.router.maybePop(),
-                  ),
-                ],
-              ),
-              if (event.hasAttendanceTab)
-                KezinTabs(
-                  semanticLabel: l10n.eventTabsLabel,
-                  selectedIndex: showAttendance ? _attendance : _details,
-                  onChanged: (index) => setState(() => _tab = index),
-                  tabs: [
-                    KezinTab(label: l10n.eventTabDetails),
-                    KezinTab(label: l10n.eventTabAttendance),
-                  ],
-                ),
-              if (showAttendance)
-                AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
-              else ...[
-                EventOverviewSection(event: event, formatter: formatter),
-                EventReviewSection(event: event, formatter: formatter),
-                if (EventStatusSection.hasContent(event))
-                  EventStatusSection(event: event, formatter: formatter),
-                EventContentSection(event: event),
-                EventHistorySection(event: event, formatter: formatter),
-              ],
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          EventHeader(
+            event: event,
+            refreshing: refreshing,
+            onRefresh: () => context.read<EventBloc>().add(
+              const EventRefreshedEvent(),
+            ),
+            onBack: () => context.router.maybePop(),
           ),
-        ),
+          if (event.hasAttendanceTab)
+            KezinTabs(
+              layout: KezinTabsLayout.scrollable,
+              semanticLabel: l10n.eventTabsLabel,
+              selectedIndex: showAttendance ? _attendance : _details,
+              onChanged: (index) => setState(() => _tab = index),
+              tabs: [
+                KezinTab(label: l10n.eventTabDetails),
+                KezinTab(label: l10n.eventTabAttendance),
+              ],
+            ),
+          if (showAttendance)
+            AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
+          else ...[
+            // Why the event is not shown comes before the facts.
+            if (EventStatusSection.hasContent(event))
+              EventStatusSection(
+                event: event,
+                formatter: formatter,
+                divider: false,
+              ),
+            EventOverviewSection(
+              event: event,
+              formatter: formatter,
+              divider: EventStatusSection.hasContent(event),
+            ),
+            EventReviewSection(event: event, formatter: formatter),
+            EventContentSection(event: event),
+            EventHistorySection(event: event, formatter: formatter),
+          ],
+        ],
       ),
     );
   }

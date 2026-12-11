@@ -28,10 +28,18 @@ class EventContentSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing12,
         children: [
-          Text(
-            event.description,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: scheme.onSurface,
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: KezinSize.pageContainerReading,
+              ),
+              child: Text(
+                event.description,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: scheme.onSurface,
+                ),
+              ),
             ),
           ),
           if (photos.isNotEmpty)

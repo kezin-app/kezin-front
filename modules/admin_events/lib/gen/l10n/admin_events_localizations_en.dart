@@ -77,9 +77,6 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
   String get eventsColumnTitle => 'Title';
 
   @override
-  String get eventsColumnKind => 'Kind';
-
-  @override
   String get eventsColumnOrganizer => 'Organizer';
 
   @override
@@ -268,7 +265,9 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
   String get eventSectionChanges => 'Edits';
 
   @override
-  String get eventFactId => 'Event id';
+  String eventIdValue(String id) {
+    return 'Event id: $id';
+  }
 
   @override
   String get eventFactOrganizer => 'Organizer';
@@ -321,13 +320,28 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
   String get eventFactRestriction => 'Age and gender restriction';
 
   @override
-  String eventRestrictionValue(
-    String ageMin,
-    String ageMax,
-    String gender,
-    String justification,
-  ) {
-    return 'Age from $ageMin to $ageMax; gender: $gender; reason: $justification';
+  String eventRestrictionAgeRange(int min, int max) {
+    return 'Age: $min to $max';
+  }
+
+  @override
+  String eventRestrictionAgeFrom(int min) {
+    return 'Age: from $min';
+  }
+
+  @override
+  String eventRestrictionAgeTo(int max) {
+    return 'Age: up to $max';
+  }
+
+  @override
+  String eventRestrictionGender(String gender) {
+    return 'gender: $gender';
+  }
+
+  @override
+  String eventRestrictionReason(String reason) {
+    return 'reason: $reason';
   }
 
   @override
@@ -471,9 +485,6 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get attendanceColumnCreatedBy => 'Created by';
-
-  @override
-  String get attendanceColumnCreatedAt => 'Created';
 
   @override
   String get attendanceColumnCorrections => 'Corrections';

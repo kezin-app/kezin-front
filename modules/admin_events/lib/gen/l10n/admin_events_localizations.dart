@@ -230,12 +230,6 @@ abstract class AdminEventsLocalizations {
   /// **'Title'**
   String get eventsColumnTitle;
 
-  /// No description provided for @eventsColumnKind.
-  ///
-  /// In en, this message translates to:
-  /// **'Kind'**
-  String get eventsColumnKind;
-
   /// No description provided for @eventsColumnOrganizer.
   ///
   /// In en, this message translates to:
@@ -602,11 +596,11 @@ abstract class AdminEventsLocalizations {
   /// **'Edits'**
   String get eventSectionChanges;
 
-  /// No description provided for @eventFactId.
+  /// No description provided for @eventIdValue.
   ///
   /// In en, this message translates to:
-  /// **'Event id'**
-  String get eventFactId;
+  /// **'Event id: {id}'**
+  String eventIdValue(String id);
 
   /// No description provided for @eventFactOrganizer.
   ///
@@ -704,16 +698,35 @@ abstract class AdminEventsLocalizations {
   /// **'Age and gender restriction'**
   String get eventFactRestriction;
 
-  /// No description provided for @eventRestrictionValue.
+  /// No description provided for @eventRestrictionAgeRange.
   ///
   /// In en, this message translates to:
-  /// **'Age from {ageMin} to {ageMax}; gender: {gender}; reason: {justification}'**
-  String eventRestrictionValue(
-    String ageMin,
-    String ageMax,
-    String gender,
-    String justification,
-  );
+  /// **'Age: {min} to {max}'**
+  String eventRestrictionAgeRange(int min, int max);
+
+  /// No description provided for @eventRestrictionAgeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Age: from {min}'**
+  String eventRestrictionAgeFrom(int min);
+
+  /// No description provided for @eventRestrictionAgeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Age: up to {max}'**
+  String eventRestrictionAgeTo(int max);
+
+  /// No description provided for @eventRestrictionGender.
+  ///
+  /// In en, this message translates to:
+  /// **'gender: {gender}'**
+  String eventRestrictionGender(String gender);
+
+  /// No description provided for @eventRestrictionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'reason: {reason}'**
+  String eventRestrictionReason(String reason);
 
   /// No description provided for @eventRangeSameDay.
   ///
@@ -978,12 +991,6 @@ abstract class AdminEventsLocalizations {
   /// In en, this message translates to:
   /// **'Created by'**
   String get attendanceColumnCreatedBy;
-
-  /// No description provided for @attendanceColumnCreatedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Created'**
-  String get attendanceColumnCreatedAt;
 
   /// No description provided for @attendanceColumnCorrections.
   ///

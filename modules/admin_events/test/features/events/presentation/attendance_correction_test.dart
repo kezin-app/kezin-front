@@ -408,5 +408,5 @@ void main() {
   });
 }
 
-/// The buttons of the card outside the table: refresh and back.
-const _extraButtons = 2;
+/// The button of the card outside the table: refresh.
+const _extraButtons = 1;

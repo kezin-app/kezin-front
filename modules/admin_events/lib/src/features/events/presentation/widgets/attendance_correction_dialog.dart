@@ -154,6 +154,7 @@ class _AttendanceCorrectionDialogContentState
           primaryAction: KezinOverlayAction<bool>(
             label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
             closes: false,
+            destructive: !adding,
             enabled: !busy,
             loading: busy,
             onPressed: _submit,

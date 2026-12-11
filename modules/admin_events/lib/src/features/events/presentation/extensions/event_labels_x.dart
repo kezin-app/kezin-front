@@ -116,3 +116,24 @@ extension AttendanceActorKindLabelX on AttendanceActorKind {
     AttendanceActorKind.system => l10n.eventActorSystem,
   };
 }
+
+extension EventAgeGenderRestrictionLabelX on EventAgeGenderRestriction {
+  /// Only what the Organizer set: no age part without an age limit.
+  String label(AdminEventsLocalizations l10n) {
+    final gender = this.gender;
+    final parts = [
+      ?switch ((ageMin, ageMax)) {
+        (final int min, final int max) => l10n.eventRestrictionAgeRange(
+          min,
+          max,
+        ),
+        (final int min, null) => l10n.eventRestrictionAgeFrom(min),
+        (null, final int max) => l10n.eventRestrictionAgeTo(max),
+        (null, null) => null,
+      },
+      if (gender != null) l10n.eventRestrictionGender(gender.label(l10n)),
+      if (justification.isNotEmpty) l10n.eventRestrictionReason(justification),
+    ];
+    return parts.isEmpty ? l10n.eventsEmptyValue : parts.join('; ');
+  }
+}

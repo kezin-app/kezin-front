@@ -26,7 +26,7 @@ abstract final class DesktopAttendanceFolder {
     'Error',
   ];
 
-  static const List<double> tableWidths = [1400, 1152];
+  static const List<double> tableWidths = [1400, 1112];
 
   static const double tableHeight = 520;
 
@@ -37,7 +37,6 @@ abstract final class DesktopAttendanceFolder {
         recordColumn: 'Отметка',
         methodsColumn: 'Способы',
         createdByColumn: 'Кто отметил',
-        createdAtColumn: 'Когда',
         correctionsColumn: 'Исправления',
         emptyValue: '—',
         noCorrections: 'Исправлений нет',
@@ -50,7 +49,6 @@ abstract final class DesktopAttendanceFolder {
         recordColumn: 'Отметка',
         methodsColumn: 'Способы',
         createdByColumn: 'Кто отметил',
-        createdAtColumn: 'Когда',
         correctionsColumn: 'Исправления',
         emptyValue: '—',
         noCorrections: 'Исправлений нет',
