@@ -26,7 +26,7 @@ class AccessLogView extends StatefulWidget {
 }
 
 class _AccessLogViewState extends State<AccessLogView> {
-  static const _panelWidth = 520.0;
+  static const _panelWidth = 360.0;
 
   bool _filtersOpen = false;
 
@@ -38,32 +38,29 @@ class _AccessLogViewState extends State<AccessLogView> {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing24,
-              children: [
-                Expanded(
-                  child: _AccessLogTable(
-                    state: state,
-                    onToggleFilters: () =>
-                        setState(() => _filtersOpen = !_filtersOpen),
-                  ),
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: KezinSpacing.spacing24,
+            children: [
+              Expanded(
+                child: _AccessLogTable(
+                  state: state,
+                  onToggleFilters: () =>
+                      setState(() => _filtersOpen = !_filtersOpen),
                 ),
-                if (_filtersOpen)
-                  SizedBox(
-                    width: _panelWidth,
-                    child: AccessLogFilterPanel(
-                      filter: state.filter,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (filter) => context.read<AccessLogBloc>().add(
-                        AccessLogFilterChangedEvent(filter),
-                      ),
+              ),
+              if (_filtersOpen)
+                SizedBox(
+                  width: _panelWidth,
+                  child: AccessLogFilterPanel(
+                    filter: state.filter,
+                    onClose: () => setState(() => _filtersOpen = false),
+                    onApply: (filter) => context.read<AccessLogBloc>().add(
+                      AccessLogFilterChangedEvent(filter),
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           );
         },
       );

@@ -122,6 +122,7 @@ class _LegalTextEditorState extends State<LegalTextEditor> {
               alignment: AlignmentDirectional.centerEnd,
               child: KezinButton(
                 label: l10n.legalTextSave(widget.language.code),
+                type: KezinButtonType.outlined,
                 expand: false,
                 loading: busy,
                 onPressed: _save,

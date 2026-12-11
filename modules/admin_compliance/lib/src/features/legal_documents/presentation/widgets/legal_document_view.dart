@@ -64,27 +64,24 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
       return const Center(child: AdminNotAvailableState());
     }
     if (document == null) {
-      return Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
-          children: [
-            const ComplianceBackButton(),
-            if (failure != null)
-              KezinBanner(
-                tone: KezinBannerTone.error,
-                title: l10n.complianceErrorTitle,
-                message: failure.legalMessage(l10n),
-                primaryActionLabel: l10n.complianceRetry,
-                onPrimaryAction: () => context.read<LegalVersionBloc>().add(
-                  const LegalVersionRefreshedEvent(),
-                ),
-              )
-            else
-              KezinProgress(semanticLabel: l10n.complianceLoading),
-          ],
-        ),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          const ComplianceBackButton(),
+          if (failure != null)
+            KezinBanner(
+              tone: KezinBannerTone.error,
+              title: l10n.complianceErrorTitle,
+              message: failure.legalMessage(l10n),
+              primaryActionLabel: l10n.complianceRetry,
+              onPrimaryAction: () => context.read<LegalVersionBloc>().add(
+                const LegalVersionRefreshedEvent(),
+              ),
+            )
+          else
+            KezinProgress(semanticLabel: l10n.complianceLoading),
+        ],
       );
     }
     final version = document.version;
@@ -96,10 +93,9 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: _onSaved,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: KezinSpacing.spacing24,
           children: [
             const ComplianceBackButton(),
             Row(
@@ -184,28 +180,43 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                 title: l10n.legalTextsMissingTitle,
                 message: l10n.legalTextsMissingMessage,
               ),
-            KezinSegmentedControl(
-              semanticLabel: l10n.legalLanguageSwitch,
-              segments: [
-                for (final language in LegalLanguage.values)
-                  KezinSegment(label: language.label(l10n)),
-              ],
-              selectedIndex: LegalLanguage.values.indexOf(_language),
-              onChanged: (index) =>
-                  setState(() => _language = LegalLanguage.values[index]),
-            ),
-            if (editable)
-              LegalTextEditor(
-                key: ValueKey(
-                  '${version.versionId}-${_language.value}-'
-                  '${text?.updatedAt.toIso8601String()}',
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KezinSize.fieldMaxWidth,
                 ),
-                versionId: version.versionId,
-                language: _language,
-                text: text,
-              )
-            else
-              LegalTextReader(text: text),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: KezinSpacing.spacing16,
+                  children: [
+                    KezinSegmentedControl(
+                      semanticLabel: l10n.legalLanguageSwitch,
+                      segments: [
+                        for (final language in LegalLanguage.values)
+                          KezinSegment(label: language.label(l10n)),
+                      ],
+                      selectedIndex: LegalLanguage.values.indexOf(_language),
+                      onChanged: (index) => setState(
+                        () => _language = LegalLanguage.values[index],
+                      ),
+                    ),
+                    if (editable)
+                      LegalTextEditor(
+                        key: ValueKey(
+                          '${version.versionId}-${_language.value}-'
+                          '${text?.updatedAt.toIso8601String()}',
+                        ),
+                        versionId: version.versionId,
+                        language: _language,
+                        text: text,
+                      )
+                    else
+                      LegalTextReader(text: text),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

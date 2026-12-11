@@ -30,7 +30,7 @@ class ActionLogView extends StatefulWidget {
 }
 
 class _ActionLogViewState extends State<ActionLogView> {
-  static const _panelWidth = 520.0;
+  static const _panelWidth = 360.0;
 
   bool _filtersOpen = false;
 
@@ -51,33 +51,30 @@ class _ActionLogViewState extends State<ActionLogView> {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing24,
-              children: [
-                Expanded(
-                  child: _ActionLogTable(
-                    state: state,
-                    onOpen: (entry) => unawaited(_open(entry)),
-                    onToggleFilters: () =>
-                        setState(() => _filtersOpen = !_filtersOpen),
-                  ),
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: KezinSpacing.spacing24,
+            children: [
+              Expanded(
+                child: _ActionLogTable(
+                  state: state,
+                  onOpen: (entry) => unawaited(_open(entry)),
+                  onToggleFilters: () =>
+                      setState(() => _filtersOpen = !_filtersOpen),
                 ),
-                if (_filtersOpen)
-                  SizedBox(
-                    width: _panelWidth,
-                    child: ActionLogFilterPanel(
-                      filter: state.filter,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (filter) => context.read<ActionLogBloc>().add(
-                        ActionLogFilterChangedEvent(filter),
-                      ),
+              ),
+              if (_filtersOpen)
+                SizedBox(
+                  width: _panelWidth,
+                  child: ActionLogFilterPanel(
+                    filter: state.filter,
+                    onClose: () => setState(() => _filtersOpen = false),
+                    onApply: (filter) => context.read<ActionLogBloc>().add(
+                      ActionLogFilterChangedEvent(filter),
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           );
         },
       );

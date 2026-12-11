@@ -30,40 +30,36 @@ class IncidentView extends StatelessWidget {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
-              children: [
-                const ComplianceBackButton(),
-                Expanded(
-                  child: failure == null
-                      ? Center(
-                          child: KezinProgress(
-                            semanticLabel: l10n.incidentLoading,
-                          ),
-                        )
-                      : KezinStateView(
-                          title: failure is NoConnectionFailure
-                              ? l10n.complianceOfflineTitle
-                              : l10n.complianceErrorTitle,
-                          description: failure.incidentMessage(l10n),
-                          actionLabel: l10n.complianceRetry,
-                          onAction: () => context.read<IncidentBloc>().add(
-                            const IncidentRefreshedEvent(),
-                          ),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing16,
+            children: [
+              const ComplianceBackButton(),
+              Expanded(
+                child: failure == null
+                    ? Center(
+                        child: KezinProgress(
+                          semanticLabel: l10n.incidentLoading,
                         ),
-                ),
-              ],
-            ),
+                      )
+                    : KezinStateView(
+                        title: failure is NoConnectionFailure
+                            ? l10n.complianceOfflineTitle
+                            : l10n.complianceErrorTitle,
+                        description: failure.incidentMessage(l10n),
+                        actionLabel: l10n.complianceRetry,
+                        onAction: () => context.read<IncidentBloc>().add(
+                          const IncidentRefreshedEvent(),
+                        ),
+                      ),
+              ),
+            ],
           );
         }
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: KezinSpacing.spacing24,
             children: [
               const ComplianceBackButton(),
               Semantics(
@@ -135,7 +131,7 @@ class IncidentFacts extends StatelessWidget {
         value == null ? l10n.incidentFactNotYet : format.dateTime(value);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: KezinSpacing.spacing24,
       children: [
         KezinCaseFacts(
           facts: [

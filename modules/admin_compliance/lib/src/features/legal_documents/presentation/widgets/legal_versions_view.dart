@@ -47,184 +47,181 @@ class LegalVersionsView extends StatelessWidget {
     }
     final offline = failure is NoConnectionFailure;
     final loading = state.status.isLoading;
-    return Padding(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
-        children: [
-          const ComplianceBackButton(),
-          Expanded(
-            child: Semantics(
-              container: true,
-              explicitChildNodes: true,
-              label: l10n.legalTableLabel,
-              child: KezinTable<LegalDocumentVersion>(
-                rows: state.items,
-                loading: loading && !state.refreshing,
-                onRowTap: (row) => unawaited(
-                  context.router.push(
-                    AdminLegalDocumentRoute(versionId: row.versionId),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        const ComplianceBackButton(),
+        Expanded(
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            label: l10n.legalTableLabel,
+            child: KezinTable<LegalDocumentVersion>(
+              rows: state.items,
+              loading: loading && !state.refreshing,
+              onRowTap: (row) => unawaited(
+                context.router.push(
+                  AdminLegalDocumentRoute(versionId: row.versionId),
+                ),
+              ),
+              empty: KezinTableMessage(
+                title: state.filter.isActive
+                    ? l10n.legalEmptyFilteredTitle
+                    : l10n.legalEmptyTitle,
+                description: state.filter.isActive
+                    ? l10n.actionLogEmptyFilteredDescription
+                    : l10n.legalEmptyDescription,
+              ),
+              error: failure == null
+                  ? null
+                  : KezinTableMessage(
+                      title: offline
+                          ? l10n.complianceOfflineTitle
+                          : l10n.complianceErrorTitle,
+                      description: offline
+                          ? l10n.complianceOfflineDescription
+                          : failure.complianceMessage(l10n),
+                      actionLabel: l10n.complianceRetry,
+                      onAction: () =>
+                          bloc.add(const LegalVersionsRefreshedEvent()),
+                    ),
+              header: KezinTableHeader(
+                title: l10n.legalTitle,
+                description: state.canWrite
+                    ? l10n.legalDescription
+                    : l10n.legalDescriptionReadOnly,
+                recordCount: failure == null ? state.totalItems : null,
+                actions: [
+                  KezinButton(
+                    label: l10n.complianceRefresh,
+                    type: KezinButtonType.text,
+                    loading: loading && state.refreshing,
+                    onPressed: loading
+                        ? null
+                        : () => bloc.add(const LegalVersionsRefreshedEvent()),
                   ),
-                ),
-                empty: KezinTableMessage(
-                  title: state.filter.isActive
-                      ? l10n.legalEmptyFilteredTitle
-                      : l10n.legalEmptyTitle,
-                  description: state.filter.isActive
-                      ? l10n.actionLogEmptyFilteredDescription
-                      : l10n.legalEmptyDescription,
-                ),
-                error: failure == null
-                    ? null
-                    : KezinTableMessage(
-                        title: offline
-                            ? l10n.complianceOfflineTitle
-                            : l10n.complianceErrorTitle,
-                        description: offline
-                            ? l10n.complianceOfflineDescription
-                            : failure.complianceMessage(l10n),
-                        actionLabel: l10n.complianceRetry,
-                        onAction: () =>
-                            bloc.add(const LegalVersionsRefreshedEvent()),
-                      ),
-                header: KezinTableHeader(
-                  title: l10n.legalTitle,
-                  description: state.canWrite
-                      ? l10n.legalDescription
-                      : l10n.legalDescriptionReadOnly,
-                  recordCount: failure == null ? state.totalItems : null,
-                  actions: [
+                  if (state.canWrite)
                     KezinButton(
-                      label: l10n.complianceRefresh,
-                      type: KezinButtonType.text,
-                      loading: loading && state.refreshing,
-                      onPressed: loading
-                          ? null
-                          : () => bloc.add(const LegalVersionsRefreshedEvent()),
+                      label: l10n.legalNewVersion,
+                      expand: false,
+                      onPressed: () => unawaited(_create(context)),
                     ),
-                    if (state.canWrite)
-                      KezinButton(
-                        label: l10n.legalNewVersion,
-                        expand: false,
-                        onPressed: () => unawaited(_create(context)),
-                      ),
-                  ],
-                  filters: [
-                    KezinSelectField<LegalDocumentType>(
-                      label: l10n.legalFilterType,
-                      value: state.filter.type,
-                      clearable: true,
-                      options: [
-                        for (final type in LegalDocumentType.values)
-                          KezinSelectOption(
-                            value: type,
-                            label: type.label(l10n),
-                          ),
-                      ],
-                      onChanged: (type) => bloc.add(
-                        LegalVersionsFilterChangedEvent(
-                          LegalVersionFilter(
-                            type: type,
-                            status: state.filter.status,
-                          ),
+                ],
+                filters: [
+                  KezinSelectField<LegalDocumentType>(
+                    label: l10n.legalFilterType,
+                    value: state.filter.type,
+                    clearable: true,
+                    options: [
+                      for (final type in LegalDocumentType.values)
+                        KezinSelectOption(
+                          value: type,
+                          label: type.label(l10n),
+                        ),
+                    ],
+                    onChanged: (type) => bloc.add(
+                      LegalVersionsFilterChangedEvent(
+                        LegalVersionFilter(
+                          type: type,
+                          status: state.filter.status,
                         ),
                       ),
                     ),
-                    KezinSelectField<LegalDocumentStatus>(
-                      label: l10n.legalFilterStatus,
-                      value: state.filter.status,
-                      clearable: true,
-                      options: [
-                        for (final status in LegalDocumentStatus.values)
-                          KezinSelectOption(
-                            value: status,
-                            label: status.label(l10n),
-                          ),
-                      ],
-                      onChanged: (status) => bloc.add(
-                        LegalVersionsFilterChangedEvent(
-                          LegalVersionFilter(
-                            type: state.filter.type,
-                            status: status,
-                          ),
+                  ),
+                  KezinSelectField<LegalDocumentStatus>(
+                    label: l10n.legalFilterStatus,
+                    value: state.filter.status,
+                    clearable: true,
+                    options: [
+                      for (final status in LegalDocumentStatus.values)
+                        KezinSelectOption(
+                          value: status,
+                          label: status.label(l10n),
+                        ),
+                    ],
+                    onChanged: (status) => bloc.add(
+                      LegalVersionsFilterChangedEvent(
+                        LegalVersionFilter(
+                          type: state.filter.type,
+                          status: status,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                columns: [
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnType,
-                    width: 232,
-                    flex: 1,
-                    cellBuilder: (context, row) =>
-                        KezinTableCell.text(row.type.label(l10n)),
-                  ),
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnVersion,
-                    width: 112,
-                    cellBuilder: (context, row) =>
-                        KezinTableCell.text(row.version),
-                  ),
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnState,
-                    width: 160,
-                    cellBuilder: (context, row) => KezinTableCell.status(
-                      KezinStatusLabel(
-                        label: row.status.label(l10n),
-                        tone: row.status.tone,
-                      ),
-                    ),
-                  ),
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnEffective,
-                    width: 168,
-                    cellBuilder: (context, row) => KezinTableCell.text(
-                      format.dateTimeOr(row.effectiveAt, l10n.complianceNone),
-                    ),
-                  ),
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnConsent,
-                    width: 168,
-                    cellBuilder: (context, row) => KezinTableCell.text(
-                      row.requiresReconsent
-                          ? l10n.legalConsentAsked
-                          : l10n.legalConsentNotAsked,
-                    ),
-                  ),
-                  KezinTableColumn<LegalDocumentVersion>(
-                    label: l10n.legalColumnLanguages,
-                    width: 144,
-                    cellBuilder: (context, row) => KezinTableCell.text(
-                      [
-                        for (final language in LegalLanguage.values)
-                          if (row.languages.contains(language)) language.code,
-                      ].join(' '),
                     ),
                   ),
                 ],
-                pagination: state.totalPages <= 1
-                    ? null
-                    : KezinDesktopPagination(
-                        currentIndex: (state.page - 1).clamp(
-                          0,
-                          state.totalPages - 1,
-                        ),
-                        pageCount: state.totalPages,
-                        rangeLabel: l10n.compliancePagination(
-                          state.page,
-                          state.totalPages,
-                        ),
-                        onChanged: (index) => bloc.add(
-                          LegalVersionsPageChangedEvent(index + 1),
-                        ),
-                      ),
               ),
+              columns: [
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnType,
+                  width: 232,
+                  flex: 1,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(row.type.label(l10n)),
+                ),
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnVersion,
+                  width: 112,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(row.version),
+                ),
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnState,
+                  width: 160,
+                  cellBuilder: (context, row) => KezinTableCell.status(
+                    KezinStatusLabel(
+                      label: row.status.label(l10n),
+                      tone: row.status.tone,
+                    ),
+                  ),
+                ),
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnEffective,
+                  width: 168,
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    format.dateTimeOr(row.effectiveAt, l10n.complianceNone),
+                  ),
+                ),
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnConsent,
+                  width: 168,
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    row.requiresReconsent
+                        ? l10n.legalConsentAsked
+                        : l10n.legalConsentNotAsked,
+                  ),
+                ),
+                KezinTableColumn<LegalDocumentVersion>(
+                  label: l10n.legalColumnLanguages,
+                  width: 144,
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    [
+                      for (final language in LegalLanguage.values)
+                        if (row.languages.contains(language)) language.code,
+                    ].join(' '),
+                  ),
+                ),
+              ],
+              pagination: state.totalPages <= 1
+                  ? null
+                  : KezinDesktopPagination(
+                      currentIndex: (state.page - 1).clamp(
+                        0,
+                        state.totalPages - 1,
+                      ),
+                      pageCount: state.totalPages,
+                      rangeLabel: l10n.compliancePagination(
+                        state.page,
+                        state.totalPages,
+                      ),
+                      onChanged: (index) => bloc.add(
+                        LegalVersionsPageChangedEvent(index + 1),
+                      ),
+                    ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

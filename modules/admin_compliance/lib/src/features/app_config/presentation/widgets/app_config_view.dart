@@ -26,7 +26,6 @@ class AppConfigView extends StatelessWidget {
         (map.failure?.isForbidden ?? false);
     if (forbidden) return const Center(child: AdminNotAvailableState());
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing24,

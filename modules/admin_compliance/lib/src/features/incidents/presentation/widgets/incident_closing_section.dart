@@ -25,21 +25,16 @@ class IncidentClosingSection extends StatelessWidget {
     if (!incident.isClosed) {
       return KezinCaseSection(
         title: l10n.incidentCloseSection,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing12,
-          children: [
-            Text(
-              l10n.incidentCloseSectionHint,
-              style: context.kezinText.bodyMedium,
-            ),
-            KezinButton(
-              label: l10n.incidentCloseButton,
-              type: KezinButtonType.outlined,
-              expand: false,
-              onPressed: onClose,
-            ),
-          ],
+        trailing: KezinButton(
+          label: l10n.incidentCloseButton,
+          type: KezinButtonType.outlined,
+          size: KezinButtonSize.small,
+          expand: false,
+          onPressed: onClose,
+        ),
+        child: Text(
+          l10n.incidentCloseSectionHint,
+          style: context.kezinText.bodyMedium,
         ),
       );
     }

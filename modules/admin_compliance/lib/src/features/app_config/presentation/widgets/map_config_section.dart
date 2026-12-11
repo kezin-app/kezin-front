@@ -44,9 +44,17 @@ class MapConfigSection extends StatelessWidget {
           else if (view == null)
             KezinProgress(semanticLabel: l10n.complianceLoading)
           else
-            MapConfigForm(
-              key: ValueKey(view.config.updatedAt),
-              view: view,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KezinSize.fieldMaxWidth,
+                ),
+                child: MapConfigForm(
+                  key: ValueKey(view.config.updatedAt),
+                  view: view,
+                ),
+              ),
             ),
         ],
       ),

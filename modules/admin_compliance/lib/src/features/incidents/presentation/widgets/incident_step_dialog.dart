@@ -140,7 +140,6 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
           description: _isNote
               ? l10n.incidentNoteDialogDescription
               : l10n.incidentStepDialogDescription,
-          length: KezinDialogLength.long,
           primaryAction: KezinOverlayAction<Incident>(
             label: l10n.incidentStepSubmit,
             closes: false,

@@ -58,13 +58,10 @@ class IncidentListView extends StatelessWidget {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: _IncidentsTable(
-              state: state,
-              onRegister: () => unawaited(_register(context)),
-              onOpen: (id) => openIncident(context, id),
-            ),
+          return _IncidentsTable(
+            state: state,
+            onRegister: () => unawaited(_register(context)),
+            onOpen: (id) => openIncident(context, id),
           );
         },
       );
