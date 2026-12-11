@@ -1,0 +1,99 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: Slice of the Kezin contract (contracts/openapi.yaml) for the organizer row of the
+    event editor, the operation users_get_public_profile with the fields the row shows (name,
+    avatar, Commercial badge and public stats).
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: users
+  description: Operations of the users module.
+paths:
+  /v1/users/{user_id}:
+    get:
+      operationId: users_get_public_profile
+      tags:
+      - users
+      summary: A person's public profile (signed-in users only).
+      description: 'Never phone, date of birth, age, e-mail, location, gender or reliability.
+
+        Errors: PROFILE_NOT_AVAILABLE (404), USER_DELETED (410), DEPENDENCY_UNAVAILABLE (503).
+
+        Trace: BRQ-02 S1.1-S1.3, R1, R3; BRQ-04 S1 (the organizer row of the editor).'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Public profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventAuthorProfile'
+components:
+  schemas:
+    AuthorImage:
+      type: object
+      additionalProperties: true
+      required:
+      - url
+      properties:
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    AuthorReputation:
+      type: object
+      additionalProperties: true
+      properties:
+        attendance_rate_percent:
+          type:
+          - integer
+          - 'null'
+          description: Null below 3 recorded events.
+    AuthorStats:
+      type: object
+      additionalProperties: true
+      required:
+      - events_created
+      - events_attended
+      properties:
+        events_created:
+          type: integer
+        events_attended:
+          type: integer
+        reputation:
+          oneOf:
+          - $ref: '#/components/schemas/AuthorReputation'
+          - type: 'null'
+    EventAuthorProfile:
+      type: object
+      additionalProperties: true
+      description: Slice of the contract response; unknown keys are accepted.
+      required:
+      - display_name
+      - stats
+      properties:
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/AuthorImage'
+          - type: 'null'
+        is_commercial:
+          type: boolean
+        stats:
+          $ref: '#/components/schemas/AuthorStats'
+  securitySchemes:
+    UserBearer:
+      type: http
+      scheme: bearer

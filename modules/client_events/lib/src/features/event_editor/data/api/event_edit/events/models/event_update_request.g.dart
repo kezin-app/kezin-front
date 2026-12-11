@@ -34,21 +34,8 @@ EventUpdateRequest _$EventUpdateRequestFromJson(Map<String, dynamic> json) {
     location: json['location'] == null
         ? null
         : EventLocationInput.fromJson(json['location'] as Map<String, dynamic>),
-    meetingPoint: json['meeting_point'] == null
-        ? null
-        : MeetingPointInput.fromJson(
-            json['meeting_point'] as Map<String, dynamic>,
-          ),
     capacity: EventUpdateRequest._read_capacity(json['capacity']),
     joinPolicy: json['join_policy'] as String?,
-    restriction: json['restriction'] == null
-        ? null
-        : RestrictionInput.fromJson(
-            json['restriction'] as Map<String, dynamic>,
-          ),
-    attributes: json['attributes'] == null
-        ? null
-        : AttributesInput.fromJson(json['attributes'] as Map<String, dynamic>),
     photos: (json['photos'] as List<dynamic>?)
         ?.map((e) => PhotoInput.fromJson(e as Map<String, dynamic>))
         .toList(),
@@ -69,10 +56,7 @@ Map<String, dynamic> _$EventUpdateRequestToJson(EventUpdateRequest instance) =>
       'end_at': ?instance.endAt,
       'city_id': ?instance.cityId,
       'location': ?instance.location?.toJson(),
-      'meeting_point': ?instance.meetingPoint?.toJson(),
       'capacity': ?EventUpdateRequest._write_capacity(instance.capacity),
       'join_policy': ?instance.joinPolicy,
-      'restriction': ?instance.restriction?.toJson(),
-      'attributes': ?instance.attributes?.toJson(),
       'photos': ?instance.photos?.map((e) => e.toJson()).toList(),
     };

@@ -19,7 +19,9 @@ import 'package:material_ui/material_ui.dart';
 /// `Shared/TextField/Filled/Compact` (control 48, padding 0 · 16, gap 8)
 /// with an optional leading icon, the success `Check` and a trailing
 /// chevron button (`Expand More`, `Expand Less` while [expanded]) that
-/// calls [onTrailingPressed]. Built from the story 6 field parts, so
+/// calls [onTrailingPressed]. With [trailingIcon] the button shows that
+/// icon instead of the chevron (the calendar or clock of a masked
+/// field). Built from the story 6 field parts, so
 /// label, error, success, read-only and disabled behave as in
 /// `KezinTextField`.
 ///
@@ -41,6 +43,7 @@ class KezinEditableField extends StatelessWidget {
     this.successText,
     this.required = false,
     this.leadingIcon,
+    this.trailingIcon,
     this.expanded,
     this.onChanged,
     this.onSubmitted,
@@ -66,6 +69,9 @@ class KezinEditableField extends StatelessWidget {
   final String? successText;
   final bool required;
   final KezinIcons? leadingIcon;
+
+  /// Replaces the chevron of the trailing button.
+  final KezinIcons? trailingIcon;
   final bool? expanded;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
@@ -94,6 +100,7 @@ class KezinEditableField extends StatelessWidget {
               ? KezinSupportingKind.success
               : KezinSupportingKind.helper);
     final leadingIcon = this.leadingIcon;
+    final trailingIcon = this.trailingIcon;
     final showButton = availability.isEnabled;
 
     return KezinFieldRoot(
@@ -149,15 +156,17 @@ class KezinEditableField extends StatelessWidget {
                 if (success != null) const KezinIcon(KezinIcons.check),
                 if (showButton)
                   KezinIconButton(
-                    icon: expanded ?? false
-                        ? KezinIcons.expandLess
-                        : KezinIcons.expandMore,
+                    icon:
+                        trailingIcon ??
+                        (expanded ?? false
+                            ? KezinIcons.expandLess
+                            : KezinIcons.expandMore),
                     type: KezinButtonType.text,
                     semanticLabel: trailingLabel,
                     onPressed: onTrailingPressed,
                   )
                 else if (!availability.isReadOnly)
-                  const KezinIcon(KezinIcons.expandMore),
+                  KezinIcon(trailingIcon ?? KezinIcons.expandMore),
               ],
             ),
           ),

@@ -13,6 +13,11 @@ EventAttributesInput _$EventAttributesInputFromJson(
 ) => EventAttributesInput(
   skillLevel: json['skill_level'] as String?,
   equipment: json['equipment'] as String?,
+  costOutside: json['cost_outside'] == null
+      ? null
+      : EventCostOutsideInput.fromJson(
+          json['cost_outside'] as Map<String, dynamic>,
+        ),
   additionalProperties:
       EventAttributesInput._extras(json, 'additional_properties') == null
       ? const {}
@@ -26,4 +31,5 @@ Map<String, dynamic> _$EventAttributesInputToJson(
 ) => <String, dynamic>{
   'skill_level': ?instance.skillLevel,
   'equipment': ?instance.equipment,
+  'cost_outside': ?instance.costOutside?.toJson(),
 };

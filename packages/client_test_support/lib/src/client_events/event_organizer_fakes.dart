@@ -1,6 +1,7 @@
 // The contracts of the data sources live in the module's src/.
 // ignore_for_file: implementation_imports
 
+import 'package:client_events/src/features/event_editor/data/datasources/event_author_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_cancel_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_edit_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_photo_remote_data_source.dart';
@@ -9,6 +10,7 @@ import 'package:client_events/src/features/event_editor/data/datasources/event_p
 import 'package:client_events/src/features/event_editor/domain/repositories/event_photo_picker.dart';
 import 'package:client_events/src/features/event_organizer/data/datasources/event_roster_remote_data_source.dart';
 import 'package:client_events/src/features/event_organizer/data/datasources/join_request_remote_data_source.dart';
+import 'package:client_test_support/src/client_events/event_editor/fake_event_author_remote_data_source.dart';
 import 'package:client_test_support/src/client_events/event_editor/fake_event_cancel_remote_data_source.dart';
 import 'package:client_test_support/src/client_events/event_editor/fake_event_edit_remote_data_source.dart';
 import 'package:client_test_support/src/client_events/event_editor/fake_event_photo_picker.dart';
@@ -24,6 +26,7 @@ import 'package:client_test_support/src/testing/fake_aware_get_it_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared/shared.dart';
 
+export 'package:client_test_support/src/client_events/event_editor/fake_event_author_remote_data_source.dart';
 export 'package:client_test_support/src/client_events/event_editor/fake_event_cancel_remote_data_source.dart';
 export 'package:client_test_support/src/client_events/event_editor/fake_event_edit_remote_data_source.dart';
 export 'package:client_test_support/src/client_events/event_editor/fake_event_photo_picker.dart';
@@ -80,6 +83,10 @@ Future<void> registerEventOrganizerFakes(GetIt sl) async {
   final picker = FakeEventPhotoPicker();
   sl.registerSingleton<FakeEventPhotoPicker>(picker);
   await registerFake<EventPhotoPicker>(sl, picker);
+
+  final author = FakeEventAuthorRemoteDataSource();
+  sl.registerSingleton<FakeEventAuthorRemoteDataSource>(author);
+  await registerFake<EventAuthorRemoteDataSource>(sl, author);
 
   final places = FakeEventPlaceRemoteDataSource();
   sl.registerSingleton<FakeEventPlaceRemoteDataSource>(places);

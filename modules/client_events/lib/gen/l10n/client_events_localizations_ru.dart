@@ -268,26 +268,13 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorTitle => 'Новая встреча';
 
   @override
-  String get eventEditorClose => 'Закрыть';
-
-  @override
-  String get eventEditorLoadingTitle => 'Открываем форму';
-
-  @override
-  String get eventEditorChoiceTitle => 'У вас есть незаконченная встреча';
-
-  @override
-  String get eventEditorChoiceDescription =>
-      'Продолжите с того места, где остановились, или начните новую.';
+  String get eventEditorLoadingTitle => 'Открываем редактор';
 
   @override
   String get eventEditorContinueDraft => 'Продолжить черновик';
 
   @override
   String get eventEditorNewEvent => 'Новая встреча';
-
-  @override
-  String get eventEditorVisibilityLabel => 'Кто видит встречу';
 
   @override
   String get eventEditorVisibilityPublic => 'Публичная';
@@ -305,9 +292,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorCategoryLabel => 'Категория';
 
   @override
-  String get eventEditorCategoryPlaceholder => 'Выберите категорию';
-
-  @override
   String get eventEditorCategoriesEmpty => 'Категорий пока нет';
 
   @override
@@ -315,40 +299,29 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Категории не загрузились. Введённое сохранено.';
 
   @override
-  String get eventEditorStartDate => 'Дата начала';
-
-  @override
   String get eventEditorStartTime => 'Время начала';
-
-  @override
-  String get eventEditorEndDate => 'Дата окончания';
 
   @override
   String get eventEditorEndTime => 'Время окончания';
 
   @override
-  String get eventEditorTimezone => 'Время Алматы';
+  String get eventEditorTimezone => 'Алматы (UTC+5)';
 
   @override
-  String get eventEditorPickerConfirm => 'Подтвердить';
+  String get eventEditorCapacityLabel => 'Вместимость';
 
   @override
-  String get eventEditorPickerDone => 'Готово';
+  String get eventEditorCapacityHelper =>
+      'Минимум 2: вы и хотя бы один участник';
 
   @override
-  String get eventEditorCapacityLabel => 'Количество человек';
+  String get eventEditorJoinPolicyLabel => 'Как записываются участники';
 
   @override
-  String get eventEditorCapacityHelper => 'Включая вас, не меньше 2';
+  String get eventEditorJoinOpen => 'Открытая';
 
   @override
-  String get eventEditorJoinPolicyLabel => 'Как присоединяются';
-
-  @override
-  String get eventEditorJoinOpen => 'Свободно';
-
-  @override
-  String get eventEditorJoinApproval => 'По одобрению';
+  String get eventEditorJoinApproval => 'По заявке';
 
   @override
   String get eventEditorJoinOpenDescription =>
@@ -372,35 +345,29 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorJoinAdjusted =>
-      'Публичная встреча на 2 человека требует вашего одобрения каждой заявки, поэтому выбрано «По одобрению».';
+      'Для публичных встреч на двоих вы сами подтверждаете участника. Встреча пройдёт проверку перед публикацией.';
 
   @override
   String get eventEditorLanguagesLabel => 'Языки встречи';
 
   @override
-  String get eventEditorLanguagesAdd => 'Добавить язык';
-
-  @override
-  String get eventEditorLanguagesPlaceholder => 'Выберите языки';
-
-  @override
   String get eventEditorLanguageRu => 'Русский';
 
   @override
-  String get eventEditorLanguageKk => 'Казахский';
+  String get eventEditorLanguageKk => 'Қазақша';
 
   @override
-  String get eventEditorLanguageEn => 'Английский';
+  String get eventEditorLanguageEn => 'English';
 
   @override
   String get eventEditorLanguageOther => 'Другой';
 
   @override
-  String get eventEditorRestrictionCheckbox => 'Добавить ограничение';
+  String get eventEditorRestrictionCheckbox => 'Ограничение участия';
 
   @override
   String get eventEditorRestrictionDescription =>
-      'По возрасту или полу, всегда с причиной.';
+      'Возраст от 18 или только для женщин / мужчин — с обоснованием';
 
   @override
   String get eventEditorAgeMinLabel => 'Минимальный возраст';
@@ -409,22 +376,10 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorAgeMaxLabel => 'Максимальный возраст (необязательно)';
 
   @override
-  String get eventEditorGenderLabel => 'Пол';
+  String get eventEditorJustificationLabel => 'Почему ограничение';
 
   @override
-  String get eventEditorGenderPlaceholder => 'Любой';
-
-  @override
-  String get eventEditorGenderFemale => 'Женщины';
-
-  @override
-  String get eventEditorGenderMale => 'Мужчины';
-
-  @override
-  String get eventEditorJustificationLabel => 'Причина ограничения';
-
-  @override
-  String get eventEditorJustificationPlaceholder => 'Выберите причину';
+  String get eventEditorJustificationPlaceholder => 'Выберите из списка';
 
   @override
   String get eventEditorJustificationComfort => 'Комфорт и доверие в группе';
@@ -445,7 +400,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorSkillAny => 'Любой уровень';
 
   @override
-  String get eventEditorSkillBeginner => 'Начинающий';
+  String get eventEditorSkillBeginner => 'Начальный';
 
   @override
   String get eventEditorSkillIntermediate => 'Средний';
@@ -454,16 +409,10 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorSkillAdvanced => 'Продвинутый';
 
   @override
-  String get eventEditorEquipmentLabel => 'Что взять с собой';
+  String get eventEditorEquipmentLabel => 'Снаряжение';
 
   @override
   String get eventEditorEquipmentPlaceholder => 'Например, кроссовки и вода';
-
-  @override
-  String get eventEditorErrorRequired => 'Заполните это поле';
-
-  @override
-  String get eventEditorErrorVisibility => 'Выберите: публичная или приватная';
 
   @override
   String eventEditorErrorLength(int min, int max) {
@@ -471,14 +420,13 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   }
 
   @override
-  String get eventEditorErrorStartInPast => 'Начало должно быть в будущем';
+  String get eventEditorErrorStartInPast => 'Это время уже прошло';
 
   @override
-  String get eventEditorErrorEndBeforeStart =>
-      'Окончание должно быть позже начала';
+  String get eventEditorErrorEndBeforeStart => 'Конец должен быть позже начала';
 
   @override
-  String get eventEditorErrorCapacity => 'Не меньше 2 человек: вы и ещё один';
+  String get eventEditorErrorCapacity => 'Минимум 2 участника: вы и ещё один';
 
   @override
   String get eventEditorErrorAgeBelowAdult => 'Минимум — 18 лет';
@@ -488,11 +436,12 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Максимум не может быть меньше минимума';
 
   @override
-  String get eventEditorErrorJustification => 'Выберите причину ограничения';
+  String get eventEditorErrorJustification =>
+      'Выберите обоснование — без него опубликовать нельзя';
 
   @override
   String get eventEditorErrorRestrictionEmpty =>
-      'Укажите возраст или пол либо уберите ограничение';
+      'Выберите, кто может записаться, либо уберите ограничение';
 
   @override
   String get eventPlaceTitle => 'Место встречи';
@@ -608,104 +557,39 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPlaceUseTyped => 'Использовать этот адрес';
 
   @override
-  String get eventEditorLocationLabel => 'Место события';
-
-  @override
-  String get eventEditorLocationChoose => 'Выберите место или введите адрес';
-
-  @override
-  String get eventEditorLocationChange => 'Изменить';
-
-  @override
   String get eventEditorLocationNoPoint => 'Точка на карте пока не задана';
 
   @override
-  String get eventEditorMeetingPointLabel => 'Точка сбора (необязательно)';
-
-  @override
-  String get eventEditorMeetingPointAdd => 'Добавить точку сбора';
-
-  @override
-  String get eventEditorMeetingPointRemove => 'Убрать';
-
-  @override
-  String get eventEditorMeetingNoteLabel => 'Пояснение к точке сбора';
+  String get eventEditorMeetingPointLabel => 'Точка сбора';
 
   @override
   String get eventEditorPhotosLabel => 'Фото';
 
   @override
-  String get eventEditorPhotosHint =>
-      'До 5 фото в формате JPEG, PNG или HEIC, до 10 МБ каждое. Первое — обложка.';
-
-  @override
   String get eventEditorPhotosAdd => 'Добавить фото';
 
   @override
-  String get eventEditorPhotosAltLabel => 'Описание фотографий';
+  String get eventEditorPhotosAltLabel => 'Описание фото';
 
   @override
   String get eventEditorPhotosAltHelper =>
-      'Необязательно. Одно описание для всех фото: что на них, для тех, кто их не видит.';
-
-  @override
-  String get eventEditorPhotoCover => 'Обложка';
-
-  @override
-  String get eventEditorPhotoMoveLeft => 'Левее';
-
-  @override
-  String get eventEditorPhotoMoveRight => 'Правее';
-
-  @override
-  String eventEditorPhotoPosition(int index, int total) {
-    return 'Фото $index из $total';
-  }
+      'Необязательно · одно описание для всех фото';
 
   @override
   String get eventEditorPhotoRemove => 'Убрать фото';
 
   @override
-  String eventEditorPhotoUploading(String filename) {
-    return 'Загружаем $filename';
-  }
+  String get eventEditorPhotoTooLarge => 'Файл больше 10 МБ';
 
   @override
-  String eventEditorPhotoTooLarge(String filename) {
-    return '$filename больше 10 МБ';
-  }
+  String get eventEditorPhotoUnsupported => 'Подходят только JPEG, PNG и HEIC';
 
   @override
-  String eventEditorPhotoUnsupported(String filename) {
-    return '$filename — не фото JPEG, PNG или HEIC';
-  }
-
-  @override
-  String eventEditorPhotoUnreadable(String filename) {
-    return '$filename не подошло и было убрано';
-  }
-
-  @override
-  String eventEditorPhotoFailed(String filename) {
-    return '$filename не загрузилось. Попробуйте добавить снова.';
-  }
-
-  @override
-  String get eventEditorPhotoDismiss => 'Понятно';
+  String get eventEditorPhotoUnreadable =>
+      'Фото не подошло и не будет добавлено';
 
   @override
   String get eventEditorPublish => 'Опубликовать';
-
-  @override
-  String get eventEditorPublishFixFields =>
-      'Исправьте отмеченные поля. Черновик сохранён.';
-
-  @override
-  String get eventEditorPublished => 'Встреча опубликована';
-
-  @override
-  String get eventEditorUnderReview =>
-      'Отправлено на проверку. Мы сообщим, когда будет решение.';
 
   @override
   String get eventEditorRestrictedTitle => 'Сейчас нельзя публиковать встречи';
@@ -721,14 +605,11 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorRestrictedClose => 'Закрыть';
 
   @override
-  String get eventEditorProhibitedTitle => 'В публикации отказано';
+  String get eventEditorProhibitedTitle => 'Правило P19';
 
   @override
   String get eventEditorProhibitedDescription =>
-      'Название или описание нарушает правило P19 Правил сообщества: встречи с сексуальной целью или для знакомств запрещены. Измените текст и попробуйте снова.';
-
-  @override
-  String get eventEditorProhibitedEdit => 'Изменить текст';
+      'Kezin не для знакомств и встреч с интимными целями. Измените описание, чтобы продолжить.';
 
   @override
   String get eventEditorPhotoInvalid =>
@@ -876,17 +757,28 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Сохранено. Встреча скрыта, пока модератор не проверит новый текст.';
 
   @override
-  String get eventEditNoticeTitle => 'Участников предупредим';
+  String get eventEditNoticeTitle => 'Сохранить изменения?';
 
   @override
-  String get eventEditNoticeDescription =>
-      'Вы изменили дату, время или место. Записавшиеся и ожидающие получат уведомление, их подтверждения сбросятся, а выйти можно будет без штрафа в течение 24 часов.';
+  String eventEditNoticeDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count участника и люди из листа ожидания получат уведомление об изменениях.',
+      many:
+          '$count участников и люди из листа ожидания получат уведомление об изменениях.',
+      few:
+          '$count участника и люди из листа ожидания получат уведомление об изменениях.',
+      one:
+          '$count участник и люди из листа ожидания получат уведомление об изменениях.',
+      zero: 'Записавшиеся и люди из листа ожидания получат уведомление об изменениях.',
+    );
+    return '$_temp0 Подтверждения сбросятся, 24 часа можно выйти без последствий.';
+  }
 
   @override
-  String get eventEditNoticeConfirm => 'Сохранить изменения';
-
-  @override
-  String get eventEditNoticeKeep => 'Продолжить правку';
+  String get eventEditNoticeConfirm => 'Сохранить и уведомить';
 
   @override
   String get eventEditErrorCapacity =>
@@ -1510,4 +1402,625 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventAttendanceNotRecorded => 'Явка не отмечена';
+
+  @override
+  String get eventEditorCancel => 'Отмена';
+
+  @override
+  String get eventEditorDone => 'Готово';
+
+  @override
+  String get eventEditorAdd => 'Добавить';
+
+  @override
+  String get eventEditorChange => 'Изменить';
+
+  @override
+  String eventEditorEditBlock(String block) {
+    return 'Изменить: $block';
+  }
+
+  @override
+  String eventEditorAddBlock(String block) {
+    return 'Добавить: $block';
+  }
+
+  @override
+  String eventEditorRemaining(int count) {
+    return 'Осталось заполнить: $count';
+  }
+
+  @override
+  String eventEditorErrorsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ошибки на странице',
+      many: '$count ошибок на странице',
+      few: '$count ошибки на странице',
+      one: '$count ошибка на странице',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorsMessage =>
+      'Исправьте блоки ниже — черновик сохранён.';
+
+  @override
+  String get eventEditorDraftOfferTitle => 'Продолжить черновик?';
+
+  @override
+  String eventEditorDraftOfferSummary(String title, String savedAt) {
+    return '«$title» · сохранено $savedAt. Можно продолжить или начать новую встречу.';
+  }
+
+  @override
+  String get eventEditorDraftOfferHint =>
+      'Можно продолжить или начать новую встречу.';
+
+  @override
+  String get eventEditorDraftRestored => 'Черновик восстановлен';
+
+  @override
+  String get eventEditorStartOver => 'Начать заново';
+
+  @override
+  String get eventEditorDeleteDraftTitle => 'Удалить черновик?';
+
+  @override
+  String get eventEditorDeleteDraftDescription =>
+      'Черновик и добавленные фото будут удалены — восстановить их нельзя. Опубликованные встречи не затрагиваются.';
+
+  @override
+  String get eventEditorDeleteDraftConfirm => 'Удалить черновик';
+
+  @override
+  String get eventEditorOfflineTitle => 'Нет сети';
+
+  @override
+  String get eventEditorOfflineMessage =>
+      'Черновик сохраняется на устройстве и отправится, когда появится интернет. Опубликовать пока нельзя.';
+
+  @override
+  String get eventEditorPublishFailed =>
+      'Не удалось опубликовать. Черновик сохранён';
+
+  @override
+  String get eventEditorSaveFailed => 'Не удалось сохранить изменения';
+
+  @override
+  String get eventEditorProhibitedOpenRule => 'Открыть правило';
+
+  @override
+  String get eventEditorReviewTitle => 'Эта встреча пройдёт проверку';
+
+  @override
+  String get eventEditorReviewMessage =>
+      'Встречи на двоих и встречи с ограничением по полу всегда проверяет модератор перед публикацией — обычно до 2 часов.';
+
+  @override
+  String get eventEditorDuplicatedTitle => 'Скопировано всё, кроме дат';
+
+  @override
+  String get eventEditorDuplicatedMessage =>
+      'Участники, чат и записи не переносятся. Укажите новые дату и время.';
+
+  @override
+  String get eventEditorPublishedTitle => 'Встреча опубликована';
+
+  @override
+  String get eventEditorPublishedPrivate =>
+      'Приватная встреча видна по ссылке. Поделитесь ею с теми, кого хотите позвать.';
+
+  @override
+  String get eventEditorPublishedPublic => 'Встречу видно в ленте и поиске.';
+
+  @override
+  String get eventEditorOpenEvent => 'Открыть встречу';
+
+  @override
+  String get eventEditorShare => 'Поделиться';
+
+  @override
+  String get eventEditorUnderReviewTitle => 'Отправлена на проверку';
+
+  @override
+  String get eventEditorUnderReviewMessage =>
+      'Обычно решение занимает до 2 часов (09:00–23:00), максимум 24 часа. Пришлём уведомление, когда встреча появится в ленте.';
+
+  @override
+  String get eventEditorToEvent => 'К встрече';
+
+  @override
+  String get eventEditorToHome => 'На главную';
+
+  @override
+  String eventEditorSavedNotified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сохранено. $count человека уведомлены',
+      many: 'Сохранено. $count человек уведомлены',
+      few: 'Сохранено. $count человека уведомлены',
+      one: 'Сохранено. $count человек уведомлён',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditLateTitle => 'До начала меньше 2 часов';
+
+  @override
+  String get eventEditLateDescription =>
+      'Участники уже подтвердили участие. Если после изменения половина из них откажется, правка засчитается как отмена встречи.';
+
+  @override
+  String get eventEditLateConfirm => 'Всё равно сохранить';
+
+  @override
+  String get eventEditCapacityTitle => 'Нельзя уменьшить вместимость';
+
+  @override
+  String eventEditCapacityMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сейчас записались $count человека. Укажите $count или больше.',
+      many: 'Сейчас записались $count человек. Укажите $count или больше.',
+      few: 'Сейчас записались $count человека. Укажите $count или больше.',
+      one: 'Сейчас записался $count человек. Укажите $count или больше.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventEditorErrorCapacityJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Записались $count человека — не меньше $count',
+      many: 'Записались $count человек — не меньше $count',
+      few: 'Записались $count человека — не меньше $count',
+      one: 'Записался $count человек — не меньше $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditRestrictionLockedLabel => 'Ограничение';
+
+  @override
+  String get eventEditRestrictionLockedValue => 'Без ограничений';
+
+  @override
+  String get eventEditRestrictionLockedHelper =>
+      'Нельзя добавить после записи участников. Отмените встречу и создайте новую.';
+
+  @override
+  String get eventEditorTitlePlaceholder => 'Название встречи';
+
+  @override
+  String get eventEditorCategoryMissing => 'Категория не выбрана';
+
+  @override
+  String get eventEditorTypeMissing => 'Тип не выбран';
+
+  @override
+  String eventEditorErrorMin(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'Минимум $min символа',
+      many: 'Минимум $min символов',
+      few: 'Минимум $min символа',
+      one: 'Минимум $min символ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorCategory => 'Выберите категорию';
+
+  @override
+  String get eventEditorErrorType => 'Выберите тип';
+
+  @override
+  String get eventEditorTypeLocked =>
+      'Тип встречи нельзя изменить после публикации';
+
+  @override
+  String get eventEditorWhenPlaceholder => 'Когда встречаемся';
+
+  @override
+  String get eventEditorWherePlaceholder => 'Где встречаемся';
+
+  @override
+  String get eventEditorPeoplePlaceholder =>
+      'Сколько человек и как записываться';
+
+  @override
+  String get eventEditorExtrasPlaceholder => 'Ограничение, уровень, снаряжение';
+
+  @override
+  String get eventEditorErrorWhen => 'Укажите дату и время';
+
+  @override
+  String get eventEditorErrorWhere => 'Выберите место или введите адрес';
+
+  @override
+  String eventEditorWhenValue(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String eventEditorPeopleValue(int count, String policy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'До $count человек',
+      one: 'До $count человека',
+    );
+    return '$_temp0 · $policy';
+  }
+
+  @override
+  String get eventEditorPolicyOpenShort => 'запись открытая';
+
+  @override
+  String get eventEditorPolicyApprovalShort => 'запись по заявке';
+
+  @override
+  String eventEditorExtrasEquipment(String equipment) {
+    return 'Снаряжение: $equipment';
+  }
+
+  @override
+  String eventEditorExtrasRestriction(String restriction) {
+    return 'Ограничение: $restriction';
+  }
+
+  @override
+  String eventEditorExtrasCost(int amount) {
+    return 'Расходы вне Kezin: $amount ₸';
+  }
+
+  @override
+  String get eventEditorAboutPlaceholder =>
+      'Расскажите, чем займётесь и кому подойдёт встреча';
+
+  @override
+  String get eventEditorPhotosOptional => 'Необязательно · до 5 фото';
+
+  @override
+  String get eventEditorPhotosPrompt => 'Добавьте фото встречи';
+
+  @override
+  String get eventEditorPhotosChoose => 'Выбрать фото';
+
+  @override
+  String get eventEditorPhotosRequirements =>
+      'До 5 фото · JPEG, PNG, HEIC · до 10 МБ';
+
+  @override
+  String get eventEditorSheetHeaderTitle => 'Название и тип';
+
+  @override
+  String get eventEditorTypeLabel => 'Тип встречи';
+
+  @override
+  String get eventEditorErrorTypeSheet => 'Выберите тип встречи';
+
+  @override
+  String get eventEditorTypeLockedSheet => 'Нельзя изменить после публикации';
+
+  @override
+  String get eventEditorCategoryMore => 'Ещё';
+
+  @override
+  String get eventEditorStart => 'Начало';
+
+  @override
+  String get eventEditorEnd => 'Конец';
+
+  @override
+  String get eventEditorDateLabel => 'Дата';
+
+  @override
+  String get eventEditorTimeLabel => 'Время';
+
+  @override
+  String get eventEditorDatePlaceholder => 'ДД.ММ';
+
+  @override
+  String get eventEditorTimePlaceholder => 'ЧЧ:ММ';
+
+  @override
+  String get eventEditorDateExample => 'Например, 14.12';
+
+  @override
+  String get eventEditorEndAfterStart => 'Подставим после начала';
+
+  @override
+  String get eventEditorSameDay => 'Тот же день';
+
+  @override
+  String eventEditorToday(String date) {
+    return 'Сегодня, $date';
+  }
+
+  @override
+  String get eventEditorWhenCaption =>
+      'Время Алматы · дату и время можно ввести с клавиатуры или выбрать по значку';
+
+  @override
+  String get eventEditorSoonTitle => 'Встреча начнётся меньше чем через час';
+
+  @override
+  String get eventEditorSoonMessage =>
+      'Напоминание за 24 часа участникам не придёт. Опубликовать всё равно можно.';
+
+  @override
+  String eventEditorPlaceClosedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'в понедельник',
+        'tue': 'во вторник',
+        'wed': 'в среду',
+        'thu': 'в четверг',
+        'fri': 'в пятницу',
+        'sat': 'в субботу',
+        'other': 'в воскресенье',
+      },
+    );
+    return '$place $_temp0 работает $hours, встреча в $time. Опубликовать можно, если договорились с заведением.';
+  }
+
+  @override
+  String eventEditorPlaceClosedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'в понедельник',
+        'tue': 'во вторник',
+        'wed': 'в среду',
+        'thu': 'в четверг',
+        'fri': 'в пятницу',
+        'sat': 'в субботу',
+        'other': 'в воскресенье',
+      },
+    );
+    return '$place $_temp0 не работает. Опубликовать можно, если договорились с заведением.';
+  }
+
+  @override
+  String get eventEditorHoursChangedTitle => 'Часы места изменились';
+
+  @override
+  String eventEditorHoursChangedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'в понедельник',
+        'tue': 'во вторник',
+        'wed': 'в среду',
+        'thu': 'в четверг',
+        'fri': 'в пятницу',
+        'sat': 'в субботу',
+        'other': 'в воскресенье',
+      },
+    );
+    return '$place теперь работает $_temp0 $hours, ваша встреча в $time. Адрес сохранён — измените время или место.';
+  }
+
+  @override
+  String eventEditorHoursChangedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'в понедельник',
+        'tue': 'во вторник',
+        'wed': 'в среду',
+        'thu': 'в четверг',
+        'fri': 'в пятницу',
+        'sat': 'в субботу',
+        'other': 'в воскресенье',
+      },
+    );
+    return '$place теперь $_temp0 не работает. Адрес сохранён — измените время или место.';
+  }
+
+  @override
+  String get eventEditorDatePickerTitle => 'Выберите дату';
+
+  @override
+  String get eventEditorDatePickerConfirm => 'Выбрать дату';
+
+  @override
+  String get eventEditorJoinOpenUnavailable => 'Недоступно для встреч на двоих';
+
+  @override
+  String get eventEditorJoinAdjustedTitle => 'Запись только по заявке';
+
+  @override
+  String get eventEditorLanguagesHelper =>
+      'Подставили язык приложения — можно изменить';
+
+  @override
+  String get eventEditorErrorLanguages => 'Выберите хотя бы один язык';
+
+  @override
+  String get eventEditorWhereHint => 'Популярные места Алматы или любой адрес';
+
+  @override
+  String get eventEditorWherePopular => 'Выбрать из популярных мест';
+
+  @override
+  String get eventEditorWhereAddress => 'Ввести адрес';
+
+  @override
+  String get eventEditorWhereChange => 'Изменить место';
+
+  @override
+  String get eventEditorMeetingPointPlaceholder => 'Например, парковка у Медеу';
+
+  @override
+  String get eventEditorMeetingPointHelper =>
+      'Необязательно. Где собираемся перед началом';
+
+  @override
+  String get eventEditorPhotosAltPlaceholder =>
+      'Например: группа у ручья на тропе';
+
+  @override
+  String eventEditorPhotoName(int index) {
+    return 'Фото $index';
+  }
+
+  @override
+  String eventEditorPhotoSize(String size) {
+    return '$size МБ';
+  }
+
+  @override
+  String get eventEditorPhotoUploadingStatus => 'Загружаем…';
+
+  @override
+  String get eventEditorPhotoFailedStatus => 'Не удалось загрузить — повторите';
+
+  @override
+  String get eventEditorPhotoFailedMessage => 'Не удалось загрузить вложение';
+
+  @override
+  String get eventEditorPhotoMenuTitle => 'Фото встречи';
+
+  @override
+  String get eventEditorPhotoTake => 'Сделать фото';
+
+  @override
+  String get eventEditorPhotoGallery => 'Выбрать из галереи';
+
+  @override
+  String get eventEditorPhotoDelete => 'Удалить фото';
+
+  @override
+  String get eventEditorCameraAccessTitle => 'Разрешить Kezin доступ к камере?';
+
+  @override
+  String get eventEditorCameraAccessMessage =>
+      'Камера нужна, чтобы сфотографировать место для встречи.';
+
+  @override
+  String get eventEditorPhotosAccessTitle => 'Разрешить Kezin доступ к фото?';
+
+  @override
+  String get eventEditorPhotosAccessMessage =>
+      'Фото нужны, чтобы добавить их к встрече. Kezin видит только выбранные фото.';
+
+  @override
+  String get eventEditorAllow => 'Разрешить';
+
+  @override
+  String get eventEditorNotNow => 'Не сейчас';
+
+  @override
+  String get eventEditorCameraDenied => 'Нет доступа к камере';
+
+  @override
+  String get eventEditorPhotosDenied => 'Нет доступа к фото';
+
+  @override
+  String get eventEditorAccessDeniedMessage =>
+      'Разрешите доступ в настройках устройства. Черновик сохранён.';
+
+  @override
+  String get eventEditorOpenSettings => 'Открыть настройки';
+
+  @override
+  String get eventEditorRestrictionWho => 'Кто может записаться';
+
+  @override
+  String get eventEditorRestrictionWomen => 'Только для женщин';
+
+  @override
+  String get eventEditorRestrictionMen => 'Только для мужчин';
+
+  @override
+  String get eventEditorRestrictionAge => 'По возрасту';
+
+  @override
+  String eventEditorRestrictionAgeRange(int min, int max) {
+    return 'От $min до $max лет';
+  }
+
+  @override
+  String eventEditorRestrictionAgeFrom(int min) {
+    return 'От $min лет';
+  }
+
+  @override
+  String get eventEditorEquipmentHelper => 'Что взять с собой';
+
+  @override
+  String get eventEditorCostCheckbox => 'Расходы вне Kezin';
+
+  @override
+  String get eventEditorCostDescription =>
+      'Например, билеты или аренда. Kezin ничего не списывает';
+
+  @override
+  String get eventEditorCostAmountLabel => 'Сумма, ₸';
+
+  @override
+  String get eventEditorCostAmountHelper => 'С человека';
+
+  @override
+  String get eventEditorErrorCostAmount => 'Укажите сумму';
+
+  @override
+  String get eventEditorCostCoversLabel => 'Что покрывает';
+
+  @override
+  String get eventEditorCostCoversPlaceholder =>
+      'Например: вход в парк и трансфер';
+
+  @override
+  String get eventEditorErrorCostCovers => 'Укажите, что входит в сумму';
+
+  @override
+  String get eventEditorCostHowPaidLabel => 'Как оплачивается';
+
+  @override
+  String get eventEditorCostHowPaidOnSite => 'На месте организатору';
+
+  @override
+  String get eventEditorCostHowPaidTransfer => 'Переводом организатору';
+
+  @override
+  String get eventEditorCostHowPaidVenue => 'На месте, каждый за себя';
+
+  @override
+  String get eventEditorCostNotice =>
+      'Расходы показываются на карточке встречи. Оплата проходит вне Kezin.';
+
+  @override
+  String get eventEditorRuleText =>
+      'Правило P19 Правил сообщества: встречи с сексуальной целью и для знакомств запрещены. Название и описание встречи не должны к ним приглашать.';
+
+  @override
+  String get eventEditorRuleClose => 'Понятно';
+
+  @override
+  String get eventEditorCategoriesTitle => 'Категория';
 }

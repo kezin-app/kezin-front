@@ -2,6 +2,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'cost_outside.dart';
+
 part 'attributes.g.dart';
 
 @JsonSerializable(
@@ -13,6 +15,7 @@ class Attributes {
   const Attributes({
     this.skillLevel,
     this.equipment,
+    this.costOutside,
     this.additionalProperties = const {},
   });
 
@@ -25,7 +28,14 @@ class Attributes {
   @JsonKey(includeIfNull: false)
   final String? equipment;
 
-  static const _knownKeys = <String>{"skill_level", "equipment"};
+  @JsonKey(name: "cost_outside", includeIfNull: false)
+  final CostOutside? costOutside;
+
+  static const _knownKeys = <String>{
+    "skill_level",
+    "equipment",
+    "cost_outside",
+  };
 
   @JsonKey(
     readValue: Attributes._extras,

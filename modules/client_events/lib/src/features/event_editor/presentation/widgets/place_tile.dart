@@ -9,10 +9,20 @@ import 'package:shared/shared.dart';
 /// access rule with the date they were last checked, a short description
 /// and the number of upcoming meetups.
 class PlaceTile extends StatelessWidget {
-  const PlaceTile({required this.place, required this.onTap, super.key});
+  const PlaceTile({
+    required this.place,
+    this.onTap,
+    this.selected = false,
+    super.key,
+  });
 
   final PlaceSummary place;
-  final VoidCallback onTap;
+
+  /// Opens the place; null for the chosen place of the «Где» sheet.
+  final VoidCallback? onTap;
+
+  /// The place is the chosen Event Location.
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +43,7 @@ class PlaceTile extends StatelessWidget {
       address: address.isEmpty ? null : address,
       hours: hours,
       description: place.shortDescription,
+      selected: selected,
       onTap: onTap,
     );
   }

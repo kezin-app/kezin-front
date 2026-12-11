@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_page/domain/entities/event_image.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_image.dart';
 import 'package:equatable/equatable.dart';
 
 /// A person in the members list of an event: display name and avatar only

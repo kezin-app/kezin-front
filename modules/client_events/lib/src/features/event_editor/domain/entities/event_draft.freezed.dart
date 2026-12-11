@@ -448,16 +448,163 @@ as String,
 }
 
 /// @nodoc
+mixin _$DraftCostOutside {
+
+/// Tenge per person.
+ int? get amountKzt; String get covers;/// How it is paid, as the Organizer chose or wrote it; empty is unset.
+ String get howPaid;
+/// Create a copy of DraftCostOutside
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DraftCostOutsideCopyWith<DraftCostOutside> get copyWith => _$DraftCostOutsideCopyWithImpl<DraftCostOutside>(this as DraftCostOutside, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as DraftCostOutside;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DraftCostOutside&&(identical(other.amountKzt, _this.amountKzt) || other.amountKzt == _this.amountKzt)&&(identical(other.covers, _this.covers) || other.covers == _this.covers)&&(identical(other.howPaid, _this.howPaid) || other.howPaid == _this.howPaid));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as DraftCostOutside;
+  return Object.hash(runtimeType,_this.amountKzt,_this.covers,_this.howPaid);
+}
+
+@override
+String toString() {
+  final _this = this as DraftCostOutside;
+  return 'DraftCostOutside(amountKzt: ${_this.amountKzt}, covers: ${_this.covers}, howPaid: ${_this.howPaid})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DraftCostOutsideCopyWith<$Res>  {
+  factory $DraftCostOutsideCopyWith(DraftCostOutside value, $Res Function(DraftCostOutside) _then) = _$DraftCostOutsideCopyWithImpl;
+@useResult
+$Res call({
+ int? amountKzt, String covers, String howPaid
+});
+
+
+
+
+}
+/// @nodoc
+class _$DraftCostOutsideCopyWithImpl<$Res>
+    implements $DraftCostOutsideCopyWith<$Res> {
+  _$DraftCostOutsideCopyWithImpl(this._self, this._then);
+
+  final DraftCostOutside _self;
+  final $Res Function(DraftCostOutside) _then;
+
+/// Create a copy of DraftCostOutside
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? amountKzt = freezed,Object? covers = null,Object? howPaid = null,}) {
+  return _then(DraftCostOutside(
+amountKzt: freezed == amountKzt ? _self.amountKzt : amountKzt // ignore: cast_nullable_to_non_nullable
+as int?,covers: null == covers ? _self.covers : covers // ignore: cast_nullable_to_non_nullable
+as String,howPaid: null == howPaid ? _self.howPaid : howPaid // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+
+/// @nodoc
+
+
+class _DraftCostOutside implements DraftCostOutside {
+  const _DraftCostOutside({this.amountKzt, this.covers = '', this.howPaid = ''});
+  
+
+/// Tenge per person.
+@override final  int? amountKzt;
+@override@JsonKey() final  String covers;
+/// How it is paid, as the Organizer chose or wrote it; empty is unset.
+@override@JsonKey() final  String howPaid;
+
+/// Create a copy of DraftCostOutside
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DraftCostOutsideCopyWith<_DraftCostOutside> get copyWith => __$DraftCostOutsideCopyWithImpl<_DraftCostOutside>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DraftCostOutside&&(identical(other.amountKzt, amountKzt) || other.amountKzt == amountKzt)&&(identical(other.covers, covers) || other.covers == covers)&&(identical(other.howPaid, howPaid) || other.howPaid == howPaid));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,amountKzt,covers,howPaid);
+}
+
+@override
+String toString() {
+    return 'DraftCostOutside(amountKzt: $amountKzt, covers: $covers, howPaid: $howPaid)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DraftCostOutsideCopyWith<$Res> implements $DraftCostOutsideCopyWith<$Res> {
+  factory _$DraftCostOutsideCopyWith(_DraftCostOutside value, $Res Function(_DraftCostOutside) _then) = __$DraftCostOutsideCopyWithImpl;
+@override @useResult
+$Res call({
+ int? amountKzt, String covers, String howPaid
+});
+
+
+
+
+}
+/// @nodoc
+class __$DraftCostOutsideCopyWithImpl<$Res>
+    implements _$DraftCostOutsideCopyWith<$Res> {
+  __$DraftCostOutsideCopyWithImpl(this._self, this._then);
+
+  final _DraftCostOutside _self;
+  final $Res Function(_DraftCostOutside) _then;
+
+/// Create a copy of DraftCostOutside
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? amountKzt = freezed,Object? covers = null,Object? howPaid = null,}) {
+  return _then(_DraftCostOutside(
+amountKzt: freezed == amountKzt ? _self.amountKzt : amountKzt // ignore: cast_nullable_to_non_nullable
+as int?,covers: null == covers ? _self.covers : covers // ignore: cast_nullable_to_non_nullable
+as String,howPaid: null == howPaid ? _self.howPaid : howPaid // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$EventDraft {
 
 /// Idempotency key of the publication, assigned with the first save.
  String? get clientDraftId; DraftVisibility? get visibility; String get title; String get description; String? get categoryId; DateTime? get startAt; DateTime? get endAt; DraftLocation? get location; DraftMeetingPoint? get meetingPoint; int? get capacity; DraftJoinPolicy get joinPolicy;/// True while the policy was switched to Approval by rule A5, so the
-/// form explains why.
- bool get joinPolicyAdjusted; Set<DraftLanguage> get languages; DraftRestriction? get restriction; DraftSkillLevel? get skillLevel; String get equipment;/// Up to 5 photos; the first is the cover (BRQ-04 R7).
+/// editor explains why.
+ bool get joinPolicyAdjusted; Set<DraftLanguage> get languages; DraftRestriction? get restriction; DraftSkillLevel? get skillLevel; String get equipment; DraftCostOutside? get costOutside;/// Up to 5 photos; the first is the cover (BRQ-04 R7).
  List<DraftPhoto> get photos;/// One optional description for all [photos], sent as the alt text of
 /// each of them; empty means none (founder decision 2026-12-05, replaces
 /// the per-photo description of BRQ-04 A17).
- String get photosAltText;
+ String get photosAltText;/// When the Draft was last kept on the device; null for a Draft kept
+/// before this was recorded and for an event being edited.
+ DateTime? get savedAt;
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -469,20 +616,20 @@ $EventDraftCopyWith<EventDraft> get copyWith => _$EventDraftCopyWithImpl<EventDr
 @override
 bool operator ==(Object other) {
   final _this = this as EventDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.clientDraftId, _this.clientDraftId) || other.clientDraftId == _this.clientDraftId)&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.meetingPoint, _this.meetingPoint) || other.meetingPoint == _this.meetingPoint)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.joinPolicy, _this.joinPolicy) || other.joinPolicy == _this.joinPolicy)&&(identical(other.joinPolicyAdjusted, _this.joinPolicyAdjusted) || other.joinPolicyAdjusted == _this.joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _this.languages)&&(identical(other.restriction, _this.restriction) || other.restriction == _this.restriction)&&(identical(other.skillLevel, _this.skillLevel) || other.skillLevel == _this.skillLevel)&&(identical(other.equipment, _this.equipment) || other.equipment == _this.equipment)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.photosAltText, _this.photosAltText) || other.photosAltText == _this.photosAltText));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.clientDraftId, _this.clientDraftId) || other.clientDraftId == _this.clientDraftId)&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.meetingPoint, _this.meetingPoint) || other.meetingPoint == _this.meetingPoint)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.joinPolicy, _this.joinPolicy) || other.joinPolicy == _this.joinPolicy)&&(identical(other.joinPolicyAdjusted, _this.joinPolicyAdjusted) || other.joinPolicyAdjusted == _this.joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _this.languages)&&(identical(other.restriction, _this.restriction) || other.restriction == _this.restriction)&&(identical(other.skillLevel, _this.skillLevel) || other.skillLevel == _this.skillLevel)&&(identical(other.equipment, _this.equipment) || other.equipment == _this.equipment)&&(identical(other.costOutside, _this.costOutside) || other.costOutside == _this.costOutside)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.photosAltText, _this.photosAltText) || other.photosAltText == _this.photosAltText)&&(identical(other.savedAt, _this.savedAt) || other.savedAt == _this.savedAt));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventDraft;
-  return Object.hash(runtimeType,_this.clientDraftId,_this.visibility,_this.title,_this.description,_this.categoryId,_this.startAt,_this.endAt,_this.location,_this.meetingPoint,_this.capacity,_this.joinPolicy,_this.joinPolicyAdjusted,const DeepCollectionEquality().hash(_this.languages),_this.restriction,_this.skillLevel,_this.equipment,const DeepCollectionEquality().hash(_this.photos),_this.photosAltText);
+  return Object.hashAll([runtimeType,_this.clientDraftId,_this.visibility,_this.title,_this.description,_this.categoryId,_this.startAt,_this.endAt,_this.location,_this.meetingPoint,_this.capacity,_this.joinPolicy,_this.joinPolicyAdjusted,const DeepCollectionEquality().hash(_this.languages),_this.restriction,_this.skillLevel,_this.equipment,_this.costOutside,const DeepCollectionEquality().hash(_this.photos),_this.photosAltText,_this.savedAt]);
 }
 
 @override
 String toString() {
   final _this = this as EventDraft;
-  return 'EventDraft(clientDraftId: ${_this.clientDraftId}, visibility: ${_this.visibility}, title: ${_this.title}, description: ${_this.description}, categoryId: ${_this.categoryId}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, location: ${_this.location}, meetingPoint: ${_this.meetingPoint}, capacity: ${_this.capacity}, joinPolicy: ${_this.joinPolicy}, joinPolicyAdjusted: ${_this.joinPolicyAdjusted}, languages: ${_this.languages}, restriction: ${_this.restriction}, skillLevel: ${_this.skillLevel}, equipment: ${_this.equipment}, photos: ${_this.photos}, photosAltText: ${_this.photosAltText})';
+  return 'EventDraft(clientDraftId: ${_this.clientDraftId}, visibility: ${_this.visibility}, title: ${_this.title}, description: ${_this.description}, categoryId: ${_this.categoryId}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, location: ${_this.location}, meetingPoint: ${_this.meetingPoint}, capacity: ${_this.capacity}, joinPolicy: ${_this.joinPolicy}, joinPolicyAdjusted: ${_this.joinPolicyAdjusted}, languages: ${_this.languages}, restriction: ${_this.restriction}, skillLevel: ${_this.skillLevel}, equipment: ${_this.equipment}, costOutside: ${_this.costOutside}, photos: ${_this.photos}, photosAltText: ${_this.photosAltText}, savedAt: ${_this.savedAt})';
 }
 
 
@@ -493,11 +640,11 @@ abstract mixin class $EventDraftCopyWith<$Res>  {
   factory $EventDraftCopyWith(EventDraft value, $Res Function(EventDraft) _then) = _$EventDraftCopyWithImpl;
 @useResult
 $Res call({
- String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos, String photosAltText
+ String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, DraftCostOutside? costOutside, List<DraftPhoto> photos, String photosAltText, DateTime? savedAt
 });
 
 
-$DraftLocationCopyWith<$Res>? get location;$DraftMeetingPointCopyWith<$Res>? get meetingPoint;$DraftRestrictionCopyWith<$Res>? get restriction;
+$DraftLocationCopyWith<$Res>? get location;$DraftMeetingPointCopyWith<$Res>? get meetingPoint;$DraftRestrictionCopyWith<$Res>? get restriction;$DraftCostOutsideCopyWith<$Res>? get costOutside;
 
 }
 /// @nodoc
@@ -510,7 +657,7 @@ class _$EventDraftCopyWithImpl<$Res>
 
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,Object? photosAltText = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? costOutside = freezed,Object? photos = null,Object? photosAltText = null,Object? savedAt = freezed,}) {
   return _then(EventDraft(
 clientDraftId: freezed == clientDraftId ? _self.clientDraftId : clientDraftId // ignore: cast_nullable_to_non_nullable
 as String?,visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
@@ -528,9 +675,11 @@ as bool,languages: null == languages ? _self.languages : languages // ignore: ca
 as Set<DraftLanguage>,restriction: freezed == restriction ? _self.restriction : restriction // ignore: cast_nullable_to_non_nullable
 as DraftRestriction?,skillLevel: freezed == skillLevel ? _self.skillLevel : skillLevel // ignore: cast_nullable_to_non_nullable
 as DraftSkillLevel?,equipment: null == equipment ? _self.equipment : equipment // ignore: cast_nullable_to_non_nullable
-as String,photos: null == photos ? _self.photos : photos // ignore: cast_nullable_to_non_nullable
+as String,costOutside: freezed == costOutside ? _self.costOutside : costOutside // ignore: cast_nullable_to_non_nullable
+as DraftCostOutside?,photos: null == photos ? _self.photos : photos // ignore: cast_nullable_to_non_nullable
 as List<DraftPhoto>,photosAltText: null == photosAltText ? _self.photosAltText : photosAltText // ignore: cast_nullable_to_non_nullable
-as String,
+as String,savedAt: freezed == savedAt ? _self.savedAt : savedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 /// Create a copy of EventDraft
@@ -569,6 +718,18 @@ $DraftRestrictionCopyWith<$Res>? get restriction {
   return $DraftRestrictionCopyWith<$Res>(_self.restriction!, (value) {
     return _then(_self.copyWith(restriction: value));
   });
+}/// Create a copy of EventDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DraftCostOutsideCopyWith<$Res>? get costOutside {
+    if (_self.costOutside == null) {
+    return null;
+  }
+
+  return $DraftCostOutsideCopyWith<$Res>(_self.costOutside!, (value) {
+    return _then(_self.copyWith(costOutside: value));
+  });
 }
 }
 
@@ -578,7 +739,7 @@ $DraftRestrictionCopyWith<$Res>? get restriction {
 
 
 class _EventDraft extends EventDraft {
-  const _EventDraft({this.clientDraftId, this.visibility, this.title = '', this.description = '', this.categoryId, this.startAt, this.endAt, this.location, this.meetingPoint, this.capacity, this.joinPolicy = DraftJoinPolicy.open, this.joinPolicyAdjusted = false,  Set<DraftLanguage> languages = const <DraftLanguage>{}, this.restriction, this.skillLevel, this.equipment = '',  List<DraftPhoto> photos = const <DraftPhoto>[], this.photosAltText = ''}): _languages = languages,_photos = photos,super._();
+  const _EventDraft({this.clientDraftId, this.visibility, this.title = '', this.description = '', this.categoryId, this.startAt, this.endAt, this.location, this.meetingPoint, this.capacity, this.joinPolicy = DraftJoinPolicy.open, this.joinPolicyAdjusted = false,  Set<DraftLanguage> languages = const <DraftLanguage>{}, this.restriction, this.skillLevel, this.equipment = '', this.costOutside,  List<DraftPhoto> photos = const <DraftPhoto>[], this.photosAltText = '', this.savedAt}): _languages = languages,_photos = photos,super._();
   
 
 /// Idempotency key of the publication, assigned with the first save.
@@ -594,7 +755,7 @@ class _EventDraft extends EventDraft {
 @override final  int? capacity;
 @override@JsonKey() final  DraftJoinPolicy joinPolicy;
 /// True while the policy was switched to Approval by rule A5, so the
-/// form explains why.
+/// editor explains why.
 @override@JsonKey() final  bool joinPolicyAdjusted;
  final  Set<DraftLanguage> _languages;
 @override@JsonKey() Set<DraftLanguage> get languages {
@@ -606,6 +767,7 @@ class _EventDraft extends EventDraft {
 @override final  DraftRestriction? restriction;
 @override final  DraftSkillLevel? skillLevel;
 @override@JsonKey() final  String equipment;
+@override final  DraftCostOutside? costOutside;
 /// Up to 5 photos; the first is the cover (BRQ-04 R7).
  final  List<DraftPhoto> _photos;
 /// Up to 5 photos; the first is the cover (BRQ-04 R7).
@@ -619,6 +781,9 @@ class _EventDraft extends EventDraft {
 /// each of them; empty means none (founder decision 2026-12-05, replaces
 /// the per-photo description of BRQ-04 A17).
 @override@JsonKey() final  String photosAltText;
+/// When the Draft was last kept on the device; null for a Draft kept
+/// before this was recorded and for an event being edited.
+@override final  DateTime? savedAt;
 
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -630,18 +795,18 @@ _$EventDraftCopyWith<_EventDraft> get copyWith => __$EventDraftCopyWithImpl<_Eve
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.clientDraftId, clientDraftId) || other.clientDraftId == clientDraftId)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.meetingPoint, meetingPoint) || other.meetingPoint == meetingPoint)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.joinPolicy, joinPolicy) || other.joinPolicy == joinPolicy)&&(identical(other.joinPolicyAdjusted, joinPolicyAdjusted) || other.joinPolicyAdjusted == joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _languages)&&(identical(other.restriction, restriction) || other.restriction == restriction)&&(identical(other.skillLevel, skillLevel) || other.skillLevel == skillLevel)&&(identical(other.equipment, equipment) || other.equipment == equipment)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.photosAltText, photosAltText) || other.photosAltText == photosAltText));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.clientDraftId, clientDraftId) || other.clientDraftId == clientDraftId)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.meetingPoint, meetingPoint) || other.meetingPoint == meetingPoint)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.joinPolicy, joinPolicy) || other.joinPolicy == joinPolicy)&&(identical(other.joinPolicyAdjusted, joinPolicyAdjusted) || other.joinPolicyAdjusted == joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _languages)&&(identical(other.restriction, restriction) || other.restriction == restriction)&&(identical(other.skillLevel, skillLevel) || other.skillLevel == skillLevel)&&(identical(other.equipment, equipment) || other.equipment == equipment)&&(identical(other.costOutside, costOutside) || other.costOutside == costOutside)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.photosAltText, photosAltText) || other.photosAltText == photosAltText)&&(identical(other.savedAt, savedAt) || other.savedAt == savedAt));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,clientDraftId,visibility,title,description,categoryId,startAt,endAt,location,meetingPoint,capacity,joinPolicy,joinPolicyAdjusted,const DeepCollectionEquality().hash(_languages),restriction,skillLevel,equipment,const DeepCollectionEquality().hash(_photos),photosAltText);
+    return Object.hashAll([runtimeType,clientDraftId,visibility,title,description,categoryId,startAt,endAt,location,meetingPoint,capacity,joinPolicy,joinPolicyAdjusted,const DeepCollectionEquality().hash(_languages),restriction,skillLevel,equipment,costOutside,const DeepCollectionEquality().hash(_photos),photosAltText,savedAt]);
 }
 
 @override
 String toString() {
-    return 'EventDraft(clientDraftId: $clientDraftId, visibility: $visibility, title: $title, description: $description, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, location: $location, meetingPoint: $meetingPoint, capacity: $capacity, joinPolicy: $joinPolicy, joinPolicyAdjusted: $joinPolicyAdjusted, languages: $languages, restriction: $restriction, skillLevel: $skillLevel, equipment: $equipment, photos: $photos, photosAltText: $photosAltText)';
+    return 'EventDraft(clientDraftId: $clientDraftId, visibility: $visibility, title: $title, description: $description, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, location: $location, meetingPoint: $meetingPoint, capacity: $capacity, joinPolicy: $joinPolicy, joinPolicyAdjusted: $joinPolicyAdjusted, languages: $languages, restriction: $restriction, skillLevel: $skillLevel, equipment: $equipment, costOutside: $costOutside, photos: $photos, photosAltText: $photosAltText, savedAt: $savedAt)';
 }
 
 
@@ -652,11 +817,11 @@ abstract mixin class _$EventDraftCopyWith<$Res> implements $EventDraftCopyWith<$
   factory _$EventDraftCopyWith(_EventDraft value, $Res Function(_EventDraft) _then) = __$EventDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos, String photosAltText
+ String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, DraftCostOutside? costOutside, List<DraftPhoto> photos, String photosAltText, DateTime? savedAt
 });
 
 
-@override $DraftLocationCopyWith<$Res>? get location;@override $DraftMeetingPointCopyWith<$Res>? get meetingPoint;@override $DraftRestrictionCopyWith<$Res>? get restriction;
+@override $DraftLocationCopyWith<$Res>? get location;@override $DraftMeetingPointCopyWith<$Res>? get meetingPoint;@override $DraftRestrictionCopyWith<$Res>? get restriction;@override $DraftCostOutsideCopyWith<$Res>? get costOutside;
 
 }
 /// @nodoc
@@ -669,7 +834,7 @@ class __$EventDraftCopyWithImpl<$Res>
 
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,Object? photosAltText = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? costOutside = freezed,Object? photos = null,Object? photosAltText = null,Object? savedAt = freezed,}) {
   return _then(_EventDraft(
 clientDraftId: freezed == clientDraftId ? _self.clientDraftId : clientDraftId // ignore: cast_nullable_to_non_nullable
 as String?,visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
@@ -687,9 +852,11 @@ as bool,languages: null == languages ? _self._languages : languages // ignore: c
 as Set<DraftLanguage>,restriction: freezed == restriction ? _self.restriction : restriction // ignore: cast_nullable_to_non_nullable
 as DraftRestriction?,skillLevel: freezed == skillLevel ? _self.skillLevel : skillLevel // ignore: cast_nullable_to_non_nullable
 as DraftSkillLevel?,equipment: null == equipment ? _self.equipment : equipment // ignore: cast_nullable_to_non_nullable
-as String,photos: null == photos ? _self._photos : photos // ignore: cast_nullable_to_non_nullable
+as String,costOutside: freezed == costOutside ? _self.costOutside : costOutside // ignore: cast_nullable_to_non_nullable
+as DraftCostOutside?,photos: null == photos ? _self._photos : photos // ignore: cast_nullable_to_non_nullable
 as List<DraftPhoto>,photosAltText: null == photosAltText ? _self.photosAltText : photosAltText // ignore: cast_nullable_to_non_nullable
-as String,
+as String,savedAt: freezed == savedAt ? _self.savedAt : savedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -728,6 +895,18 @@ $DraftRestrictionCopyWith<$Res>? get restriction {
 
   return $DraftRestrictionCopyWith<$Res>(_self.restriction!, (value) {
     return _then(_self.copyWith(restriction: value));
+  });
+}/// Create a copy of EventDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DraftCostOutsideCopyWith<$Res>? get costOutside {
+    if (_self.costOutside == null) {
+    return null;
+  }
+
+  return $DraftCostOutsideCopyWith<$Res>(_self.costOutside!, (value) {
+    return _then(_self.copyWith(costOutside: value));
   });
 }
 }

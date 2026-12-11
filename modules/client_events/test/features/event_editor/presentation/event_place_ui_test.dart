@@ -8,8 +8,10 @@ import 'package:client_events/client_events.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/address_search_view.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_view.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_detail_view.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_tile.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/sheets/event_editor_where_sheet.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -44,7 +46,7 @@ class _Opened {
 Future<_Opened> _openPicker(
   WidgetTester tester, {
   ClientViewer viewer = member,
-  bool addressOnly = false,
+  bool addressFirst = false,
   String? categoryId,
   DateTime? startAt,
   Locale locale = const Locale('en'),
@@ -70,7 +72,7 @@ Future<_Opened> _openPicker(
     shell.root
         .push<DraftLocation>(
           EventPlacePickerRoute(
-            addressOnly: addressOnly,
+            addressFirst: addressFirst,
             categoryId: categoryId,
             startAt: startAt,
             endAt: startAt?.add(const Duration(hours: 2)),
@@ -399,11 +401,11 @@ void main() {
       expect(picked?.hasPoint, isFalse);
     });
 
-    testWidgets('the Meeting Point takes an address only: no catalog tab '
-        '(R6)', (tester) async {
-      await _openPicker(tester, addressOnly: true);
+    testWidgets('«Ввести адрес» opens on the address search, the catalog '
+        'one tab away', (tester) async {
+      await _openPicker(tester, addressFirst: true);
       final l10n = await l10nFor(const Locale('en'));
-      expect(find.text(l10n.eventPlaceTabPlaces), findsNothing);
+      expect(find.text(l10n.eventPlaceTabPlaces), findsOneWidget);
       expect(find.byType(AddressSearchView), findsOneWidget);
       expect(find.text('Kok-Zhailau'), findsNothing);
     });
@@ -419,29 +421,70 @@ void main() {
     });
   });
 
-  group('in the form (BRQ-04 S7.4, S7.5, A19, AC16, AC17)', () {
+  group('in the «Где» sheet (BRQ-04 S7.4, S7.5, R6, A19, AC16, AC17)', () {
+    Future<void> openWhere(
+      WidgetTester tester,
+      ClientEventsLocalizations l10n, {
+      bool filled = false,
+    }) => tapAndSettle(
+      tester,
+      find.bySemanticsLabel(
+        filled
+            ? l10n.eventEditorEditBlock(l10n.eventEditorSectionWhere)
+            : l10n.eventEditorAddBlock(l10n.eventEditorSectionWhere),
+      ),
+    );
+
     testWidgets('a place picked in the catalog fills the Event Location', (
       tester,
     ) async {
       await pumpEditor(tester, viewer: member);
       final l10n = await l10nFor(const Locale('en'));
-      await tapAndSettle(
-        tester,
-        buttonLabelled(l10n.eventEditorLocationChoose),
-      );
+      await openWhere(tester, l10n);
+      expect(find.text(l10n.eventEditorWhereHint), findsOneWidget);
+
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorWherePopular));
       await tapAndSettle(tester, find.text('Kok-Zhailau'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceChoose));
-      expect(find.byType(EventEditorForm), findsOneWidget);
-      expect(find.text('Kok-Zhailau'), findsOneWidget);
-      expect(find.text('Almaty, Kok-Zhailau'), findsOneWidget);
+
+      expect(find.byType(EventEditorWhereSheet), findsOneWidget);
+      expect(buttonLabelled(l10n.eventEditorWhereChange), findsOneWidget);
+      expect(find.byType(PlaceTile), findsOneWidget);
       expect((await keptDraft())?.location?.placeId, 'place-kz');
+
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorDone));
+      expect(find.byType(EventEditorWhereSheet), findsNothing);
+      expect(find.textContaining('Kok-Zhailau · '), findsOneWidget);
+    });
+
+    testWidgets('«Ввести адрес» opens the address search', (tester) async {
+      await pumpEditor(tester, viewer: member);
+      final l10n = await l10nFor(const Locale('en'));
+      await openWhere(tester, l10n);
+
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorWhereAddress));
+
+      expect(find.byType(AddressSearchView), findsOneWidget);
+      expect(find.text(l10n.eventPlaceTabPlaces), findsOneWidget);
+    });
+
+    testWidgets('«Готово» without a place keeps the sheet and says what is '
+        'missing (A2)', (tester) async {
+      await pumpEditor(tester, viewer: member);
+      final l10n = await l10nFor(const Locale('en'));
+      await openWhere(tester, l10n);
+
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorDone));
+
+      expect(find.byType(EventEditorWhereSheet), findsOneWidget);
+      expect(find.text(l10n.eventEditorErrorWhere), findsWidgets);
     });
 
     testWidgets('"Create an event here" fills the location of an empty '
-        'form', (tester) async {
+        'editor', (tester) async {
       await pumpEditor(tester, viewer: member, query: '?placeId=place-tea');
-      expect(find.byType(EventEditorForm), findsOneWidget);
-      expect(find.text('Tea House'), findsOneWidget);
+      expect(find.byType(EventEditorView), findsOneWidget);
+      expect(find.textContaining('Tea House · '), findsOneWidget);
     });
 
     testWidgets('"Create an event here" fills the location after "New '
@@ -454,33 +497,28 @@ void main() {
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorNewEvent));
-      expect(find.text('Tea House'), findsOneWidget);
+      expect(find.textContaining('Tea House · '), findsOneWidget);
     });
 
-    testWidgets('a Meeting Point is separate from the Event Location and '
-        'optional (R6)', (tester) async {
+    testWidgets('the Meeting Point is one optional text, separate from the '
+        'Event Location (R6, AC30)', (tester) async {
       await pumpEditor(tester, viewer: member, draft: readyDraft());
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
-      await tapAndSettle(
+      await openWhere(tester, l10n, filled: true);
+
+      await typeInto(
         tester,
-        buttonLabelled(l10n.eventEditorMeetingPointAdd),
+        l10n.eventEditorMeetingPointLabel,
+        'Car park at Medeu, 09:40',
       );
-      expect(find.text(l10n.eventPlaceTabPlaces), findsNothing);
-      await _typeSearch(
-        tester,
-        fieldLabelled(l10n.eventPlaceAddressLabel),
-        'Dostyk',
-      );
-      await tapAndSettle(tester, find.text('Dostyk Avenue 5'));
-      final draft = await keptDraft();
-      expect(draft?.meetingPoint?.address, 'Dostyk Avenue 5, Almaty');
+      var draft = await keptDraft();
+      expect(draft?.meetingPoint?.address, 'Car park at Medeu, 09:40');
       expect(draft?.location?.placeId, 'place-kz');
-      await tapAndSettle(
-        tester,
-        buttonLabelled(l10n.eventEditorMeetingPointRemove),
-      );
-      expect((await keptDraft())?.meetingPoint, isNull);
+
+      await typeInto(tester, l10n.eventEditorMeetingPointLabel, '');
+      draft = await keptDraft();
+      expect(draft?.meetingPoint, isNull);
     });
 
     testWidgets('a typed address without a map point is flagged and blocks '
@@ -494,13 +532,15 @@ void main() {
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
-      expect(find.text(l10n.eventEditorLocationNoPoint), findsOneWidget);
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPublish));
       expect(find.text(l10n.eventEditorErrorPointMissing), findsOneWidget);
       expect(serverEvents.created, isEmpty);
+
+      await tapAndSettle(tester, find.text(l10n.eventEditorAdd).first);
+      expect(find.text(l10n.eventEditorLocationNoPoint), findsOneWidget);
     });
 
-    testWidgets('a catalog place closed at the event time warns in the form '
+    testWidgets('a catalog place closed at the event time warns in the sheet '
         'and Publish still works (A19, AC17)', (tester) async {
       await pumpEditor(
         tester,
@@ -522,7 +562,10 @@ void main() {
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      await openWhere(tester, l10n, filled: true);
       expect(find.text(l10n.eventPlaceClosedAtTime), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorDone));
+
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPublish));
       expect(serverEvents.created, hasLength(1));
     });
@@ -545,6 +588,7 @@ void main() {
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      await openWhere(tester, l10n, filled: true);
       expect(find.text(l10n.eventPlaceClosedAtTime), findsNothing);
     });
   });
@@ -605,7 +649,7 @@ void main() {
       );
       unawaited(
         shell.root.push<DraftLocation>(
-          EventPlacePickerRoute(addressOnly: true),
+          EventPlacePickerRoute(addressFirst: true),
         ),
       );
       await settleClient(tester);

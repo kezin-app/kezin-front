@@ -51,8 +51,22 @@ abstract class DraftMeetingPoint with _$DraftMeetingPoint {
   }) = _DraftMeetingPoint;
 }
 
+/// What the participants pay outside Kezin (BRQ-04 A4): once stated, the
+/// amount and what it covers are mandatory. Kezin handles no payments.
+@freezed
+abstract class DraftCostOutside with _$DraftCostOutside {
+  const factory DraftCostOutside({
+    /// Tenge per person.
+    int? amountKzt,
+    @Default('') String covers,
+
+    /// How it is paid, as the Organizer chose or wrote it; empty is unset.
+    @Default('') String howPaid,
+  }) = _DraftCostOutside;
+}
+
 /// An event being prepared, kept on the device (BRQ-04 S1, R12, A18). Times
-/// are UTC; the form shows them in Asia/Almaty (R2).
+/// are UTC; the editor shows them in Asia/Almaty (R2).
 @freezed
 abstract class EventDraft with _$EventDraft {
   const factory EventDraft({
@@ -70,12 +84,13 @@ abstract class EventDraft with _$EventDraft {
     @Default(DraftJoinPolicy.open) DraftJoinPolicy joinPolicy,
 
     /// True while the policy was switched to Approval by rule A5, so the
-    /// form explains why.
+    /// editor explains why.
     @Default(false) bool joinPolicyAdjusted,
     @Default(<DraftLanguage>{}) Set<DraftLanguage> languages,
     DraftRestriction? restriction,
     DraftSkillLevel? skillLevel,
     @Default('') String equipment,
+    DraftCostOutside? costOutside,
 
     /// Up to 5 photos; the first is the cover (BRQ-04 R7).
     @Default(<DraftPhoto>[]) List<DraftPhoto> photos,
@@ -84,11 +99,16 @@ abstract class EventDraft with _$EventDraft {
     /// each of them; empty means none (founder decision 2026-12-05, replaces
     /// the per-photo description of BRQ-04 A17).
     @Default('') String photosAltText,
+
+    /// When the Draft was last kept on the device; null for a Draft kept
+    /// before this was recorded and for an event being edited.
+    DateTime? savedAt,
   }) = _EventDraft;
 
   const EventDraft._();
 
-  /// Nothing was entered yet; such a Draft is not kept.
+  /// Nothing was entered yet; such a Draft is not kept. The languages do
+  /// not count: they are prefilled from the app language (R17).
   bool get isBlank =>
       visibility == null &&
       title.trim().isEmpty &&
@@ -100,10 +120,10 @@ abstract class EventDraft with _$EventDraft {
       meetingPoint == null &&
       capacity == null &&
       joinPolicy == DraftJoinPolicy.open &&
-      languages.isEmpty &&
       restriction == null &&
       skillLevel == null &&
       equipment.trim().isEmpty &&
+      costOutside == null &&
       photos.isEmpty &&
       photosAltText.trim().isEmpty;
 

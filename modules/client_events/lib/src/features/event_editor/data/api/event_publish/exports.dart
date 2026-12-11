@@ -3,6 +3,7 @@
 export 'events/events_client.dart';
 export 'events/models/address.dart';
 export 'events/models/event_attributes_input.dart';
+export 'events/models/event_cost_outside_input.dart';
 export 'events/models/event_create_request.dart';
 export 'events/models/event_location_input.dart';
 export 'events/models/event_meeting_point_input.dart';

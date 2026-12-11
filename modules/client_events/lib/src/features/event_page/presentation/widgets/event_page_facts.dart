@@ -1,8 +1,8 @@
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_fact_row.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_format.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_fact_row.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 

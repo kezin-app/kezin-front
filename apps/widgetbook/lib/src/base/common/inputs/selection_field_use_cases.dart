@@ -98,6 +98,12 @@ abstract final class SelectionFieldUseCases {
     ],
   );
 
+  /// The masked entry of the Editable date and time fields (ДД.ММ, ЧЧ:ММ).
+  static bool masked(BuildContext context, KezinFieldInputMode mode) =>
+      mode == KezinFieldInputMode.editable &&
+      // Widgetbook knob name. hardcoded-ui-text: allow
+      InputKnobs.flag(context, 'Masked entry');
+
   static String? helper(BuildContext context) =>
       // Widgetbook knob name. hardcoded-ui-text: allow
       InputKnobs.flag(context, 'Show helper') ? InputKnobs.helper : null;
@@ -243,6 +249,18 @@ class _DateUseCase extends StatelessWidget {
         value: value,
         onChanged: onChanged,
         inputMode: mode,
+        // The masked ДД.ММ entry has no year of its own: the sample keeps
+        // the year of the value it shows.
+        masked: SelectionFieldUseCases.masked(context, mode),
+        onDayMonthChanged: (typed) => onChanged(
+          typed == null
+              ? null
+              : DateTime(
+                  (value ?? SelectionFieldUseCases.day).year,
+                  typed.month,
+                  typed.day,
+                ),
+        ),
         firstDate: SelectionFieldUseCases.first,
         lastDate: SelectionFieldUseCases.last,
         confirmLabel: SelectionFieldUseCases.done,
@@ -304,6 +322,7 @@ class _TimeUseCase extends StatelessWidget {
         value: value,
         onChanged: onChanged,
         inputMode: mode,
+        masked: SelectionFieldUseCases.masked(context, mode),
         confirmLabel: SelectionFieldUseCases.done,
         minuteStep: 5,
         quickTimes: const [

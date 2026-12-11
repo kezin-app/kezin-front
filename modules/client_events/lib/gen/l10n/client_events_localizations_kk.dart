@@ -263,17 +263,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorTitle => 'Жаңа кездесу';
 
   @override
-  String get eventEditorClose => 'Жабу';
-
-  @override
-  String get eventEditorLoadingTitle => 'Форманы ашудамыз';
-
-  @override
-  String get eventEditorChoiceTitle => 'Аяқталмаған кездесуіңіз бар';
-
-  @override
-  String get eventEditorChoiceDescription =>
-      'Тоқтаған жерден жалғастырыңыз немесе жаңасын бастаңыз.';
+  String get eventEditorLoadingTitle => 'Редактор ашылуда';
 
   @override
   String get eventEditorContinueDraft => 'Жобаны жалғастыру';
@@ -282,10 +272,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorNewEvent => 'Жаңа кездесу';
 
   @override
-  String get eventEditorVisibilityLabel => 'Кездесуді кім көреді';
-
-  @override
-  String get eventEditorVisibilityPublic => 'Ашық';
+  String get eventEditorVisibilityPublic => 'Жария';
 
   @override
   String get eventEditorVisibilityPrivate => 'Жеке';
@@ -294,59 +281,45 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorTitleLabel => 'Атауы';
 
   @override
-  String get eventEditorDescriptionLabel => 'Сипаттамасы';
+  String get eventEditorDescriptionLabel => 'Сипаттама';
 
   @override
   String get eventEditorCategoryLabel => 'Санат';
-
-  @override
-  String get eventEditorCategoryPlaceholder => 'Санатты таңдаңыз';
 
   @override
   String get eventEditorCategoriesEmpty => 'Санаттар әзірге жоқ';
 
   @override
   String get eventEditorCategoriesFailed =>
-      'Санаттар жүктелмеді. Енгізгеніңіз сақталды.';
-
-  @override
-  String get eventEditorStartDate => 'Басталу күні';
+      'Санаттар жүктелмеді. Енгізілгендер сақталды.';
 
   @override
   String get eventEditorStartTime => 'Басталу уақыты';
 
   @override
-  String get eventEditorEndDate => 'Аяқталу күні';
-
-  @override
   String get eventEditorEndTime => 'Аяқталу уақыты';
 
   @override
-  String get eventEditorTimezone => 'Алматы уақыты';
+  String get eventEditorTimezone => 'Алматы (UTC+5)';
 
   @override
-  String get eventEditorPickerConfirm => 'Растау';
+  String get eventEditorCapacityLabel => 'Сыйымдылық';
 
   @override
-  String get eventEditorPickerDone => 'Дайын';
+  String get eventEditorCapacityHelper =>
+      'Кемінде 2: сіз және кемінде бір қатысушы';
 
   @override
-  String get eventEditorCapacityLabel => 'Адам саны';
+  String get eventEditorJoinPolicyLabel => 'Қатысушылар қалай жазылады';
 
   @override
-  String get eventEditorCapacityHelper => 'Сізді қоса, кемінде 2';
+  String get eventEditorJoinOpen => 'Ашық';
 
   @override
-  String get eventEditorJoinPolicyLabel => 'Қалай қосылады';
+  String get eventEditorJoinApproval => 'Өтінім бойынша';
 
   @override
-  String get eventEditorJoinOpen => 'Еркін';
-
-  @override
-  String get eventEditorJoinApproval => 'Мақұлдау арқылы';
-
-  @override
-  String get eventEditorJoinOpenDescription => 'Орын болғанша бірден жазылады';
+  String get eventEditorJoinOpenDescription => 'Орын барда бірден жазылады';
 
   @override
   String get eventEditorJoinApprovalDescription =>
@@ -366,35 +339,29 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorJoinAdjusted =>
-      '2 адамға арналған ашық кездесу әр өтінімді мақұлдауды қажет етеді, сондықтан «Мақұлдау арқылы» таңдалды.';
+      'Екі адамдық жария кездесулерде қатысушыны өзіңіз растайсыз. Кездесу жарияланар алдында тексеруден өтеді.';
 
   @override
   String get eventEditorLanguagesLabel => 'Кездесу тілдері';
 
   @override
-  String get eventEditorLanguagesAdd => 'Тіл қосу';
+  String get eventEditorLanguageRu => 'Русский';
 
   @override
-  String get eventEditorLanguagesPlaceholder => 'Тілдерді таңдаңыз';
+  String get eventEditorLanguageKk => 'Қазақша';
 
   @override
-  String get eventEditorLanguageRu => 'Орыс тілі';
-
-  @override
-  String get eventEditorLanguageKk => 'Қазақ тілі';
-
-  @override
-  String get eventEditorLanguageEn => 'Ағылшын тілі';
+  String get eventEditorLanguageEn => 'English';
 
   @override
   String get eventEditorLanguageOther => 'Басқа';
 
   @override
-  String get eventEditorRestrictionCheckbox => 'Шектеу қосу';
+  String get eventEditorRestrictionCheckbox => 'Қатысуды шектеу';
 
   @override
   String get eventEditorRestrictionDescription =>
-      'Жасы немесе жынысы бойынша, әрдайым себебімен.';
+      '18 жастан бастап немесе тек әйелдерге / ерлерге — негіздемесімен';
 
   @override
   String get eventEditorAgeMinLabel => 'Ең төменгі жас';
@@ -403,31 +370,19 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorAgeMaxLabel => 'Ең жоғарғы жас (міндетті емес)';
 
   @override
-  String get eventEditorGenderLabel => 'Жынысы';
+  String get eventEditorJustificationLabel => 'Шектеу неліктен';
 
   @override
-  String get eventEditorGenderPlaceholder => 'Кез келген';
-
-  @override
-  String get eventEditorGenderFemale => 'Әйелдер';
-
-  @override
-  String get eventEditorGenderMale => 'Ерлер';
-
-  @override
-  String get eventEditorJustificationLabel => 'Шектеу себебі';
-
-  @override
-  String get eventEditorJustificationPlaceholder => 'Себебін таңдаңыз';
+  String get eventEditorJustificationPlaceholder => 'Тізімнен таңдаңыз';
 
   @override
   String get eventEditorJustificationComfort => 'Топтағы жайлылық пен сенім';
 
   @override
-  String get eventEditorJustificationAge => 'Жасқа сай іс-әрекет';
+  String get eventEditorJustificationAge => 'Жасқа сай келетін іс-шара';
 
   @override
-  String get eventEditorJustificationVenue => 'Орын немесе заң талабы';
+  String get eventEditorJustificationVenue => 'Орынның немесе заңның талабы';
 
   @override
   String get eventEditorSkillLabel => 'Дайындық деңгейі';
@@ -439,7 +394,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorSkillAny => 'Кез келген деңгей';
 
   @override
-  String get eventEditorSkillBeginner => 'Бастаушы';
+  String get eventEditorSkillBeginner => 'Бастапқы';
 
   @override
   String get eventEditorSkillIntermediate => 'Орташа';
@@ -448,45 +403,41 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorSkillAdvanced => 'Жоғары';
 
   @override
-  String get eventEditorEquipmentLabel => 'Не алу керек';
+  String get eventEditorEquipmentLabel => 'Жабдық';
 
   @override
   String get eventEditorEquipmentPlaceholder => 'Мысалы, кроссовка мен су';
 
   @override
-  String get eventEditorErrorRequired => 'Бұл өрісті толтырыңыз';
-
-  @override
-  String get eventEditorErrorVisibility => 'Ашық немесе жеке екенін таңдаңыз';
-
-  @override
   String eventEditorErrorLength(int min, int max) {
-    return '$min мен $max таңба аралығында';
+    return '$min таңбадан $max таңбаға дейін';
   }
 
   @override
-  String get eventEditorErrorStartInPast => 'Басталуы болашақта болуы керек';
+  String get eventEditorErrorStartInPast => 'Бұл уақыт өтіп кетті';
 
   @override
   String get eventEditorErrorEndBeforeStart =>
-      'Аяқталуы басталудан кейін болуы керек';
+      'Аяқталуы басталуынан кеш болуы керек';
 
   @override
-  String get eventEditorErrorCapacity => 'Кемінде 2 адам: сіз және тағы біреу';
+  String get eventEditorErrorCapacity =>
+      'Кемінде 2 қатысушы: сіз және тағы біреу';
 
   @override
-  String get eventEditorErrorAgeBelowAdult => 'Ең төменгісі — 18 жас';
+  String get eventEditorErrorAgeBelowAdult => 'Ең азы — 18 жас';
 
   @override
   String get eventEditorErrorAgeRange =>
-      'Ең жоғарғы жас ең төменгіден кем болмауы керек';
+      'Ең жоғарғысы ең төменгісінен аз бола алмайды';
 
   @override
-  String get eventEditorErrorJustification => 'Шектеу себебін таңдаңыз';
+  String get eventEditorErrorJustification =>
+      'Негіздемені таңдаңыз — онсыз жариялау мүмкін емес';
 
   @override
   String get eventEditorErrorRestrictionEmpty =>
-      'Жасын немесе жынысын көрсетіңіз не шектеуді алып тастаңыз';
+      'Кім жазыла алатынын таңдаңыз немесе шектеуді алып тастаңыз';
 
   @override
   String get eventPlaceTitle => 'Кездесу орны';
@@ -578,7 +529,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceDayClosed => 'Жабық';
 
   @override
-  String get eventPlaceClosedAtTime => 'Орын осы уақытта жабық';
+  String get eventPlaceClosedAtTime => 'Бұл уақытта орын жабық';
 
   @override
   String get eventPlaceAddressLabel => 'Мекенжай';
@@ -600,108 +551,41 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceUseTyped => 'Осы мекенжайды қолдану';
 
   @override
-  String get eventEditorLocationLabel => 'Іс-шара орны';
+  String get eventEditorLocationNoPoint => 'Картадағы нүкте әлі қойылмаған';
 
   @override
-  String get eventEditorLocationChoose =>
-      'Орынды таңдаңыз немесе мекенжайды енгізіңіз';
-
-  @override
-  String get eventEditorLocationChange => 'Өзгерту';
-
-  @override
-  String get eventEditorLocationNoPoint => 'Картадағы нүкте әзірге қойылмаған';
-
-  @override
-  String get eventEditorMeetingPointLabel => 'Кездесу нүктесі (міндетті емес)';
-
-  @override
-  String get eventEditorMeetingPointAdd => 'Кездесу нүктесін қосу';
-
-  @override
-  String get eventEditorMeetingPointRemove => 'Алып тастау';
-
-  @override
-  String get eventEditorMeetingNoteLabel => 'Кездесу нүктесіне түсініктеме';
+  String get eventEditorMeetingPointLabel => 'Жиналу орны';
 
   @override
   String get eventEditorPhotosLabel => 'Фото';
 
   @override
-  String get eventEditorPhotosHint =>
-      '5 фотоға дейін, JPEG, PNG немесе HEIC, әрқайсысы 10 МБ-қа дейін. Біріншісі — мұқаба.';
-
-  @override
   String get eventEditorPhotosAdd => 'Фото қосу';
 
   @override
-  String get eventEditorPhotosAltLabel => 'Фотолар сипаттамасы';
+  String get eventEditorPhotosAltLabel => 'Фото сипаттамасы';
 
   @override
   String get eventEditorPhotosAltHelper =>
-      'Міндетті емес. Барлық фотоға бір сипаттама: оларда не бар екенін көре алмайтындарға.';
-
-  @override
-  String get eventEditorPhotoCover => 'Мұқаба';
-
-  @override
-  String get eventEditorPhotoMoveLeft => 'Солға';
-
-  @override
-  String get eventEditorPhotoMoveRight => 'Оңға';
-
-  @override
-  String eventEditorPhotoPosition(int index, int total) {
-    return 'Фото $index/$total';
-  }
+      'Міндетті емес · барлық фотоға бір сипаттама';
 
   @override
   String get eventEditorPhotoRemove => 'Фотоны алып тастау';
 
   @override
-  String eventEditorPhotoUploading(String filename) {
-    return '$filename жүктелуде';
-  }
+  String get eventEditorPhotoTooLarge => 'Файл 10 МБ-тан үлкен';
 
   @override
-  String eventEditorPhotoTooLarge(String filename) {
-    return '$filename 10 МБ-тан үлкен';
-  }
+  String get eventEditorPhotoUnsupported => 'Тек JPEG, PNG және HEIC жарайды';
 
   @override
-  String eventEditorPhotoUnsupported(String filename) {
-    return '$filename — JPEG, PNG немесе HEIC фотосы емес';
-  }
-
-  @override
-  String eventEditorPhotoUnreadable(String filename) {
-    return '$filename жарамады және алынып тасталды';
-  }
-
-  @override
-  String eventEditorPhotoFailed(String filename) {
-    return '$filename жүктелмеді. Қайта қосып көріңіз.';
-  }
-
-  @override
-  String get eventEditorPhotoDismiss => 'Түсінікті';
+  String get eventEditorPhotoUnreadable => 'Фото жарамады және қосылмайды';
 
   @override
   String get eventEditorPublish => 'Жариялау';
 
   @override
-  String get eventEditorPublishFixFields =>
-      'Белгіленген өрістерді түзетіңіз. Жоба сақталды.';
-
-  @override
-  String get eventEditorPublished => 'Кездесу жарияланды';
-
-  @override
-  String get eventEditorUnderReview =>
-      'Қарауға жіберілді. Шешім шыққанда хабарлаймыз.';
-
-  @override
-  String get eventEditorRestrictedTitle => 'Қазір кездесу жариялауға болмайды';
+  String get eventEditorRestrictedTitle => 'Қазір кездесу жариялау мүмкін емес';
 
   @override
   String get eventEditorRestrictedDescription =>
@@ -714,14 +598,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorRestrictedClose => 'Жабу';
 
   @override
-  String get eventEditorProhibitedTitle => 'Жариялаудан бас тартылды';
+  String get eventEditorProhibitedTitle => 'P19 ережесі';
 
   @override
   String get eventEditorProhibitedDescription =>
-      'Атауы немесе сипаттамасы Қауымдастық ережелерінің P19 ережесін бұзады: жыныстық мақсаттағы немесе танысуға арналған кездесулерге тыйым салынған. Мәтінді өзгертіп, қайта көріңіз.';
-
-  @override
-  String get eventEditorProhibitedEdit => 'Мәтінді өзгерту';
+      'Kezin танысуға және интимдік мақсаттағы кездесулерге арналмаған. Жалғастыру үшін сипаттаманы өзгертіңіз.';
 
   @override
   String get eventEditorPhotoInvalid =>
@@ -729,7 +610,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorErrorPointMissing =>
-      'Картадағы нүктені қою үшін мекенжайды іздеуден таңдаңыз';
+      'Картадағы нүктені қою үшін іздеуден мекенжайды таңдаңыз';
 
   @override
   String get eventPageUnderReview => 'Қарауда';
@@ -867,28 +748,33 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorSavedHidden =>
-      'Сақталды. Модератор жаңа мәтінді қарағанша кездесу жасырылған.';
+      'Сақталды. Модератор жаңа мәтінді тексергенше кездесу жасырылды.';
 
   @override
-  String get eventEditNoticeTitle => 'Қатысушыларға хабарлаймыз';
+  String get eventEditNoticeTitle => 'Өзгерістерді сақтау керек пе?';
 
   @override
-  String get eventEditNoticeDescription =>
-      'Сіз күнді, уақытты немесе орынды өзгерттіңіз. Қосылғандар мен күтушілерге хабарланады, растаулары қайта сұралады, 24 сағат ішінде айыпсыз шыға алады.';
+  String eventEditNoticeDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count қатысушы мен күту тізіміндегілер өзгерістер туралы хабарлама алады.',
+      zero: 'Жазылғандар мен күту тізіміндегілер өзгерістер туралы хабарлама алады.',
+    );
+    return '$_temp0 Растаулар жойылады, 24 сағат бойы салдарсыз шығуға болады.';
+  }
 
   @override
-  String get eventEditNoticeConfirm => 'Өзгерістерді сақтау';
-
-  @override
-  String get eventEditNoticeKeep => 'Түзетуді жалғастыру';
+  String get eventEditNoticeConfirm => 'Сақтап, хабарлау';
 
   @override
   String get eventEditErrorCapacity =>
-      'Орын саны қосылғандар санынан кем болмауы керек.';
+      'Орын саны жазылғандар санынан аз бола алмайды.';
 
   @override
   String get eventEditErrorRestriction =>
-      'Қатысушылар қосылғаннан кейін шектеу қосуға болмайды. Кездесуді бас тартып, қайта жасаңыз.';
+      'Қатысушылар болғанда шектеу қосуға болмайды. Кездесуді болдырмай, қайта жасаңыз.';
 
   @override
   String get eventEditErrorNotEditable =>
@@ -1496,4 +1382,618 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventAttendanceNotRecorded => 'Қатысу белгіленбеген';
+
+  @override
+  String get eventEditorCancel => 'Болдырмау';
+
+  @override
+  String get eventEditorDone => 'Дайын';
+
+  @override
+  String get eventEditorAdd => 'Қосу';
+
+  @override
+  String get eventEditorChange => 'Өзгерту';
+
+  @override
+  String eventEditorEditBlock(String block) {
+    return 'Өзгерту: $block';
+  }
+
+  @override
+  String eventEditorAddBlock(String block) {
+    return 'Қосу: $block';
+  }
+
+  @override
+  String eventEditorRemaining(int count) {
+    return 'Толтыру қалды: $count';
+  }
+
+  @override
+  String eventEditorErrorsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Бетте $count қате бар',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorsMessage =>
+      'Төмендегі блоктарды түзетіңіз — жоба сақталды.';
+
+  @override
+  String get eventEditorDraftOfferTitle => 'Жобаны жалғастырасыз ба?';
+
+  @override
+  String eventEditorDraftOfferSummary(String title, String savedAt) {
+    return '«$title» · $savedAt сақталды. Жалғастыруға немесе жаңа кездесу бастауға болады.';
+  }
+
+  @override
+  String get eventEditorDraftOfferHint =>
+      'Жалғастыруға немесе жаңа кездесу бастауға болады.';
+
+  @override
+  String get eventEditorDraftRestored => 'Жоба қалпына келтірілді';
+
+  @override
+  String get eventEditorStartOver => 'Қайта бастау';
+
+  @override
+  String get eventEditorDeleteDraftTitle => 'Жобаны жою керек пе?';
+
+  @override
+  String get eventEditorDeleteDraftDescription =>
+      'Жоба мен қосылған фотолар жойылады — оларды қалпына келтіру мүмкін емес. Жарияланған кездесулерге әсер етпейді.';
+
+  @override
+  String get eventEditorDeleteDraftConfirm => 'Жобаны жою';
+
+  @override
+  String get eventEditorOfflineTitle => 'Желі жоқ';
+
+  @override
+  String get eventEditorOfflineMessage =>
+      'Жоба құрылғыда сақталады және интернет пайда болғанда жіберіледі. Әзірге жариялау мүмкін емес.';
+
+  @override
+  String get eventEditorPublishFailed =>
+      'Жариялау мүмкін болмады. Жоба сақталды';
+
+  @override
+  String get eventEditorSaveFailed => 'Өзгерістерді сақтау мүмкін болмады';
+
+  @override
+  String get eventEditorProhibitedOpenRule => 'Ережені ашу';
+
+  @override
+  String get eventEditorReviewTitle => 'Бұл кездесу тексеруден өтеді';
+
+  @override
+  String get eventEditorReviewMessage =>
+      'Екі адамға арналған және жынысы бойынша шектелген кездесулерді жарияланар алдында модератор әрдайым тексереді — әдетте 2 сағатқа дейін.';
+
+  @override
+  String get eventEditorDuplicatedTitle =>
+      'Күндерден басқасының бәрі көшірілді';
+
+  @override
+  String get eventEditorDuplicatedMessage =>
+      'Қатысушылар, чат және жазбалар көшірілмейді. Жаңа күн мен уақытты көрсетіңіз.';
+
+  @override
+  String get eventEditorPublishedTitle => 'Кездесу жарияланды';
+
+  @override
+  String get eventEditorPublishedPrivate =>
+      'Жеке кездесу сілтеме арқылы көрінеді. Шақырғыңыз келетін адамдармен бөлісіңіз.';
+
+  @override
+  String get eventEditorPublishedPublic =>
+      'Кездесу таспада және іздеуде көрінеді.';
+
+  @override
+  String get eventEditorOpenEvent => 'Кездесуді ашу';
+
+  @override
+  String get eventEditorShare => 'Бөлісу';
+
+  @override
+  String get eventEditorUnderReviewTitle => 'Тексеруге жіберілді';
+
+  @override
+  String get eventEditorUnderReviewMessage =>
+      'Шешім әдетте 2 сағатқа дейін (09:00–23:00), ең көбі 24 сағат алады. Кездесу таспада пайда болғанда хабарлама жібереміз.';
+
+  @override
+  String get eventEditorToEvent => 'Кездесуге өту';
+
+  @override
+  String get eventEditorToHome => 'Басты бетке';
+
+  @override
+  String eventEditorSavedNotified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сақталды. $count адамға хабарланды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditLateTitle => 'Басталуына 2 сағаттан аз қалды';
+
+  @override
+  String get eventEditLateDescription =>
+      'Қатысушылар қатысуын растап қойған. Өзгерістен кейін олардың жартысы бас тартса, түзету кездесуді болдырмау ретінде есептеледі.';
+
+  @override
+  String get eventEditLateConfirm => 'Бәрібір сақтау';
+
+  @override
+  String get eventEditCapacityTitle => 'Сыйымдылықты азайтуға болмайды';
+
+  @override
+  String eventEditCapacityMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Қазір $count адам жазылған. $count немесе одан көп көрсетіңіз.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventEditorErrorCapacityJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count адам жазылған — $count-ден кем емес',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditRestrictionLockedLabel => 'Шектеу';
+
+  @override
+  String get eventEditRestrictionLockedValue => 'Шектеусіз';
+
+  @override
+  String get eventEditRestrictionLockedHelper =>
+      'Қатысушылар жазылғаннан кейін қосуға болмайды. Кездесуді болдырмай, жаңасын жасаңыз.';
+
+  @override
+  String get eventEditorTitlePlaceholder => 'Кездесу атауы';
+
+  @override
+  String get eventEditorCategoryMissing => 'Санат таңдалмаған';
+
+  @override
+  String get eventEditorTypeMissing => 'Түрі таңдалмаған';
+
+  @override
+  String eventEditorErrorMin(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'Кемінде $min таңба',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorCategory => 'Санатты таңдаңыз';
+
+  @override
+  String get eventEditorErrorType => 'Түрін таңдаңыз';
+
+  @override
+  String get eventEditorTypeLocked =>
+      'Жарияланғаннан кейін кездесу түрін өзгертуге болмайды';
+
+  @override
+  String get eventEditorWhenPlaceholder => 'Қашан кездесеміз';
+
+  @override
+  String get eventEditorWherePlaceholder => 'Қайда кездесеміз';
+
+  @override
+  String get eventEditorPeoplePlaceholder => 'Неше адам және қалай жазылады';
+
+  @override
+  String get eventEditorExtrasPlaceholder => 'Шектеу, деңгей, жабдық';
+
+  @override
+  String get eventEditorErrorWhen => 'Күн мен уақытты көрсетіңіз';
+
+  @override
+  String get eventEditorErrorWhere =>
+      'Орынды таңдаңыз немесе мекенжайды енгізіңіз';
+
+  @override
+  String eventEditorWhenValue(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String eventEditorPeopleValue(int count, String policy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count адамға дейін',
+    );
+    return '$_temp0 · $policy';
+  }
+
+  @override
+  String get eventEditorPolicyOpenShort => 'жазылу ашық';
+
+  @override
+  String get eventEditorPolicyApprovalShort => 'өтінім бойынша жазылу';
+
+  @override
+  String eventEditorExtrasEquipment(String equipment) {
+    return 'Жабдық: $equipment';
+  }
+
+  @override
+  String eventEditorExtrasRestriction(String restriction) {
+    return 'Шектеу: $restriction';
+  }
+
+  @override
+  String eventEditorExtrasCost(int amount) {
+    return 'Kezin-нен тыс шығындар: $amount ₸';
+  }
+
+  @override
+  String get eventEditorAboutPlaceholder =>
+      'Не істейтініңізді және кездесу кімге лайық екенін айтыңыз';
+
+  @override
+  String get eventEditorPhotosOptional => 'Міндетті емес · 5 фотоға дейін';
+
+  @override
+  String get eventEditorPhotosPrompt => 'Кездесу фотосын қосыңыз';
+
+  @override
+  String get eventEditorPhotosChoose => 'Фото таңдау';
+
+  @override
+  String get eventEditorPhotosRequirements =>
+      '5 фотоға дейін · JPEG, PNG, HEIC · 10 МБ-қа дейін';
+
+  @override
+  String get eventEditorSheetHeaderTitle => 'Атауы мен түрі';
+
+  @override
+  String get eventEditorTypeLabel => 'Кездесу түрі';
+
+  @override
+  String get eventEditorErrorTypeSheet => 'Кездесу түрін таңдаңыз';
+
+  @override
+  String get eventEditorTypeLockedSheet =>
+      'Жарияланғаннан кейін өзгертуге болмайды';
+
+  @override
+  String get eventEditorCategoryMore => 'Тағы';
+
+  @override
+  String get eventEditorStart => 'Басталуы';
+
+  @override
+  String get eventEditorEnd => 'Аяқталуы';
+
+  @override
+  String get eventEditorDateLabel => 'Күні';
+
+  @override
+  String get eventEditorTimeLabel => 'Уақыты';
+
+  @override
+  String get eventEditorDatePlaceholder => 'КК.АА';
+
+  @override
+  String get eventEditorTimePlaceholder => 'СС:ММ';
+
+  @override
+  String get eventEditorDateExample => 'Мысалы, 14.12';
+
+  @override
+  String get eventEditorEndAfterStart => 'Басталуынан кейін қойылады';
+
+  @override
+  String get eventEditorSameDay => 'Сол күні';
+
+  @override
+  String eventEditorToday(String date) {
+    return 'Бүгін, $date';
+  }
+
+  @override
+  String get eventEditorWhenCaption =>
+      'Алматы уақыты · күн мен уақытты пернетақтадан енгізуге немесе белгіше арқылы таңдауға болады';
+
+  @override
+  String get eventEditorSoonTitle => 'Кездесу бір сағатқа жетпей басталады';
+
+  @override
+  String get eventEditorSoonMessage =>
+      'Қатысушыларға 24 сағат бұрынғы еске салу келмейді. Бәрібір жариялауға болады.';
+
+  @override
+  String eventEditorPlaceClosedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'дүйсенбіде',
+        'tue': 'сейсенбіде',
+        'wed': 'сәрсенбіде',
+        'thu': 'бейсенбіде',
+        'fri': 'жұмада',
+        'sat': 'сенбіде',
+        'other': 'жексенбіде',
+      },
+    );
+    return '$place $_temp0 $hours жұмыс істейді, кездесу $time-де. Орынмен келіссеңіз, жариялауға болады.';
+  }
+
+  @override
+  String eventEditorPlaceClosedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'дүйсенбіде',
+        'tue': 'сейсенбіде',
+        'wed': 'сәрсенбіде',
+        'thu': 'бейсенбіде',
+        'fri': 'жұмада',
+        'sat': 'сенбіде',
+        'other': 'жексенбіде',
+      },
+    );
+    return '$place $_temp0 жұмыс істемейді. Орынмен келіссеңіз, жариялауға болады.';
+  }
+
+  @override
+  String get eventEditorHoursChangedTitle => 'Орынның жұмыс уақыты өзгерді';
+
+  @override
+  String eventEditorHoursChangedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'дүйсенбіде',
+        'tue': 'сейсенбіде',
+        'wed': 'сәрсенбіде',
+        'thu': 'бейсенбіде',
+        'fri': 'жұмада',
+        'sat': 'сенбіде',
+        'other': 'жексенбіде',
+      },
+    );
+    return '$place енді $_temp0 $hours жұмыс істейді, кездесуіңіз $time-де. Мекенжай сақталды — уақытты немесе орынды өзгертіңіз.';
+  }
+
+  @override
+  String eventEditorHoursChangedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'дүйсенбіде',
+        'tue': 'сейсенбіде',
+        'wed': 'сәрсенбіде',
+        'thu': 'бейсенбіде',
+        'fri': 'жұмада',
+        'sat': 'сенбіде',
+        'other': 'жексенбіде',
+      },
+    );
+    return '$place енді $_temp0 жұмыс істемейді. Мекенжай сақталды — уақытты немесе орынды өзгертіңіз.';
+  }
+
+  @override
+  String get eventEditorDatePickerTitle => 'Күнді таңдаңыз';
+
+  @override
+  String get eventEditorDatePickerConfirm => 'Күнді таңдау';
+
+  @override
+  String get eventEditorJoinOpenUnavailable =>
+      'Екі адамдық кездесулерге қолжетімсіз';
+
+  @override
+  String get eventEditorJoinAdjustedTitle => 'Тек өтінім бойынша жазылу';
+
+  @override
+  String get eventEditorLanguagesHelper =>
+      'Қолданба тілі қойылды — өзгертуге болады';
+
+  @override
+  String get eventEditorErrorLanguages => 'Кемінде бір тілді таңдаңыз';
+
+  @override
+  String get eventEditorWhereHint =>
+      'Алматының танымал орындары немесе кез келген мекенжай';
+
+  @override
+  String get eventEditorWherePopular => 'Танымал орындардан таңдау';
+
+  @override
+  String get eventEditorWhereAddress => 'Мекенжайды енгізу';
+
+  @override
+  String get eventEditorWhereChange => 'Орынды өзгерту';
+
+  @override
+  String get eventEditorMeetingPointPlaceholder =>
+      'Мысалы, Медеу жанындағы тұрақ';
+
+  @override
+  String get eventEditorMeetingPointHelper =>
+      'Міндетті емес. Басталар алдында қайда жиналамыз';
+
+  @override
+  String get eventEditorPhotosAltPlaceholder =>
+      'Мысалы: соқпақтағы бұлақ жанындағы топ';
+
+  @override
+  String eventEditorPhotoName(int index) {
+    return 'Фото $index';
+  }
+
+  @override
+  String eventEditorPhotoSize(String size) {
+    return '$size МБ';
+  }
+
+  @override
+  String get eventEditorPhotoUploadingStatus => 'Жүктелуде…';
+
+  @override
+  String get eventEditorPhotoFailedStatus =>
+      'Жүктеу мүмкін болмады — қайталаңыз';
+
+  @override
+  String get eventEditorPhotoFailedMessage => 'Тіркемені жүктеу мүмкін болмады';
+
+  @override
+  String get eventEditorPhotoMenuTitle => 'Кездесу фотолары';
+
+  @override
+  String get eventEditorPhotoTake => 'Фотоға түсіру';
+
+  @override
+  String get eventEditorPhotoGallery => 'Галереядан таңдау';
+
+  @override
+  String get eventEditorPhotoDelete => 'Фотоны жою';
+
+  @override
+  String get eventEditorCameraAccessTitle =>
+      'Kezin-ге камераны пайдалануға рұқсат бересіз бе?';
+
+  @override
+  String get eventEditorCameraAccessMessage =>
+      'Камера кездесу орнын суретке түсіру үшін қажет.';
+
+  @override
+  String get eventEditorPhotosAccessTitle =>
+      'Kezin-ге фотоларға қол жеткізуге рұқсат бересіз бе?';
+
+  @override
+  String get eventEditorPhotosAccessMessage =>
+      'Фотолар оларды кездесуге қосу үшін қажет. Kezin тек таңдалған фотоларды көреді.';
+
+  @override
+  String get eventEditorAllow => 'Рұқсат беру';
+
+  @override
+  String get eventEditorNotNow => 'Қазір емес';
+
+  @override
+  String get eventEditorCameraDenied => 'Камераға рұқсат жоқ';
+
+  @override
+  String get eventEditorPhotosDenied => 'Фотоларға рұқсат жоқ';
+
+  @override
+  String get eventEditorAccessDeniedMessage =>
+      'Құрылғы баптауларында рұқсат беріңіз. Жоба сақталды.';
+
+  @override
+  String get eventEditorOpenSettings => 'Баптауларды ашу';
+
+  @override
+  String get eventEditorRestrictionWho => 'Кім жазыла алады';
+
+  @override
+  String get eventEditorRestrictionWomen => 'Тек әйелдерге';
+
+  @override
+  String get eventEditorRestrictionMen => 'Тек ерлерге';
+
+  @override
+  String get eventEditorRestrictionAge => 'Жасы бойынша';
+
+  @override
+  String eventEditorRestrictionAgeRange(int min, int max) {
+    return '$min жастан $max жасқа дейін';
+  }
+
+  @override
+  String eventEditorRestrictionAgeFrom(int min) {
+    return '$min жастан бастап';
+  }
+
+  @override
+  String get eventEditorEquipmentHelper => 'Өзіңізбен не алу керек';
+
+  @override
+  String get eventEditorCostCheckbox => 'Kezin-нен тыс шығындар';
+
+  @override
+  String get eventEditorCostDescription =>
+      'Мысалы, билеттер немесе жалға алу. Kezin ештеңе алмайды';
+
+  @override
+  String get eventEditorCostAmountLabel => 'Сома, ₸';
+
+  @override
+  String get eventEditorCostAmountHelper => 'Бір адамнан';
+
+  @override
+  String get eventEditorErrorCostAmount => 'Соманы көрсетіңіз';
+
+  @override
+  String get eventEditorCostCoversLabel => 'Нені қамтиды';
+
+  @override
+  String get eventEditorCostCoversPlaceholder =>
+      'Мысалы: саябаққа кіру және трансфер';
+
+  @override
+  String get eventEditorErrorCostCovers => 'Сомаға не кіретінін көрсетіңіз';
+
+  @override
+  String get eventEditorCostHowPaidLabel => 'Қалай төленеді';
+
+  @override
+  String get eventEditorCostHowPaidOnSite => 'Орнында ұйымдастырушыға';
+
+  @override
+  String get eventEditorCostHowPaidTransfer => 'Ұйымдастырушыға аударыммен';
+
+  @override
+  String get eventEditorCostHowPaidVenue => 'Орнында, әркім өзі үшін';
+
+  @override
+  String get eventEditorCostNotice =>
+      'Шығындар кездесу карточкасында көрсетіледі. Төлем Kezin-нен тыс жүреді.';
+
+  @override
+  String get eventEditorRuleText =>
+      'Қауымдастық ережелерінің P19 ережесі: жыныстық мақсаттағы және танысуға арналған кездесулерге тыйым салынған. Кездесудің атауы мен сипаттамасы оларға шақырмауы керек.';
+
+  @override
+  String get eventEditorRuleClose => 'Түсінікті';
+
+  @override
+  String get eventEditorCategoriesTitle => 'Санат';
 }

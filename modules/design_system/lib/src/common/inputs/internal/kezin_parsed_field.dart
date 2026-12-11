@@ -20,6 +20,12 @@ typedef KezinParseResult<V> = ({V? value, String? error});
 /// the text, and a dismissed picker reads typed text not yet read.
 /// Outside changes of [value] (and of the locale) update the text while
 /// the field is not being edited.
+///
+/// A masked field sets [completeLength]: the text is read as soon as it
+/// has that many characters, without waiting for the blur, and a text
+/// that reads calls [onCompleted] (the owner moves the focus on). A masked
+/// field selects its text when it gets the focus, so typing replaces it.
+/// [trailingIcon] replaces the chevron of the picker button.
 class KezinParsedField<V extends Object> extends StatefulWidget {
   const KezinParsedField({
     required this.label,
@@ -28,7 +34,10 @@ class KezinParsedField<V extends Object> extends StatefulWidget {
     required this.parse,
     required this.openPicker,
     required this.pickerLabel,
-    required this.leadingIcon,
+    this.leadingIcon,
+    this.trailingIcon,
+    this.completeLength,
+    this.onCompleted,
     this.onChanged,
     this.placeholder,
     this.helperText,
@@ -51,7 +60,17 @@ class KezinParsedField<V extends Object> extends StatefulWidget {
 
   /// Accessible name of the chevron button.
   final String pickerLabel;
-  final KezinIcons leadingIcon;
+  final KezinIcons? leadingIcon;
+
+  /// The icon of the picker button; null keeps the chevron.
+  final KezinIcons? trailingIcon;
+
+  /// The length of a complete masked text; null reads on blur and Enter
+  /// only.
+  final int? completeLength;
+
+  /// A complete typed text was read into a value.
+  final VoidCallback? onCompleted;
   final ValueChanged<V?>? onChanged;
   final String? placeholder;
   final String? helperText;
@@ -129,29 +148,48 @@ class _KezinParsedFieldState<V extends Object>
   }
 
   void _onFocus() {
+    if (_focusNode.hasFocus && widget.completeLength != null) {
+      // A masked text is typed anew: the first digit replaces what is there
+      // (an end prefilled after the start, for example).
+      _controller.selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: _controller.text.length,
+      );
+    }
     if (!_focusNode.hasFocus && _edited && !_picking) _read();
     if (mounted) setState(() {});
   }
 
-  void _read() {
+  /// Reads the text; true when it made a value.
+  bool _read() {
     _edited = false;
     final text = _controller.text.trim();
     if (text.isEmpty) {
       setState(() => _parseError = null);
       if (widget.value != null) widget.onChanged?.call(null);
-      return;
+      return false;
     }
     final result = widget.parse(context, text);
     final value = result.value;
     if (value == null) {
       setState(() => _parseError = result.error);
-      return;
+      return false;
     }
+    final shown = widget.format(context, value);
     setState(() {
       _parseError = null;
-      _controller.text = widget.format(context, value);
+      if (_controller.text != shown) _controller.text = shown;
     });
     if (value != widget.value) widget.onChanged?.call(value);
+    return true;
+  }
+
+  void _onTextChanged(String text) {
+    _edited = true;
+    if (_parseError != null) setState(() => _parseError = null);
+    if (text.length == widget.completeLength && _read()) {
+      widget.onCompleted?.call();
+    }
   }
 
   Future<void> _pick() async {
@@ -196,9 +234,10 @@ class _KezinParsedFieldState<V extends Object>
     successText: widget.successText,
     required: widget.required,
     leadingIcon: widget.leadingIcon,
+    trailingIcon: widget.trailingIcon,
     trailingLabel: widget.pickerLabel,
     onTrailingPressed: _pick,
-    onChanged: (_) => _edited = true,
+    onChanged: _onTextChanged,
     onSubmitted: (_) {
       if (_edited) _read();
     },

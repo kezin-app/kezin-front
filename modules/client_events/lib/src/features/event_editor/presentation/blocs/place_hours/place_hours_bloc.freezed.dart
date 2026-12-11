@@ -156,8 +156,9 @@ as DateTime?,
 /// @nodoc
 mixin _$PlaceHoursState {
 
-/// The place, when it is closed at the event time or for the season.
- PlaceSummary? get closedPlace;
+/// The chosen catalog place with its hours on the event date; null for
+/// an address, before the answer and when it cannot be read.
+ PlaceSummary? get place;
 /// Create a copy of PlaceHoursState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -169,20 +170,20 @@ $PlaceHoursStateCopyWith<PlaceHoursState> get copyWith => _$PlaceHoursStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as PlaceHoursState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceHoursState&&(identical(other.closedPlace, _this.closedPlace) || other.closedPlace == _this.closedPlace));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceHoursState&&(identical(other.place, _this.place) || other.place == _this.place));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PlaceHoursState;
-  return Object.hash(runtimeType,_this.closedPlace);
+  return Object.hash(runtimeType,_this.place);
 }
 
 @override
 String toString() {
   final _this = this as PlaceHoursState;
-  return 'PlaceHoursState(closedPlace: ${_this.closedPlace})';
+  return 'PlaceHoursState(place: ${_this.place})';
 }
 
 
@@ -193,7 +194,7 @@ abstract mixin class $PlaceHoursStateCopyWith<$Res>  {
   factory $PlaceHoursStateCopyWith(PlaceHoursState value, $Res Function(PlaceHoursState) _then) = _$PlaceHoursStateCopyWithImpl;
 @useResult
 $Res call({
- PlaceSummary? closedPlace
+ PlaceSummary? place
 });
 
 
@@ -210,9 +211,9 @@ class _$PlaceHoursStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceHoursState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? closedPlace = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? place = freezed,}) {
   return _then(PlaceHoursState(
-closedPlace: freezed == closedPlace ? _self.closedPlace : closedPlace // ignore: cast_nullable_to_non_nullable
+place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as PlaceSummary?,
   ));
 }
@@ -224,12 +225,13 @@ as PlaceSummary?,
 /// @nodoc
 
 
-class _PlaceHoursState implements PlaceHoursState {
-  const _PlaceHoursState({this.closedPlace});
+class _PlaceHoursState extends PlaceHoursState {
+  const _PlaceHoursState({this.place}): super._();
   
 
-/// The place, when it is closed at the event time or for the season.
-@override final  PlaceSummary? closedPlace;
+/// The chosen catalog place with its hours on the event date; null for
+/// an address, before the answer and when it cannot be read.
+@override final  PlaceSummary? place;
 
 /// Create a copy of PlaceHoursState
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +243,18 @@ _$PlaceHoursStateCopyWith<_PlaceHoursState> get copyWith => __$PlaceHoursStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceHoursState&&(identical(other.closedPlace, closedPlace) || other.closedPlace == closedPlace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceHoursState&&(identical(other.place, place) || other.place == place));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,closedPlace);
+    return Object.hash(runtimeType,place);
 }
 
 @override
 String toString() {
-    return 'PlaceHoursState(closedPlace: $closedPlace)';
+    return 'PlaceHoursState(place: $place)';
 }
 
 
@@ -263,7 +265,7 @@ abstract mixin class _$PlaceHoursStateCopyWith<$Res> implements $PlaceHoursState
   factory _$PlaceHoursStateCopyWith(_PlaceHoursState value, $Res Function(_PlaceHoursState) _then) = __$PlaceHoursStateCopyWithImpl;
 @override @useResult
 $Res call({
- PlaceSummary? closedPlace
+ PlaceSummary? place
 });
 
 
@@ -280,9 +282,9 @@ class __$PlaceHoursStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceHoursState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? closedPlace = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? place = freezed,}) {
   return _then(_PlaceHoursState(
-closedPlace: freezed == closedPlace ? _self.closedPlace : closedPlace // ignore: cast_nullable_to_non_nullable
+place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as PlaceSummary?,
   ));
 }

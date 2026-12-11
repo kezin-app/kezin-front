@@ -1,6 +1,6 @@
+import 'package:client_events/src/common/event_view/domain/entities/event_image.dart';
 import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
     as api;
-import 'package:client_events/src/features/event_page/domain/entities/event_image.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_member.dart';
 import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart';
 import 'package:core/core.dart';

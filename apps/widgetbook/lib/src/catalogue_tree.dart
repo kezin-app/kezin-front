@@ -8,6 +8,7 @@ import 'package:kezin_widgetbook/src/base/common/overlays/overlays_folder.dart';
 import 'package:kezin_widgetbook/src/base/common/pickers/pickers_folder.dart';
 import 'package:kezin_widgetbook/src/base/common/search/search_folder.dart';
 import 'package:kezin_widgetbook/src/base/common/selection/selection_folder.dart';
+import 'package:kezin_widgetbook/src/base/common/upload/upload_folder.dart';
 import 'package:kezin_widgetbook/src/base/desktop/data/desktop_data_folder.dart';
 import 'package:kezin_widgetbook/src/base/desktop/layout/desktop_layout_folder.dart';
 import 'package:kezin_widgetbook/src/base/desktop/navigation/desktop_navigation_folder.dart';
@@ -145,6 +146,13 @@ abstract final class CatalogueTree {
     common,
     PickersFolder.name,
     PickersFolder.families,
+  );
+
+  static const CatalogueSection upload = CatalogueSection(
+    base,
+    common,
+    UploadFolder.name,
+    UploadFolder.families,
   );
 
   static const CatalogueSection mobileScaffolds = CatalogueSection(
@@ -358,6 +366,7 @@ abstract final class CatalogueTree {
     navigation,
     overlays,
     pickers,
+    upload,
     mobileScaffolds,
     mobileNavigation,
     mobileOverlays,
@@ -403,6 +412,7 @@ abstract final class CatalogueTree {
         ..._children(NavigationFolder.folder()),
         ...OverlaysFolder.components(),
         ...PickersFolder.components(),
+        ...UploadFolder.components(),
       ],
       (base, mobile): [
         ..._children(ScaffoldsFolder.folder()),

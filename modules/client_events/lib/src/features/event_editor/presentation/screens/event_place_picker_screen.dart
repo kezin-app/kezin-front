@@ -17,20 +17,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The Event Location picker (BRQ-04 S7): popular places, or an address with
-/// a map point. With [addressOnly] (the Meeting Point, R6) only the address
-/// search is offered. Closes with the chosen [DraftLocation]; closing
-/// without a choice returns null.
+/// a map point. With [addressFirst] («Ввести адрес») it opens on the address
+/// search. Closes with the chosen [DraftLocation]; closing without a choice
+/// returns null.
 @RoutePage()
 class EventPlacePickerScreen extends StatefulWidget {
   const EventPlacePickerScreen({
-    this.addressOnly = false,
+    this.addressFirst = false,
     this.categoryId,
     this.startAt,
     this.endAt,
     super.key,
   });
 
-  final bool addressOnly;
+  final bool addressFirst;
 
   /// The event's category, for "Fits my category".
   final String? categoryId;
@@ -52,7 +52,7 @@ class _EventPlacePickerScreenState extends State<EventPlacePickerScreen> {
     ),
   )..add(const PlaceListEvent.started());
   late final AddressSearchBloc _addresses = context.di<AddressSearchBloc>();
-  late int _tab = widget.addressOnly ? 1 : 0;
+  late int _tab = widget.addressFirst ? 1 : 0;
 
   @override
   void dispose() {
@@ -90,18 +90,17 @@ class _EventPlacePickerScreenState extends State<EventPlacePickerScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              if (!widget.addressOnly)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: KezinSegmentedControl(
-                    segments: [
-                      KezinSegment(label: l10n.eventPlaceTabPlaces),
-                      KezinSegment(label: l10n.eventPlaceTabAddress),
-                    ],
-                    selectedIndex: _tab,
-                    onChanged: (index) => setState(() => _tab = index),
-                  ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: KezinSegmentedControl(
+                  segments: [
+                    KezinSegment(label: l10n.eventPlaceTabPlaces),
+                    KezinSegment(label: l10n.eventPlaceTabAddress),
+                  ],
+                  selectedIndex: _tab,
+                  onChanged: (index) => setState(() => _tab = index),
                 ),
+              ),
               Expanded(
                 child: _tab == 0
                     ? PlaceListView(
