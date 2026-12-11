@@ -54,8 +54,9 @@ class _NotificationBadgeSyncState extends State<NotificationBadgeSync>
 
   void _forget() {
     if (mounted && widget.userId != null) return;
-    if (sl.isRegistered<NotificationUnreadTracker>())
+    if (sl.isRegistered<NotificationUnreadTracker>()) {
       sl<NotificationUnreadTracker>().clear();
+    }
   }
 
   @override
