@@ -375,6 +375,11 @@ void main() {
       expect(text('Venue · sports'), findsOneWidget);
       // 24:00 reads as 00:00.
       expect(text('Open 10:00–00:00'), findsOneWidget);
+      // The shared place card; the page has no count of upcoming events.
+      final card = tester.widget<KezinLocationCard>(
+        find.byType(KezinLocationCard),
+      );
+      expect(card.activityLabel, isNull);
     });
 
     testWidgets('a closed place says so, with the date of the check', (

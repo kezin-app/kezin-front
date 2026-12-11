@@ -7,8 +7,6 @@ class PopularPlace extends Equatable {
     required this.id,
     required this.name,
     this.kindLabel,
-    this.address,
-    this.description,
     this.coverUrl,
     this.coverAlt,
     this.upcomingEventsCount,
@@ -19,8 +17,6 @@ class PopularPlace extends Equatable {
 
   /// For example "Nature · park", in the interface language.
   final String? kindLabel;
-  final String? address;
-  final String? description;
   final String? coverUrl;
   final String? coverAlt;
 
@@ -32,8 +28,6 @@ class PopularPlace extends Equatable {
     id,
     name,
     kindLabel,
-    address,
-    description,
     coverUrl,
     coverAlt,
     upcomingEventsCount,

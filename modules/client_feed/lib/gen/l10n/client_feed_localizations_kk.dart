@@ -379,7 +379,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get popularPlacesNoEvents => 'Кездесулер әлі жоқ';
 
   @override
-  String get popularPlacesCreateHere => 'Осы жерде кездесу құру';
+  String get popularPlacesCreateHere => 'Осында құру';
 
   @override
   String popularPlacesCreateHereFor(String place) {
