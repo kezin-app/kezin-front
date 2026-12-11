@@ -3,6 +3,7 @@
 // and Back returns to it; the notification settings and My requests open over
 // the app.
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -17,6 +18,7 @@ Future<ClientAppHandle> _openProfileTab(WidgetTester tester) async {
   final app = await pumpClientApp(
     tester,
     app: const App(),
+    registerApp: registerSessionObjects,
     viewer: const ClientViewer.signedIn(),
   );
   await tapMainTab(tester, l10n.mainNavigationProfile);
