@@ -92,19 +92,31 @@ void main() {
       );
       final edits = find.widgetWithText(KezinButton, l10n.stopWordEdit);
       expect(edits, findsNWidgets(8));
-      await tester.tap(find.text(l10n.stopWordLanguageKk).first);
-      await settleAdmin(tester);
+      await chooseFilter(
+        tester,
+        l10n.stopWordsColumnLanguage,
+        l10n.stopWordLanguageKk,
+      );
       expect(edits, findsNWidgets(2));
-      await tester.tap(find.text(l10n.stopWordLanguageRu).first);
-      await settleAdmin(tester);
+      await chooseFilter(
+        tester,
+        l10n.stopWordsColumnLanguage,
+        l10n.stopWordLanguageRu,
+      );
       expect(edits, findsNWidgets(3));
-      await tester.tap(find.text(l10n.stopWordLanguageEn).first);
-      await settleAdmin(tester);
+      await chooseFilter(
+        tester,
+        l10n.stopWordsColumnLanguage,
+        l10n.stopWordLanguageEn,
+      );
       expect(edits, findsNWidgets(3));
-      // Ambiguous only: no row says "clear" any more (the segment does).
-      await tester.tap(find.text(l10n.stopWordSeverityAmbiguous).first);
-      await settleAdmin(tester);
-      expect(find.text(l10n.stopWordSeverityClear), findsOneWidget);
+      // Ambiguous only: no row says "clear" any more.
+      await chooseFilter(
+        tester,
+        l10n.stopWordsColumnSeverity,
+        l10n.stopWordSeverityAmbiguous,
+      );
+      expect(find.text(l10n.stopWordSeverityClear), findsNothing);
       expect(find.text(l10n.stopWordSeverityAmbiguous), findsWidgets);
     });
   }

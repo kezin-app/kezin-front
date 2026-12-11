@@ -20,6 +20,7 @@ import 'package:shared/ui_desktop.dart';
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/age_review_fixtures.dart';
 import '../../../helpers/queue_fixtures.dart';
+import '../../../helpers/queue_ui_harness.dart';
 
 class _MockList extends Mock implements ListAgeReviewsUseCase {}
 
@@ -302,8 +303,7 @@ void main() {
   testWidgets('a status filter reads the list narrowed to it', (tester) async {
     await pump(tester);
 
-    await tester.tap(find.text('Registration allowed'));
-    await _settle(tester);
+    await chooseFilter(tester, 'Status', 'Registration allowed');
 
     final params = verify(() => list(captureAny())).captured
         .cast<ListAgeReviewsParams>();

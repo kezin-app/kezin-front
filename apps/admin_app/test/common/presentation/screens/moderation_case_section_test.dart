@@ -47,7 +47,7 @@ void main() {
     expect(find.text('Sunset yoga'), findsWidgets);
     expect(find.byType(KezinQueueTable), findsNothing);
 
-    await tester.tap(find.text('Back to the queue'));
+    await tester.tap(find.text('Back'));
     await _wait(tester);
 
     expect(find.byType(KezinQueueTable), findsOneWidget);
@@ -202,13 +202,15 @@ void main() {
     );
     await harness.signIn(tester, StaffRole.moderator);
     await _wait(tester);
-    expect(find.text('Unassign'), findsNothing);
+    expect(find.text('Unassigned'), findsOneWidget);
 
     await tester.tap(find.text('Assign to me'));
     await _wait(tester);
 
-    expect(find.text('Unassign'), findsOneWidget);
     expect(find.text('Assigned to Moderator.'), findsOneWidget);
+    await tester.tap(find.text('Change assignee'));
+    await _wait(tester);
+    expect(find.text('Unassign'), findsOneWidget);
   });
 
   for (final role in [StaffRole.moderator, StaffRole.admin]) {
@@ -221,6 +223,8 @@ void main() {
       await _wait(tester);
 
       expect(find.text('Assign to me'), findsOneWidget);
+      await tester.tap(find.text('Change assignee'));
+      await _wait(tester);
       expect(find.text('Unassign'), findsOneWidget);
     });
   }
@@ -235,7 +239,7 @@ void main() {
 
     expect(find.text('Case C-2026-0431'), findsOneWidget);
     expect(find.text('Assign to me'), findsNothing);
-    expect(find.text('Unassign'), findsNothing);
+    expect(find.text('Change assignee'), findsNothing);
   });
 
   testWidgets('a case that does not exist says so', (tester) async {

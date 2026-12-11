@@ -110,6 +110,18 @@ abstract class AdminModerationLocalizations {
   /// **'Moderation queue'**
   String get queueTitle;
 
+  /// No description provided for @moderationScreensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation screens'**
+  String get moderationScreensLabel;
+
+  /// No description provided for @moderationLinkQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get moderationLinkQueue;
+
   /// No description provided for @queueTableLabel.
   ///
   /// In en, this message translates to:
@@ -218,12 +230,6 @@ abstract class AdminModerationLocalizations {
   /// **'Case'**
   String get queueColumnCase;
 
-  /// No description provided for @queueColumnKind.
-  ///
-  /// In en, this message translates to:
-  /// **'Kind'**
-  String get queueColumnKind;
-
   /// No description provided for @queueColumnKindCategory.
   ///
   /// In en, this message translates to:
@@ -242,12 +248,6 @@ abstract class AdminModerationLocalizations {
   /// **'{count, plural, one{{count} report} other{{count} reports}}'**
   String queueReportsCount(int count);
 
-  /// No description provided for @queueColumnCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get queueColumnCategory;
-
   /// No description provided for @queueColumnSeverity.
   ///
   /// In en, this message translates to:
@@ -265,18 +265,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Status and assignee'**
   String get queueColumnStatusAssignee;
-
-  /// No description provided for @queueColumnReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Reports'**
-  String get queueColumnReports;
-
-  /// No description provided for @queueColumnAssignee.
-  ///
-  /// In en, this message translates to:
-  /// **'Assignee'**
-  String get queueColumnAssignee;
 
   /// No description provided for @queueColumnLegalDeadline.
   ///
@@ -3745,12 +3733,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Decision'**
   String get ageReviewsColumnDecision;
-
-  /// No description provided for @ageReviewsColumnActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get ageReviewsColumnActions;
 
   /// No description provided for @ageReviewsEmptyTitle.
   ///

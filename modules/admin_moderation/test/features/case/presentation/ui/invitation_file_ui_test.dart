@@ -318,7 +318,7 @@ void main() {
         expect(find.text(_l10n.caseGroupNote), findsOneWidget);
         expect(find.text('C-2026-0460'), findsOneWidget);
         expect(find.text('C-2026-0463'), findsOneWidget);
-        expect(buttonLabelled(_l10n.caseBack), findsOneWidget);
+        expect(backAction(const Locale('en')), findsOneWidget);
       });
     }
 

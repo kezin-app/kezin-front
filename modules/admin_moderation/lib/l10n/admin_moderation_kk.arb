@@ -1,6 +1,8 @@
 {
   "@@locale": "kk",
   "queueTitle": "Модерация кезегі",
+  "moderationScreensLabel": "Модерация экрандары",
+  "moderationLinkQueue": "Кезек",
   "queueTableLabel": "Модерация кезегі",
   "queueRefresh": "Жаңарту",
   "queueFilters": "Сүзгілер",
@@ -26,7 +28,6 @@
   "queueFilterAssigneeUnassigned": "Тағайындалмаған",
   "queueFilterOverdueOnly": "Тек мерзімі өткендер",
   "queueColumnCase": "Өтініш",
-  "queueColumnKind": "Түрі",
   "queueColumnKindCategory": "Түрі мен санаты",
   "queueColumnTarget": "Нысан",
   "queueReportsCount": "{count} шағым",
@@ -37,12 +38,9 @@
       }
     }
   },
-  "queueColumnCategory": "Санат",
   "queueColumnSeverity": "Маңыздылығы",
   "queueColumnStatus": "Күйі",
   "queueColumnStatusAssignee": "Күйі мен орындаушысы",
-  "queueColumnReports": "Шағым",
-  "queueColumnAssignee": "Орындаушы",
   "queueColumnLegalDeadline": "Заңды мерзім",
   "queueColumnTargetDeadline": "Мақсатты мерзім",
   "queueEmptyValue": "-",
@@ -1040,7 +1038,6 @@
   "ageReviewsColumnFlaggedUntil": "Белгі мерзімі",
   "ageReviewsColumnStatus": "Күйі",
   "ageReviewsColumnDecision": "Шешім",
-  "ageReviewsColumnActions": "Әрекеттер",
   "ageReviewsEmptyTitle": "Жасты тексеру жоқ",
   "ageReviewsEmptyDescription": "Ешкім басқа туған күнмен қайта тіркелуге әрекет жасаған жоқ.",
   "ageReviewsErrorTitle": "Жасты тексеру жүктелмеді",

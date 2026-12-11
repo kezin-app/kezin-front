@@ -15,6 +15,12 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueTitle => 'Модерация кезегі';
 
   @override
+  String get moderationScreensLabel => 'Модерация экрандары';
+
+  @override
+  String get moderationLinkQueue => 'Кезек';
+
+  @override
   String get queueTableLabel => 'Модерация кезегі';
 
   @override
@@ -71,9 +77,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueColumnCase => 'Өтініш';
 
   @override
-  String get queueColumnKind => 'Түрі';
-
-  @override
   String get queueColumnKindCategory => 'Түрі мен санаты';
 
   @override
@@ -85,9 +88,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   }
 
   @override
-  String get queueColumnCategory => 'Санат';
-
-  @override
   String get queueColumnSeverity => 'Маңыздылығы';
 
   @override
@@ -95,12 +95,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get queueColumnStatusAssignee => 'Күйі мен орындаушысы';
-
-  @override
-  String get queueColumnReports => 'Шағым';
-
-  @override
-  String get queueColumnAssignee => 'Орындаушы';
 
   @override
   String get queueColumnLegalDeadline => 'Заңды мерзім';
@@ -2109,9 +2103,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get ageReviewsColumnDecision => 'Шешім';
-
-  @override
-  String get ageReviewsColumnActions => 'Әрекеттер';
 
   @override
   String get ageReviewsEmptyTitle => 'Жасты тексеру жоқ';

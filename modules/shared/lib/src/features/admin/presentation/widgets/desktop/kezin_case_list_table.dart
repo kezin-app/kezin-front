@@ -59,20 +59,22 @@ class KezinCaseListTableLabels {
   const KezinCaseListTableLabels({
     required this.tableLabel,
     required this.caseColumn,
-    required this.targetColumn,
     required this.reporterColumn,
     required this.statusColumn,
     required this.deadlineColumn,
+    this.targetColumn,
     this.severityColumn,
     this.receivedColumn,
   });
 
   final String tableLabel;
   final String caseColumn;
-  final String targetColumn;
   final String reporterColumn;
   final String statusColumn;
   final String deadlineColumn;
+
+  /// Null hides the target (a list whose cases name none).
+  final String? targetColumn;
 
   /// Null hides the severity (a list whose cases carry none).
   final String? severityColumn;
@@ -166,12 +168,13 @@ class KezinCaseListTable extends StatelessWidget {
           cellBuilder: (context, row) =>
               KezinTableCell.user(row.reporterLabel, image: row.reporterImage),
         ),
-        KezinTableColumn(
-          label: labels.targetColumn,
-          width: 200,
-          flex: 2,
-          cellBuilder: (context, row) => KezinTableCell.text(row.targetLabel),
-        ),
+        if (labels.targetColumn case final target?)
+          KezinTableColumn(
+            label: target,
+            width: 200,
+            flex: 2,
+            cellBuilder: (context, row) => KezinTableCell.text(row.targetLabel),
+          ),
         if (labels.severityColumn case final severity?)
           KezinTableColumn(
             label: severity,

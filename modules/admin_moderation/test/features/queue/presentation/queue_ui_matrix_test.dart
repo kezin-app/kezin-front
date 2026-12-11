@@ -80,19 +80,19 @@ void main() {
         'the Age reviews entry',
         brq: 'BRQ-13 A7',
         when: AdminStaffRole.values.toSet(),
-        finder: () => find.widgetWithText(KezinButton, l10n.queueAgeReviews),
+        finder: () => sectionLink(l10n.queueAgeReviews),
       ),
       ShownWhen(
         'the Alerts entry',
         brq: 'BRQ-13 A2',
         when: AdminStaffRole.values.toSet(),
-        finder: () => find.widgetWithText(KezinButton, l10n.queueStaffAlerts),
+        finder: () => sectionLink(l10n.queueStaffAlerts),
       ),
       ShownWhen(
         'the Stop words entry',
         brq: 'BRQ-04 S5',
         when: AdminStaffRole.values.toSet(),
-        finder: () => find.widgetWithText(KezinButton, l10n.queueStopWords),
+        finder: () => sectionLink(l10n.queueStopWords),
       ),
       ShownWhen(
         'the Filters button',
@@ -208,7 +208,7 @@ void main() {
       _l10n.queueStaffAlerts,
       _l10n.queueStopWords,
     ]) {
-      await tester.tap(find.widgetWithText(KezinButton, label));
+      await tester.tap(sectionLink(label));
       await settleAdmin(tester);
       await router.navigatePath(_path);
       await settleAdmin(tester);

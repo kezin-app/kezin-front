@@ -1,6 +1,8 @@
 {
   "@@locale": "ru",
   "queueTitle": "Очередь модерации",
+  "moderationScreensLabel": "Экраны модерации",
+  "moderationLinkQueue": "Очередь",
   "queueTableLabel": "Очередь модерации",
   "queueRefresh": "Обновить",
   "queueFilters": "Фильтры",
@@ -26,7 +28,6 @@
   "queueFilterAssigneeUnassigned": "Не назначено",
   "queueFilterOverdueOnly": "Только просроченные",
   "queueColumnCase": "Обращение",
-  "queueColumnKind": "Тип",
   "queueColumnKindCategory": "Тип и категория",
   "queueColumnTarget": "Объект",
   "queueReportsCount": "{count, plural, one{{count} жалоба} few{{count} жалобы} many{{count} жалоб} other{{count} жалобы}}",
@@ -37,12 +38,9 @@
       }
     }
   },
-  "queueColumnCategory": "Категория",
   "queueColumnSeverity": "Серьёзность",
   "queueColumnStatus": "Статус",
   "queueColumnStatusAssignee": "Статус и исполнитель",
-  "queueColumnReports": "Жалоб",
-  "queueColumnAssignee": "Исполнитель",
   "queueColumnLegalDeadline": "Юридический срок",
   "queueColumnTargetDeadline": "Целевой срок",
   "queueEmptyValue": "-",
@@ -1040,7 +1038,6 @@
   "ageReviewsColumnFlaggedUntil": "Пометка до",
   "ageReviewsColumnStatus": "Статус",
   "ageReviewsColumnDecision": "Решение",
-  "ageReviewsColumnActions": "Действия",
   "ageReviewsEmptyTitle": "Нет проверок возраста",
   "ageReviewsEmptyDescription": "Никто не пытался зарегистрироваться повторно с другой датой рождения.",
   "ageReviewsErrorTitle": "Проверки возраста не загрузились",

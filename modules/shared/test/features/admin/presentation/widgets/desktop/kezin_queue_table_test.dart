@@ -139,8 +139,8 @@ void main() {
       tester,
     ) async {
       await _pump(tester, [
-        _row('1', overdue: true),
-        _row('2', alerted: true),
+        _row('1', alerted: true),
+        _row('2'),
         _row('3'),
       ], width: 1144);
       expect(

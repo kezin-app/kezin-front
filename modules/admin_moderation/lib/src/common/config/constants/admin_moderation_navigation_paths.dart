@@ -12,6 +12,7 @@ abstract final class AdminModerationNavigationPaths {
   static const String stopWordsSegment = 'stop-words';
 
   /// The absolute paths below `/home`.
+  static const String queue = '/home/moderation';
   static const String groupPage = '/home/moderation/$groupSegment';
   static const String filePage = '/home/moderation/$fileSegment';
   static const String ageReviews = '/home/moderation/$ageReviewsSegment';

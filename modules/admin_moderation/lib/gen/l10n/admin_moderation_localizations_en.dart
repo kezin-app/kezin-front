@@ -15,6 +15,12 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueTitle => 'Moderation queue';
 
   @override
+  String get moderationScreensLabel => 'Moderation screens';
+
+  @override
+  String get moderationLinkQueue => 'Queue';
+
+  @override
   String get queueTableLabel => 'Moderation queue';
 
   @override
@@ -71,9 +77,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueColumnCase => 'Case';
 
   @override
-  String get queueColumnKind => 'Kind';
-
-  @override
   String get queueColumnKindCategory => 'Kind and category';
 
   @override
@@ -91,9 +94,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   }
 
   @override
-  String get queueColumnCategory => 'Category';
-
-  @override
   String get queueColumnSeverity => 'Severity';
 
   @override
@@ -101,12 +101,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get queueColumnStatusAssignee => 'Status and assignee';
-
-  @override
-  String get queueColumnReports => 'Reports';
-
-  @override
-  String get queueColumnAssignee => 'Assignee';
 
   @override
   String get queueColumnLegalDeadline => 'Legal deadline';
@@ -2111,9 +2105,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get ageReviewsColumnDecision => 'Decision';
-
-  @override
-  String get ageReviewsColumnActions => 'Actions';
 
   @override
   String get ageReviewsEmptyTitle => 'No age reviews';

@@ -130,9 +130,10 @@ class _AgeReviewDecisionDialogContentState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing16,
             children: [
-              KezinTextField(
+              KezinTextArea(
                 label: l10n.ageReviewNoteLabel,
                 controller: _note,
+                required: true,
                 helperText: l10n.ageReviewNoteHelper,
                 errorText: _noteInvalid ? l10n.ageReviewNoteError : null,
                 maxLength: AgeReviewRules.noteMaxLength,

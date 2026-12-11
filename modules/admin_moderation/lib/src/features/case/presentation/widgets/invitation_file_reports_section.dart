@@ -71,7 +71,10 @@ class _InvitationFileReportsSectionState
               tableLabel: l10n.inviteFileReportsTableLabel,
               caseColumn: l10n.queueColumnCase,
               receivedColumn: l10n.inviteFileFactOpened,
-              targetColumn: l10n.queueColumnTarget,
+              targetColumn:
+                  widget.reports.any((report) => report.eventTitle != null)
+                  ? l10n.queueColumnTarget
+                  : null,
               reporterColumn: l10n.caseListColumnReporter,
               statusColumn: l10n.queueColumnStatus,
               deadlineColumn: l10n.queueColumnLegalDeadline,

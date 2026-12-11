@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_section_header.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
@@ -75,35 +76,40 @@ class _QueueViewState extends State<QueueView> {
         if (failure != null && failure.isForbidden) {
           return const Center(child: AdminNotAvailableState());
         }
-        return Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              Expanded(
-                child: _QueueTable(
-                  state: state,
-                  onOpen: _open,
-                  filtersButton: _filtersButton,
-                  onToggleFilters: _toggleFilters,
-                ),
-              ),
-              if (_filtersOpen)
-                SizedBox(
-                  width: _panelWidth,
-                  child: QueueFilterPanel(
-                    filter: state.filter,
-                    onClose: _closeFilters,
-                    onApply: (filter) {
-                      context.read<QueueBloc>().add(
-                        QueueFilterChangedEvent(filter),
-                      );
-                    },
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            _QueueHeader(
+              state: state,
+              filtersButton: _filtersButton,
+              onToggleFilters: _toggleFilters,
+            ),
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing24,
+                children: [
+                  Expanded(
+                    child: _QueueTable(state: state, onOpen: _open),
                   ),
-                ),
-            ],
-          ),
+                  if (_filtersOpen)
+                    SizedBox(
+                      width: _panelWidth,
+                      child: QueueFilterPanel(
+                        filter: state.filter,
+                        onClose: _closeFilters,
+                        onApply: (filter) {
+                          context.read<QueueBloc>().add(
+                            QueueFilterChangedEvent(filter),
+                          );
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
         );
       },
     ),
@@ -133,24 +139,19 @@ class _QueueViewState extends State<QueueView> {
   }
 }
 
-class _QueueTable extends StatefulWidget {
-  const _QueueTable({
+/// The page header of the queue: Refresh, Filters and, for the roles that
+/// may, "Register a case".
+class _QueueHeader extends StatelessWidget {
+  const _QueueHeader({
     required this.state,
-    required this.onOpen,
     required this.onToggleFilters,
     required this.filtersButton,
   });
 
   final QueueState state;
-  final ValueChanged<QueueItem> onOpen;
   final VoidCallback onToggleFilters;
   final FocusNode filtersButton;
 
-  @override
-  State<_QueueTable> createState() => _QueueTableState();
-}
-
-class _QueueTableState extends State<_QueueTable> {
   /// Opens the registration dialog; a registered case reloads the queue,
   /// where it sits at its legal deadline, and its number and deadline show
   /// in a snackbar (BRQ-13 4.3, §5).
@@ -172,6 +173,57 @@ class _QueueTableState extends State<_QueueTable> {
     );
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<QueueBloc>();
+    final active = state.filter.activeCount;
+    final failed = state.failure != null && state.items.isEmpty;
+    return ModerationSectionHeader(
+      screen: ModerationScreen.queue,
+      title: l10n.queueTitle,
+      recordCount: failed ? null : state.totalItems,
+      actions: [
+        KezinButton(
+          label: l10n.queueRefresh,
+          type: KezinButtonType.text,
+          expand: false,
+          // A load over shown rows is a refresh; an empty table shows its
+          // own progress.
+          loading: state.status.isLoading && state.items.isNotEmpty,
+          onPressed: () => bloc.add(const QueueRefreshedEvent()),
+        ),
+        KezinButton(
+          label: active == 0
+              ? l10n.queueFilters
+              : l10n.queueFiltersWithCount(active),
+          type: KezinButtonType.outlined,
+          expand: false,
+          focusNode: filtersButton,
+          onPressed: onToggleFilters,
+        ),
+        if (state.canRegister)
+          KezinButton(
+            label: l10n.queueRegisterCase,
+            expand: false,
+            onPressed: () => unawaited(_register(context, bloc)),
+          ),
+      ],
+    );
+  }
+}
+
+class _QueueTable extends StatefulWidget {
+  const _QueueTable({required this.state, required this.onOpen});
+
+  final QueueState state;
+  final ValueChanged<QueueItem> onOpen;
+
+  @override
+  State<_QueueTable> createState() => _QueueTableState();
+}
+
+class _QueueTableState extends State<_QueueTable> {
   List<KezinQueueRow> _rows = const [];
   Map<String, QueueItem> _byId = const {};
   List<QueueItem>? _builtFrom;
@@ -230,7 +282,6 @@ class _QueueTableState extends State<_QueueTable> {
     final refreshing = loading && state.items.isNotEmpty;
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final active = state.filter.activeCount;
     return KezinQueueTable(
       rows: _rows,
       loading: loading && !refreshing,
@@ -265,50 +316,6 @@ class _QueueTableState extends State<_QueueTable> {
         final item = _byId[row.id];
         if (item != null) widget.onOpen(item);
       },
-      header: KezinTableHeader(
-        title: l10n.queueTitle,
-        recordCount: failure == null ? state.totalItems : null,
-        actions: [
-          KezinButton(
-            label: l10n.queueRefresh,
-            type: KezinButtonType.text,
-            loading: refreshing,
-            onPressed: () => bloc.add(const QueueRefreshedEvent()),
-          ),
-          KezinButton(
-            label: l10n.queueAgeReviews,
-            type: KezinButtonType.outlined,
-            onPressed: () => context.openAdminPath(
-              AdminModerationNavigationPaths.ageReviews,
-            ),
-          ),
-          KezinButton(
-            label: l10n.queueStaffAlerts,
-            type: KezinButtonType.outlined,
-            onPressed: () =>
-                context.openAdminPath(AdminModerationNavigationPaths.alerts),
-          ),
-          KezinButton(
-            label: l10n.queueStopWords,
-            type: KezinButtonType.outlined,
-            onPressed: () =>
-                context.openAdminPath(AdminModerationNavigationPaths.stopWords),
-          ),
-          KezinButton(
-            label: active == 0
-                ? l10n.queueFilters
-                : l10n.queueFiltersWithCount(active),
-            type: KezinButtonType.outlined,
-            focusNode: widget.filtersButton,
-            onPressed: widget.onToggleFilters,
-          ),
-          if (state.canRegister)
-            KezinButton(
-              label: l10n.queueRegisterCase,
-              onPressed: () => unawaited(_register(context, bloc)),
-            ),
-        ],
-      ),
       pagination: state.totalPages <= 1
           ? null
           : KezinDesktopPagination(

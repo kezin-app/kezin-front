@@ -1,8 +1,10 @@
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_test_support/admin_test_support.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The localizations of [locale], for texts a test looks up by key.
 AdminModerationLocalizations moderationL10n(Locale locale) =>
@@ -48,4 +50,28 @@ Future<AdminTestRouter> pumpModerationScreen(
   );
   if (settle) await settleAdmin(tester);
   return router;
+}
+
+/// The link to [label] in the section navigation of the page.
+Finder sectionLink(String label) => find.descendant(
+  of: find.byType(KezinSectionNavigation),
+  matching: find.text(label),
+);
+
+/// Chooses [option] in the filter [label] above a table.
+Future<void> chooseFilter(
+  WidgetTester tester,
+  String label,
+  String option,
+) async {
+  await tester.tap(
+    find.byWidgetPredicate(
+      (widget) => widget is KezinSelectField && widget.label == label,
+      description: 'the filter "$label"',
+    ),
+  );
+  await settleAdmin(tester);
+  // The open list is the last thing drawn.
+  await tester.tap(find.text(option).last);
+  await settleAdmin(tester);
 }

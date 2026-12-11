@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "queueTitle": "Moderation queue",
+  "moderationScreensLabel": "Moderation screens",
+  "moderationLinkQueue": "Queue",
   "queueTableLabel": "Moderation queue",
   "queueRefresh": "Refresh",
   "queueFilters": "Filters",
@@ -26,7 +28,6 @@
   "queueFilterAssigneeUnassigned": "Unassigned",
   "queueFilterOverdueOnly": "Overdue only",
   "queueColumnCase": "Case",
-  "queueColumnKind": "Kind",
   "queueColumnKindCategory": "Kind and category",
   "queueColumnTarget": "Target",
   "queueReportsCount": "{count, plural, one{{count} report} other{{count} reports}}",
@@ -37,12 +38,9 @@
       }
     }
   },
-  "queueColumnCategory": "Category",
   "queueColumnSeverity": "Severity",
   "queueColumnStatus": "Status",
   "queueColumnStatusAssignee": "Status and assignee",
-  "queueColumnReports": "Reports",
-  "queueColumnAssignee": "Assignee",
   "queueColumnLegalDeadline": "Legal deadline",
   "queueColumnTargetDeadline": "Target deadline",
   "queueEmptyValue": "-",
@@ -1076,7 +1074,6 @@
   "ageReviewsColumnFlaggedUntil": "Flagged until",
   "ageReviewsColumnStatus": "Status",
   "ageReviewsColumnDecision": "Decision",
-  "ageReviewsColumnActions": "Actions",
   "ageReviewsEmptyTitle": "No age reviews",
   "ageReviewsEmptyDescription": "Nobody has retried to register with another date of birth.",
   "ageReviewsErrorTitle": "Age reviews did not load",

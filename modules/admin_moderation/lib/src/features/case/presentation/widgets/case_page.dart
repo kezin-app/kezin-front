@@ -22,7 +22,6 @@ import 'package:admin_moderation/src/features/case/presentation/widgets/case_rep
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_target_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_timeline_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_triage_section.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,7 +69,6 @@ class CasePage extends StatelessWidget {
               KezinButton(
                 label: l10n.caseRefresh,
                 type: KezinButtonType.text,
-                size: KezinButtonSize.small,
                 expand: false,
                 loading: refreshing,
                 onPressed: refreshing
@@ -78,13 +76,6 @@ class CasePage extends StatelessWidget {
                     : () => context.read<CaseBloc>().add(
                         const CaseRefreshedEvent(),
                       ),
-              ),
-              KezinButton(
-                label: l10n.caseBack,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () => context.router.maybePop(),
               ),
             ],
           ),

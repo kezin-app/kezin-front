@@ -210,11 +210,13 @@ void main() {
       await pump(tester);
 
       expect(find.text('Overdue'), findsOneWidget);
-      expect(find.text('2 days overdue'), findsWidgets);
-      expect(
-        tester.widget<Text>(find.text('Case C-case-1')).style?.color,
-        KezinTheme.light().colorScheme.error,
-      );
+      for (final mark in ['Overdue', '2 days overdue']) {
+        expect(
+          tester.widget<Text>(find.text(mark)).style?.color,
+          KezinTheme.light().colorScheme.error,
+          reason: mark,
+        );
+      }
     });
 
     testWidgets('an 80 % case shows the marker and is not red', (tester) async {
@@ -224,7 +226,7 @@ void main() {
       expect(find.text('80 % of the time used'), findsOneWidget);
       expect(find.text('Overdue'), findsNothing);
       expect(
-        tester.widget<Text>(find.text('Case C-case-1')).style?.color,
+        tester.widget<Text>(find.text('80 % of the time used')).style?.color,
         KezinTheme.light().colorScheme.onSurface,
       );
     });

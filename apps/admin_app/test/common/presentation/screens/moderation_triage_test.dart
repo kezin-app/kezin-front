@@ -93,7 +93,7 @@ void main() {
     await tester.tap(find.text('Set severity'));
     await _wait(tester);
 
-    await tester.tap(find.text('Back to the queue'));
+    await tester.tap(find.text('Back'));
     await _wait(tester);
 
     expect(find.byType(KezinQueueTable), findsOneWidget);

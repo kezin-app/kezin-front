@@ -12,6 +12,7 @@ import '../../support/case_ui_support.dart';
 /// Support reads cases and complaints and acts on nothing.
 List<ShownWhen<AdminStaffRole>> _unassignedReport(
   AdminModerationLocalizations l10n,
+  Locale locale,
 ) => [
   ShownWhen(
     'the case heading',
@@ -29,7 +30,7 @@ List<ShownWhen<AdminStaffRole>> _unassignedReport(
     'Back',
     brq: 'BRQ-13 S1 step 3',
     when: allRoles.toSet(),
-    finder: () => buttonLabelled(l10n.caseBack),
+    finder: () => backAction(locale),
   ),
   ShownWhen(
     'the report section (reporter text)',
@@ -169,7 +170,7 @@ void main() {
         (tester) async {
           await startAs(role);
           await openCase(tester, SeededCase.report, locale: locale);
-          expectShownWhen(_unassignedReport(l10n), role);
+          expectShownWhen(_unassignedReport(l10n, locale), role);
         },
       );
 

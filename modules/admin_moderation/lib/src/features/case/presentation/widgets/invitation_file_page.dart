@@ -8,7 +8,6 @@ import 'package:admin_moderation/src/features/case/presentation/widgets/invitati
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_overview_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_reports_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_restrictions_section.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,7 +46,6 @@ class InvitationFilePage extends StatelessWidget {
               KezinButton(
                 label: l10n.caseRefresh,
                 type: KezinButtonType.text,
-                size: KezinButtonSize.small,
                 expand: false,
                 loading: refreshing,
                 onPressed: refreshing
@@ -55,13 +53,6 @@ class InvitationFilePage extends StatelessWidget {
                     : () => context.read<InvitationFileBloc>().add(
                         const InvitationFileRefreshedEvent(),
                       ),
-              ),
-              KezinButton(
-                label: l10n.caseBack,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () => context.router.maybePop(),
               ),
             ],
           ),

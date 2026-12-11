@@ -10,7 +10,8 @@ import 'package:material_ui/material_ui.dart';
 /// turn them on (BRQ-13 A2). The list and the badge work either way. The
 /// browser blocks the prompt once denied, so then only the browser settings
 /// help; when the staff member just closed the explanation, the notice
-/// offers "Allow notifications".
+/// offers "Allow notifications". It keeps the gap to the block below itself,
+/// so nothing is left when there is no notice.
 class StaffWebPushNotice extends StatelessWidget {
   const StaffWebPushNotice({super.key, this.bloc});
 
@@ -33,12 +34,7 @@ class StaffWebPushNotice extends StatelessWidget {
         };
         if (message == null) return const SizedBox.shrink();
         return Padding(
-          padding: const EdgeInsets.fromLTRB(
-            KezinSpacing.spacing24,
-            KezinSpacing.spacing24,
-            KezinSpacing.spacing24,
-            KezinSpacing.spacing0,
-          ),
+          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
           child: KezinBanner(
             title: l10n.webPushOffTitle,
             message: message,

@@ -102,7 +102,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.legalDeadlineColumn,
-          width: 208,
+          width: 184,
           cellBuilder: (context, row) => KezinTableCell.custom(
             _DeadlineCell(
               name: labels.legalDeadlineColumn,
@@ -138,7 +138,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.kindColumn,
-          width: 160,
+          width: 152,
           flex: 1,
           cellBuilder: (context, row) => KezinTableCell.custom(
             KezinTwoLineCell(
@@ -149,7 +149,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.severityColumn,
-          width: 120,
+          width: 144,
           cellBuilder: (context, row) => KezinTableCell.text(
             row.severityLabel,
             semanticLabel: row.severitySemanticLabel,
@@ -157,7 +157,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.statusColumn,
-          width: 136,
+          width: 152,
           cellBuilder: (context, row) => KezinTableCell.custom(
             KezinTwoLineCell(
               primary: row.statusLabel,

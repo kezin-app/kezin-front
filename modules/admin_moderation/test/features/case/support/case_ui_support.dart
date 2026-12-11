@@ -11,6 +11,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The four staff roles of the Web Admin (BRQ-13 4.2, R11).
 const List<AdminStaffRole> allRoles = AdminStaffRole.values;
@@ -37,6 +39,12 @@ AdminModerationLocalizations l10nOf(Locale locale) =>
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
   (widget) => widget is KezinButton && widget.label == label,
   description: 'KezinButton "$label"',
+);
+
+/// The back action above the title of a page opened from another one.
+Finder backAction(Locale locale) => find.descendant(
+  of: find.byType(KezinAdminPageHeader),
+  matching: find.text(lookupSharedLocalizations(locale).adminPageBack),
 );
 
 /// The button of the open dialog with [label].
