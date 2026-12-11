@@ -36,7 +36,8 @@ enum KezinStateViewType {
 /// the [type] at 160 × 120, the [title] (`title/large` `On Surface`), the
 /// [description] (`body/medium` `On Surface Variant`) and, when
 /// [actionLabel] is given (`Show Action`), a `Shared/Button/Primary` Medium
-/// across the width (a label needs its callback). The title is a heading.
+/// across the width, or hugging its label with [expandAction] false (a
+/// label needs its callback). The title is a heading.
 /// Texts wrap and are never cut. Fills the width its
 /// parent gives (358 where it is unbounded).
 class KezinStateView extends StatelessWidget {
@@ -48,6 +49,7 @@ class KezinStateView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.actionLoading = false,
+    this.expandAction = true,
     super.key,
   }) : assert(
          actionLabel == null || onAction != null,
@@ -71,6 +73,10 @@ class KezinStateView extends StatelessWidget {
   /// The action is running (for example a retry): its button shows its
   /// loading state and ignores taps while the view stays as it is.
   final bool actionLoading;
+
+  /// Whether the action fills the width (a phone screen); false hugs its
+  /// label, centred, for a desktop page.
+  final bool expandAction;
 
   @override
   Widget build(BuildContext context) {
@@ -107,10 +113,14 @@ class KezinStateView extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (actionLabel != null)
-              KezinButton(
-                label: actionLabel,
-                onPressed: onAction,
-                loading: actionLoading,
+              Align(
+                heightFactor: 1,
+                child: KezinButton(
+                  label: actionLabel,
+                  onPressed: onAction,
+                  loading: actionLoading,
+                  expand: expandAction,
+                ),
               ),
           ],
         ),

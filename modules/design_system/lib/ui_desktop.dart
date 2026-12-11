@@ -2,11 +2,14 @@
 
 library;
 
+export 'src/desktop/data/kezin_filter_field.dart';
+export 'src/desktop/data/kezin_filter_row.dart';
 export 'src/desktop/data/kezin_table.dart';
 export 'src/desktop/data/kezin_table_cell.dart';
 export 'src/desktop/data/kezin_table_column.dart';
 export 'src/desktop/data/kezin_table_header.dart';
 export 'src/desktop/data/kezin_table_message.dart';
+export 'src/desktop/data/kezin_table_row_menu.dart';
 export 'src/desktop/layout/kezin_page_layout.dart';
 export 'src/desktop/layout/kezin_resizable_panel.dart';
 export 'src/desktop/layout/kezin_split_pane.dart';

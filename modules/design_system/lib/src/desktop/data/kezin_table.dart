@@ -14,7 +14,6 @@ import 'package:design_system/src/desktop/data/kezin_table_column.dart';
 import 'package:design_system/src/desktop/data/kezin_table_message.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
-import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:flutter/services.dart';
@@ -22,7 +21,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// `Desktop/Table`: the admin data table, rows and cells set by data.
 ///
-/// A column on `Surface` (padding 16, gap 16, Corner/Large) of the
+/// A column on `Surface` (gap 16, no inset: the header, the rows and the
+/// pagination share the edges the page gives them) of the
 /// optional [header] (`KezinTableHeader`, Figma `Show Header`), the bulk
 /// bar while rows are selected, the table and the optional [pagination]
 /// (`KezinDesktopPagination`). The table is a 56 header row on `Surface
@@ -31,7 +31,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Columns keep their widths ([KezinTableColumn.width]; flex columns share
 /// the space left over); when they are wider than the table, it scrolls
-/// horizontally and the header row scrolls with the rows (Figma Compact).
+/// horizontally and the header row scrolls with the rows (Figma Compact);
+/// the scrollbar has its own strip under the rows and never covers one.
 /// With a bounded height the header row stays while the rows scroll under
 /// it; with an unbounded height the table grows with its rows.
 ///
@@ -284,12 +285,8 @@ class _KezinTableState<T> extends State<KezinTable<T>> {
             onToggleAll: _toggleAll,
             onNavigate: _navigate,
           );
-          return Container(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
-            decoration: BoxDecoration(
-              color: scheme.surface,
-              borderRadius: KezinShape.radiusLarge,
-            ),
+          return ColoredBox(
+            color: scheme.surface,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -484,10 +481,17 @@ class _TableViewport<T> extends StatelessWidget {
         notificationPredicate: (notification) =>
             notification.depth == 0 &&
             notification.metrics.axis == Axis.horizontal,
-        child: SingleChildScrollView(
-          controller: horizontal,
-          scrollDirection: Axis.horizontal,
-          child: content,
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: layout.width > constraints.maxWidth
+                ? KezinSpacing.spacing12
+                : KezinSpacing.spacing0,
+          ),
+          child: SingleChildScrollView(
+            controller: horizontal,
+            scrollDirection: Axis.horizontal,
+            child: content,
+          ),
         ),
       );
       if (!bounded) return scroller;

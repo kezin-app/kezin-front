@@ -25,6 +25,8 @@ void main() {
 
   Type family(String component) => switch (component) {
     'Table' => KezinTable<DesktopSampleRow>,
+    'FilterRow' => KezinFilterRow,
+    'TableRowMenu' => KezinTableRowMenu,
     _ => KezinTableHeader,
   };
 
@@ -50,6 +52,8 @@ void main() {
     };
     expect(useCases['Table'], DesktopDataFolder.tableVariants.keys);
     expect(useCases['TableHeader'], DesktopDataFolder.headerVariants);
+    expect(useCases['FilterRow'], DesktopDataFolder.filterRowVariants.keys);
+    expect(useCases['TableRowMenu'], DesktopDataFolder.rowMenuVariants.keys);
   });
 
   test('the selection label counts the rows', () {

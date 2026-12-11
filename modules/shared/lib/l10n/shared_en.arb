@@ -24,6 +24,10 @@
   "@shellWordmark": {
     "description": "Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language."
   },
+  "adminPageBack": "Back",
+  "@adminPageBack": {
+    "description": "Product/Desktop/AdminPageHeader: the back action above the title of a Web Admin page opened from another page."
+  },
   "shellSidebarCollapse": "Collapse menu",
   "@shellSidebarCollapse": {
     "description": "Product/Desktop/Sidebar icon button (Arrow Back) that switches to the compact layout."

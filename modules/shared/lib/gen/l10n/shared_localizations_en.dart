@@ -61,6 +61,9 @@ class SharedLocalizationsEn extends SharedLocalizations {
   String get shellWordmark => 'kezin';
 
   @override
+  String get adminPageBack => 'Back';
+
+  @override
   String get shellSidebarCollapse => 'Collapse menu';
 
   @override

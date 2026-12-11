@@ -1,0 +1,125 @@
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/features/shell/presentation/widgets/desktop/kezin_section_navigation.dart';
+
+/// `Product/Desktop/AdminPageHeader`: the head of every Web Admin page.
+///
+/// From top to bottom, all from the page's left edge:
+/// - with [onBack] (a page opened from another one) the back action: a
+///   chevron and [backLabel], above the title;
+/// - the [title] (a heading) with the [recordCount], the [description] and
+///   a [note] (for example when figures were recalculated);
+/// - on the right of them the [actions], all of the Medium size and
+///   hugging their labels: Refresh as a text button, then outlined ones,
+///   then at most one filled button, last;
+/// - the [navigation] between the screens of the section.
+///
+/// The title row is the one of `KezinTableHeader`, so a page with a table
+/// and a page without one start at the same place. The page adds no
+/// padding: the shell gives the margin. Put 24 between this header and the
+/// next block. A title inside the page (one of several tables) is
+/// `KezinTableHeader.title`.
+class KezinAdminPageHeader extends StatelessWidget {
+  const KezinAdminPageHeader({
+    required this.title,
+    this.description,
+    this.note,
+    this.recordCount,
+    this.recordCountLabel,
+    this.actions = const [],
+    this.onBack,
+    this.backLabel,
+    this.navigation,
+    super.key,
+  }) : assert(title != '', 'A page needs a title'),
+       assert(
+         backLabel == null || onBack != null,
+         'A back label needs its callback',
+       );
+
+  final String title;
+  final String? description;
+  final String? note;
+
+  /// Records of the page; 0 and null show no badge.
+  final int? recordCount;
+
+  /// What the record count means to a screen reader; null reads the number.
+  final String? recordCountLabel;
+
+  final List<Widget> actions;
+
+  /// Goes back to the page this one was opened from; null shows no action.
+  final VoidCallback? onBack;
+
+  /// Where [onBack] leads, for example "Moderation queue"; null shows the
+  /// shared "Back".
+  final String? backLabel;
+
+  final KezinSectionNavigation? navigation;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    final note = this.note;
+    final onBack = this.onBack;
+    final navigation = this.navigation;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (onBack != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            heightFactor: 1,
+            child: KezinPressable(
+              onPressed: onBack,
+              padding: const EdgeInsetsDirectional.only(
+                end: KezinSpacing.spacing12,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: KezinSpacing.spacing4,
+                children: [
+                  KezinIcon(KezinIcons.arrowBack, color: scheme.primary),
+                  Flexible(
+                    child: Text(
+                      backLabel ?? context.l10n.adminPageBack,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.labelLarge?.copyWith(color: scheme.primary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (onBack != null) const SizedBox(height: KezinSpacing.spacing4),
+        KezinTableHeader(
+          level: KezinTableHeaderLevel.page,
+          title: title,
+          description: description,
+          recordCount: recordCount,
+          recordCountLabel: recordCountLabel,
+          actions: actions,
+        ),
+        if (note != null)
+          Padding(
+            padding: const EdgeInsets.only(top: KezinSpacing.spacing4),
+            child: Text(
+              note,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+        if (navigation != null && navigation.isVisible)
+          Padding(
+            padding: const EdgeInsets.only(top: KezinSpacing.spacing16),
+            child: navigation,
+          ),
+      ],
+    );
+  }
+}

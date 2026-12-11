@@ -62,6 +62,9 @@ class SharedLocalizationsKk extends SharedLocalizations {
   String get shellWordmark => 'kezin';
 
   @override
+  String get adminPageBack => 'Артқа';
+
+  @override
   String get shellSidebarCollapse => 'Мәзірді жию';
 
   @override

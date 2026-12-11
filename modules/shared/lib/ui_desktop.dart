@@ -15,6 +15,8 @@ export 'src/features/events/presentation/widgets/desktop/kezin_admin_user_filter
 export 'src/features/events/presentation/widgets/desktop/kezin_desktop_filter_panel.dart';
 export 'src/features/places/presentation/widgets/desktop/kezin_desktop_location_picker.dart';
 export 'src/features/shell/presentation/widgets/desktop/admin_not_available_state.dart';
+export 'src/features/shell/presentation/widgets/desktop/kezin_admin_page_header.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_desktop_footer.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_desktop_header.dart';
+export 'src/features/shell/presentation/widgets/desktop/kezin_section_navigation.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_sidebar.dart';

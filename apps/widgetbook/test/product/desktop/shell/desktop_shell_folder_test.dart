@@ -18,6 +18,8 @@ void main() {
     declared: DesktopShellFolder.families,
     families: const {
       'Sidebar': KezinSidebar,
+      'AdminPageHeader': KezinAdminPageHeader,
+      'SectionNavigation': KezinSectionNavigation,
       'DesktopHeader': KezinDesktopHeader,
       'DesktopFooter': KezinDesktopFooter,
     },
@@ -30,6 +32,14 @@ void main() {
         component.name: component.useCases.map((useCase) => useCase.name),
     };
     expect(useCases['Sidebar'], DesktopShellFolder.sidebarVariants.keys);
+    expect(
+      useCases['AdminPageHeader'],
+      DesktopShellFolder.pageHeaderVariants.keys,
+    );
+    expect(
+      useCases['SectionNavigation'],
+      DesktopShellFolder.sectionNavigationVariants,
+    );
     expect(
       useCases['DesktopHeader'],
       DesktopShellFolder.desktopHeaderVariants.keys,
@@ -64,6 +74,15 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Collapse menu'));
     await tester.pump();
     expect(first<KezinSidebar>(tester).collapsed, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('SectionNavigation', 'Default')}',
+    );
+    await tester.tap(find.text('Воронка'));
+    await tester.pump();
+    expect(first<KezinSectionNavigation>(tester).selectedIndex, 1);
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpCatalogue(
