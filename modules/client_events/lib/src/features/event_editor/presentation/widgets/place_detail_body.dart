@@ -18,6 +18,7 @@ class PlaceDetailBody extends StatelessWidget {
     required this.onBack,
     required this.errorTitle,
     required this.errorDescription,
+    this.footer,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class PlaceDetailBody extends StatelessWidget {
   final VoidCallback onBack;
   final String errorTitle;
   final String errorDescription;
+
+  /// The end of the page of a loaded place, see [PlaceDetailView.footer].
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,7 @@ class PlaceDetailBody extends StatelessWidget {
               actionLabel: actionLabel,
               onAction: () => onAction(place.summary),
               onBack: onBack,
+              footer: footer,
             ),
           );
         }

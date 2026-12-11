@@ -708,6 +708,35 @@
   "@eventPlaceCreateHere": {
     "description": "Action of a place page opened from the feed: starts an event at this place (BRQ-03 A12, AC13)."
   },
+  "eventPlaceEventsTitle": "Upcoming meetups here",
+  "@eventPlaceEventsTitle": {
+    "description": "Section title of the place page: the upcoming events at the place (BRQ-04 R24)."
+  },
+  "eventPlaceEventWaitlist": "Waitlist",
+  "@eventPlaceEventWaitlist": {
+    "description": "Status of an event card without free seats (BRQ-03 A1)."
+  },
+  "eventPlaceEventWaitlistPosition": "Waitlist: #{position}",
+  "@eventPlaceEventWaitlistPosition": {
+    "description": "Status of an event card whose viewer is on the waitlist.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPlaceEventOrganizerStats": "{count, plural, one{{count} event} other{{count} events}} · attendance {rate}",
+  "@eventPlaceEventOrganizerStats": {
+    "description": "Public stats of the organizer on an event card: events created and the attendance rate or a dash (BRQ-02 R3).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "eventPlacePageErrorTitle": "The place did not load",
   "@eventPlacePageErrorTitle": {
     "description": "Title when the page of a place failed to load."

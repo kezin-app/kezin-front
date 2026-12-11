@@ -5,6 +5,8 @@
 import 'dart:async';
 
 import 'package:client_events/client_events.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
+    show EventCard, EventCardViewer;
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/address_search_view.dart';
@@ -32,6 +34,19 @@ DateTime _noon() => DateTime.now()
     .toUtc()
     .add(const Duration(days: 5))
     .copyWith(hour: 7, minute: 0, second: 0, millisecond: 0, microsecond: 0);
+
+/// The [number]th event at a place: 12 of 20 people go.
+EventCard _placeEvent(int number) => EventCard(
+  eventId: 'event-$number',
+  state: 'published',
+  title: 'Hike $number',
+  startAt: DateTime.now().toUtc().add(Duration(days: number)),
+  locationLabel: 'Kok-Zhailau',
+  capacity: 20,
+  joinedCount: 11,
+  isFull: false,
+  viewer: const EventCardViewer(isSaved: false),
+);
 
 class _Opened {
   _Opened(this.shell, this.picked);
@@ -343,9 +358,11 @@ void main() {
       WidgetTester tester, {
       Locale locale = const Locale('en'),
       bool failFirst = false,
+      void Function(FakeEventPlaceRemoteDataSource places)? seed,
     }) async {
       final env = await ClientFakeEnvironment.create(viewer: member);
       addTearDown(env.dispose);
+      seed?.call(sl<FakeEventPlaceRemoteDataSource>());
       if (failFirst) {
         FakeCallControl.instance.failNextOffline(
           FakeEventPlaceRemoteDataSource.getPlaceOp,
@@ -382,6 +399,134 @@ void main() {
       expect(find.text(l10n.eventPlacePageErrorTitle), findsOneWidget);
       await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceRetry));
       expect(find.byType(PlaceDetailView), findsOneWidget);
+    });
+
+    group('«Ближайшие встречи здесь» (BRQ-04 R24)', () {
+      void seedEvents(FakeEventPlaceRemoteDataSource places, int count) =>
+          places.eventsAtPlace['place-kz'] = [
+            for (var i = 1; i <= count; i++) _placeEvent(i),
+          ];
+
+      Future<void> scrollToEnd(WidgetTester tester) async {
+        final scroll = find
+            .descendant(
+              of: find.byType(PlaceDetailView),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first;
+        await tester.fling(scroll, const Offset(0, -20000), 8000);
+        await settleClient(tester);
+      }
+
+      for (final locale in const [Locale('en'), Locale('ru'), Locale('kk')]) {
+        testWidgets('lists the events with their number in '
+            '${locale.languageCode} (AC31)', (tester) async {
+          await openPage(
+            tester,
+            locale: locale,
+            seed: (places) => seedEvents(places, 2),
+          );
+          final l10n = await l10nFor(locale);
+          expect(find.text(l10n.eventPlaceEventsTitle), findsOneWidget);
+          expect(find.text(l10n.eventPlaceUpcoming(2)), findsOneWidget);
+          expect(find.byType(KezinEventCard), findsNWidgets(2));
+          expect(find.text('Hike 1'), findsOneWidget);
+          expect(find.text(l10n.eventPageSeatsLeft(8)), findsNWidgets(2));
+        });
+      }
+
+      testWidgets('a tap on a card opens the event page (AC31)', (
+        tester,
+      ) async {
+        final shell = await openPage(
+          tester,
+          seed: (places) => seedEvents(places, 1),
+        );
+        await scrollToEnd(tester);
+        await tapAndSettle(tester, find.text('Hike 1'));
+        expect(
+          shell.pushedPaths.last,
+          ClientEventsPaths.eventPageOf('event-1'),
+        );
+      });
+
+      testWidgets('Save goes to the server; a failure puts it back with a '
+          'message', (tester) async {
+        await openPage(tester, seed: (places) => seedEvents(places, 1));
+        final l10n = await l10nFor(const Locale('en'));
+        await scrollToEnd(tester);
+        KezinEventCard card() =>
+            tester.widget<KezinEventCard>(find.byType(KezinEventCard));
+        await tapAndSettle(tester, find.byType(KezinToggleIconButton));
+        expect(card().saved, isTrue);
+
+        FakeCallControl.instance.failNextOffline(FakeEventSaver.saveOp);
+        await tapAndSettle(tester, find.byType(KezinToggleIconButton));
+        expect(card().saved, isTrue);
+        expect(find.text(l10n.eventSaveFailedRemove), findsOneWidget);
+      });
+
+      testWidgets('the next page loads at the end of the page', (tester) async {
+        await openPage(tester, seed: (places) => seedEvents(places, 21));
+        expect(find.byType(KezinEventCard), findsNWidgets(20));
+        await scrollToEnd(tester);
+        expect(find.byType(KezinEventCard), findsNWidgets(21));
+      });
+
+      testWidgets('a place without events has no section (AC32)', (
+        tester,
+      ) async {
+        await openPage(tester);
+        final l10n = await l10nFor(const Locale('en'));
+        expect(find.byType(PlaceDetailView), findsOneWidget);
+        expect(find.text(l10n.eventPlaceEventsTitle), findsNothing);
+      });
+
+      testWidgets('a list that fails leaves the page working without the '
+          'section (AC32)', (tester) async {
+        await openPage(
+          tester,
+          seed: (places) {
+            seedEvents(places, 2);
+            FakeCallControl.instance.failNextOffline(
+              FakeEventPlaceRemoteDataSource.listPlaceEventsOp,
+            );
+          },
+        );
+        final l10n = await l10nFor(const Locale('en'));
+        expect(find.text('Take bus 12.'), findsOneWidget);
+        expect(find.text(l10n.eventPlaceEventsTitle), findsNothing);
+        await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceCreateHere));
+        expect(find.byType(EventEditorView), findsOneWidget);
+      });
+
+      testWidgets('the events load after a place that had to be retried', (
+        tester,
+      ) async {
+        await openPage(
+          tester,
+          failFirst: true,
+          seed: (places) => seedEvents(places, 1),
+        );
+        final l10n = await l10nFor(const Locale('en'));
+        await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceRetry));
+        expect(find.byType(KezinEventCard), findsOneWidget);
+      });
+
+      testWidgets('the place details of the event form never ask for them '
+          '(AC31)', (tester) async {
+        await _openPicker(tester, seed: (places) => seedEvents(places, 2));
+        await tapAndSettle(tester, find.text('Kok-Zhailau'));
+        final l10n = await l10nFor(const Locale('en'));
+        expect(find.byType(PlaceDetailView), findsOneWidget);
+        expect(find.text(l10n.eventPlaceEventsTitle), findsNothing);
+        expect(
+          FakeCallControl.instance.calls(
+            FakeEventPlaceRemoteDataSource.listPlaceEventsOp,
+          ),
+          0,
+        );
+      });
     });
   });
 
@@ -683,6 +828,23 @@ void main() {
       );
       await settleClient(tester);
       expect(find.byType(PlaceDetailView), findsOneWidget);
+    });
+
+    testClientLayouts('the place page with its events', (tester, layout) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      sl<FakeEventPlaceRemoteDataSource>().eventsAtPlace['place-kz'] = [
+        _placeEvent(1),
+        _placeEvent(2),
+      ];
+      final shell = await layout.pump(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      unawaited(shell.root.push(PlacePageRoute(placeId: 'place-kz')));
+      await settleClient(tester);
+      expect(find.byType(KezinEventCard), findsNWidgets(2));
     });
 
     testClientLayouts('the address entry', (tester, layout) async {

@@ -535,6 +535,28 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceCreateHere => 'Осында кездесу құру';
 
   @override
+  String get eventPlaceEventsTitle => 'Осындағы жақын арадағы кездесулер';
+
+  @override
+  String get eventPlaceEventWaitlist => 'Күту тізімі';
+
+  @override
+  String eventPlaceEventWaitlistPosition(int position) {
+    return 'Күту тізімі: №$position';
+  }
+
+  @override
+  String eventPlaceEventOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кездесу',
+      one: '$count кездесу',
+    );
+    return '$_temp0 · келу $rate';
+  }
+
+  @override
   String get eventPlacePageErrorTitle => 'Орын жүктелмеді';
 
   @override

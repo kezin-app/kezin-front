@@ -1,5 +1,6 @@
 # The places slice (Story 105.2) is `openapi/event_places.yaml`: the operations
-# `places_list_places`, `places_get_place` and `geo_search_addresses`.
+# `places_list_places`, `places_get_place`, `geo_search_addresses` and, for the
+# place page, `events_list_place_events`.
 # The edit slice (Story 105.5) is `openapi/event_edit.yaml`: the operations
 # `events_get_event` (organizer view) and `events_update_event`.
 # `EventUpdateRequest` leaves out `title`, `description`, `meeting_point`,

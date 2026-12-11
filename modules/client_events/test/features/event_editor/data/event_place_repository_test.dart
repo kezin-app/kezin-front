@@ -2,6 +2,8 @@ import 'package:client_events/src/features/event_editor/data/api/event_places/ke
     as api;
 import 'package:client_events/src/features/event_editor/data/datasources/event_place_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/repositories/event_place_repository_impl.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_event.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_events_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -130,6 +132,84 @@ void main() {
 
     expect(result.single.text, 'Abay 10, Almaty');
     expect(result.single.longitude, 76.9);
+  });
+
+  group('listPlaceEvents (BRQ-04 R24)', () {
+    Map<String, Object?> event(
+      String id, {
+      Map<String, Object?> viewer = const {},
+      bool organizerDeleted = false,
+    }) => {
+      'event_id': id,
+      'state': 'published',
+      'title': 'Hike',
+      'start_at': '2026-12-14T05:00:00Z',
+      'category': {'id': 'c-1', 'name': 'Outdoors'},
+      'location_label': 'Kok-Zhailau',
+      'capacity': 20,
+      'joined_count': 11,
+      'is_full': false,
+      'restriction_label': '',
+      'organizer': {
+        'person': {
+          'user_id': 'u-1',
+          'display_name': 'Baha E.',
+          'is_deleted': organizerDeleted,
+        },
+        'is_commercial': false,
+        'events_created': 24,
+        'attendance_rate_percent': 80,
+      },
+      'viewer': viewer,
+      'unknown_key': true,
+    };
+
+    Future<PlaceEventsPage?> list(List<Map<String, Object?>> items) async {
+      when(
+        () => remote.listPlaceEvents('p-1', page: 2, limit: 20),
+      ).thenAnswer(
+        (_) async => api.EventViewerCardPage.fromJson({
+          'items': items,
+          'pagination': {'page': 2, 'has_next': true, 'total_items': 45},
+        }),
+      );
+      return (await repository.listPlaceEvents(
+        'p-1',
+        page: 2,
+      )).fold((_) => null, (page) => page);
+    }
+
+    test('maps the page and the facts of a card', () async {
+      final page = await list([
+        event('e-1', viewer: {'is_saved': true}),
+      ]);
+
+      expect((page?.page, page?.hasNext, page?.total), (2, true, 45));
+      final card = page?.events.single;
+      expect(card?.startAt, DateTime.utc(2026, 12, 14, 5));
+      expect((card?.participants, card?.seatsLeft), (12, 8));
+      expect(card?.restrictionLabel, isNull);
+      expect(card?.isSaved, isTrue);
+      expect(card?.organizer?.name, 'Baha E.');
+      expect(card?.organizer?.attendanceRatePercent, 80);
+    });
+
+    test('maps what the viewer is; a deleted organizer is left out', () async {
+      final page = await list([
+        event('e-1', viewer: {'participation_status': 'going'}),
+        event('e-2', viewer: {'participation_status': 'pending'}),
+        event('e-3', viewer: {'waitlist_position': 3}),
+        event('e-4', organizerDeleted: true),
+      ]);
+
+      expect(page?.events.map((event) => event.viewerStatus), [
+        PlaceEventViewerStatus.going,
+        PlaceEventViewerStatus.pending,
+        PlaceEventViewerStatus.waitlisted,
+        PlaceEventViewerStatus.none,
+      ]);
+      expect(page?.events.last.organizer, isNull);
+    });
   });
 
   test('a response that does not match is a failure, not a throw', () async {

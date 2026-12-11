@@ -944,6 +944,30 @@ abstract class ClientEventsLocalizations {
   /// **'Create an event here'**
   String get eventPlaceCreateHere;
 
+  /// Section title of the place page: the upcoming events at the place (BRQ-04 R24).
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming meetups here'**
+  String get eventPlaceEventsTitle;
+
+  /// Status of an event card without free seats (BRQ-03 A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist'**
+  String get eventPlaceEventWaitlist;
+
+  /// Status of an event card whose viewer is on the waitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist: #{position}'**
+  String eventPlaceEventWaitlistPosition(int position);
+
+  /// Public stats of the organizer on an event card: events created and the attendance rate or a dash (BRQ-02 R3).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} event} other{{count} events}} · attendance {rate}'**
+  String eventPlaceEventOrganizerStats(int count, String rate);
+
   /// Title when the page of a place failed to load.
   ///
   /// In en, this message translates to:

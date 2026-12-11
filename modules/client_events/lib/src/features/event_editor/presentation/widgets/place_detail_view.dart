@@ -19,6 +19,9 @@ import 'package:material_ui/material_ui.dart';
 /// action pinned at the bottom: «Выбрать это место» in the event form (S7.4)
 /// or «Создать встречу здесь» from the feed (BRQ-03 A12).
 ///
+/// [footer] follows the tips at the end of the sheet; it brings its own top
+/// gap (the upcoming events of the place page, BRQ-04 R24).
+///
 /// It draws its own top bar ([PlaceTopBar]), so the screen has no app bar.
 class PlaceDetailView extends StatefulWidget {
   const PlaceDetailView({
@@ -26,6 +29,7 @@ class PlaceDetailView extends StatefulWidget {
     required this.actionLabel,
     required this.onAction,
     required this.onBack,
+    this.footer,
     super.key,
   });
 
@@ -33,6 +37,7 @@ class PlaceDetailView extends StatefulWidget {
   final String actionLabel;
   final VoidCallback onAction;
   final VoidCallback onBack;
+  final Widget? footer;
 
   @override
   State<PlaceDetailView> createState() => _PlaceDetailViewState();
@@ -89,7 +94,7 @@ class _PlaceDetailViewState extends State<PlaceDetailView> {
                       ),
                       Padding(
                         padding: EdgeInsets.only(top: sheetTop),
-                        child: _Sheet(place: place),
+                        child: _Sheet(place: place, footer: widget.footer),
                       ),
                     ],
                   ),
@@ -122,9 +127,10 @@ class _PlaceDetailViewState extends State<PlaceDetailView> {
 
 /// The content on `Surface` with the Corner/Extra-large top.
 class _Sheet extends StatelessWidget {
-  const _Sheet({required this.place});
+  const _Sheet({required this.place, required this.footer});
 
   final PlaceDetails place;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -133,6 +139,7 @@ class _Sheet extends StatelessWidget {
     final description = place.description ?? summary.shortDescription;
     final howToGet = place.howToGet;
     final tips = place.tips;
+    final footer = this.footer;
     final latitude = summary.latitude;
     final longitude = summary.longitude;
     final point = latitude == null || longitude == null
@@ -154,26 +161,32 @@ class _Sheet extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
           children: [
-            _Heading(summary: summary),
-            if (summary.isClosedForEvent)
-              KezinBanner(
-                title: l10n.eventPlaceClosedAtTime,
-                message: placeHoursText(context, summary),
-                tone: KezinBannerTone.warning,
-              ),
-            if (description != null && description.isNotEmpty)
-              _Body(description),
-            PlaceFacts(place: place),
-            if (point != null || howToGet != null)
-              KezinSectionHeader(title: l10n.eventPlaceHowToGet),
-            if (point != null) PlaceMap(point: point),
-            if (howToGet != null) _Body(howToGet),
-            if (tips != null) ...[
-              KezinSectionHeader(title: l10n.eventPlaceTips),
-              _Body(tips),
-            ],
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing24,
+              children: [
+                _Heading(summary: summary),
+                if (summary.isClosedForEvent)
+                  KezinBanner(
+                    title: l10n.eventPlaceClosedAtTime,
+                    message: placeHoursText(context, summary),
+                    tone: KezinBannerTone.warning,
+                  ),
+                if (description != null && description.isNotEmpty)
+                  _Body(description),
+                PlaceFacts(place: place),
+                if (point != null || howToGet != null)
+                  KezinSectionHeader(title: l10n.eventPlaceHowToGet),
+                if (point != null) PlaceMap(point: point),
+                if (howToGet != null) _Body(howToGet),
+                if (tips != null) ...[
+                  KezinSectionHeader(title: l10n.eventPlaceTips),
+                  _Body(tips),
+                ],
+              ],
+            ),
+            ?footer,
           ],
         ),
       ),
