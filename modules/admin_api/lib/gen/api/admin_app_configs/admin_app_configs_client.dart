@@ -21,10 +21,6 @@ import 'models/admin_app_maintenance.dart' as models show AdminAppMaintenance;
 import 'models/admin_app_maintenance_update_request.dart'
     as models
     show AdminAppMaintenanceUpdateRequest;
-import 'models/admin_app_map_config.dart' as models show AdminAppMapConfig;
-import 'models/admin_app_map_config_update_request.dart'
-    as models
-    show AdminAppMapConfigUpdateRequest;
 import 'models/admin_app_parameter.dart' as models show AdminAppParameter;
 import 'models/admin_app_parameter_page_response.dart'
     as models
@@ -155,120 +151,6 @@ class AdminAppConfigsClient {
       cancelToken: cancelToken,
     );
     return models.AdminAppMaintenance.fromJson(
-      response.data as Map<String, Object?>,
-    );
-  }
-
-  /// The OSM map configuration.
-  ///
-  /// Roles: super_admin, admin, moderator, support (read-only).
-  /// Errors: FORBIDDEN (403).
-  /// Trace: BRQ-14 S3.4, R7, A8.
-  Future<models.AdminAppMapConfig> adminAppConfigsGetMapConfig({
-    Map<String, Object?> extra = const {
-      "openapi.servers": [
-        {
-          "url": "https://api.kezin.kz",
-          "description":
-              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
-        },
-      ],
-      "openapi.security": [
-        {"StaffBearer": []},
-      ],
-      "openapi.securitySchemes": {
-        "StaffBearer": {
-          "type": "http",
-          "scheme": "bearer",
-          "bearerFormat": "JWT",
-          "description": "Access token of a staff account (role super_admin, admin, moderator or support), issued after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.",
-        },
-      },
-    },
-    CancelToken? cancelToken,
-    Options? options,
-
-    /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
-    String? acceptLanguage,
-  }) async {
-    final _options = (options ?? Options()).copyWith(
-      method: "GET",
-      responseType: ResponseType.json,
-      extra: {...?options?.extra, ...extra},
-      headers: {
-        ...?options?.headers,
-        'Accept': "application/json",
-        if (acceptLanguage != null) "Accept-Language": acceptLanguage,
-      },
-      validateStatus: (status) => status != null && (status == 200),
-    );
-    final response = await _transport.request<dynamic>(
-      "/v1/admin/app-config/map",
-      options: _options,
-      cancelToken: cancelToken,
-    );
-    return models.AdminAppMapConfig.fromJson(
-      response.data as Map<String, Object?>,
-    );
-  }
-
-  /// Change the tile provider, attribution, zoom or default centre.
-  ///
-  /// The tile URL template must contain `{z}`, `{x}`, `{y}` and no user identifier
-  /// placeholder; the attribution must contain «© OpenStreetMap contributors» (BRQ-14 S3.4,
-  /// R7, AC7, AC8). `max_zoom` must not be below `min_zoom` (VALIDATION_FAILED on `max_zoom`).
-  /// Roles: super_admin, admin.
-  /// Errors: APP_CONFIG_TILE_URL_INVALID (422), APP_CONFIG_ATTRIBUTION_REQUIRED (422), FORBIDDEN (403).
-  /// Trace: BRQ-14 S3.4, R7, AC7, AC8; BRQ-13 R6.
-  Future<models.AdminAppMapConfig> adminAppConfigsUpdateMapConfig({
-    Map<String, Object?> extra = const {
-      "openapi.servers": [
-        {
-          "url": "https://api.kezin.kz",
-          "description":
-              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
-        },
-      ],
-      "openapi.security": [
-        {"StaffBearer": []},
-      ],
-      "openapi.securitySchemes": {
-        "StaffBearer": {
-          "type": "http",
-          "scheme": "bearer",
-          "bearerFormat": "JWT",
-          "description": "Access token of a staff account (role super_admin, admin, moderator or support), issued after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.",
-        },
-      },
-    },
-    CancelToken? cancelToken,
-    Options? options,
-
-    /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
-    String? acceptLanguage,
-    required models.AdminAppMapConfigUpdateRequest body,
-  }) async {
-    final _options = (options ?? Options()).copyWith(
-      method: "PUT",
-      responseType: ResponseType.json,
-      extra: {...?options?.extra, ...extra},
-      contentType: "application/json",
-      headers: {
-        for (final entry
-            in (options?.headers ?? const <String, Object?>{}).entries)
-          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
-        'Accept': "application/json",
-        if (acceptLanguage != null) "Accept-Language": acceptLanguage,
-      },
-      validateStatus: (status) => status != null && (status == 200),
-    );
-    final response = await _transport.request<dynamic>(
-      "/v1/admin/app-config/map",
-      options: _options,
-      data: convert.jsonEncode(body),
-      cancelToken: cancelToken,
-    );
-    return models.AdminAppMapConfig.fromJson(
       response.data as Map<String, Object?>,
     );
   }

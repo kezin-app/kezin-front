@@ -13,12 +13,9 @@ import '../../../helpers/compliance_ui.dart';
 const _path = '/home/compliance/app-config';
 const _listVersions = FakeAppConfigRemoteDataSource.listVersionsOp;
 const _updateVersion = FakeAppConfigRemoteDataSource.updateVersionOp;
-const _getMap = FakeAppConfigRemoteDataSource.getMapConfigOp;
-const _updateMap = FakeAppConfigRemoteDataSource.updateMapConfigOp;
 
-/// BRQ-01 S9, R15; BRQ-14 S3 step 4, R7 and decision 207-3: every role reads
-/// the app versions and the map configuration; only super admin and admin
-/// change them. Readers see the values in disabled fields.
+/// BRQ-01 S9, R15 and decision 207-3: every role reads the app versions;
+/// only super admin and admin change them.
 const _writers = {AdminStaffRole.superAdmin, AdminStaffRole.admin};
 
 List<ShownWhen<AdminStaffRole>> _matrix(AdminComplianceLocalizations l10n) => [
@@ -29,22 +26,10 @@ List<ShownWhen<AdminStaffRole>> _matrix(AdminComplianceLocalizations l10n) => [
     finder: () => find.text(l10n.appVersionsTitle),
   ),
   ShownWhen(
-    'the map configuration form',
-    brq: 'BRQ-14 S3 step 4, R7; decision 207-3',
-    when: const {...AdminStaffRole.values},
-    finder: () => find.widgetWithText(KezinTextField, l10n.mapConfigTileUrl),
-  ),
-  ShownWhen(
     'an Edit button per platform (three platforms)',
     brq: 'BRQ-01 S9; decision 207-3',
     when: _writers,
     finder: () => pageButton(l10n.appVersionEdit),
-  ),
-  ShownWhen(
-    'the Save map button',
-    brq: 'BRQ-14 S3 step 4; decision 207-3',
-    when: _writers,
-    finder: () => pageButton(l10n.mapConfigSave),
   ),
 ];
 
@@ -68,7 +53,6 @@ void main() {
           path: _path,
           locale: locale,
         );
-        await tester.ensureVisible(find.text(l10n.mapConfigTitle));
 
         expect(find.byType(AdminNotAvailableState), findsNothing);
         expectShownWhen(_matrix(l10n), role);
@@ -77,19 +61,6 @@ void main() {
           edits.evaluate().length,
           _writers.contains(role) ? 3 : 0,
           reason: 'one Edit per platform for a writer, none for a reader',
-        );
-        final fields = tester.widgetList<KezinTextField>(
-          find.byType(KezinTextField),
-        );
-        expect(fields, isNotEmpty);
-        expect(
-          fields.every(
-            (field) =>
-                (field.availability == KezinFieldAvailability.disabled) !=
-                _writers.contains(role),
-          ),
-          isTrue,
-          reason: 'map fields are editable for a writer, disabled otherwise',
         );
         // BRQ-01 R15: raising the minimum makes the update mandatory.
         expect(find.text(l10n.appVersionsMandatoryTitle), findsOneWidget);
@@ -167,126 +138,56 @@ void main() {
     expect(find.byWidgetPredicate((w) => w is KezinDialog), findsOneWidget);
   });
 
-  testWidgets('Save map loads on its button and says it was saved', (
-    tester,
-  ) async {
-    await pumpComplianceScreen(
-      tester,
-      role: AdminStaffRole.admin,
-      path: _path,
-    );
-    final l10n = textsOf(const Locale('en'));
-    final save = pageButton(l10n.mapConfigSave);
-    await tester.ensureVisible(save);
-    await tester.pump();
-
-    await expectActionLoadsOnItsButton(
-      tester,
-      button: save,
-      operation: _updateMap,
-      failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
-    );
-    await tester.ensureVisible(save);
-    await tester.pump();
-    await expectActionLoadsOnItsButton(
-      tester,
-      button: save,
-      operation: _updateMap,
-    );
-    expect(find.text(l10n.mapConfigSaved), findsOneWidget);
-  });
-
-  testWidgets('the map form refuses a bad zoom and a bad tile address', (
-    tester,
-  ) async {
-    await pumpComplianceScreen(
-      tester,
-      role: AdminStaffRole.superAdmin,
-      path: _path,
-    );
-    final l10n = textsOf(const Locale('en'));
-    final save = pageButton(l10n.mapConfigSave);
-    await tester.ensureVisible(save);
-    await tester.pump();
-
-    await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.mapConfigMinZoom),
-      '99',
-    );
-    await tester.tap(save);
-    await settleAdmin(tester);
-    expect(find.text(l10n.mapConfigNumberError), findsWidgets);
-    expect(FakeCallControl.instance.calls(_updateMap), 0);
-
-    await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.mapConfigMinZoom),
-      '3',
-    );
-    await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.mapConfigTileUrl),
-      'https://tile.example/{z}/{x}/{y}.png?user={uid}',
-    );
-    await tester.ensureVisible(save);
-    await tester.pump();
-    await tester.tap(save);
-    await settleAdmin(tester);
-    expect(find.text(l10n.appConfigErrorTileUrl), findsOneWidget);
-    // Decision 207-3: the client refuses it before any request.
-    expect(FakeCallControl.instance.calls(_updateMap), 0);
-  });
-
-  testWidgets('first load shows progress in both sections', (tester) async {
+  testWidgets('first load shows progress', (tester) async {
     await pumpComplianceScreen(
       tester,
       role: AdminStaffRole.support,
       path: _path,
-      prepare: (_) => FakeCallControl.instance
-        ..hold(_listVersions)
-        ..hold(_getMap),
+      prepare: (_) => FakeCallControl.instance.hold(_listVersions),
     );
     final l10n = textsOf(const Locale('en'));
     expect(find.byType(KezinProgress), findsWidgets);
 
-    FakeCallControl.instance
-      ..release(_listVersions)
-      ..release(_getMap);
+    FakeCallControl.instance.release(_listVersions);
     await settleAdmin(tester);
     expect(find.byType(KezinProgress), findsNothing);
     expect(find.text(l10n.appVersionsTitle), findsWidgets);
   });
 
-  testWidgets('a failed part shows its error with a retry, the other stays', (
+  testWidgets('a failure shows its error with a retry', (
     tester,
   ) async {
     await pumpComplianceScreen(
       tester,
       role: AdminStaffRole.admin,
       path: _path,
-      prepare: (_) => FakeCallControl.instance.failNext(_getMap),
+      prepare: (_) => FakeCallControl.instance.failNext(_listVersions),
     );
     final l10n = textsOf(const Locale('en'));
 
     expect(find.text(l10n.complianceErrorTitle), findsOneWidget);
-    expect(pageButton(l10n.appVersionEdit), findsNWidgets(3));
+    expect(pageButton(l10n.appVersionEdit), findsNothing);
 
     await tester.ensureVisible(find.text(l10n.complianceRetry));
     await tester.pump();
     await tester.tap(find.text(l10n.complianceRetry));
     await settleAdmin(tester);
     expect(find.text(l10n.complianceErrorTitle), findsNothing);
-    expect(FakeCallControl.instance.calls(_getMap), 2);
+    expect(FakeCallControl.instance.calls(_listVersions), 2);
   });
 
-  testWidgets('a 403 on both parts is the not-available state', (
+  testWidgets('a 403 is the not-available state', (
     tester,
   ) async {
     await pumpComplianceScreen(
       tester,
       role: AdminStaffRole.admin,
       path: _path,
-      prepare: (_) => FakeCallControl.instance
-        ..failNext(_listVersions, statusCode: 403, errorCode: 'FORBIDDEN')
-        ..failNext(_getMap, statusCode: 403, errorCode: 'FORBIDDEN'),
+      prepare: (_) => FakeCallControl.instance.failNext(
+        _listVersions,
+        statusCode: 403,
+        errorCode: 'FORBIDDEN',
+      ),
     );
 
     expect(find.byType(AdminNotAvailableState), findsOneWidget);

@@ -32,18 +32,6 @@ void main() {
         ),
   );
 
-  AdminAppMapConfigUpdateRequest map({
-    String template = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    String attribution = '© OpenStreetMap contributors',
-  }) => AdminAppMapConfigUpdateRequest(
-    tileUrlTemplate: template,
-    attributionText: attribution,
-    attributionUrl: 'https://www.openstreetmap.org/copyright',
-    minZoom: 2,
-    maxZoom: 18,
-    defaultCenter: const GeoPoint(lat: 51.1, lng: 71.4),
-  );
-
   test('lists a version per platform', () async {
     final page = await source.listVersions();
     expect(page.items.map((v) => v.platform), ClientPlatform.values);
@@ -81,33 +69,19 @@ void main() {
     );
   });
 
-  test('the map configuration keeps the OSM rules', () async {
-    final saved = await source.updateMapConfig(map());
-    expect(saved.maxZoom, 18);
-    expect((await source.getMapConfig()).defaultCenter.lat, 51.1);
-    await expectLater(
-      source.updateMapConfig(map(template: 'https://t.test/{z}/{x}.png')),
-      failsWith(422, 'APP_CONFIG_TILE_URL_INVALID'),
-    );
-    await expectLater(
-      source.updateMapConfig(
-        map(template: 'https://t.test/{z}/{x}/{y}.png?u={user_id}'),
-      ),
-      failsWith(422, 'APP_CONFIG_TILE_URL_INVALID'),
-    );
-    await expectLater(
-      source.updateMapConfig(map(attribution: 'Tiles')),
-      failsWith(422, 'APP_CONFIG_ATTRIBUTION_REQUIRED'),
-    );
-  });
-
   test('moderator and support read but are 403 on writes', () async {
     for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
       when(() => session.currentStaff).thenReturn(staffOf(role));
       expect((await source.listVersions()).items, isNotEmpty);
-      expect(await source.getMapConfig(), isNotNull);
       await expectLater(
-        source.updateMapConfig(map()),
+        source.updateVersion(
+          ClientPlatform.ios,
+          const AdminAppVersionUpdateRequest(
+            latestVersion: AdminAppSemver('2.0.0'),
+            minimumVersion: AdminAppSemver('1.9.0'),
+            storeUrl: null,
+          ),
+        ),
         failsWith(403, 'FORBIDDEN'),
       );
     }

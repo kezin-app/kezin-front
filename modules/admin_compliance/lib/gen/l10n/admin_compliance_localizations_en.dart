@@ -632,14 +632,11 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   String get legalPublishAction => 'Publish now';
 
   @override
-  String get complianceEntryAppConfig => 'App versions and map';
+  String get complianceEntryAppConfig => 'App versions';
 
   @override
   String get complianceEntryAppConfigDescription =>
-      'The latest and minimum app version per platform and the OpenStreetMap tile configuration.';
-
-  @override
-  String get appConfigTitle => 'App versions and map';
+      'The latest and minimum app version per platform.';
 
   @override
   String get appConfigUpdated => 'Updated';
@@ -651,14 +648,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   @override
   String get appConfigErrorVersionOrder =>
       'The minimum version cannot be above the latest version.';
-
-  @override
-  String get appConfigErrorTileUrl =>
-      'The tile address must contain {z}, {x} and {y} and no other placeholder.';
-
-  @override
-  String get appConfigErrorAttribution =>
-      'The attribution must contain «© OpenStreetMap contributors».';
 
   @override
   String get appConfigErrorKeyUnknown => 'This parameter does not exist.';
@@ -730,55 +719,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   @override
   String get appVersionFormatError =>
       'Enter the version as three numbers, for example 1.4.0.';
-
-  @override
-  String get mapConfigTitle => 'Map';
-
-  @override
-  String get mapConfigRulesTitle => 'OpenStreetMap only';
-
-  @override
-  String get mapConfigRulesMessage =>
-      'The tile address needs {z}, {x} and {y}, and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.';
-
-  @override
-  String get mapConfigTileUrl => 'Tile address template';
-
-  @override
-  String get mapConfigTileUrlHelper =>
-      'For example https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-  @override
-  String get mapConfigAttribution => 'Attribution';
-
-  @override
-  String get mapConfigAttributionHelper =>
-      'Must contain «© OpenStreetMap contributors».';
-
-  @override
-  String get mapConfigAttributionUrl => 'Attribution link';
-
-  @override
-  String get mapConfigMinZoom => 'Minimum zoom';
-
-  @override
-  String get mapConfigMaxZoom => 'Maximum zoom';
-
-  @override
-  String get mapConfigCenterLat => 'Default centre, latitude';
-
-  @override
-  String get mapConfigCenterLng => 'Default centre, longitude';
-
-  @override
-  String get mapConfigNumberError =>
-      'Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.';
-
-  @override
-  String get mapConfigSave => 'Save map';
-
-  @override
-  String get mapConfigSaved => 'Map configuration saved.';
 
   @override
   String get complianceEntryServerConfig => 'Parameters and working days';

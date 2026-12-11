@@ -27,16 +27,3 @@ AppVersionList appVersions({bool canWrite = true}) => AppVersionList(
   ],
   canWrite: canWrite,
 );
-
-const mapConfig = MapConfig(
-  tileUrlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  attributionText: '© OpenStreetMap contributors',
-  attributionUrl: 'https://www.openstreetmap.org/copyright',
-  minZoom: 3,
-  maxZoom: 19,
-  centerLat: 43.238949,
-  centerLng: 76.889709,
-);
-
-MapConfigView mapView({bool canWrite = true}) =>
-    MapConfigView(config: mapConfig, canWrite: canWrite);
