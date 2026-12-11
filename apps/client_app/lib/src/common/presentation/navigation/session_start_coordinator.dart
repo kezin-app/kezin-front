@@ -18,6 +18,8 @@ import 'package:shared/shared.dart';
 ///   load fails the flow is removed and the pages above the shell close, so
 ///   the failure page with Retry shows; the intent stays stored.
 /// - A second `authenticated` while the sequence runs is ignored.
+/// - After [dispose] a sequence that is still waiting stops at its next step:
+///   it never touches the router or the bloc again.
 class SessionStartCoordinator {
   SessionStartCoordinator({
     required this.userBloc,
@@ -55,13 +57,17 @@ class SessionStartCoordinator {
   final void Function(Object error, StackTrace stackTrace)? onError;
 
   bool _running = false;
+  bool _disposed = false;
+
+  /// The app is going away: a running sequence ends without acting.
+  void dispose() => _disposed = true;
 
   /// The user signed in or registered.
   Future<void> onAuthenticated() async {
     if (_running) return;
     _running = true;
     try {
-      if (completeReSignIn()) return;
+      if (_disposed || completeReSignIn()) return;
       await _start();
     } on Object catch (error, stackTrace) {
       onError?.call(error, stackTrace);
@@ -76,11 +82,11 @@ class SessionStartCoordinator {
       settled = await refreshedUserState(userBloc);
     } on Object catch (error, stackTrace) {
       onError?.call(error, stackTrace);
-      _loadFailed();
+      if (!_disposed) _loadFailed();
       return;
     }
     // The bloc closed: the app is going away.
-    if (settled == null) return;
+    if (settled == null || _disposed) return;
 
     final user = settled.user;
     if (user == null) {
@@ -92,6 +98,7 @@ class SessionStartCoordinator {
     // A pending tab requested later wins over the Feed.
     if (registered) tabSelection.request(ClientMainTab.feed);
     await flowLeft();
+    if (_disposed) return;
     await resumeIntent(user);
   }
 

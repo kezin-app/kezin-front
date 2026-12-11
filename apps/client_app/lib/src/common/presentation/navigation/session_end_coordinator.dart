@@ -116,6 +116,7 @@ class SessionEndCoordinator {
   /// Reports that the session ended. Always resolves; the dialog result is
   /// handled here.
   Future<void> handle(SessionEndReason reason) async {
+    if (_disposed) return;
     restrictionHolder?.clear();
     if (_busy || _ended) return;
     final overlayContext = context();
@@ -200,6 +201,7 @@ class SessionEndCoordinator {
 
   /// Opens `/sign-in` and watches the root stack for the flow to close.
   void _startReSignIn() {
+    if (_disposed) return;
     _reSigningIn = true;
     _flowSeen = false;
     _pushEnded = false;
@@ -285,6 +287,8 @@ class SessionEndCoordinator {
   }
 
   void _enterGuestMode() {
+    // The app went away while a dialog was open: nothing is left to show.
+    if (_disposed) return;
     userBloc.add(const UserEvent.refreshUser());
     closePages?.call();
   }
