@@ -1,9 +1,9 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/blocs/calendar/calendar_bloc.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/blocs/parameters/parameters_bloc.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/widgets/calendar_section.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/widgets/parameters_section.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,9 +33,13 @@ class _ServerConfigViewState extends State<ServerConfigView> {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        const ComplianceBackButton(),
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.serverConfigTitle,
+          description: l10n.complianceEntryServerConfigDescription,
+        ),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: SizedBox(

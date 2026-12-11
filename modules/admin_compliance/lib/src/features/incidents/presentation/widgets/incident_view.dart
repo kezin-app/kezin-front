@@ -1,10 +1,10 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/extensions/incident_labels_x.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_work_sections.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,9 +32,13 @@ class IncidentView extends StatelessWidget {
           }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: KezinSpacing.spacing24,
             children: [
-              const ComplianceBackButton(),
+              KezinAdminPageHeader(
+                onBack: () => context.router.maybePop(),
+                backLabel: l10n.incidentsTitle,
+                title: l10n.incidentsTitle,
+              ),
               Expanded(
                 child: failure == null
                     ? Center(
@@ -48,6 +52,7 @@ class IncidentView extends StatelessWidget {
                             : l10n.complianceErrorTitle,
                         description: failure.incidentMessage(l10n),
                         actionLabel: l10n.complianceRetry,
+                        expandAction: false,
                         onAction: () => context.read<IncidentBloc>().add(
                           const IncidentRefreshedEvent(),
                         ),
@@ -61,15 +66,10 @@ class IncidentView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              const ComplianceBackButton(),
-              Semantics(
-                header: true,
-                child: Text(
-                  '${incident.summary.number}: ${incident.summary.title}',
-                  style: context.kezinText.headlineSmall?.copyWith(
-                    color: context.kezinColors.onSurface,
-                  ),
-                ),
+              KezinAdminPageHeader(
+                onBack: () => context.router.maybePop(),
+                backLabel: l10n.incidentsTitle,
+                title: '${incident.summary.number}: ${incident.summary.title}',
               ),
               IncidentDeadlineBanner(incident: incident),
               IncidentFacts(incident: incident),

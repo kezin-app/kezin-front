@@ -91,7 +91,6 @@ void main() {
           reason: 'only the incident with the server overdue flag is marked',
         );
         final allowed = {
-          l10n.complianceBack,
           l10n.complianceRefresh,
           l10n.incidentsRegister,
           l10n.incidentsOpen,

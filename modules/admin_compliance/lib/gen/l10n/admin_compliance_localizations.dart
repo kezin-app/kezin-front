@@ -104,12 +104,6 @@ abstract class AdminComplianceLocalizations {
     Locale('ru'),
   ];
 
-  /// No description provided for @complianceBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get complianceBack;
-
   /// No description provided for @complianceRetry.
   ///
   /// In en, this message translates to:

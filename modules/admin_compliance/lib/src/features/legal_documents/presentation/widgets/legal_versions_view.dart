@@ -4,7 +4,6 @@ import 'package:admin_compliance/src/common/config/router/admin_compliance_route
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/legal_documents/domain/entities/legal_document.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_versions/legal_versions_bloc.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/extensions/legal_labels_x.dart';
@@ -49,9 +48,32 @@ class LegalVersionsView extends StatelessWidget {
     final loading = state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        const ComplianceBackButton(),
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.legalTitle,
+          description: state.canWrite
+              ? l10n.legalDescription
+              : l10n.legalDescriptionReadOnly,
+          recordCount: failure == null ? state.totalItems : null,
+          actions: [
+            KezinButton(
+              label: l10n.complianceRefresh,
+              type: KezinButtonType.text,
+              loading: loading && state.refreshing,
+              onPressed: loading
+                  ? null
+                  : () => bloc.add(const LegalVersionsRefreshedEvent()),
+            ),
+            if (state.canWrite)
+              KezinButton(
+                label: l10n.legalNewVersion,
+                expand: false,
+                onPressed: () => unawaited(_create(context)),
+              ),
+          ],
+        ),
         Expanded(
           child: Semantics(
             container: true,
@@ -87,30 +109,10 @@ class LegalVersionsView extends StatelessWidget {
                           bloc.add(const LegalVersionsRefreshedEvent()),
                     ),
               header: KezinTableHeader(
-                title: l10n.legalTitle,
-                description: state.canWrite
-                    ? l10n.legalDescription
-                    : l10n.legalDescriptionReadOnly,
-                recordCount: failure == null ? state.totalItems : null,
-                actions: [
-                  KezinButton(
-                    label: l10n.complianceRefresh,
-                    type: KezinButtonType.text,
-                    loading: loading && state.refreshing,
-                    onPressed: loading
-                        ? null
-                        : () => bloc.add(const LegalVersionsRefreshedEvent()),
-                  ),
-                  if (state.canWrite)
-                    KezinButton(
-                      label: l10n.legalNewVersion,
-                      expand: false,
-                      onPressed: () => unawaited(_create(context)),
-                    ),
-                ],
                 filters: [
                   KezinSelectField<LegalDocumentType>(
                     label: l10n.legalFilterType,
+                    placeholder: l10n.incidentsFilterAll,
                     value: state.filter.type,
                     clearable: true,
                     options: [
@@ -131,6 +133,7 @@ class LegalVersionsView extends StatelessWidget {
                   ),
                   KezinSelectField<LegalDocumentStatus>(
                     label: l10n.legalFilterStatus,
+                    placeholder: l10n.incidentsFilterAll,
                     value: state.filter.status,
                     clearable: true,
                     options: [

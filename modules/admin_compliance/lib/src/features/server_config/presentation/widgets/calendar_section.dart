@@ -36,7 +36,7 @@ class CalendarSection extends StatelessWidget {
     final loading = state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
         KezinBanner(
           title: l10n.calendarAppliesTitle,
@@ -74,6 +74,7 @@ class CalendarSection extends StatelessWidget {
                   if (state.canWrite)
                     KezinButton(
                       label: l10n.calendarMarkDay,
+                      size: KezinButtonSize.small,
                       expand: false,
                       onPressed: () => unawaited(_mark(context, null)),
                     ),

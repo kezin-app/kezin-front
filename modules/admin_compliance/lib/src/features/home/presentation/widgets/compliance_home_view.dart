@@ -18,8 +18,6 @@ class ComplianceHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
     return BlocBuilder<ComplianceHomeBloc, ComplianceHomeState>(
       builder: (context, state) {
         if (state.status.isError) {
@@ -30,20 +28,9 @@ class ComplianceHomeView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  l10n.complianceHomeTitle,
-                  style: text.headlineSmall?.copyWith(
-                    color: scheme.onSurface,
-                  ),
-                ),
-              ),
-              Text(
-                l10n.complianceHomeDescription,
-                style: text.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+              KezinAdminPageHeader(
+                title: l10n.complianceHomeTitle,
+                description: l10n.complianceHomeDescription,
               ),
               if (state.status.isSuccess && state.entries.isEmpty)
                 KezinStateView(

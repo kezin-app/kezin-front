@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/presentation/blocs/submit/submit_bloc.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/legal_documents/domain/entities/legal_document.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version/legal_version_bloc.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_text_save_bloc.dart';
@@ -11,6 +10,7 @@ import 'package:admin_compliance/src/features/legal_documents/presentation/exten
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_announce_dialog.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_publish_dialog.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_text_editor.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,7 +68,11 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing24,
         children: [
-          const ComplianceBackButton(),
+          KezinAdminPageHeader(
+            onBack: () => context.router.maybePop(),
+            backLabel: l10n.legalTitle,
+            title: l10n.legalTitle,
+          ),
           if (failure != null)
             KezinBanner(
               tone: KezinBannerTone.error,
@@ -97,34 +101,15 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: KezinSpacing.spacing24,
           children: [
-            const ComplianceBackButton(),
-            Row(
-              spacing: KezinSpacing.spacing12,
-              children: [
-                Flexible(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.legalVersionHeading(
-                        version.type.label(l10n),
-                        version.version,
-                      ),
-                      style: context.kezinText.headlineSmall,
-                    ),
-                  ),
-                ),
-                KezinStatusLabel(
-                  label: version.status.label(l10n),
-                  tone: version.status.tone,
-                ),
-              ],
-            ),
-            if (editable)
-              Wrap(
-                spacing: KezinSpacing.spacing12,
-                runSpacing: KezinSpacing.spacing12,
-                alignment: WrapAlignment.end,
-                children: [
+            KezinAdminPageHeader(
+              onBack: () => context.router.maybePop(),
+              backLabel: l10n.legalTitle,
+              title: l10n.legalVersionHeading(
+                version.type.label(l10n),
+                version.version,
+              ),
+              actions: [
+                if (editable) ...[
                   if (document.canPublishNow)
                     KezinButton(
                       label: l10n.legalPublishAction,
@@ -138,7 +123,8 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                     onPressed: () => unawaited(_announce(version)),
                   ),
                 ],
-              ),
+              ],
+            ),
             KezinCaseFacts(
               facts: [
                 KezinCaseFact(

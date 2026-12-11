@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get complianceBack => 'Назад';
-
-  @override
   String get complianceRetry => 'Повторить';
 
   @override

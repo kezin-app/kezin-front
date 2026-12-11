@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get complianceBack => 'Back';
-
-  @override
   String get complianceRetry => 'Try again';
 
   @override

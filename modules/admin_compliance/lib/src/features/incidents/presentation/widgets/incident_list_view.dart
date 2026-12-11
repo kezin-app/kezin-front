@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/config/router/admin_compliance_router.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident_list/incident_list_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/extensions/incident_labels_x.dart';
@@ -91,9 +90,29 @@ class _IncidentsTable extends StatelessWidget {
     final sorted = query.sortKey == IncidentSortKey.discoveredAt ? 3 : 4;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        const ComplianceBackButton(),
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.incidentsTitle,
+          description: l10n.incidentsDescription,
+          recordCount: failure == null ? state.totalItems : null,
+          actions: [
+            KezinButton(
+              label: l10n.complianceRefresh,
+              type: KezinButtonType.text,
+              loading: loading && state.refreshing,
+              onPressed: loading
+                  ? null
+                  : () => bloc.add(const IncidentListRefreshedEvent()),
+            ),
+            KezinButton(
+              label: l10n.incidentsRegister,
+              expand: false,
+              onPressed: onRegister,
+            ),
+          ],
+        ),
         KezinBanner(
           title: l10n.incidentsImmutableTitle,
           message: l10n.incidentsImmutableMessage,
@@ -131,24 +150,6 @@ class _IncidentsTable extends StatelessWidget {
                           bloc.add(const IncidentListRefreshedEvent()),
                     ),
               header: KezinTableHeader(
-                title: l10n.incidentsTitle,
-                description: l10n.incidentsDescription,
-                recordCount: failure == null ? state.totalItems : null,
-                actions: [
-                  KezinButton(
-                    label: l10n.complianceRefresh,
-                    type: KezinButtonType.text,
-                    loading: loading && state.refreshing,
-                    onPressed: loading
-                        ? null
-                        : () => bloc.add(const IncidentListRefreshedEvent()),
-                  ),
-                  KezinButton(
-                    label: l10n.incidentsRegister,
-                    expand: false,
-                    onPressed: onRegister,
-                  ),
-                ],
                 filters: [
                   // Index 0 is "All"; index n is the status n - 1.
                   KezinSelectField<int>(

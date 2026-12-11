@@ -39,7 +39,7 @@ class ParametersSection extends StatelessWidget {
     final loading = state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
         KezinBanner(
           title: l10n.parametersReviewTitle,

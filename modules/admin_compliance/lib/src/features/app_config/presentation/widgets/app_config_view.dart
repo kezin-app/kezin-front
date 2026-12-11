@@ -1,9 +1,9 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_versions/app_versions_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/map_config/map_config_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_versions_section.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/widgets/map_config_section.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,13 +30,9 @@ class AppConfigView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing24,
         children: [
-          const ComplianceBackButton(),
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.appConfigTitle,
-              style: context.kezinText.headlineSmall,
-            ),
+          KezinAdminPageHeader(
+            onBack: () => context.router.maybePop(),
+            title: l10n.appConfigTitle,
           ),
           const AppVersionsSection(),
           const MapConfigSection(),

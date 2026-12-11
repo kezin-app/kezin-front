@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get complianceBack => 'Артқа';
-
-  @override
   String get complianceRetry => 'Қайталау';
 
   @override
