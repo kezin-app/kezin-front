@@ -1,9 +1,11 @@
+import 'package:shared/shared.dart';
+
 /// Turns the path of a Kezin link into the route it opens, or null when the
 /// pattern does not match. [segments] come without the language prefix.
 typedef LinkResolver = String? Function(List<String> segments);
 
-/// One pattern of the link router (Story 103.8); modules and later epics
-/// register theirs, for example Story 106.3 the private link `/i/{token}`.
+/// One pattern of the link router (Story 103.8), for example the private
+/// link `/i/{token}` of Story 106.3.
 class LinkPattern {
   const LinkPattern({required this.name, required this.resolve});
 
@@ -31,8 +33,33 @@ class LinkPattern {
 /// Only `https` links of [hosts] match; an optional language prefix is
 /// ignored; the first matching pattern wins. Anything else resolves to null.
 class LinkRouter {
-  LinkRouter({List<LinkPattern> patterns = const []})
+  LinkRouter({required List<LinkPattern> patterns})
     : _patterns = List.of(patterns);
+
+  /// The links the client app opens (Story 103.8): `/e/{event_id}` and
+  /// `/u/{user_id}` (Q-INVITATIONS-2; the profile path is Story 103.8 D1),
+  /// and `/i/{token}`, the private link of Story 106.3.
+  factory LinkRouter.kezin() => LinkRouter(
+    patterns: [
+      // The event page (Story 103.2): guests and users alike, no sign-in.
+      LinkPattern.withId(
+        name: 'event',
+        prefix: 'e',
+        path: ClientEventsPaths.eventPageOf,
+      ),
+      // A private link (Story 106.3): guests and users alike.
+      LinkPattern.withId(
+        name: 'private_invite',
+        prefix: 'i',
+        path: ClientEventsPaths.privateInviteOf,
+      ),
+      LinkPattern.withId(
+        name: 'profile',
+        prefix: 'u',
+        path: ClientProfilePaths.publicProfileOf,
+      ),
+    ],
+  );
 
   /// The hosts the app is verified for (iOS associated domains, Android
   /// app links).
@@ -44,9 +71,6 @@ class LinkRouter {
   final List<LinkPattern> _patterns;
 
   static bool isPlainId(String value) => _plainId.hasMatch(value);
-
-  /// Adds [pattern]; patterns registered earlier win.
-  void register(LinkPattern pattern) => _patterns.add(pattern);
 
   String? resolve(Uri uri) {
     if (uri.scheme != 'https' || !hosts.contains(uri.host.toLowerCase())) {

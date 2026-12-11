@@ -225,8 +225,8 @@ Read and follow the relevant document before changing code in these domains:
 - For failures, exceptions, backend errors, field validation, or
   failure-to-UI mapping, read
   [`docs/agent-guidelines/failure-handling.md`](docs/agent-guidelines/failure-handling.md).
-- For logout, account deletion, or navigation caused by user/session state
-  changes, read
+- For logout, account deletion, opening sign-in, registration or the deletion
+  notice, or navigation caused by user/session state changes, read
   [`docs/agent-guidelines/session-navigation.md`](docs/agent-guidelines/session-navigation.md).
 
 ## Navigation paths
