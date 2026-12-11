@@ -1094,6 +1094,8 @@ void main() {
           child: KezinTableCell.text(
             'Dana',
             secondary: 'Admin',
+            emphasized: true,
+            isAlert: true,
             status: KezinStatusLabel(label: 'Emergency'),
           ),
         ),
@@ -1106,6 +1108,13 @@ void main() {
       expect(secondary.top, greaterThan(value.bottom));
       expect(status.left, value.right + KezinSpacing.spacing8);
       expect(status.center.dy, closeTo(value.center.dy, 0.5));
+      final style = tester.widget<Text>(find.text('Dana')).style;
+      final context = tester.element(find.text('Dana'));
+      expect(style?.color, _colors(tester).error);
+      expect(
+        style?.fontWeight,
+        context.kezinTextEmphasized.bodyMedium.fontWeight,
+      );
     });
 
     testWidgets('the first action lines up with the column label', (

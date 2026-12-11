@@ -42,6 +42,8 @@ class KezinTableCell extends StatelessWidget {
     String this.value, {
     this.semanticLabel,
     this.secondary,
+    this.emphasized = false,
+    this.isAlert = false,
     Widget? status,
     super.key,
   }) : kind = KezinTableCellKind.text,
@@ -52,6 +54,8 @@ class KezinTableCell extends StatelessWidget {
   /// `Kind=Date`.
   const KezinTableCell.date(String this.value, {super.key})
     : semanticLabel = null,
+      emphasized = false,
+      isAlert = false,
       kind = KezinTableCellKind.date,
       secondary = null,
       image = null,
@@ -66,6 +70,8 @@ class KezinTableCell extends StatelessWidget {
     this.image,
     super.key,
   }) : semanticLabel = null,
+       emphasized = false,
+       isAlert = false,
        kind = KezinTableCellKind.user,
        child = null,
        actions = const [];
@@ -73,6 +79,8 @@ class KezinTableCell extends StatelessWidget {
   /// `Kind=Status`.
   const KezinTableCell.status(Widget this.child, {super.key})
     : semanticLabel = null,
+      emphasized = false,
+      isAlert = false,
       kind = KezinTableCellKind.status,
       value = null,
       secondary = null,
@@ -82,6 +90,8 @@ class KezinTableCell extends StatelessWidget {
   /// `Kind=Actions`.
   const KezinTableCell.actions(this.actions, {super.key})
     : semanticLabel = null,
+      emphasized = false,
+      isAlert = false,
       kind = KezinTableCellKind.actions,
       value = null,
       secondary = null,
@@ -91,6 +101,8 @@ class KezinTableCell extends StatelessWidget {
   /// Any other content.
   const KezinTableCell.custom(Widget this.child, {super.key})
     : semanticLabel = null,
+      emphasized = false,
+      isAlert = false,
       kind = KezinTableCellKind.custom,
       value = null,
       secondary = null,
@@ -113,6 +125,14 @@ class KezinTableCell extends StatelessWidget {
 
   /// Buttons of the Actions kind.
   final List<Widget> actions;
+
+  /// `Kind=Text` only: the value in the emphasized weight (the name of the
+  /// row).
+  final bool emphasized;
+
+  /// `Kind=Text` only: the value in the error colour; the row must still
+  /// say why in words.
+  final bool isAlert;
 
   /// `Kind=Text` only: read instead of the value.
   final String? semanticLabel;
@@ -139,7 +159,12 @@ class KezinTableCell extends StatelessWidget {
 
     final content = switch (kind) {
       KezinTableCellKind.text => _TextContent(
-        value: Text(value, semanticsLabel: semanticLabel, style: primary),
+        value: Text(
+          value,
+          semanticsLabel: semanticLabel,
+          style: (emphasized ? context.kezinTextEmphasized.bodyMedium : primary)
+              ?.copyWith(color: isAlert ? scheme.error : scheme.onSurface),
+        ),
         secondary: secondary,
         status: child,
       ),
