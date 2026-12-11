@@ -7,8 +7,13 @@ sealed class PlaceListState with _$PlaceListState {
     @Default(<PlaceSummary>[]) List<PlaceSummary> places,
     @Default('') String query,
 
-    /// The event category narrows the list (BRQ-04 S7.1).
-    @Default(false) bool filterByCategory,
+    /// The [places] answer a name search, so they are shown as one list.
+    @Default(false) bool isSearchResult,
+
+    /// The categories to filter by; empty until they load or when they fail.
+    @Default(<CatalogCategory>[]) List<CatalogCategory> categories,
+
+    /// The category that narrows the list (BRQ-04 S7.1); null is "All".
     String? categoryId,
   }) = _PlaceListState;
 }

@@ -222,6 +222,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   static const Set<String> _createEventSteps = {
     EventPlacePickerRoute.name,
     EventPlaceDetailRoute.name,
+    EventAddressSearchRoute.name,
   };
 
   /// Decisions and appeals stay open for a suspended or banned account.

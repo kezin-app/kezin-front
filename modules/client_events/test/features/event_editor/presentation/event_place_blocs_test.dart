@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:client_events/src/features/event_editor/domain/entities/address_suggestion.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_categories_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart';
@@ -13,10 +15,13 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
 
 import '../support/place_fixtures.dart';
 
 class _MockList extends Mock implements ListEventPlacesUseCase {}
+
+class _MockCategories extends Mock implements ListEventCategoriesUseCase {}
 
 class _MockSearch extends Mock implements SearchEventAddressesUseCase {}
 
@@ -33,8 +38,12 @@ void main() {
 
   group('PlaceListBloc', () {
     late _MockList list;
+    late _MockCategories categories;
 
-    setUp(() => list = _MockList());
+    setUp(() {
+      list = _MockList();
+      categories = _MockCategories();
+    });
 
     PlaceListBloc build() {
       final bloc = PlaceListBloc(
@@ -43,23 +52,30 @@ void main() {
           startAt: DateTime.utc(2026, 12, 5, 8),
         ),
         list,
+        categories,
       );
       addTearDown(bloc.close);
       return bloc;
     }
 
-    test('loads all places with the event time', () async {
-      when(() => list(any())).thenAnswer((_) async => Right([nature()]));
-      final bloc = build()..add(const PlaceListEvent.started());
-      await wait(Duration.zero);
+    test(
+      'loads the places of the event category with the event time',
+      () async {
+        when(() => list(any())).thenAnswer((_) async => Right([nature()]));
+        final bloc = build()..add(const PlaceListEvent.started());
+        await wait(Duration.zero);
 
-      expect(bloc.state.places, [nature()]);
-      expect(bloc.state.status, const StateStatus.success());
-      expect(
-        verify(() => list(captureAny())).captured.single,
-        ListEventPlacesParams(startAt: DateTime.utc(2026, 12, 5, 8)),
-      );
-    });
+        expect(bloc.state.places, [nature()]);
+        expect(bloc.state.status, const StateStatus.success());
+        expect(
+          verify(() => list(captureAny())).captured.single,
+          ListEventPlacesParams(
+            categoryId: 'c-1',
+            startAt: DateTime.utc(2026, 12, 5, 8),
+          ),
+        );
+      },
+    );
 
     test('a typed query waits for a pause and only the last is sent', () async {
       when(() => list(any())).thenAnswer((_) async => Right([venue()]));
@@ -73,22 +89,51 @@ void main() {
       expect(bloc.state.places, [venue()]);
     });
 
-    test(
-      'the category filter narrows the list to the event category',
-      () async {
-        when(() => list(any())).thenAnswer((_) async => Right([nature()]));
-        build().add(const PlaceListEvent.categoryFilterToggled());
-        await wait(Duration.zero);
+    test('"All" lists the places of every category', () async {
+      when(() => list(any())).thenAnswer((_) async => Right([nature()]));
+      final bloc = build()..add(const PlaceListEvent.categorySelected(null));
+      await wait(Duration.zero);
 
-        expect(
-          verify(() => list(captureAny())).captured.single,
-          ListEventPlacesParams(
-            categoryId: 'c-1',
-            startAt: DateTime.utc(2026, 12, 5, 8),
-          ),
-        );
-      },
-    );
+      expect(bloc.state.categoryId, isNull);
+      expect(
+        verify(() => list(captureAny())).captured.single,
+        ListEventPlacesParams(startAt: DateTime.utc(2026, 12, 5, 8)),
+      );
+    });
+
+    test('a late answer to the previous category is dropped', () async {
+      final slow = Completer<Either<Failure, List<PlaceSummary>>>();
+      when(() => list(any())).thenAnswer((call) {
+        final params = call.positionalArguments.single as ListEventPlacesParams;
+        return params.categoryId == null
+            ? Future.value(Right([venue()]))
+            : slow.future;
+      });
+      final bloc = build()..add(const PlaceListEvent.started());
+      await wait(Duration.zero);
+      bloc.add(const PlaceListEvent.categorySelected(null));
+      await wait(Duration.zero);
+      slow.complete(Right([nature()]));
+      await wait(Duration.zero);
+
+      expect(bloc.state.places, [venue()]);
+    });
+
+    test('loads the categories in the app language', () async {
+      const sport = CatalogCategory(
+        id: 'c-1',
+        slug: 'sport',
+        name: 'Спорт',
+        position: 0,
+      );
+      when(
+        () => categories('ru'),
+      ).thenAnswer((_) async => const Right([sport]));
+      final bloc = build()..add(const PlaceListEvent.categoriesRequested('ru'));
+      await wait(Duration.zero);
+
+      expect(bloc.state.categories, [sport]);
+    });
 
     test('a failure is an error state that Retry reloads', () async {
       when(() => list(any())).thenAnswer(
