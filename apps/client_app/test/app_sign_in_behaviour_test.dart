@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_auth/client_auth.dart';
@@ -113,6 +114,7 @@ Future<ClientAppHandle> _openEvent(WidgetTester tester) async {
   final app = await pumpClientApp(
     tester,
     app: const App(),
+    registerApp: registerSessionObjects,
     seed: (_) async => sl<FakeEventWorld>().seedEvent(),
   );
   await app.open(ClientEventsPaths.eventPageOf('e-1'));
@@ -131,7 +133,11 @@ Future<void> _expireAndAskToSignIn(WidgetTester tester) async {
 
 /// A guest on [tab] (its label) opens the flow with ⊕.
 Future<ClientAppHandle> _askFromTab(WidgetTester tester, String tab) async {
-  final app = await pumpClientApp(tester, app: const App());
+  final app = await pumpClientApp(
+    tester,
+    app: const App(),
+    registerApp: registerSessionObjects,
+  );
   await tapMainTab(tester, tab);
   await tapCreate(tester);
   _expectSignInShown(app);
@@ -145,6 +151,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: _suspended,
       );
       expect(app.routeChain.last, AccountRestrictedRoute.name);
@@ -219,7 +226,11 @@ void main() {
 
     testWidgets('on ⊕: Back leaves the one flow for the tab', (tester) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
       final create = tester.getRect(createAction);
 
@@ -257,6 +268,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
@@ -269,6 +281,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await app.open(ClientEventsPaths.createEvent());
@@ -361,7 +374,11 @@ void main() {
       tester,
     ) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
       await app.open(ClientAuthPaths.signInWith());
       await signInWithoutAccountThroughTheApp(tester);
@@ -380,7 +397,11 @@ void main() {
 
     testWidgets('B6: a pending tab wins over the Feed', (tester) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
       await tapVisible(
         tester,
@@ -401,7 +422,11 @@ void main() {
   testWidgets('B7: the selected tab survives the session load after sign-in '
       '(BRQ-01 S2)', (tester) async {
     final l10n = await _l10n();
-    final app = await pumpClientApp(tester, app: const App());
+    final app = await pumpClientApp(
+      tester,
+      app: const App(),
+      registerApp: registerSessionObjects,
+    );
     await tapMainTab(tester, l10n.mainNavigationNotifications);
     // No intent: nothing but the kept shell selects the tab again.
     await app.open(ClientAuthPaths.signInWith());
@@ -425,6 +450,7 @@ void main() {
     final app = await pumpClientApp(
       tester,
       app: const App(),
+      registerApp: registerSessionObjects,
       viewer: const ClientViewer.signedIn(),
     );
     await app.open(ClientEventsPaths.createEvent());
@@ -471,7 +497,11 @@ void main() {
   ) async {
     final profile = await _profileL10n();
     final dueOn = DateTime.utc(2026, 12, 24, 12);
-    final app = await pumpClientApp(tester, app: const App());
+    final app = await pumpClientApp(
+      tester,
+      app: const App(),
+      registerApp: registerSessionObjects,
+    );
     await app.open(ClientAuthPaths.signInWith());
 
     await signInThroughTheApp(
@@ -549,6 +579,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await app.open(ClientEventsPaths.createEvent());
@@ -575,6 +606,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         // Not the user the registration creates (`user-1`).
         viewer: const ClientViewer.signedIn(userId: 'old-user'),
       );
@@ -612,7 +644,11 @@ void main() {
     });
 
     testWidgets('opens nothing for a guest', (tester) async {
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await app.open('${ClientAuthPaths.signUp}/profile');
 

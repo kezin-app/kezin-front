@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_profile/client_profile.dart';
@@ -45,6 +46,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           locale: locale,
           viewer: ClientViewer.suspended(
             reason: 'Spam in chats',
@@ -78,6 +80,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.suspended(appealCaseId: 'case-7'),
       );
 
@@ -93,6 +96,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: ClientViewer.suspended(reason: 'Spam', blockedUntil: _until),
       );
 
@@ -108,6 +112,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: ClientViewer.suspended(reason: 'Spam', blockedUntil: ended),
       );
 
@@ -129,6 +134,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           locale: locale,
           viewer: const ClientViewer.banned(
             reason: 'Fraud',
@@ -151,6 +157,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.banned(),
       );
 
@@ -167,6 +174,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.suspended(
           reason: 'Spam',
           appealCaseId: 'case-7',
@@ -188,6 +196,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.banned(reason: 'Fraud'),
       );
 
@@ -207,6 +216,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.suspended(reason: 'Spam'),
       );
       await app.environment.setViewer(const ClientViewer.signedIn());
@@ -223,6 +233,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.banned(reason: 'Fraud'),
       );
 
@@ -236,7 +247,11 @@ void main() {
         'the state, not on the shell', (tester) async {
       final l10n = await _l10n(const Locale('en'));
       final appL10n = await _appL10n(const Locale('en'));
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, appL10n.mainNavigationProfile);
       await tapVisible(
         tester,
@@ -261,6 +276,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           locale: locale,
           viewer: ClientViewer.deletionPending(dueOn: DateTime(2026, 12, 24)),
         );
@@ -279,6 +295,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           locale: locale,
           viewer: const ClientViewer.deleted(),
         );
@@ -306,6 +323,7 @@ void main() {
         await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: ClientViewer.deletionPending(dueOn: due),
         );
 
@@ -319,6 +337,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: ClientViewer.deletionPending(dueOn: DateTime(2026, 12, 24)),
       );
 
@@ -330,7 +349,11 @@ void main() {
     testWidgets('a refused sign-in shows the date over the guest Feed; "Back '
         'to the app" returns to it', (tester) async {
       final l10n = await _l10n(const Locale('en'));
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await app.open('/deletion-notice?dueOn=2026-12-24');
 
@@ -354,6 +377,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.suspended(reason: 'Spam'),
       );
 

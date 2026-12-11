@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
@@ -661,6 +662,7 @@ void main() {
           final app = await pumpClientApp(
             tester,
             app: const App(),
+            registerApp: registerSessionObjects,
             viewer: viewer,
           );
           final outcome = _outcomeFor(row, viewer);

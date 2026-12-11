@@ -2,14 +2,11 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
-import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
 import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
-import 'package:client_app/src/common/presentation/navigation/link_router.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
@@ -37,65 +34,25 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
-  late final ClientAppRouter _appRouter = ClientAppRouter(
-    routeGuard: ClientAppRouteGuard(
-      isSignedIn: () => _userBloc.state.user != null,
-      isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
-      pendingWriter: _pendingWriter,
-      accountStatus: () => _userBloc.state.user?.status,
-      sessionEnded: () => _sessionEnd.sessionEnded,
-    ),
-  );
-
-  /// Writes the pending intent of a guest before the sign-in flow opens
-  /// (Story 101.7, D3).
+  late final ClientAppRouter _appRouter = sl<ClientAppRouter>();
   late final PendingIntentWriter _pendingWriter = sl<PendingIntentWriter>();
+  late final PendingTabSelection _pendingTabSelection =
+      sl<PendingTabSelection>();
+  late final PendingActionRegistry _pendingActions =
+      sl<PendingActionRegistry>();
+  late final IncomingLinks _incomingLinks = sl<IncomingLinks>();
+  late final PhoneVerificationGate _phoneVerificationGate =
+      sl<PhoneVerificationGate>();
+  late final BeforeFirstJoinGate _beforeFirstJoinGate =
+      sl<BeforeFirstJoinGate>();
+  late final UserBloc _userBloc = sl<UserBloc>()
+    ..add(const UserEvent.refreshUser());
 
   /// Opens [path] over the current screen.
   void _openPath(String path) => unawaited(_appRouter.pushPath(path));
 
-  final PendingTabSelection _pendingTabSelection = PendingTabSelection();
-
-  /// Epics 104-111 register the handlers of their pending actions here
-  /// (Story 101.7, D5).
-  final PendingActionRegistry _pendingActions = PendingActionRegistry();
-
-  /// Kezin links opened by the platform (Story 103.8); held until the user
-  /// is settled.
-  late final IncomingLinks _incomingLinks = IncomingLinks(
-    router: LinkRouter.kezin(),
-    open: _openPath,
-    onError: (error, stackTrace) =>
-        sl<Talker>().error('Link not opened', error, stackTrace),
-  );
-  late final PhoneVerificationGate _phoneVerificationGate =
-      ClientPhoneVerificationGate(
-        currentUser: () => settledUser(_userBloc),
-        openPath: _openPhoneVerification,
-      );
-
-  /// The checks before the first join or publication (Story 104.1): the
-  /// phone check, then the risk acknowledgment.
-  late final BeforeFirstJoinGate _beforeFirstJoinGate =
-      ClientBeforeFirstJoinGate(
-        EnsureBeforeFirstJoinUseCase(
-          phoneGate: _phoneVerificationGate,
-          getState: sl<GetRiskAcknowledgmentUseCase>(),
-          prompt: ClientRiskAcknowledgmentPrompt(
-            openPath: (path) => _appRouter.pushPath<bool>(path),
-          ),
-        ),
-      );
-  late final UserBloc _userBloc = sl<UserBloc>()
-    ..add(const UserEvent.refreshUser());
-
-  late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
-    handlers: _pendingActions,
-    openPath: _openPath,
-    selectTab: _pendingTabSelection.request,
-    dropTab: _pendingTabSelection.take,
-    context: () => _appRouter.navigatorKey.currentContext,
-  );
+  late final PendingIntentCoordinator _pendingIntent =
+      sl<PendingIntentCoordinator>();
   late final SessionStartCoordinator _sessionStart = SessionStartCoordinator(
     userBloc: _userBloc,
     completeReSignIn: () => _sessionEnd.completeReSignIn(),
@@ -107,14 +64,7 @@ class _AppState extends State<App> {
     onError: (error, stackTrace) =>
         sl<Talker>().error('Session start failed', error, stackTrace),
   );
-  late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
-    userBloc: _userBloc,
-    router: _appRouter,
-    context: () => _appRouter.navigatorKey.currentContext,
-    restrictionHolder: sl<AccountRestrictionHolder>(),
-    forgetIntent: _pendingIntent.clear,
-    closePages: _appRouter.popUntilRoot,
-  );
+  late final SessionEndCoordinator _sessionEnd = sl<SessionEndCoordinator>();
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
     restrictionHolder: sl<AccountRestrictionHolder>(),
@@ -124,14 +74,6 @@ class _AppState extends State<App> {
 
   late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
   late final MaintenanceBloc _maintenanceBloc = sl<MaintenanceBloc>();
-
-  /// Pushes the phone verification; once it ends as verified the refreshed
-  /// user is awaited, so the next gate call sees the verified phone.
-  Future<bool?> _openPhoneVerification(String path) async {
-    final verified = await _appRouter.pushPath<bool>(path);
-    if (verified ?? false) await settledUser(_userBloc, refresh: true);
-    return verified;
-  }
 
   /// A requested deletion ends the session on the server, so the tokens go,
   /// the flow closes and the deletion-pending state shows (BRQ-01 A19).
@@ -154,12 +96,6 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
-    registerPendingActions(_pendingActions);
-    // The publication of an event runs the checks before a first
-    // publication through the same gate as the join (Story 105.4).
-    if (!sl.isRegistered<BeforeFirstJoinGate>()) {
-      sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
-    }
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).
@@ -190,12 +126,9 @@ class _AppState extends State<App> {
   void dispose() {
     _accountState.dispose();
     _sessionEnd.dispose();
-    _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
-    unawaited(_userBloc.close());
     unawaited(_appUpdateBloc.close());
     unawaited(_maintenanceBloc.close());
-    _appRouter.dispose();
     super.dispose();
   }
 

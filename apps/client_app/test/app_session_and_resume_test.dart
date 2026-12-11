@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
@@ -119,7 +120,11 @@ void main() {
       testWidgets('the ${tab.$1.name} wall: the tab opens, once, with no '
           'prompt', (tester) async {
         final l10n = await _l10n();
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
         await tapMainTab(
           tester,
           switch (tab.$1) {
@@ -169,7 +174,11 @@ void main() {
       testWidgets(
         'the ${wall.$1} wall: Sign in opens the flow over the wall',
         (tester) async {
-          final app = await pumpClientApp(tester, app: const App());
+          final app = await pumpClientApp(
+            tester,
+            app: const App(),
+            registerApp: registerSessionObjects,
+          );
           await app.open(wall.$2);
           expect(app.shows(wall.$3), isTrue);
 
@@ -189,7 +198,11 @@ void main() {
     testWidgets('a stored profile destination opens that profile, once, with '
         'no wall left', (tester) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationProfile);
       await tapVisible(
         tester,
@@ -208,7 +221,11 @@ void main() {
       tester,
     ) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationProfile);
       await tapVisible(
         tester,
@@ -234,7 +251,11 @@ void main() {
         final auth = await _authL10n();
         final events = await _eventsL10n();
         final chats = await _chatsL10n();
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
         await tapMainTab(tester, l10n.mainNavigationProfile);
         await tapVisible(
           tester,
@@ -260,7 +281,11 @@ void main() {
         tester,
       ) async {
         final l10n = await _l10n();
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
         await tapMainTab(tester, l10n.mainNavigationProfile);
         await tapVisible(
           tester,
@@ -291,7 +316,11 @@ void main() {
     testWidgets('⊕ after a wall keeps only the newest intent (R4: one '
         'pending item)', (tester) async {
       final l10n = await _l10n();
-      await pumpClientApp(tester, app: const App());
+      await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
       await tapVisible(
         tester,
@@ -312,7 +341,11 @@ void main() {
       tester,
     ) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
       await tapVisible(
         tester,
@@ -342,6 +375,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationProfile);
@@ -374,6 +408,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
@@ -396,6 +431,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
@@ -419,6 +455,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
@@ -443,6 +480,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);
@@ -474,6 +512,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationProfile);
@@ -496,6 +535,7 @@ void main() {
         await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: const ClientViewer.signedIn(),
           locale: locale,
         );
@@ -509,7 +549,11 @@ void main() {
 
     testWidgets('a guest has no session to end: no dialog', (tester) async {
       final l10n = await _l10n();
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await endSessionThroughTheApp(tester);
 
