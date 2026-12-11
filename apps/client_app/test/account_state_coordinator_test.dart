@@ -182,8 +182,8 @@ void main() {
     },
   );
 
-  test('a pending deletion never opens the notice while a user is signed '
-      'in', () async {
+  test('a pending deletion opens no notice while a user is signed in; an '
+      'older load that still ends with the user does not lose it', () async {
     coordinator.handle(
       AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
     );
@@ -191,10 +191,16 @@ void main() {
       UserState(user: userWith(), status: const StateStatus.success()),
     );
     await pumpEventQueue();
+    expect(opened, isEmpty);
+
     userStates.add(settledGuest);
     await pumpEventQueue();
 
-    expect(opened, isEmpty);
+    expect(opened, [
+      ClientProfilePaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 27).toIso8601String(),
+      ),
+    ]);
   });
 
   test('two reports open one notice', () async {

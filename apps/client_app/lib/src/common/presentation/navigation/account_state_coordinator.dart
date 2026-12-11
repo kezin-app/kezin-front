@@ -74,18 +74,17 @@ class AccountStateCoordinator {
 
   StreamSubscription<UserState>? _noticeWait;
 
-  /// Opens the notice when the next settled state has no user. A signed-in
-  /// user gets none; a newer report replaces a waiting one, so the notice
-  /// opens once.
+  /// Opens the notice when the user settles as a guest. A load that was
+  /// already running may still end with the old user; the wait goes on past
+  /// it. A newer report replaces a waiting one, so the notice opens once.
   void _openNoticeOnceGuest(DateTime? dueOn) {
     unawaited(_noticeWait?.cancel());
     _noticeWait = userBloc.stream
-        .where((state) => state.status.isSuccess)
+        .where((state) => state.status.isSuccess && state.user == null)
         .take(1)
         .timeout(_noticeTimeout, onTimeout: (sink) => sink.close())
-        .listen((state) {
+        .listen((_) {
           _noticeWait = null;
-          if (state.user != null) return;
           openPath(
             ClientProfilePaths.deletionNoticeDue(
               dueOn: dueOn?.toIso8601String(),
