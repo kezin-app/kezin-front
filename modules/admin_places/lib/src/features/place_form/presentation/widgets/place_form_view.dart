@@ -210,8 +210,6 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                         PlaceFormGrid(
                                           children: [
                                             KezinSelectField<PlaceSubtype>(
-                                              inputMode:
-                                                  KezinFieldInputMode.editable,
                                               label: l10n.placeFormSubtype,
                                               required: true,
                                               value: _controller.subtype,
@@ -233,8 +231,6 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                               },
                                             ),
                                             KezinSelectField<String>(
-                                              inputMode:
-                                                  KezinFieldInputMode.editable,
                                               label: l10n.placeFormCity,
                                               value: _controller.cityId,
                                               availability:
@@ -266,12 +262,13 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                               },
                                             ),
                                             KezinSelectField<String>(
-                                              inputMode:
-                                                  KezinFieldInputMode.editable,
                                               label: l10n.placeFormDistrict,
                                               helperText:
                                                   l10n.placeFormDistrictHelper,
                                               value: _controller.districtId,
+                                              clearable: true,
+                                              placeholder: l10n
+                                                  .placeFormPickerEmptyValue,
                                               availability: availability,
                                               options: [
                                                 for (final district

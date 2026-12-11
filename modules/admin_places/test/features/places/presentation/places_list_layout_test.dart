@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:admin_test_support/admin_test_support.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -22,6 +24,29 @@ void main() {
 
       expect(find.text(SeededPlaces.lake), findsOneWidget);
       expect(find.text(l10n.placesTitle), findsOneWidget);
+    });
+
+    testWidgets('the table does not scroll sideways in $language', (
+      tester,
+    ) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      await pumpPlaceList(tester, locale: locale);
+      // The content area of the 1440 page with the sidebar open.
+      tester.view.physicalSize = const Size(1112, 900);
+      await tester.pump();
+
+      final scrollables = find.descendant(
+        of: find.byWidgetPredicate((widget) => widget is KezinTable),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Scrollable &&
+              widget.axisDirection == AxisDirection.right,
+        ),
+      );
+      expect(scrollables, findsWidgets);
+      for (final state in tester.stateList<ScrollableState>(scrollables)) {
+        expect(state.position.maxScrollExtent, 0);
+      }
     });
 
     testWidgets('the list of Support lays out in $language', (tester) async {
@@ -68,6 +93,17 @@ void main() {
       await expectMeetsWcagAa(tester);
     });
   }
+
+  testWidgets('no empty state shows before the first load', (tester) async {
+    final l10n = placesL10n(const Locale('en'));
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    await pumpPlaceList(tester, settle: false);
+    for (var frame = 0; frame < 3; frame++) {
+      expect(find.text(l10n.placesEmptyTitle), findsNothing);
+      await tester.pump();
+    }
+    await settleAdmin(tester);
+  });
 
   test('no text of the module uses the banned wording or a paid offer', () {
     // Project rule 4: never «проверено», «безопасно», "checked"; BRQ-04 R13:

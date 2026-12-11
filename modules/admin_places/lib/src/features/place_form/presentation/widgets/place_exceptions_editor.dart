@@ -92,7 +92,6 @@ class PlaceExceptionRow extends StatelessWidget {
         ? KezinButton(
             label: l10n.placeFormAddInterval,
             type: KezinButtonType.text,
-            size: KezinButtonSize.small,
             expand: false,
             onPressed: () {
               exception.intervals = [
@@ -149,7 +148,6 @@ class PlaceExceptionRow extends StatelessWidget {
               KezinButton(
                 label: l10n.placeFormRemoveException,
                 type: KezinButtonType.text,
-                size: KezinButtonSize.small,
                 expand: false,
                 onPressed: onRemove,
               ),

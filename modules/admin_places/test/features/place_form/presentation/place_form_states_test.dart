@@ -78,7 +78,7 @@ void main() {
 
       expect(find.text(l10n.placesErrorNotFound), findsOneWidget);
       expect(find.text(l10n.placeFormMissingDescription), findsOneWidget);
-      expect(buttonLabeled(l10n.placeFormBack), findsOneWidget);
+      expect(find.text(l10n.placeFormBack), findsOneWidget);
       expect(buttonLabeled(l10n.placeFormSave), findsNothing);
     });
   });
@@ -304,7 +304,7 @@ void main() {
       await settleAdmin(tester);
       expect(find.text(l10n.placeFormEditTitle), findsOneWidget);
 
-      await tester.tap(buttonLabeled(l10n.placeFormBack));
+      await tester.tap(find.text(l10n.placeFormBack));
       await settleAdmin(tester);
 
       expect(find.text(l10n.placesTitle), findsOneWidget);

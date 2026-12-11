@@ -1,6 +1,6 @@
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
-import 'package:admin_places/src/features/place_form/presentation/widgets/place_interval_row.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_grid.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_text_trio.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,42 +58,34 @@ class PlaceAccessEditor extends StatelessWidget {
             availability: availability,
             errorText: seasonError,
           ),
-          Wrap(
-            spacing: KezinSpacing.spacing16,
-            runSpacing: KezinSpacing.spacing16,
+          PlaceFormGrid(
             children: [
-              SizedBox(
-                width: PlaceIntervalRow.dateWidth,
-                child: KezinDateField(
-                  label: l10n.placeFormSeasonStart,
-                  value: _parse(controller.seasonStart),
-                  firstDate: DateTime(_year),
-                  lastDate: DateTime(_year, 12, 31),
-                  confirmLabel: l10n.placeFormPickerConfirm,
-                  placeholder: l10n.placeFormPickerEmptyValue,
-                  clearable: true,
-                  availability: availability,
-                  onChanged: (value) => controller.setSeason(
-                    start: _format(value),
-                    end: controller.seasonEnd,
-                  ),
+              KezinDateField(
+                label: l10n.placeFormSeasonStart,
+                value: _parse(controller.seasonStart),
+                firstDate: DateTime(_year),
+                lastDate: DateTime(_year, 12, 31),
+                confirmLabel: l10n.placeFormPickerConfirm,
+                placeholder: l10n.placeFormPickerEmptyValue,
+                clearable: true,
+                availability: availability,
+                onChanged: (value) => controller.setSeason(
+                  start: _format(value),
+                  end: controller.seasonEnd,
                 ),
               ),
-              SizedBox(
-                width: PlaceIntervalRow.dateWidth,
-                child: KezinDateField(
-                  label: l10n.placeFormSeasonEnd,
-                  value: _parse(controller.seasonEnd),
-                  firstDate: DateTime(_year),
-                  lastDate: DateTime(_year, 12, 31),
-                  confirmLabel: l10n.placeFormPickerConfirm,
-                  placeholder: l10n.placeFormPickerEmptyValue,
-                  clearable: true,
-                  availability: availability,
-                  onChanged: (value) => controller.setSeason(
-                    start: controller.seasonStart,
-                    end: _format(value),
-                  ),
+              KezinDateField(
+                label: l10n.placeFormSeasonEnd,
+                value: _parse(controller.seasonEnd),
+                firstDate: DateTime(_year),
+                lastDate: DateTime(_year, 12, 31),
+                confirmLabel: l10n.placeFormPickerConfirm,
+                placeholder: l10n.placeFormPickerEmptyValue,
+                clearable: true,
+                availability: availability,
+                onChanged: (value) => controller.setSeason(
+                  start: controller.seasonStart,
+                  end: _format(value),
                 ),
               ),
             ],

@@ -81,7 +81,6 @@ class PlaceDayHoursRow extends StatelessWidget {
         ? KezinButton(
             label: l10n.placeFormAddInterval,
             type: KezinButtonType.text,
-            size: KezinButtonSize.small,
             expand: false,
             semanticLabel: l10n.placeFormAddIntervalSemantics(name),
             onPressed: () =>

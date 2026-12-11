@@ -6,9 +6,7 @@ import 'package:admin_places/src/features/places/presentation/blocs/place_state_
 import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart';
 import 'package:admin_places/src/features/places/presentation/extensions/place_failure_text_x.dart';
 import 'package:admin_places/src/features/places/presentation/extensions/place_formatter.dart';
-import 'package:admin_places/src/features/places/presentation/widgets/place_confirmation_cell.dart';
 import 'package:admin_places/src/features/places/presentation/widgets/place_state_change_dialog.dart';
-import 'package:admin_places/src/features/places/presentation/widgets/place_two_line_cell.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -90,7 +88,7 @@ class PlacesView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     // The Refresh button shows the progress of its own reload; the table
     // shows it for any other (a filter, a sort, the first load).
     final refreshing = loading && state.refreshing;
@@ -121,7 +119,31 @@ class PlacesView extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
         children: [
+          KezinAdminPageHeader(
+            title: l10n.placesTitle,
+            description: l10n.placesDescription,
+            recordCount: failure == null ? state.totalItems : null,
+            actions: [
+              KezinButton(
+                label: l10n.placesRefresh,
+                type: KezinButtonType.text,
+                loading: refreshing,
+                onPressed: loading
+                    ? null
+                    : () => bloc.add(
+                        const PlacesRefreshedEvent(requested: true),
+                      ),
+              ),
+              if (state.canManage)
+                KezinButton(
+                  label: l10n.placesAdd,
+                  onPressed: () => _open(context, null),
+                ),
+            ],
+          ),
+          KezinBanner(title: l10n.placesArchiveNotice),
           Expanded(
             child: Semantics(
               container: true,
@@ -149,37 +171,19 @@ class PlacesView extends StatelessWidget {
                         onAction: () => bloc.add(const PlacesRefreshedEvent()),
                       ),
                 header: KezinTableHeader(
-                  title: l10n.placesTitle,
-                  description: l10n.placesDescription,
-                  recordCount: failure == null ? state.totalItems : null,
-                  actions: [
-                    KezinButton(
-                      label: l10n.placesRefresh,
-                      type: KezinButtonType.text,
-                      loading: refreshing,
-                      onPressed: loading
-                          ? null
-                          : () => bloc.add(
-                              const PlacesRefreshedEvent(requested: true),
-                            ),
-                    ),
-                    if (state.canManage)
-                      KezinButton(
-                        label: l10n.placesAdd,
-                        onPressed: () => _open(context, null),
-                      ),
-                  ],
-                  notice: KezinBanner(title: l10n.placesArchiveNotice),
                   filters: [
-                    KezinSegmentedControl(
-                      segments: [
-                        KezinSegment(label: l10n.placesFilterAll),
-                        KezinSegment(label: l10n.placesFilterActive),
-                        KezinSegment(label: l10n.placesFilterArchived),
-                      ],
-                      selectedIndex: _stateFilters.indexOf(query.state),
-                      onChanged: (index) => bloc.add(
-                        PlacesStateFilterChangedEvent(_stateFilters[index]),
+                    KezinFilterField(
+                      label: l10n.placesColumnState,
+                      child: KezinSegmentedControl(
+                        segments: [
+                          KezinSegment(label: l10n.placesFilterAll),
+                          KezinSegment(label: l10n.placesFilterActive),
+                          KezinSegment(label: l10n.placesFilterArchived),
+                        ],
+                        selectedIndex: _stateFilters.indexOf(query.state),
+                        onChanged: (index) => bloc.add(
+                          PlacesStateFilterChangedEvent(_stateFilters[index]),
+                        ),
                       ),
                     ),
                   ],
@@ -203,26 +207,22 @@ class PlacesView extends StatelessWidget {
                     onSort: () => bloc.add(
                       const PlacesSortChangedEvent(PlaceSortKey.name),
                     ),
-                    cellBuilder: (context, row) => KezinTableCell.custom(
-                      PlaceTwoLineCell(
-                        primary: row.name,
-                        secondary: row.district,
-                      ),
+                    cellBuilder: (context, row) => KezinTableCell.text(
+                      row.name,
+                      secondary: row.district,
                     ),
                   ),
                   KezinTableColumn<Place>(
                     label: l10n.placesColumnKind,
                     width: 128,
-                    cellBuilder: (context, row) => KezinTableCell.custom(
-                      PlaceTwoLineCell(
-                        primary: row.subtype.label(l10n),
-                        secondary: row.kind.label(l10n),
-                      ),
+                    cellBuilder: (context, row) => KezinTableCell.text(
+                      row.subtype.label(l10n),
+                      secondary: row.kind.label(l10n),
                     ),
                   ),
                   KezinTableColumn<Place>(
                     label: l10n.placesColumnState,
-                    width: 112,
+                    width: 128,
                     cellBuilder: (context, row) => KezinTableCell.status(
                       KezinStatusLabel(
                         label: row.state.label(l10n),
@@ -234,12 +234,19 @@ class PlacesView extends StatelessWidget {
                   ),
                   KezinTableColumn<Place>(
                     label: l10n.placesColumnConfirmed,
-                    width: 248,
+                    width: 240,
                     onSort: () => bloc.add(
                       const PlacesSortChangedEvent(PlaceSortKey.checkedAt),
                     ),
-                    cellBuilder: (context, row) => KezinTableCell.custom(
-                      PlaceConfirmationCell(place: row),
+                    cellBuilder: (context, row) => KezinTableCell.text(
+                      format.confirmationShort(row),
+                      semanticLabel: format.confirmation(row),
+                      status: row.notChecked90Days
+                          ? KezinStatusLabel(
+                              label: l10n.placeNotConfirmed90Days,
+                              tone: KezinStatusTone.warning,
+                            )
+                          : null,
                     ),
                   ),
                   KezinTableColumn<Place>(

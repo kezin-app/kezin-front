@@ -33,7 +33,7 @@ void main() {
         await pumpPlaceForm(tester, placeId: placeId, locale: locale);
 
         expect(tester.takeException(), isNull);
-        expect(buttonLabeled(l10n.placeFormBack), findsOneWidget);
+        expect(find.text(l10n.placeFormBack), findsOneWidget);
       });
     }
 
@@ -85,7 +85,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(buttonLabeled(l10n.placeFormBack).hitTestable(), findsNothing);
+    expect(find.text(l10n.placeFormBack).hitTestable(), findsNothing);
     expect(tester.getRect(save), before);
   });
 

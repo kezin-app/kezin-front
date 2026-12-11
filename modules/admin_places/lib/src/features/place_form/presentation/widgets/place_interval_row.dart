@@ -71,7 +71,6 @@ class PlaceIntervalRow extends StatelessWidget {
               icon: KezinIcons.trash,
               semanticLabel: l10n.placeFormRemoveInterval(label),
               type: KezinButtonType.text,
-              size: KezinButtonSize.small,
               onPressed: onRemove,
             ),
           ?trailing,
