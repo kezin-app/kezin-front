@@ -2038,4 +2038,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCategoriesTitle => 'Category';
+
+  @override
+  String get pendingActionCreateEvent => 'creating an event';
 }

@@ -32,6 +32,9 @@ const _suspended = ClientViewer.suspended(
 Future<ClientAppLocalizations> _l10n() =>
     ClientAppLocalizations.delegate.load(_en);
 
+Future<ClientAuthLocalizations> _authL10n() =>
+    ClientAuthLocalizations.delegate.load(_en);
+
 Future<ClientEventsLocalizations> _eventsL10n() =>
     ClientEventsLocalizations.delegate.load(_en);
 
@@ -283,7 +286,6 @@ void main() {
         (
           tester,
         ) async {
-          final l10n = await _l10n();
           final events = await _eventsL10n();
           final app = await _openEvent(tester);
           await tapVisible(tester, _button(events.eventActionJoin));
@@ -303,7 +305,9 @@ void main() {
             EventPageRoute.name,
           ]);
           expect(
-            find.text(l10n.pendingActionTitle(events.pendingJoinLabel)),
+            find.text(
+              (await _authL10n()).pendingActionTitle(events.pendingJoinLabel),
+            ),
             findsOneWidget,
           );
           expect(
@@ -508,7 +512,9 @@ void main() {
       expect(find.text(l10n.sessionLoadFailureTitle), findsOneWidget);
       expect(find.text(l10n.retry), findsOneWidget);
       expect(
-        find.text(l10n.pendingActionTitle(events.pendingJoinLabel)),
+        find.text(
+          (await _authL10n()).pendingActionTitle(events.pendingJoinLabel),
+        ),
         findsNothing,
         reason: 'nothing resumes on a failure',
       );

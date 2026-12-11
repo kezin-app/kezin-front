@@ -2037,4 +2037,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCategoriesTitle => 'Санат';
+
+  @override
+  String get pendingActionCreateEvent => 'кездесу құру';
 }

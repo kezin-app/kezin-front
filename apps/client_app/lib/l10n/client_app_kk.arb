@@ -55,30 +55,6 @@
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
   "sessionRevokedOk": "Түсінікті",
-  "pendingActionTitle": "Жалғастыру: {action}?",
-  "@pendingActionTitle": {
-    "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",
-    "placeholders": {
-      "action": {
-        "type": "String",
-        "example": "joining the event"
-      }
-    }
-  },
-  "pendingActionConfirm": "Жалғастыру",
-  "@pendingActionConfirm": {
-    "description": "Button that runs the offered action after sign-in."
-  },
-  "pendingActionCancel": "Бас тарту",
-  "@pendingActionCancel": {
-    "description": "Button that drops the offered action after sign-in."
-  },
-  "pendingActionFailed": "Әрекетті орындау мүмкін болмады. Қайталап көріңіз.",
-  "@pendingActionFailed": {
-    "description": "Snackbar shown when the confirmed action failed."
-  },
   "requestActionDownload": "Жүктеу",
-  "pendingActionCreateEvent": "кездесу құру",
-  "requestActionCancelRequest": "Сұранысты болдырмау",
-  "pendingActionOpenChat": "чатты ашу"
+  "requestActionCancelRequest": "Сұранысты болдырмау"
 }

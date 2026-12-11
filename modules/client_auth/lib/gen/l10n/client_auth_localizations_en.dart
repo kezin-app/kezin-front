@@ -506,4 +506,18 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get updateAndMaintenanceRetry => 'Try again';
+
+  @override
+  String pendingActionTitle(String action) {
+    return 'Continue with $action?';
+  }
+
+  @override
+  String get pendingActionConfirm => 'Continue';
+
+  @override
+  String get pendingActionCancel => 'Cancel';
+
+  @override
+  String get pendingActionFailed => 'Could not complete the action. Try again.';
 }

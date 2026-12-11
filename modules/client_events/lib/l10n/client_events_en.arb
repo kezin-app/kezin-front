@@ -2581,5 +2581,9 @@
   "eventEditorCategoriesTitle": "Category",
   "@eventEditorCategoriesTitle": {
     "description": "Event editor (BRQ-04): Category"
+  },
+  "pendingActionCreateEvent": "creating an event",
+  "@pendingActionCreateEvent": {
+    "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
   }
 }

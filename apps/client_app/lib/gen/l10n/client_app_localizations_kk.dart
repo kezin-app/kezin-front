@@ -94,29 +94,8 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get sessionRevokedOk => 'Түсінікті';
 
   @override
-  String pendingActionTitle(String action) {
-    return 'Жалғастыру: $action?';
-  }
-
-  @override
-  String get pendingActionConfirm => 'Жалғастыру';
-
-  @override
-  String get pendingActionCancel => 'Бас тарту';
-
-  @override
-  String get pendingActionFailed =>
-      'Әрекетті орындау мүмкін болмады. Қайталап көріңіз.';
-
-  @override
   String get requestActionDownload => 'Жүктеу';
 
   @override
-  String get pendingActionCreateEvent => 'кездесу құру';
-
-  @override
   String get requestActionCancelRequest => 'Сұранысты болдырмау';
-
-  @override
-  String get pendingActionOpenChat => 'чатты ашу';
 }

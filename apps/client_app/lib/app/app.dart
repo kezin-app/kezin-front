@@ -11,10 +11,8 @@ import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.d
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
-import 'package:client_app/src/common/presentation/navigation/save_pending_intent_writer.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
@@ -57,17 +55,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   /// Writes the pending intent of a guest before the sign-in flow opens
   /// (Story 101.7, D3).
-  late final PendingIntentWriter _pendingWriter = SavePendingIntentWriter(
-    save: (intent) async {
-      final result = await sl<SavePendingIntentUseCase>()(intent);
-      result.fold(
-        (failure) => sl<Talker>().error('Pending intent not saved: $failure'),
-        (_) {},
-      );
-    },
-    onError: (error, stackTrace) =>
-        sl<Talker>().error('Pending intent save failed', error, stackTrace),
-  );
+  late final PendingIntentWriter _pendingWriter = sl<PendingIntentWriter>();
 
   /// Opens [path] over the current screen.
   void _openPath(String path) => unawaited(_appRouter.pushPath(path));
@@ -120,14 +108,11 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     ..add(const UserEvent.refreshUser());
 
   late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
-    resolveUseCase: sl<ResolvePendingIntentUseCase>(),
-    clearUseCase: sl<ClearPendingIntentUseCase>(),
     handlers: _pendingActions,
     openPath: _openPath,
-    tabSelection: _pendingTabSelection,
+    selectTab: _pendingTabSelection.request,
+    dropTab: _pendingTabSelection.take,
     context: () => _appRouter.navigatorKey.currentContext,
-    onError: (error, stackTrace) =>
-        sl<Talker>().error('Pending route failed', error, stackTrace),
   );
   late final SessionStartCoordinator _sessionStart = SessionStartCoordinator(
     userBloc: _userBloc,
@@ -195,7 +180,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    registerPendingActions(_pendingActions, _openPath);
+    registerPendingActions(_pendingActions);
     // The publication of an event runs the checks before a first
     // publication through the same gate as the join (Story 105.4).
     if (!sl.isRegistered<BeforeFirstJoinGate>()) {

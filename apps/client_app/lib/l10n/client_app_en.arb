@@ -55,42 +55,12 @@
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
   "sessionRevokedOk": "OK",
-  "pendingActionTitle": "Continue with {action}?",
-  "@pendingActionTitle": {
-    "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",
-    "placeholders": {
-      "action": {
-        "type": "String",
-        "example": "joining the event"
-      }
-    }
-  },
-  "pendingActionConfirm": "Continue",
-  "@pendingActionConfirm": {
-    "description": "Button that runs the offered action after sign-in."
-  },
-  "pendingActionCancel": "Cancel",
-  "@pendingActionCancel": {
-    "description": "Button that drops the offered action after sign-in."
-  },
-  "pendingActionFailed": "Could not complete the action. Try again.",
-  "@pendingActionFailed": {
-    "description": "Snackbar shown when the confirmed action failed."
-  },
   "requestActionDownload": "Download",
   "@requestActionDownload": {
     "description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."
   },
-  "pendingActionCreateEvent": "creating an event",
-  "@pendingActionCreateEvent": {
-    "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
-  },
   "requestActionCancelRequest": "Cancel request",
   "@requestActionCancelRequest": {
     "description": "Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15)."
-  },
-  "pendingActionOpenChat": "opening the chat",
-  "@pendingActionOpenChat": {
-    "description": "Name of the open-chat pending action in the sentence \"Continue with <action>?\" (BRQ-09 AC3)."
   }
 }

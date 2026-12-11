@@ -91,4 +91,7 @@ class ClientChatsLocalizationsRu extends ClientChatsLocalizations {
   String chatMessageBlock(String name) {
     return 'Заблокировать: $name';
   }
+
+  @override
+  String get pendingActionOpenChat => 'открытие чата';
 }

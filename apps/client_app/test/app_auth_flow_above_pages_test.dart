@@ -25,6 +25,9 @@ const _en = Locale('en');
 Future<ClientAppLocalizations> _l10n() =>
     ClientAppLocalizations.delegate.load(_en);
 
+Future<ClientAuthLocalizations> _authL10n() =>
+    ClientAuthLocalizations.delegate.load(_en);
+
 Future<ClientEventsLocalizations> _eventsL10n() =>
     ClientEventsLocalizations.delegate.load(_en);
 
@@ -286,14 +289,15 @@ void main() {
 
           final confirms = entry.confirms;
           if (confirms != null) {
-            final title = l10n.pendingActionTitle(await confirms(l10n, events));
+            final auth = await _authL10n();
+            final title = auth.pendingActionTitle(await confirms(l10n, events));
             expect(
               find.text(title),
               findsOneWidget,
               reason: 'never silently (BRQ-01 R4)',
             );
             expect(app.shows(AuthWrapperRoute.name), isFalse);
-            await tapAlertAction(tester, l10n.pendingActionConfirm);
+            await tapAlertAction(tester, auth.pendingActionConfirm);
             await settleApp(tester, seconds: 3);
           }
 

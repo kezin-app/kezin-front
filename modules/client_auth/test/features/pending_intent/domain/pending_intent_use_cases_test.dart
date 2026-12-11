@@ -1,5 +1,8 @@
-import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/features/pending_intent/domain/entities/pending_resolution.dart';
 import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
+import 'package:client_auth/src/features/pending_intent/domain/usecases/clear_pending_intent_use_case.dart';
+import 'package:client_auth/src/features/pending_intent/domain/usecases/resolve_pending_intent_use_case.dart';
+import 'package:client_auth/src/features/pending_intent/domain/usecases/save_pending_intent_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -532,5 +532,6 @@
   "eventEditorCostNotice": "Расходы показываются на карточке встречи. Оплата проходит вне Kezin.",
   "eventEditorRuleText": "Правило P19 Правил сообщества: встречи с сексуальной целью и для знакомств запрещены. Название и описание встречи не должны к ним приглашать.",
   "eventEditorRuleClose": "Понятно",
-  "eventEditorCategoriesTitle": "Категория"
+  "eventEditorCategoriesTitle": "Категория",
+  "pendingActionCreateEvent": "создание встречи"
 }

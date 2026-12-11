@@ -91,4 +91,7 @@ class ClientChatsLocalizationsKk extends ClientChatsLocalizations {
   String chatMessageBlock(String name) {
     return 'Бұғаттау: $name';
   }
+
+  @override
+  String get pendingActionOpenChat => 'чатты ашу';
 }
