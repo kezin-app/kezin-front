@@ -21,7 +21,8 @@ import 'package:material_ui/material_ui.dart';
 /// state layer `On Secondary Container`, no indicator fill (Figma).
 /// Unselected: icon and label `On Surface Variant`, state layer `On
 /// Surface`. Disabled content at 38 %. The badge's meaning is announced
-/// after the label.
+/// after the label. A label of several words wraps to two lines; one word is
+/// never broken, it shrinks to the width of the slot.
 class KezinVerticalNavigationItem extends StatelessWidget {
   const KezinVerticalNavigationItem({
     required this.label,
@@ -96,16 +97,45 @@ class KezinVerticalNavigationItem extends StatelessWidget {
             ),
           ),
           const SizedBox(height: KezinSpacing.spacing4),
-          Text(
-            label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: context.kezinText.labelMedium?.copyWith(color: labelColor),
-          ),
+          _Label(label: label, color: labelColor),
           if (badgeLabel != null)
             Semantics(label: badgeLabel, child: const SizedBox.shrink()),
         ],
+      ),
+    );
+  }
+}
+
+/// The `label/medium` label: up to two lines between words. A single word
+/// stays on one line and shrinks when the slot is too narrow for it, in the
+/// height of a full line so that the icons of a row stay level.
+class _Label extends StatelessWidget {
+  const _Label({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = context.kezinText.labelMedium?.copyWith(color: color);
+    if (label.trim().contains(' ')) {
+      return Text(
+        label,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
+        style: style,
+      );
+    }
+    final fontSize = style?.fontSize;
+    final lineHeight = style?.height;
+    return SizedBox(
+      height: fontSize == null || lineHeight == null
+          ? null
+          : MediaQuery.textScalerOf(context).scale(fontSize) * lineHeight,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(label, maxLines: 1, style: style),
       ),
     );
   }

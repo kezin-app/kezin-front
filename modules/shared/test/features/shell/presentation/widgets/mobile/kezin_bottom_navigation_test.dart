@@ -1,7 +1,6 @@
-import 'dart:ui' show SemanticsRole;
-
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,6 +71,49 @@ void main() {
       await pumpBar(tester);
       expect(background(tester).height, greaterThan(108));
     });
+
+    for (final (width, scale) in [(402.0, 1.0), (360.0, 1.0), (360.0, 2.0)]) {
+      testWidgets('$width wide, text scale $scale: a one-word label is not '
+          'broken and its icon stays level', (tester) async {
+        const labels = ['Feed', 'Plans', 'Notifications', 'Profile'];
+        await pumpBar(
+          tester,
+          size: Size(width, 800),
+          textScale: scale,
+          destinations: [
+            for (final (index, destination) in mainDestinations().indexed)
+              KezinNavigationDestination(
+                label: labels[index],
+                icon: destination.icon,
+                selectedIcon: destination.selectedIcon,
+              ),
+          ],
+        );
+        expect(tester.takeException(), isNull);
+        final text = tester.renderObject<RenderParagraph>(
+          find.descendant(
+            of: find.text('Notifications'),
+            matching: find.byType(RichText),
+          ),
+        );
+        expect(text.didExceedMaxLines, isFalse);
+        final label = tester.getRect(find.text('Notifications'));
+        final item = tester.getRect(items.at(2));
+        expect(label.left, greaterThanOrEqualTo(item.left - 0.01));
+        expect(label.right, lessThanOrEqualTo(item.right + 0.01));
+        double iconTop(int index) => tester
+            .getRect(
+              find.descendant(
+                of: items.at(index),
+                matching: find.byType(KezinIcon),
+              ),
+            )
+            .top;
+        for (var i = 0; i < 4; i++) {
+          expect(iconTop(i), moreOrLessEquals(iconTop(2)));
+        }
+      });
+    }
 
     testWidgets('440 wide: 408 bar 16 from the edges, 108 high, ⊕ centred', (
       tester,
