@@ -202,13 +202,12 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String get metricsEventsEmptyTitle => 'Бұл кезеңде іс-шаралар жоқ';
 
   @override
-  String get metricsColumnEventId => 'Іс-шара ID';
+  String get metricsColumnEvent => 'Іс-шара ID, түрі, санаты';
 
   @override
-  String get metricsColumnType => 'Түрі';
-
-  @override
-  String get metricsColumnCategory => 'Санат';
+  String metricsEventDetails(String type, String category) {
+    return '$type · $category';
+  }
 
   @override
   String get metricsColumnStart => 'Басталу күні';
@@ -377,15 +376,13 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String get userCountsLatestNone => 'Соңғы күндік көрсеткіш';
 
   @override
-  String get userCountsGuests => 'Өткен айдағы қонақтар (күніне)';
+  String get userCountsGuests =>
+      'Өткен айдағы қонақтар, күніне (құрылғы бойынша бағалау)';
 
   @override
-  String userCountsGuestsValue(String value) {
-    return '$value (құрылғы бойынша бағалау)';
+  String userCountsMethod(String version) {
+    return 'Әдіс нұсқасы: $version';
   }
-
-  @override
-  String get userCountsMethod => 'Әдіс нұсқасы';
 
   @override
   String get userCountsDailyTitle => 'Күн бойынша көрсеткіштер';

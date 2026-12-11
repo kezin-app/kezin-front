@@ -112,15 +112,18 @@ void main() {
     expect(find.text('112,300'), findsOneWidget);
     expect(find.text('Latest daily count, Nov 26, 2026'), findsOneWidget);
     expect(find.text('63,250'), findsWidgets);
-    expect(find.text('kz-v1'), findsOneWidget);
+    expect(find.text('Method version: kz-v1'), findsOneWidget);
     expect(find.text('Close to the legal-representative duty'), findsNothing);
   });
 
   testWidgets('labels the guest figure as an estimate', (tester) async {
     await pump(tester);
 
-    expect(find.text('Guests per day, last month'), findsOneWidget);
-    expect(find.text('11,200 (estimate by device)'), findsOneWidget);
+    expect(
+      find.text('Guests per day, last month (estimate by device)'),
+      findsOneWidget,
+    );
+    expect(find.text('11,200'), findsOneWidget);
   });
 
   testWidgets('shows the early warning when the server says so', (

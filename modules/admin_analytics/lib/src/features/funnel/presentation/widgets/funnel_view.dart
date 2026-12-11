@@ -1,8 +1,6 @@
 import 'package:admin_analytics/src/common/presentation/extensions/admin_analytics_context_x.dart';
 import 'package:admin_analytics/src/common/presentation/widgets/analytics_failure_banner.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_page_header.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_period_field.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_tabs.dart';
+import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_header.dart';
 import 'package:admin_analytics/src/features/funnel/presentation/blocs/counters/counters_bloc.dart';
 import 'package:admin_analytics/src/features/funnel/presentation/blocs/funnel/funnel_bloc.dart';
 import 'package:admin_analytics/src/features/funnel/presentation/widgets/counters_table.dart';
@@ -35,15 +33,14 @@ class FunnelView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing24,
         children: [
-          AnalyticsPageHeader(
+          AnalyticsSectionHeader(
             title: l10n.funnelTitle,
             description: l10n.funnelDescription,
-            tab: AnalyticsTab.funnel,
+            screen: AnalyticsScreen.funnel,
             showUserCounts: state.access.canViewUserCounts,
             refreshing: state.status.isLoading && state.loaded,
             onRefresh: () {
@@ -52,27 +49,15 @@ class FunnelView extends StatelessWidget {
             },
           ),
           KezinBanner(title: l10n.funnelNoteTitle, message: l10n.funnelNote),
-          Wrap(
-            spacing: KezinSpacing.spacing16,
-            runSpacing: KezinSpacing.spacing16,
-            crossAxisAlignment: WrapCrossAlignment.end,
-            children: [
-              SizedBox(
-                width: 320,
-                child: AnalyticsPeriodField(
-                  period: state.period,
-                  onChanged: (period) {
-                    funnel.add(FunnelPeriodChangedEvent(period));
-                    counters.add(CountersPeriodChangedEvent(period));
-                  },
-                ),
-              ),
-              FunnelFiltersBar(
-                filters: state.filters,
-                onChanged: (filters) =>
-                    funnel.add(FunnelFiltersChangedEvent(filters)),
-              ),
-            ],
+          FunnelFiltersBar(
+            period: state.period,
+            onPeriodChanged: (period) {
+              funnel.add(FunnelPeriodChangedEvent(period));
+              counters.add(CountersPeriodChangedEvent(period));
+            },
+            filters: state.filters,
+            onChanged: (filters) =>
+                funnel.add(FunnelFiltersChangedEvent(filters)),
           ),
           if (failure != null)
             AnalyticsFailureBanner(
@@ -84,7 +69,9 @@ class FunnelView extends StatelessWidget {
             FunnelSummary(
               totals: state.totals,
               days: state.days,
-              loading: state.status.isLoading && !state.loaded,
+              loading:
+                  (state.status.isInitial || state.status.isLoading) &&
+                  !state.loaded,
             ),
           const CountersTable(),
         ],

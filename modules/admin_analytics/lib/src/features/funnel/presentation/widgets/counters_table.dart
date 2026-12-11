@@ -29,7 +29,7 @@ class CountersTable extends StatelessWidget {
     final state = context.watch<CountersBloc>().state;
     final categories = context.watch<AnalyticsCategoriesBloc>().state;
     final failure = state.failure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -63,47 +63,41 @@ class CountersTable extends StatelessWidget {
           description: l10n.countersDescription,
           recordCount: failure == null ? state.totalItems : null,
           filters: [
-            SizedBox(
-              width: 220,
-              child: KezinSelectField<CounterName>(
-                label: l10n.countersFilterName,
-                placeholder: l10n.analyticsFilterAll,
-                clearable: true,
-                value: state.filters.name,
-                options: [
-                  for (final name in CounterName.values)
-                    KezinSelectOption(value: name, label: name.label(l10n)),
-                ],
-                onChanged: (value) => bloc.add(
-                  CountersFiltersChangedEvent(
-                    state.filters.copyWith(
-                      name: value,
-                      clearName: value == null,
-                    ),
+            KezinSelectField<CounterName>(
+              label: l10n.countersFilterName,
+              placeholder: l10n.analyticsFilterAll,
+              clearable: true,
+              value: state.filters.name,
+              options: [
+                for (final name in CounterName.values)
+                  KezinSelectOption(value: name, label: name.label(l10n)),
+              ],
+              onChanged: (value) => bloc.add(
+                CountersFiltersChangedEvent(
+                  state.filters.copyWith(
+                    name: value,
+                    clearName: value == null,
                   ),
                 ),
               ),
             ),
-            SizedBox(
-              width: 200,
-              child: KezinSelectField<AnalyticsPlatform>(
-                label: l10n.analyticsFilterPlatform,
-                placeholder: l10n.analyticsFilterAll,
-                clearable: true,
-                value: state.filters.platform,
-                options: [
-                  for (final platform in AnalyticsPlatform.values)
-                    KezinSelectOption(
-                      value: platform,
-                      label: platform.label(l10n),
-                    ),
-                ],
-                onChanged: (value) => bloc.add(
-                  CountersFiltersChangedEvent(
-                    state.filters.copyWith(
-                      platform: value,
-                      clearPlatform: value == null,
-                    ),
+            KezinSelectField<AnalyticsPlatform>(
+              label: l10n.analyticsFilterPlatform,
+              placeholder: l10n.analyticsFilterAll,
+              clearable: true,
+              value: state.filters.platform,
+              options: [
+                for (final platform in AnalyticsPlatform.values)
+                  KezinSelectOption(
+                    value: platform,
+                    label: platform.label(l10n),
+                  ),
+              ],
+              onChanged: (value) => bloc.add(
+                CountersFiltersChangedEvent(
+                  state.filters.copyWith(
+                    platform: value,
+                    clearPlatform: value == null,
                   ),
                 ),
               ),
@@ -113,7 +107,8 @@ class CountersTable extends StatelessWidget {
         columns: [
           KezinTableColumn<Counter>(
             label: l10n.analyticsColumnDay,
-            width: 176,
+            width: 152,
+            flex: 1,
             onSort: () =>
                 bloc.add(const CountersSortChangedEvent(CounterSortKey.day)),
             cellBuilder: (context, row) =>
@@ -121,13 +116,14 @@ class CountersTable extends StatelessWidget {
           ),
           KezinTableColumn<Counter>(
             label: l10n.countersColumnName,
-            width: 176,
+            width: 168,
+            flex: 1,
             cellBuilder: (context, row) =>
                 KezinTableCell.text(row.name.label(l10n)),
           ),
           KezinTableColumn<Counter>(
             label: l10n.countersColumnPlatform,
-            width: 120,
+            width: 128,
             cellBuilder: (context, row) => KezinTableCell.text(
               row.platform?.label(l10n) ?? l10n.analyticsNone,
             ),
@@ -140,13 +136,13 @@ class CountersTable extends StatelessWidget {
           ),
           KezinTableColumn<Counter>(
             label: l10n.countersColumnScreen,
-            width: 144,
+            width: 136,
             cellBuilder: (context, row) =>
                 KezinTableCell.text(row.screen ?? l10n.analyticsNone),
           ),
           KezinTableColumn<Counter>(
             label: l10n.countersColumnCategory,
-            width: 144,
+            width: 128,
             cellBuilder: (context, row) => KezinTableCell.text(
               categories.nameOf(row.categoryId) ??
                   row.categoryId ??
@@ -163,7 +159,6 @@ class CountersTable extends StatelessWidget {
           KezinTableColumn<Counter>(
             label: l10n.countersColumnCount,
             width: 128,
-            flex: 1,
             alignment: KezinTableAlignment.end,
             onSort: () =>
                 bloc.add(const CountersSortChangedEvent(CounterSortKey.count)),

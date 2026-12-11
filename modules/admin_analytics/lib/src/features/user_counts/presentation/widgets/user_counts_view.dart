@@ -1,8 +1,7 @@
 import 'package:admin_analytics/src/common/presentation/extensions/admin_analytics_context_x.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/analytics_failure_x.dart';
 import 'package:admin_analytics/src/common/presentation/widgets/analytics_failure_banner.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_page_header.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_tabs.dart';
+import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_header.dart';
 import 'package:admin_analytics/src/features/user_counts/presentation/blocs/daily_counts/kz_daily_counts_bloc.dart';
 import 'package:admin_analytics/src/features/user_counts/presentation/blocs/summary/kz_user_count_summary_bloc.dart';
 import 'package:admin_analytics/src/features/user_counts/presentation/blocs/user_counts_export/kz_user_counts_export_bloc.dart';
@@ -56,15 +55,14 @@ class UserCountsView extends StatelessWidget {
         );
       },
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: KezinSpacing.spacing24,
           children: [
-            AnalyticsPageHeader(
+            AnalyticsSectionHeader(
               title: l10n.userCountsTitle,
               description: l10n.userCountsDescription,
-              tab: AnalyticsTab.userCounts,
+              screen: AnalyticsScreen.userCounts,
               showUserCounts: true,
               refreshing: state.status.isLoading && summary != null,
               onRefresh: () {

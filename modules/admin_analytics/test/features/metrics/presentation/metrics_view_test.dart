@@ -189,7 +189,7 @@ void main() {
         for (final column in table.columns) column.label,
     ];
 
-    expect(labels, containsAll(['Event ID', 'Type', 'Category', 'Start date']));
+    expect(labels, containsAll(['Event ID, type, category', 'Start date']));
     expect(labels, contains('Recording status'));
     expect(
       labels.where(
@@ -200,7 +200,7 @@ void main() {
       ),
       isEmpty,
     );
-    expect(find.text('Event ID'), findsNWidgets(2));
+    expect(find.text('Event ID, type, category'), findsNWidgets(2));
   });
 
   testWidgets('reloads the tables with the filters chosen', (tester) async {

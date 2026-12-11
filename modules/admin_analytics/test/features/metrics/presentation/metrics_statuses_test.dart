@@ -33,11 +33,11 @@ void main() {
           locale: locale,
         );
         final attendance = semanticsContainer(l10n.metricsAttendanceTableLabel);
-        final row = rowStartingWith(tester, attendance, _eventId(5), 8);
-        expect(row[4], l10n.metricsRecordingRecorded);
-        expect(row[5], '0', reason: 'participant records');
-        expect(row[6], '0', reason: 'confirmations');
-        expect(row[7], l10n.analyticsNotAvailable, reason: 'A23: n/a');
+        final row = rowStartingWith(tester, attendance, _eventId(5), 7);
+        expect(row[3], l10n.metricsRecordingRecorded);
+        expect(row[4], '0', reason: 'participant records');
+        expect(row[5], '0', reason: 'confirmations');
+        expect(row[6], l10n.analyticsNotAvailable, reason: 'A23: n/a');
         expect(find.text(l10n.analyticsPercent(0)), findsNothing);
       });
 
@@ -55,15 +55,15 @@ void main() {
           tester,
           attendance,
           _eventId(4),
-          8,
+          7,
         );
-        expect(attendanceRow[4], l10n.metricsRecordingNotRecorded);
-        expect(attendanceRow.sublist(5), everyElement(l10n.analyticsNone));
-        final fillRow = rowStartingWith(tester, fill, _eventId(4), 8);
-        expect(fillRow[4], l10n.metricsRecordingNotRecorded);
-        expect(fillRow[5], l10n.analyticsNone, reason: 'participants at start');
-        expect(fillRow[7], l10n.analyticsNone, reason: 'no Fill Rate');
-        expect(fillRow[7], isNot(l10n.analyticsNotAvailable));
+        expect(attendanceRow[3], l10n.metricsRecordingNotRecorded);
+        expect(attendanceRow.sublist(4), everyElement(l10n.analyticsNone));
+        final fillRow = rowStartingWith(tester, fill, _eventId(4), 7);
+        expect(fillRow[3], l10n.metricsRecordingNotRecorded);
+        expect(fillRow[4], l10n.analyticsNone, reason: 'participants at start');
+        expect(fillRow[6], l10n.analyticsNone, reason: 'no Fill Rate');
+        expect(fillRow[6], isNot(l10n.analyticsNotAvailable));
       });
 
       testWidgets('an event not yet recorded shows its status and no rate', (
@@ -81,13 +81,13 @@ void main() {
           tester,
           attendance,
           _eventId(0),
-          8,
+          7,
         );
-        expect(attendanceRow[4], l10n.metricsRecordingPending);
-        expect(attendanceRow.sublist(5), everyElement(l10n.analyticsNone));
-        final fillRow = rowStartingWith(tester, fill, _eventId(0), 8);
-        expect(fillRow[4], l10n.metricsRecordingPending);
-        expect(fillRow[7], l10n.analyticsNone);
+        expect(attendanceRow[3], l10n.metricsRecordingPending);
+        expect(attendanceRow.sublist(4), everyElement(l10n.analyticsNone));
+        final fillRow = rowStartingWith(tester, fill, _eventId(0), 7);
+        expect(fillRow[3], l10n.metricsRecordingPending);
+        expect(fillRow[6], l10n.analyticsNone);
       });
 
       testWidgets('a recorded event shows the rates the server sent', (
@@ -105,20 +105,20 @@ void main() {
           tester,
           attendance,
           _eventId(1),
-          8,
+          7,
         );
-        expect(attendanceRow[4], l10n.metricsRecordingRecorded);
+        expect(attendanceRow[3], l10n.metricsRecordingRecorded);
         expect(
-          attendanceRow[7],
+          attendanceRow[6],
           matches(
             RegExp(
               RegExp.escape(l10n.analyticsPercent(0)).replaceFirst('0', r'\d+'),
             ),
           ),
         );
-        final fillRow = rowStartingWith(tester, fill, _eventId(1), 8);
+        final fillRow = rowStartingWith(tester, fill, _eventId(1), 7);
         expect(
-          fillRow[7],
+          fillRow[6],
           matches(
             RegExp(
               RegExp.escape(l10n.analyticsPercent(0)).replaceFirst('0', r'\d+'),
@@ -136,11 +136,11 @@ void main() {
         );
         final attendance = semanticsContainer(l10n.metricsAttendanceTableLabel);
         expect(
-          rowStartingWith(tester, attendance, _eventId(5), 8)[7],
+          rowStartingWith(tester, attendance, _eventId(5), 7)[6],
           l10n.analyticsNotAvailable,
         );
         expect(
-          rowStartingWith(tester, attendance, _eventId(4), 8)[4],
+          rowStartingWith(tester, attendance, _eventId(4), 7)[3],
           l10n.metricsRecordingNotRecorded,
         );
       });
@@ -178,9 +178,7 @@ void main() {
         expect(
           [for (final column in tables[0].columns) column.label],
           [
-            l10n.metricsColumnEventId,
-            l10n.metricsColumnType,
-            l10n.metricsColumnCategory,
+            l10n.metricsColumnEvent,
             l10n.metricsColumnStart,
             l10n.metricsColumnRecording,
             l10n.metricsColumnRecords,
@@ -191,9 +189,7 @@ void main() {
         expect(
           [for (final column in tables[1].columns) column.label],
           [
-            l10n.metricsColumnEventId,
-            l10n.metricsColumnType,
-            l10n.metricsColumnCategory,
+            l10n.metricsColumnEvent,
             l10n.metricsColumnStart,
             l10n.metricsColumnRecording,
             l10n.metricsColumnAtStart,

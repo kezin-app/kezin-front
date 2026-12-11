@@ -81,9 +81,18 @@
   "metricsFillDescription": "Participants at the start divided by the capacity, in which the Organizer counts.",
   "metricsFillTableLabel": "Fill Rate per event",
   "metricsEventsEmptyTitle": "No events in this period",
-  "metricsColumnEventId": "Event ID",
-  "metricsColumnType": "Type",
-  "metricsColumnCategory": "Category",
+  "metricsColumnEvent": "Event ID, type, category",
+  "metricsEventDetails": "{type} · {category}",
+  "@metricsEventDetails": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "metricsColumnStart": "Start date",
   "metricsColumnRecording": "Recording status",
   "metricsColumnRecords": "Participant records",
@@ -163,16 +172,15 @@
     }
   },
   "userCountsLatestNone": "Latest daily count",
-  "userCountsGuests": "Guests per day, last month",
-  "userCountsGuestsValue": "{value} (estimate by device)",
-  "@userCountsGuestsValue": {
+  "userCountsGuests": "Guests per day, last month (estimate by device)",
+  "userCountsMethod": "Method version: {version}",
+  "@userCountsMethod": {
     "placeholders": {
-      "value": {
+      "version": {
         "type": "String"
       }
     }
   },
-  "userCountsMethod": "Method version",
   "userCountsDailyTitle": "Daily counts",
   "userCountsDailyDescription": "One count per day from the 00:15 job. The CSV holds dates and counts only.",
   "userCountsTableLabel": "Daily counts of users from Kazakhstan",

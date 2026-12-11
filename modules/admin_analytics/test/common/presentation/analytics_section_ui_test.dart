@@ -1,13 +1,13 @@
 import 'package:admin_test_support/admin_test_support.dart';
-import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 import '../../helpers/accessibility.dart';
 import '../../support/analytics_ui.dart';
 
-/// The tabs of the metrics section and the layout of its three screens
+/// The navigation of the metrics section and the layout of its three screens
 /// (BRQ-13 4.2, S4, S8, R12, NFR-06; decisions 206-1 and 206-3).
 void main() {
   group('layout at the shell content size, in every language', () {
@@ -28,7 +28,7 @@ void main() {
             locale: locale,
           );
           expect(tester.takeException(), isNull);
-          expect(find.byType(KezinTabs), findsOneWidget);
+          expect(find.byType(KezinSectionNavigation), findsOneWidget);
           final forbidden = RegExp(
             'проверено|безопасно|checked',
             caseSensitive: false,
@@ -41,11 +41,11 @@ void main() {
     }
   });
 
-  group('tabs by role', () {
+  group('section navigation by role', () {
     for (final locale in matrixLocales) {
       final l10n = analyticsL10n(locale);
 
-      testWidgets('an Admin has three tabs and moves between them '
+      testWidgets('an Admin has three screens and moves between them '
           '(${locale.languageCode})', (tester) async {
         await openAnalytics(
           tester,
@@ -53,16 +53,18 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        final tabs = tester.widget<KezinTabs>(find.byType(KezinTabs));
+        final navigation = tester.widget<KezinSectionNavigation>(
+          find.byType(KezinSectionNavigation),
+        );
         expect(
-          [for (final tab in tabs.tabs) tab.label],
+          [for (final link in navigation.links) link.label],
           [
             l10n.analyticsTabMetrics,
             l10n.analyticsTabFunnel,
             l10n.analyticsTabUserCounts,
           ],
         );
-        expect(tabs.semanticLabel, l10n.analyticsTabsLabel);
+        expect(navigation.semanticLabel, l10n.analyticsTabsLabel);
         await tester.tap(find.text(l10n.analyticsTabFunnel));
         await settleAdmin(tester);
         expect(find.text(l10n.funnelNoteTitle), findsOneWidget);
@@ -82,9 +84,11 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        final tabs = tester.widget<KezinTabs>(find.byType(KezinTabs));
+        final navigation = tester.widget<KezinSectionNavigation>(
+          find.byType(KezinSectionNavigation),
+        );
         expect(
-          [for (final tab in tabs.tabs) tab.label],
+          [for (final link in navigation.links) link.label],
           [
             l10n.analyticsTabMetrics,
             l10n.analyticsTabFunnel,
@@ -96,7 +100,7 @@ void main() {
         expect(find.text(l10n.analyticsTabUserCounts), findsNothing);
       });
 
-      testWidgets('Support has no tabs, the section is not available '
+      testWidgets('Support has no navigation, the section is not available '
           '(${locale.languageCode})', (tester) async {
         await openAnalytics(
           tester,
@@ -104,7 +108,7 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        expect(find.byType(KezinTabs), findsNothing);
+        expect(find.byType(KezinSectionNavigation), findsNothing);
       });
     }
   });

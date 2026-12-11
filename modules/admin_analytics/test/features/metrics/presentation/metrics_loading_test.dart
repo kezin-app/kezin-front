@@ -63,6 +63,7 @@ void main() {
         tester,
       ) async {
         await open(tester);
+        await tester.ensureVisible(button(l10n.metricsExportEventsSemantics));
         await expectActionLoadsOnItsButton(
           tester,
           button: button(l10n.metricsExportEventsSemantics),
@@ -74,6 +75,7 @@ void main() {
         tester,
       ) async {
         await open(tester);
+        await tester.ensureVisible(button(l10n.metricsExportEventsSemantics));
         await expectActionLoadsOnItsButton(
           tester,
           button: button(l10n.metricsExportEventsSemantics),
@@ -128,6 +130,7 @@ void main() {
         tester,
       ) async {
         final saver = await open(tester);
+        await tester.ensureVisible(button(l10n.metricsExportEventsSemantics));
         await tester.tap(button(l10n.metricsExportEventsSemantics));
         await settleAdmin(tester);
         final saved =
@@ -161,6 +164,7 @@ void main() {
           statusCode: 403,
           errorCode: 'FORBIDDEN',
         );
+        await tester.ensureVisible(button(l10n.metricsExportEventsSemantics));
         await tester.tap(button(l10n.metricsExportEventsSemantics));
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsExportForbidden), findsOneWidget);
