@@ -69,7 +69,7 @@ List<ShownWhen<AdminStaffRole>> _rules(
       'the Back to places button',
       brq: 'BRQ-13 S6',
       when: placesRoles.toSet(),
-      finder: () => buttonLabeled(l10n.placeFormBack),
+      finder: () => find.text(l10n.placeFormBack),
     ),
     ShownWhen(
       'the Edit place title',

@@ -1,10 +1,12 @@
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_grid.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One curated text in Russian, Kazakh and English (Q-PLACES-1): three fields
-/// under one heading. Russian is the base; Kazakh and English are optional.
+/// One curated text in Russian, Kazakh and English (Q-PLACES-1): three
+/// fields side by side, each named by the text and its language. Russian is
+/// the base; Kazakh and English are optional.
 class PlaceTextTrio extends StatelessWidget {
   const PlaceTextTrio({
     required this.label,
@@ -16,6 +18,7 @@ class PlaceTextTrio extends StatelessWidget {
     this.required = false,
     this.errorText,
     this.helperText,
+    this.columns = 3,
   });
 
   final String label;
@@ -31,6 +34,9 @@ class PlaceTextTrio extends StatelessWidget {
   final bool required;
   final String? errorText;
   final String? helperText;
+
+  /// At most this many languages side by side.
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
@@ -52,38 +58,31 @@ class PlaceTextTrio extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing8,
         children: [
-          Text(
-            label,
-            style: text.titleSmall?.copyWith(color: scheme.onSurface),
-          ),
           if (helper != null)
             Text(
               helper,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          Wrap(
-            spacing: KezinSpacing.spacing12,
-            runSpacing: KezinSpacing.spacing12,
+          PlaceFormGrid(
+            columns: columns,
             children: [
               for (final (language, controller) in fields)
-                SizedBox(
-                  width: 360,
-                  child: area
-                      ? KezinTextArea(
-                          label: '$label · $language',
-                          controller: controller,
-                          maxLength: maxLength,
-                          required: required,
-                          availability: availability,
-                        )
-                      : KezinTextField(
-                          label: '$label · $language',
-                          controller: controller,
-                          maxLength: maxLength,
-                          required: required,
-                          availability: availability,
-                        ),
-                ),
+                if (area)
+                  KezinTextArea(
+                    label: '$label · $language',
+                    controller: controller,
+                    maxLength: maxLength,
+                    required: required,
+                    availability: availability,
+                  )
+                else
+                  KezinTextField(
+                    label: '$label · $language',
+                    controller: controller,
+                    maxLength: maxLength,
+                    required: required,
+                    availability: availability,
+                  ),
             ],
           ),
           if (error != null)

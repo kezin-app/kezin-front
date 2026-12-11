@@ -1,5 +1,6 @@
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_grid.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_text_trio.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,20 +43,14 @@ class PlaceAccessEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: l10n.placeFormAccessTitle,
+      label: l10n.placeFormSectionAccess,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          Text(
-            l10n.placeFormAccessTitle,
-            style: text.titleSmall?.copyWith(color: scheme.onSurface),
-          ),
           PlaceTextTrio(
             label: l10n.placeFormSeasonText,
             controllers: controller.seasonText,
@@ -63,39 +58,34 @@ class PlaceAccessEditor extends StatelessWidget {
             availability: availability,
             errorText: seasonError,
           ),
-          Row(
-            spacing: KezinSpacing.spacing12,
+          PlaceFormGrid(
             children: [
-              SizedBox(
-                width: 240,
-                child: KezinDateField(
-                  label: l10n.placeFormSeasonStart,
-                  value: _parse(controller.seasonStart),
-                  firstDate: DateTime(_year),
-                  lastDate: DateTime(_year, 12, 31),
-                  confirmLabel: l10n.placeFormPickerConfirm,
-                  clearable: true,
-                  availability: availability,
-                  onChanged: (value) => controller.setSeason(
-                    start: _format(value),
-                    end: controller.seasonEnd,
-                  ),
+              KezinDateField(
+                label: l10n.placeFormSeasonStart,
+                value: _parse(controller.seasonStart),
+                firstDate: DateTime(_year),
+                lastDate: DateTime(_year, 12, 31),
+                confirmLabel: l10n.placeFormPickerConfirm,
+                placeholder: l10n.placeFormPickerEmptyValue,
+                clearable: true,
+                availability: availability,
+                onChanged: (value) => controller.setSeason(
+                  start: _format(value),
+                  end: controller.seasonEnd,
                 ),
               ),
-              SizedBox(
-                width: 240,
-                child: KezinDateField(
-                  label: l10n.placeFormSeasonEnd,
-                  value: _parse(controller.seasonEnd),
-                  firstDate: DateTime(_year),
-                  lastDate: DateTime(_year, 12, 31),
-                  confirmLabel: l10n.placeFormPickerConfirm,
-                  clearable: true,
-                  availability: availability,
-                  onChanged: (value) => controller.setSeason(
-                    start: controller.seasonStart,
-                    end: _format(value),
-                  ),
+              KezinDateField(
+                label: l10n.placeFormSeasonEnd,
+                value: _parse(controller.seasonEnd),
+                firstDate: DateTime(_year),
+                lastDate: DateTime(_year, 12, 31),
+                confirmLabel: l10n.placeFormPickerConfirm,
+                placeholder: l10n.placeFormPickerEmptyValue,
+                clearable: true,
+                availability: availability,
+                onChanged: (value) => controller.setSeason(
+                  start: controller.seasonStart,
+                  end: _format(value),
                 ),
               ),
             ],

@@ -1,7 +1,9 @@
+import 'package:admin_test_support/admin_test_support.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/places_ui_harness.dart';
@@ -31,7 +33,7 @@ void main() {
         await pumpPlaceForm(tester, placeId: placeId, locale: locale);
 
         expect(tester.takeException(), isNull);
-        expect(buttonLabeled(l10n.placeFormBack), findsOneWidget);
+        expect(find.text(l10n.placeFormBack), findsOneWidget);
       });
     }
 
@@ -67,6 +69,41 @@ void main() {
     });
   }
 
+  testWidgets('Save stays in view while the long form scrolls', (
+    tester,
+  ) async {
+    final l10n = placesL10n(const Locale('en'));
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    await pumpPlaceForm(tester, placeId: SeededPlaces.taryId);
+    final save = buttonLabeled(l10n.placeFormSave).hitTestable();
+    expect(save, findsOneWidget);
+    final before = tester.getRect(save);
+
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -2000),
+    );
+    await tester.pump();
+
+    expect(find.text(l10n.placeFormBack).hitTestable(), findsNothing);
+    expect(tester.getRect(save), before);
+  });
+
+  testWidgets('the map point dialog is a panel, not as wide as the window', (
+    tester,
+  ) async {
+    final l10n = placesL10n(const Locale('en'));
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    await pumpPlaceForm(tester, placeId: 'new');
+    await tapVisible(tester, buttonLabeled(l10n.placeFormChooseOnMap));
+    await settleAdmin(tester);
+
+    expect(
+      tester.getSize(find.byType(KezinDesktopLocationPicker)).width,
+      KezinSize.productPanelWidth,
+    );
+  });
+
   group('pickers open as an overlay above the content', () {
     const locale = Locale('ru');
     final l10n = placesL10n(locale);
@@ -91,11 +128,18 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(choice, findsWidgets, reason: 'the picker opened');
-      expect(
-        find.descendant(of: scroll, matching: choice),
-        findsNothing,
-        reason: 'the choices are drawn in an overlay, not in the form',
-      );
+      final form = tester.renderObject(scroll);
+      for (final element in choice.evaluate()) {
+        var parent = element.renderObject?.parent;
+        while (parent != null) {
+          expect(
+            parent,
+            isNot(same(form)),
+            reason: 'the choices are drawn in an overlay, not in the form',
+          );
+          parent = parent.parent;
+        }
+      }
       expect(tester.getTopLeft(anchor), before, reason: 'content stays put');
       expect(tester.getSize(scroll), heightBefore);
     }

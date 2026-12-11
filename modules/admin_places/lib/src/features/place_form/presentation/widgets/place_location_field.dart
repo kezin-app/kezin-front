@@ -1,5 +1,6 @@
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_grid.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_location_picker_dialog.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,13 +43,21 @@ class PlaceLocationField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing12,
       children: [
-        KezinTextField(
-          label: l10n.placeFormAddress,
-          controller: controller.address,
-          maxLength: 300,
-          required: true,
-          errorText: addressError,
-          availability: availability,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: PlaceFormGrid.twoColumns,
+            ),
+            child: KezinTextField(
+              label: l10n.placeFormAddress,
+              controller: controller.address,
+              maxLength: 300,
+              required: true,
+              errorText: addressError,
+              availability: availability,
+            ),
+          ),
         ),
         Row(
           spacing: KezinSpacing.spacing16,

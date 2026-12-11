@@ -20,6 +20,17 @@ class PlaceFormatter {
     );
   }
 
+  /// The date alone, for the column "Info confirmed", or "Info never
+  /// confirmed".
+  String confirmationShort(Place place) {
+    final value = place.checkedAt;
+    if (value == null) return l10n.placeNeverConfirmed;
+    final parsed = DateTime.tryParse(value);
+    return parsed == null
+        ? value
+        : DateFormat.yMMMd(l10n.localeName).format(parsed);
+  }
+
   String date(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).format(value.toLocal());
 }

@@ -176,18 +176,6 @@ abstract class AdminPlacesLocalizations {
   /// **'Kind'**
   String get placesColumnKind;
 
-  /// No description provided for @placesColumnSubtype.
-  ///
-  /// In en, this message translates to:
-  /// **'Subtype'**
-  String get placesColumnSubtype;
-
-  /// No description provided for @placesColumnDistrict.
-  ///
-  /// In en, this message translates to:
-  /// **'District'**
-  String get placesColumnDistrict;
-
   /// No description provided for @placesColumnState.
   ///
   /// In en, this message translates to:
@@ -197,7 +185,7 @@ abstract class AdminPlacesLocalizations {
   /// No description provided for @placesColumnConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'Information'**
+  /// **'Info confirmed'**
   String get placesColumnConfirmed;
 
   /// No description provided for @placesColumnUpdated.
@@ -602,12 +590,6 @@ abstract class AdminPlacesLocalizations {
   /// **'Access rules'**
   String get placeFormSectionAccess;
 
-  /// No description provided for @placeFormSectionCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'Event categories'**
-  String get placeFormSectionCategories;
-
   /// No description provided for @placeFormSubtype.
   ///
   /// In en, this message translates to:
@@ -770,6 +752,12 @@ abstract class AdminPlacesLocalizations {
   /// **'Done'**
   String get placeFormPickerConfirm;
 
+  /// No description provided for @placeFormPickerEmptyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get placeFormPickerEmptyValue;
+
   /// No description provided for @placeFormHoursTitle.
   ///
   /// In en, this message translates to:
@@ -803,14 +791,14 @@ abstract class AdminPlacesLocalizations {
   /// No description provided for @placeFormOpens.
   ///
   /// In en, this message translates to:
-  /// **'Opens, {day}'**
-  String placeFormOpens(String day);
+  /// **'Opens'**
+  String get placeFormOpens;
 
   /// No description provided for @placeFormCloses.
   ///
   /// In en, this message translates to:
-  /// **'Closes, {day}'**
-  String placeFormCloses(String day);
+  /// **'Closes'**
+  String get placeFormCloses;
 
   /// No description provided for @placeFormRemoveInterval.
   ///
@@ -902,12 +890,6 @@ abstract class AdminPlacesLocalizations {
   /// **'Remove the exception'**
   String get placeFormRemoveException;
 
-  /// No description provided for @placeFormAccessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Access'**
-  String get placeFormAccessTitle;
-
   /// No description provided for @placeFormSeasonText.
   ///
   /// In en, this message translates to:
@@ -989,7 +971,7 @@ abstract class AdminPlacesLocalizations {
   /// No description provided for @placeFormIssuesSummary.
   ///
   /// In en, this message translates to:
-  /// **'Some fields need your attention. They are marked below.'**
+  /// **'Some fields need your attention. They are marked in the form.'**
   String get placeFormIssuesSummary;
 
   /// No description provided for @placeFormIssueRequired.

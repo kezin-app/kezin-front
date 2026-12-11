@@ -95,7 +95,16 @@ void main() {
           reason: '${status.name}: never confirmed',
         );
         expect(
-          inRow(find.textContaining(l10n.placeConfirmedOn('').trim())),
+          inRow(
+            find.byWidgetPredicate(
+              (w) =>
+                  w is Text &&
+                  (w.semanticsLabel?.startsWith(
+                        l10n.placeConfirmedOn('').trim(),
+                      ) ??
+                      false),
+            ),
+          ),
           status.neverConfirmed ? findsNothing : findsOneWidget,
           reason: '${status.name}: the confirmation date',
         );

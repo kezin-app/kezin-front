@@ -50,16 +50,10 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placesColumnKind => 'Түрі';
 
   @override
-  String get placesColumnSubtype => 'Түршесі';
-
-  @override
-  String get placesColumnDistrict => 'Аудан';
-
-  @override
   String get placesColumnState => 'Күйі';
 
   @override
-  String get placesColumnConfirmed => 'Деректер';
+  String get placesColumnConfirmed => 'Деректер расталды';
 
   @override
   String get placesColumnUpdated => 'Соңғы өзгеріс';
@@ -284,9 +278,6 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placeFormSectionAccess => 'Кіру ережелері';
 
   @override
-  String get placeFormSectionCategories => 'Кездесу санаттары';
-
-  @override
   String get placeFormSubtype => 'Түршесі';
 
   @override
@@ -374,6 +365,9 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placeFormPickerConfirm => 'Дайын';
 
   @override
+  String get placeFormPickerEmptyValue => 'Таңдау';
+
+  @override
   String get placeFormHoursTitle => 'Апта бойынша сағаттар';
 
   @override
@@ -392,14 +386,10 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   }
 
   @override
-  String placeFormOpens(String day) {
-    return 'Ашылады, $day';
-  }
+  String get placeFormOpens => 'Ашылады';
 
   @override
-  String placeFormCloses(String day) {
-    return 'Жабылады, $day';
-  }
+  String get placeFormCloses => 'Жабылады';
 
   @override
   String placeFormRemoveInterval(String day) {
@@ -450,9 +440,6 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placeFormRemoveException => 'Ерекшелікті жою';
 
   @override
-  String get placeFormAccessTitle => 'Кіру';
-
-  @override
   String get placeFormSeasonText => 'Маусым';
 
   @override
@@ -493,7 +480,7 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
 
   @override
   String get placeFormIssuesSummary =>
-      'Кейбір өрістерді түзету керек. Олар төменде белгіленген.';
+      'Кейбір өрістерді түзету керек. Олар белгіленген.';
 
   @override
   String get placeFormIssueRequired => 'Бұл өріс міндетті.';

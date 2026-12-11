@@ -42,67 +42,73 @@ class _PlaceLocationPickerState extends State<_PlaceLocationPicker> {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        child: BlocBuilder<PlaceLocationSearchBloc, PlaceLocationSearchState>(
-          builder: (context, state) {
-            final selected = _selected;
-            final failure = state.failure;
-            final status = failure != null
-                ? KezinLocationPickerStatus.error
-                : selected != null
-                ? KezinLocationPickerStatus.selected
-                : KezinLocationPickerStatus.search;
-            return KezinDesktopLocationPicker(
-              title: l10n.placeFormPickerTitle,
-              target: KezinLocationPickerTarget.visit,
-              status: status,
-              search: KezinTextField(
-                label: l10n.placeFormPickerSearch,
-                placeholder: l10n.placeFormPickerSearchHint,
-                leadingIcon: KezinIcons.search,
-                onChanged: (query) => context
-                    .read<PlaceLocationSearchBloc>()
-                    .add(PlaceLocationSearchSubmittedEvent(query)),
-              ),
-              results: state.results.isEmpty
-                  ? (state.query.trim().length >= 2 &&
-                            !state.status.isLoading &&
-                            failure == null
-                        ? Text(l10n.placeFormPickerEmpty)
-                        : null)
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: KezinSpacing.spacing8,
-                      children: [
-                        for (final location in state.results)
-                          KezinLocationCard(
-                            title: location.name,
-                            activityLabel: l10n.placeFormPickerCoordinates(
-                              location.latitude.toStringAsFixed(4),
-                              location.longitude.toStringAsFixed(4),
+        // Without a map beside the search a narrow panel is enough.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: KezinSize.productPanelWidth,
+          ),
+          child: BlocBuilder<PlaceLocationSearchBloc, PlaceLocationSearchState>(
+            builder: (context, state) {
+              final selected = _selected;
+              final failure = state.failure;
+              final status = failure != null
+                  ? KezinLocationPickerStatus.error
+                  : selected != null
+                  ? KezinLocationPickerStatus.selected
+                  : KezinLocationPickerStatus.search;
+              return KezinDesktopLocationPicker(
+                title: l10n.placeFormPickerTitle,
+                target: KezinLocationPickerTarget.visit,
+                status: status,
+                search: KezinTextField(
+                  label: l10n.placeFormPickerSearch,
+                  placeholder: l10n.placeFormPickerSearchHint,
+                  leadingIcon: KezinIcons.search,
+                  onChanged: (query) => context
+                      .read<PlaceLocationSearchBloc>()
+                      .add(PlaceLocationSearchSubmittedEvent(query)),
+                ),
+                results: state.results.isEmpty
+                    ? (state.query.trim().length >= 2 &&
+                              !state.status.isLoading &&
+                              failure == null
+                          ? Text(l10n.placeFormPickerEmpty)
+                          : null)
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: KezinSpacing.spacing8,
+                        children: [
+                          for (final location in state.results)
+                            KezinLocationCard(
+                              title: location.name,
+                              activityLabel: l10n.placeFormPickerCoordinates(
+                                location.latitude.toStringAsFixed(4),
+                                location.longitude.toStringAsFixed(4),
+                              ),
+                              address: location.address,
+                              selected: _selected == location,
+                              onTap: () => setState(() => _selected = location),
                             ),
-                            address: location.address,
-                            selected: _selected == location,
-                            onTap: () => setState(() => _selected = location),
-                          ),
-                      ],
-                    ),
-              selectedLabel: l10n.placeFormPickerSelected,
-              selectedName: selected?.name,
-              selectedAddress: selected?.address,
-              errorTitle: l10n.placeFormPickerErrorTitle,
-              errorMessage: l10n.placeFormPickerErrorMessage,
-              retryLabel: l10n.placesRetry,
-              onRetry: () => context.read<PlaceLocationSearchBloc>().add(
-                PlaceLocationSearchSubmittedEvent(state.query),
-              ),
-              cancelLabel: l10n.placesCancel,
-              onCancel: () => Navigator.of(context).pop(),
-              confirmLabel: l10n.placeFormPickerChoose,
-              onConfirm: selected == null
-                  ? null
-                  : () => Navigator.of(context).pop(selected),
-            );
-          },
+                        ],
+                      ),
+                selectedLabel: l10n.placeFormPickerSelected,
+                selectedName: selected?.name,
+                selectedAddress: selected?.address,
+                errorTitle: l10n.placeFormPickerErrorTitle,
+                errorMessage: l10n.placeFormPickerErrorMessage,
+                retryLabel: l10n.placesRetry,
+                onRetry: () => context.read<PlaceLocationSearchBloc>().add(
+                  PlaceLocationSearchSubmittedEvent(state.query),
+                ),
+                cancelLabel: l10n.placesCancel,
+                onCancel: () => Navigator.of(context).pop(),
+                confirmLabel: l10n.placeFormPickerChoose,
+                onConfirm: selected == null
+                    ? null
+                    : () => Navigator.of(context).pop(selected),
+              );
+            },
+          ),
         ),
       ),
     );

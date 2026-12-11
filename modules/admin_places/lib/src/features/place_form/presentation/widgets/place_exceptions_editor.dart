@@ -1,5 +1,6 @@
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_section.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_interval_row.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_text_trio.dart';
 import 'package:design_system/design_system.dart';
@@ -31,17 +32,14 @@ class PlaceExceptionsEditor extends StatelessWidget {
       label: l10n.placeFormExceptionsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
-          Text(
-            l10n.placeFormExceptionsTitle,
-            style: text.titleSmall?.copyWith(color: scheme.onSurface),
+          PlaceFormSubheading(
+            title: l10n.placeFormExceptionsTitle,
+            description: l10n.placeFormExceptionsHelper,
           ),
-          Text(
-            l10n.placeFormExceptionsHelper,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          for (final exception in controller.exceptions)
+          for (final (index, exception) in controller.exceptions.indexed) ...[
+            if (index > 0) const KezinDivider(),
             PlaceExceptionRow(
               key: ObjectKey(exception),
               exception: exception,
@@ -49,15 +47,19 @@ class PlaceExceptionsEditor extends StatelessWidget {
               onChanged: controller.changed,
               onRemove: () => controller.removeException(exception),
             ),
+          ],
           if (error != null)
             Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
           if (availability == KezinFieldAvailability.enabled)
-            KezinButton(
-              label: l10n.placeFormAddException,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              onPressed: controller.addException,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: KezinButton(
+                label: l10n.placeFormAddException,
+                type: KezinButtonType.outlined,
+                size: KezinButtonSize.small,
+                expand: false,
+                onPressed: controller.addException,
+              ),
             ),
         ],
       ),
@@ -86,22 +88,38 @@ class PlaceExceptionRow extends StatelessWidget {
     final l10n = context.l10n;
     final now = DateTime.now();
     final date = exception.date;
+    final addInterval = availability == KezinFieldAvailability.enabled
+        ? KezinButton(
+            label: l10n.placeFormAddInterval,
+            type: KezinButtonType.text,
+            expand: false,
+            onPressed: () {
+              exception.intervals = [
+                ...exception.intervals,
+                const PlaceIntervalEdit(),
+              ];
+              onChanged();
+            },
+          )
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing12,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: KezinSpacing.spacing12,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: KezinSpacing.spacing16,
+          runSpacing: KezinSpacing.spacing8,
           children: [
             SizedBox(
-              width: 240,
+              width: PlaceIntervalRow.dateWidth,
               child: KezinDateField(
                 label: l10n.placeFormExceptionDate,
                 value: date,
                 firstDate: DateTime(now.year - 1),
                 lastDate: DateTime(now.year + 3),
                 confirmLabel: l10n.placeFormPickerConfirm,
+                placeholder: l10n.placeFormPickerEmptyValue,
                 availability: availability,
                 onChanged: (value) {
                   exception.date = value;
@@ -110,7 +128,7 @@ class PlaceExceptionRow extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: 240,
+              width: KezinSize.segmentedControlMinWidth,
               child: KezinCheckbox(
                 label: l10n.placeFormExceptionClosed,
                 selection: exception.isClosed
@@ -127,11 +145,10 @@ class PlaceExceptionRow extends StatelessWidget {
               ),
             ),
             if (availability == KezinFieldAvailability.enabled)
-              KezinIconButton(
-                icon: KezinIcons.trash,
-                semanticLabel: l10n.placeFormRemoveException,
+              KezinButton(
+                label: l10n.placeFormRemoveException,
                 type: KezinButtonType.text,
-                size: KezinButtonSize.small,
+                expand: false,
                 onPressed: onRemove,
               ),
           ],
@@ -150,23 +167,14 @@ class PlaceExceptionRow extends StatelessWidget {
                 exception.intervals = [...exception.intervals]..removeAt(i);
                 onChanged();
               },
+              trailing: i == exception.intervals.length - 1
+                  ? addInterval
+                  : null,
             ),
-          if (availability == KezinFieldAvailability.enabled)
+          if (exception.intervals.isEmpty && addInterval != null)
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
-                label: l10n.placeFormAddInterval,
-                type: KezinButtonType.text,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () {
-                  exception.intervals = [
-                    ...exception.intervals,
-                    const PlaceIntervalEdit(),
-                  ];
-                  onChanged();
-                },
-              ),
+              child: addInterval,
             ),
         ],
         PlaceTextTrio(

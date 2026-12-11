@@ -13,52 +13,69 @@ class PlaceIntervalRow extends StatelessWidget {
     required this.onChanged,
     required this.onRemove,
     super.key,
+    this.trailing,
   });
+
+  /// Narrow enough for the label of a picker field to sit above its value.
+  static const double timeWidth = 128;
+  static const double dateWidth = 208;
 
   final PlaceIntervalEdit interval;
 
-  /// What the row is for, for example the day: used in the accessible names.
+  /// What the row is for, for example the day: the name of the
+  /// group for a screen reader.
   final String label;
   final KezinFieldAvailability availability;
   final ValueChanged<PlaceIntervalEdit> onChanged;
   final VoidCallback onRemove;
 
+  /// What follows the row, for example the action that adds another one.
+  final Widget? trailing;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: KezinSpacing.spacing12,
-      children: [
-        SizedBox(
-          width: 160,
-          child: KezinTimeField(
-            label: l10n.placeFormOpens(label),
-            confirmLabel: l10n.placeFormPickerConfirm,
-            value: interval.opens,
-            availability: availability,
-            onChanged: (value) => onChanged(interval.copyWith(opens: value)),
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.end,
+        spacing: KezinSpacing.spacing12,
+        runSpacing: KezinSpacing.spacing8,
+        children: [
+          SizedBox(
+            width: timeWidth,
+            child: KezinTimeField(
+              label: l10n.placeFormOpens,
+              confirmLabel: l10n.placeFormPickerConfirm,
+              placeholder: l10n.placeFormPickerEmptyValue,
+              value: interval.opens,
+              availability: availability,
+              onChanged: (value) => onChanged(interval.copyWith(opens: value)),
+            ),
           ),
-        ),
-        SizedBox(
-          width: 160,
-          child: KezinTimeField(
-            label: l10n.placeFormCloses(label),
-            confirmLabel: l10n.placeFormPickerConfirm,
-            value: interval.closes,
-            availability: availability,
-            onChanged: (value) => onChanged(interval.copyWith(closes: value)),
+          SizedBox(
+            width: timeWidth,
+            child: KezinTimeField(
+              label: l10n.placeFormCloses,
+              confirmLabel: l10n.placeFormPickerConfirm,
+              placeholder: l10n.placeFormPickerEmptyValue,
+              value: interval.closes,
+              availability: availability,
+              onChanged: (value) => onChanged(interval.copyWith(closes: value)),
+            ),
           ),
-        ),
-        if (availability == KezinFieldAvailability.enabled)
-          KezinIconButton(
-            icon: KezinIcons.trash,
-            semanticLabel: l10n.placeFormRemoveInterval(label),
-            type: KezinButtonType.text,
-            size: KezinButtonSize.small,
-            onPressed: onRemove,
-          ),
-      ],
+          if (availability == KezinFieldAvailability.enabled)
+            KezinIconButton(
+              icon: KezinIcons.trash,
+              semanticLabel: l10n.placeFormRemoveInterval(label),
+              type: KezinButtonType.text,
+              onPressed: onRemove,
+            ),
+          ?trailing,
+        ],
+      ),
     );
   }
 }

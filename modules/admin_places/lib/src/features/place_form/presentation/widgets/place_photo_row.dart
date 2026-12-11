@@ -84,6 +84,7 @@ class PlacePhotoRow extends StatelessWidget {
               controllers: photo.altText,
               maxLength: 120,
               required: true,
+              columns: 1,
               availability: availability,
               errorText: altError,
               helperText: l10n.placeFormPhotoAltHelper,

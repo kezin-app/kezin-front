@@ -2,6 +2,7 @@ import 'package:admin_places/src/common/presentation/extensions/admin_places_con
 import 'package:admin_places/src/features/place_form/domain/entities/place_hours.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
 import 'package:admin_places/src/features/place_form/presentation/extensions/place_form_labels_x.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_section.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_interval_row.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,15 +33,11 @@ class PlaceHoursEditor extends StatelessWidget {
       label: l10n.placeFormHoursTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
-          Text(
-            l10n.placeFormHoursTitle,
-            style: text.titleSmall?.copyWith(color: scheme.onSurface),
-          ),
-          Text(
-            l10n.placeFormHoursHelper,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          PlaceFormSubheading(
+            title: l10n.placeFormHoursTitle,
+            description: l10n.placeFormHoursHelper,
           ),
           for (final day in PlaceWeekday.values)
             PlaceDayHoursRow(
@@ -67,6 +64,8 @@ class PlaceDayHoursRow extends StatelessWidget {
     super.key,
   });
 
+  static const double _dayWidth = 128;
+
   final PlaceWeekday day;
   final List<PlaceIntervalEdit> intervals;
   final KezinFieldAvailability availability;
@@ -78,55 +77,61 @@ class PlaceDayHoursRow extends StatelessWidget {
     final text = context.kezinText;
     final scheme = context.kezinColors;
     final name = day.label(l10n);
+    final add = availability == KezinFieldAvailability.enabled
+        ? KezinButton(
+            label: l10n.placeFormAddInterval,
+            type: KezinButtonType.text,
+            expand: false,
+            semanticLabel: l10n.placeFormAddIntervalSemantics(name),
+            onPressed: () =>
+                onChanged([...intervals, const PlaceIntervalEdit()]),
+          )
+        : null;
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      // The day stands on the line of the field labels, or of "Closed".
+      crossAxisAlignment: intervals.isEmpty
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       spacing: KezinSpacing.spacing16,
       children: [
         SizedBox(
-          width: 144,
-          child: Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing12),
-            child: Text(
-              name,
-              style: text.bodyLarge?.copyWith(color: scheme.onSurface),
-            ),
+          width: _dayWidth,
+          child: Text(
+            name,
+            style: text.bodyLarge?.copyWith(color: scheme.onSurface),
           ),
         ),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
-            children: [
-              if (intervals.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: KezinSpacing.spacing12),
-                  child: Text(
-                    l10n.placeFormDayClosed,
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+          child: intervals.isEmpty
+              ? Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: KezinSpacing.spacing12,
+                  children: [
+                    Text(
+                      l10n.placeFormDayClosed,
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
+                    ?add,
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: KezinSpacing.spacing8,
+                  children: [
+                    for (var i = 0; i < intervals.length; i++)
+                      PlaceIntervalRow(
+                        interval: intervals[i],
+                        label: name,
+                        availability: availability,
+                        onChanged: (value) =>
+                            onChanged([...intervals]..[i] = value),
+                        onRemove: () => onChanged([...intervals]..removeAt(i)),
+                        trailing: i == intervals.length - 1 ? add : null,
+                      ),
+                  ],
                 ),
-              for (var i = 0; i < intervals.length; i++)
-                PlaceIntervalRow(
-                  interval: intervals[i],
-                  label: name,
-                  availability: availability,
-                  onChanged: (value) => onChanged([...intervals]..[i] = value),
-                  onRemove: () => onChanged([...intervals]..removeAt(i)),
-                ),
-              if (availability == KezinFieldAvailability.enabled)
-                KezinButton(
-                  label: l10n.placeFormAddInterval,
-                  type: KezinButtonType.text,
-                  size: KezinButtonSize.small,
-                  expand: false,
-                  semanticLabel: l10n.placeFormAddIntervalSemantics(name),
-                  onPressed: () =>
-                      onChanged([...intervals, const PlaceIntervalEdit()]),
-                ),
-            ],
-          ),
         ),
       ],
     );
