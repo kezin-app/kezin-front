@@ -514,7 +514,32 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceChoose => 'Осы орынды таңдау';
 
   @override
-  String get eventPlaceAbout => 'Орын туралы';
+  String get eventPlaceAccessRules => 'Кіру ережелері';
+
+  @override
+  String get eventPlaceSeason => 'Маусым';
+
+  @override
+  String get eventPlaceEntry => 'Кіру';
+
+  @override
+  String get eventPlacePass => 'Рұқсатнама';
+
+  @override
+  String get eventPlacePassNeeded => 'Қажет';
+
+  @override
+  String get eventPlacePassNotNeeded => 'Қажет емес';
+
+  @override
+  String get eventPlaceCreateHere => 'Осында кездесу құру';
+
+  @override
+  String get eventPlacePageErrorTitle => 'Орын жүктелмеді';
+
+  @override
+  String get eventPlacePageErrorDescription =>
+      'Сәл кейінірек қайталап көріңіз.';
 
   @override
   String get eventPlaceHowToGet => 'Қалай жетуге болады';

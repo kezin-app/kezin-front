@@ -10,6 +10,10 @@ abstract final class ClientEventsPaths {
   /// (Story 105.7).
   static const String eventEditor = '/create-event';
 
+  /// A root path: the page of a catalog place, opened from "Popular places"
+  /// (BRQ-03 A12); a guest is sent to sign-in first (BRQ-01 R1).
+  static const String placePage = '/place/:placeId';
+
   /// A root path: the private link screen (Story 106.1).
   static const String privateLink = '/private-link/:eventId';
 
@@ -22,6 +26,9 @@ abstract final class ClientEventsPaths {
 
   static String eventPageOf(String eventId) =>
       buildClientPath(eventPage, params: {'eventId': eventId});
+
+  static String placePageOf(String placeId) =>
+      buildClientPath(placePage, params: {'placeId': placeId});
 
   static String createEvent({String? placeId}) =>
       buildClientPath(eventEditor, query: {'placeId': placeId});

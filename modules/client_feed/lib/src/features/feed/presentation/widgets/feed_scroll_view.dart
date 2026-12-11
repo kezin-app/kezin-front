@@ -22,7 +22,7 @@ class FeedScrollView extends StatefulWidget {
     required this.onOpenOrganizer,
     required this.onWidenFilters,
     this.onCreateEvent,
-    this.onCreateEventHere,
+    this.onOpenPlace,
     super.key,
   });
 
@@ -32,7 +32,7 @@ class FeedScrollView extends StatefulWidget {
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback onWidenFilters;
   final VoidCallback? onCreateEvent;
-  final ValueChanged<String>? onCreateEventHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   State<FeedScrollView> createState() => _FeedScrollViewState();
@@ -90,7 +90,7 @@ class _FeedScrollViewState extends State<FeedScrollView> {
               onOpenOrganizer: widget.onOpenOrganizer,
               onWidenFilters: widget.onWidenFilters,
               onCreateEvent: widget.onCreateEvent,
-              onCreateEventHere: widget.onCreateEventHere,
+              onOpenPlace: widget.onOpenPlace,
             ),
             // The list runs under the floating main navigation; the inset
             // lets its end scroll above the bar.

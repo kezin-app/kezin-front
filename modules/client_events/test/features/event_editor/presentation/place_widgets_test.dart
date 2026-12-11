@@ -1,6 +1,7 @@
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/address_suggestion.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart';
@@ -295,18 +296,40 @@ void main() {
   });
 
   group('PlaceDetailView (BRQ-04 S7.3)', () {
+    Widget view({
+      PlaceDetails? place,
+      VoidCallback? onAction,
+      VoidCallback? onBack,
+    }) => PlaceDetailView(
+      place: place ?? details(),
+      actionLabel: 'Choose this place',
+      onAction: onAction ?? () {},
+      onBack: onBack ?? () {},
+    );
+
     testWidgets('shows the details and chooses the place', (tester) async {
       var chosen = 0;
       await pump(
         tester,
-        PlaceDetailView(place: details(), onChoose: () => chosen++),
+        view(onAction: () => chosen++),
       );
 
       expect(find.text('Long description.'), findsOneWidget);
       expect(find.text('Take bus 12.'), findsOneWidget);
       expect(find.text('Bring water.'), findsOneWidget);
-      expect(find.text('Monday: 09:00–18:00'), findsOneWidget);
-      expect(find.text('Tuesday: Closed'), findsOneWidget);
+      // Days with the same hours share a row.
+      expect(find.text('Monday'), findsOneWidget);
+      expect(find.text('09:00–18:00'), findsOneWidget);
+      expect(find.text('Tue – Sun'), findsOneWidget);
+      expect(find.text('Closed'), findsOneWidget);
+      // The access rules of a nature place, one per row (R14: as of a date).
+      expect(find.text('Access rules'), findsOneWidget);
+      expect(find.text('As of Nov 12, 2026'), findsOneWidget);
+      expect(find.text('May to October'), findsOneWidget);
+      expect(find.text('Free entry'), findsOneWidget);
+      expect(find.text('Required'), findsOneWidget);
+      expect(find.text('Medeu · Almaty, Kok-Zhailau'), findsOneWidget);
+      expect(find.text('3 meetups'), findsOneWidget);
       expect(find.text('The place is closed at this time'), findsNothing);
 
       await tester.tap(find.text('Choose this place'));
@@ -316,9 +339,8 @@ void main() {
     testWidgets('a closed place shows the warning', (tester) async {
       await pump(
         tester,
-        PlaceDetailView(
+        view(
           place: details().copyWithSummary(nature(availability: 'closed')),
-          onChoose: () {},
         ),
       );
 
@@ -326,13 +348,59 @@ void main() {
     });
 
     testWidgets('speaks Russian', (tester) async {
+      await pump(tester, view(), locale: 'ru');
+
+      expect(find.text('Правила доступа'), findsOneWidget);
+      expect(find.text('Вт – Вс'), findsOneWidget);
+    });
+
+    testWidgets('Back over the photo leaves the page', (tester) async {
+      var left = 0;
+      await pump(tester, view(onBack: () => left++));
+
+      await tester.tap(find.byType(KezinIconButton).first);
+      expect(left, 1);
+    });
+
+    testWidgets('a place with no hours and no rules says so', (tester) async {
       await pump(
         tester,
-        PlaceDetailView(place: details(), onChoose: () {}),
-        locale: 'ru',
+        view(
+          place: const PlaceDetails(
+            summary: PlaceSummary(
+              id: 'v-2',
+              name: 'Studio',
+              isNature: false,
+              addressText: 'Abay 12',
+            ),
+          ),
+        ),
       );
 
-      expect(find.text('Выбрать это место'), findsOneWidget);
+      expect(find.text('Hours not specified'), findsOneWidget);
+      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.text('How to get there'), findsNothing);
+    });
+
+    testWidgets('the photos show the kind and the position', (tester) async {
+      await pump(
+        tester,
+        view(
+          place: PlaceDetails(
+            summary: nature(),
+            photos: const [
+              PlacePhoto(url: '/media/1.jpg'),
+              PlacePhoto(url: '/media/2.jpg'),
+            ],
+          ),
+        ),
+      );
+      expect(find.text('Mountain'), findsOneWidget);
+      expect(find.text('1 of 2'), findsOneWidget);
+
+      await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(find.text('2 of 2'), findsOneWidget);
     });
   });
 }

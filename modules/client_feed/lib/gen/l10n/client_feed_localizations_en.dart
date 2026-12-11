@@ -378,14 +378,6 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get popularPlacesNoEvents => 'No events yet';
 
   @override
-  String get popularPlacesCreateHere => 'Create here';
-
-  @override
-  String popularPlacesCreateHereFor(String place) {
-    return 'Create an event at $place';
-  }
-
-  @override
   String get feedSaveFailedAdd => 'Could not save the event. Try again.';
 
   @override

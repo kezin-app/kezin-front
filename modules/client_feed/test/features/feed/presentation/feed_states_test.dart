@@ -379,10 +379,10 @@ void main() {
             expect(_cards(), findsNothing);
             // The search and the filter stay (A12).
             expect(find.byType(KezinSearchBar), findsOneWidget);
-            await tester.tap(find.text(l10n.popularPlacesCreateHere).first);
+            await tester.tap(find.text('Medeu rink'));
             await tester.pump();
             expect(shell.pushedPaths, [
-              ClientEventsPaths.createEvent(placeId: 'p1'),
+              ClientEventsPaths.placePageOf('p1'),
             ]);
           },
         );

@@ -489,6 +489,60 @@ class InviteUsersRouteArgs {
 }
 
 /// generated route for
+/// [PlacePageScreen]
+class PlacePageRoute extends PageRouteInfo<PlacePageRouteArgs> {
+  PlacePageRoute({
+    required String placeId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PlacePageRoute.name,
+         args: PlacePageRouteArgs(placeId: placeId, key: key),
+         rawPathParams: {'placeId': placeId},
+         initialChildren: children,
+       );
+
+  static const String name = 'PlacePageRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<PlacePageRouteArgs>(
+        orElse: () =>
+            PlacePageRouteArgs(placeId: pathParams.getString('placeId')),
+      );
+      return WrappedRoute(
+        child: PlacePageScreen(placeId: args.placeId, key: args.key),
+      );
+    },
+  );
+}
+
+class PlacePageRouteArgs {
+  const PlacePageRouteArgs({required this.placeId, this.key});
+
+  final String placeId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PlacePageRouteArgs{placeId: $placeId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PlacePageRouteArgs) return false;
+    return placeId == other.placeId && key == other.key;
+  }
+
+  @override
+  int get hashCode => placeId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [PrivateInviteScreen]
 class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
   PrivateInviteRoute({

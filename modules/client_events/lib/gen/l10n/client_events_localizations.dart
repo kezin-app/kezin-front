@@ -902,11 +902,59 @@ abstract class ClientEventsLocalizations {
   /// **'Choose this place'**
   String get eventPlaceChoose;
 
-  /// Heading of the description.
+  /// Heading of the access rules of a nature place (BRQ-04 S7.3).
   ///
   /// In en, this message translates to:
-  /// **'About the place'**
-  String get eventPlaceAbout;
+  /// **'Access rules'**
+  String get eventPlaceAccessRules;
+
+  /// Access rule: when the place is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get eventPlaceSeason;
+
+  /// Access rule: how one enters (fee, ticket office).
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get eventPlaceEntry;
+
+  /// Access rule: whether a park pass is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get eventPlacePass;
+
+  /// Value of the Pass row: a pass is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get eventPlacePassNeeded;
+
+  /// Value of the Pass row: no pass is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not required'**
+  String get eventPlacePassNotNeeded;
+
+  /// Action of a place page opened from the feed: starts an event at this place (BRQ-03 A12, AC13).
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event here'**
+  String get eventPlaceCreateHere;
+
+  /// Title when the page of a place failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The place did not load'**
+  String get eventPlacePageErrorTitle;
+
+  /// Description when the page of a place failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get eventPlacePageErrorDescription;
 
   /// Heading of the directions.
   ///

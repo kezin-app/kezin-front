@@ -7,24 +7,24 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The feed of a city with no upcoming events (BRQ-03 A12, AC13): the
-/// "Popular places" of the catalog, each with "No events yet" and "Create an
-/// event here", the "Near you" entry, and a "Be the first" block with
+/// "Popular places" of the catalog, each with "No events yet" and opening its
+/// page, the "Near you" entry, and a "Be the first" block with
 /// "Create an event". The header, the title, the search and the filters stay
-/// above. [onCreateEvent] and [onCreateEventHere] are null while the
-/// create-event route is not registered; with no places and no way to
+/// above. [onCreateEvent] is null while the create-event route is not
+/// registered; with no places and no way to
 /// create, the plain empty state with Retry shows instead. Needs a
 /// [PopularPlacesBloc] above it.
 class FeedEmptyCity extends StatelessWidget {
   const FeedEmptyCity({
     required this.onRetry,
     this.onCreateEvent,
-    this.onCreateEventHere,
+    this.onOpenPlace,
     super.key,
   });
 
   final VoidCallback onRetry;
   final VoidCallback? onCreateEvent;
-  final ValueChanged<String>? onCreateEventHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class FeedEmptyCity extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing24,
       children: [
-        FeedDiscovery(onCreateEventHere: onCreateEventHere),
+        FeedDiscovery(onOpenPlace: onOpenPlace),
         if (onCreateEvent != null)
           Padding(
             padding: const EdgeInsets.symmetric(

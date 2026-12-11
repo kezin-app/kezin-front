@@ -520,7 +520,31 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPlaceChoose => 'Выбрать это место';
 
   @override
-  String get eventPlaceAbout => 'О месте';
+  String get eventPlaceAccessRules => 'Правила доступа';
+
+  @override
+  String get eventPlaceSeason => 'Сезон';
+
+  @override
+  String get eventPlaceEntry => 'Вход';
+
+  @override
+  String get eventPlacePass => 'Пропуск';
+
+  @override
+  String get eventPlacePassNeeded => 'Нужен';
+
+  @override
+  String get eventPlacePassNotNeeded => 'Не нужен';
+
+  @override
+  String get eventPlaceCreateHere => 'Создать встречу здесь';
+
+  @override
+  String get eventPlacePageErrorTitle => 'Место не загрузилось';
+
+  @override
+  String get eventPlacePageErrorDescription => 'Попробуйте ещё раз чуть позже.';
 
   @override
   String get eventPlaceHowToGet => 'Как добраться';
