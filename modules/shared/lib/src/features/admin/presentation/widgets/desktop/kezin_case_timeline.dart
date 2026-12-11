@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,7 +58,8 @@ class KezinCaseTimelineEntry {
 
 /// `Product/Desktop/Moderation/CaseTimeline`: the steps of a case in the
 /// order the server sent them (BRQ-13 S1 step 3, R6). A list of entries with
-/// the status, the time and who made the step; there is no action to edit or
+/// the status, the time and who made the step, the times one under the
+/// other after the widest status; there is no action to edit or
 /// delete an entry (R6). The list is one semantics container named by
 /// [label]; each entry reads "status, time, actor".
 class KezinCaseTimeline extends StatelessWidget {
@@ -75,6 +78,33 @@ class KezinCaseTimeline extends StatelessWidget {
   /// Shown when [entries] is empty.
   final String? emptyLabel;
 
+  /// Width of the widest status label, so every time starts at the same x.
+  double _statusWidth(BuildContext context) {
+    final style = DefaultTextStyle.of(
+      context,
+    ).style.merge(context.kezinText.labelLarge);
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    var width = 0.0;
+    for (final entry in entries) {
+      painter
+        ..text = TextSpan(text: entry.statusLabel, style: style)
+        ..layout();
+      width = math.max(width, painter.width);
+    }
+    painter.dispose();
+    return math.min(
+      width.ceilToDouble() + 2 * KezinSpacing.spacing8,
+      _statusMaxWidth,
+    );
+  }
+
+  /// A longer status ellipsizes instead of pushing the times away.
+  static const double _statusMaxWidth = 280;
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
@@ -85,6 +115,7 @@ class KezinCaseTimeline extends StatelessWidget {
         style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       );
     }
+    final statusWidth = _statusWidth(context);
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -92,16 +123,20 @@ class KezinCaseTimeline extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing8,
-        children: [for (final entry in entries) _Entry(entry: entry)],
+        children: [
+          for (final entry in entries)
+            _Entry(entry: entry, statusWidth: statusWidth),
+        ],
       ),
     );
   }
 }
 
 class _Entry extends StatelessWidget {
-  const _Entry({required this.entry});
+  const _Entry({required this.entry, required this.statusWidth});
 
   final KezinCaseTimelineEntry entry;
+  final double statusWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -125,26 +160,39 @@ class _Entry extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: KezinSpacing.spacing12,
                 children: [
-                  KezinStatusLabel(label: entry.statusLabel),
+                  SizedBox(
+                    width: statusWidth,
+                    child: Align(
+                      alignment: AlignmentDirectional.topStart,
+                      heightFactor: 1,
+                      child: KezinStatusLabel(label: entry.statusLabel),
+                    ),
+                  ),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: KezinSpacing.spacing2,
-                      children: [
-                        Text(
-                          [entry.timeLabel, ?actor].join(' · '),
-                          style: text.bodyMedium?.copyWith(
-                            color: scheme.onSurface,
-                          ),
-                        ),
-                        for (final line in lines)
+                    // The first line sits on the line of the status text.
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: KezinSpacing.spacing8,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: KezinSpacing.spacing2,
+                        children: [
                           Text(
-                            line,
-                            style: text.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
+                            [entry.timeLabel, ?actor].join(' · '),
+                            style: text.bodyMedium?.copyWith(
+                              color: scheme.onSurface,
                             ),
                           ),
-                      ],
+                          for (final line in lines)
+                            Text(
+                              line,
+                              style: text.bodySmall?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

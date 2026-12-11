@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// First password of a staff account from its one-time setup link
 /// (BRQ-13 §4.3, R11; D-10). Opened without a session; a used, expired or
@@ -113,12 +114,14 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
         builder: (context, state) {
           if (state.linkInvalid) {
             return Scaffold(
-              body: KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
-                title: context.l10n.passwordSetupLinkInvalidTitle,
-                description: context.l10n.passwordSetupLinkInvalidDescription,
-                primaryActionLabel: context.l10n.passwordSetupGoToSignIn,
-                onPrimaryAction: _goToSignIn,
+              body: AdminAnswerPageFrame(
+                child: KezinAnswerPage(
+                  status: KezinAnswerPageStatus.error,
+                  title: context.l10n.passwordSetupLinkInvalidTitle,
+                  description: context.l10n.passwordSetupLinkInvalidDescription,
+                  primaryActionLabel: context.l10n.passwordSetupGoToSignIn,
+                  onPrimaryAction: _goToSignIn,
+                ),
               ),
             );
           }
@@ -147,7 +150,7 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
                             header: true,
                             child: Text(
                               context.l10n.passwordSetupTitle,
-                              style: context.kezinText.headlineMedium,
+                              style: context.kezinText.headlineSmall,
                             ),
                           ),
                           const SizedBox(height: KezinSpacing.spacing8),

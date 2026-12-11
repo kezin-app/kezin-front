@@ -14,6 +14,7 @@ class KezinCaseSection extends StatelessWidget {
     required this.title,
     required this.child,
     this.trailing,
+    this.divider = true,
     super.key,
   }) : assert(title != '', 'A section needs a title');
 
@@ -22,6 +23,10 @@ class KezinCaseSection extends StatelessWidget {
 
   /// An action or a hint at the end of the heading row.
   final Widget? trailing;
+
+  /// The line above the section; false for the first one under a header or
+  /// tabs, which have their own.
+  final bool divider;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,7 @@ class KezinCaseSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing12,
         children: [
-          const KezinDivider(),
+          if (divider) const KezinDivider(),
           Row(
             spacing: KezinSpacing.spacing12,
             children: [

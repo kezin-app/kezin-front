@@ -40,11 +40,16 @@ class KezinCaseFacts extends StatelessWidget {
   const KezinCaseFacts({
     required this.facts,
     this.minColumnWidth = 240,
+    this.emphasized = false,
     super.key,
   });
 
   final List<KezinCaseFact> facts;
   final double minColumnWidth;
+
+  /// The values are the main figures of the page (totals): `headline/small`
+  /// under a `body/medium` label.
+  final bool emphasized;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -62,7 +67,7 @@ class KezinCaseFacts extends StatelessWidget {
           for (final fact in facts)
             SizedBox(
               width: width,
-              child: _Fact(fact: fact),
+              child: _Fact(fact: fact, emphasized: emphasized),
             ),
         ],
       );
@@ -71,9 +76,10 @@ class KezinCaseFacts extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({required this.fact});
+  const _Fact({required this.fact, required this.emphasized});
 
   final KezinCaseFact fact;
+  final bool emphasized;
 
   @override
   Widget build(BuildContext context) {
@@ -89,13 +95,16 @@ class _Fact extends StatelessWidget {
           children: [
             Text(
               fact.label,
-              style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+              style: (emphasized ? text.bodyMedium : text.labelSmall)?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
             ),
             Text(
               fact.value,
-              style: text.bodyMedium?.copyWith(
-                color: fact.isAlert ? scheme.error : scheme.onSurface,
-              ),
+              style: (emphasized ? text.headlineSmall : text.bodyMedium)
+                  ?.copyWith(
+                    color: fact.isAlert ? scheme.error : scheme.onSurface,
+                  ),
             ),
           ],
         ),

@@ -23,12 +23,17 @@ class KezinTableTitleLayout
     this.title,
     this.description,
     this.actions,
+    this.titleSpacing = 0,
     super.key,
   });
 
   final Widget? title;
   final Widget? description;
   final Widget? actions;
+
+  /// The gaps between the parts of a [title] that is a `Wrap`, which its
+  /// intrinsic width leaves out.
+  final double titleSpacing;
 
   @override
   Iterable<KezinTableTitleSlot> get slots => KezinTableTitleSlot.values;
@@ -42,21 +47,23 @@ class KezinTableTitleLayout
 
   @override
   RenderKezinTableTitleLayout createRenderObject(BuildContext context) =>
-      RenderKezinTableTitleLayout(Directionality.of(context));
+      RenderKezinTableTitleLayout(Directionality.of(context), titleSpacing);
 
   @override
   void updateRenderObject(
     BuildContext context,
     RenderKezinTableTitleLayout renderObject,
   ) {
-    renderObject.textDirection = Directionality.of(context);
+    renderObject
+      ..textDirection = Directionality.of(context)
+      ..titleSpacing = titleSpacing;
   }
 }
 
 /// The render box of [KezinTableTitleLayout].
 class RenderKezinTableTitleLayout extends RenderBox
     with SlottedContainerRenderObjectMixin<KezinTableTitleSlot, RenderBox> {
-  RenderKezinTableTitleLayout(this._textDirection);
+  RenderKezinTableTitleLayout(this._textDirection, this._titleSpacing);
 
   static const double _gap = KezinSpacing.spacing12;
   static const double _headingGap = KezinSpacing.spacing4;
@@ -66,6 +73,14 @@ class RenderKezinTableTitleLayout extends RenderBox
   set textDirection(TextDirection value) {
     if (_textDirection == value) return;
     _textDirection = value;
+    markNeedsLayout();
+  }
+
+  double get titleSpacing => _titleSpacing;
+  double _titleSpacing;
+  set titleSpacing(double value) {
+    if (_titleSpacing == value) return;
+    _titleSpacing = value;
     markNeedsLayout();
   }
 
@@ -90,7 +105,7 @@ class RenderKezinTableTitleLayout extends RenderBox
   @override
   double computeMaxIntrinsicWidth(double height) {
     final heading = math.max(
-      _title?.getMaxIntrinsicWidth(double.infinity) ?? 0,
+      (_title?.getMaxIntrinsicWidth(double.infinity) ?? 0) + _titleSpacing,
       _description?.getMaxIntrinsicWidth(double.infinity) ?? 0,
     );
     final actions = _actions?.getMaxIntrinsicWidth(double.infinity) ?? 0;
@@ -139,7 +154,10 @@ class RenderKezinTableTitleLayout extends RenderBox
     // is left, unless not even the widest action fits there.
     final titleWidth = title == null
         ? 0.0
-        : math.min(title.getMaxIntrinsicWidth(double.infinity), width);
+        : math.min(
+            title.getMaxIntrinsicWidth(double.infinity) + _titleSpacing,
+            width,
+          );
     final besideWidth = _hasHeading ? width - _gap - titleWidth : width;
     final widestAction = actions?.getMinIntrinsicWidth(double.infinity) ?? 0;
     final beside = actions == null || besideWidth >= widestAction;

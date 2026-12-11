@@ -73,9 +73,12 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        context.l10n.authTitle,
-                        style: context.kezinText.headlineMedium,
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          context.l10n.authTitle,
+                          style: context.kezinText.headlineSmall,
+                        ),
                       ),
                       const SizedBox(height: KezinSpacing.spacing24),
                       if (state.sessionEndReason case final reason?)

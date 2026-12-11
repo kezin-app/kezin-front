@@ -7,6 +7,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The root of the admin content. It starts the session check when it is
 /// first built; the desktop gate builds it only once the window has been
@@ -79,30 +80,39 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
 
   @override
   Widget build(BuildContext context) =>
-      BlocBuilder<StaffSessionBloc, StaffSessionState>(
-        builder: (context, state) => Stack(
-          children: [
-            Positioned.fill(
-              child: AutoRouter.declarative(
-                routes: (_) => _routes(state),
+      // Everything of the admin, sign-in included, and the overlays it opens.
+      KezinDesktopTheme(
+        child: BlocBuilder<StaffSessionBloc, StaffSessionState>(
+          builder: (context, state) => Stack(
+            children: [
+              Positioned.fill(
+                child: AutoRouter.declarative(
+                  routes: (_) => _routes(state),
+                ),
               ),
-            ),
-            if (state.staff == null)
-              if (state.status case ErrorStateStatus(:final failure))
-                Positioned.fill(
-                  child: KezinAnswerPage(
-                    status: failure is NoConnectionFailure
-                        ? KezinAnswerPageStatus.offline
-                        : KezinAnswerPageStatus.error,
-                    title: context.l10n.sessionLoadFailureTitle,
-                    description: failure.messageTextOrDefault(context),
-                    primaryActionLabel: context.l10n.retry,
-                    onPrimaryAction: () => context.read<StaffSessionBloc>().add(
-                      const StaffSessionEvent.checkRequested(),
+              if (state.staff == null)
+                if (state.status case ErrorStateStatus(:final failure))
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: context.kezinColors.surface,
+                      child: AdminAnswerPageFrame(
+                        child: KezinAnswerPage(
+                          status: failure is NoConnectionFailure
+                              ? KezinAnswerPageStatus.offline
+                              : KezinAnswerPageStatus.error,
+                          title: context.l10n.sessionLoadFailureTitle,
+                          description: failure.messageTextOrDefault(context),
+                          primaryActionLabel: context.l10n.retry,
+                          onPrimaryAction: () =>
+                              context.read<StaffSessionBloc>().add(
+                                const StaffSessionEvent.checkRequested(),
+                              ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-          ],
+            ],
+          ),
         ),
       );
 }

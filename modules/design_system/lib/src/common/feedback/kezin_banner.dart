@@ -6,6 +6,7 @@ import 'package:design_system/src/foundation/extensions/build_context_kezin_x.da
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -54,7 +55,8 @@ enum KezinBannerLayout {
 /// and never goes away by itself. Results of an action are snackbars,
 /// decisions are dialogs.
 ///
-/// A `Brand` 8 % tint behind a 20 dp tone icon, the [title] (`body/medium`
+/// A `Brand` 8 % tint (under [KezinDesktopTheme] the colour of the tone)
+/// behind a 20 dp tone icon, the [title] (`body/medium`
 /// `On Surface`), the optional [message] (`body/medium` `On Surface
 /// Variant`) and up to two text actions (`Shared/Button/Text` Small); texts
 /// wrap and are never cut. Without a message (`Content=Title`) it is one
@@ -268,6 +270,9 @@ class KezinBanner extends StatelessWidget {
     }
 
     final inline = layout == KezinBannerLayout.inline;
+    final tint = KezinDesktopTheme.of(context)
+        ? iconColor
+        : context.kezinBrand.brand;
     return KezinFiniteWidth(
       fallback: KezinSize.bannerDefaultWidth,
       child: Semantics(
@@ -283,9 +288,7 @@ class KezinBanner extends StatelessWidget {
                 ? KezinShape.radiusLarge
                 : KezinShape.radiusNone,
             child: ColoredBox(
-              color: context.kezinBrand.brand.withValues(
-                alpha: KezinState.tint,
-              ),
+              color: tint.withValues(alpha: KezinState.tint),
               child: content,
             ),
           ),

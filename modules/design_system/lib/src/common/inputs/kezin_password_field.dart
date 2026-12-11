@@ -12,6 +12,7 @@ import 'package:design_system/src/common/inputs/kezin_text_field.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +22,10 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The toggle is named "Show password" / "Hide password" and reports its
 /// toggled state; read-only hides it, disabled disables it. Autocorrect and
-/// suggestions are off. [errorText] replaces the helper and keeps the value;
-/// [successText] (for example, passwords match) shows a check.
+/// suggestions are off. The control is 56 high around the toggle, 48 like
+/// the other fields under [KezinDesktopTheme]. [errorText] replaces the helper
+/// and keeps the value; [successText] (for example, passwords match) shows a
+/// check.
 class KezinPasswordField extends StatefulWidget {
   const KezinPasswordField({
     required this.label,
@@ -133,9 +136,11 @@ class _KezinPasswordFieldState extends State<KezinPasswordField>
           error: error != null,
           focusNode: focusNode,
           minHeight: KezinSize.textFieldMedium,
-          padding: const EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: KezinSpacing.spacing16,
-            vertical: KezinSpacing.spacing4,
+            vertical: KezinDesktopTheme.of(context)
+                ? KezinSpacing.spacing0
+                : KezinSpacing.spacing4,
           ),
           child: Row(
             spacing: kezinFieldControlGap,

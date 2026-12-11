@@ -108,29 +108,20 @@ void main() {
       return calls;
     }
 
-    testWidgets('layout: Surface Corner/Medium, padding 12 · 16, range', (
+    testWidgets('layout: on Surface, no inset, range, 40 high controls', (
       tester,
     ) async {
       await pumpAt(tester, 0);
       expect(tester.takeException(), isNull);
-      final box = tester.widget<Container>(
-        find
-            .descendant(
-              of: find.byType(KezinDesktopPagination),
-              matching: find.byType(Container),
-            )
-            .first,
-      );
-      expect(
-        box.padding,
-        const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      );
-      final decoration = box.decoration as BoxDecoration?;
-      expect(decoration?.borderRadius, KezinShape.radiusMedium);
+      final pagination = tester.getRect(find.byType(KezinDesktopPagination));
+      final next = tester.getRect(find.byType(KezinIconButton).last);
+      expect(pagination.height, KezinSize.buttonSmall);
+      // The last arrow ends where the table above ends.
+      expect(next.right, pagination.right);
       expect(find.text('1–4 of 48'), findsOneWidget);
       expect(
         tester.getSize(find.byType(KezinPageNumber).first),
-        const Size(48, 48),
+        const Size(40, 40),
       );
     });
 
@@ -147,7 +138,7 @@ void main() {
       expect(_arrow(tester, KezinIcons.arrowForward).onPressed, isNull);
     });
 
-    testWidgets('taps: page number, arrows; selected page is Primary', (
+    testWidgets('taps: page number, arrows; selected page is tonal', (
       tester,
     ) async {
       final calls = await pumpAt(tester, 5);
@@ -171,7 +162,7 @@ void main() {
       );
       expect(
         (selected.decoration as BoxDecoration?)?.color,
-        tester.element(find.text('6')).kezinColors.primary,
+        tester.element(find.text('6')).kezinColors.surfaceContainerHighest,
       );
     });
 

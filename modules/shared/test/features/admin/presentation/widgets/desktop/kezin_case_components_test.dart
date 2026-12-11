@@ -79,7 +79,70 @@ void main() {
     });
   });
 
+  testWidgets('KezinCaseFacts emphasized: the value is the main figure', (
+    tester,
+  ) async {
+    await pumpProduct(
+      tester,
+      const KezinCaseFacts(
+        emphasized: true,
+        facts: [KezinCaseFact(label: 'Joins', value: '14,950')],
+      ),
+    );
+    final text = KezinTheme.light().textTheme;
+    expect(
+      tester.widget<Text>(find.text('14,950')).style?.fontSize,
+      text.headlineSmall?.fontSize,
+    );
+    expect(
+      tester.widget<Text>(find.text('Joins')).style?.fontSize,
+      text.bodyMedium?.fontSize,
+    );
+  });
+
+  testWidgets('KezinCaseSection: the divider can be left out', (tester) async {
+    await pumpProduct(
+      tester,
+      const KezinCaseSection(title: 'A', divider: false, child: Text('b')),
+    );
+    expect(find.byType(KezinDivider), findsNothing);
+    await pumpProduct(
+      tester,
+      const KezinCaseSection(title: 'A', child: Text('b')),
+    );
+    expect(find.byType(KezinDivider), findsOneWidget);
+  });
+
   group('KezinCaseTimeline', () {
+    testWidgets('every time starts at the same x, on the status line', (
+      tester,
+    ) async {
+      await pumpProduct(
+        tester,
+        const KezinCaseTimeline(
+          label: 'Timeline',
+          entries: [
+            KezinCaseTimelineEntry(statusLabel: 'New', timeLabel: '10:00'),
+            KezinCaseTimelineEntry(
+              statusLabel: 'Awaiting review',
+              timeLabel: '11:00',
+            ),
+          ],
+        ),
+      );
+      final first = tester.getRect(find.text('10:00'));
+      final second = tester.getRect(find.text('11:00'));
+      expect(first.left, second.left);
+      expect(
+        second.left,
+        greaterThan(tester.getRect(find.text('Awaiting review')).right),
+      );
+      expect(
+        first.center.dy,
+        closeTo(tester.getCenter(find.text('New')).dy, 1),
+      );
+    });
+
     testWidgets('lists the entries in order without any edit control', (
       tester,
     ) async {

@@ -59,6 +59,7 @@ class KezinTableStatus extends StatelessWidget {
               KezinButton(
                 label: actionLabel,
                 type: KezinButtonType.secondary,
+                expand: false,
                 onPressed: message.onAction,
               ),
           ],

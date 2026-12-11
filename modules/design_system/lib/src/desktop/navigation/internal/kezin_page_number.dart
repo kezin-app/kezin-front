@@ -6,11 +6,12 @@ import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// `.Desktop/Internal/PageNumber`: a 48 × 48 Corner/Medium page button,
+/// `.Desktop/Internal/PageNumber`: a 40 × 40 Corner/Medium page button,
 /// `label/large`. Unselected `Surface` / `On Surface`, Hovered `Surface
 /// Container High`, Pressed `Surface Container Highest`; Selected
-/// `Primary` / `On Primary`; Focused a 2 dp `Primary` ring; Disabled
-/// 38 %. Named "Page N" and marked selected for screen readers.
+/// `Surface Container Highest` in the emphasized style (a filled block
+/// would compete with the page's main action); Focused a 2 dp `Primary`
+/// ring; Disabled 38 %. Named "Page N" and marked selected for screen readers.
 class KezinPageNumber extends StatelessWidget {
   const KezinPageNumber({
     required this.page,
@@ -44,7 +45,7 @@ class KezinPageNumber extends StatelessWidget {
           onTap: selected ? null : onTap,
           builder: (context, states) {
             final fill = selected
-                ? scheme.primary
+                ? scheme.surfaceContainerHighest
                 : states.contains(WidgetState.pressed)
                 ? scheme.surfaceContainerHighest
                 : states.contains(WidgetState.hovered)
@@ -52,8 +53,8 @@ class KezinPageNumber extends StatelessWidget {
                 : scheme.surface;
             final box = Container(
               constraints: const BoxConstraints(
-                minWidth: KezinSize.touchTargetMobile,
-                minHeight: KezinSize.touchTargetMobile,
+                minWidth: KezinSize.buttonSmall,
+                minHeight: KezinSize.buttonSmall,
               ),
               alignment: Alignment.center,
               decoration: BoxDecoration(
@@ -69,9 +70,11 @@ class KezinPageNumber extends StatelessWidget {
               child: Text(
                 '$page',
                 maxLines: 1,
-                style: context.kezinText.labelLarge?.copyWith(
-                  color: selected ? scheme.onPrimary : scheme.onSurface,
-                ),
+                style:
+                    (selected
+                            ? context.kezinTextEmphasized.labelLarge
+                            : context.kezinText.labelLarge)
+                        ?.copyWith(color: scheme.onSurface),
               ),
             );
             return enabled

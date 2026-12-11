@@ -128,6 +128,8 @@ abstract final class DesktopShellFolder {
 
   static const String addLabel = 'Добавить';
 
+  static const String draftLabel = 'Черновик';
+
   static const String backLabel = 'Очередь модерации';
 
   static const String screensLabel = 'Экраны метрик';
@@ -280,6 +282,9 @@ abstract final class DesktopShellFolder {
                 description: pageDescription,
                 note: child ? null : pageNote,
                 recordCount: child ? 3 : null,
+                labels: [
+                  if (child) const KezinStatusLabel(label: draftLabel),
+                ],
                 onBack: child ? () {} : null,
                 backLabel: child ? backLabel : null,
                 navigation: child ? null : _screens(value, onChanged),

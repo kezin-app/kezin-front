@@ -53,6 +53,7 @@ class KezinTableHeaderCell extends StatelessWidget {
         Flexible(
           child: Text(
             label,
+            textAlign: alignment.textAlign,
             style: context.kezinText.labelLarge?.copyWith(
               color: scheme.onSurface,
             ),

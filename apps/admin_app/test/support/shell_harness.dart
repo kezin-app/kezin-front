@@ -140,7 +140,10 @@ class ShellHarness {
     addTearDown(tester.view.reset);
     router = AdminAppRouter();
     addTearDown(router.dispose);
-    pathOpener = AdminPathOpener(router.openInShell);
+    pathOpener = AdminPathOpener(
+      router.openInShell,
+      switchTo: router.switchInShell,
+    );
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [

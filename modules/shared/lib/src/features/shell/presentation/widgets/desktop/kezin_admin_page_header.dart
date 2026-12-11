@@ -9,8 +9,8 @@ import 'package:shared/src/features/shell/presentation/widgets/desktop/kezin_sec
 /// From top to bottom, all from the page's left edge:
 /// - with [onBack] (a page opened from another one) the back action: a
 ///   chevron and [backLabel], above the title;
-/// - the [title] (a heading) with the [recordCount], the [description] and
-///   a [note] (for example when figures were recalculated);
+/// - the [title] (a heading) with the [recordCount], the status [labels], the
+///   [description] and a [note] (for example when figures were recalculated);
 /// - on the right of them the [actions], all of the Medium size and
 ///   hugging their labels: Refresh as a text button, then outlined ones,
 ///   then at most one filled button, last;
@@ -28,6 +28,7 @@ class KezinAdminPageHeader extends StatelessWidget {
     this.note,
     this.recordCount,
     this.recordCountLabel,
+    this.labels = const [],
     this.actions = const [],
     this.onBack,
     this.backLabel,
@@ -48,6 +49,10 @@ class KezinAdminPageHeader extends StatelessWidget {
 
   /// What the record count means to a screen reader; null reads the number.
   final String? recordCountLabel;
+
+  /// `KezinStatusLabel`s of the object the page shows ("Draft",
+  /// "Suspended"), after the title; they wrap under a long one.
+  final List<Widget> labels;
 
   final List<Widget> actions;
 
@@ -104,6 +109,7 @@ class KezinAdminPageHeader extends StatelessWidget {
           description: description,
           recordCount: recordCount,
           recordCountLabel: recordCountLabel,
+          labels: labels,
           actions: actions,
         ),
         if (note != null)

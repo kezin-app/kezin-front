@@ -44,6 +44,7 @@ class KezinTableHeader extends StatelessWidget {
     this.description,
     this.recordCount,
     this.recordCountLabel,
+    this.labels = const [],
     this.actions = const [],
     this.notice,
     this.search,
@@ -70,6 +71,10 @@ class KezinTableHeader extends StatelessWidget {
   /// What the record count means to a screen reader, for example
   /// «48 участников»; null reads the number.
   final String? recordCountLabel;
+
+  /// `KezinStatusLabel`s of the titled object ("Draft", "Suspended") after
+  /// the title and the count; they wrap under a long title.
+  final List<Widget> labels;
 
   /// Figma Reset, Export and Primary action buttons.
   final List<Widget> actions;
@@ -111,6 +116,7 @@ class KezinTableHeader extends StatelessWidget {
         title != null ||
         description != null ||
         (recordCount ?? 0) > 0 ||
+        labels.isNotEmpty ||
         actions.isNotEmpty;
     final hasFilters =
         search != null ||
@@ -131,6 +137,7 @@ class KezinTableHeader extends StatelessWidget {
               description: description,
               recordCount: recordCount,
               recordCountLabel: recordCountLabel,
+              labels: labels,
               actions: actions,
               level: level,
             ),
@@ -156,6 +163,7 @@ class _TitleRow extends StatelessWidget {
     required this.description,
     required this.recordCount,
     required this.recordCountLabel,
+    required this.labels,
     required this.actions,
     required this.level,
   });
@@ -165,6 +173,7 @@ class _TitleRow extends StatelessWidget {
   final String? description;
   final int? recordCount;
   final String? recordCountLabel;
+  final List<Widget> labels;
   final List<Widget> actions;
 
   @override
@@ -176,31 +185,43 @@ class _TitleRow extends StatelessWidget {
     final recordCount = this.recordCount ?? 0;
     final page = level == KezinTableHeaderLevel.page;
 
+    final titleText = title == null
+        ? null
+        : Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: (page ? text.headlineSmall : text.titleLarge)?.copyWith(
+                color: scheme.onSurface,
+              ),
+            ),
+          );
+    final badge = recordCount > 0
+        ? KezinBadge.count(
+            recordCount,
+            tone: KezinBadgeTone.neutral,
+            semanticLabel: recordCountLabel,
+          )
+        : null;
+    final parts = [?titleText, ?badge, ...labels];
     return KezinTableTitleLayout(
-      title: title == null && recordCount == 0
+      titleSpacing: labels.isEmpty
+          ? 0
+          : KezinSpacing.spacing12 * (parts.length - 1),
+      title: parts.isEmpty
           ? null
+          : labels.isNotEmpty
+          ? Wrap(
+              spacing: KezinSpacing.spacing12,
+              runSpacing: KezinSpacing.spacing4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: parts,
+            )
           : Row(
               spacing: KezinSpacing.spacing12,
               children: [
-                if (title != null)
-                  Flexible(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        style: (page ? text.headlineSmall : text.titleLarge)
-                            ?.copyWith(
-                              color: scheme.onSurface,
-                            ),
-                      ),
-                    ),
-                  ),
-                if (recordCount > 0)
-                  KezinBadge.count(
-                    recordCount,
-                    tone: KezinBadgeTone.neutral,
-                    semanticLabel: recordCountLabel,
-                  ),
+                if (titleText != null) Flexible(child: titleText),
+                ?badge,
               ],
             ),
       description: description == null

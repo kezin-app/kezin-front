@@ -1,6 +1,7 @@
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -32,7 +33,9 @@ enum KezinStatusTone {
 /// Hugs its content (at least 32 high, padding 8, gap 8, Corner/Small);
 /// in a bounded width the label ellipsizes on one line. Screen readers
 /// read the label as text. [icon] null is `Show Icon=false`; the colour
-/// of the tone never carries the meaning alone, the label does.
+/// of the tone never carries the meaning alone, the label does. Under
+/// [KezinDesktopTheme] (the Web Admin, Figma `Emphasis=Quiet`) no tone has
+/// a stroke.
 class KezinStatusLabel extends StatelessWidget {
   const KezinStatusLabel({
     required this.label,
@@ -91,6 +94,7 @@ class KezinStatusLabel extends StatelessWidget {
       ),
     };
     final icon = this.icon;
+    final outlined = stroke != null && !KezinDesktopTheme.of(context);
 
     return ConstrainedBox(
       constraints: const BoxConstraints(
@@ -100,35 +104,29 @@ class KezinStatusLabel extends StatelessWidget {
         decoration: ShapeDecoration(
           color: background,
           shape: KezinShape.shapeSmall.copyWith(
-            side: stroke == null ? BorderSide.none : BorderSide(color: stroke),
+            side: outlined ? BorderSide(color: stroke) : BorderSide.none,
           ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(KezinSpacing.spacing8),
-          // The label flexes (and ellipsizes) only in a bounded width; in an
-          // unbounded one it takes its natural width.
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final text = Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.kezinText.labelLarge?.copyWith(color: content),
-              );
-              return Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    KezinIcon(icon, size: KezinSize.iconSmall, color: glyph),
-                    const SizedBox(width: KezinSpacing.spacing8),
-                  ],
-                  if (constraints.hasBoundedWidth)
-                    Flexible(child: text)
-                  else
-                    text,
-                ],
-              );
-            },
+          // Loose: the label ellipsizes in a bounded width and takes its
+          // natural one in an unbounded row.
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                KezinIcon(icon, size: KezinSize.iconSmall, color: glyph),
+                const SizedBox(width: KezinSpacing.spacing8),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.kezinText.labelLarge?.copyWith(color: content),
+                ),
+              ),
+            ],
           ),
         ),
       ),

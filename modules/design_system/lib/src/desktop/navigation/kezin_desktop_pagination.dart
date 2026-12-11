@@ -10,7 +10,6 @@ import 'package:design_system/src/desktop/navigation/internal/kezin_page_window.
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
-import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
@@ -22,17 +21,17 @@ import 'package:material_ui/material_ui.dart';
 /// `KezinPagination`.
 ///
 /// Fills its parent's width (the table width where it is unbounded):
-/// padding 12 · 16, Corner/Medium on `Surface`; one row (gap 8, centred)
-/// of the rows-per-page control (with [pageSizeLabel], [pageSize],
-/// [pageSizes] and [onPageSizeChanged]), free space, the [rangeLabel]
-/// (`body/medium` `On Surface Variant`, for example «1–4 из 48»), a Text
-/// `Arrow Back` icon button, the page numbers (gap 4; the first two, the
-/// last two and the current page, "…" in the gaps) and a Text `Arrow
-/// Forward` icon button; arrows mirror in RTL. Figma `Position`: Previous
-/// is disabled on the first page, Next on the last. Figma `Async=Loading`
-/// ([loading]): every control disabled and an indeterminate linear
-/// progress 4 high under the row. Figma `Availability=Disabled` ([enabled]
-/// false): every control disabled, texts at 38 %.
+/// on `Surface`, no inset, so its ends line up with the table; one row
+/// (gap 8, centred) of the rows-per-page control (with [pageSizeLabel],
+/// [pageSize], [pageSizes] and [onPageSizeChanged]), free space, the
+/// [rangeLabel] (`body/medium` `On Surface Variant`, for example «1–4 из 48»),
+/// a Text `Arrow Back` icon button, the page numbers (gap 4; the first two, the
+/// last two and the current page, "…" in the gaps) and a Text `Arrow Forward`
+/// icon button; arrows mirror in RTL. Figma `Position`: Previous is disabled on
+/// the first page, Next on the last. Figma `Async=Loading` ([loading]): every
+/// control disabled and an indeterminate linear progress 4 high under the row.
+/// Figma `Availability=Disabled` ([enabled] false): every control disabled,
+/// texts at 38 %.
 ///
 /// Below 600 dp of its own width the rows-per-page control sits above the
 /// navigation and the page numbers are hidden; the range (or, without
@@ -190,6 +189,7 @@ class _KezinDesktopPaginationState extends State<KezinDesktopPagination> {
         icon: KezinIcons.arrowBack,
         semanticLabel: l10n.paginationPrevious,
         type: KezinButtonType.text,
+        size: KezinButtonSize.small,
         onPressed: active && index > 0 ? () => _go(index - 1) : null,
       ),
     );
@@ -199,6 +199,7 @@ class _KezinDesktopPaginationState extends State<KezinDesktopPagination> {
         icon: KezinIcons.arrowForward,
         semanticLabel: l10n.paginationNext,
         type: KezinButtonType.text,
+        size: KezinButtonSize.small,
         onPressed: active && index < count - 1 ? () => _go(index + 1) : null,
       ),
     );
@@ -208,15 +209,8 @@ class _KezinDesktopPaginationState extends State<KezinDesktopPagination> {
       child: Focus(
         focusNode: _self,
         onKeyEvent: (node, event) => _onKey(event),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
-            vertical: KezinSpacing.spacing12,
-          ),
-          decoration: BoxDecoration(
-            color: scheme.surface,
-            borderRadius: KezinShape.radiusMedium,
-          ),
+        child: ColoredBox(
+          color: scheme.surface,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final stacked =
