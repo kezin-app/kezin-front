@@ -14,7 +14,6 @@ import 'package:client_app/src/common/presentation/navigation/onboarding_launche
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/report_outbox.dart';
 import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/save_pending_intent_writer.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -121,26 +120,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
 
-  /// Reports made without a network, sent when it is back (Story 111.1).
-  late final ReportOutbox _reportOutbox = ReportOutbox(
-    isSignedIn: () => _userBloc.state.user != null,
-    flush: () async =>
-        (await sl<FlushPendingReportsUseCase>()(const NoParams())).fold(
-          (_) => const [],
-          (receipts) => [for (final r in receipts) r.caseNumber],
-        ),
-    onSent: (numbers) {
-      final context = _appRouter.navigatorKey.currentContext;
-      if (context == null || !context.mounted) return;
-      for (final number in numbers) {
-        KezinSnackbar.show(
-          context,
-          message: ClientSafetyLocalizations.of(context)
-              .reportQueuedSentSnackbar(number),
-        );
-      }
-    },
-  );
   late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
     resolveUseCase: sl<ResolvePendingIntentUseCase>(),
     clearUseCase: sl<ClearPendingIntentUseCase>(),
@@ -218,7 +197,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     registerPendingActions(_pendingActions, _openPath);
-    _reportOutbox.start();
     // The publication of an event runs the checks before a first
     // publication through the same gate as the join (Story 105.4).
     if (!sl.isRegistered<BeforeFirstJoinGate>()) {
@@ -276,7 +254,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _reportOutbox.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();
     _pendingTabSelection.dispose();
@@ -350,7 +327,12 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                                 onOpen: _incomingLinks.open,
                                 child: PendingScanSync(
                                   userId: userState.user?.id,
-                                  child: child ?? const SizedBox.shrink(),
+                                  // Sends the reports queued offline (Story
+                                  // 111.1); its snackbar shows above pages.
+                                  child: PendingReportsSync(
+                                    signedIn: userState.user != null,
+                                    child: child ?? const SizedBox.shrink(),
+                                  ),
                                 ),
                               ),
                             ),
