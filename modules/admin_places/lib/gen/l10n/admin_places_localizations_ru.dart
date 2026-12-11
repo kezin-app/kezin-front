@@ -62,6 +62,11 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placesColumnActions => 'Действия';
 
   @override
+  String placesActionsSemantics(String name) {
+    return 'Действия: $name';
+  }
+
+  @override
   String get placeKindNature => 'Природа';
 
   @override

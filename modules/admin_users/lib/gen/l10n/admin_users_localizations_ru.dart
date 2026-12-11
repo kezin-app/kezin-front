@@ -21,7 +21,7 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersRefresh => 'Обновить';
 
   @override
-  String get usersSearchHint => 'Телефон, имя, ID пользователя или ID события';
+  String get usersSearchHint => 'Телефон, имя, ID пользователя или ID встречи';
 
   @override
   String get usersSearch => 'Найти';
@@ -46,7 +46,7 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersSearchByUserId => 'ID пользователя';
 
   @override
-  String get usersSearchByEventId => 'ID события';
+  String get usersSearchByEventId => 'ID встречи';
 
   @override
   String get usersFilters => 'Фильтры';
@@ -334,13 +334,13 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get profileSectionStats => 'Репутация и надёжность';
 
   @override
-  String get profileStatCreated => 'Создано событий';
+  String get profileStatCreated => 'Создано встреч';
 
   @override
-  String get profileStatHeld => 'Проведено событий';
+  String get profileStatHeld => 'Проведено встреч';
 
   @override
-  String get profileStatAttended => 'Посещено событий';
+  String get profileStatAttended => 'Посещено встреч';
 
   @override
   String get profileStatCancellations => 'Отмены за 90 дней';
@@ -374,10 +374,10 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get profileTabHistory => 'История модерации';
 
   @override
-  String get profileTabOrganized => 'Организованные события';
+  String get profileTabOrganized => 'Организованные встречи';
 
   @override
-  String get profileTabJoined => 'Посещаемые события';
+  String get profileTabJoined => 'Посещаемые встречи';
 
   @override
   String get profileTabsLabel => 'Списки профиля';
@@ -514,16 +514,16 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get profileValueHideProfilePhoto => 'Фото профиля скрыто';
 
   @override
-  String get profileValueUnpublishEvent => 'Событие снято с публикации';
+  String get profileValueUnpublishEvent => 'Встреча снята с публикации';
 
   @override
-  String get profileValueCancelEvent => 'Событие отменено';
+  String get profileValueCancelEvent => 'Встреча отменена';
 
   @override
-  String get profileValueApproveEvent => 'Событие одобрено';
+  String get profileValueApproveEvent => 'Встреча одобрена';
 
   @override
-  String get profileValueDeclineEvent => 'Событие отклонено';
+  String get profileValueDeclineEvent => 'Встреча отклонена';
 
   @override
   String get profileValueLiftAutomatedDecision =>

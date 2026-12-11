@@ -89,8 +89,12 @@ void main() {
     );
   });
 
-  Future<void> pump(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(2200, 1200);
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = const Size(2200, 1200),
+    Locale locale = const Locale('en'),
+  }) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final words = StopWordsBloc(list, now: () => fixtureNow)
@@ -105,7 +109,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: KezinTheme.light(),
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           AdminModerationLocalizations.delegate,
@@ -143,6 +147,48 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, label).first);
     await _settle(tester);
   }
+
+  for (final locale in AdminModerationLocalizations.supportedLocales) {
+    testWidgets('the table fits 1280 with a row menu in $locale', (
+      tester,
+    ) async {
+      final l10n = lookupAdminModerationLocalizations(locale);
+      // The content area of the 1280 page with the sidebar open.
+      await pump(tester, size: const Size(952, 900), locale: locale);
+
+      final scrollables = find.descendant(
+        of: find.byWidgetPredicate((widget) => widget is KezinTable),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Scrollable &&
+              widget.axisDirection == AxisDirection.right,
+        ),
+      );
+      for (final state in tester.stateList<ScrollableState>(scrollables)) {
+        expect(state.position.maxScrollExtent, 0);
+      }
+      await tester.tap(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is KezinIconButton &&
+              widget.semanticLabel ==
+                  l10n.stopWordActionsSemantics('знакомства'),
+        ),
+      );
+      await _settle(tester);
+      expect(find.text(l10n.stopWordEdit), findsOneWidget);
+      await tester.tap(find.text(l10n.stopWordRemove));
+      await _settle(tester);
+
+      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    });
+  }
+
+  testWidgets('a wide table keeps the two row buttons', (tester) async {
+    await pump(tester, size: const Size(1112, 900));
+
+    expect(find.byType(KezinTableRowMenu), findsNothing);
+  });
 
   testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
     await pump(tester);

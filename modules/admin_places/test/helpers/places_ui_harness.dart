@@ -96,6 +96,7 @@ Future<AdminFakeEnvironment> startPlacesEnvironment(
 Future<AdminTestRouter> pumpPlaceList(
   WidgetTester tester, {
   Locale locale = const Locale('en'),
+  Size size = adminWideContentSize,
   bool settle = true,
 }) async {
   final router = await pumpAdminRoutes(
@@ -103,6 +104,7 @@ Future<AdminTestRouter> pumpPlaceList(
     routes: adminPlacesRoutes,
     path: AdminPlacesPaths.listPath,
     locale: locale,
+    size: size,
   );
   if (settle) await settleAdmin(tester);
   return router;

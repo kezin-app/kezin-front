@@ -45,7 +45,9 @@ class IncidentStepLogSection extends StatelessWidget {
           spacing: KezinSpacing.spacing12,
           children: [
             Text(
-              l10n.incidentLogDescription,
+              closed
+                  ? l10n.incidentLogDescriptionClosed
+                  : l10n.incidentLogDescription,
               style: context.kezinText.bodySmall?.copyWith(
                 color: context.kezinColors.onSurfaceVariant,
               ),

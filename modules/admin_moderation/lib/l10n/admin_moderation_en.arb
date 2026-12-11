@@ -1305,6 +1305,14 @@
   "stopWordsColumnAdded": "Added",
   "stopWordsColumnUpdated": "Updated",
   "stopWordsColumnActions": "Actions",
+  "stopWordActionsSemantics": "Actions for the term {term}",
+  "@stopWordActionsSemantics": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
   "stopWordsEmptyTitle": "No stop words",
   "stopWordsEmptyDescription": "No term matches these filters.",
   "stopWordsEmptyUnfilteredDescription": "The list has no terms yet.",

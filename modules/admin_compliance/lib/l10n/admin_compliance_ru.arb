@@ -418,6 +418,7 @@
   },
   "incidentLogTitle": "Журнал шагов",
   "incidentLogDescription": "Каждая запись хранится как была внесена. Добавьте заметку, чтобы дополнить или исправить прежнюю запись.",
+  "incidentLogDescriptionClosed": "Каждая запись хранится как была внесена.",
   "incidentLogEmpty": "Ни один шаг ещё не записан.",
   "incidentLogAddNote": "Добавить заметку",
   "incidentLogEntry": "{step}, {time}, {who}",

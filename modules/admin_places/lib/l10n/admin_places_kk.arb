@@ -16,6 +16,7 @@
   "placesColumnConfirmed": "Деректер расталды",
   "placesColumnUpdated": "Соңғы өзгеріс",
   "placesColumnActions": "Әрекеттер",
+  "placesActionsSemantics": "Әрекеттер: {name}",
   "placeKindNature": "Табиғат",
   "placeKindVenue": "Орын",
   "placeSubtypeMountain": "Тау",

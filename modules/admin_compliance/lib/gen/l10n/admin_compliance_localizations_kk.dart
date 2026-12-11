@@ -1262,6 +1262,10 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
       'Әр жазба енгізілгендей сақталады. Бұрынғы жазбаны толықтыру немесе түзету үшін ескертпе қосыңыз.';
 
   @override
+  String get incidentLogDescriptionClosed =>
+      'Әр жазба енгізілгендей сақталады.';
+
+  @override
   String get incidentLogEmpty => 'Әзірге ешқандай қадам жазылмаған.';
 
   @override

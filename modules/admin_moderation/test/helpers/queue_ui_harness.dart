@@ -30,6 +30,7 @@ Future<AdminTestRouter> pumpModerationScreen(
   required AdminStaffRole role,
   required String path,
   Locale locale = const Locale('en'),
+  Size size = adminContentSize,
   StaffWebPushGateway? webPush,
   void Function()? beforePump,
   bool settle = true,
@@ -47,6 +48,7 @@ Future<AdminTestRouter> pumpModerationScreen(
     routes: adminModerationRoutes,
     path: path,
     locale: locale,
+    size: size,
   );
   if (settle) await settleAdmin(tester);
   return router;

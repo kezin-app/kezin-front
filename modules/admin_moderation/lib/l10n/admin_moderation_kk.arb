@@ -1248,6 +1248,7 @@
   "stopWordsColumnAdded": "Қосылған",
   "stopWordsColumnUpdated": "Өзгертілген",
   "stopWordsColumnActions": "Әрекеттер",
+  "stopWordActionsSemantics": "{term} терминіне қатысты әрекеттер",
   "stopWordsEmptyTitle": "Тыйым сөздер жоқ",
   "stopWordsEmptyDescription": "Бұл сүзгілерге сәйкес термин жоқ.",
   "stopWordsEmptyUnfilteredDescription": "Тізімде әзірге термин жоқ.",

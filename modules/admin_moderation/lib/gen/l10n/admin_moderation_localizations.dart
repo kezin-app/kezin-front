@@ -4586,6 +4586,12 @@ abstract class AdminModerationLocalizations {
   /// **'Actions'**
   String get stopWordsColumnActions;
 
+  /// No description provided for @stopWordActionsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for the term {term}'**
+  String stopWordActionsSemantics(String term);
+
   /// No description provided for @stopWordsEmptyTitle.
   ///
   /// In en, this message translates to:

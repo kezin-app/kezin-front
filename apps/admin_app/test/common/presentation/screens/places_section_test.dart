@@ -1,5 +1,6 @@
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -30,11 +31,19 @@ void main() {
       expect(find.text('Большое Алматинское озеро'), findsOneWidget);
       expect(find.text('Not confirmed for 90 days'), findsWidgets);
       expect(find.text('Section is coming soon'), findsNothing);
-      // Support reads the catalog; the other roles also archive and restore.
+      // Support reads the catalog; the other roles also edit, archive and
+      // restore, behind the row menu at this width.
+      final support = role == StaffRole.support;
+      expect(find.text('Open'), support ? findsWidgets : findsNothing);
       expect(
-        find.text('Archive'),
-        role == StaffRole.support ? findsNothing : findsWidgets,
+        find.byType(KezinTableRowMenu),
+        support ? findsNothing : findsWidgets,
       );
+      if (support) return;
+      await tester.tap(find.byType(KezinTableRowMenu).first);
+      await ShellHarness.settle(tester);
+      expect(find.text('Edit'), findsOneWidget);
+      expect(find.text('Archive'), findsOneWidget);
     });
   }
 }

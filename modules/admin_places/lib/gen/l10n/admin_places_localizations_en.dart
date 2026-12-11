@@ -62,6 +62,11 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placesColumnActions => 'Actions';
 
   @override
+  String placesActionsSemantics(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
   String get placeKindNature => 'Nature';
 
   @override

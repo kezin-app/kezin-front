@@ -1249,6 +1249,9 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
       'Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.';
 
   @override
+  String get incidentLogDescriptionClosed => 'Every entry is kept as recorded.';
+
+  @override
   String get incidentLogEmpty => 'No step has been recorded yet.';
 
   @override
