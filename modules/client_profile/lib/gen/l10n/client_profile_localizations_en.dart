@@ -791,4 +791,43 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get requestActionAppeal => 'Appeal';
+
+  @override
+  String get profilePreferencesNotificationsAndSounds =>
+      'Notifications and sounds';
+
+  @override
+  String get profilePreferencesAppearance => 'Appearance';
+
+  @override
+  String get profilePreferencesLanguage => 'Language';
+
+  @override
+  String get profilePreferencesDevices => 'Devices';
+
+  @override
+  String get profileSupportFaq => 'FAQ';
+
+  @override
+  String get profileSupportSupport => 'Support';
+
+  @override
+  String appVersionWithBuild(String version, String buildNumber) {
+    return 'Version $version ($buildNumber)';
+  }
+
+  @override
+  String appNameValue(String appName) {
+    return 'App: $appName';
+  }
+
+  @override
+  String appPackageNameValue(String packageName) {
+    return 'Package: $packageName';
+  }
+
+  @override
+  String appBuildNumberValue(String buildNumber) {
+    return 'Build number: $buildNumber';
+  }
 }

@@ -1,12 +1,19 @@
-// The own profile is hosted in an app tab (`UserProfileScreen` of
-// `apps/client_app`), so the module has no route for it. This is the same
+// The own profile is hosted in the Profile tab (`UserProfileScreen` of
+// `lib/src/profile_tab`), whose route needs the tab around it. This is the same
 // composition, test-only: the three blocs the tab creates, the photo actions,
 // the own profile, the "I organize commercially" group and pull to refresh,
 // behind a route the pump can open. Edit and Settings go through the router
 // like in the app.
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_profile/src/features/commercial/presentation/blocs/commercial/commercial_bloc.dart';
+import 'package:client_profile/src/features/commercial/presentation/widgets/commercial_status_group.dart';
+import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
+import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_view.dart';
 import 'package:client_profile/src/features/profile_editor/presentation/screens/profile_editor_screen.dart';
+import 'package:client_profile/src/features/profile_photos/domain/entities/profile_photo.dart';
+import 'package:client_profile/src/features/profile_photos/presentation/blocs/profile_photos/profile_photos_bloc.dart';
+import 'package:client_profile/src/features/profile_photos/presentation/widgets/profile_photos_host.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
