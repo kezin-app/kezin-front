@@ -1,66 +1,131 @@
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:inspector/inspector.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:talker_flutter/talker_flutter.dart' show TalkerScreen;
 
 void main() {
-  testWidgets('shows Talker button in a development release build', (
-    tester,
-  ) async {
-    final showTalkerDock = ValueNotifier<bool>(true);
-    addTearDown(showTalkerDock.dispose);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: KezinTheme.light(),
-        localizationsDelegates: const [
-          ...GlobalMaterialLocalizations.delegates,
-          DesignSystemLocalizations.delegate,
-          SharedLocalizations.delegate,
-        ],
-        supportedLocales: SharedLocalizations.supportedLocales,
-        locale: const Locale('en'),
-        home: DebugOverlay(
-          showTalkerDock: showTalkerDock,
-          onOpenTalker: () {},
-          bannerColor: Colors.blue,
-          environment: ' Development ',
-          debugMode: false,
-          child: const SizedBox(),
-        ),
-      ),
-    );
-
-    expect(find.text('Open Talker'), findsOneWidget);
+  setUp(() async {
+    await sl.reset();
+    sl.registerSingleton<Talker>(Talker());
   });
 
-  testWidgets('hides Talker button in a production release build', (
+  tearDown(sl.reset);
+
+  testWidgets('a development release build shows the button, the inspector '
+      'and the banner', (tester) async {
+    await _pump(tester, environment: ' Development ');
+
+    expect(_talkerButton, findsOneWidget);
+    expect(find.byType(Inspector), findsOneWidget);
+    expect(_flavorBanner, findsOneWidget);
+    expect(_content, findsOneWidget);
+  });
+
+  testWidgets('a debug build of any flavor shows them too', (tester) async {
+    await _pump(tester, environment: 'production', debugMode: true);
+
+    expect(_talkerButton, findsOneWidget);
+    expect(find.byType(Inspector), findsOneWidget);
+    expect(_flavorBanner, findsOneWidget);
+  });
+
+  testWidgets('a production release build shows only the app', (tester) async {
+    await _pump(tester, environment: 'production');
+
+    expect(_talkerButton, findsNothing);
+    expect(find.byType(Inspector), findsNothing);
+    expect(_flavorBanner, findsNothing);
+    expect(_content, findsOneWidget);
+  });
+
+  testWidgets('the button is absent when its switch is off', (tester) async {
+    await _pump(tester, talkerEnabled: false);
+
+    expect(_talkerButton, findsNothing);
+    expect(find.byType(Inspector), findsOneWidget);
+    expect(_flavorBanner, findsOneWidget);
+  });
+
+  testWidgets('the inspector is absent when its switch is off', (tester) async {
+    await _pump(tester, inspectorEnabled: false);
+
+    expect(find.byType(Inspector), findsNothing);
+    expect(_content, findsOneWidget);
+    expect(_talkerButton, findsOneWidget);
+    expect(_flavorBanner, findsOneWidget);
+  });
+
+  testWidgets('the button opens Talker and stays hidden until it closes', (
     tester,
   ) async {
-    final showTalkerDock = ValueNotifier<bool>(true);
-    addTearDown(showTalkerDock.dispose);
+    final navigatorKey = await _pump(tester);
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: KezinTheme.light(),
-        localizationsDelegates: const [
-          ...GlobalMaterialLocalizations.delegates,
-          DesignSystemLocalizations.delegate,
-          SharedLocalizations.delegate,
-        ],
-        supportedLocales: SharedLocalizations.supportedLocales,
-        locale: const Locale('en'),
-        home: DebugOverlay(
-          showTalkerDock: showTalkerDock,
-          onOpenTalker: () {},
-          bannerColor: Colors.blue,
-          environment: 'production',
-          debugMode: false,
-          child: const SizedBox(),
-        ),
-      ),
-    );
+    await tester.tap(_talkerButton);
+    await tester.pumpAndSettle();
+    expect(find.byType(TalkerScreen), findsOneWidget);
+    expect(_talkerButton, findsNothing);
 
-    expect(find.text('Open Talker'), findsNothing);
+    navigatorKey.currentState?.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(TalkerScreen), findsNothing);
+    expect(_content, findsOneWidget);
+    expect(_talkerButton, findsOneWidget);
   });
+
+  testWidgets('the app can go away while Talker is open', (tester) async {
+    await _pump(tester);
+    await tester.tap(_talkerButton);
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+}
+
+final Finder _talkerButton = find.widgetWithText(KezinButton, 'Open Talker');
+final Finder _flavorBanner = find.byWidgetPredicate(
+  (widget) => widget is Banner && widget.color == Colors.blue,
+);
+final Finder _content = find.text('Content');
+
+/// Pumps the overlay as the apps do, above the navigator, and returns the
+/// key of that navigator. By default it is a development release build.
+Future<GlobalKey<NavigatorState>> _pump(
+  WidgetTester tester, {
+  String environment = 'development',
+  bool debugMode = false,
+  bool talkerEnabled = true,
+  bool inspectorEnabled = true,
+}) async {
+  final navigatorKey = GlobalKey<NavigatorState>();
+  await tester.pumpWidget(
+    MaterialApp(
+      navigatorKey: navigatorKey,
+      debugShowCheckedModeBanner: false,
+      theme: KezinTheme.light(),
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        DesignSystemLocalizations.delegate,
+        SharedLocalizations.delegate,
+      ],
+      supportedLocales: SharedLocalizations.supportedLocales,
+      locale: const Locale('en'),
+      builder: (context, child) => DebugOverlay(
+        navigatorKey: navigatorKey,
+        bannerColor: Colors.blue,
+        environment: environment,
+        debugMode: debugMode,
+        talkerEnabled: talkerEnabled,
+        inspectorEnabled: inspectorEnabled,
+        child: child ?? const SizedBox(),
+      ),
+      home: const Scaffold(body: Center(child: Text('Content'))),
+    ),
+  );
+  return navigatorKey;
 }

@@ -28,15 +28,6 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get cancel => 'Отмена';
 
   @override
-  String get devTalkerOpen => 'Открыть Talker';
-
-  @override
-  String get devTalkerDockLeft => 'Переместить Talker вправо';
-
-  @override
-  String get devTalkerDockRight => 'Переместить Talker влево';
-
-  @override
   String get sessionLoadFailureTitle =>
       'Не удалось загрузить сессию администратора';
 

@@ -28,15 +28,6 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get devTalkerOpen => 'Open Talker';
-
-  @override
-  String get devTalkerDockLeft => 'Move Talker control to the right';
-
-  @override
-  String get devTalkerDockRight => 'Move Talker control to the left';
-
-  @override
   String get sessionLoadFailureTitle => 'Unable to load the admin session';
 
   @override

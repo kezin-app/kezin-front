@@ -28,15 +28,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get cancel => 'Бас тарту';
 
   @override
-  String get devTalkerOpen => 'Talker ашу';
-
-  @override
-  String get devTalkerDockLeft => 'Talker басқаруын оңға жылжыту';
-
-  @override
-  String get devTalkerDockRight => 'Talker басқаруын солға жылжыту';
-
-  @override
   String get sessionLoadFailureTitle =>
       'Әкімші сессиясын жүктеу мүмкін болмады';
 

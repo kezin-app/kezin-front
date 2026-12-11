@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
-import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
@@ -22,7 +21,6 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final AdminAppRouter _appRouter = AdminAppRouter();
   // No initial event: RootNavigationScreen starts the session check once
@@ -41,7 +39,6 @@ class _AppState extends State<App> {
 
   @override
   void dispose() {
-    _showTalkerDock.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_sessionBloc.close());
     _appRouter.dispose();
@@ -64,12 +61,12 @@ class _AppState extends State<App> {
       onNavigationError: _handleNavigationError,
       router: _appRouter,
       child: MaterialApp.router(
-        builder: (context, child) => AdminDebugOverlay(
+        builder: (context, child) => DebugOverlay(
+          navigatorKey: _appRouter.navigatorKey,
           environment: Env.flavor,
           bannerColor: context.kezinColors.primary,
-          showTalkerDock: _showTalkerDock,
           talkerEnabled: Env.logging.enabled,
-          onOpenTalker: () => _openTalker(context),
+          inspectorEnabled: false,
           child: AdminDesktopGate(child: child ?? const SizedBox.shrink()),
         ),
         debugShowCheckedModeBanner: false,
@@ -95,24 +92,6 @@ class _AppState extends State<App> {
       ),
     ),
   );
-
-  Future<void> _openTalker(BuildContext context) async {
-    _showTalkerDock.value = false;
-    try {
-      await _appRouter.navigatorKey.currentState?.push(
-        MaterialPageRoute<void>(
-          // talker_flutter still builds on the in-framework Material library.
-          // ignore: deprecated_member_use, temporary bridge until talker_flutter migrates to material_ui.
-          builder: (_) => MaterialUiCompatibilityBridge(
-            child: TalkerScreen(talker: context.di<Talker>()),
-          ),
-          settings: const RouteSettings(name: 'TalkerScreen'),
-        ),
-      );
-    } finally {
-      _showTalkerDock.value = true;
-    }
-  }
 
   void _checkSession() =>
       _sessionBloc.add(const StaffSessionEvent.checkRequested());

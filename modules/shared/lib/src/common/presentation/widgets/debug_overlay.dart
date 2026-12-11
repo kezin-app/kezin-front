@@ -1,67 +1,103 @@
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:inspector/inspector.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/extensions/di_context_x.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:talker_flutter/talker_flutter.dart' show TalkerScreen;
 
-class DebugOverlay extends StatelessWidget {
+/// The developer tools over an app: the Talker button, the widget inspector
+/// and the flavor banner. Shown in a development flavor or a debug build.
+class DebugOverlay extends StatefulWidget {
   const DebugOverlay({
-    required this.showTalkerDock,
-    required this.onOpenTalker,
+    required this.navigatorKey,
     required this.child,
     required this.bannerColor,
     required this.environment,
+    this.talkerEnabled = true,
+    this.inspectorEnabled = true,
     this.debugMode = kDebugMode,
     super.key,
   });
 
-  final ValueNotifier<bool> showTalkerDock;
-  final VoidCallback onOpenTalker;
+  /// The app's navigator, which the Talker screen opens on: the overlay sits
+  /// above it, so it cannot find it through its own context.
+  final GlobalKey<NavigatorState> navigatorKey;
   final Widget child;
   final Color bannerColor;
   final String environment;
+
+  /// Whether the button that opens Talker is offered.
+  final bool talkerEnabled;
+
+  /// Whether the widget inspector wraps [child].
+  final bool inspectorEnabled;
   final bool debugMode;
 
   @override
+  State<DebugOverlay> createState() => _DebugOverlayState();
+}
+
+class _DebugOverlayState extends State<DebugOverlay> {
+  bool _talkerOpen = false;
+
+  @override
   Widget build(BuildContext context) {
-    final isDevelopment = environment.trim().toLowerCase() == 'development';
-    if (!isDevelopment && !debugMode) {
-      return child;
+    final isDevelopment =
+        widget.environment.trim().toLowerCase() == 'development';
+    if (!isDevelopment && !widget.debugMode) {
+      return widget.child;
     }
 
     return Stack(
       children: [
-        // inspector still builds on the in-framework Material library.
-        // ignore: deprecated_member_use, temporary bridge until inspector migrates to material_ui.
-        MaterialUiCompatibilityBridge(
-          child: Inspector(isEnabled: true, child: child),
-        ),
-        ValueListenableBuilder<bool>(
-          valueListenable: showTalkerDock,
-          builder: (context, showTalkerDock, _) {
-            if (!showTalkerDock) return const SizedBox.shrink();
-
-            return PositionedDirectional(
-              bottom: KezinSpacing.spacing20,
-              end: KezinSpacing.spacing20,
-              child: KezinButton(
-                label: context.l10n.debugTalkerOpen,
-                onPressed: onOpenTalker,
-                size: KezinButtonSize.small,
-                expand: false,
-              ),
-            );
-          },
-        ),
+        if (widget.inspectorEnabled)
+          // inspector still builds on the in-framework Material library.
+          // ignore: deprecated_member_use, temporary bridge until inspector migrates to material_ui.
+          MaterialUiCompatibilityBridge(
+            child: Inspector(isEnabled: true, child: widget.child),
+          )
+        else
+          widget.child,
+        if (widget.talkerEnabled && !_talkerOpen)
+          PositionedDirectional(
+            bottom: KezinSpacing.spacing20,
+            end: KezinSpacing.spacing20,
+            child: KezinButton(
+              label: context.l10n.debugTalkerOpen,
+              onPressed: _openTalker,
+              size: KezinButtonSize.small,
+              expand: false,
+            ),
+          ),
         Align(
           alignment: Alignment.topRight,
           child: Banner(
-            message: environment,
+            message: widget.environment,
             location: BannerLocation.topEnd,
-            color: bannerColor,
+            color: widget.bannerColor,
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _openTalker() async {
+    setState(() => _talkerOpen = true);
+    try {
+      await widget.navigatorKey.currentState?.push(
+        MaterialPageRoute<void>(
+          // talker_flutter still builds on the in-framework Material library.
+          // ignore: deprecated_member_use, temporary bridge until talker_flutter migrates to material_ui.
+          builder: (context) => MaterialUiCompatibilityBridge(
+            child: TalkerScreen(talker: context.di<Talker>()),
+          ),
+          settings: const RouteSettings(name: 'TalkerScreen'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _talkerOpen = false);
+    }
   }
 }
