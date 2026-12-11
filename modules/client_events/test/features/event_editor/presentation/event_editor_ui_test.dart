@@ -114,6 +114,7 @@ void main() {
 
       expect(find.text(l10n.eventEditorDraftOfferTitle), findsOneWidget);
       expect(find.byType(EventEditorView), findsNothing);
+      expect(find.text(l10n.eventEditorLoadingTitle), findsNothing);
 
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
 
