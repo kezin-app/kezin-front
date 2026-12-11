@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
-import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
