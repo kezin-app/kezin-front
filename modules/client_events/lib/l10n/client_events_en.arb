@@ -680,9 +680,41 @@
   "@eventPlaceChoose": {
     "description": "Chooses the place as the Event Location (BRQ-04 S7.4)."
   },
-  "eventPlaceAbout": "About the place",
-  "@eventPlaceAbout": {
-    "description": "Heading of the description."
+  "eventPlaceAccessRules": "Access rules",
+  "@eventPlaceAccessRules": {
+    "description": "Heading of the access rules of a nature place (BRQ-04 S7.3)."
+  },
+  "eventPlaceSeason": "Season",
+  "@eventPlaceSeason": {
+    "description": "Access rule: when the place is open."
+  },
+  "eventPlaceEntry": "Entry",
+  "@eventPlaceEntry": {
+    "description": "Access rule: how one enters (fee, ticket office)."
+  },
+  "eventPlacePass": "Pass",
+  "@eventPlacePass": {
+    "description": "Access rule: whether a park pass is needed."
+  },
+  "eventPlacePassNeeded": "Required",
+  "@eventPlacePassNeeded": {
+    "description": "Value of the Pass row: a pass is needed."
+  },
+  "eventPlacePassNotNeeded": "Not required",
+  "@eventPlacePassNotNeeded": {
+    "description": "Value of the Pass row: no pass is needed."
+  },
+  "eventPlaceCreateHere": "Create an event here",
+  "@eventPlaceCreateHere": {
+    "description": "Action of a place page opened from the feed: starts an event at this place (BRQ-03 A12, AC13)."
+  },
+  "eventPlacePageErrorTitle": "The place did not load",
+  "@eventPlacePageErrorTitle": {
+    "description": "Title when the page of a place failed to load."
+  },
+  "eventPlacePageErrorDescription": "Try again in a moment.",
+  "@eventPlacePageErrorDescription": {
+    "description": "Description when the page of a place failed to load."
   },
   "eventPlaceHowToGet": "How to get there",
   "@eventPlaceHowToGet": {

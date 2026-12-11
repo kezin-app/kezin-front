@@ -18,10 +18,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// The content of the Feed tab (BRQ-03 S1): owns its [FeedBloc] and opens
-/// the event page of a card, the organizer's profile and the event form by
-/// path (`ClientEventsPaths`, `ClientProfilePaths`). A guest who taps an
-/// organizer meets the registration wall (the app router guard) and no
-/// profile request is made (BRQ-03 AC10).
+/// the event page of a card, the page of a place, the organizer's profile
+/// and the event form by path (`ClientEventsPaths`, `ClientProfilePaths`). A
+/// guest who taps an organizer meets the registration wall (the app router
+/// guard) and no profile request is made (BRQ-03 AC10).
 class FeedView extends StatelessWidget {
   const FeedView({super.key});
 
@@ -72,9 +72,9 @@ class FeedView extends StatelessWidget {
           onCreateEvent: () => unawaited(
             context.router.pushPath(ClientEventsPaths.createEvent()),
           ),
-          onCreateEventHere: (placeId) => unawaited(
+          onOpenPlace: (placeId) => unawaited(
             context.router.pushPath(
-              ClientEventsPaths.createEvent(placeId: placeId),
+              ClientEventsPaths.placePageOf(placeId),
             ),
           ),
           onOpenEvent: (eventId) => unawaited(

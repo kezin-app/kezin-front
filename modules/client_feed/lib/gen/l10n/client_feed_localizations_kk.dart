@@ -379,14 +379,6 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get popularPlacesNoEvents => 'Кездесулер әлі жоқ';
 
   @override
-  String get popularPlacesCreateHere => 'Осында құру';
-
-  @override
-  String popularPlacesCreateHereFor(String place) {
-    return 'Кездесу құру: $place';
-  }
-
-  @override
   String get feedSaveFailedAdd =>
       'Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.';
 

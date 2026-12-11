@@ -7,12 +7,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// "Popular places" (when the city has places) and "Near you" above the
 /// event sections (BRQ-03 S1 step 6). Needs a [PopularPlacesBloc] and a
-/// `NearYouBloc` above it. [onCreateEventHere] starts an event at a place
-/// (null hides the action).
+/// `NearYouBloc` above it. [onOpenPlace] opens the page of a place
+/// (null leaves the cards static).
 class FeedDiscovery extends StatelessWidget {
-  const FeedDiscovery({this.onCreateEventHere, super.key});
+  const FeedDiscovery({this.onOpenPlace, super.key});
 
-  final ValueChanged<String>? onCreateEventHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class FeedDiscovery extends StatelessWidget {
         if (places.isNotEmpty)
           PopularPlacesSection(
             places: places,
-            onCreateHere: onCreateEventHere,
+            onOpenPlace: onOpenPlace,
           ),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),

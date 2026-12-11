@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/router/client_events_router.dart';
+import 'package:client_events/src/common/event_view/presentation/helpers/event_map_links.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
@@ -9,7 +10,6 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_s
 import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart';
-import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_calendar_entry.dart';

@@ -386,14 +386,6 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get popularPlacesNoEvents => 'Пока нет встреч';
 
   @override
-  String get popularPlacesCreateHere => 'Создать здесь';
-
-  @override
-  String popularPlacesCreateHereFor(String place) {
-    return 'Создать встречу: $place';
-  }
-
-  @override
   String get feedSaveFailedAdd =>
       'Не удалось сохранить событие. Попробуйте ещё раз.';
 

@@ -110,6 +110,7 @@ void main() {
   late List<String> events;
   late List<String> organizers;
   late List<String?> created;
+  late List<String> openedPlaces;
   late _MockSaveFilters saveFilters;
   var storedFilters = FeedFilters.empty;
 
@@ -126,6 +127,7 @@ void main() {
     events = [];
     organizers = [];
     created = [];
+    openedPlaces = [];
   });
 
   void answer(int page, Either<Failure, FeedPage> result) =>
@@ -222,7 +224,7 @@ void main() {
                 createFilterPanel: () => FilterPanelBloc(_MockCount()),
                 createDistrictPicker: () => throw UnimplementedError(),
                 onCreateEvent: canCreate ? () => created.add(null) : null,
-                onCreateEventHere: canCreate ? created.add : null,
+                onOpenPlace: openedPlaces.add,
                 createSearch: () {
                   final loadRecents = _MockLoadRecents();
                   when(
@@ -551,8 +553,10 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(text('Create here').first);
-      expect(created, ['p-1']);
+      // The card opens the place, which holds "Create an event here" (AC13).
+      await tester.tap(text('Central Park'));
+      expect(openedPlaces, ['p-1']);
+      expect(created, isEmpty);
     });
 
     testWidgets('Be the first creates an event', (tester) async {
@@ -564,16 +568,18 @@ void main() {
       expect(created, [null]);
     });
 
-    testWidgets('without the create route the places show without actions', (
-      tester,
-    ) async {
-      answer(1, Right(feedPage(const [])));
-      await pump(tester, places: places);
+    testWidgets(
+      'without the create route the places show without Be the first',
+      (
+        tester,
+      ) async {
+        answer(1, Right(feedPage(const [])));
+        await pump(tester, places: places);
 
-      expect(text('Central Park'), findsOneWidget);
-      expect(text('Create here'), findsNothing);
-      expect(text('Be the first'), findsNothing);
-    });
+        expect(text('Central Park'), findsOneWidget);
+        expect(text('Be the first'), findsNothing);
+      },
+    );
 
     testWidgets('no places and no route: the plain empty state', (
       tester,

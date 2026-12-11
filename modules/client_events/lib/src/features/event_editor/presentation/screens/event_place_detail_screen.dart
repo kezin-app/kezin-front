@@ -6,10 +6,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_detail/place_detail_bloc.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/place_detail_view.dart';
-import 'package:core/core.dart';
-import 'package:design_system/design_system.dart';
-import 'package:design_system/ui_mobile.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_detail_body.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -53,37 +50,13 @@ class EventPlaceDetailScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return BlocBuilder<PlaceDetailBloc, PlaceDetailState>(
-      builder: (context, state) {
-        final place = state.place;
-        return Scaffold(
-          appBar: KezinAppBar(
-            title: l10n.eventPlaceDetailTitle,
-            onBack: () => unawaited(context.router.maybePop()),
-          ),
-          body: SafeArea(
-            child: switch (state.status) {
-              SuccessStateStatus() when place != null => PlaceDetailView(
-                place: place,
-                onChoose: () => unawaited(
-                  context.router.maybePop(locationOf(place.summary)),
-                ),
-              ),
-              ErrorStateStatus() => KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
-                title: l10n.eventPlaceErrorTitle,
-                description: l10n.eventPlaceErrorDescription,
-                primaryActionLabel: l10n.eventPlaceRetry,
-                primaryActionLoading: state.retrying,
-                onPrimaryAction: () => context.read<PlaceDetailBloc>().add(
-                  const PlaceDetailEvent.started(),
-                ),
-              ),
-              _ => const KezinSkeleton(type: KezinSkeletonType.card),
-            },
-          ),
-        );
-      },
+    return PlaceDetailBody(
+      actionLabel: l10n.eventPlaceChoose,
+      onAction: (place) =>
+          unawaited(context.router.maybePop(locationOf(place))),
+      onBack: () => unawaited(context.router.maybePop()),
+      errorTitle: l10n.eventPlaceErrorTitle,
+      errorDescription: l10n.eventPlaceErrorDescription,
     );
   }
 }

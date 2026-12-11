@@ -20,7 +20,7 @@ class FeedLoadedSlivers extends StatelessWidget {
     required this.onOpenEvent,
     required this.onOpenOrganizer,
     this.onCreateEvent,
-    this.onCreateEventHere,
+    this.onOpenPlace,
     this.onWidenFilters,
     super.key,
   });
@@ -29,7 +29,7 @@ class FeedLoadedSlivers extends StatelessWidget {
   final ValueChanged<String> onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback? onCreateEvent;
-  final ValueChanged<String>? onCreateEventHere;
+  final ValueChanged<String>? onOpenPlace;
   final VoidCallback? onWidenFilters;
 
   @override
@@ -60,7 +60,7 @@ class FeedLoadedSlivers extends StatelessWidget {
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
-          child: FeedDiscovery(onCreateEventHere: onCreateEventHere),
+          child: FeedDiscovery(onOpenPlace: onOpenPlace),
         ),
         SliverPadding(
           padding: const EdgeInsets.all(KezinSpacing.spacing16),

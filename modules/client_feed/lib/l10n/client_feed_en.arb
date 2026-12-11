@@ -477,19 +477,6 @@
   "@popularPlacesNoEvents": {
     "description": "Activity label of a popular place without events (A12, AC13)."
   },
-  "popularPlacesCreateHere": "Create here",
-  "@popularPlacesCreateHere": {
-    "description": "Visible label of \"Create an event here\" (AC13) under a 176 wide place tile; short so that it fits. popularPlacesCreateHereFor is its full accessible name."
-  },
-  "popularPlacesCreateHereFor": "Create an event at {place}",
-  "@popularPlacesCreateHereFor": {
-    "description": "Accessible name of the create here action of a place.",
-    "placeholders": {
-      "place": {
-        "type": "String"
-      }
-    }
-  },
   "feedSaveFailedAdd": "Could not save the event. Try again.",
   "@feedSaveFailedAdd": {
     "description": "Snackbar when saving an event from a feed card failed (BRQ-03 S1.4, A5)."

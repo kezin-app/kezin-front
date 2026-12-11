@@ -4,6 +4,7 @@ import 'package:client_events/src/features/event_editor/presentation/screens/eve
 import 'package:client_events/src/features/event_editor/presentation/screens/event_editor_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_picker_screen.dart';
+import 'package:client_events/src/features/event_editor/presentation/screens/place_page_screen.dart';
 import 'package:client_events/src/features/event_organizer/presentation/screens/event_organizer_screen.dart';
 import 'package:client_events/src/features/event_page/presentation/screens/event_page_screen.dart';
 import 'package:client_events/src/features/sharing/presentation/screens/invite_users_screen.dart';
@@ -60,6 +61,10 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventPlaceDetailRoute.page,
     path: ClientEventsNavigationPaths.eventPlaceDetail,
+  ),
+  AutoRoute(
+    page: PlacePageRoute.page,
+    path: ClientEventsPaths.placePage,
   ),
 ];
 

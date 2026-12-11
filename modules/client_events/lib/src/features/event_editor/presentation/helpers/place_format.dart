@@ -1,6 +1,7 @@
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:core/core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:shared/shared.dart';
@@ -60,3 +61,40 @@ ImageProvider? placeImage(
         version: url,
         maxWidth: mediaDecodeSize(context, logicalWidth),
       );
+
+/// Days in a row, `first` to `last` (1 = Monday), with the same hours; no
+/// `intervals` means closed.
+typedef PlaceWeekdays = ({
+  int first,
+  int last,
+  List<PlaceInterval> intervals,
+});
+
+/// The week as runs of days with the same hours, Monday first; a day
+/// missing from [weeklyHours] is closed.
+List<PlaceWeekdays> placeWeekGroups(
+  Map<int, List<PlaceInterval>> weeklyHours,
+) {
+  final groups = <PlaceWeekdays>[];
+  for (var day = DateTime.monday; day <= DateTime.sunday; day++) {
+    final intervals = weeklyHours[day] ?? const <PlaceInterval>[];
+    final previous = groups.lastOrNull;
+    if (previous != null && listEquals(previous.intervals, intervals)) {
+      groups.last = (first: previous.first, last: day, intervals: intervals);
+    } else {
+      groups.add((first: day, last: day, intervals: intervals));
+    }
+  }
+  return groups;
+}
+
+/// "Mon – Thu", or the full name of a single day.
+String placeWeekdaysText(BuildContext context, PlaceWeekdays days) {
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  String name(DateFormat format, int day) =>
+      // 1 November 2026 is a Sunday.
+      toBeginningOfSentenceCase(format.format(DateTime(2026, 11, 1 + day)));
+  if (days.first == days.last) return name(DateFormat.EEEE(locale), days.first);
+  final short = DateFormat.E(locale);
+  return '${name(short, days.first)} – ${name(short, days.last)}';
+}

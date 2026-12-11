@@ -234,7 +234,6 @@ void main() {
       await openDetails(tester, place: 'Tea House');
       final l10n = await l10nFor(const Locale('en'));
       expect(find.byType(PlaceDetailView), findsOneWidget);
-      expect(find.text(l10n.eventPlaceAbout), findsOneWidget);
       expect(find.text(l10n.eventPlaceWeeklyHours), findsOneWidget);
       expect(find.text(l10n.eventPlaceHowToGet), findsOneWidget);
       expect(find.text('Take bus 12.'), findsOneWidget);
@@ -257,7 +256,7 @@ void main() {
     testWidgets('going back from the details changes nothing', (tester) async {
       final opened = await openDetails(tester);
       final l10n = await l10nFor(const Locale('en'));
-      expect(find.text(l10n.eventPlaceDetailTitle), findsOneWidget);
+      expect(find.byType(PlaceDetailView), findsOneWidget);
       await opened.shell.root.maybePop();
       await settleClient(tester);
       expect(find.byType(PlaceDetailView), findsNothing);
@@ -335,6 +334,53 @@ void main() {
         button: buttonLabelled(l10n.eventPlaceRetry),
         operation: FakeEventPlaceRemoteDataSource.getPlaceOp,
       );
+      expect(find.byType(PlaceDetailView), findsOneWidget);
+    });
+  });
+
+  group('the place page of the feed (BRQ-03 A12, AC13)', () {
+    Future<ClientTestRouter> openPage(
+      WidgetTester tester, {
+      Locale locale = const Locale('en'),
+      bool failFirst = false,
+    }) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      if (failFirst) {
+        FakeCallControl.instance.failNextOffline(
+          FakeEventPlaceRemoteDataSource.getPlaceOp,
+        );
+      }
+      final shell = await pumpClientRoutes(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+        locale: locale,
+      );
+      unawaited(shell.root.push(PlacePageRoute(placeId: 'place-kz')));
+      await settleClient(tester);
+      return shell;
+    }
+
+    for (final locale in const [Locale('en'), Locale('ru'), Locale('kk')]) {
+      testWidgets('"Create an event here" opens the form with the place in '
+          '${locale.languageCode}', (tester) async {
+        await openPage(tester, locale: locale);
+        final l10n = await l10nFor(locale);
+        expect(find.byType(PlaceDetailView), findsOneWidget);
+        expect(find.text('Kok-Zhailau'), findsOneWidget);
+        expect(buttonLabelled(l10n.eventPlaceChoose), findsNothing);
+        await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceCreateHere));
+        expect(find.byType(EventEditorView), findsOneWidget);
+        expect(find.textContaining('Kok-Zhailau'), findsWidgets);
+      });
+    }
+
+    testWidgets('a place that did not load can be retried', (tester) async {
+      await openPage(tester, failFirst: true);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlacePageErrorTitle), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceRetry));
       expect(find.byType(PlaceDetailView), findsOneWidget);
     });
   });

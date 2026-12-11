@@ -1,122 +1,273 @@
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/presentation/helpers/place_format.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_facts.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_hero.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_map.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_top_bar.dart';
 import 'package:design_system/design_system.dart';
-import 'package:intl/intl.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Place details (BRQ-04 S7.3): photos, description, the hours of the event
-/// date and the whole week or the access rules, how to get there and tips,
-/// then «Выбрать это место».
-class PlaceDetailView extends StatelessWidget {
+/// The page of a catalog place (BRQ-04 S7.3; Figma «Страница места»): the
+/// photos edge to edge, a rounded sheet over them with the name, the
+/// address, the upcoming meetups, the description, the access rules or the
+/// weekly hours, the map with the directions and the tips, and the one
+/// action pinned at the bottom: «Выбрать это место» in the event form (S7.4)
+/// or «Создать встречу здесь» from the feed (BRQ-03 A12).
+///
+/// It draws its own top bar ([PlaceTopBar]), so the screen has no app bar.
+class PlaceDetailView extends StatefulWidget {
   const PlaceDetailView({
     required this.place,
-    required this.onChoose,
+    required this.actionLabel,
+    required this.onAction,
+    required this.onBack,
     super.key,
   });
 
   final PlaceDetails place;
-  final VoidCallback onChoose;
+  final String actionLabel;
+  final VoidCallback onAction;
+  final VoidCallback onBack;
+
+  @override
+  State<PlaceDetailView> createState() => _PlaceDetailViewState();
+}
+
+class _PlaceDetailViewState extends State<PlaceDetailView> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final place = widget.place;
+    final summary = place.summary;
+    final coverUrl = summary.coverUrl;
+    final photos = place.photos.isEmpty && coverUrl != null
+        ? [PlacePhoto(url: coverUrl, altText: summary.coverAlt)]
+        : place.photos;
+    final topInset = MediaQuery.paddingOf(context).top;
+    final heroHeight = PlaceHero.heightFor(
+      topInset: topInset,
+      hasPhotos: photos.isNotEmpty,
+    );
+    final sheetTop = heroHeight - KezinShape.extraLarge;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: context.kezinColors.brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              children: [
+                SingleChildScrollView(
+                  controller: _scroll,
+                  // No bounce: it would open a gap above the photo.
+                  physics: const ClampingScrollPhysics(),
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        height: heroHeight,
+                        child: PlaceHero(
+                          photos: photos,
+                          title: summary.name,
+                          kindLabel: summary.kindLabel,
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: sheetTop),
+                        child: _Sheet(place: place),
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: PlaceTopBar(
+                    title: summary.name,
+                    scroll: _scroll,
+                    solidAt: sheetTop - topInset - KezinSize.appBarCompact,
+                    onBack: widget.onBack,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          KezinBottomActionBar(
+            primary: KezinBottomAction(
+              label: widget.actionLabel,
+              onPressed: widget.onAction,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The content on `Surface` with the Corner/Extra-large top.
+class _Sheet extends StatelessWidget {
+  const _Sheet({required this.place});
+
+  final PlaceDetails place;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final emphasized = context.kezinTextEmphasized;
     final summary = place.summary;
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final photos = place.photos.isEmpty
-        ? [
-            if (summary.coverUrl != null)
-              PlacePhoto(
-                url: summary.coverUrl ?? '',
-                altText: summary.coverAlt,
+    final description = place.description ?? summary.shortDescription;
+    final howToGet = place.howToGet;
+    final tips = place.tips;
+    final latitude = summary.latitude;
+    final longitude = summary.longitude;
+    final point = latitude == null || longitude == null
+        ? null
+        : EventMapPoint(
+            address: summary.addressText,
+            latitude: latitude,
+            longitude: longitude,
+          );
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: context.kezinColors.surface,
+        shape: KezinShape.shapeExtraLargeTop,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: KezinSpacing.spacing16,
+          vertical: KezinSpacing.spacing24,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            _Heading(summary: summary),
+            if (summary.isClosedForEvent)
+              KezinBanner(
+                title: l10n.eventPlaceClosedAtTime,
+                message: placeHoursText(context, summary),
+                tone: KezinBannerTone.warning,
               ),
-          ]
-        : place.photos;
-    final checked = placeCheckedText(context, summary);
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing12,
-                children: [
-                  for (final photo in photos)
-                    KezinImage(
-                      ratio: KezinImageRatio.sixteenNine,
-                      image: placeImage(context, photo.url, logicalWidth: 600),
-                      alt: photo.altText ?? summary.name,
-                    ),
-                  Text(summary.name, style: emphasized.headlineSmall),
-                  Text(
-                    [
-                      summary.kindLabel,
-                      summary.district,
-                    ].whereType<String>().join(' · '),
-                    style: text.bodyMedium,
-                  ),
-                  Text(summary.addressText, style: text.bodyMedium),
-                  if (summary.isClosedForEvent)
-                    KezinBanner(
-                      title: l10n.eventPlaceClosedAtTime,
-                      message: placeHoursText(context, summary),
-                      tone: KezinBannerTone.warning,
-                    ),
-                  Text(
-                    placeHoursText(context, summary),
-                    style: text.bodyMedium,
-                  ),
-                  if (checked != null) Text(checked, style: text.bodySmall),
-                  if (place.description case final description?) ...[
-                    Text(l10n.eventPlaceAbout, style: emphasized.titleMedium),
-                    Text(description, style: text.bodyMedium),
-                  ],
-                  if (place.weeklyHours.isNotEmpty) ...[
-                    Text(
-                      l10n.eventPlaceWeeklyHours,
-                      style: emphasized.titleMedium,
-                    ),
-                    for (var day = 1; day <= 7; day++)
-                      Text(
-                        '${DateFormat.EEEE(locale).format(_weekday(day))}: '
-                        '${_dayText(context, place.weeklyHours[day])}',
-                        style: text.bodyMedium,
-                      ),
-                  ],
-                  if (place.howToGet case final howToGet?) ...[
-                    Text(
-                      l10n.eventPlaceHowToGet,
-                      style: emphasized.titleMedium,
-                    ),
-                    Text(howToGet, style: text.bodyMedium),
-                  ],
-                  if (place.tips case final tips?) ...[
-                    Text(l10n.eventPlaceTips, style: emphasized.titleMedium),
-                    Text(tips, style: text.bodyMedium),
-                  ],
-                ],
-              ),
+            if (description != null && description.isNotEmpty)
+              _Body(description),
+            PlaceFacts(place: place),
+            if (point != null || howToGet != null)
+              KezinSectionHeader(title: l10n.eventPlaceHowToGet),
+            if (point != null) PlaceMap(point: point),
+            if (howToGet != null) _Body(howToGet),
+            if (tips != null) ...[
+              KezinSectionHeader(title: l10n.eventPlaceTips),
+              _Body(tips),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The name, the address, the hours of the event date when the event has
+/// one, and the number of upcoming meetups.
+class _Heading extends StatelessWidget {
+  const _Heading({required this.summary});
+
+  final PlaceSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    final brand = context.kezinBrand.brand;
+    final district = summary.district;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing8,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            summary.name,
+            style: text.headlineMedium?.copyWith(color: scheme.onSurface),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
-          child: KezinButton(label: l10n.eventPlaceChoose, onPressed: onChoose),
+        _IconLine(
+          icon: KezinIcons.mapPin,
+          text: [
+            if (district != null && district.isNotEmpty) district,
+            summary.addressText,
+          ].join(' · '),
+          style: text.bodyMedium,
+          color: scheme.onSurfaceVariant,
+        ),
+        if (summary.hours != null && !summary.isClosedForEvent)
+          _IconLine(
+            icon: KezinIcons.clock,
+            text: placeHoursText(context, summary),
+            style: text.bodyMedium,
+            color: scheme.onSurfaceVariant,
+          ),
+        _IconLine(
+          icon: KezinIcons.plansOutline,
+          text: context.l10n.eventPlaceUpcoming(summary.upcomingEvents),
+          style: text.labelLarge,
+          color: brand,
         ),
       ],
     );
   }
 }
 
-/// A date that falls on weekday [day] (1 = Monday), for the day's name.
-DateTime _weekday(int day) => DateTime(2026, 11, 1 + day);
+class _IconLine extends StatelessWidget {
+  const _IconLine({
+    required this.icon,
+    required this.text,
+    required this.style,
+    required this.color,
+  });
 
-String _dayText(BuildContext context, List<PlaceInterval>? intervals) =>
-    intervals == null || intervals.isEmpty
-    ? context.l10n.eventPlaceDayClosed
-    : placeIntervalsText(intervals);
+  final KezinIcons icon;
+  final String text;
+  final TextStyle? style;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: KezinSpacing.spacing8,
+    children: [
+      KezinIcon(icon, size: KezinSize.settingsLeadingIcon, color: color),
+      Expanded(
+        child: Text(text, style: style?.copyWith(color: color)),
+      ),
+    ],
+  );
+}
+
+class _Body extends StatelessWidget {
+  const _Body(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: context.kezinText.bodyMedium?.copyWith(
+      color: context.kezinColors.onSurface,
+    ),
+  );
+}

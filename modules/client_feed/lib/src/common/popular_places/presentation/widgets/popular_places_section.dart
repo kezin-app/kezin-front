@@ -7,19 +7,18 @@ import 'package:shared/shared.dart';
 
 /// "Popular places" of the feed (BRQ-03 S1 step 6, A12): a section header and
 /// a horizontal carousel of place tiles with the kind, the name and the
-/// number of upcoming events ("No events yet" at none). The cards are not
-/// tappable (there is no place page yet). With [onCreateHere] each card has
-/// "Create an event here" under it, which starts the event at that place
-/// (the empty city, AC13); null hides it.
+/// number of upcoming events ("No events yet" at none). A tap on a card opens
+/// the page of the place ([onOpenPlace]), which holds "Create an event here"
+/// (AC13); null leaves the cards static.
 class PopularPlacesSection extends StatelessWidget {
   const PopularPlacesSection({
     required this.places,
-    this.onCreateHere,
+    this.onOpenPlace,
     super.key,
   });
 
   final List<PopularPlace> places;
-  final ValueChanged<String>? onCreateHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +48,7 @@ class PopularPlacesSection extends StatelessWidget {
               for (final place in places)
                 SizedBox(
                   width: KezinSize.locationCardTileWidth,
-                  child: _PlaceTile(place: place, onCreateHere: onCreateHere),
+                  child: _PlaceTile(place: place, onOpenPlace: onOpenPlace),
                 ),
             ],
           ),
@@ -60,39 +59,25 @@ class PopularPlacesSection extends StatelessWidget {
 }
 
 class _PlaceTile extends StatelessWidget {
-  const _PlaceTile({required this.place, required this.onCreateHere});
+  const _PlaceTile({required this.place, required this.onOpenPlace});
 
   final PopularPlace place;
-  final ValueChanged<String>? onCreateHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final onCreateHere = this.onCreateHere;
+    final onOpenPlace = this.onOpenPlace;
     final count = place.upcomingEventsCount ?? 0;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
-      children: [
-        KezinLocationCard(
-          title: place.name,
-          activityLabel: count > 0
-              ? l10n.popularPlacesEventsCount(count)
-              : l10n.popularPlacesNoEvents,
-          kindLabel: place.kindLabel,
-          cover: _cover(context),
-          coverAlt: place.coverAlt,
-        ),
-        if (onCreateHere != null)
-          KezinButton(
-            label: l10n.popularPlacesCreateHere,
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
-            expand: false,
-            semanticLabel: l10n.popularPlacesCreateHereFor(place.name),
-            onPressed: () => onCreateHere(place.id),
-          ),
-      ],
+    return KezinLocationCard(
+      title: place.name,
+      activityLabel: count > 0
+          ? l10n.popularPlacesEventsCount(count)
+          : l10n.popularPlacesNoEvents,
+      kindLabel: place.kindLabel,
+      cover: _cover(context),
+      coverAlt: place.coverAlt,
+      onTap: onOpenPlace == null ? null : () => onOpenPlace(place.id),
     );
   }
 

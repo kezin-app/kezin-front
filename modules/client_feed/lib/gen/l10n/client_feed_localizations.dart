@@ -746,18 +746,6 @@ abstract class ClientFeedLocalizations {
   /// **'No events yet'**
   String get popularPlacesNoEvents;
 
-  /// Visible label of "Create an event here" (AC13) under a 176 wide place tile; short so that it fits. popularPlacesCreateHereFor is its full accessible name.
-  ///
-  /// In en, this message translates to:
-  /// **'Create here'**
-  String get popularPlacesCreateHere;
-
-  /// Accessible name of the create here action of a place.
-  ///
-  /// In en, this message translates to:
-  /// **'Create an event at {place}'**
-  String popularPlacesCreateHereFor(String place);
-
   /// Snackbar when saving an event from a feed card failed (BRQ-03 S1.4, A5).
   ///
   /// In en, this message translates to:

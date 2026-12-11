@@ -21,7 +21,7 @@ class FeedStateSlivers extends StatelessWidget {
     required this.onOpenOrganizer,
     required this.onWidenFilters,
     this.onCreateEvent,
-    this.onCreateEventHere,
+    this.onOpenPlace,
     super.key,
   });
 
@@ -29,7 +29,7 @@ class FeedStateSlivers extends StatelessWidget {
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback onWidenFilters;
   final VoidCallback? onCreateEvent;
-  final ValueChanged<String>? onCreateEventHere;
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<FeedBloc, FeedState>(
@@ -42,7 +42,7 @@ class FeedStateSlivers extends StatelessWidget {
           onOpenEvent: onOpenEvent,
           onOpenOrganizer: onOpenOrganizer,
           onCreateEvent: onCreateEvent,
-          onCreateEventHere: onCreateEventHere,
+          onOpenPlace: onOpenPlace,
           onWidenFilters: filters.isEmpty ? null : onWidenFilters,
         );
       }
@@ -67,7 +67,7 @@ class FeedStateSlivers extends StatelessWidget {
           child: FeedEmptyCity(
             onRetry: retry,
             onCreateEvent: onCreateEvent,
-            onCreateEventHere: onCreateEventHere,
+            onOpenPlace: onOpenPlace,
           ),
         );
       }

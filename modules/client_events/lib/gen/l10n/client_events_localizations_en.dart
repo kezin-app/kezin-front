@@ -515,7 +515,31 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPlaceChoose => 'Choose this place';
 
   @override
-  String get eventPlaceAbout => 'About the place';
+  String get eventPlaceAccessRules => 'Access rules';
+
+  @override
+  String get eventPlaceSeason => 'Season';
+
+  @override
+  String get eventPlaceEntry => 'Entry';
+
+  @override
+  String get eventPlacePass => 'Pass';
+
+  @override
+  String get eventPlacePassNeeded => 'Required';
+
+  @override
+  String get eventPlacePassNotNeeded => 'Not required';
+
+  @override
+  String get eventPlaceCreateHere => 'Create an event here';
+
+  @override
+  String get eventPlacePageErrorTitle => 'The place did not load';
+
+  @override
+  String get eventPlacePageErrorDescription => 'Try again in a moment.';
 
   @override
   String get eventPlaceHowToGet => 'How to get there';

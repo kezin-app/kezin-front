@@ -34,7 +34,7 @@ class FeedBody extends StatelessWidget {
     required this.createSearch,
     required this.createDistrictPicker,
     this.onCreateEvent,
-    this.onCreateEventHere,
+    this.onOpenPlace,
     super.key,
   });
 
@@ -54,8 +54,8 @@ class FeedBody extends StatelessWidget {
   /// registered, which hides the entry points (Story 103.7).
   final VoidCallback? onCreateEvent;
 
-  /// "Create an event here" at a popular place; null like [onCreateEvent].
-  final ValueChanged<String>? onCreateEventHere;
+  /// Opens the page of a popular place (A12); null leaves its card static.
+  final ValueChanged<String>? onOpenPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +126,7 @@ class FeedBody extends StatelessWidget {
           createFilterPanel: createFilterPanel,
           createSearch: createSearch,
           onCreateEvent: onCreateEvent,
-          onCreateEventHere: onCreateEventHere,
+          onOpenPlace: onOpenPlace,
           onOpenEvent: onOpenEvent,
           onOpenOrganizer: onOpenOrganizer,
           onWidenFilters: () => unawaited(
