@@ -61,6 +61,9 @@ class SharedLocalizationsRu extends SharedLocalizations {
   String get shellWordmark => 'kezin';
 
   @override
+  String get adminPageBack => 'Назад';
+
+  @override
   String get shellSidebarCollapse => 'Свернуть меню';
 
   @override

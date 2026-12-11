@@ -134,7 +134,7 @@ void main() {
   usePackageAssets();
 
   group('KezinTable', () {
-    testWidgets('data: header 56, rows 64, Surface container Corner/Large', (
+    testWidgets('data: header 56, rows 64, on Surface, no inset of its own', (
       tester,
     ) async {
       await _pump(
@@ -150,20 +150,21 @@ void main() {
       expect(tester.getSize(find.byType(KezinTableHeaderRow)).height, 56);
       expect(_rows(), findsNWidgets(4));
       expect(tester.getSize(_rows().first).height, 64);
-      // The rows span the table minus its 16 padding (the fixed columns
-      // sum 1064).
-      expect(tester.getSize(_rows().first).width, 1184 - 32);
-      final surface = tester.widget<Container>(
+      // The rows span the whole table (the fixed columns sum 1064).
+      expect(
+        tester.getRect(find.byType(KezinTableHeaderRow)).topLeft,
+        tester.getRect(find.byType(KezinTable<_Person>)).topLeft,
+      );
+      expect(tester.getSize(_rows().first).width, 1184);
+      final surface = tester.widget<ColoredBox>(
         find
             .descendant(
               of: find.byType(KezinTable<_Person>),
-              matching: find.byType(Container),
+              matching: find.byType(ColoredBox),
             )
             .first,
       );
-      final decoration = surface.decoration as BoxDecoration?;
-      expect(decoration?.color, _colors(tester).surface);
-      expect(decoration?.borderRadius, KezinShape.radiusLarge);
+      expect(surface.color, _colors(tester).surface);
       expect(find.text('Person 2'), findsOneWidget);
       expect(find.text('user_2'), findsOneWidget);
       expect(find.text('Active'), findsNWidgets(4));
@@ -199,12 +200,12 @@ void main() {
         ),
         width: 1400,
       );
-      // 1400 - 32 padding = 1368; fixed columns 320 + 160 + 200 + 128.
+      // Fixed columns 320 + 160 + 200 + 128.
       final city = find.ancestor(
         of: find.text('Almaty'),
         matching: find.byType(SizedBox),
       );
-      expect(tester.getSize(city.first).width, 1368 - 320 - 160 - 200 - 128);
+      expect(tester.getSize(city.first).width, 1400 - 320 - 160 - 200 - 128);
     });
 
     testWidgets('narrow: columns keep widths and scroll horizontally', (
@@ -233,6 +234,28 @@ void main() {
         tester.getTopLeft(find.text('Person 0')).dx - rowBefore.dx,
         tester.getTopLeft(find.text('Participant')).dx - headerBefore.dx,
       );
+    });
+
+    testWidgets('the horizontal scrollbar has its own strip under the rows', (
+      tester,
+    ) async {
+      Future<double> stripAt(double width) async {
+        await _pump(
+          tester,
+          KezinTable<_Person>(
+            columns: _columns(),
+            rows: _people(3),
+            empty: _empty,
+          ),
+          width: width,
+        );
+        return tester.getRect(find.byType(KezinTable<_Person>)).bottom -
+            tester.getRect(_rows().last).bottom;
+      }
+
+      expect(await stripAt(720), KezinSpacing.spacing12);
+      // Nothing to scroll: no strip.
+      expect(await stripAt(1200), 0);
     });
 
     testWidgets('bounded height: the header row stays while rows scroll', (
@@ -1234,7 +1257,7 @@ void main() {
       expect(last.right, closeTo(header.right, 0.5));
     });
 
-    testWidgets('without a search the filters and toggles sit at the end', (
+    testWidgets('without a search the filters and toggles start at the left', (
       tester,
     ) async {
       await _pump(
@@ -1257,12 +1280,14 @@ void main() {
       );
       final header = tester.getRect(find.byType(KezinTableHeader));
       final toggle = tester.getRect(find.byType(KezinCheckbox));
-      expect(toggle.right, closeTo(header.right, 0.5));
-      // The filter sits just before the toggle, not at the start.
       expect(
         tester.getTopLeft(find.text('State')).dx,
+        closeTo(header.left, 0.5),
+      );
+      expect(
+        toggle.left,
         closeTo(
-          toggle.left - KezinSpacing.spacing12 - KezinSize.tableFilterWidth,
+          header.left + KezinSize.tableFilterWidth + KezinSpacing.spacing12,
           0.5,
         ),
       );

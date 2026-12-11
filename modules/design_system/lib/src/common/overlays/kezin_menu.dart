@@ -62,7 +62,8 @@ class KezinMenu extends StatelessWidget {
   /// width from 840 dp: a popover with an Actions or, with [selection], a
   /// Selection menu) or in a bottom sheet (narrower: a Sheet menu under
   /// [title]; [useRootNavigator] lifts it above a nested navigator).
-  /// Choosing a row closes the menu, then runs the row's callback.
+  /// [alignEnd] lines the popover's end edge up with the anchor's instead of
+  /// centring it. Choosing a row closes the menu, then runs the row's callback.
   /// Completes when the menu is closed.
   static Future<void> show(
     BuildContext anchorContext, {
@@ -70,6 +71,7 @@ class KezinMenu extends StatelessWidget {
     String? title,
     bool selection = false,
     KezinPopoverPlacement placement = KezinPopoverPlacement.bottom,
+    bool alignEnd = false,
     bool useRootNavigator = false,
   }) async {
     final wide =
@@ -97,6 +99,7 @@ class KezinMenu extends StatelessWidget {
       await KezinPopover.show<void>(
         anchorContext,
         placement: placement,
+        alignEnd: alignEnd,
         showArrow: false,
         padded: false,
         builder: (context) => KezinMenu(

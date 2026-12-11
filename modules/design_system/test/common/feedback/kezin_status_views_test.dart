@@ -146,6 +146,27 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('expandAction false: the action hugs its label, centred', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinStateView(
+          title: _title,
+          description: _description,
+          actionLabel: _primary,
+          onAction: _noop,
+          expandAction: false,
+        ),
+        width: 800,
+        layout: (child) => Column(children: [child]),
+      );
+      final view = tester.getRect(find.byType(KezinStateView));
+      final button = tester.getRect(find.byType(KezinButton));
+      expect(button.width, lessThan(view.width / 2));
+      expect(button.center.dx, closeTo(view.center.dx, 0.5));
+    });
+
     test('an action label needs its callback', () {
       expect(
         () => KezinStateView(

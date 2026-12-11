@@ -191,6 +191,12 @@ abstract class SharedLocalizations {
   /// **'kezin'**
   String get shellWordmark;
 
+  /// Product/Desktop/AdminPageHeader: the back action above the title of a Web Admin page opened from another page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get adminPageBack;
+
   /// Product/Desktop/Sidebar icon button (Arrow Back) that switches to the compact layout.
   ///
   /// In en, this message translates to:

@@ -7,6 +7,7 @@ import 'package:shared/ui_desktop.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Product / Desktop / Shell`: `Product/Desktop/Sidebar`,
+/// `Product/Desktop/AdminPageHeader`, `Product/Desktop/SectionNavigation`,
 /// `Product/Desktop/Header` and `Product/Desktop/Footer` of page
 /// `05 — Product · Desktop`, one use case per Figma variant, each in a
 /// stage with a container-width knob. Selection reacts to taps. Sample
@@ -17,6 +18,8 @@ abstract final class DesktopShellFolder {
   /// Families in catalogue order.
   static const List<String> families = [
     'Sidebar',
+    'AdminPageHeader',
+    'SectionNavigation',
     'DesktopHeader',
     'DesktopFooter',
   ];
@@ -103,6 +106,38 @@ abstract final class DesktopShellFolder {
     'Compact': true,
   };
 
+  /// `Product/Desktop/AdminPageHeader`: a section's main page and a page
+  /// opened from it (Figma `Show Back`).
+  static const Map<String, bool> pageHeaderVariants = {
+    'Section page': false,
+    'Child page': true,
+  };
+
+  static const List<String> sectionNavigationVariants = ['Default'];
+
+  static const String pageTitle = 'Метрики';
+
+  static const String pageDescription =
+      'Показатели явки за период. Только суммы, без имён и телефонов.';
+
+  static const String pageNote = 'Пересчитано 11.12.2026 08:30';
+
+  static const String refreshLabel = 'Обновить';
+
+  static const String exportLabel = 'Экспорт';
+
+  static const String addLabel = 'Добавить';
+
+  static const String backLabel = 'Очередь модерации';
+
+  static const String screensLabel = 'Экраны метрик';
+
+  static const List<String> screenLabels = [
+    'Метрики',
+    'Воронка',
+    'Пользователи из Казахстана',
+  ];
+
   static const KezinBadge _dot = KezinBadge.dot(
     size: KezinBadgeSize.small,
     tone: KezinBadgeTone.error,
@@ -148,6 +183,8 @@ abstract final class DesktopShellFolder {
 
   static List<WidgetbookComponent> components() => [
     _sidebar(),
+    _pageHeader(),
+    _sectionNavigation(),
     _desktopHeader(),
     _desktopFooter(),
   ];
@@ -209,6 +246,75 @@ abstract final class DesktopShellFolder {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static KezinSectionNavigation _screens(
+    int selected,
+    ValueChanged<int> onChanged,
+  ) => KezinSectionNavigation(
+    semanticLabel: screensLabel,
+    selectedIndex: selected,
+    links: [
+      for (final (i, label) in screenLabels.indexed)
+        KezinSectionLink(label: label, onPressed: () => onChanged(i)),
+    ],
+  );
+
+  static WidgetbookComponent _pageHeader() => WidgetbookComponent(
+    name: 'AdminPageHeader',
+    useCases: [
+      for (final MapEntry(key: variant, value: child)
+          in pageHeaderVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: _width(context, desktopWidths),
+            child: SelectionValueHost<int>(
+              initialValue: 0,
+              builder: (context, value, onChanged) => KezinAdminPageHeader(
+                title: pageTitle,
+                description: pageDescription,
+                note: child ? null : pageNote,
+                recordCount: child ? 3 : null,
+                onBack: child ? () {} : null,
+                backLabel: child ? backLabel : null,
+                navigation: child ? null : _screens(value, onChanged),
+                actions: [
+                  KezinButton(
+                    label: refreshLabel,
+                    type: KezinButtonType.text,
+                    onPressed: () {},
+                  ),
+                  KezinButton(
+                    label: exportLabel,
+                    type: KezinButtonType.outlined,
+                    onPressed: () {},
+                  ),
+                  KezinButton(label: addLabel, onPressed: () {}),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _sectionNavigation() => WidgetbookComponent(
+    name: 'SectionNavigation',
+    useCases: [
+      for (final variant in sectionNavigationVariants)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: _width(context, desktopWidths),
+            child: SelectionValueHost<int>(
+              initialValue: 0,
+              builder: (context, value, onChanged) =>
+                  _screens(value, onChanged),
             ),
           ),
         ),

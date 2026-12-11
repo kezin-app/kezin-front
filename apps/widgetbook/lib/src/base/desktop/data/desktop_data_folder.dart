@@ -4,8 +4,9 @@ import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// `Base / Desktop / Data`: `Desktop/Table` and `Desktop/TableHeader` of
-/// page `02 — Base · Desktop`, one use case per Figma variant, each in a
+/// `Base / Desktop / Data`: `Desktop/Table`, `Desktop/TableHeader`,
+/// `Desktop/FilterRow` and `Desktop/TableRowMenu` of page `02 — Base ·
+/// Desktop`, one use case per Figma variant, each in a
 /// stage with a container-width knob (the Figma Regular 1152 and Compact
 /// 720 frames and the narrowest phone). Sample texts are catalogue content,
 /// not app text.
@@ -15,6 +16,8 @@ abstract final class DesktopDataFolder {
   static const List<String> families = [
     'Table',
     'TableHeader',
+    'FilterRow',
+    'TableRowMenu',
   ];
 
   /// Stage widths: Figma Table Regular and Compact, and 320.
@@ -36,9 +39,21 @@ abstract final class DesktopDataFolder {
 
   static const String searchField = 'Имя или e-mail';
 
-  static const String dateFrom = 'Дата с';
+  static const String periodLabel = 'Период';
 
-  static const String dateTo = 'Дата по';
+  static const String applyLabel = 'Применить';
+
+  static const String cancelLabel = 'Отмена';
+
+  static const String allValue = 'Все';
+
+  static const String languageLabel = 'Язык';
+
+  static const List<String> languages = ['Все', 'RU', 'KK'];
+
+  static const String toggleLabel = 'Только новые';
+
+  static const String openLabel = 'Открыть';
 
   static const String participantColumn = 'Участник';
 
@@ -86,6 +101,18 @@ abstract final class DesktopDataFolder {
 
   static const List<String> headerVariants = ['Regular', 'Compact'];
 
+  /// Whether the row has a search.
+  static const Map<String, bool> filterRowVariants = {
+    'Filters': false,
+    'With search': true,
+  };
+
+  /// Whether an action of the row is running.
+  static const Map<String, bool> rowMenuVariants = {
+    'Default': false,
+    'Loading': true,
+  };
+
   static const List<String> _names = [
     'Айдана Н.',
     'Ерлан К.',
@@ -109,6 +136,8 @@ abstract final class DesktopDataFolder {
   static List<WidgetbookComponent> components() => [
     _table(),
     _tableHeader(),
+    _filterRow(),
+    _tableRowMenu(),
   ];
 
   static WidgetbookFolder folder() =>
@@ -160,6 +189,68 @@ abstract final class DesktopDataFolder {
         ),
     ],
   );
+
+  static WidgetbookComponent _filterRow() => WidgetbookComponent(
+    name: 'FilterRow',
+    useCases: [
+      for (final MapEntry(key: variant, value: search)
+          in filterRowVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: width(context),
+            child: KezinFilterRow(
+              search: search
+                  ? const KezinSearchBar(placeholder: searchField)
+                  : null,
+              filters: const [
+                _SamplePeriod(),
+                _SampleSelect(label: statusColumn),
+                _SampleSelect(label: cityColumn),
+                _SampleLanguage(),
+              ],
+              toggles: [
+                KezinCheckbox(
+                  label: toggleLabel,
+                  selection: KezinCheckboxSelection.unchecked,
+                  onChanged: (_) {},
+                ),
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _tableRowMenu() => WidgetbookComponent(
+    name: 'TableRowMenu',
+    useCases: [
+      for (final MapEntry(key: variant, value: loading)
+          in rowMenuVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: widths.last,
+            child: KezinTableRowMenu(
+              semanticLabel: moreLabel,
+              loading: loading,
+              items: sampleActions(),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static List<KezinMenuItem> sampleActions() => [
+    KezinMenuItem(label: openLabel, onSelected: () {}),
+    KezinMenuItem(label: blockLabel, onSelected: () {}),
+    KezinMenuItem(
+      label: deleteLabel,
+      destructive: true,
+      separated: true,
+      onSelected: () {},
+    ),
+  ];
 
   /// Rows per page of the use cases (Figma 4 of 48 gives 12 pages).
   static const int defaultPageSize = 4;
@@ -217,25 +308,69 @@ class _SampleHeader extends StatelessWidget {
       ),
     ],
     searchLabel: DesktopDataFolder.searchLabel,
-    search: const KezinTextField(
-      label: DesktopDataFolder.searchField,
-      size: KezinTextFieldSize.compact,
-    ),
-    filters: const [
-      KezinTextField(
-        label: DesktopDataFolder.dateFrom,
-        size: KezinTextFieldSize.compact,
-      ),
-      KezinTextField(
-        label: DesktopDataFolder.dateTo,
-        size: KezinTextFieldSize.compact,
-      ),
-    ],
+    search: const KezinSearchBar(placeholder: DesktopDataFolder.searchField),
+    filters: const [_SamplePeriod()],
     filtersAction: KezinButton(
       label: DesktopDataFolder.filtersLabel,
       type: KezinButtonType.outlined,
       leadingIcon: KezinIcons.filter,
       onPressed: () {},
+    ),
+  );
+}
+
+/// A period filter of the sample rows.
+class _SamplePeriod extends StatelessWidget {
+  const _SamplePeriod();
+
+  @override
+  Widget build(BuildContext context) => KezinDateRangeField(
+    label: DesktopDataFolder.periodLabel,
+    applyLabel: DesktopDataFolder.applyLabel,
+    cancelLabel: DesktopDataFolder.cancelLabel,
+    firstDate: DateTime(2026),
+    lastDate: DateTime(2026, 12, 31),
+    value: DateTimeRange(
+      start: DateTime(2026, 11, 14),
+      end: DateTime(2026, 12, 11),
+    ),
+    onChanged: (_) {},
+  );
+}
+
+/// A select filter with nothing chosen.
+class _SampleSelect extends StatelessWidget {
+  const _SampleSelect({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => KezinSelectField<int>(
+    label: label,
+    value: 0,
+    options: const [
+      KezinSelectOption(value: 0, label: DesktopDataFolder.allValue),
+      KezinSelectOption(value: 1, label: DesktopDataFolder.activeStatus),
+    ],
+    onChanged: (_) {},
+  );
+}
+
+/// A segmented filter under the label of the row.
+class _SampleLanguage extends StatelessWidget {
+  const _SampleLanguage();
+
+  @override
+  Widget build(BuildContext context) => KezinFilterField(
+    label: DesktopDataFolder.languageLabel,
+    child: KezinSegmentedControl(
+      semanticLabel: DesktopDataFolder.languageLabel,
+      segments: [
+        for (final language in DesktopDataFolder.languages)
+          KezinSegment(label: language),
+      ],
+      selectedIndex: 0,
+      onChanged: (_) {},
     ),
   );
 }
@@ -357,11 +492,9 @@ class _TableDemoState extends State<_TableDemo> {
           label: DesktopDataFolder.actionsColumn,
           width: 128,
           cellBuilder: (context, row) => KezinTableCell.actions([
-            KezinIconButton(
-              icon: KezinIcons.moreVert,
+            KezinTableRowMenu(
               semanticLabel: DesktopDataFolder.moreLabel,
-              type: KezinButtonType.text,
-              onPressed: () {},
+              items: DesktopDataFolder.sampleActions(),
             ),
           ]),
         ),

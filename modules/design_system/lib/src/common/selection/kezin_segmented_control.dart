@@ -1,5 +1,6 @@
 import 'package:design_system/src/common/actions/internal/kezin_action_frame.dart';
 import 'package:design_system/src/common/actions/internal/kezin_action_style.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_filter_scope.dart';
 import 'package:design_system/src/common/selection/kezin_segment.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
@@ -23,6 +24,9 @@ import 'package:material_ui/material_ui.dart';
 /// selected segment); while a segment has focus, the left and right arrows
 /// (mirrored in RTL) move focus and selection to the neighbouring enabled
 /// segment. Screen readers announce the group with [semanticLabel].
+///
+/// In a desktop `KezinFilterRow` the segments are 40 high, so the control
+/// is 48 like the fields beside it.
 class KezinSegmentedControl extends StatefulWidget {
   const KezinSegmentedControl({
     required this.segments,
@@ -200,6 +204,7 @@ class _SegmentItem extends StatelessWidget {
         ? color
         : color.withValues(alpha: KezinState.disabledContent);
     final icon = segment.icon;
+    final filter = KezinFilterScope.of(context);
     return KezinActionFrame(
       style: KezinActionStyle(
         background: selected ? scheme.surfaceContainerLowest : null,
@@ -213,10 +218,13 @@ class _SegmentItem extends StatelessWidget {
       selected: selected,
       inMutuallyExclusiveGroup: true,
       focusNode: focusNode,
-      minSize: const Size(KezinSize.segmentMinWidth, KezinSize.buttonMedium),
-      padding: const EdgeInsets.symmetric(
+      minSize: Size(
+        KezinSize.segmentMinWidth,
+        filter ? KezinSize.buttonSmall : KezinSize.buttonMedium,
+      ),
+      padding: EdgeInsets.symmetric(
         horizontal: KezinSpacing.spacing8,
-        vertical: KezinSpacing.spacing12,
+        vertical: filter ? KezinSpacing.spacing8 : KezinSpacing.spacing12,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
