@@ -2,6 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/places_ui_harness.dart';
@@ -66,6 +67,41 @@ void main() {
       await expectMeetsWcagAa(tester);
     });
   }
+
+  testWidgets('Save stays in view while the long form scrolls', (
+    tester,
+  ) async {
+    final l10n = placesL10n(const Locale('en'));
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    await pumpPlaceForm(tester, placeId: SeededPlaces.taryId);
+    final save = buttonLabeled(l10n.placeFormSave).hitTestable();
+    expect(save, findsOneWidget);
+    final before = tester.getRect(save);
+
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, -2000),
+    );
+    await tester.pump();
+
+    expect(buttonLabeled(l10n.placeFormBack).hitTestable(), findsNothing);
+    expect(tester.getRect(save), before);
+  });
+
+  testWidgets('the map point dialog is a panel, not as wide as the window', (
+    tester,
+  ) async {
+    final l10n = placesL10n(const Locale('en'));
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    await pumpPlaceForm(tester, placeId: 'new');
+    await tapVisible(tester, buttonLabeled(l10n.placeFormChooseOnMap));
+    await settleAdmin(tester);
+
+    expect(
+      tester.getSize(find.byType(KezinDesktopLocationPicker)).width,
+      KezinSize.productPanelWidth,
+    );
+  });
 
   group('pickers open as an overlay above the content', () {
     const locale = Locale('ru');

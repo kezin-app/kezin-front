@@ -38,7 +38,8 @@ class PlaceExceptionsEditor extends StatelessWidget {
             title: l10n.placeFormExceptionsTitle,
             description: l10n.placeFormExceptionsHelper,
           ),
-          for (final exception in controller.exceptions)
+          for (final (index, exception) in controller.exceptions.indexed) ...[
+            if (index > 0) const KezinDivider(),
             PlaceExceptionRow(
               key: ObjectKey(exception),
               exception: exception,
@@ -46,6 +47,7 @@ class PlaceExceptionsEditor extends StatelessWidget {
               onChanged: controller.changed,
               onRemove: () => controller.removeException(exception),
             ),
+          ],
           if (error != null)
             Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
           if (availability == KezinFieldAvailability.enabled)
@@ -144,11 +146,11 @@ class PlaceExceptionRow extends StatelessWidget {
               ),
             ),
             if (availability == KezinFieldAvailability.enabled)
-              KezinIconButton(
-                icon: KezinIcons.trash,
-                semanticLabel: l10n.placeFormRemoveException,
+              KezinButton(
+                label: l10n.placeFormRemoveException,
                 type: KezinButtonType.text,
                 size: KezinButtonSize.small,
+                expand: false,
                 onPressed: onRemove,
               ),
           ],

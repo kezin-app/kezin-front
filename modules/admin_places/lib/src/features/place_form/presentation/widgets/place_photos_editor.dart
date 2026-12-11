@@ -3,6 +3,7 @@ import 'package:admin_places/src/features/place_form/domain/entities/place_form_
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_photo_upload/place_photo_upload_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/controllers/place_form_controller.dart';
 import 'package:admin_places/src/features/place_form/presentation/extensions/place_form_labels_x.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_grid.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_photo_row.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_photo_upload_area.dart';
 import 'package:design_system/design_system.dart';
@@ -68,7 +69,7 @@ class PlacePhotosEditor extends StatelessWidget {
                   return Padding(
                     key: ValueKey(photo.mediaId),
                     padding: const EdgeInsets.only(
-                      bottom: KezinSpacing.spacing16,
+                      bottom: KezinSpacing.spacing24,
                     ),
                     child: PlacePhotoRow(
                       photo: photo,
@@ -107,7 +108,15 @@ class PlacePhotosEditor extends StatelessWidget {
                 style: text.bodySmall?.copyWith(color: scheme.error),
               ),
             if (editable && !full)
-              PlacePhotoUploadArea(photoCount: photos.length)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: PlaceFormGrid.twoColumns,
+                  ),
+                  child: PlacePhotoUploadArea(photoCount: photos.length),
+                ),
+              )
             else if (editable)
               Text(
                 l10n.placeFormPhotosFull,
