@@ -20,8 +20,45 @@ import 'package:shared/shared.dart';
 /// request; a user appearing from the registration completes it, so the
 /// shell opens the Feed (Story 101.3, D6).
 @RoutePage()
-class RootNavigationScreen extends StatelessWidget {
+class RootNavigationScreen extends StatefulWidget {
   const RootNavigationScreen({super.key});
+
+  @override
+  State<RootNavigationScreen> createState() => _RootNavigationScreenState();
+}
+
+class _RootNavigationScreenState extends State<RootNavigationScreen> {
+  /// Whether the last settled session state was a confirmed guest. A reload
+  /// then keeps the shell; a first load or a retry after an error does not.
+  bool _lastSettledWasGuest = false;
+
+  /// The id of the user the stack last showed.
+  String? _userId;
+
+  /// Changes when one user id is replaced by another directly, so nothing of
+  /// the previous account stays mounted.
+  int _accountChanges = 0;
+
+  /// Folds [state] into the history the stack depends on. It only follows the
+  /// states in order, so building twice for one state changes nothing.
+  void _track(UserState state) {
+    final user = state.user;
+    if (user != null) {
+      if (_userId != null && _userId != user.id) _accountChanges++;
+      _userId = user.id;
+      _lastSettledWasGuest = false;
+      return;
+    }
+    _userId = null;
+    switch (state.status) {
+      case SuccessStateStatus():
+        _lastSettledWasGuest = true;
+      case ErrorStateStatus():
+        _lastSettledWasGuest = false;
+      case InitialStateStatus() || LoadingStateStatus():
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,49 +77,52 @@ class RootNavigationScreen extends StatelessWidget {
         }
       },
       child: BlocBuilder<UserBloc, UserState>(
-        builder: (context, state) => Stack(
-          children: [
-            Positioned.fill(
-              child: ListenableBuilder(
-                listenable: Listenable.merge([
-                  signInRequest.requested,
-                  registrationRequest.requested,
-                  signInRequest.accountEpoch,
-                  signInRequest.presentedAbove,
-                  registrationRequest.presentedAbove,
-                  deletionRequest.notice,
-                ]),
-                builder: (context, child) => KeyedSubtree(
-                  key: ValueKey(signInRequest.accountEpoch.value),
-                  child: AutoRouter.declarative(
-                    routes: (_) => clientRoutesForUserState(
-                      state,
-                      signInRequested: signInRequest.requested.value,
-                      registrationRequested:
-                          registrationRequest.requested.value,
-                      deletion: deletionRequest.notice.value,
-                      flowPresentedAbove:
-                          signInRequest.presentedAbove.value ||
-                          registrationRequest.presentedAbove.value,
+        builder: (context, state) {
+          _track(state);
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: ListenableBuilder(
+                  listenable: Listenable.merge([
+                    signInRequest.requested,
+                    registrationRequest.requested,
+                    signInRequest.presentedAbove,
+                    registrationRequest.presentedAbove,
+                    deletionRequest.notice,
+                  ]),
+                  builder: (context, child) => KeyedSubtree(
+                    key: ValueKey(_accountChanges),
+                    child: AutoRouter.declarative(
+                      routes: (_) => clientRoutesForUserState(
+                        state,
+                        signInRequested: signInRequest.requested.value,
+                        registrationRequested:
+                            registrationRequest.requested.value,
+                        deletion: deletionRequest.notice.value,
+                        flowPresentedAbove:
+                            signInRequest.presentedAbove.value ||
+                            registrationRequest.presentedAbove.value,
+                        lastSettledWasGuest: _lastSettledWasGuest,
+                      ),
+                      onPopRoute: (route, _) {
+                        if (route.name == AuthWrapperRoute.name) {
+                          _clearAfterBuild(signInRequest.clear);
+                        } else if (route.name == RegistrationRoute.name) {
+                          _clearAfterBuild(registrationRequest.clear);
+                        } else if (route.name == AccountDeletionRoute.name) {
+                          _clearAfterBuild(deletionRequest.clear);
+                        }
+                      },
                     ),
-                    onPopRoute: (route, _) {
-                      if (route.name == AuthWrapperRoute.name) {
-                        _clearAfterBuild(signInRequest.clear);
-                      } else if (route.name == RegistrationRoute.name) {
-                        _clearAfterBuild(registrationRequest.clear);
-                      } else if (route.name == AccountDeletionRoute.name) {
-                        _clearAfterBuild(deletionRequest.clear);
-                      }
-                    },
                   ),
                 ),
               ),
-            ),
-            if (state.user == null &&
-                (state.status.isError || state.status.isLoading))
-              Positioned.fill(child: _SessionLoadFailure(state: state)),
-          ],
-        ),
+              if (state.user == null &&
+                  (state.status.isError || state.status.isLoading))
+                Positioned.fill(child: _SessionLoadFailure(state: state)),
+            ],
+          );
+        },
       ),
     );
   }

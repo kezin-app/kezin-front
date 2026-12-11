@@ -189,10 +189,10 @@ class SessionEndCoordinator {
       _ended = false;
       signInRequest.clear();
       // Another account must not land on the previous user's screens and
-      // forms: the whole stack is rebuilt on the Feed.
+      // forms: the root stack rebuilds itself on the Feed when the user id
+      // changes.
       if (fresh != null && fresh.id != _staleUserId) {
         onOtherAccountSignedIn?.call();
-        signInRequest.resetForNewAccount();
       }
     }
   }
