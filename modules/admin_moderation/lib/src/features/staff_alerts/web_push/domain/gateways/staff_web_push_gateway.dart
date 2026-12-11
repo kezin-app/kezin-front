@@ -2,10 +2,8 @@ import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/entit
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 
-/// What the browser offers for web push. Only a browser implements it
-/// (`apps/admin_app`); everywhere else `UnsupportedStaffWebPushGateway`
-/// answers "unsupported", so the module compiles and tests off the web.
-/// A browser error is a failure; no method throws.
+/// What the browser offers for web push. Off the web it answers
+/// "unsupported". A browser error is a failure; no method throws.
 abstract interface class StaffWebPushGateway {
   /// The current notification permission; never opens a prompt.
   FutureEither<WebPushPermission> permission();

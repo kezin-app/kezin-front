@@ -44,9 +44,6 @@ void main() {
     await registerAdminAuthFakes(sl);
     await registerAdminModerationFakes(sl);
     await registerAdminUsersFakes(sl);
-    sl.registerSingleton<StaffWebPushGateway>(
-      const UnsupportedStaffWebPushGateway(),
-    );
 
     sessionStates = StreamController<StaffSessionState>.broadcast();
     sessionBloc = _MockSessionBloc();

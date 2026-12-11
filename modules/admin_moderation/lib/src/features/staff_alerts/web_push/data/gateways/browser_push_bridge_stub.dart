@@ -1,4 +1,4 @@
-import 'package:admin_app/src/common/data/web_push/browser_push_bridge.dart';
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_push_bridge.dart';
 
 /// The bridge off the web: no browser, no push.
 BrowserPushBridge createBrowserPushBridge() => const _UnsupportedBridge();

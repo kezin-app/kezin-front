@@ -109,10 +109,11 @@ class ShellHarness {
     await AdminCompliancePackageModule().init(gh);
     await AdminAnalyticsPackageModule().init(gh);
     await AdminUsersPackageModule().init(gh);
-    // No browser in tests: web push is unsupported.
-    sl.registerSingleton<StaffWebPushGateway>(
-      webPush ?? const UnsupportedStaffWebPushGateway(),
-    );
+    // Off the web the module's own gateway reports an unsupported browser.
+    if (webPush != null) {
+      await sl.unregister<StaffWebPushGateway>();
+      sl.registerSingleton<StaffWebPushGateway>(webPush);
+    }
     await AdminPlacesPackageModule().init(gh);
     // The app registers only real data sources; the harness swaps in the
     // seeded fakes before anything resolves them.
