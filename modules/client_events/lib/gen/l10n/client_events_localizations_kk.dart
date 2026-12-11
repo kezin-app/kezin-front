@@ -235,12 +235,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPageRoute => 'Бағыт';
 
   @override
-  String get eventPageMeetMarker => 'Жиналатын орын';
-
-  @override
-  String get eventPageVisitMarker => 'Кездесу орны';
-
-  @override
   String eventPagePlaceHoursOpen(String intervals) {
     return 'Ашық $intervals';
   }

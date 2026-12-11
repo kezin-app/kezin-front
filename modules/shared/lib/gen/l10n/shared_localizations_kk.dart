@@ -142,12 +142,6 @@ class SharedLocalizationsKk extends SharedLocalizations {
   String get qrCodeLoading => 'QR-код жүктелуде';
 
   @override
-  String get mapAttribution => '© OpenStreetMap contributors';
-
-  @override
-  String get mapUnavailable => 'Карта қолжетімсіз';
-
-  @override
   String get locationSelected => 'Таңдалды';
 
   @override

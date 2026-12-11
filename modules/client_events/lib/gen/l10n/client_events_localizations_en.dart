@@ -234,12 +234,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageRoute => 'Route';
 
   @override
-  String get eventPageMeetMarker => 'Meeting point';
-
-  @override
-  String get eventPageVisitMarker => 'Event location';
-
-  @override
   String eventPagePlaceHoursOpen(String intervals) {
     return 'Open $intervals';
   }

@@ -51,8 +51,6 @@
   "eventPageMeetLabelNote": "Жиналу: {address} ({note})",
   "eventPageVisitLabel": "Іс-шара: {address}",
   "eventPageRoute": "Бағыт",
-  "eventPageMeetMarker": "Жиналатын орын",
-  "eventPageVisitMarker": "Кездесу орны",
   "eventPagePlaceHoursOpen": "Ашық {intervals}",
   "eventPagePlaceHoursClosed": "Бұл күні жабық",
   "eventPagePlaceHoursAsOf": "{hours} · {date} бойынша",

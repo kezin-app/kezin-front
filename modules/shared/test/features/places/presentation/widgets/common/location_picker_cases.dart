@@ -40,13 +40,6 @@ Widget _results(List<String> log) => Column(
   ],
 );
 
-/// The screen's map preview without tiles.
-const Widget _map = KezinMapPreview(
-  target: KezinMapTarget.both,
-  meetLabel: 'Сбор: парковка у Медеу',
-  visitLabel: 'Активность: Көк-Жайлау',
-);
-
 Widget _picker({
   required bool desktop,
   KezinLocationPickerStatus status = KezinLocationPickerStatus.search,
@@ -79,7 +72,6 @@ Widget _picker({
           selectedLabel: selectedLabel,
           selectedName: selected ? _place : null,
           selectedAddress: selectedAddress,
-          map: _map,
           errorTitle: error ? _errorTitle : null,
           errorMessage: error ? _errorMessage : null,
           retryLabel: 'Повторить',
@@ -103,7 +95,6 @@ Widget _picker({
           selectedLabel: selectedLabel,
           selectedName: selected ? _place : null,
           selectedAddress: selectedAddress,
-          map: _map,
           errorTitle: error ? _errorTitle : null,
           errorMessage: error ? _errorMessage : null,
           retryLabel: 'Повторить',
@@ -133,7 +124,7 @@ void locationPickerCases({required bool desktop}) {
   final width = desktop ? 960.0 : 408.0;
 
   group('$kind LocationPicker', () {
-    testWidgets('search: field, results, map; Choose disabled', (tester) async {
+    testWidgets('search: field, results; Choose disabled', (tester) async {
       final log = <String>[];
       await pumpProduct(
         tester,
@@ -143,7 +134,6 @@ void locationPickerCases({required bool desktop}) {
       expect(find.text(_title), findsOneWidget);
       expect(find.byType(KezinCombobox<String>), findsOneWidget);
       expect(find.text('Медеу'), findsOneWidget);
-      expect(find.byType(KezinMapPreview), findsOneWidget);
       expect(find.text(_place), findsNothing);
       expect(_button(tester, _choose).onPressed, isNull);
       await tester.tap(find.text('Медеу'));
@@ -152,7 +142,7 @@ void locationPickerCases({required bool desktop}) {
       expect(log, ['result Медеу', 'cancel', 'cancel']);
     });
 
-    testWidgets('selected: place block (live), map, Choose enabled', (
+    testWidgets('selected: place block (live), Choose enabled', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -169,7 +159,6 @@ void locationPickerCases({required bool desktop}) {
       expect(find.text('Медеу'), findsNothing);
       expect(find.text('Выбранное место'), findsOneWidget);
       expect(find.text(_address), findsOneWidget);
-      expect(find.byType(KezinMapPreview), findsOneWidget);
       final block = find.ancestor(
         of: find.text(_address),
         matching: find.byWidgetPredicate(
@@ -214,7 +203,7 @@ void locationPickerCases({required bool desktop}) {
       );
     });
 
-    testWidgets('error: state view with Retry instead of results and map', (
+    testWidgets('error: state view with Retry instead of results', (
       tester,
     ) async {
       final log = <String>[];
@@ -229,7 +218,6 @@ void locationPickerCases({required bool desktop}) {
       );
       expect(find.byType(KezinStateView), findsOneWidget);
       expect(find.text(_errorTitle), findsOneWidget);
-      expect(find.byType(KezinMapPreview), findsNothing);
       expect(find.text('Медеу'), findsNothing);
       expect(find.byType(KezinCombobox<String>), findsOneWidget);
       expect(_button(tester, _choose).onPressed, isNull);

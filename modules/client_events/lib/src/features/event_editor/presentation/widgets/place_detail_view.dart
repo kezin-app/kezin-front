@@ -1,21 +1,24 @@
+import 'dart:async';
+
 import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/presentation/helpers/event_route_links.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/presentation/helpers/place_format.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_facts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_hero.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/place_map.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_top_bar.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The page of a catalog place (BRQ-04 S7.3; Figma «Страница места»): the
 /// photos edge to edge, a rounded sheet over them with the name, the
 /// address, the upcoming meetups, the description, the access rules or the
-/// weekly hours, the map with the directions and the tips, and the one
+/// weekly hours, the directions with the route button and the tips, and the one
 /// action pinned at the bottom: «Выбрать это место» in the event form (S7.4)
 /// or «Создать встречу здесь» from the feed (BRQ-03 A12).
 ///
@@ -178,7 +181,11 @@ class _Sheet extends StatelessWidget {
                 PlaceFacts(place: place),
                 if (point != null || howToGet != null)
                   KezinSectionHeader(title: l10n.eventPlaceHowToGet),
-                if (point != null) PlaceMap(point: point),
+                if (point != null)
+                  KezinPlaceRoute(
+                    routeLabel: l10n.eventPageRoute,
+                    onRoute: () => unawaited(openRoute(point)),
+                  ),
                 if (howToGet != null) _Body(howToGet),
                 if (tips != null) ...[
                   KezinSectionHeader(title: l10n.eventPlaceTips),
