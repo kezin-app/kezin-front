@@ -123,6 +123,46 @@ void main() {
     expect(find.textContaining('18+'), findsNothing);
   });
 
+  testWidgets('stub: date at the start edge, status at the end edge', (
+    tester,
+  ) async {
+    for (final direction in TextDirection.values) {
+      for (final width in [358.0, 408.0]) {
+        await pumpProduct(
+          tester,
+          _card(status: KezinEventCardStatus.joined),
+          width: width,
+          direction: direction,
+        );
+        final rect = tester.getRect(card);
+        final day = tester.getRect(find.text('7'));
+        final status = tester.getRect(
+          find.widgetWithText(
+            KezinStatusLabel,
+            _label(KezinEventCardStatus.joined),
+          ),
+        );
+        final ltr = direction == TextDirection.ltr;
+        final reason = '$direction, $width';
+        expect(
+          ltr ? day.left - rect.left : rect.right - day.right,
+          KezinSpacing.spacing16,
+          reason: reason,
+        );
+        expect(
+          ltr ? rect.right - status.right : status.left - rect.left,
+          KezinSpacing.spacing16,
+          reason: reason,
+        );
+        expect(
+          day.center.dy,
+          tester.getCenter(find.text('нояб')).dy,
+          reason: reason,
+        );
+      }
+    }
+  });
+
   testWidgets('optional parts hide; no Save without onSaveChanged', (
     tester,
   ) async {
