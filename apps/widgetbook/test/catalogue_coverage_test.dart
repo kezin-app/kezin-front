@@ -15,6 +15,9 @@ const _notInCatalogue = <String, String>{
   'KezinFieldInput':
       'Bare input inside the fields and the message composer; shown '
       'through them.',
+  'KezinOverscrollPin':
+      'Scroll helper without a look of its own; holds the top of a screen '
+      'in place while the page is pulled.',
   'KezinPressable':
       'Interaction frame without a look of its own; shown in every product '
       'row use case.',
