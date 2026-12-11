@@ -697,5 +697,9 @@
   "incidentClosedSection": "Closing record",
   "incidentFactRootCause": "Root cause",
   "incidentFactFix": "Fix",
-  "incidentFactJustification": "Why it is not a personal-data breach"
+  "incidentFactJustification": "Why it is not a personal-data breach",
+  "incidentErrorDateTimeRequired": "Enter the date and time.",
+  "@incidentErrorDateTimeRequired": {
+    "description": "Error of the incident dialogs when the date or the time field is empty or cannot be read."
+  }
 }

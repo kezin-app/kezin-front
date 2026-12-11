@@ -2966,18 +2966,6 @@ abstract class ClientEventsLocalizations {
   /// **'Time'**
   String get eventEditorTimeLabel;
 
-  /// Event editor (BRQ-04): DD.MM
-  ///
-  /// In en, this message translates to:
-  /// **'DD.MM'**
-  String get eventEditorDatePlaceholder;
-
-  /// Event editor (BRQ-04): HH:MM
-  ///
-  /// In en, this message translates to:
-  /// **'HH:MM'**
-  String get eventEditorTimePlaceholder;
-
   /// Event editor (BRQ-04): For example, 14.12
   ///
   /// In en, this message translates to:

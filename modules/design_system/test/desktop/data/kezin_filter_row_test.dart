@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_field_control.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,6 +88,7 @@ void main() {
     expect({for (final rect in labels) rect.top}, hasLength(1));
     expect(labels.first.left, 0);
     final controls = [
+      tester.getRect(find.byType(KezinFieldControl)),
       pill(tester, 'All'),
       pill(tester, 'A much longer option than the field'),
       tester.getRect(find.byType(KezinSegmentedControl)),

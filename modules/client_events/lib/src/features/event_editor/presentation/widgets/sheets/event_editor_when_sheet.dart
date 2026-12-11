@@ -262,8 +262,7 @@ class EventEditorWhenRow extends StatelessWidget {
               child: KezinDateField(
                 label: l10n.eventEditorDateLabel,
                 value: date,
-                inputMode: KezinFieldInputMode.editable,
-                masked: true,
+                withYear: false,
                 required: true,
                 focusNode: dateFocus,
                 firstDate: today,
@@ -273,7 +272,6 @@ class EventEditorWhenRow extends StatelessWidget {
                 currentDate: today,
                 pickerTitle: l10n.eventEditorDatePickerTitle,
                 confirmLabel: l10n.eventEditorDatePickerConfirm,
-                placeholder: l10n.eventEditorDatePlaceholder,
                 helperText: dateHelper,
                 errorText: dateError,
                 useRootNavigator: true,
@@ -290,15 +288,12 @@ class EventEditorWhenRow extends StatelessWidget {
                 value: time == null
                     ? null
                     : TimeOfDay(hour: time.hour, minute: time.minute),
-                inputMode: KezinFieldInputMode.editable,
-                masked: true,
                 required: true,
                 focusNode: timeFocus,
                 pickerTitle: timePickerTitle,
                 confirmLabel: l10n.eventEditorDone,
                 timezoneLabel: l10n.eventEditorTimezone,
                 quickTimes: quickTimes,
-                placeholder: l10n.eventEditorTimePlaceholder,
                 errorText: timeError,
                 useRootNavigator: true,
                 onChanged: (value) => onTime(

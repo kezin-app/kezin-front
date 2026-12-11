@@ -2785,6 +2785,12 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Why it is not a personal-data breach'**
   String get incidentFactJustification;
+
+  /// Error of the incident dialogs when the date or the time field is empty or cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date and time.'**
+  String get incidentErrorDateTimeRequired;
 }
 
 class _AdminComplianceLocalizationsDelegate

@@ -1525,4 +1525,7 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   @override
   String get incidentFactJustification =>
       'Неге бұл дербес деректерді қорғаудың бұзылуы емес';
+
+  @override
+  String get incidentErrorDateTimeRequired => 'Күні мен уақытын көрсетіңіз.';
 }

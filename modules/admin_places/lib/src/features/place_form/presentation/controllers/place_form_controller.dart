@@ -38,12 +38,6 @@ class PlaceIntervalEdit {
   final TimeOfDay? opens;
   final TimeOfDay? closes;
 
-  PlaceIntervalEdit copyWith({TimeOfDay? opens, TimeOfDay? closes}) =>
-      PlaceIntervalEdit(
-        opens: opens ?? this.opens,
-        closes: closes ?? this.closes,
-      );
-
   PlaceInterval toInterval() =>
       PlaceInterval(opens: _format(opens), closes: _format(closes));
 

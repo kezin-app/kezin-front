@@ -1803,12 +1803,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorTimeLabel => 'Time';
 
   @override
-  String get eventEditorDatePlaceholder => 'DD.MM';
-
-  @override
-  String get eventEditorTimePlaceholder => 'HH:MM';
-
-  @override
   String get eventEditorDateExample => 'For example, 14.12';
 
   @override

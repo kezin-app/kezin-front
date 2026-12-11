@@ -186,7 +186,7 @@
   },
   "fieldDateInvalid": "Enter the date as {example}",
   "@fieldDateInvalid": {
-    "description": "Error under an editable Shared/DateField when the text is not a date; example is a sample date in the locale format.",
+    "description": "Error under Shared/DateField when the text is not a date; example is a sample date in the format of the mask.",
     "placeholders": {
       "example": {
         "type": "String"
@@ -195,7 +195,7 @@
   },
   "fieldDateOutOfRange": "Choose a date from {first} to {last}",
   "@fieldDateOutOfRange": {
-    "description": "Error under an editable Shared/DateField or Shared/DateRangeField when a typed date is outside the allowed dates.",
+    "description": "Error under Shared/DateField or Shared/DateRangeField when a typed date is outside the allowed dates.",
     "placeholders": {
       "first": {
         "type": "String"
@@ -207,7 +207,7 @@
   },
   "fieldDateRangeInvalid": "Enter the period as {example}",
   "@fieldDateRangeInvalid": {
-    "description": "Error under an editable Shared/DateRangeField when the text is not a period; example is a sample period in the locale format.",
+    "description": "Error under Shared/DateRangeField when the text is not a period; example is a sample period in the format of the mask.",
     "placeholders": {
       "example": {
         "type": "String"
@@ -216,11 +216,11 @@
   },
   "fieldDateRangeOrder": "The end of the period is before its start",
   "@fieldDateRangeOrder": {
-    "description": "Error under an editable Shared/DateRangeField when the typed end date is before the start date."
+    "description": "Error under Shared/DateRangeField when the typed end date is before the start date."
   },
   "fieldTimeInvalid": "Enter the time as {example}",
   "@fieldTimeInvalid": {
-    "description": "Error under an editable Shared/TimeField when the text is not a time; example is a sample time.",
+    "description": "Error under Shared/TimeField when the text is not a time; example is a sample time.",
     "placeholders": {
       "example": {
         "type": "String"
@@ -233,11 +233,11 @@
   },
   "fieldOpenCalendar": "Open calendar",
   "@fieldOpenCalendar": {
-    "description": "Accessible name of the chevron button of an editable Shared/DateField or Shared/DateRangeField."
+    "description": "Accessible name of the calendar button of Shared/DateField or Shared/DateRangeField."
   },
   "fieldOpenTimePicker": "Choose time",
   "@fieldOpenTimePicker": {
-    "description": "Accessible name of the chevron button of an editable Shared/TimeField."
+    "description": "Accessible name of the clock button of Shared/TimeField."
   },
   "comboboxResults": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
   "@comboboxResults": {
@@ -250,11 +250,11 @@
   },
   "fieldDateUnavailable": "This day is not available",
   "@fieldDateUnavailable": {
-    "description": "Error under an editable Shared/DateField or Shared/DateRangeField when a typed day is within the allowed dates but not selectable."
+    "description": "Error under Shared/DateField or Shared/DateRangeField when a typed day is within the allowed dates but not selectable."
   },
   "fieldTimeStep": "Choose minutes in steps of {step}",
   "@fieldTimeStep": {
-    "description": "Error under an editable Shared/TimeField when the typed minutes are not a multiple of the minute step.",
+    "description": "Error under Shared/TimeField when the typed minutes are not a multiple of the minute step.",
     "placeholders": {
       "step": {
         "type": "int"
@@ -469,5 +469,17 @@
   "navigationLabel": "Navigation",
   "@navigationLabel": {
     "description": "Default accessible name of a navigation group (Desktop/NavigationRail) when the caller gives none."
+  },
+  "fieldDatePlaceholder": "DD.MM.YYYY",
+  "@fieldDatePlaceholder": {
+    "description": "Placeholder of Shared/DateField: the mask of a typed date with a year; Shared/DateRangeField shows it twice."
+  },
+  "fieldDayMonthPlaceholder": "DD.MM",
+  "@fieldDayMonthPlaceholder": {
+    "description": "Placeholder of a Shared/DateField typed without a year: day and month."
+  },
+  "fieldTimePlaceholder": "HH:MM",
+  "@fieldTimePlaceholder": {
+    "description": "Placeholder of Shared/TimeField: the mask of a typed 24-hour time."
   }
 }

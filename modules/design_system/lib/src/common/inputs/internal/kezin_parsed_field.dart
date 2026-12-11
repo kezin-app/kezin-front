@@ -1,31 +1,30 @@
+import 'package:design_system/src/common/inputs/internal/kezin_digit_mask_formatter.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_editable_field.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What [KezinParsedField.parse] made of the text: a value or the error
 /// message to show.
 typedef KezinParseResult<V> = ({V? value, String? error});
 
-/// The editable Date, DateRange and Time fields (`Input Mode=Editable`):
-/// typed text in the locale's format, read when the field loses focus or
-/// on Enter.
+/// The masked Date, DateRange and Time fields: digits typed under [mask],
+/// with the icon of the picker ([trailingIcon]) at the end.
 ///
-/// An empty text clears the value; a text [parse] cannot read keeps the
-/// text and shows its error (the caller's [errorText] wins); a read value
-/// is reported once and shown again in the canonical [format]. The
-/// chevron button calls [openPicker] with the control's context and the
-/// current value (the typed text when it reads); a picked value replaces
-/// the text, and a dismissed picker reads typed text not yet read.
-/// Outside changes of [value] (and of the locale) update the text while
-/// the field is not being edited.
+/// A complete text is read at once; a text that reads is reported through
+/// [onChanged] and calls [onCompleted] (the owner moves the focus on). A
+/// text that is not complete yet, or that [parse] cannot read, has no
+/// value: the value is reported as null, so a form never submits a date
+/// its field no longer shows. The error of an unreadable text shows when
+/// the text is complete or the field loses focus, and the text stays (the
+/// caller's [errorText] wins). When the owner keeps a value the user
+/// emptied, the field shows it again on blur.
 ///
-/// A masked field sets [completeLength]: the text is read as soon as it
-/// has that many characters, without waiting for the blur, and a text
-/// that reads calls [onCompleted] (the owner moves the focus on). A masked
-/// field selects its text when it gets the focus, so typing replaces it.
-/// [trailingIcon] replaces the chevron of the picker button.
+/// The text is selected when the field gets the focus, so typing replaces
+/// it. The icon button calls [openPicker] with the control's context and
+/// the current value; a picked value replaces the text, and a dismissed
+/// picker reads typed text not yet read. Outside changes of [value] update
+/// the text while the field is not being edited.
 class KezinParsedField<V extends Object> extends StatefulWidget {
   const KezinParsedField({
     required this.label,
@@ -34,19 +33,16 @@ class KezinParsedField<V extends Object> extends StatefulWidget {
     required this.parse,
     required this.openPicker,
     required this.pickerLabel,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.completeLength,
+    required this.trailingIcon,
+    required this.mask,
+    required this.placeholder,
     this.onCompleted,
     this.onChanged,
-    this.placeholder,
     this.helperText,
     this.errorText,
     this.successText,
     this.required = false,
     this.availability = KezinFieldAvailability.enabled,
-    this.inputFormatters,
-    this.keyboardType,
     this.focusNode,
     this.autofocus = false,
     super.key,
@@ -54,32 +50,28 @@ class KezinParsedField<V extends Object> extends StatefulWidget {
 
   final String label;
   final V? value;
-  final String Function(BuildContext context, V value) format;
+  final String Function(V value) format;
   final KezinParseResult<V> Function(BuildContext context, String text) parse;
   final Future<V?> Function(BuildContext anchor, V? current) openPicker;
 
-  /// Accessible name of the chevron button.
+  /// Accessible name of the picker button.
   final String pickerLabel;
-  final KezinIcons? leadingIcon;
 
-  /// The icon of the picker button; null keeps the chevron.
-  final KezinIcons? trailingIcon;
+  /// The icon of the picker button.
+  final KezinIcons trailingIcon;
 
-  /// The length of a complete masked text; null reads on blur and Enter
-  /// only.
-  final int? completeLength;
+  /// A pattern of [KezinDigitMaskFormatter].
+  final String mask;
 
   /// A complete typed text was read into a value.
   final VoidCallback? onCompleted;
   final ValueChanged<V?>? onChanged;
-  final String? placeholder;
+  final String placeholder;
   final String? helperText;
   final String? errorText;
   final String? successText;
   final bool required;
   final KezinFieldAvailability availability;
-  final List<TextInputFormatter>? inputFormatters;
-  final TextInputType? keyboardType;
   final FocusNode? focusNode;
   final bool autofocus;
 
@@ -97,7 +89,6 @@ class _KezinParsedFieldState<V extends Object>
   String? _parseError;
   bool _edited = false;
   bool _picking = false;
-  Locale? _locale;
 
   FocusNode get _focusNode =>
       widget.focusNode ?? (_ownFocusNode ??= FocusNode());
@@ -105,20 +96,8 @@ class _KezinParsedFieldState<V extends Object>
   @override
   void initState() {
     super.initState();
+    _showValue();
     _focusNode.addListener(_onFocus);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // The format needs the locale: the first text is written here, and
-    // written again in a new locale unless the user is editing it.
-    final locale = Localizations.maybeLocaleOf(context);
-    if (locale != _locale) {
-      final first = _locale == null;
-      _locale = locale;
-      if (first || (!_edited && _parseError == null)) _showValue();
-    }
   }
 
   @override
@@ -128,7 +107,9 @@ class _KezinParsedFieldState<V extends Object>
       (oldWidget.focusNode ?? _ownFocusNode)?.removeListener(_onFocus);
       _focusNode.addListener(_onFocus);
     }
-    if (oldWidget.value != widget.value && !_edited) {
+    // An unreadable text was reported as null and stays with its error.
+    final unread = widget.value == null && _parseError != null;
+    if (oldWidget.value != widget.value && !_edited && !unread) {
       _parseError = null;
       _showValue();
     }
@@ -144,12 +125,12 @@ class _KezinParsedFieldState<V extends Object>
 
   void _showValue() {
     final value = widget.value;
-    _controller.text = value == null ? '' : widget.format(context, value);
+    _controller.text = value == null ? '' : widget.format(value);
   }
 
   void _onFocus() {
-    if (_focusNode.hasFocus && widget.completeLength != null) {
-      // A masked text is typed anew: the first digit replaces what is there
+    if (_focusNode.hasFocus) {
+      // The text is typed anew: the first digit replaces what is there
       // (an end prefilled after the start, for example).
       _controller.selection = TextSelection(
         baseOffset: 0,
@@ -166,16 +147,18 @@ class _KezinParsedFieldState<V extends Object>
     final text = _controller.text.trim();
     if (text.isEmpty) {
       setState(() => _parseError = null);
-      if (widget.value != null) widget.onChanged?.call(null);
+      _reportNone();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _restoreKept());
       return false;
     }
     final result = widget.parse(context, text);
     final value = result.value;
     if (value == null) {
       setState(() => _parseError = result.error);
+      _reportNone();
       return false;
     }
-    final shown = widget.format(context, value);
+    final shown = widget.format(value);
     setState(() {
       _parseError = null;
       if (_controller.text != shown) _controller.text = shown;
@@ -184,12 +167,26 @@ class _KezinParsedFieldState<V extends Object>
     return true;
   }
 
+  void _reportNone() {
+    if (widget.value != null) widget.onChanged?.call(null);
+  }
+
+  /// An emptied field whose owner kept the value shows it again.
+  void _restoreKept() {
+    if (!mounted || _edited || _focusNode.hasFocus) return;
+    if (widget.value != null && _controller.text.isEmpty) _showValue();
+  }
+
   void _onTextChanged(String text) {
     _edited = true;
     if (_parseError != null) setState(() => _parseError = null);
-    if (text.length == widget.completeLength && _read()) {
-      widget.onCompleted?.call();
+    if (text.length != widget.mask.length) {
+      _reportNone();
+      return;
     }
+    // A digit replaced inside the text leaves the focus where it is.
+    final atEnd = _controller.selection.extentOffset == text.length;
+    if (_read() && atEnd) widget.onCompleted?.call();
   }
 
   Future<void> _pick() async {
@@ -216,7 +213,7 @@ class _KezinParsedFieldState<V extends Object>
     setState(() {
       _edited = false;
       _parseError = null;
-      _controller.text = widget.format(context, picked);
+      _controller.text = widget.format(picked);
     });
     if (picked != widget.value) widget.onChanged?.call(picked);
   }
@@ -233,7 +230,6 @@ class _KezinParsedFieldState<V extends Object>
     errorText: widget.errorText ?? _parseError,
     successText: widget.successText,
     required: widget.required,
-    leadingIcon: widget.leadingIcon,
     trailingIcon: widget.trailingIcon,
     trailingLabel: widget.pickerLabel,
     onTrailingPressed: _pick,
@@ -241,8 +237,8 @@ class _KezinParsedFieldState<V extends Object>
     onSubmitted: (_) {
       if (_edited) _read();
     },
-    inputFormatters: widget.inputFormatters,
-    keyboardType: widget.keyboardType,
+    inputFormatters: [KezinDigitMaskFormatter(widget.mask)],
+    keyboardType: TextInputType.number,
     textInputAction: TextInputAction.done,
     autofocus: widget.autofocus,
   );

@@ -2,8 +2,8 @@ import 'package:admin_compliance/src/common/presentation/extensions/admin_compli
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The "From" and "To" days of a log filter. A day is chosen with the date
-/// picker or typed; the range is checked when the filter is applied.
+/// The "From" and "To" days of a log filter. A day is typed or
+/// chosen in the calendar; the range is checked when the filter is applied.
 class LogDateRangeFields extends StatelessWidget {
   const LogDateRangeFields({
     required this.from,
@@ -37,7 +37,6 @@ class LogDateRangeFields extends StatelessWidget {
           value: from,
           firstDate: first,
           lastDate: now,
-          clearable: true,
           onChanged: onFromChanged,
         ),
         KezinDateField(
@@ -46,7 +45,6 @@ class LogDateRangeFields extends StatelessWidget {
           value: to,
           firstDate: first,
           lastDate: now,
-          clearable: true,
           errorText: rangeError ? l10n.complianceFilterRangeError : null,
           onChanged: onToChanged,
         ),

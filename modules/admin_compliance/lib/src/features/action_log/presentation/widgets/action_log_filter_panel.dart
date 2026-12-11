@@ -41,6 +41,9 @@ class _ActionLogFilterPanelState extends State<ActionLogFilterPanel> {
   late DateTime? _to = widget.filter.to;
   bool _invalid = false;
 
+  /// Rebuilds the date fields on Reset, with any text that is not a date.
+  int _resets = 0;
+
   @override
   void dispose() {
     _actor.dispose();
@@ -103,6 +106,7 @@ class _ActionLogFilterPanelState extends State<ActionLogFilterPanel> {
     }
     setState(() {
       _emergency = false;
+      _resets++;
       _from = null;
       _to = null;
       _invalid = false;
@@ -170,6 +174,7 @@ class _ActionLogFilterPanelState extends State<ActionLogFilterPanel> {
             errorText: _idError(_caseId),
           ),
           LogDateRangeFields(
+            key: ValueKey(_resets),
             from: _from,
             to: _to,
             rangeError: _invalid && _rangeError,

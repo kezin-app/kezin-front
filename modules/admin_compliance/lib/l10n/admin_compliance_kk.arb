@@ -594,5 +594,6 @@
   "incidentClosedSection": "Жабу туралы жазба",
   "incidentFactRootCause": "Негізгі себебі",
   "incidentFactFix": "Түзету",
-  "incidentFactJustification": "Неге бұл дербес деректерді қорғаудың бұзылуы емес"
+  "incidentFactJustification": "Неге бұл дербес деректерді қорғаудың бұзылуы емес",
+  "incidentErrorDateTimeRequired": "Күні мен уақытын көрсетіңіз."
 }

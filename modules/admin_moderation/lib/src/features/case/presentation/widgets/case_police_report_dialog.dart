@@ -43,28 +43,36 @@ class _CasePoliceReportDialogContentState
   final _reference = TextEditingController();
   final _note = TextEditingController();
   final _now = DateTime.now();
+  final _timeFocus = FocusNode();
 
-  late DateTime _date = DateUtils.dateOnly(_now);
-  late TimeOfDay _time = TimeOfDay.fromDateTime(_now);
+  late DateTime? _date = DateUtils.dateOnly(_now);
+  late TimeOfDay? _time = TimeOfDay.fromDateTime(_now);
   bool _submitted = false;
   String? _failureMessage;
 
   @override
   void dispose() {
+    _timeFocus.dispose();
     _reference.dispose();
     _note.dispose();
     super.dispose();
   }
 
-  DateTime get _reportedAt =>
-      DateTime(_date.year, _date.month, _date.day, _time.hour, _time.minute);
+  /// Null while the fields hold no date or no time.
+  DateTime? get _reportedAt {
+    final date = _date;
+    final time = _time;
+    return date == null || time == null
+        ? null
+        : DateTime(date.year, date.month, date.day, time.hour, time.minute);
+  }
 
   bool get _referenceInvalid {
     final length = _reference.text.trim().length;
     return length == 0 || length > PoliceReportRules.referenceMaxLength;
   }
 
-  bool get _timeInvalid => _reportedAt.isAfter(DateTime.now());
+  bool get _timeInvalid => _reportedAt?.isAfter(DateTime.now()) ?? true;
 
   bool get _noteInvalid =>
       _note.text.trim().length > PoliceReportRules.noteMaxLength;
@@ -74,13 +82,19 @@ class _CasePoliceReportDialogContentState
       _submitted = true;
       _failureMessage = null;
     });
-    if (_referenceInvalid || _timeInvalid || _noteInvalid) return;
+    final reportedAt = _reportedAt;
+    if (_referenceInvalid ||
+        _timeInvalid ||
+        _noteInvalid ||
+        reportedAt == null) {
+      return;
+    }
     context.read<PoliceReportBloc>().add(
       PoliceReportSubmittedEvent(
         PoliceReportRequest(
           caseId: widget.caseId,
           reference: _reference.text,
-          reportedAt: _reportedAt.toUtc(),
+          reportedAt: reportedAt.toUtc(),
           note: _note.text,
         ),
       ),
@@ -153,11 +167,12 @@ class _CasePoliceReportDialogContentState
                 confirmLabel: l10n.casePoliceConfirm,
                 required: true,
                 errorText: _submitted && _timeInvalid
-                    ? l10n.casePoliceErrorReportedAt
+                    ? _reportedAt == null
+                          ? l10n.moderationErrorDateTimeRequired
+                          : l10n.casePoliceErrorReportedAt
                     : null,
-                onChanged: (value) {
-                  if (value != null) setState(() => _date = value);
-                },
+                onChanged: (value) => setState(() => _date = value),
+                onCompleted: _timeFocus.requestFocus,
                 availability: availability,
               ),
               KezinTimeField(
@@ -165,9 +180,8 @@ class _CasePoliceReportDialogContentState
                 value: _time,
                 confirmLabel: l10n.casePoliceConfirm,
                 required: true,
-                onChanged: (value) {
-                  if (value != null) setState(() => _time = value);
-                },
+                onChanged: (value) => setState(() => _time = value),
+                focusNode: _timeFocus,
                 availability: availability,
               ),
               KezinTextArea(

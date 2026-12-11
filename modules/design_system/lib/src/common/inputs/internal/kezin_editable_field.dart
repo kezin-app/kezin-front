@@ -5,6 +5,7 @@ import 'package:design_system/src/common/inputs/internal/kezin_field_label.dart'
 import 'package:design_system/src/common/inputs/internal/kezin_field_root.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_field_style.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_field_supporting.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_filter_scope.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/common/inputs/kezin_field_input.dart';
 import 'package:design_system/src/common/inputs/kezin_text_field.dart';
@@ -85,6 +86,8 @@ class KezinEditableField extends StatelessWidget {
     final error = errorText;
     final success = error == null ? successText : null;
     final disabled = availability.isDisabled;
+    // In a filter row every label looks the same, above a pill or a field.
+    final filter = KezinFilterScope.of(context);
     final style = KezinFieldStyle.of(
       context.kezinColors,
       context.kezinText,
@@ -108,8 +111,10 @@ class KezinEditableField extends StatelessWidget {
         KezinFieldLabel(
           label: label,
           required: required,
-          style: style.labelStyle,
-          color: style.label,
+          style: filter ? context.kezinText.labelLarge : style.labelStyle,
+          color: filter && !disabled && error == null
+              ? context.kezinColors.onSurfaceVariant
+              : style.label,
           requiredColor: style.requiredMark,
         ),
         KeyedSubtree(

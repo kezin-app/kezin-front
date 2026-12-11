@@ -35,10 +35,19 @@ class PlaceAccessEditor extends StatelessWidget {
     return DateTime(_year, month, day);
   }
 
-  static String? _format(DateTime? date) => date == null
+  static String? _format(KezinDayMonth? day) => day == null
       ? null
-      : '${date.month.toString().padLeft(2, '0')}-'
-            '${date.day.toString().padLeft(2, '0')}';
+      : '${day.month.toString().padLeft(2, '0')}-'
+            '${day.day.toString().padLeft(2, '0')}';
+
+  static KezinDayMonth? _dayOf(DateTime? date) =>
+      date == null ? null : (day: date.day, month: date.month);
+
+  void _setStart(KezinDayMonth? day) =>
+      controller.setSeason(start: _format(day), end: controller.seasonEnd);
+
+  void _setEnd(KezinDayMonth? day) =>
+      controller.setSeason(start: controller.seasonStart, end: _format(day));
 
   @override
   Widget build(BuildContext context) {
@@ -66,13 +75,10 @@ class PlaceAccessEditor extends StatelessWidget {
                 firstDate: DateTime(_year),
                 lastDate: DateTime(_year, 12, 31),
                 confirmLabel: l10n.placeFormPickerConfirm,
-                placeholder: l10n.placeFormPickerEmptyValue,
-                clearable: true,
                 availability: availability,
-                onChanged: (value) => controller.setSeason(
-                  start: _format(value),
-                  end: controller.seasonEnd,
-                ),
+                withYear: false,
+                onDayMonthChanged: _setStart,
+                onChanged: (value) => _setStart(_dayOf(value)),
               ),
               KezinDateField(
                 label: l10n.placeFormSeasonEnd,
@@ -80,13 +86,10 @@ class PlaceAccessEditor extends StatelessWidget {
                 firstDate: DateTime(_year),
                 lastDate: DateTime(_year, 12, 31),
                 confirmLabel: l10n.placeFormPickerConfirm,
-                placeholder: l10n.placeFormPickerEmptyValue,
-                clearable: true,
                 availability: availability,
-                onChanged: (value) => controller.setSeason(
-                  start: controller.seasonStart,
-                  end: _format(value),
-                ),
+                withYear: false,
+                onDayMonthChanged: _setEnd,
+                onChanged: (value) => _setEnd(_dayOf(value)),
               ),
             ],
           ),

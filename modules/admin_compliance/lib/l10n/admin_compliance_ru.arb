@@ -594,5 +594,6 @@
   "incidentClosedSection": "Запись о закрытии",
   "incidentFactRootCause": "Первопричина",
   "incidentFactFix": "Исправление",
-  "incidentFactJustification": "Почему это не нарушение защиты персональных данных"
+  "incidentFactJustification": "Почему это не нарушение защиты персональных данных",
+  "incidentErrorDateTimeRequired": "Укажите дату и время."
 }

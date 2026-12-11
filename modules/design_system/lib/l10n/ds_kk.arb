@@ -83,5 +83,8 @@
   "splitPaneResize": "Панельдердің өлшемін өзгерту",
   "resizablePanelResize": "Енін өзгерту: {title}",
   "navigationRailMenu": "Мәзірді ашу",
-  "navigationLabel": "Навигация"
+  "navigationLabel": "Навигация",
+  "fieldDatePlaceholder": "КК.АА.ЖЖЖЖ",
+  "fieldDayMonthPlaceholder": "КК.АА",
+  "fieldTimePlaceholder": "СС:ММ"
 }

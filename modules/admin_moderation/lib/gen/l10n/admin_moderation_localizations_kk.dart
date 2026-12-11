@@ -2794,4 +2794,7 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты.';
+
+  @override
+  String get moderationErrorDateTimeRequired => 'Күні мен уақытын көрсетіңіз.';
 }
