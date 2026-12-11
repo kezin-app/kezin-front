@@ -84,7 +84,10 @@ void main() {
               child: GuestWall(
                 title: 'Title',
                 description: 'Description',
-                benefits: benefits,
+                benefits: [
+                  for (final benefit in benefits)
+                    (icon: KezinIcons.person, label: benefit),
+                ],
                 destination: _destination,
                 showBackBar: showBackBar,
               ),

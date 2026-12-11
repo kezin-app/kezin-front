@@ -1,6 +1,6 @@
 // The Commercial badge (BRQ-02 S7, A11, R9, R10, AC11) on the real bloc, use
-// case and repository with the profile server faked, in the Profile tab
-// composition: who has it, where it shows, what the switch does, and the
+// case and repository with the profile server faked, with the own profile
+// beside it: who has it, where it shows, what the switch does, and the
 // loading state of the switch while it saves.
 import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -45,8 +45,8 @@ Future<ClientTestRouter> _pump(
   );
   return pumpClientRoutes(
     tester,
-    routes: [ownProfileHostRoute, profileEditorHostRoute],
-    path: OwnProfileTestPaths.host,
+    routes: [commercialHostRoute, profileEditorHostRoute],
+    path: OwnProfileTestPaths.commercial,
     locale: locale,
     size: const Size(360, 1600),
   );

@@ -11,6 +11,11 @@ abstract final class ClientProfilePaths {
   static const String dataExport = '/data-export';
   static const String deleteAccount = '/delete-account';
 
+  /// Root paths opened from Settings: where the user is signed in (BRQ-01
+  /// A19) and the Commercial label (BRQ-02 S7).
+  static const String devices = '/devices';
+  static const String commercial = '/commercial';
+
   /// Root paths: the registration walls a guest meets (BRQ-01 S11).
   static const String profileWall = '/profile-wall/:userId';
   static const String requestWall = '/request-wall/:requestId';

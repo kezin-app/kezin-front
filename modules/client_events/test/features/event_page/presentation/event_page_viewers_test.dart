@@ -331,13 +331,13 @@ List<ShownWhen<_Relation>> _rows(ClientEventsLocalizations l10n) => [
     'Chat entry',
     brq: 'BRQ-09 S1, A1, A2',
     when: _members,
-    finder: () => buttonLabelled(l10n.eventPageChatEntry),
+    finder: () => rowLabelled(l10n.eventPageChatEntry),
   ),
   ShownWhen(
     'Add to calendar',
     brq: 'BRQ-08 S3, AC8',
     when: _members,
-    finder: () => buttonLabelled(l10n.eventCalendarAdd),
+    finder: () => rowLabelled(l10n.eventCalendarAdd),
   ),
   ShownWhen(
     'Invitation notice',

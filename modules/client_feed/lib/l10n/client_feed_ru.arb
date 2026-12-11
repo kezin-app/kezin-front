@@ -11,18 +11,18 @@
   "onboardingOfflineTitle": "Нет подключения",
   "onboardingErrorTitle": "Не удалось загрузить варианты",
   "onboardingLoadingDescription": "Минуту.",
-  "nearYouExplanationTitle": "Показать события рядом?",
-  "nearYouExplanationBody": "Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие события выше. Оно остаётся на телефоне и не сохраняется.",
+  "nearYouExplanationTitle": "Показать встречи рядом?",
+  "nearYouExplanationBody": "Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Оно остаётся на телефоне и не сохраняется.",
   "nearYouExplanationAllow": "Разрешить",
   "nearYouExplanationNotNow": "Не сейчас",
   "districtPickerTitle": "Выберите район",
-  "districtPickerDescription": "События этого района будут выше в ленте.",
+  "districtPickerDescription": "Встречи этого района будут выше в ленте.",
   "districtPickerLoading": "Загружаем районы",
   "districtPickerRetry": "Повторить",
   "districtPickerOfflineTitle": "Нет соединения",
   "districtPickerErrorTitle": "Не удалось загрузить районы",
   "districtPickerEmptyTitle": "Районов пока нет",
-  "districtPickerEmptyDescription": "В ленте показаны события всего города.",
+  "districtPickerEmptyDescription": "В ленте показаны встречи всего города.",
   "nearYouSettingsTitle": "Геолокация для Kezin выключена",
   "nearYouSettingsMessage": "Используется выбранный район. Чтобы использовать ваше местоположение, включите его в настройках.",
   "nearYouSettingsOpen": "Открыть настройки",
@@ -89,7 +89,7 @@
   "feedFilteredEmptyTitle": "Нет встреч по вашим фильтрам",
   "feedFilteredEmptyDescription": "Измените фильтры или сбросьте их.",
   "feedFiltersReset": "Сбросить фильтры",
-  "searchPlaceholder": "Поиск встреч",
+  "searchPlaceholder": "Найти встречу, место или занятие",
   "searchCancel": "Отмена",
   "searchRecentTitle": "Недавние запросы",
   "searchClearHistory": "Очистить историю",
@@ -114,8 +114,8 @@
   "feedBeFirstDescription": "В вашем городе пока нет ближайших встреч. Создайте первую, и другие смогут присоединиться.",
   "popularPlacesTitle": "Популярные места",
   "popularPlacesNoEvents": "Пока нет встреч",
-  "feedSaveFailedAdd": "Не удалось сохранить событие. Попробуйте ещё раз.",
-  "feedSaveFailedRemove": "Не удалось убрать событие из сохранённых. Попробуйте ещё раз.",
+  "feedSaveFailedAdd": "Не удалось сохранить встречу. Попробуйте ещё раз.",
+  "feedSaveFailedRemove": "Не удалось убрать встречу из сохранённых. Попробуйте ещё раз.",
   "feedGreetingMorning": "Доброе утро",
   "feedGreetingDay": "Добрый день",
   "feedGreetingEvening": "Добрый вечер",
@@ -138,5 +138,17 @@
   "feedModeBannerTitle": "Лента по времени",
   "feedModeBannerMessage": "Без учёта интересов и действий — только город и район.",
   "feedModeBannerAction": "Вернуть мою ленту",
-  "feedEndDescription": "Не нашли своё? Соберите людей сами — это займёт минуту."
+  "feedEndDescription": "Не нашли своё? Соберите людей сами — это займёт минуту.",
+  "feedGreetingNamed": "{greeting}, {name}",
+  "@feedGreetingNamed": {
+    "description": "The greeting by the hour with the first name of the user.",
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

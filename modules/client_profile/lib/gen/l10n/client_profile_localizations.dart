@@ -140,18 +140,6 @@ abstract class ClientProfileLocalizations {
   /// **'Log out'**
   String get profileEditLogout;
 
-  /// No description provided for @profileEditLogoutDialogMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You will need to sign in again to access your account.'**
-  String get profileEditLogoutDialogMessage;
-
-  /// No description provided for @profileEditLogoutDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Log out?'**
-  String get profileEditLogoutDialogTitle;
-
   /// No description provided for @profileEditTitle.
   ///
   /// In en, this message translates to:
@@ -1418,42 +1406,6 @@ abstract class ClientProfileLocalizations {
   /// **'Appeal'**
   String get requestActionAppeal;
 
-  /// No description provided for @profilePreferencesNotificationsAndSounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications and sounds'**
-  String get profilePreferencesNotificationsAndSounds;
-
-  /// No description provided for @profilePreferencesAppearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get profilePreferencesAppearance;
-
-  /// No description provided for @profilePreferencesLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get profilePreferencesLanguage;
-
-  /// No description provided for @profilePreferencesDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get profilePreferencesDevices;
-
-  /// No description provided for @profileSupportFaq.
-  ///
-  /// In en, this message translates to:
-  /// **'FAQ'**
-  String get profileSupportFaq;
-
-  /// No description provided for @profileSupportSupport.
-  ///
-  /// In en, this message translates to:
-  /// **'Support'**
-  String get profileSupportSupport;
-
   /// No description provided for @appVersionWithBuild.
   ///
   /// In en, this message translates to:
@@ -1477,6 +1429,18 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Build number: {buildNumber}'**
   String appBuildNumberValue(String buildNumber);
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @commercialScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial activity'**
+  String get commercialScreenTitle;
 }
 
 class _ClientProfileLocalizationsDelegate

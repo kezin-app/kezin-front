@@ -502,7 +502,10 @@ abstract final class ProductMessagingAccount {
             child: KezinRegistrationWall(
               title: title,
               description: description,
-              benefits: benefits,
+              benefits: [
+                for (final benefit in benefits)
+                  (icon: KezinIcons.person, label: benefit),
+              ],
               registerLabel: register,
               onRegister: () {},
               signInLabel: haveAccount,
@@ -536,7 +539,10 @@ abstract final class ProductMessagingAccount {
                   child: GuestWall(
                     title: title,
                     description: description,
-                    benefits: benefits,
+                    benefits: [
+                      for (final benefit in benefits)
+                        (icon: KezinIcons.person, label: benefit),
+                    ],
                     destination: const PendingDestination.tab(
                       ClientMainTab.myEvents,
                     ),

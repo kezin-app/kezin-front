@@ -6,8 +6,6 @@
   "profileEditDiscardChangesMessage": "Your profile changes have not been saved.",
   "profileEditDiscardChangesTitle": "Leave without saving?",
   "profileEditLogout": "Log out",
-  "profileEditLogoutDialogMessage": "You will need to sign in again to access your account.",
-  "profileEditLogoutDialogTitle": "Log out?",
   "profileEditTitle": "Edit Profile",
   "revokeSession": "Revoke",
   "revokeSessionDialogMessage": "This device will need to sign in again.",
@@ -935,12 +933,6 @@
   "@requestActionAppeal": {
     "description": "Button of a report reply or a moderation decision in My requests: opens the appeal form (BRQ-11)."
   },
-  "profilePreferencesNotificationsAndSounds": "Notifications and sounds",
-  "profilePreferencesAppearance": "Appearance",
-  "profilePreferencesLanguage": "Language",
-  "profilePreferencesDevices": "Devices",
-  "profileSupportFaq": "FAQ",
-  "profileSupportSupport": "Support",
   "appVersionWithBuild": "Version {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
@@ -975,5 +967,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileSettings": "Settings",
+  "commercialScreenTitle": "Commercial activity"
 }

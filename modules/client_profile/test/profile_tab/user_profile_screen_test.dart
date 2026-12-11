@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_profile/src/common/domain/own_profile_changes.dart';
-import 'package:client_profile/src/features/commercial/presentation/blocs/commercial/commercial_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability.dart';
@@ -27,21 +26,11 @@ class _MockOwnProfileBloc extends Mock implements OwnProfileBloc {}
 
 class _MockProfilePhotosBloc extends Mock implements ProfilePhotosBloc {}
 
-class _MockCommercialBloc extends Mock implements CommercialBloc {}
-
 class _MockSummaryBloc extends Mock implements RequestsSummaryBloc {}
 
 _MockSummaryBloc _summaryBloc() {
   final bloc = _MockSummaryBloc();
   when(() => bloc.state).thenReturn(const RequestsSummaryState());
-  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
-  when(bloc.close).thenAnswer((_) async {});
-  return bloc;
-}
-
-_MockCommercialBloc _commercialBloc() {
-  final bloc = _MockCommercialBloc();
-  when(() => bloc.state).thenReturn(const CommercialState());
   when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
   when(bloc.close).thenAnswer((_) async {});
   return bloc;
@@ -132,7 +121,6 @@ Future<ClientTestRouter> _pumpTab(
                   BlocProvider<ProfilePhotosBloc>.value(
                     value: _photosBloc(),
                   ),
-                  BlocProvider<CommercialBloc>.value(value: _commercialBloc()),
                   BlocProvider<RequestsSummaryBloc>.value(
                     value: _summaryBloc(),
                   ),
@@ -206,34 +194,31 @@ void main() {
       expect(shell.pushedPaths, ['/editor', '/settings']);
     });
 
-    final rows = <String, String>{
-      'Notifications and sounds': ClientNotificationsPaths.settings,
-      'Appearance': '/appearance',
-      'Language': '/locale',
-      'My requests': ClientProfilePaths.myRequests,
-      'Devices': '/devices',
-    };
-    for (final MapEntry(key: row, value: path) in rows.entries) {
-      testWidgets('the $row row opens $path', (tester) async {
-        final shell = await _pumpTab(tester);
-
-        await tester.ensureVisible(find.text(row));
-        await tester.tap(find.text(row));
-        await tester.pump();
-
-        expect(shell.pushedPaths, [path]);
-      });
-    }
-
-    testWidgets('FAQ and Support do nothing yet', (tester) async {
+    testWidgets('My requests opens its page', (tester) async {
       final shell = await _pumpTab(tester);
 
-      await tester.ensureVisible(find.text('FAQ'));
-      await tester.tap(find.text('FAQ'));
-      await tester.tap(find.text('Support'));
+      await tester.ensureVisible(find.text('My requests'));
+      await tester.tap(find.text('My requests'));
       await tester.pump();
 
-      expect(shell.pushedPaths, isEmpty);
+      expect(shell.pushedPaths, [ClientProfilePaths.myRequests]);
+    });
+
+    testWidgets('shows the person only: settings are behind the cover action', (
+      tester,
+    ) async {
+      await _pumpTab(tester);
+
+      for (final row in [
+        'Notifications and sounds',
+        'Appearance',
+        'Language',
+        'Devices',
+        'Log out',
+        'I organize commercially',
+      ]) {
+        expect(find.text(row), findsNothing, reason: row);
+      }
     });
 
     testWidgets('wrappedRoute builds the bloc from DI and starts it', (
@@ -247,13 +232,11 @@ void main() {
         // The fake environment registered the real blocs; the test swaps them.
         await GetIt.instance.unregister<OwnProfileBloc>();
         await GetIt.instance.unregister<ProfilePhotosBloc>();
-        await GetIt.instance.unregister<CommercialBloc>();
         await GetIt.instance.unregister<RequestsSummaryBloc>();
         GetIt.instance.registerFactory<OwnProfileBloc>(
           () => OwnProfileBloc(useCase, OwnProfileChanges()),
         );
         GetIt.instance.registerFactory<ProfilePhotosBloc>(_photosBloc);
-        GetIt.instance.registerFactory<CommercialBloc>(_commercialBloc);
         GetIt.instance.registerFactory<RequestsSummaryBloc>(_summaryBloc);
       }
 

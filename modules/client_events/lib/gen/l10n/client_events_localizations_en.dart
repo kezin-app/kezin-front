@@ -1235,9 +1235,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventOrganizerButton => 'Participants';
 
   @override
-  String get eventRequestsTitle => 'Join requests';
-
-  @override
   String get eventRequestsEmpty => 'No requests to decide';
 
   @override
@@ -1348,9 +1345,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get inviteErrorLimit => 'The daily limit of invitations is reached.';
 
   @override
-  String get eventRosterTitle => 'Who is coming';
-
-  @override
   String eventRosterCounts(int confirmed, int unconfirmed) {
     return '$confirmed confirmed · $unconfirmed unconfirmed';
   }
@@ -1400,9 +1394,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventReleaseNotYet => 'Releasing opens 2 hours before the start.';
-
-  @override
-  String get eventWaitlistTitle => 'Waitlist';
 
   @override
   String get eventWaitlistEmpty => 'The waitlist is empty';
@@ -2096,4 +2087,26 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingActionCreateEvent => 'creating an event';
+
+  @override
+  String get eventActionEditDescription => 'Title, time, place and description';
+
+  @override
+  String get eventActionDuplicateDescription =>
+      'A new event with the same details';
+
+  @override
+  String get eventActionInviteLinkDescription => 'Create, copy or revoke it';
+
+  @override
+  String get eventCancelActionDescription => 'Participants get a notification';
+
+  @override
+  String get eventRequestsTab => 'Requests';
+
+  @override
+  String get eventRosterTab => 'Participants';
+
+  @override
+  String get eventWaitlistTab => 'Waitlist';
 }

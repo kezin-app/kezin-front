@@ -488,7 +488,7 @@ void main() {
     testWidgets('ru is complete', (tester) async {
       await pump(tester, locale: 'ru');
 
-      expect(find.text('Поиск встреч'), findsWidgets);
+      expect(find.text('Найти встречу, место или занятие'), findsWidgets);
     });
   });
 }

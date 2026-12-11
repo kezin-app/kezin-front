@@ -113,7 +113,7 @@ abstract class ClientNotificationsLocalizations {
   /// No description provided for @notificationsMarkAllRead.
   ///
   /// In en, this message translates to:
-  /// **'Mark all as read'**
+  /// **'Read all'**
   String get notificationsMarkAllRead;
 
   /// No description provided for @notificationsToday.

@@ -15,11 +15,11 @@ String _runtime(String value) => value;
 void main() {
   usePackageAssets();
 
-  testWidgets('BRQ-03 S3 groups in BRQ order; no gender or age filter', (
+  testWidgets('BRQ-03 S3 groups in the Figma order; no gender or age filter', (
     tester,
   ) async {
     await pumpProduct(tester, eventFilters());
-    final titles = ['Город', 'Интересы', 'Когда', 'Язык встречи', 'Места'];
+    final titles = ['Когда', 'Интересы', 'Язык встречи', 'Места', 'Город'];
     final tops = [
       for (final title in titles) tester.getTopLeft(find.text(title)).dy,
     ];

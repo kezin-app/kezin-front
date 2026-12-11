@@ -3,29 +3,24 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/config/constants/client_profile_navigation_paths.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
-import 'package:client_profile/src/features/commercial/presentation/blocs/commercial/commercial_bloc.dart';
-import 'package:client_profile/src/features/commercial/presentation/widgets/commercial_status_group.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
 import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
 import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_view.dart';
 import 'package:client_profile/src/features/profile/presentation/blocs/user_profile/user_profile_bloc.dart';
-import 'package:client_profile/src/features/profile/presentation/widgets/profile_sign_out_group.dart';
 import 'package:client_profile/src/features/profile_photos/domain/entities/photo_kind.dart';
 import 'package:client_profile/src/features/profile_photos/domain/entities/profile_photo.dart';
 import 'package:client_profile/src/features/profile_photos/presentation/blocs/profile_photos/profile_photos_bloc.dart';
 import 'package:client_profile/src/features/profile_photos/presentation/widgets/profile_photos_host.dart';
-import 'package:client_profile/src/profile_tab/presentation/widgets/app_support_items_list.dart';
 import 'package:client_profile/src/profile_tab/presentation/widgets/app_version_view.dart';
-import 'package:client_profile/src/profile_tab/presentation/widgets/user_preferences_items_list.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The Profile tab: the own profile (BRQ-02 S1, S2, S3, S7, AC1, AC3) with the
-/// settings rows below it until the settings screen takes them over.
+/// The Profile tab: the own profile (BRQ-02 S1, S2, S3, S7, S8, AC1, AC3).
+/// Everything a person sets up is behind the Settings action on the cover.
 @RoutePage()
 class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
   const UserProfileScreen({super.key});
@@ -38,7 +33,6 @@ class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
             context.di<OwnProfileBloc>()..add(const OwnProfileEvent.started()),
       ),
       BlocProvider(create: (context) => context.di<ProfilePhotosBloc>()),
-      BlocProvider(create: (context) => context.di<CommercialBloc>()),
       BlocProvider(
         create: (context) =>
             context.di<RequestsSummaryBloc>()
@@ -103,42 +97,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     onSettings: () => pushPath(ClientPreferencesPaths.settings),
                     onEdit: () =>
                         pushPath(ClientProfileNavigationPaths.profileEditor),
+                    requestsRow: MyRequestsRow(
+                      onTap: () => pushPath(ClientProfilePaths.myRequests),
+                    ),
                     photos: photos,
                   ),
                 ),
               ),
               SliverToBoxAdapter(
-                child: KezinListView(
-                  groups: [
-                    const _CommercialGroup(),
-                    MyRequestsRow(
-                      onTap: () => pushPath(ClientProfilePaths.myRequests),
-                    ),
-                    UserPreferencesItemsList(
-                      onNotificationsTap: () =>
-                          pushPath(ClientNotificationsPaths.settings),
-                      onAppearanceTap: () =>
-                          pushPath(ClientPreferencesPaths.appearance),
-                      onLanguageTap: () =>
-                          pushPath(ClientPreferencesPaths.locale),
-                    ),
-                    KezinListGroup(
-                      fill: context.kezinColors.surfaceContainer,
-                      rounded: true,
-                      children: [
-                        KezinSettingsRow(
-                          title: context.l10n.profilePreferencesDevices,
-                          leadingIcon: KezinIcons.settings,
-                          leadingTone: KezinSettingsLeadingTone.primary,
-                          onTap: () =>
-                              pushPath(ClientProfileNavigationPaths.sessions),
-                        ),
-                      ],
-                    ),
-                    AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
-                    // Moved here from the template edit screen (Story 102.3).
-                    const ProfileSignOutGroup(),
-                  ],
+                child: _SettingsFallback(
+                  onSettings: () => pushPath(ClientPreferencesPaths.settings),
                 ),
               ),
               Builder(
@@ -159,13 +127,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   );
                 },
               ),
-              // The page runs under the floating main navigation; the inset
-              // lets its end scroll above the bar.
-              SliverPadding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.paddingOf(context).bottom,
-                ),
-              ),
             ],
           ),
         ),
@@ -174,29 +135,33 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   }
 }
 
-/// "I organize commercially" under the own profile (Story 102.9): only once
-/// the profile is loaded, because the switch shows what the profile says.
-class _CommercialGroup extends StatelessWidget implements KezinGroupedRow {
-  const _CommercialGroup();
+/// The way to Settings (and so to signing out) while there is no profile and
+/// no cover with the Settings action: after the profile failed to load.
+class _SettingsFallback extends StatelessWidget {
+  const _SettingsFallback({required this.onSettings});
+
+  final VoidCallback onSettings;
 
   @override
-  bool get hasLeading => false;
-
-  @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<OwnProfileBloc, OwnProfileState>(
-        buildWhen: (previous, current) =>
-            previous.profile?.isCommercial != current.profile?.isCommercial ||
-            previous.profile?.isCommercialSetByModerator !=
-                current.profile?.isCommercialSetByModerator ||
-            (previous.profile == null) != (current.profile == null),
-        builder: (context, state) {
-          final profile = state.profile;
-          if (profile == null) return const SizedBox.shrink();
-          return CommercialStatusGroup(
-            isCommercial: profile.isCommercial,
-            setByModerator: profile.isCommercialSetByModerator,
-          );
-        },
-      );
+  Widget build(BuildContext context) {
+    final visible = context.select<OwnProfileBloc, bool>(
+      (bloc) => bloc.state.profile == null && bloc.state.failure != null,
+    );
+    if (!visible) return const SizedBox.shrink();
+    return KezinListView(
+      groups: [
+        KezinListGroup(
+          rounded: true,
+          children: [
+            KezinSettingsRow(
+              title: context.l10n.profileSettings,
+              leadingIcon: KezinIcons.settings,
+              leadingTone: KezinSettingsLeadingTone.primary,
+              onTap: onSettings,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }

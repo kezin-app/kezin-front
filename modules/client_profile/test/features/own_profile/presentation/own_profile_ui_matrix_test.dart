@@ -166,23 +166,11 @@ final _matrix = <ShownWhen<_State>>[
     when: _commercialStates,
     finder: () => find.text(_l10n.ownProfileCommercial),
   ),
-  ShownWhen(
-    'the "I organize commercially" switch',
+  const ShownWhen(
+    'the "I organize commercially" switch (it is in Settings)',
     brq: 'BRQ-02 S7.1',
-    when: _State.values.toSet(),
+    when: {},
     finder: _settingsRow,
-  ),
-  ShownWhen(
-    'the moderator note instead of the explanation',
-    brq: 'BRQ-02 A11, R9 (a moderator-set badge)',
-    when: {_State.commercialByModerator},
-    finder: () => find.text(_l10n.commercialSetByModerator),
-  ),
-  ShownWhen(
-    'the explanation of when the label is mandatory',
-    brq: 'BRQ-02 R9',
-    when: _except({_State.commercialByModerator}),
-    finder: () => find.text(_l10n.commercialDescription),
   ),
 ];
 

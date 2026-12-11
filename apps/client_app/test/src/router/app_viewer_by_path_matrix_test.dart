@@ -220,6 +220,18 @@ const List<PathRow> _rows = [
     signedIn: Content([DeleteAccountRoute.name]),
   ),
   PathRow(
+    ClientProfilePaths.devices,
+    brq: 'BRQ-01 R1, S11, A19',
+    guest: SignIn(pending: _profileTabIntent),
+    signedIn: Content([SessionsRoute.name]),
+  ),
+  PathRow(
+    ClientProfilePaths.commercial,
+    brq: 'BRQ-01 R1, S11; BRQ-02 S7',
+    guest: SignIn(pending: _profileTabIntent),
+    signedIn: Content([CommercialRoute.name]),
+  ),
+  PathRow(
     ClientSafetyPaths.blockedUsers,
     brq: 'BRQ-01 R1, S11; BRQ-11',
     guest: SignIn(pending: _profileTabIntent),
@@ -485,12 +497,6 @@ const List<PathRow> _rows = [
   PathRow(
     '/home/profile/locale',
     brq: 'BRQ-01 R1; BRQ-14',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/home/profile/devices',
-    brq: 'BRQ-01 R1; BRQ-01 S9',
     guest: Refused(),
     signedIn: Refused(),
   ),

@@ -31,13 +31,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get profileEditLogout => 'Выйти';
 
   @override
-  String get profileEditLogoutDialogMessage =>
-      'Чтобы снова получить доступ к аккаунту, потребуется войти.';
-
-  @override
-  String get profileEditLogoutDialogTitle => 'Выйти?';
-
-  @override
   String get profileEditTitle => 'Редактировать профиль';
 
   @override
@@ -450,14 +443,14 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
       events,
       locale: localeName,
       other:
-          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+          'Ваши $events предстоящих встреч будут отменены, участников ($participants) уведомят.',
       many:
-          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+          'Ваши $events предстоящих встреч будут отменены, участников ($participants) уведомят.',
       few:
-          'Ваши $events предстоящих события будут отменены, участников ($participants) уведомят.',
+          'Ваши $events предстоящие встречи будут отменены, участников ($participants) уведомят.',
       one:
-          'Ваше предстоящее событие будет отменено, участников ($participants) уведомят.',
-      zero: 'У вас нет предстоящих событий для отмены.',
+          'Ваша предстоящая встреча будет отменена, участников ($participants) уведомят.',
+      zero: 'У вас нет предстоящих встреч для отмены.',
     );
     return '$_temp0';
   }
@@ -467,11 +460,11 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       joins,
       locale: localeName,
-      other: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
-      many: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
-      few: '$joins события, в которых вы участвуете, уберут из ваших планов.',
-      one: '$joins событие, в котором вы участвуете, уберут из ваших планов.',
-      zero: 'Вы ни в одном событии не участвуете.',
+      other: '$joins встреч, в которых вы участвуете, уберут из ваших планов.',
+      many: '$joins встреч, в которых вы участвуете, уберут из ваших планов.',
+      few: '$joins встречи, в которых вы участвуете, уберут из ваших планов.',
+      one: '$joins встречу, в которой вы участвуете, уберут из ваших планов.',
+      zero: 'Вы ни в одной встрече не участвуете.',
     );
     String _temp1 = intl.Intl.pluralLogic(
       waitlist,
@@ -517,7 +510,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get dataExportIntro =>
-      'Вы можете получить копию своих данных: профиль, согласия, события, которые вы организовали и в которых участвовали, посещаемость, ваши сообщения и поданные жалобы. Копия готовится файлом, обычно в течение суток и не позднее чем через 15 рабочих дней.';
+      'Вы можете получить копию своих данных: профиль, согласия, встречи, которые вы организовали и в которых участвовали, посещаемость, ваши сообщения и поданные жалобы. Копия готовится файлом, обычно в течение суток и не позднее чем через 15 рабочих дней.';
 
   @override
   String dataExportPreparing(String requested, String due) {
@@ -561,14 +554,14 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get commercialDescription =>
-      'Включите, если берёте с участников плату за свои события вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках событий появится «Коммерческий»; метка — ваше собственное заявление.';
+      'Включите, если берёте с участников плату за свои встречи вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках встреч появится «Коммерческий»; метка — ваше собственное заявление.';
 
   @override
   String get commercialSetByModerator =>
       'Метку «Коммерческий» в вашем профиле поставил модератор, поэтому снять её нельзя.';
 
   @override
-  String get myRequestsTitle => 'Мои запросы';
+  String get myRequestsTitle => 'Мои заявки';
 
   @override
   String get requestsChipActive => 'Активные';
@@ -577,10 +570,10 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get requestsChipCompleted => 'Завершённые';
 
   @override
-  String get requestsEmptyActiveTitle => 'Активных запросов нет';
+  String get requestsEmptyActiveTitle => 'Активных заявок нет';
 
   @override
-  String get requestsEmptyCompletedTitle => 'Завершённых запросов нет';
+  String get requestsEmptyCompletedTitle => 'Завершённых заявок нет';
 
   @override
   String get requestsEmptyDescription =>
@@ -594,10 +587,10 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get requestsOfflineTitle => 'Нет подключения';
 
   @override
-  String get requestsErrorTitle => 'Не удалось загрузить запросы';
+  String get requestsErrorTitle => 'Не удалось загрузить заявки';
 
   @override
-  String get requestsLoadingTitle => 'Загружаем запросы';
+  String get requestsLoadingTitle => 'Загружаем заявки';
 
   @override
   String requestRowSubtitle(String subject, String date) {
@@ -620,7 +613,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get requestTypeModerationDecision => 'Решение модерации';
 
   @override
-  String get requestTypeOther => 'Запрос';
+  String get requestTypeOther => 'Заявка';
 
   @override
   String get requestStatusPending => 'Ждёт организатора';
@@ -683,7 +676,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get requestStatusOther => 'Обновлено';
 
   @override
-  String get requestDetailTitle => 'Запрос';
+  String get requestDetailTitle => 'Заявка';
 
   @override
   String get requestDetailTimeline => 'Статус';
@@ -708,7 +701,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   }
 
   @override
-  String get requestDetailNotFound => 'Этого запроса больше нет.';
+  String get requestDetailNotFound => 'Этой заявки больше нет.';
 
   @override
   String get requestDetailActionFailed => 'Не получилось. Повторите попытку.';
@@ -788,41 +781,23 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get otherProfileWallBenefitChats => 'Чаты встреч и напоминания';
 
   @override
-  String get requestWallTitle => 'Зарегистрируйтесь, чтобы открыть запрос';
+  String get requestWallTitle => 'Зарегистрируйтесь, чтобы открыть заявку';
 
   @override
   String get requestWallDescription =>
-      'Ваши запросы видны только вам после входа. Регистрация занимает пару минут.';
+      'Ваши заявки видны только вам после входа. Регистрация занимает пару минут.';
 
   @override
   String get requestActionDownload => 'Скачать';
 
   @override
-  String get requestActionCancelRequest => 'Отменить запрос';
+  String get requestActionCancelRequest => 'Отменить заявку';
 
   @override
   String get requestActionOpenReply => 'Открыть ответ';
 
   @override
   String get requestActionAppeal => 'Обжаловать';
-
-  @override
-  String get profilePreferencesNotificationsAndSounds => 'Уведомления и звуки';
-
-  @override
-  String get profilePreferencesAppearance => 'Внешний вид';
-
-  @override
-  String get profilePreferencesLanguage => 'Язык';
-
-  @override
-  String get profilePreferencesDevices => 'Устройства';
-
-  @override
-  String get profileSupportFaq => 'Частые вопросы';
-
-  @override
-  String get profileSupportSupport => 'Поддержка';
 
   @override
   String appVersionWithBuild(String version, String buildNumber) {
@@ -843,4 +818,10 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String appBuildNumberValue(String buildNumber) {
     return 'Номер сборки: $buildNumber';
   }
+
+  @override
+  String get profileSettings => 'Настройки';
+
+  @override
+  String get commercialScreenTitle => 'Коммерческая деятельность';
 }

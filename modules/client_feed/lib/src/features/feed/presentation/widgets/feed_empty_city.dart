@@ -8,8 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The feed of a city with no upcoming events (BRQ-03 A12, AC13): the
 /// "Popular places" of the catalog, each with "No events yet" and opening its
-/// page, the "Near you" entry, and a "Be the first" block with
-/// "Create an event". The header, the title, the search and the filters stay
+/// page, and a "Be the first" block with "Create an event" in place of the
+/// event sections. The header, the title, the search and the filters stay
 /// above. [onCreateEvent] is null while the create-event route is not
 /// registered; with no places and no way to
 /// create, the plain empty state with Retry shows instead. Needs a
@@ -50,37 +50,63 @@ class FeedEmptyCity extends StatelessWidget {
         FeedDiscovery(
           onOpenPlace: onOpenPlace,
           onOpenAllPlaces: onOpenAllPlaces,
+          showNearYou: false,
         ),
         if (onCreateEvent != null)
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: KezinSpacing.spacing16,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing12,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.feedBeFirstTitle,
-                    style: context.kezinText.titleMedium,
-                  ),
-                ),
-                Text(
-                  l10n.feedBeFirstDescription,
-                  style: context.kezinText.bodyMedium?.copyWith(
-                    color: context.kezinColors.onSurfaceVariant,
-                  ),
-                ),
-                KezinButton(
-                  label: l10n.feedCreateEvent,
-                  onPressed: onCreateEvent,
-                ),
-              ],
-            ),
+            child: _BeFirstCard(onCreateEvent: onCreateEvent),
           ),
       ],
+    );
+  }
+}
+
+/// "Be the first" with "Create an event", in place of the event sections.
+class _BeFirstCard extends StatelessWidget {
+  const _BeFirstCard({required this.onCreateEvent});
+
+  final VoidCallback onCreateEvent;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.kezinColors;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: KezinShape.radiusLarge,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing12,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.feedBeFirstTitle,
+                style: context.kezinText.titleLarge?.copyWith(
+                  color: scheme.onSurface,
+                ),
+              ),
+            ),
+            Text(
+              l10n.feedBeFirstDescription,
+              style: context.kezinText.bodyLarge?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            KezinButton(
+              label: l10n.feedCreateEvent,
+              onPressed: onCreateEvent,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

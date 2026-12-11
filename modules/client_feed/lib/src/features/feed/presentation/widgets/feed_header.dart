@@ -9,10 +9,11 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
 /// The top of the Feed tab (BRQ-03 S1 step 6): the greeting by the hour in
-/// Almaty and the name of the city the feed shows (the city of the filters,
-/// else the city the feed already uses). The city is not tappable: the
-/// filters change it. Needs a [FeedFiltersBloc] and a [FilterOptionsBloc]
-/// above it. [now] is the Almaty wall clock; null reads it.
+/// Almaty with the user's first name (a guest gets no name) and the name of
+/// the city the feed shows (the city of the filters, else the city the feed
+/// already uses). The city is not tappable: the filters change it. Needs a
+/// [FeedFiltersBloc] and a [FilterOptionsBloc] above it. [now] is the Almaty
+/// wall clock; null reads it.
 class FeedHeader extends StatelessWidget {
   const FeedHeader({this.now, super.key});
 
@@ -33,7 +34,11 @@ class FeedHeader extends StatelessWidget {
     final hour = (now ?? almatyNow()).hour;
     return KezinMobileHeader(
       showLogo: false,
-      greeting: feedGreeting(context.l10n, hour),
+      greeting: feedGreeting(
+        context.l10n,
+        hour,
+        name: context.read<CurrentUserReader>().displayName,
+      ),
       city: city,
     );
   }

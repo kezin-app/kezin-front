@@ -432,10 +432,9 @@ void main() {
       expect(_server.badgeCount, 0);
     });
 
-    testWidgets('is off when nothing is unread', (tester) async {
+    testWidgets('is absent when nothing is unread', (tester) async {
       await start(tester, seed: (server) => server.add(isRead: true));
-      final button = tester.widget<KezinButton>(_markAll(_en));
-      expect(button.onPressed, isNull);
+      expect(_markAll(_en), findsNothing);
     });
 
     testWidgets('is on while something is unread', (tester) async {
@@ -534,7 +533,7 @@ void main() {
       expect(find.text(_en.notificationsEmptyTitle), findsOneWidget);
       expect(find.text(_en.notificationsEmptyDescription), findsOneWidget);
       expect(_items, findsNothing);
-      expect(tester.widget<KezinButton>(_markAll(_en)).onPressed, isNull);
+      expect(_markAll(_en), findsNothing);
     });
 
     testWidgets('empty in Russian and Kazakh', (tester) async {

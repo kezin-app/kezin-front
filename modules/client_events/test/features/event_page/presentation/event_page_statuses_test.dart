@@ -288,7 +288,7 @@ List<({ShownWhen<_Case> row, bool Function(_Case value) applies})> _rows(
             (kind == _Kind.going || kind == _Kind.organizer) &&
             !_organizerOnly(status),
       ),
-      finder: () => buttonLabelled(l10n.eventPageChatEntry),
+      finder: () => rowLabelled(l10n.eventPageChatEntry),
     ),
     applies: _visible,
   ),
@@ -301,7 +301,7 @@ List<({ShownWhen<_Case> row, bool Function(_Case value) applies})> _rows(
             (kind == _Kind.going || kind == _Kind.organizer) &&
             (_joinable(status) || status == _Status.started),
       ),
-      finder: () => buttonLabelled(l10n.eventCalendarAdd),
+      finder: () => rowLabelled(l10n.eventCalendarAdd),
     ),
     applies: _visible,
   ),

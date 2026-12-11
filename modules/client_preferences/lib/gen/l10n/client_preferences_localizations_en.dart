@@ -45,7 +45,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
   String get languageRussianNative => 'Русский';
 
   @override
-  String get languageKazakhNative => 'Қазақ';
+  String get languageKazakhNative => 'Қазақша';
 
   @override
   String get languageSystemDefault => 'System default';
@@ -137,4 +137,23 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
   @override
   String get settingsConsentMarketingReset =>
       'The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.';
+
+  @override
+  String get settingsSignOut => 'Log out';
+
+  @override
+  String get settingsSignOutDialogTitle => 'Log out?';
+
+  @override
+  String get settingsSignOutDialogMessage =>
+      'You will need to sign in again to access your account.';
+
+  @override
+  String get settingsCommercial => 'Commercial activity';
+
+  @override
+  String get settingsCommercialDescription => 'If you charge for your events';
+
+  @override
+  String get settingsDevices => 'Devices';
 }

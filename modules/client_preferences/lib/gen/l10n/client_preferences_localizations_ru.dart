@@ -24,7 +24,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
   String get themeLight => 'Светлая';
 
   @override
-  String get themeDark => 'Темная';
+  String get themeDark => 'Тёмная';
 
   @override
   String get languageTitle => 'Язык';
@@ -45,7 +45,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
   String get languageRussianNative => 'Русский';
 
   @override
-  String get languageKazakhNative => 'Қазақ';
+  String get languageKazakhNative => 'Қазақша';
 
   @override
   String get languageSystemDefault => 'Как в системе';
@@ -58,7 +58,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsFeedDescription =>
-      'Показывать события, не учитывая ваши интересы при сортировке.';
+      'Показывать встречи, не учитывая ваши интересы при сортировке.';
 
   @override
   String get settingsConsentsTitle => 'Ваши согласия';
@@ -68,7 +68,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsConsentLocationDescription =>
-      'Использовать мою точную геолокацию, чтобы показывать события рядом.';
+      'Использовать мою точную геолокацию, чтобы показывать встречи рядом.';
 
   @override
   String get settingsConsentMarketingLabel => 'Рекламные сообщения';
@@ -139,4 +139,23 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
   @override
   String get settingsConsentMarketingReset =>
       'Текст этого согласия изменился, поэтому оно выключено. Отметьте его снова, если согласны с новым текстом.';
+
+  @override
+  String get settingsSignOut => 'Выйти';
+
+  @override
+  String get settingsSignOutDialogTitle => 'Выйти?';
+
+  @override
+  String get settingsSignOutDialogMessage =>
+      'Чтобы снова получить доступ к аккаунту, потребуется войти.';
+
+  @override
+  String get settingsCommercial => 'Коммерческая деятельность';
+
+  @override
+  String get settingsCommercialDescription => 'Если проводите встречи за плату';
+
+  @override
+  String get settingsDevices => 'Устройства';
 }

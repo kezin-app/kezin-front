@@ -31,13 +31,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get profileEditLogout => 'Шығу';
 
   @override
-  String get profileEditLogoutDialogMessage =>
-      'Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.';
-
-  @override
-  String get profileEditLogoutDialogTitle => 'Шығу керек пе?';
-
-  @override
   String get profileEditTitle => 'Профильді өңдеу';
 
   @override
@@ -792,25 +785,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get requestActionAppeal => 'Шағымдану';
 
   @override
-  String get profilePreferencesNotificationsAndSounds =>
-      'Хабарландырулар мен дыбыстар';
-
-  @override
-  String get profilePreferencesAppearance => 'Сыртқы көрініс';
-
-  @override
-  String get profilePreferencesLanguage => 'Тіл';
-
-  @override
-  String get profilePreferencesDevices => 'Құрылғылар';
-
-  @override
-  String get profileSupportFaq => 'Жиі қойылатын сұрақтар';
-
-  @override
-  String get profileSupportSupport => 'Қолдау';
-
-  @override
   String appVersionWithBuild(String version, String buildNumber) {
     return 'Нұсқа $version ($buildNumber)';
   }
@@ -829,4 +803,10 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String appBuildNumberValue(String buildNumber) {
     return 'Жинақ нөмірі: $buildNumber';
   }
+
+  @override
+  String get profileSettings => 'Баптаулар';
+
+  @override
+  String get commercialScreenTitle => 'Коммерциялық қызмет';
 }

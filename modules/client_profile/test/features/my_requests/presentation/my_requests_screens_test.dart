@@ -273,7 +273,7 @@ void main() {
 
     testWidgets('ru and kk are complete', (tester) async {
       for (final (locale, title) in [
-        ('ru', 'Мои запросы'),
+        ('ru', 'Мои заявки'),
         ('kk', 'Менің сұраныстарым'),
       ]) {
         await pump(

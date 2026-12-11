@@ -6,8 +6,6 @@
   "profileEditDiscardChangesMessage": "Профильдегі өзгерістер әлі сақталған жоқ.",
   "profileEditDiscardChangesTitle": "Сақтамай шығасыз ба?",
   "profileEditLogout": "Шығу",
-  "profileEditLogoutDialogMessage": "Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.",
-  "profileEditLogoutDialogTitle": "Шығу керек пе?",
   "profileEditTitle": "Профильді өңдеу",
   "revokeSession": "Алып тастау",
   "revokeSessionDialogMessage": "Бұл құрылғыға қайта кіру қажет болады.",
@@ -310,12 +308,6 @@
   "requestActionCancelRequest": "Сұранысты болдырмау",
   "requestActionOpenReply": "Жауапты ашу",
   "requestActionAppeal": "Шағымдану",
-  "profilePreferencesNotificationsAndSounds": "Хабарландырулар мен дыбыстар",
-  "profilePreferencesAppearance": "Сыртқы көрініс",
-  "profilePreferencesLanguage": "Тіл",
-  "profilePreferencesDevices": "Құрылғылар",
-  "profileSupportFaq": "Жиі қойылатын сұрақтар",
-  "profileSupportSupport": "Қолдау",
   "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
@@ -350,5 +342,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileSettings": "Баптаулар",
+  "commercialScreenTitle": "Коммерциялық қызмет"
 }

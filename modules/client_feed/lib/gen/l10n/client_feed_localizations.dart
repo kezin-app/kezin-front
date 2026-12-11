@@ -641,7 +641,7 @@ abstract class ClientFeedLocalizations {
   /// Placeholder of the search bar (BRQ-03 S4).
   ///
   /// In en, this message translates to:
-  /// **'Search events'**
+  /// **'Find an event, place or activity'**
   String get searchPlaceholder;
 
   /// Button beside the search field that closes the search screen.
@@ -937,6 +937,12 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Didn\'t find yours? Bring people together yourself: it takes a minute.'**
   String get feedEndDescription;
+
+  /// The greeting by the hour with the first name of the user.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String feedGreetingNamed(String greeting, String name);
 }
 
 class _ClientFeedLocalizationsDelegate

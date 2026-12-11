@@ -1,7 +1,7 @@
 {
   "@@locale": "ru",
   "notificationsTitle": "Уведомления",
-  "notificationsMarkAllRead": "Отметить все прочитанными",
+  "notificationsMarkAllRead": "Прочитать все",
   "notificationsToday": "Сегодня",
   "notificationsEarlier": "Ранее",
   "notificationsEmptyTitle": "Пока ничего нового",

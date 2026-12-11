@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 const double _lineShare = 0.7;
 
 /// The own profile on its first load: bones in the places and at the sizes
-/// of `OwnProfileContent` (header, stats, interests, languages, reliability).
+/// of `OwnProfileContent` (header, reliability, stats, interests, languages).
 ///
 /// Every text bone is laid out with the real text style, so each block is as
 /// high as the loaded one at any text scale; the cover, avatar ring and tiles
@@ -35,10 +35,10 @@ class OwnProfileSkeleton extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: KezinSpacing.spacing16,
                   children: [
+                    _ReliabilityBones(),
                     _StatsBones(),
                     _TagsBones(titleWidth: 120, tags: [72, 96, 64]),
                     _TagsBones(titleWidth: 96, tags: [80, 88]),
-                    _ReliabilityBones(),
                   ],
                 ),
               ),

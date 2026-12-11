@@ -320,7 +320,7 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get feedFiltersReset => 'Reset filters';
 
   @override
-  String get searchPlaceholder => 'Search events';
+  String get searchPlaceholder => 'Find an event, place or activity';
 
   @override
   String get searchCancel => 'Cancel';
@@ -484,4 +484,9 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   @override
   String get feedEndDescription =>
       'Didn\'t find yours? Bring people together yourself: it takes a minute.';
+
+  @override
+  String feedGreetingNamed(String greeting, String name) {
+    return '$greeting, $name';
+  }
 }

@@ -15,6 +15,7 @@ class EventPageView extends StatelessWidget {
     required this.onBack,
     this.onRoute,
     this.actionBuilder,
+    this.memberActionsBuilder,
     this.membersBuilder,
     super.key,
   });
@@ -26,6 +27,11 @@ class EventPageView extends StatelessWidget {
   /// The action area under the content (Epic 104); the screen supplies it.
   final Widget Function(BuildContext context, EventPageDetail event)?
   actionBuilder;
+
+  /// The chat and calendar rows of a member's page; null for a viewer who
+  /// has none.
+  final Widget? Function(BuildContext context, EventPageDetail event)?
+  memberActionsBuilder;
 
   /// The members section of a member's page (Story 104.7).
   final Widget Function(BuildContext context, EventPageDetail event)?
@@ -40,6 +46,7 @@ class EventPageView extends StatelessWidget {
           final content = EventPageContent(
             event: event,
             onRoute: onRoute,
+            memberActions: memberActionsBuilder?.call(context, event),
             membersSection: event.isMemberView
                 ? membersBuilder?.call(context, event)
                 : null,

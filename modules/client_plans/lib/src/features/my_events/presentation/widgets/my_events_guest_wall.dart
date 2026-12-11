@@ -1,4 +1,5 @@
 import 'package:client_plans/gen/l10n/client_plans_localizations.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -15,9 +16,9 @@ class MyEventsGuestWall extends StatelessWidget {
       title: l10n.myEventsWallTitle,
       description: l10n.myEventsWallDescription,
       benefits: [
-        l10n.myEventsWallBenefitSignUps,
-        l10n.myEventsWallBenefitChats,
-        l10n.myEventsWallBenefitReminders,
+        (icon: KezinIcons.plansOutline, label: l10n.myEventsWallBenefitSignUps),
+        (icon: KezinIcons.chatsOutline, label: l10n.myEventsWallBenefitChats),
+        (icon: KezinIcons.bell, label: l10n.myEventsWallBenefitReminders),
       ],
       destination: const PendingDestination.tab(ClientMainTab.myEvents),
     );

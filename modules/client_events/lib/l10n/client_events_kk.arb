@@ -333,7 +333,6 @@
   "pendingJoinPrivateLabel": "жабық кездесуге қосылу",
   "eventOrganizerTitle": "Қатысушылар",
   "eventOrganizerButton": "Қатысушылар",
-  "eventRequestsTitle": "Қатысу өтініштері",
   "eventRequestsEmpty": "Шешуге өтініштер жоқ",
   "eventRequestsApprove": "Мақұлдау",
   "eventRequestsDecline": "Қабылдамау",
@@ -362,7 +361,6 @@
   "inviteRestrictedUntil": "{date} дейін",
   "inviteErrorCooldown": "Шақыру әзірге тоқтатылған.",
   "inviteErrorLimit": "Күндік шақыру лимиті таусылды.",
-  "eventRosterTitle": "Кім барады",
   "eventRosterCounts": "{confirmed} растады · {unconfirmed} растамады",
   "eventRosterEmpty": "Әзірге ешкім қосылған жоқ",
   "eventRosterConfirmedCaption": "Растады",
@@ -376,7 +374,6 @@
   "eventReleaseCancel": "Қалдыру",
   "eventReleaseDone": "{released, plural, =0{Ешкім босатылған жоқ} =1{1 орын босатылды} other{{released} орын босатылды}}",
   "eventReleaseNotYet": "Босату басталуына 2 сағат қалғанда ашылады.",
-  "eventWaitlistTitle": "Күту тізімі",
   "eventWaitlistEmpty": "Күту тізімі бос",
   "eventWaitlistPromote": "Қатысушыларға ауыстыру",
   "eventWaitlistPromoteTitle": "{name} қатысушыларға ауыстырылсын ба?",
@@ -544,5 +541,12 @@
   "eventEditorRuleText": "Қауымдастық ережелерінің P19 ережесі: жыныстық мақсаттағы және танысуға арналған кездесулерге тыйым салынған. Кездесудің атауы мен сипаттамасы оларға шақырмауы керек.",
   "eventEditorRuleClose": "Түсінікті",
   "eventEditorCategoriesTitle": "Санат",
-  "pendingActionCreateEvent": "кездесу құру"
+  "pendingActionCreateEvent": "кездесу құру",
+  "eventActionEditDescription": "Атауы, уақыты, орны және сипаттамасы",
+  "eventActionDuplicateDescription": "Дәл сол деректері бар жаңа кездесу",
+  "eventActionInviteLinkDescription": "Жасау, көшіру немесе қайтарып алу",
+  "eventCancelActionDescription": "Қатысушыларға хабарлама келеді",
+  "eventRequestsTab": "Өтініштер",
+  "eventRosterTab": "Қатысушылар",
+  "eventWaitlistTab": "Күту"
 }

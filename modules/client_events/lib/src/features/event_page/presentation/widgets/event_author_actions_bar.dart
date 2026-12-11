@@ -46,15 +46,36 @@ class EventAuthorActionsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final inviteLink = onInviteLink;
-    final rows = <(EventAuthorAction, String, VoidCallback)>[
-      for (final action in event.authorActions)
-        if (action == EventAuthorAction.edit)
-          (action, l10n.eventActionEdit, onEdit)
-        else if (action == EventAuthorAction.duplicate && onDuplicate != null)
-          (action, l10n.eventActionDuplicate, onDuplicate ?? onEdit)
-        else if (action == EventAuthorAction.inviteLink && inviteLink != null)
-          (action, l10n.privateLinkTitle, inviteLink),
-    ];
+    final rows =
+        <(EventAuthorAction, KezinIcons, String, String, VoidCallback)>[
+          for (final action in event.authorActions)
+            if (action == EventAuthorAction.edit)
+              (
+                action,
+                KezinIcons.pencil,
+                l10n.eventActionEdit,
+                l10n.eventActionEditDescription,
+                onEdit,
+              )
+            else if (action == EventAuthorAction.duplicate &&
+                onDuplicate != null)
+              (
+                action,
+                KezinIcons.add,
+                l10n.eventActionDuplicate,
+                l10n.eventActionDuplicateDescription,
+                onDuplicate ?? onEdit,
+              )
+            else if (action == EventAuthorAction.inviteLink &&
+                inviteLink != null)
+              (
+                action,
+                KezinIcons.openInNew,
+                l10n.privateLinkTitle,
+                l10n.eventActionInviteLinkDescription,
+                inviteLink,
+              ),
+        ];
     if (rows.isEmpty) return const SizedBox.shrink();
     return DecoratedBox(
       decoration: BoxDecoration(color: context.kezinColors.surface),
@@ -84,10 +105,19 @@ class EventAuthorActionsBar extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          for (final (action, label, callback) in rows)
-                            KezinListItem(
+                          for (final (
+                                action,
+                                icon,
+                                label,
+                                description,
+                                callback,
+                              )
+                              in rows)
+                            KezinSettingsRow(
                               key: ValueKey(action),
-                              label: label,
+                              title: label,
+                              description: description,
+                              leadingIcon: icon,
                               onTap: () {
                                 Navigator.of(sheetContext).pop();
                                 callback();
@@ -97,10 +127,13 @@ class EventAuthorActionsBar extends StatelessWidget {
                             EventAuthorAction.cancel,
                           )) ...[
                             const KezinDivider(),
-                            KezinListAction(
+                            KezinSettingsRow(
                               title: l10n.eventCancelAction,
+                              description: l10n.eventCancelActionDescription,
+                              leadingIcon: KezinIcons.close,
+                              accessory: KezinSettingsAccessory.none,
                               tone: KezinActionTone.destructive,
-                              onPressed: () {
+                              onTap: () {
                                 Navigator.of(sheetContext).pop();
                                 onCancel();
                               },

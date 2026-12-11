@@ -10,13 +10,14 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The loaded own profile: header, stats, interests, languages and the
-/// private reliability.
+/// The loaded own profile: header, the private reliability, "My requests",
+/// stats, interests and languages.
 class OwnProfileContent extends StatelessWidget {
   const OwnProfileContent({
     required this.profile,
     this.onSettings,
     this.onEdit,
+    this.requestsRow,
     this.photos,
     this.refreshing = false,
     super.key,
@@ -25,6 +26,9 @@ class OwnProfileContent extends StatelessWidget {
   final OwnProfile profile;
   final VoidCallback? onSettings;
   final VoidCallback? onEdit;
+
+  /// The "My requests" row (BRQ-02 S8 step 1); the screen supplies it.
+  final Widget? requestsRow;
 
   /// What the Profile tab does with the photos (Story 102.4); without it
   /// the avatar opens full screen and the cover is inert.
@@ -96,6 +100,8 @@ class OwnProfileContent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing16,
             children: [
+              OwnReliabilitySection(reliability: profile.reliability),
+              ?requestsRow,
               KezinProfileStats(
                 created: '${profile.eventsCreated}',
                 createdLabel: l10n.ownProfileEventsCreated,
@@ -113,7 +119,6 @@ class OwnProfileContent extends StatelessWidget {
                   for (final code in profile.languages) code.languageName(l10n),
                 ],
               ),
-              OwnReliabilitySection(reliability: profile.reliability),
             ],
           ),
         ),

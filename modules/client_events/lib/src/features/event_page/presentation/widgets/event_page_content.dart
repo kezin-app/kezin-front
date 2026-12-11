@@ -18,12 +18,16 @@ class EventPageContent extends StatelessWidget {
   const EventPageContent({
     required this.event,
     this.onRoute,
+    this.memberActions,
     this.membersSection,
     super.key,
   });
 
   final EventPageDetail event;
   final ValueChanged<EventMapPoint>? onRoute;
+
+  /// The chat and calendar rows, for its Organizer and participants only.
+  final Widget? memberActions;
 
   /// The members of the event, for its Organizer and participants only.
   final Widget? membersSection;
@@ -50,6 +54,7 @@ class EventPageContent extends StatelessWidget {
             notes: eventHeaderNotes(context, event),
           ),
           EventPageFacts(event: event),
+          ?memberActions,
           if (organizer != null) EventPageOrganizer(organizer: organizer),
           if (description != null && description.isNotEmpty)
             Column(

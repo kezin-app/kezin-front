@@ -173,7 +173,7 @@ abstract class ClientPreferencesLocalizations {
   /// No description provided for @languageKazakhNative.
   ///
   /// In en, this message translates to:
-  /// **'Қазақ'**
+  /// **'Қазақша'**
   String get languageKazakhNative;
 
   /// Interface language option that follows the device language; Russian when it is not supported (BRQ-02 R11).
@@ -343,6 +343,42 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.'**
   String get settingsConsentMarketingReset;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignOutDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get settingsSignOutDialogTitle;
+
+  /// No description provided for @settingsSignOutDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your account.'**
+  String get settingsSignOutDialogMessage;
+
+  /// No description provided for @settingsCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial activity'**
+  String get settingsCommercial;
+
+  /// No description provided for @settingsCommercialDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'If you charge for your events'**
+  String get settingsCommercialDescription;
+
+  /// No description provided for @settingsDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get settingsDevices;
 }
 
 class _ClientPreferencesLocalizationsDelegate

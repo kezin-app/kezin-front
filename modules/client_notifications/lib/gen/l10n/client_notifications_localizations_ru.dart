@@ -16,7 +16,7 @@ class ClientNotificationsLocalizationsRu
   String get notificationsTitle => 'Уведомления';
 
   @override
-  String get notificationsMarkAllRead => 'Отметить все прочитанными';
+  String get notificationsMarkAllRead => 'Прочитать все';
 
   @override
   String get notificationsToday => 'Сегодня';

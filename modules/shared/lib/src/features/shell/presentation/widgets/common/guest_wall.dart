@@ -38,7 +38,7 @@ class GuestWall extends StatefulWidget {
   final String description;
 
   /// What an account unlocks; shown as static rows.
-  final List<String> benefits;
+  final List<KezinWallBenefit> benefits;
 
   /// Resumed after signing in or registering.
   final PendingDestination destination;

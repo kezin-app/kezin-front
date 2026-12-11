@@ -101,7 +101,6 @@ class ClientAppRouter extends RootStackRouter {
                 ),
                 AutoRoute(page: ProfileEditorRoute.page, path: 'editor'),
                 ...clientPreferencesRoutes,
-                AutoRoute(page: SessionsRoute.page, path: 'devices'),
               ],
             ),
           ],

@@ -21,7 +21,9 @@ KezinRegistrationWall _wall({
   description:
       'Профили людей видны только участникам Kezin. '
       'Регистрация займёт пару минут.',
-  benefits: benefits,
+  benefits: [
+    for (final benefit in benefits) (icon: KezinIcons.person, label: benefit),
+  ],
   registerLabel: 'Зарегистрироваться',
   onRegister: onRegister ?? () {},
   signInLabel: 'Уже есть аккаунт? Войти',
@@ -81,7 +83,10 @@ void main() {
       tester,
       KezinRegistrationWall(
         title: 'Здесь будут уведомления',
-        benefits: const ['', '  '],
+        benefits: const [
+          (icon: KezinIcons.person, label: ''),
+          (icon: KezinIcons.person, label: '  '),
+        ],
         registerLabel: 'Зарегистрироваться',
         onRegister: () {},
         signInLabel: 'Уже есть аккаунт? Войти',
@@ -105,7 +110,12 @@ void main() {
         title: 'Профильді ашу үшін тіркеліңіз',
         description:
             'Адамдардың профильдері тек Kezin қатысушыларына көрінеді.',
-        benefits: const ['Ұйымдастырушылардың профильдері мен статистикасы'],
+        benefits: const [
+          (
+            icon: KezinIcons.person,
+            label: 'Ұйымдастырушылардың профильдері мен статистикасы',
+          ),
+        ],
         registerLabel: 'Тіркелу',
         onRegister: () {},
         signInLabel: 'Аккаунт бар ма? Кіру',

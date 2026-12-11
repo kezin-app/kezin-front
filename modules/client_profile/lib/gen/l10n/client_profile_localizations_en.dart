@@ -31,13 +31,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get profileEditLogout => 'Log out';
 
   @override
-  String get profileEditLogoutDialogMessage =>
-      'You will need to sign in again to access your account.';
-
-  @override
-  String get profileEditLogoutDialogTitle => 'Log out?';
-
-  @override
   String get profileEditTitle => 'Edit Profile';
 
   @override
@@ -793,25 +786,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get requestActionAppeal => 'Appeal';
 
   @override
-  String get profilePreferencesNotificationsAndSounds =>
-      'Notifications and sounds';
-
-  @override
-  String get profilePreferencesAppearance => 'Appearance';
-
-  @override
-  String get profilePreferencesLanguage => 'Language';
-
-  @override
-  String get profilePreferencesDevices => 'Devices';
-
-  @override
-  String get profileSupportFaq => 'FAQ';
-
-  @override
-  String get profileSupportSupport => 'Support';
-
-  @override
   String appVersionWithBuild(String version, String buildNumber) {
     return 'Version $version ($buildNumber)';
   }
@@ -830,4 +804,10 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String appBuildNumberValue(String buildNumber) {
     return 'Build number: $buildNumber';
   }
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get commercialScreenTitle => 'Commercial activity';
 }

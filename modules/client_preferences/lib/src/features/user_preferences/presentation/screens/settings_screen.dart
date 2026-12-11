@@ -6,6 +6,7 @@ import 'package:client_preferences/src/common/config/router/client_preferences_r
 import 'package:client_preferences/src/common/presentation/extensions/client_preferences_context_x.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/locale/locale_bloc.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/settings/settings_bloc.dart';
+import 'package:client_preferences/src/features/user_preferences/presentation/helpers/confirm_sign_out.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/widgets/settings_content.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -14,9 +15,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Settings (BRQ-02 S4 steps 1–2, R6, R11): the interface language and
-/// appearance, the non-personalized feed, the notification settings and the
-/// consents (precise location C2, marketing C5) as checkboxes. No analytics
-/// consent exists.
+/// appearance, the non-personalized feed, the notification settings, the
+/// consents (precise location C2, marketing C5) as checkboxes and the account
+/// rows (commercial activity, devices, data, log out). No analytics consent
+/// exists.
 @RoutePage()
 class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
   const SettingsScreen({super.key});
@@ -84,6 +86,13 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
             onNotificationsTap: () => unawaited(
               context.router.pushPath(ClientNotificationsPaths.settings),
             ),
+            onCommercial: () => unawaited(
+              context.router.pushPath(ClientProfilePaths.commercial),
+            ),
+            onDevices: () => unawaited(
+              context.router.pushPath(ClientProfilePaths.devices),
+            ),
+            onSignOut: () => unawaited(confirmSignOut(context)),
             onDownloadData: () => unawaited(
               context.router.pushPath(ClientProfilePaths.dataExport),
             ),

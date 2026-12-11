@@ -1554,10 +1554,6 @@
   "@eventOrganizerButton": {
     "description": "Button of the event page that opens the organizer's participants screen."
   },
-  "eventRequestsTitle": "Join requests",
-  "@eventRequestsTitle": {
-    "description": "Heading of the join request list (BRQ-05 S2)."
-  },
   "eventRequestsEmpty": "No requests to decide",
   "@eventRequestsEmpty": {
     "description": "Empty state of the join request list (BRQ-05 A7)."
@@ -1711,10 +1707,6 @@
   "@inviteErrorLimit": {
     "description": "Refusal INVITATION_DAILY_LIMIT_REACHED."
   },
-  "eventRosterTitle": "Who is coming",
-  "@eventRosterTitle": {
-    "description": "Heading of the roster (BRQ-05 S4 step 2)."
-  },
   "eventRosterCounts": "{confirmed} confirmed · {unconfirmed} unconfirmed",
   "@eventRosterCounts": {
     "description": "Counts of confirmed and unconfirmed participants.",
@@ -1779,10 +1771,6 @@
   "eventReleaseNotYet": "Releasing opens 2 hours before the start.",
   "@eventReleaseNotYet": {
     "description": "Refusal before start minus 2 h (BRQ-05 R8)."
-  },
-  "eventWaitlistTitle": "Waitlist",
-  "@eventWaitlistTitle": {
-    "description": "Heading of the waitlist (BRQ-05 S3)."
   },
   "eventWaitlistEmpty": "The waitlist is empty",
   "@eventWaitlistEmpty": {
@@ -2639,5 +2627,12 @@
   "pendingActionCreateEvent": "creating an event",
   "@pendingActionCreateEvent": {
     "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
-  }
+  },
+  "eventActionEditDescription": "Title, time, place and description",
+  "eventActionDuplicateDescription": "A new event with the same details",
+  "eventActionInviteLinkDescription": "Create, copy or revoke it",
+  "eventCancelActionDescription": "Participants get a notification",
+  "eventRequestsTab": "Requests",
+  "eventRosterTab": "Participants",
+  "eventWaitlistTab": "Waitlist"
 }

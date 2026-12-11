@@ -66,10 +66,6 @@ class WaitlistSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing8,
           children: [
-            Text(
-              l10n.eventWaitlistTitle,
-              style: context.kezinTextEmphasized.titleMedium,
-            ),
             switch (state.status) {
               ErrorStateStatus() => KezinCallout(
                 title: l10n.eventRosterLoadError,

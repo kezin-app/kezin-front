@@ -4,5 +4,4 @@ abstract final class ClientProfileNavigationPaths {
   static const String profile = 'profile';
 
   static const String profileEditor = 'editor';
-  static const String sessions = 'devices';
 }

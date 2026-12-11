@@ -1235,9 +1235,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventOrganizerButton => 'Қатысушылар';
 
   @override
-  String get eventRequestsTitle => 'Қатысу өтініштері';
-
-  @override
   String get eventRequestsEmpty => 'Шешуге өтініштер жоқ';
 
   @override
@@ -1347,9 +1344,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get inviteErrorLimit => 'Күндік шақыру лимиті таусылды.';
 
   @override
-  String get eventRosterTitle => 'Кім барады';
-
-  @override
   String eventRosterCounts(int confirmed, int unconfirmed) {
     return '$confirmed растады · $unconfirmed растамады';
   }
@@ -1400,9 +1394,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventReleaseNotYet =>
       'Босату басталуына 2 сағат қалғанда ашылады.';
-
-  @override
-  String get eventWaitlistTitle => 'Күту тізімі';
 
   @override
   String get eventWaitlistEmpty => 'Күту тізімі бос';
@@ -2094,4 +2085,28 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingActionCreateEvent => 'кездесу құру';
+
+  @override
+  String get eventActionEditDescription =>
+      'Атауы, уақыты, орны және сипаттамасы';
+
+  @override
+  String get eventActionDuplicateDescription =>
+      'Дәл сол деректері бар жаңа кездесу';
+
+  @override
+  String get eventActionInviteLinkDescription =>
+      'Жасау, көшіру немесе қайтарып алу';
+
+  @override
+  String get eventCancelActionDescription => 'Қатысушыларға хабарлама келеді';
+
+  @override
+  String get eventRequestsTab => 'Өтініштер';
+
+  @override
+  String get eventRosterTab => 'Қатысушылар';
+
+  @override
+  String get eventWaitlistTab => 'Күту';
 }

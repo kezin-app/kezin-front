@@ -263,7 +263,7 @@ void main() {
       await open(tester);
       await expectActionLoadsOnItsButton(
         tester,
-        button: buttonLabelled(l10n.eventCalendarAdd),
+        button: rowLabelled(l10n.eventCalendarAdd),
         operation: FakeDeviceCalendar.addOp,
       );
     });
@@ -272,7 +272,7 @@ void main() {
       await open(tester);
       await expectActionLoadsOnItsButton(
         tester,
-        button: buttonLabelled(l10n.eventCalendarAdd),
+        button: rowLabelled(l10n.eventCalendarAdd),
         operation: FakeDeviceCalendar.addOp,
         failWith: _failure,
       );

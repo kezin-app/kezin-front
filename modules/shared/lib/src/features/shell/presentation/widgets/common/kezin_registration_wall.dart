@@ -2,6 +2,9 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 
+/// One thing an account unlocks, with the glyph that stands for it.
+typedef KezinWallBenefit = ({KezinIcons icon, String label});
+
 /// `Product/Shared/RegistrationWall`: the full-screen "Register first"
 /// state a guest sees on a profile or on the My events, Notifications and
 /// Profile tabs (BRQ-01 S11, R17, R18).
@@ -35,7 +38,7 @@ class KezinRegistrationWall extends StatelessWidget {
 
   /// What an account unlocks; blank entries are skipped and an empty list
   /// hides the list.
-  final List<String> benefits;
+  final List<KezinWallBenefit> benefits;
 
   /// «Зарегистрироваться».
   final String registerLabel;
@@ -59,7 +62,7 @@ class KezinRegistrationWall extends StatelessWidget {
     // Empty benefit texts are skipped.
     final benefits = [
       for (final benefit in this.benefits)
-        if (benefit.trim().isNotEmpty) benefit,
+        if (benefit.label.trim().isNotEmpty) benefit,
     ];
     return KezinProductFallbackWidth(
       width: KezinSize.productListWidth,
@@ -99,7 +102,8 @@ class KezinRegistrationWall extends StatelessWidget {
               children: [
                 for (final benefit in benefits)
                   KezinSettingsRow(
-                    title: benefit,
+                    title: benefit.label,
+                    leadingIcon: benefit.icon,
                     accessory: KezinSettingsAccessory.none,
                   ),
               ],

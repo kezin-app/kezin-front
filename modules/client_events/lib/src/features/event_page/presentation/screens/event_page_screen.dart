@@ -12,9 +12,8 @@ import 'package:client_events/src/features/event_page/presentation/blocs/partici
 import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_calendar_entry.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_invitation_notice.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_member_actions.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
@@ -88,6 +87,13 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
         body: EventPageView(
           onBack: () => unawaited(context.router.maybePop()),
           onRoute: (point) => unawaited(openRoute(point)),
+          memberActionsBuilder: (context, event) =>
+              EventMemberActions.isShownFor(
+                event,
+                context.watch<ParticipationBloc>().state,
+              )
+              ? EventMemberActions(event: event)
+              : null,
           membersBuilder: (context, event) => BlocProvider(
             key: ValueKey('members-${event.eventId}'),
             create: (context) =>
@@ -135,8 +141,6 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               mainAxisSize: MainAxisSize.min,
               children: [
                 EventInvitationNotice(event: event),
-                EventChatEntry(event: event),
-                EventCalendarEntry(event: event),
                 if (EventAuthorActionsBar.isShownFor(event)) ...[
                   MediaQuery.removePadding(
                     context: context,

@@ -56,9 +56,9 @@ void main() {
 
       final unselected = await frame(selected: false);
       final scheme = tester.element(find.byType(KezinActionFrame)).kezinColors;
-      expect(unselected.style.background, scheme.surfaceContainerLow);
+      expect(unselected.style.background, isNull);
       expect(unselected.style.content, scheme.onSurfaceVariant);
-      expect(unselected.style.border, isNull);
+      expect(unselected.style.border?.color, scheme.outline);
       final selected = await frame(selected: true);
       expect(selected.style.background, scheme.onSurface);
       expect(selected.style.content, scheme.surfaceContainerLowest);
@@ -111,10 +111,9 @@ void main() {
         final on = (await frame(selected: true)).style;
         final off = (await frame(selected: false)).style;
         final onFill = on.background;
-        final offFill = off.background;
-        if (onFill == null || offFill == null) {
-          fail('both Filter chip states are filled');
-        }
+        if (onFill == null) fail('the selected Filter chip is filled');
+        // The unselected chip is outlined: the surface shows through it.
+        final offFill = theme.colorScheme.surface;
         expect(contrast(onFill, offFill), greaterThanOrEqualTo(3));
         expect(contrast(on.content, off.content), greaterThanOrEqualTo(3));
       });

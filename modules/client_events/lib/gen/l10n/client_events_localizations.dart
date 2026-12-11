@@ -2102,12 +2102,6 @@ abstract class ClientEventsLocalizations {
   /// **'Participants'**
   String get eventOrganizerButton;
 
-  /// Heading of the join request list (BRQ-05 S2).
-  ///
-  /// In en, this message translates to:
-  /// **'Join requests'**
-  String get eventRequestsTitle;
-
   /// Empty state of the join request list (BRQ-05 A7).
   ///
   /// In en, this message translates to:
@@ -2276,12 +2270,6 @@ abstract class ClientEventsLocalizations {
   /// **'The daily limit of invitations is reached.'**
   String get inviteErrorLimit;
 
-  /// Heading of the roster (BRQ-05 S4 step 2).
-  ///
-  /// In en, this message translates to:
-  /// **'Who is coming'**
-  String get eventRosterTitle;
-
   /// Counts of confirmed and unconfirmed participants.
   ///
   /// In en, this message translates to:
@@ -2359,12 +2347,6 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Releasing opens 2 hours before the start.'**
   String get eventReleaseNotYet;
-
-  /// Heading of the waitlist (BRQ-05 S3).
-  ///
-  /// In en, this message translates to:
-  /// **'Waitlist'**
-  String get eventWaitlistTitle;
 
   /// Empty waitlist.
   ///
@@ -3383,6 +3365,48 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'creating an event'**
   String get pendingActionCreateEvent;
+
+  /// No description provided for @eventActionEditDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, time, place and description'**
+  String get eventActionEditDescription;
+
+  /// No description provided for @eventActionDuplicateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A new event with the same details'**
+  String get eventActionDuplicateDescription;
+
+  /// No description provided for @eventActionInviteLinkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create, copy or revoke it'**
+  String get eventActionInviteLinkDescription;
+
+  /// No description provided for @eventCancelActionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants get a notification'**
+  String get eventCancelActionDescription;
+
+  /// No description provided for @eventRequestsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get eventRequestsTab;
+
+  /// No description provided for @eventRosterTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventRosterTab;
+
+  /// No description provided for @eventWaitlistTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist'**
+  String get eventWaitlistTab;
 }
 
 class _ClientEventsLocalizationsDelegate

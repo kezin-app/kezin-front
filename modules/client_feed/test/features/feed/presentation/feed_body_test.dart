@@ -388,7 +388,7 @@ void main() {
       answer(1, Right(feedPage([feedCard()])));
       await pump(tester);
 
-      expect(find.text('Search events'), findsOneWidget);
+      expect(find.text('Find an event, place or activity'), findsOneWidget);
       await tester.tap(find.byType(FeedSearchEntry));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));

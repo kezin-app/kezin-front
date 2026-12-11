@@ -763,16 +763,16 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionRestricted =>
-      'Это событие недоступно для вашего профиля.';
+      'Эта встреча недоступна для вашего профиля.';
 
   @override
   String eventActionRestrictedWith(String restriction) {
-    return 'Это событие недоступно для вашего профиля: $restriction';
+    return 'Эта встреча недоступна для вашего профиля: $restriction';
   }
 
   @override
   String eventActionRestrictionNotice(String reason) {
-    return 'Для участия в этом событии нужно одобрение Организатора. $reason';
+    return 'Для участия в этой встрече нужно одобрение Организатора. $reason';
   }
 
   @override
@@ -783,7 +783,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionGenderDescription =>
-      'Это событие для одного пола. Ваш ответ остаётся приватным и никому не показывается.';
+      'Это встреча для одного пола. Ваш ответ остаётся приватным и никому не показывается.';
 
   @override
   String get eventActionGenderFemale => 'Женский';
@@ -800,22 +800,22 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionErrorRestriction =>
-      'Вы не подходите под ограничение этого события.';
+      'Вы не подходите под ограничение этой встречи.';
 
   @override
   String get eventActionErrorNotJoinable =>
-      'Сейчас присоединиться к событию нельзя.';
+      'Сейчас присоединиться к встрече нельзя.';
 
   @override
   String get eventActionErrorConfirmationWindow =>
       'Подтвердить участие можно только в последние 24 часа до начала.';
 
   @override
-  String get eventActionErrorOrganizer => 'Вы организуете это событие.';
+  String get eventActionErrorOrganizer => 'Вы организуете эту встречу.';
 
   @override
   String get eventActionErrorJoinRight =>
-      'Это частное событие. Нужно приглашение или его ссылка.';
+      'Это частная встреча. Нужно приглашение или его ссылка.';
 
   @override
   String get eventActionErrorGate =>
@@ -826,7 +826,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Ваш статус изменился. Страница обновлена.';
 
   @override
-  String get eventActionErrorUnavailable => 'Это событие недоступно.';
+  String get eventActionErrorUnavailable => 'Эта встреча недоступна.';
 
   @override
   String get eventActionErrorGeneric =>
@@ -836,7 +836,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventActionErrorOffline => 'Нет соединения. Ничего не отправлено.';
 
   @override
-  String get pendingJoinLabel => 'присоединением к событию';
+  String get pendingJoinLabel => 'присоединением к встрече';
 
   @override
   String get pendingJoinFullTitle => 'Мест больше нет. Встать в лист ожидания?';
@@ -937,7 +937,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionConfirmPromptDescription =>
-      'Событие начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.';
+      'Встреча начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.';
 
   @override
   String get eventActionConfirmLater => 'Позже';
@@ -946,18 +946,18 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventActionLeave => 'Выйти';
 
   @override
-  String get eventLeaveTitle => 'Выйти из события?';
+  String get eventLeaveTitle => 'Выйти из встречи?';
 
   @override
   String get eventLeaveSeatFreed => 'Ваше место достанется другому человеку.';
 
   @override
   String get eventLeaveLateWithdrawal =>
-      'До события меньше 2 часов. Выход сейчас будет записан приватно как поздний отказ.';
+      'До встречи меньше 2 часов. Выход сейчас будет записан приватно как поздний отказ.';
 
   @override
   String get eventLeaveNoImpact =>
-      'Организатор недавно изменил событие, поэтому выход не повлияет на вашу историю.';
+      'Организатор недавно изменил встречу, поэтому выход не повлияет на вашу историю.';
 
   @override
   String get eventLeavePrivateNote =>
@@ -1175,21 +1175,21 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.';
 
   @override
-  String get eventSaveAdd => 'Сохранить событие';
+  String get eventSaveAdd => 'Сохранить встречу';
 
   @override
   String get eventSaveRemove => 'Убрать из сохранённых';
 
   @override
   String get eventSaveFailedAdd =>
-      'Не удалось сохранить событие. Попробуйте ещё раз.';
+      'Не удалось сохранить встречу. Попробуйте ещё раз.';
 
   @override
   String get eventSaveFailedRemove =>
-      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+      'Не удалось убрать встречу из сохранённых. Попробуйте ещё раз.';
 
   @override
-  String get pendingSaveLabel => 'сохранением события';
+  String get pendingSaveLabel => 'сохранением встречи';
 
   @override
   String get eventActionDuplicate => 'Дублировать';
@@ -1253,9 +1253,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventOrganizerButton => 'Участники';
-
-  @override
-  String get eventRequestsTitle => 'Заявки на участие';
 
   @override
   String get eventRequestsEmpty => 'Заявок для решения нет';
@@ -1370,9 +1367,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get inviteErrorLimit => 'Дневной лимит приглашений исчерпан.';
 
   @override
-  String get eventRosterTitle => 'Кто идёт';
-
-  @override
   String eventRosterCounts(int confirmed, int unconfirmed) {
     return '$confirmed подтвердили · $unconfirmed не подтвердили';
   }
@@ -1425,9 +1419,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get eventReleaseNotYet =>
       'Освобождение откроется за 2 часа до начала.';
-
-  @override
-  String get eventWaitlistTitle => 'Список ожидания';
 
   @override
   String get eventWaitlistEmpty => 'Список ожидания пуст';
@@ -2127,4 +2118,27 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingActionCreateEvent => 'создание встречи';
+
+  @override
+  String get eventActionEditDescription => 'Название, время, место и описание';
+
+  @override
+  String get eventActionDuplicateDescription =>
+      'Новая встреча с теми же данными';
+
+  @override
+  String get eventActionInviteLinkDescription =>
+      'Создать, скопировать или отозвать';
+
+  @override
+  String get eventCancelActionDescription => 'Участники получат уведомление';
+
+  @override
+  String get eventRequestsTab => 'Заявки';
+
+  @override
+  String get eventRosterTab => 'Участники';
+
+  @override
+  String get eventWaitlistTab => 'Ожидание';
 }
