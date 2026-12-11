@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
@@ -33,7 +32,7 @@ void main() {
     await open(
       tester,
       StaffRole.support,
-      path: AdminAppNavigationPaths.section(AdminSection.compliance),
+      path: sectionPath(AdminSection.compliance),
     );
     await tester.tap(find.text('Legal documents'));
     await tester.pump(const Duration(seconds: 1));

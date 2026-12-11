@@ -27,8 +27,6 @@
   "roleSupport": "Қолдау",
   "homeEmptyTitle": "Kezin Әкімшісіне қош келдіңіз",
   "homeEmptyDescription": "Бүйірлік мәзірден бөлімді таңдаңыз.",
-  "sectionComingSoonTitle": "«{section}» бөлімі жақында қосылады",
-  "sectionComingSoonDescription": "Бұл нұсқада бөлім әзірге қолжетімсіз.",
   "pageNotFoundTitle": "Бет табылмады",
   "pageNotFoundDescription": "Бүйірлік мәзірден бөлімді таңдаңыз.",
   "sidebarBadgeLabel": "Жаңа: {count}",

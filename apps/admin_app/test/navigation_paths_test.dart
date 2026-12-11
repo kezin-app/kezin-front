@@ -5,6 +5,8 @@ import 'package:admin_moderation/admin_moderation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 
+import 'support/shell_harness.dart';
+
 void main() {
   late AdminAppRouter router;
 
@@ -15,9 +17,8 @@ void main() {
     '/sign-in': AdminSignInRoute.name,
     '/sign-in/password-setup?token=abc': AdminPasswordSetupRoute.name,
     AdminAppNavigationPaths.home: AdminHomeRoute.name,
-    AdminAppNavigationPaths.section(AdminSection.moderation):
-        AdminQueueRoute.name,
-    '/home/nothing-here': AdminSectionRoute.name,
+    sectionPath(AdminSection.moderation): AdminQueueRoute.name,
+    '/home/nothing-here': AdminNotFoundRoute.name,
   };
 
   for (final MapEntry(key: path, value: routeName) in cases.entries) {

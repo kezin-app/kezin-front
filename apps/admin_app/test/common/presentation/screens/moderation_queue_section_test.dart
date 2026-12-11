@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -21,7 +20,7 @@ void main() {
     ) async {
       await harness.pump(
         tester,
-        initialPath: AdminAppNavigationPaths.section(AdminSection.moderation),
+        initialPath: sectionPath(AdminSection.moderation),
       );
       await harness.signIn(tester, role);
       // The seeded fake answers after a short delay.
@@ -30,7 +29,6 @@ void main() {
       expect(find.byType(KezinQueueTable), findsOneWidget);
       expect(find.text('Moderation queue'), findsWidgets);
       expect(find.text('Overdue'), findsWidgets);
-      expect(find.text('Section is coming soon'), findsNothing);
     });
   }
 }

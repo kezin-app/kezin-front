@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -29,7 +28,7 @@ void main() {
   ) async {
     await harness.pump(
       tester,
-      initialPath: AdminAppNavigationPaths.section(AdminSection.places),
+      initialPath: sectionPath(AdminSection.places),
     );
     await harness.signIn(tester, StaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));

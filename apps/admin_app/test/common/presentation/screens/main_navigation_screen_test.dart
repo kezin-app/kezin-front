@@ -1,5 +1,7 @@
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
@@ -93,6 +95,25 @@ void main() {
   });
 
   group('sections', () {
+    testWidgets('every section has its own tab in the shell', (tester) async {
+      await open(tester, StaffRole.superAdmin);
+      final labels = sidebarLabels(tester);
+      expect(labels, hasLength(AdminSection.values.length));
+
+      for (final section in AdminSection.values) {
+        await tester.tap(
+          find.descendant(
+            of: find.byType(KezinSidebar),
+            matching: find.text(labels[section.index]),
+          ),
+        );
+        await ShellHarness.settle(tester);
+
+        expect(selectedIndex(tester), section.index, reason: section.name);
+        expect(harness.router.currentPath, sectionPath(section));
+      }
+    });
+
     testWidgets('the sidebar has no separate incidents section', (
       tester,
     ) async {
@@ -112,13 +133,30 @@ void main() {
   });
 
   group('the not-available state', () {
+    // The page of the metrics screen, also when it is built off stage.
+    final metricsScreen = find.byWidgetPredicate(
+      (widget) =>
+          widget is RouteDataScope &&
+          widget.routeData.name == AdminMetricsRoute.name,
+      skipOffstage: false,
+    );
+
     testWidgets('a deep link to a hidden section shows it', (tester) async {
       await open(tester, StaffRole.support, path: '/home/metrics');
 
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
       expect(find.text('Not available for your role'), findsOneWidget);
       // The section screen is never built, so it asks for nothing.
+      expect(metricsScreen, findsNothing);
       expect(selectedIndex(tester), isNull);
+    });
+
+    testWidgets('a role that may use the section gets its screen', (
+      tester,
+    ) async {
+      await open(tester, StaffRole.moderator, path: '/home/metrics');
+
+      expect(metricsScreen, findsOneWidget);
     });
 
     testWidgets('the sidebar leads away from it to an allowed section', (
@@ -130,7 +168,6 @@ void main() {
       await ShellHarness.settle(tester);
 
       expect(find.byType(AdminNotAvailableState), findsNothing);
-      expect(find.text('Places is coming soon'), findsNothing);
       expect(
         find.text(
           'The catalog of popular places that Organizers pick for their '

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
+import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
@@ -56,6 +57,10 @@ StaffMember staffOf(StaffRole role, {String? id}) => StaffMember(
   role: role,
   isEmergency: false,
 );
+
+/// The address of [section] in the shell.
+String sectionPath(AdminSection section) =>
+    '${AdminAppNavigationPaths.home}/${section.segment}';
 
 /// The admin shell under the real router, with a mocked staff session the
 /// test drives with [emit].

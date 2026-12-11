@@ -19,10 +19,9 @@ class AdminEventsRouter extends RootStackRouter {
 const adminEventsShellRoute = EmptyShellRoute('AdminEventsShellRoute');
 
 /// The events section, under the path segment of `AdminSection.events`: the
-/// section's host route with its screens below it. `apps/admin_app` lists it
-/// among the shell's children and as one of the shell's tabs
-/// (`AdminAppRouter.sectionTabs`) before the `:section` catch-all; the
-/// shell's role gate covers it.
+/// section's host route with its screens below it. `apps/admin_app` adds it to
+/// `AdminAppRouter.sectionRoutes`, which gives the shell its children and tabs;
+/// the shell's role gate covers it.
 final List<AutoRoute> adminEventsRoutes = [
   AutoRoute(
     page: adminEventsShellRoute.page,

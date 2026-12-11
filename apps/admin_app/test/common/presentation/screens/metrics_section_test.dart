@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -23,8 +22,7 @@ void main() {
   }) async {
     await harness.pump(
       tester,
-      initialPath:
-          path ?? AdminAppNavigationPaths.section(AdminSection.metrics),
+      initialPath: path ?? sectionPath(AdminSection.metrics),
     );
     await harness.signIn(tester, role);
     // The seeded fakes answer after a short delay.
@@ -45,7 +43,6 @@ void main() {
       expect(find.text('Weekly Attended Participations'), findsOneWidget);
       expect(find.text('Attendance Rate per event'), findsOneWidget);
       expect(find.text('Fill Rate per event'), findsOneWidget);
-      expect(find.text('Metrics is coming soon'), findsNothing);
     });
   }
 

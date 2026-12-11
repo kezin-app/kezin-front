@@ -98,15 +98,6 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get homeEmptyDescription => 'Выберите раздел в боковом меню.';
 
   @override
-  String sectionComingSoonTitle(String section) {
-    return 'Раздел «$section» скоро появится';
-  }
-
-  @override
-  String get sectionComingSoonDescription =>
-      'В этой версии раздел пока недоступен.';
-
-  @override
   String get pageNotFoundTitle => 'Страница не найдена';
 
   @override

@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +23,7 @@ void main() {
   Future<void> openUsers(WidgetTester tester, StaffRole role) async {
     await harness.pump(
       tester,
-      initialPath: AdminAppNavigationPaths.section(AdminSection.users),
+      initialPath: sectionPath(AdminSection.users),
       size: const Size(1600, 1400),
     );
     await harness.signIn(tester, role);

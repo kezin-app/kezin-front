@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -23,7 +22,7 @@ void main() {
     ) async {
       await harness.pump(
         tester,
-        initialPath: AdminAppNavigationPaths.section(AdminSection.events),
+        initialPath: sectionPath(AdminSection.events),
       );
       await harness.signIn(tester, role);
       // The seeded fake answers after a short delay.
@@ -31,7 +30,6 @@ void main() {
       await ShellHarness.settle(tester);
       expect(find.text('Events'), findsWidgets);
       expect(find.text('Board games at the cafe'), findsOneWidget);
-      expect(find.text('Section is coming soon'), findsNothing);
     });
   }
 
@@ -40,7 +38,7 @@ void main() {
   ) async {
     await harness.pump(
       tester,
-      initialPath: AdminAppNavigationPaths.section(AdminSection.moderation),
+      initialPath: sectionPath(AdminSection.moderation),
     );
     await harness.signIn(tester, StaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));
@@ -64,7 +62,7 @@ void main() {
   ) async {
     await harness.pump(
       tester,
-      initialPath: AdminAppNavigationPaths.section(AdminSection.moderation),
+      initialPath: sectionPath(AdminSection.moderation),
     );
     await harness.signIn(tester, StaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));

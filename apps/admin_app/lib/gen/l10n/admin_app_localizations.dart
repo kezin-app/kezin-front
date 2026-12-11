@@ -266,18 +266,6 @@ abstract class AdminAppLocalizations {
   /// **'Choose a section in the sidebar.'**
   String get homeEmptyDescription;
 
-  /// Title of a section whose module is not built yet.
-  ///
-  /// In en, this message translates to:
-  /// **'{section} is coming soon'**
-  String sectionComingSoonTitle(String section);
-
-  /// Description of a section whose module is not built yet.
-  ///
-  /// In en, this message translates to:
-  /// **'This section is not available in this version yet.'**
-  String get sectionComingSoonDescription;
-
   /// Title of the state for an admin address that matches no section.
   ///
   /// In en, this message translates to:

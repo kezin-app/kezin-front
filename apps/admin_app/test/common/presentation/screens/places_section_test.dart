@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +20,7 @@ void main() {
     ) async {
       await harness.pump(
         tester,
-        initialPath: AdminAppNavigationPaths.section(AdminSection.places),
+        initialPath: sectionPath(AdminSection.places),
       );
       await harness.signIn(tester, role);
       // The seeded fake answers after a short delay.
@@ -30,7 +29,6 @@ void main() {
       expect(find.text('Big Almaty Lake'), findsNothing);
       expect(find.text('Большое Алматинское озеро'), findsOneWidget);
       expect(find.text('Not confirmed for 90 days'), findsWidgets);
-      expect(find.text('Section is coming soon'), findsNothing);
       // Support reads the catalog; the other roles also edit, archive and
       // restore, behind the row menu at this width.
       final support = role == StaffRole.support;

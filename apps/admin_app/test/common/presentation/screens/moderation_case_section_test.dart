@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
@@ -27,7 +26,7 @@ void main() {
   Future<void> openQueue(WidgetTester tester, StaffRole role) async {
     await harness.pump(
       tester,
-      initialPath: AdminAppNavigationPaths.section(AdminSection.moderation),
+      initialPath: sectionPath(AdminSection.moderation),
       size: const Size(1280, 2400),
     );
     await harness.signIn(tester, role);

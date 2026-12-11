@@ -18,10 +18,9 @@ class AdminPlacesRouter extends RootStackRouter {
 const adminPlacesShellRoute = EmptyShellRoute('AdminPlacesShellRoute');
 
 /// The places section, under the path segment of `AdminSection.places`: the
-/// section's host route with its screens below it. `apps/admin_app` lists it
-/// among the shell's children and as one of the shell's tabs
-/// (`AdminAppRouter.sectionTabs`) before the `:section` catch-all; the
-/// shell's role gate covers it.
+/// section's host route with its screens below it. `apps/admin_app` adds it to
+/// `AdminAppRouter.sectionRoutes`, which gives the shell its children and tabs;
+/// the shell's role gate covers it.
 final List<AutoRoute> adminPlacesRoutes = [
   AutoRoute(
     page: adminPlacesShellRoute.page,
