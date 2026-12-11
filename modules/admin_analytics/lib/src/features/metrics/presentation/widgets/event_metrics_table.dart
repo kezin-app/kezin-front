@@ -83,31 +83,26 @@ class EventMetricsTable extends StatelessWidget {
         ),
         columns: [
           KezinTableColumn<EventMetric>(
-            label: l10n.metricsColumnEventId,
-            width: 304,
-            cellBuilder: (context, row) => KezinTableCell.text(row.eventId),
-          ),
-          KezinTableColumn<EventMetric>(
-            label: l10n.metricsColumnType,
-            width: 112,
-            cellBuilder: (context, row) =>
-                KezinTableCell.text(row.type.label(l10n)),
-          ),
-          KezinTableColumn<EventMetric>(
-            label: l10n.metricsColumnCategory,
-            width: 144,
-            cellBuilder: (context, row) =>
-                KezinTableCell.text(row.category.name),
+            label: l10n.metricsColumnEvent,
+            width: 320,
+            flex: 1,
+            cellBuilder: (context, row) => KezinTableCell.text(
+              row.eventId,
+              secondary: l10n.metricsEventDetails(
+                row.type.label(l10n),
+                row.category.name,
+              ),
+            ),
           ),
           KezinTableColumn<EventMetric>(
             label: l10n.metricsColumnStart,
-            width: 144,
+            width: 152,
             cellBuilder: (context, row) =>
                 KezinTableCell.text(format.date(row.startAt.toLocal())),
           ),
           KezinTableColumn<EventMetric>(
             label: l10n.metricsColumnRecording,
-            width: 176,
+            width: 192,
             cellBuilder: (context, row) => KezinTableCell.status(
               KezinStatusLabel(label: row.recordingStatus.label(l10n)),
             ),
@@ -115,7 +110,7 @@ class EventMetricsTable extends StatelessWidget {
           if (isAttendance) ...[
             KezinTableColumn<EventMetric>(
               label: l10n.metricsColumnRecords,
-              width: 160,
+              width: 144,
               alignment: KezinTableAlignment.end,
               cellBuilder: (context, row) => KezinTableCell.text(
                 row.recordingStatus == MetricsRecordingStatus.recorded
@@ -125,14 +120,14 @@ class EventMetricsTable extends StatelessWidget {
             ),
             KezinTableColumn<EventMetric>(
               label: l10n.metricsColumnConfirmations,
-              width: 160,
+              width: 152,
               alignment: KezinTableAlignment.end,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(format.optionalCount(row.confirmations)),
             ),
             KezinTableColumn<EventMetric>(
               label: l10n.metricsColumnAttendanceRate,
-              width: 160,
+              width: 152,
               alignment: KezinTableAlignment.end,
               cellBuilder: (context, row) => KezinTableCell.text(
                 row.recordingStatus == MetricsRecordingStatus.recorded
@@ -143,7 +138,7 @@ class EventMetricsTable extends StatelessWidget {
           ] else ...[
             KezinTableColumn<EventMetric>(
               label: l10n.metricsColumnAtStart,
-              width: 176,
+              width: 152,
               alignment: KezinTableAlignment.end,
               cellBuilder: (context, row) => KezinTableCell.text(
                 format.optionalCount(row.participantsAtStart),
@@ -151,7 +146,7 @@ class EventMetricsTable extends StatelessWidget {
             ),
             KezinTableColumn<EventMetric>(
               label: l10n.metricsColumnCapacity,
-              width: 128,
+              width: 144,
               alignment: KezinTableAlignment.end,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(format.count(row.capacity)),

@@ -58,7 +58,7 @@ void main() {
           'guests labelled as an estimate',
           brq: 'BRQ-13 R9',
           when: analyticsAdmins,
-          finder: () => findTextLike(l10n.userCountsGuestsValue),
+          finder: () => find.text(l10n.userCountsGuests),
         ),
         ShownWhen(
           'daily counts table',

@@ -1,12 +1,9 @@
-import 'package:admin_analytics/src/common/domain/entities/analytics_period.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/admin_analytics_context_x.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/analytics_failure_x.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/analytics_formatter.dart';
 import 'package:admin_analytics/src/common/presentation/widgets/analytics_failure_banner.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_page_header.dart';
 import 'package:admin_analytics/src/common/presentation/widgets/analytics_pagination.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_period_field.dart';
-import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_tabs.dart';
+import 'package:admin_analytics/src/common/presentation/widgets/analytics_section_header.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics/metrics_bloc.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics_export/metrics_export_bloc.dart';
@@ -48,7 +45,7 @@ class MetricsView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     final format = AnalyticsFormatter(l10n);
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     final recalculated = state.lastRecalculatedAt;
     final exporting = exportState.status.isLoading;
     final canExport = state.access.canExport;
@@ -74,15 +71,14 @@ class MetricsView extends StatelessWidget {
         );
       },
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: KezinSpacing.spacing24,
           children: [
-            AnalyticsPageHeader(
+            AnalyticsSectionHeader(
               title: l10n.metricsTitle,
               description: l10n.metricsDescription,
-              tab: AnalyticsTab.metrics,
+              screen: AnalyticsScreen.metrics,
               showUserCounts: state.access.canViewUserCounts,
               refreshing: loading && state.loaded,
               onRefresh: () => bloc.add(const MetricsRefreshedEvent()),
@@ -90,25 +86,13 @@ class MetricsView extends StatelessWidget {
                   ? null
                   : l10n.metricsLastRecalculated(format.dateTime(recalculated)),
             ),
-            Wrap(
-              spacing: KezinSpacing.spacing16,
-              runSpacing: KezinSpacing.spacing16,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              children: [
-                SizedBox(
-                  width: 380,
-                  child: AnalyticsPeriodField(
-                    period: state.period,
-                    onChanged: (AnalyticsPeriod period) =>
-                        bloc.add(MetricsPeriodChangedEvent(period)),
-                  ),
-                ),
-                MetricsFiltersBar(
-                  filters: state.filters,
-                  onChanged: (filters) =>
-                      bloc.add(MetricsFiltersChangedEvent(filters)),
-                ),
-              ],
+            MetricsFiltersBar(
+              period: state.period,
+              onPeriodChanged: (period) =>
+                  bloc.add(MetricsPeriodChangedEvent(period)),
+              filters: state.filters,
+              onChanged: (filters) =>
+                  bloc.add(MetricsFiltersChangedEvent(filters)),
             ),
             if (failure != null)
               AnalyticsFailureBanner(

@@ -446,23 +446,17 @@ abstract class AdminAnalyticsLocalizations {
   /// **'No events in this period'**
   String get metricsEventsEmptyTitle;
 
-  /// No description provided for @metricsColumnEventId.
+  /// No description provided for @metricsColumnEvent.
   ///
   /// In en, this message translates to:
-  /// **'Event ID'**
-  String get metricsColumnEventId;
+  /// **'Event ID, type, category'**
+  String get metricsColumnEvent;
 
-  /// No description provided for @metricsColumnType.
+  /// No description provided for @metricsEventDetails.
   ///
   /// In en, this message translates to:
-  /// **'Type'**
-  String get metricsColumnType;
-
-  /// No description provided for @metricsColumnCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get metricsColumnCategory;
+  /// **'{type} · {category}'**
+  String metricsEventDetails(String type, String category);
 
   /// No description provided for @metricsColumnStart.
   ///
@@ -773,20 +767,14 @@ abstract class AdminAnalyticsLocalizations {
   /// No description provided for @userCountsGuests.
   ///
   /// In en, this message translates to:
-  /// **'Guests per day, last month'**
+  /// **'Guests per day, last month (estimate by device)'**
   String get userCountsGuests;
-
-  /// No description provided for @userCountsGuestsValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} (estimate by device)'**
-  String userCountsGuestsValue(String value);
 
   /// No description provided for @userCountsMethod.
   ///
   /// In en, this message translates to:
-  /// **'Method version'**
-  String get userCountsMethod;
+  /// **'Method version: {version}'**
+  String userCountsMethod(String version);
 
   /// No description provided for @userCountsDailyTitle.
   ///

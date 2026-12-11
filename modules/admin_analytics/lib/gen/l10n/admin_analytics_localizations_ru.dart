@@ -201,13 +201,12 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get metricsEventsEmptyTitle => 'В этом периоде нет событий';
 
   @override
-  String get metricsColumnEventId => 'ID события';
+  String get metricsColumnEvent => 'ID события, тип, категория';
 
   @override
-  String get metricsColumnType => 'Тип';
-
-  @override
-  String get metricsColumnCategory => 'Категория';
+  String metricsEventDetails(String type, String category) {
+    return '$type · $category';
+  }
 
   @override
   String get metricsColumnStart => 'Дата начала';
@@ -376,15 +375,13 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get userCountsLatestNone => 'Последний дневной показатель';
 
   @override
-  String get userCountsGuests => 'Гости в день за прошлый месяц';
+  String get userCountsGuests =>
+      'Гости в день за прошлый месяц (оценка по устройствам)';
 
   @override
-  String userCountsGuestsValue(String value) {
-    return '$value (оценка по устройствам)';
+  String userCountsMethod(String version) {
+    return 'Версия метода: $version';
   }
-
-  @override
-  String get userCountsMethod => 'Версия метода';
 
   @override
   String get userCountsDailyTitle => 'Показатели по дням';

@@ -1,5 +1,6 @@
 import 'package:admin_analytics/src/common/presentation/extensions/admin_analytics_context_x.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/analytics_formatter.dart';
+import 'package:admin_analytics/src/common/presentation/widgets/analytics_figures_section.dart';
 import 'package:admin_analytics/src/features/funnel/domain/entities/funnel.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -29,32 +30,30 @@ class FunnelSummary extends StatelessWidget {
     final totals = this.totals;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: KezinSpacing.spacing24,
       children: [
         if (totals != null && days.isNotEmpty)
-          KezinCaseSection(
+          AnalyticsFiguresSection(
             title: l10n.funnelTotalsTitle,
-            child: KezinCaseFacts(
-              minColumnWidth: 180,
-              facts: [
-                KezinCaseFact(
-                  label: l10n.funnelStepView,
-                  value: format.count(totals.view),
-                ),
-                KezinCaseFact(
-                  label: l10n.funnelStepJoin,
-                  value: format.count(totals.join),
-                ),
-                KezinCaseFact(
-                  label: l10n.funnelStepConfirm,
-                  value: format.count(totals.confirm),
-                ),
-                KezinCaseFact(
-                  label: l10n.funnelStepAttend,
-                  value: format.count(totals.attend),
-                ),
-              ],
-            ),
+            minColumnWidth: 180,
+            facts: [
+              KezinCaseFact(
+                label: l10n.funnelStepView,
+                value: format.count(totals.view),
+              ),
+              KezinCaseFact(
+                label: l10n.funnelStepJoin,
+                value: format.count(totals.join),
+              ),
+              KezinCaseFact(
+                label: l10n.funnelStepConfirm,
+                value: format.count(totals.confirm),
+              ),
+              KezinCaseFact(
+                label: l10n.funnelStepAttend,
+                value: format.count(totals.attend),
+              ),
+            ],
           ),
         Semantics(
           container: true,

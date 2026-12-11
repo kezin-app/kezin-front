@@ -57,9 +57,8 @@
   "metricsFillDescription": "Басталу кезіндегі қатысушылардың сыйымдылыққа қатынасы; сыйымдылыққа ұйымдастырушы кіреді.",
   "metricsFillTableLabel": "Іс-шара бойынша Fill Rate",
   "metricsEventsEmptyTitle": "Бұл кезеңде іс-шаралар жоқ",
-  "metricsColumnEventId": "Іс-шара ID",
-  "metricsColumnType": "Түрі",
-  "metricsColumnCategory": "Санат",
+  "metricsColumnEvent": "Іс-шара ID, түрі, санаты",
+  "metricsEventDetails": "{type} · {category}",
   "metricsColumnStart": "Басталу күні",
   "metricsColumnRecording": "Белгілеу күйі",
   "metricsColumnRecords": "Қатысушы жазбалары",
@@ -111,9 +110,8 @@
   "userCountsAverageMonthly": "Айына орташа пайдаланушы саны, соңғы айлар: {months}",
   "userCountsLatest": "Соңғы күндік көрсеткіш, {day}",
   "userCountsLatestNone": "Соңғы күндік көрсеткіш",
-  "userCountsGuests": "Өткен айдағы қонақтар (күніне)",
-  "userCountsGuestsValue": "{value} (құрылғы бойынша бағалау)",
-  "userCountsMethod": "Әдіс нұсқасы",
+  "userCountsGuests": "Өткен айдағы қонақтар, күніне (құрылғы бойынша бағалау)",
+  "userCountsMethod": "Әдіс нұсқасы: {version}",
   "userCountsDailyTitle": "Күн бойынша көрсеткіштер",
   "userCountsDailyDescription": "00:15 тапсырмасынан күніне бір көрсеткіш. CSV файлында тек күндер мен сандар бар.",
   "userCountsTableLabel": "Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштері",
@@ -168,13 +166,6 @@
   "@userCountsLatest": {
     "placeholders": {
       "day": {
-        "type": "String"
-      }
-    }
-  },
-  "@userCountsGuestsValue": {
-    "placeholders": {
-      "value": {
         "type": "String"
       }
     }

@@ -57,9 +57,8 @@
   "metricsFillDescription": "Участники на старте, делённые на вместимость, в которую входит организатор.",
   "metricsFillTableLabel": "Fill Rate по событиям",
   "metricsEventsEmptyTitle": "В этом периоде нет событий",
-  "metricsColumnEventId": "ID события",
-  "metricsColumnType": "Тип",
-  "metricsColumnCategory": "Категория",
+  "metricsColumnEvent": "ID события, тип, категория",
+  "metricsEventDetails": "{type} · {category}",
   "metricsColumnStart": "Дата начала",
   "metricsColumnRecording": "Статус отметки",
   "metricsColumnRecords": "Записи участников",
@@ -111,9 +110,8 @@
   "userCountsAverageMonthly": "Среднее число пользователей в месяц, последние месяцев: {months}",
   "userCountsLatest": "Последний дневной показатель, {day}",
   "userCountsLatestNone": "Последний дневной показатель",
-  "userCountsGuests": "Гости в день за прошлый месяц",
-  "userCountsGuestsValue": "{value} (оценка по устройствам)",
-  "userCountsMethod": "Версия метода",
+  "userCountsGuests": "Гости в день за прошлый месяц (оценка по устройствам)",
+  "userCountsMethod": "Версия метода: {version}",
   "userCountsDailyTitle": "Показатели по дням",
   "userCountsDailyDescription": "Один показатель в день из задачи в 00:15. В CSV только даты и числа.",
   "userCountsTableLabel": "Показатели пользователей из Казахстана по дням",
@@ -168,13 +166,6 @@
   "@userCountsLatest": {
     "placeholders": {
       "day": {
-        "type": "String"
-      }
-    }
-  },
-  "@userCountsGuestsValue": {
-    "placeholders": {
-      "value": {
         "type": "String"
       }
     }

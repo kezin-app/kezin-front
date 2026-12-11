@@ -1,5 +1,6 @@
 import 'package:admin_analytics/src/common/presentation/extensions/admin_analytics_context_x.dart';
 import 'package:admin_analytics/src/common/presentation/extensions/analytics_formatter.dart';
+import 'package:admin_analytics/src/common/presentation/widgets/analytics_figures_section.dart';
 import 'package:admin_analytics/src/features/user_counts/domain/entities/kz_user_count_summary.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
@@ -27,7 +28,7 @@ class KzUserCountSummarySection extends StatelessWidget {
     final guests = summary.guestEstimate?.averageDaily;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: KezinSpacing.spacing24,
       children: [
         if (summary.thresholdExceeded)
           KezinBanner(
@@ -37,45 +38,40 @@ class KzUserCountSummarySection extends StatelessWidget {
               format.count(summary.alertThreshold),
             ),
           ),
-        KezinCaseSection(
+        AnalyticsFiguresSection(
           title: l10n.userCountsSummaryTitle,
-          child: KezinCaseFacts(
-            minColumnWidth: 260,
-            facts: [
-              KezinCaseFact(
-                label: l10n.userCountsAverageDaily(
-                  format.month(summary.lastMonth),
-                ),
-                value: averageDaily == null
-                    ? l10n.analyticsNone
-                    : format.average(averageDaily),
+          description: l10n.userCountsMethod(summary.methodVersion),
+          minColumnWidth: 260,
+          facts: [
+            KezinCaseFact(
+              label: l10n.userCountsAverageDaily(
+                format.month(summary.lastMonth),
               ),
-              KezinCaseFact(
-                label: l10n.userCountsAverageMonthly(summary.monthsIncluded),
-                value: averageMonthly == null
-                    ? l10n.analyticsNone
-                    : format.average(averageMonthly),
-              ),
-              KezinCaseFact(
-                label: latestDay == null
-                    ? l10n.userCountsLatestNone
-                    : l10n.userCountsLatest(format.dateString(latestDay)),
-                value: latestCount == null
-                    ? l10n.analyticsNone
-                    : format.count(latestCount),
-              ),
-              KezinCaseFact(
-                label: l10n.userCountsGuests,
-                value: guests == null
-                    ? l10n.analyticsNone
-                    : l10n.userCountsGuestsValue(format.average(guests)),
-              ),
-              KezinCaseFact(
-                label: l10n.userCountsMethod,
-                value: summary.methodVersion,
-              ),
-            ],
-          ),
+              value: averageDaily == null
+                  ? l10n.analyticsNone
+                  : format.average(averageDaily),
+            ),
+            KezinCaseFact(
+              label: l10n.userCountsAverageMonthly(summary.monthsIncluded),
+              value: averageMonthly == null
+                  ? l10n.analyticsNone
+                  : format.average(averageMonthly),
+            ),
+            KezinCaseFact(
+              label: latestDay == null
+                  ? l10n.userCountsLatestNone
+                  : l10n.userCountsLatest(format.dateString(latestDay)),
+              value: latestCount == null
+                  ? l10n.analyticsNone
+                  : format.count(latestCount),
+            ),
+            KezinCaseFact(
+              label: l10n.userCountsGuests,
+              value: guests == null
+                  ? l10n.analyticsNone
+                  : format.average(guests),
+            ),
+          ],
         ),
       ],
     );
