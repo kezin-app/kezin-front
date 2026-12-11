@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_auth/client_auth.dart';
@@ -90,7 +91,12 @@ void main() {
       testWidgets('Feed, My events, create, Notifications, Profile in '
           '${locale.languageCode}', (tester) async {
         final l10n = await _l10n(locale);
-        await pumpClientApp(tester, app: const App(), locale: locale);
+        await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+          locale: locale,
+        );
 
         final labels = [
           l10n.mainNavigationFeed,
@@ -128,7 +134,11 @@ void main() {
     }
 
     testWidgets('the Feed is selected at the start', (tester) async {
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       expect(app.routeChain, [
         'RootNavigationRoute',
@@ -146,7 +156,11 @@ void main() {
     testWidgets('tapping the active tab keeps it (reselection scrolls to the '
         'top, no navigation)', (tester) async {
       final l10n = await _l10n(const Locale('en'));
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await tapMainTab(tester, l10n.mainNavigationFeed);
 
@@ -169,6 +183,7 @@ void main() {
           final app = await pumpClientApp(
             tester,
             app: const App(),
+            registerApp: registerSessionObjects,
             locale: locale,
           );
           final before = _counts();
@@ -203,7 +218,12 @@ void main() {
       testWidgets('the Feed is never a wall in ${locale.languageCode}', (
         tester,
       ) async {
-        await pumpClientApp(tester, app: const App(), locale: locale);
+        await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+          locale: locale,
+        );
 
         for (final tab in _protectedTabs) {
           expect(find.text(await tab.wallTitle(locale)), findsNothing);
@@ -219,7 +239,11 @@ void main() {
       testWidgets('${tab.tab.name} wall: Register and Sign in open the '
           'sign-in flow with the tab pending', (tester) async {
         final l10n = await _l10n(const Locale('en'));
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
         await tapMainTab(tester, tab.label(l10n));
 
         await tapVisible(
@@ -265,6 +289,7 @@ void main() {
           final app = await pumpClientApp(
             tester,
             app: const App(),
+            registerApp: registerSessionObjects,
             viewer: viewer,
           );
 
@@ -292,7 +317,11 @@ void main() {
   group('the create action ⊕ (BRQ-01 A27, AC22)', () {
     testWidgets('a guest meets sign-in with create_event pending, not the '
         'form', (tester) async {
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await tapCreate(tester);
 
@@ -313,7 +342,11 @@ void main() {
 
     testWidgets('abandoning the sign-in creates nothing and returns to the '
         'Feed', (tester) async {
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapCreate(tester);
 
       await tester.binding.handlePopRoute();
@@ -341,6 +374,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: viewer,
         );
 
@@ -360,6 +394,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
         seed: (_) async {
           sl<FakeNotificationRemoteDataSource>()
@@ -383,6 +418,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
 
@@ -407,6 +443,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
         seed: (_) async {
           sl<FakeChatWorld>()
@@ -427,7 +464,11 @@ void main() {
 
     testWidgets('a guest has no badge and no badge request', (tester) async {
       final l10n = await _l10n(const Locale('en'));
-      await pumpClientApp(tester, app: const App());
+      await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       expect(find.byType(KezinBadge), findsNothing);
       expect(l10n.mainNavigationNotifications, isNotEmpty);
@@ -448,7 +489,11 @@ void main() {
     testWidgets('a page pushed over the shell covers it, Back returns the bar '
         'on the same tab', (tester) async {
       final l10n = await _l10n(const Locale('en'));
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
       expect(_bar(), findsOneWidget);
 
@@ -468,6 +513,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationProfile);
@@ -490,6 +536,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await tapMainTab(tester, l10n.mainNavigationNotifications);

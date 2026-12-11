@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_auth/client_auth.dart';
@@ -234,7 +235,12 @@ final _entries = <_Entry>[
 ];
 
 Future<ClientAppHandle> _openEntry(WidgetTester tester, _Entry entry) async {
-  final app = await pumpClientApp(tester, app: const App(), seed: entry.seed);
+  final app = await pumpClientApp(
+    tester,
+    app: const App(),
+    registerApp: registerSessionObjects,
+    seed: entry.seed,
+  );
   await app.open(entry.path);
   expect(
     app.rootStack.last,
@@ -353,6 +359,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
       );
       await app.open(ClientEventsPaths.createEvent());

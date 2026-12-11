@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:client_test_support/src/client_events/event_editor/forwarding_before_first_join_gate.dart';
 import 'package:client_test_support/src/testing/client_fake_environment.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:core/core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:shared/shared.dart';
 
 /// The phone the shell tests run on (360 x 800).
@@ -110,9 +112,15 @@ Future<void> settleApp(WidgetTester tester, {int seconds = 2}) async {
 /// The guest onboarding is marked done unless [onboarding] is true. The
 /// system locale and the text scale are reset after the test. [initialLink]
 /// is a link that starts the app (a cold start from an app link).
+///
+/// [registerApp] registers what the app adds to the container (its session
+/// objects, `registerSessionObjects`), as `configureDependencies` does. The
+/// forwarding join gate of the screen tests is dropped first, so the app's
+/// own gate is the one the use cases read.
 Future<ClientAppHandle> pumpClientApp(
   WidgetTester tester, {
   required Widget app,
+  required void Function(GetIt sl) registerApp,
   ClientViewer viewer = ClientViewer.guest,
   Locale locale = const Locale('en'),
   Size size = clientAppPhoneSize,
@@ -142,6 +150,11 @@ Future<ClientAppHandle> pumpClientApp(
   mockPathProviderPlugin(tester);
   final env = await ClientFakeEnvironment.create(viewer: viewer);
   addTearDown(env.dispose);
+  if (sl.isRegistered<BeforeFirstJoinGate>() &&
+      sl<BeforeFirstJoinGate>() is ForwardingBeforeFirstJoinGate) {
+    await sl.unregister<BeforeFirstJoinGate>();
+  }
+  registerApp(sl);
   if (!onboarding) await sl<GuestChoicesStore>().finish(null);
   if (seed != null) await seed(env);
 

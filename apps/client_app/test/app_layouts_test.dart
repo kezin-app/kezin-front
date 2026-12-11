@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
 import 'package:client_events/client_events.dart';
@@ -29,6 +30,7 @@ Future<ClientAppHandle> _pump(
 }) => pumpClientApp(
   tester,
   app: const App(),
+  registerApp: registerSessionObjects,
   viewer: viewer,
   locale: layout.locale,
   size: layout.size,
@@ -85,6 +87,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
         locale: layout.locale,
         size: layout.size,

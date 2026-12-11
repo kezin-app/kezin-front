@@ -1,4 +1,5 @@
 import 'package:client_app/app/app.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -95,7 +96,11 @@ void main() {
   group('a link while the app runs (BRQ-01 S8, S11; spec 103-8)', () {
     for (final link in _links) {
       testWidgets('${link.name}: opens for a guest', (tester) async {
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
 
         await _deliver(tester, link.url);
 
@@ -108,6 +113,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: const ClientViewer.signedIn(),
         );
 
@@ -119,7 +125,11 @@ void main() {
 
     for (final url in _ignored) {
       testWidgets('ignores $url', (tester) async {
-        final app = await pumpClientApp(tester, app: const App());
+        final app = await pumpClientApp(
+          tester,
+          app: const App(),
+          registerApp: registerSessionObjects,
+        );
 
         await _deliver(tester, url);
 
@@ -137,7 +147,11 @@ void main() {
       final l10n = await ClientProfileLocalizations.delegate.load(
         const Locale('en'),
       );
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       await _deliver(tester, 'https://kezin.kz/u/u-2');
       expect(app.shows('ProfileWallRoute'), isTrue);
@@ -156,6 +170,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: const ClientViewer.suspended(reason: 'Spam'),
         );
 
@@ -176,6 +191,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         initialLink: 'https://kezin.kz/e/e-1',
       );
 
@@ -188,6 +204,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
         initialLink: 'https://kezin.kz/e/e-1',
         seed: (_) async => FakeCallControl.instance.hold(
@@ -216,6 +233,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         initialLink: 'https://kezin.kz/u/u-2',
       );
 
@@ -232,6 +250,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         initialLink: 'https://kezin.kz/ru/almaty',
       );
 
@@ -249,6 +268,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
+        registerApp: registerSessionObjects,
         onboarding: true,
       );
       expect(app.shows(OnboardingRoute.name), isTrue);
@@ -274,6 +294,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
+          registerApp: registerSessionObjects,
           viewer: viewer,
           onboarding: true,
         );
@@ -286,7 +307,11 @@ void main() {
     testWidgets('a guest who already finished it does not see it again', (
       tester,
     ) async {
-      final app = await pumpClientApp(tester, app: const App());
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        registerApp: registerSessionObjects,
+      );
 
       expect(app.shows(OnboardingRoute.name), isFalse);
     });

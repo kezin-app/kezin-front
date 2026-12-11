@@ -95,8 +95,10 @@ class SessionEndCoordinator {
   }
 
   void dispose() {
+    if (_disposed) return;
     final handler = _factoryHandler;
     if (handler != null) _factory?.unregisterSessionEndHandler(handler);
+    _factoryHandler = null;
     _disposed = true;
     unawaited(_userSubscription?.cancel());
   }
