@@ -1,10 +1,10 @@
 import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
-import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
@@ -68,7 +68,7 @@ void main() {
     tester,
   ) async {
     await harness.pump(tester);
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await ShellHarness.settle(tester);
 
     expect(find.text('Get deadline alerts in your browser'), findsOneWidget);
@@ -84,7 +84,7 @@ void main() {
     tester,
   ) async {
     await harness.pump(tester);
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await ShellHarness.settle(tester);
     await tester.tap(find.text('Not now'));
     await ShellHarness.settle(tester);
@@ -92,7 +92,7 @@ void main() {
     expect(browser.shown, isTrue);
 
     // A new session of another member opens a fresh shell.
-    await harness.signIn(tester, StaffRole.admin);
+    await harness.signIn(tester, AdminStaffRole.admin);
     await ShellHarness.settle(tester);
     expect(find.text('Get deadline alerts in your browser'), findsNothing);
   });
@@ -100,7 +100,7 @@ void main() {
   testWidgets('signing out unregisters this browser', (tester) async {
     browser.permissionNow = WebPushPermission.granted;
     await harness.pump(tester);
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await ShellHarness.settle(tester);
 
     await tester.tap(find.byType(SidebarAccountMenu));

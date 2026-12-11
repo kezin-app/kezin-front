@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
-import 'package:admin_app/src/common/presentation/extensions/staff_role_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_section_gate.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
@@ -67,16 +66,8 @@ class _AdminShellState extends State<_AdminShell> {
           (bloc) => bloc.state.staff,
         ) ??
         _lastMember;
-    final member = _lastMember;
-    final role = member?.role.navigationRole;
-    final staff = member == null || role == null
-        ? null
-        : AdminCurrentStaff(
-            userId: member.userId,
-            email: member.email,
-            displayName: member.displayName,
-            role: role,
-          );
+    final staff = _lastMember?.toCurrentStaff();
+    final role = staff?.role;
     final sections = role == null
         ? const <AdminSection>[]
         : AdminSection.forRole(role);

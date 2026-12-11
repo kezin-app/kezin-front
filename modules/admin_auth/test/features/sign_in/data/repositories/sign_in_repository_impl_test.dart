@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart' as api;
-import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_auth/src/common/data/stores/staff_session_store.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart';
 import 'package:admin_auth/src/features/sign_in/data/repositories/sign_in_repository_impl.dart';
@@ -8,6 +7,7 @@ import 'package:core/core.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../../helpers/staff_fixtures.dart';
 
@@ -82,7 +82,7 @@ void main() {
 
     final staff = result.getOrElse(() => fail('expected success'));
     expect(staff.email, 'admin@kezin.test');
-    expect(staff.role, StaffRole.admin);
+    expect(staff.role, AdminStaffRole.admin);
     expect(staff.isEmergency, isTrue);
     expect(sessionStore.staff, staff);
     expect(tokenStore.token, 'access-1');
@@ -95,10 +95,10 @@ void main() {
 
   test('maps every staff role', () async {
     const roles = {
-      api.StaffRole.superAdmin: StaffRole.superAdmin,
-      api.StaffRole.admin: StaffRole.admin,
-      api.StaffRole.moderator: StaffRole.moderator,
-      api.StaffRole.support: StaffRole.support,
+      api.StaffRole.superAdmin: AdminStaffRole.superAdmin,
+      api.StaffRole.admin: AdminStaffRole.admin,
+      api.StaffRole.moderator: AdminStaffRole.moderator,
+      api.StaffRole.support: AdminStaffRole.support,
     };
     for (final MapEntry(:key, :value) in roles.entries) {
       when(

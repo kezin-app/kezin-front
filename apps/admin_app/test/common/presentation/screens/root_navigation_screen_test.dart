@@ -172,6 +172,6 @@ const _admin = StaffMember(
   userId: 'staff-admin',
   email: 'admin@kezin.test',
   displayName: 'Admin',
-  role: StaffRole.admin,
+  role: AdminStaffRole.admin,
   isEmergency: false,
 );

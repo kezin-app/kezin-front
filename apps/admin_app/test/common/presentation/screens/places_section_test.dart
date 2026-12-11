@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -14,7 +13,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  for (final role in StaffRole.values) {
+  for (final role in AdminStaffRole.values) {
     testWidgets('${role.name} opens the place catalog from the sidebar', (
       tester,
     ) async {
@@ -31,7 +30,7 @@ void main() {
       expect(find.text('Not confirmed for 90 days'), findsWidgets);
       // Support reads the catalog; the other roles also edit, archive and
       // restore, behind the row menu at this width.
-      final support = role == StaffRole.support;
+      final support = role == AdminStaffRole.support;
       expect(find.text('Open'), support ? findsWidgets : findsNothing);
       expect(
         find.byType(KezinTableRowMenu),

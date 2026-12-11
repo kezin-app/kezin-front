@@ -1,6 +1,6 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
@@ -15,7 +15,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  Future<void> open(WidgetTester tester, StaffRole role) async {
+  Future<void> open(WidgetTester tester, AdminStaffRole role) async {
     await harness.pump(tester, initialPath: '/home/compliance/server-config');
     await harness.signIn(tester, role);
     await tester.pump(const Duration(seconds: 1));
@@ -23,7 +23,7 @@ void main() {
   }
 
   testWidgets('an admin ends the pilot review with a reason', (tester) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
     expect(find.text('On'), findsOneWidget);
     await tester.tap(find.widgetWithText(KezinButton, 'Change').at(1));
     await ShellHarness.settle(tester);
@@ -43,7 +43,7 @@ void main() {
   testWidgets('the working-day calendar lists the seeded holidays', (
     tester,
   ) async {
-    await open(tester, StaffRole.superAdmin);
+    await open(tester, AdminStaffRole.superAdmin);
     await tester.tap(find.text('Working days'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
@@ -51,7 +51,7 @@ void main() {
     expect(find.widgetWithText(KezinButton, 'Mark a day'), findsOneWidget);
   });
 
-  for (final role in [StaffRole.moderator, StaffRole.support]) {
+  for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
     testWidgets('${role.name} reads without edit controls', (tester) async {
       await open(tester, role);
       expect(find.text('events.pilot_pre_review_enabled'), findsOneWidget);

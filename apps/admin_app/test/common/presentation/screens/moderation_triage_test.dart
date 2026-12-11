@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,7 +28,7 @@ void main() {
   Future<void> openCase(
     WidgetTester tester,
     String caseId,
-    StaffRole role,
+    AdminStaffRole role,
   ) async {
     await harness.pump(
       tester,
@@ -43,7 +42,7 @@ void main() {
   testWidgets('a moderator triages a received case and the case updates', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0450', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0450', AdminStaffRole.moderator);
 
     expect(find.text('Triage'), findsOneWidget);
     // R5: the server's suggestion and repetition count.
@@ -69,7 +68,7 @@ void main() {
   testWidgets('S1 opens the interim measure dialog and flags the case', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0412', StaffRole.admin);
+    await openCase(tester, 'case-C-2026-0412', AdminStaffRole.admin);
 
     await tester.tap(_radio('S1'));
     await tester.pump();
@@ -87,7 +86,7 @@ void main() {
   testWidgets('the queue shows the severity and status that triage set', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0450', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0450', AdminStaffRole.moderator);
     await tester.tap(_radio('S4'));
     await tester.pump();
     await tester.tap(find.text('Set severity'));
@@ -101,7 +100,7 @@ void main() {
   });
 
   testWidgets('support is not offered triage', (tester) async {
-    await openCase(tester, 'case-C-2026-0450', StaffRole.support);
+    await openCase(tester, 'case-C-2026-0450', AdminStaffRole.support);
 
     expect(find.text('Case C-2026-0450'), findsOneWidget);
     expect(find.text('Triage'), findsNothing);

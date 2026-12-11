@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -17,7 +16,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester,
-    StaffRole role, {
+    AdminStaffRole role, {
     String? path,
   }) async {
     await harness.pump(
@@ -31,9 +30,9 @@ void main() {
   }
 
   for (final role in [
-    StaffRole.superAdmin,
-    StaffRole.admin,
-    StaffRole.moderator,
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
   ]) {
     testWidgets('${role.name} opens the three blocks of the metrics', (
       tester,
@@ -49,7 +48,7 @@ void main() {
   testWidgets('an admin exports and sees the users from Kazakhstan', (
     tester,
   ) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
 
     expect(find.text('Export CSV'), findsNWidgets(2));
     expect(find.text('Users from Kazakhstan'), findsOneWidget);
@@ -58,7 +57,7 @@ void main() {
   testWidgets('a moderator has no export and no users from Kazakhstan', (
     tester,
   ) async {
-    await open(tester, StaffRole.moderator);
+    await open(tester, AdminStaffRole.moderator);
 
     expect(find.text('Export CSV'), findsNothing);
     expect(find.text('Users from Kazakhstan'), findsNothing);
@@ -66,7 +65,7 @@ void main() {
   });
 
   testWidgets('Support does not see the section', (tester) async {
-    await open(tester, StaffRole.support);
+    await open(tester, AdminStaffRole.support);
 
     expect(find.text('Weekly Attended Participations'), findsNothing);
   });
@@ -74,7 +73,7 @@ void main() {
   testWidgets('the tabs switch between the metrics, the funnel and the users', (
     tester,
   ) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
 
     await tester.tap(find.text('Funnel').first);
     await tester.pump(const Duration(seconds: 1));
@@ -90,7 +89,7 @@ void main() {
   });
 
   testWidgets('the user-count alert address opens the users', (tester) async {
-    await open(tester, StaffRole.admin, path: '/home/metrics/users');
+    await open(tester, AdminStaffRole.admin, path: '/home/metrics/users');
 
     expect(find.text('Summary'), findsOneWidget);
     expect(
@@ -102,7 +101,7 @@ void main() {
   testWidgets('a moderator at the users address sees nothing of it', (
     tester,
   ) async {
-    await open(tester, StaffRole.moderator, path: '/home/metrics/users');
+    await open(tester, AdminStaffRole.moderator, path: '/home/metrics/users');
 
     expect(find.text('Summary'), findsNothing);
     expect(find.text('Not available for your role'), findsOneWidget);

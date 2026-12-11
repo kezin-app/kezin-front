@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -14,7 +13,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  for (final role in StaffRole.values) {
+  for (final role in AdminStaffRole.values) {
     testWidgets('${role.name} opens the moderation queue from the sidebar', (
       tester,
     ) async {

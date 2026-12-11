@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
@@ -16,7 +15,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  for (final role in StaffRole.values) {
+  for (final role in AdminStaffRole.values) {
     testWidgets('${role.name} opens the event lookup from the sidebar', (
       tester,
     ) async {
@@ -40,7 +39,7 @@ void main() {
       tester,
       initialPath: sectionPath(AdminSection.moderation),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
@@ -64,7 +63,7 @@ void main() {
       tester,
       initialPath: sectionPath(AdminSection.moderation),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 

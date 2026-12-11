@@ -2,6 +2,7 @@ import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -20,8 +21,8 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  final admin = staffOf(StaffRole.admin);
-  final moderator = staffOf(StaffRole.moderator);
+  final admin = staffOf(AdminStaffRole.admin);
+  final moderator = staffOf(AdminStaffRole.moderator);
 
   bool? collapsed(WidgetTester tester) =>
       tester.widget<KezinSidebar>(find.byType(KezinSidebar)).collapsed;
@@ -29,7 +30,7 @@ void main() {
   /// Signs in as [admin], opens Places and collapses the sidebar.
   Future<void> openPlacesCollapsed(WidgetTester tester) async {
     await harness.pump(tester);
-    await harness.signIn(tester, StaffRole.admin);
+    await harness.signIn(tester, AdminStaffRole.admin);
     await tester.tap(find.text('Places'));
     await ShellHarness.settle(tester);
     await tester.tap(find.bySemanticsLabel('Collapse menu'));

@@ -25,7 +25,7 @@ it by one DI annotation.
 - localization delegate;
 - DI package module;
 - `adminAuthRoutes` and generated route classes;
-- `SessionBloc`, `StaffMember`, `StaffRole`.
+- `SessionBloc`, `StaffMember` (its `role` is `AdminStaffRole` of `shared`).
 
 ## External DI dependencies
 

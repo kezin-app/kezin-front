@@ -1,6 +1,6 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
@@ -15,7 +15,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  Future<void> open(WidgetTester tester, StaffRole role) async {
+  Future<void> open(WidgetTester tester, AdminStaffRole role) async {
     await harness.pump(tester, initialPath: '/home/compliance/app-config');
     await harness.signIn(tester, role);
     await tester.pump(const Duration(seconds: 1));
@@ -25,7 +25,7 @@ void main() {
   testWidgets('an admin raises the minimum version of a platform', (
     tester,
   ) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
     expect(find.text('iOS'), findsOneWidget);
     await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
     await ShellHarness.settle(tester);
@@ -41,7 +41,7 @@ void main() {
   });
 
   testWidgets('a minimum above the latest is refused', (tester) async {
-    await open(tester, StaffRole.superAdmin);
+    await open(tester, AdminStaffRole.superAdmin);
     await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
     await ShellHarness.settle(tester);
     await tester.enterText(
@@ -57,7 +57,7 @@ void main() {
   });
 
   testWidgets('the map attribution must keep the OSM credit', (tester) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
     await tester.enterText(
       find.widgetWithText(KezinTextField, 'Attribution'),
       'Tiles',
@@ -73,7 +73,7 @@ void main() {
     );
   });
 
-  for (final role in [StaffRole.moderator, StaffRole.support]) {
+  for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
     testWidgets('${role.name} reads the versions and the map only', (
       tester,
     ) async {
@@ -86,7 +86,7 @@ void main() {
 
   testWidgets('the section start links to it', (tester) async {
     await harness.pump(tester, initialPath: '/home/compliance');
-    await harness.signIn(tester, StaffRole.support);
+    await harness.signIn(tester, AdminStaffRole.support);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     await tester.tap(find.text('App versions and map'));

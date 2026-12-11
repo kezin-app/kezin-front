@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
@@ -34,7 +33,7 @@ void main() {
   Future<void> openCase(
     WidgetTester tester,
     String caseId,
-    StaffRole role,
+    AdminStaffRole role,
   ) async {
     await harness.pump(
       tester,
@@ -92,7 +91,7 @@ void main() {
   testWidgets('a moderator hides content and the case shows the action', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0412', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0412', AdminStaffRole.moderator);
     expect(find.text('No actions on this case yet.'), findsOneWidget);
 
     await tapVisible(tester, find.text('Apply action'));
@@ -118,7 +117,7 @@ void main() {
   testWidgets('a rule and a reason are needed before anything is sent', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0412', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0412', AdminStaffRole.moderator);
     await tapVisible(tester, find.text('Apply action'));
     await _wait(tester);
     await choose(tester, field('Action'), 'Warn the user');
@@ -133,7 +132,7 @@ void main() {
   testWidgets('a suspension takes its days and shows its dates', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0412', StaffRole.admin);
+    await openCase(tester, 'case-C-2026-0412', AdminStaffRole.admin);
     await tapVisible(tester, find.text('Apply action'));
     await _wait(tester);
     await choose(tester, field('Action'), 'Suspend the account');
@@ -158,7 +157,7 @@ void main() {
   testWidgets('S1 triage leads to the interim measure, which clears the flag', (
     tester,
   ) async {
-    await openCase(tester, 'case-C-2026-0412', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0412', AdminStaffRole.moderator);
     await tester.tap(_radio('S1'));
     await tester.pump();
     await tapVisible(tester, find.text('Set severity'));
@@ -179,7 +178,7 @@ void main() {
   });
 
   testWidgets('an interim measure can be restored', (tester) async {
-    await openCase(tester, 'case-C-2026-0431', StaffRole.moderator);
+    await openCase(tester, 'case-C-2026-0431', AdminStaffRole.moderator);
     expect(find.text('Profile photo hidden, interim (active)'), findsOneWidget);
 
     await tapVisible(tester, find.text('Restore'));
@@ -199,7 +198,7 @@ void main() {
   testWidgets('an event that changed meanwhile reloads the case', (
     tester,
   ) async {
-    await openCase(tester, 'case-group-1-1', StaffRole.moderator);
+    await openCase(tester, 'case-group-1-1', AdminStaffRole.moderator);
     await tapVisible(tester, find.text('Apply action'));
     await _wait(tester);
     await fillAndApply(
@@ -217,7 +216,7 @@ void main() {
   });
 
   testWidgets('support is offered no action controls', (tester) async {
-    await openCase(tester, 'case-C-2026-0431', StaffRole.support);
+    await openCase(tester, 'case-C-2026-0431', AdminStaffRole.support);
 
     expect(find.text('Case C-2026-0431'), findsOneWidget);
     expect(find.text('Profile photo hidden, interim (active)'), findsOneWidget);

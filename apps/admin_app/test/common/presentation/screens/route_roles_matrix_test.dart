@@ -1,20 +1,24 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
 
 const _all = {
-  StaffRole.superAdmin,
-  StaffRole.admin,
-  StaffRole.moderator,
-  StaffRole.support,
+  AdminStaffRole.superAdmin,
+  AdminStaffRole.admin,
+  AdminStaffRole.moderator,
+  AdminStaffRole.support,
 };
-const _admins = {StaffRole.superAdmin, StaffRole.admin};
-const _actors = {StaffRole.superAdmin, StaffRole.admin, StaffRole.moderator};
+const _admins = {AdminStaffRole.superAdmin, AdminStaffRole.admin};
+const _actors = {
+  AdminStaffRole.superAdmin,
+  AdminStaffRole.admin,
+  AdminStaffRole.moderator,
+};
 
 const _user = '00000000-0000-4000-8000-000000000001';
 
@@ -23,7 +27,7 @@ const _user = '00000000-0000-4000-8000-000000000001';
 /// when it is opened by its URL. One row per address, with the requirement
 /// it comes from (BRQ-13 or a recorded decision of
 /// `admin-autonomous-decisions.md`).
-final _routes = <ShownWhen<StaffRole>>[
+final _routes = <ShownWhen<AdminStaffRole>>[
   _route(
     '/home/moderation',
     'BRQ-13 4.2: every role reads complaints; 202-1',
@@ -50,17 +54,17 @@ final _routes = <ShownWhen<StaffRole>>[
   _route(
     '/home/users/profile/$_user/data-requests',
     'BRQ-13 4.2, S3 step 3; 203-3: not for a moderator',
-    {StaffRole.superAdmin, StaffRole.admin, StaffRole.support},
+    {AdminStaffRole.superAdmin, AdminStaffRole.admin, AdminStaffRole.support},
   ),
   _route(
     '/home/users/deletions',
     'BRQ-13 S3 step 3, AC9; 203-4',
-    {StaffRole.superAdmin, StaffRole.admin, StaffRole.support},
+    {AdminStaffRole.superAdmin, AdminStaffRole.admin, AdminStaffRole.support},
   ),
   _route(
     '/home/users/staff',
     'BRQ-13 4.2: only Admin manages staff; 203-6: super admin',
-    {StaffRole.superAdmin},
+    {AdminStaffRole.superAdmin},
   ),
   _route('/home/events', 'BRQ-13 S7; 204-1', _all),
   _route('/home/places', 'BRQ-13 S6; 205-1: Support reads', _all),
@@ -110,13 +114,16 @@ final _routes = <ShownWhen<StaffRole>>[
 
 /// A row says for which roles the address shows its content, so the finder
 /// is "no not-available state".
-ShownWhen<StaffRole> _route(String path, String brq, Set<StaffRole> roles) =>
-    ShownWhen<StaffRole>(
-      path,
-      brq: brq,
-      when: roles,
-      finder: () => find.byType(AdminNotAvailableState),
-    );
+ShownWhen<AdminStaffRole> _route(
+  String path,
+  String brq,
+  Set<AdminStaffRole> roles,
+) => ShownWhen<AdminStaffRole>(
+  path,
+  brq: brq,
+  when: roles,
+  finder: () => find.byType(AdminNotAvailableState),
+);
 
 void main() {
   usePackageAssets();
@@ -127,7 +134,7 @@ void main() {
   tearDown(() => harness.dispose());
 
   for (final route in _routes) {
-    for (final role in StaffRole.values) {
+    for (final role in AdminStaffRole.values) {
       final allowed = route.when.contains(role);
       testWidgets('${role.name} opening ${route.what} by its URL sees '
           '${allowed ? 'the screen' : 'the not-available state'} '
