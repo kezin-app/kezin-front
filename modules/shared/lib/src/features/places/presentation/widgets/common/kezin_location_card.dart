@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_product_cover.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/internal/kezin_location_card_divider.dart';
 
 /// `Product/Shared/LocationCard`: the one place card of the product — a
-/// tile of the popular places, or a row of the place picker of event
-/// creation (BRQ-04 S7).
+/// tile of the popular places, a row of the place picker of event creation
+/// or the place of an event page (BRQ-04 S7).
 ///
 /// `Surface Container Lowest`, 1 dp `Outline Variant` (selected: 2 dp
 /// `Primary`), Corner/Large. The 112 high media edge to edge ([cover] or
@@ -14,10 +15,12 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 /// `label/medium`) at its bottom-start; the body (padding 10 · 16 · 8 · 16,
 /// gap 4): [title] (`title/medium`, one line), `MapPin` + [address]
 /// (`body/small`, `On Surface Variant`), `Clock` + [hours] (`label/medium`),
-/// [description] (`body/small`, `On Surface Variant`, one line); a divider
-/// and the footer (padding 8 · 16 · 10 · 16): `Plans` + [activityLabel] in
-/// `Brand` and, when [selected], the `Primary` «Выбрано» mark with `Check`.
-/// The tile of the feed leaves address, hours and description out.
+/// [description] (`body/small`, `On Surface Variant`, one line); a dashed
+/// divider and the footer (padding 8 · 16 · 10 · 16): `Plans` +
+/// [activityLabel] in `Brand` and, when [selected], the `Primary` «Выбрано»
+/// mark with `Check`. The tile of the feed
+/// ([KezinSize.locationCardTileWidth]) leaves address, hours and
+/// description out.
 ///
 /// Hours are informational (BRQ-04 R14): [hours] carries the date of the
 /// last check in the screen's words, for example «Открыто круглосуточно ·
@@ -27,7 +30,7 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 class KezinLocationCard extends StatelessWidget {
   const KezinLocationCard({
     required this.title,
-    required this.activityLabel,
+    this.activityLabel,
     this.kindLabel,
     this.cover,
     this.coverAlt,
@@ -43,8 +46,9 @@ class KezinLocationCard extends StatelessWidget {
   final String title;
 
   /// Figma `Activity count`, for example «8 ближайших встреч» or «Пока нет
-  /// встреч» (decision L3).
-  final String activityLabel;
+  /// встреч» (decision L3); null when the count is not known, which leaves
+  /// the footer out unless the card is [selected].
+  final String? activityLabel;
 
   /// Figma `Kind`, for example «Природа · парк»; null hides the pill.
   final String? kindLabel;
@@ -70,6 +74,7 @@ class KezinLocationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
     final onTap = this.onTap;
+    final hasFooter = activityLabel != null || selected;
     const shape = KezinShape.shapeLarge;
     final body = Ink(
       color: scheme.surfaceContainerLowest,
@@ -84,8 +89,10 @@ class KezinLocationCard extends StatelessWidget {
             hours: hours,
             description: description,
           ),
-          const KezinDivider(),
-          _Footer(activityLabel: activityLabel, selected: selected),
+          if (hasFooter) ...[
+            const KezinLocationCardDivider(),
+            _Footer(activityLabel: activityLabel, selected: selected),
+          ],
         ],
       ),
     );
@@ -247,7 +254,7 @@ class _Body extends StatelessWidget {
   }
 }
 
-/// A 16 `On Surface Variant` glyph and a wrapping line, gap 8.
+/// A 16 `On Surface Variant` glyph centred on a wrapping line, gap 8.
 class _IconLine extends StatelessWidget {
   const _IconLine({
     required this.icon,
@@ -261,7 +268,6 @@ class _IconLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
     spacing: KezinSpacing.spacing8,
     children: [
       KezinIcon(
@@ -278,11 +284,12 @@ class _IconLine extends StatelessWidget {
 class _Footer extends StatelessWidget {
   const _Footer({required this.activityLabel, required this.selected});
 
-  final String activityLabel;
+  final String? activityLabel;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
+    final activityLabel = this.activityLabel;
     final scheme = context.kezinColors;
     final text = context.kezinText;
     final brand = context.kezinBrand.brand;
@@ -297,23 +304,24 @@ class _Footer extends StatelessWidget {
         spacing: KezinSpacing.spacing8,
         children: [
           Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing8,
-              children: [
-                KezinIcon(
-                  KezinIcons.plansOutline,
-                  size: KezinSize.iconSmall,
-                  color: brand,
-                ),
-                Expanded(
-                  child: Text(
-                    activityLabel,
-                    style: text.labelMedium?.copyWith(color: brand),
+            child: activityLabel == null
+                ? const SizedBox.shrink()
+                : Row(
+                    spacing: KezinSpacing.spacing8,
+                    children: [
+                      KezinIcon(
+                        KezinIcons.plansOutline,
+                        size: KezinSize.iconSmall,
+                        color: brand,
+                      ),
+                      Expanded(
+                        child: Text(
+                          activityLabel,
+                          style: text.labelMedium?.copyWith(color: brand),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
           ),
           if (selected)
             Flexible(

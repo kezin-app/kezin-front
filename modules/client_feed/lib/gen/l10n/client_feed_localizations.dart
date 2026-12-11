@@ -746,10 +746,10 @@ abstract class ClientFeedLocalizations {
   /// **'No events yet'**
   String get popularPlacesNoEvents;
 
-  /// Action of a popular place that starts an event there.
+  /// Visible label of "Create an event here" (AC13) under a 176 wide place tile; short so that it fits. popularPlacesCreateHereFor is its full accessible name.
   ///
   /// In en, this message translates to:
-  /// **'Create an event here'**
+  /// **'Create here'**
   String get popularPlacesCreateHere;
 
   /// Accessible name of the create here action of a place.

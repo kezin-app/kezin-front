@@ -30,8 +30,12 @@ abstract final class ProductEventsPlaces {
   /// QRCode: Figma 408 and the narrowest 320.
   static const List<double> codeWidths = [408, 320];
 
-  /// LocationCard: Figma 320 and a picker row 408.
-  static const List<double> placeWidths = [320, 408];
+  /// LocationCard: Figma 320, a picker row 408 and the feed tile 176.
+  static const List<double> placeWidths = [
+    320,
+    408,
+    KezinSize.locationCardTileWidth,
+  ];
 
   /// MapPreview: Figma 560 and the narrowest 320.
   static const List<double> mapWidths = [560, 320];

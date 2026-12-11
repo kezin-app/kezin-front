@@ -13,8 +13,6 @@ extension on api.PlaceCard {
     id: placeId,
     name: name,
     kindLabel: kindLabel,
-    address: address?.text,
-    description: shortDescription,
     coverUrl: cover?.url,
     coverAlt: cover?.altText,
     upcomingEventsCount: upcomingEventsCount,
