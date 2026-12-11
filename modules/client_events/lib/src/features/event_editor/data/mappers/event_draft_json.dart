@@ -49,14 +49,25 @@ extension EventDraftJson on EventDraft {
     },
     'skill_level': skillLevel?.wire,
     'equipment': equipment,
+    'cost_outside': switch (costOutside) {
+      final cost? => {
+        'amount_kzt': cost.amountKzt,
+        'covers': cost.covers,
+        'how_paid': cost.howPaid,
+      },
+      null => null,
+    },
     'photos': [
       for (final photo in photos)
         {
           'media_id': photo.mediaId,
           'url': photo.url,
+          'filename': photo.filename,
+          'size_bytes': photo.sizeBytes,
         },
     ],
     'photos_alt_text': photosAltText,
+    'saved_at': savedAt?.toUtc().toIso8601String(),
   };
 
   static EventDraft fromJson(Map<String, Object?> json) {
@@ -66,6 +77,7 @@ extension EventDraftJson on EventDraft {
     }
 
     final restriction = json['restriction'];
+    final cost = json['cost_outside'];
     final location = json['location'];
     final meetingPoint = json['meeting_point'];
     return EventDraft(
@@ -113,6 +125,15 @@ extension EventDraftJson on EventDraft {
           : null,
       skillLevel: DraftSkillLevel.fromWire(json['skill_level']),
       equipment: (json['equipment'] as String?) ?? '',
+      // A Draft kept by an earlier version has no cost and no save time.
+      costOutside: cost is Map<String, Object?>
+          ? DraftCostOutside(
+              amountKzt: cost['amount_kzt'] as int?,
+              covers: (cost['covers'] as String?) ?? '',
+              howPaid: (cost['how_paid'] as String?) ?? '',
+            )
+          : null,
+      savedAt: time('saved_at'),
       photos: [
         for (final photo in (json['photos'] as List<Object?>? ?? const []))
           if (photo is Map<String, Object?>) ?_photo(photo),
@@ -132,5 +153,10 @@ DraftPhoto? _photo(Map<String, Object?> json) {
   final mediaId = json['media_id'];
   final url = json['url'];
   if (mediaId is! String || url is! String) return null;
-  return DraftPhoto(mediaId: mediaId, url: url);
+  return DraftPhoto(
+    mediaId: mediaId,
+    url: url,
+    filename: json['filename'] as String?,
+    sizeBytes: json['size_bytes'] as int?,
+  );
 }

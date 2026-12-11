@@ -355,267 +355,199 @@
   },
   "eventEditorTitle": "New event",
   "@eventEditorTitle": {
-    "description": "Title of the event form app bar."
+    "description": "Event editor (BRQ-04): New event"
   },
-  "eventEditorClose": "Close",
-  "@eventEditorClose": {
-    "description": "Close button of the event form; the Draft is kept."
-  },
-  "eventEditorLoadingTitle": "Opening the form",
+  "eventEditorLoadingTitle": "Opening the editor",
   "@eventEditorLoadingTitle": {
-    "description": "Title of the loading state of the event form."
-  },
-  "eventEditorChoiceTitle": "You have an unfinished event",
-  "@eventEditorChoiceTitle": {
-    "description": "Title when a device Draft exists (BRQ-04 S1.1, AC22)."
-  },
-  "eventEditorChoiceDescription": "Continue where you stopped or start a new one.",
-  "@eventEditorChoiceDescription": {
-    "description": "Description of the Draft choice."
+    "description": "Event editor (BRQ-04): Opening the editor"
   },
   "eventEditorContinueDraft": "Continue draft",
   "@eventEditorContinueDraft": {
-    "description": "Continue the kept Draft."
+    "description": "Event editor (BRQ-04): Continue draft"
   },
   "eventEditorNewEvent": "New event",
   "@eventEditorNewEvent": {
-    "description": "Start a new event and drop the kept Draft."
-  },
-  "eventEditorVisibilityLabel": "Who can see the event",
-  "@eventEditorVisibilityLabel": {
-    "description": "Label of the Public / Private choice."
+    "description": "Event editor (BRQ-04): New event"
   },
   "eventEditorVisibilityPublic": "Public",
   "@eventEditorVisibilityPublic": {
-    "description": "Public event option."
+    "description": "Event editor (BRQ-04): Public"
   },
   "eventEditorVisibilityPrivate": "Private",
   "@eventEditorVisibilityPrivate": {
-    "description": "Private event option."
+    "description": "Event editor (BRQ-04): Private"
   },
   "eventEditorTitleLabel": "Title",
   "@eventEditorTitleLabel": {
-    "description": "Label of the title field."
+    "description": "Event editor (BRQ-04): Title"
   },
   "eventEditorDescriptionLabel": "Description",
   "@eventEditorDescriptionLabel": {
-    "description": "Label of the description field."
+    "description": "Event editor (BRQ-04): Description"
   },
   "eventEditorCategoryLabel": "Category",
   "@eventEditorCategoryLabel": {
-    "description": "Label of the category field."
-  },
-  "eventEditorCategoryPlaceholder": "Choose a category",
-  "@eventEditorCategoryPlaceholder": {
-    "description": "Placeholder of the category field."
+    "description": "Event editor (BRQ-04): Category"
   },
   "eventEditorCategoriesEmpty": "No categories yet",
   "@eventEditorCategoriesEmpty": {
-    "description": "Shown when the category list is empty."
+    "description": "Event editor (BRQ-04): No categories yet"
   },
-  "eventEditorCategoriesFailed": "Categories did not load. Your input is kept.",
+  "eventEditorCategoriesFailed": "The categories did not load. What you entered is saved.",
   "@eventEditorCategoriesFailed": {
-    "description": "Helper when the category catalog failed."
-  },
-  "eventEditorStartDate": "Start date",
-  "@eventEditorStartDate": {
-    "description": "Label of the start date field."
+    "description": "Event editor (BRQ-04): The categories did not load. What you entered is saved."
   },
   "eventEditorStartTime": "Start time",
   "@eventEditorStartTime": {
-    "description": "Label of the start time field."
-  },
-  "eventEditorEndDate": "End date",
-  "@eventEditorEndDate": {
-    "description": "Label of the end date field."
+    "description": "Event editor (BRQ-04): Start time"
   },
   "eventEditorEndTime": "End time",
   "@eventEditorEndTime": {
-    "description": "Label of the end time field."
+    "description": "Event editor (BRQ-04): End time"
   },
-  "eventEditorTimezone": "Almaty time",
+  "eventEditorTimezone": "Almaty (UTC+5)",
   "@eventEditorTimezone": {
-    "description": "Time zone note of the time pickers."
+    "description": "Event editor (BRQ-04): Almaty (UTC+5)"
   },
-  "eventEditorPickerConfirm": "Confirm",
-  "@eventEditorPickerConfirm": {
-    "description": "Confirm button of the date picker."
-  },
-  "eventEditorPickerDone": "Done",
-  "@eventEditorPickerDone": {
-    "description": "Done button of the time and multi-select pickers."
-  },
-  "eventEditorCapacityLabel": "Number of people",
+  "eventEditorCapacityLabel": "Capacity",
   "@eventEditorCapacityLabel": {
-    "description": "Label of the capacity field."
+    "description": "Event editor (BRQ-04): Capacity"
   },
-  "eventEditorCapacityHelper": "Including you, at least 2",
+  "eventEditorCapacityHelper": "At least 2: you and at least one participant",
   "@eventEditorCapacityHelper": {
-    "description": "Helper of the capacity field."
+    "description": "Event editor (BRQ-04): At least 2: you and at least one participant"
   },
-  "eventEditorJoinPolicyLabel": "How people join",
+  "eventEditorJoinPolicyLabel": "How participants join",
   "@eventEditorJoinPolicyLabel": {
-    "description": "Label of the Join Policy choice."
+    "description": "Event editor (BRQ-04): How participants join"
   },
   "eventEditorJoinOpen": "Open",
   "@eventEditorJoinOpen": {
-    "description": "Open Join Policy."
+    "description": "Event editor (BRQ-04): Open"
   },
-  "eventEditorJoinApproval": "By approval",
+  "eventEditorJoinApproval": "By request",
   "@eventEditorJoinApproval": {
-    "description": "Approval Join Policy."
+    "description": "Event editor (BRQ-04): By request"
   },
-  "eventEditorJoinOpenDescription": "People join right away while there are seats.",
+  "eventEditorJoinOpenDescription": "People join at once while there are seats",
   "@eventEditorJoinOpenDescription": {
-    "description": "What the Open option means."
+    "description": "Event editor (BRQ-04): People join at once while there are seats"
   },
-  "eventEditorJoinApprovalDescription": "You confirm each participant.",
+  "eventEditorJoinApprovalDescription": "You approve every participant",
   "@eventEditorJoinApprovalDescription": {
-    "description": "What the By approval option means."
+    "description": "Event editor (BRQ-04): You approve every participant"
   },
   "eventEditorSectionWhen": "When",
   "@eventEditorSectionWhen": {
-    "description": "Heading of the date and time fields."
+    "description": "Event editor (BRQ-04): When"
   },
   "eventEditorSectionWhere": "Where",
   "@eventEditorSectionWhere": {
-    "description": "Heading of the place fields."
+    "description": "Event editor (BRQ-04): Where"
   },
   "eventEditorSectionWho": "Who can join",
   "@eventEditorSectionWho": {
-    "description": "Heading of the capacity, join and restriction fields."
+    "description": "Event editor (BRQ-04): Who can join"
   },
-  "eventEditorSectionExtra": "Additional",
+  "eventEditorSectionExtra": "Extras",
   "@eventEditorSectionExtra": {
-    "description": "Heading of the optional fields."
+    "description": "Event editor (BRQ-04): Extras"
   },
-  "eventEditorJoinAdjusted": "A public event for 2 people needs your approval for each request, so it was switched to By approval.",
+  "eventEditorJoinAdjusted": "For public events for two you approve the participant yourself. The event will be reviewed before publication.",
   "@eventEditorJoinAdjusted": {
-    "description": "Explains rule A5 (BRQ-04 A5, AC3)."
+    "description": "Event editor (BRQ-04): For public events for two you approve the participant yourself. The event will b…"
   },
   "eventEditorLanguagesLabel": "Event languages",
   "@eventEditorLanguagesLabel": {
-    "description": "Label of the event languages field."
+    "description": "Event editor (BRQ-04): Event languages"
   },
-  "eventEditorLanguagesAdd": "Add language",
-  "@eventEditorLanguagesAdd": {
-    "description": "Add chip of the languages field."
-  },
-  "eventEditorLanguagesPlaceholder": "Choose languages",
-  "@eventEditorLanguagesPlaceholder": {
-    "description": "Placeholder of the languages field."
-  },
-  "eventEditorLanguageRu": "Russian",
+  "eventEditorLanguageRu": "Русский",
   "@eventEditorLanguageRu": {
-    "description": "Russian language option."
+    "description": "Event editor (BRQ-04): Русский"
   },
-  "eventEditorLanguageKk": "Kazakh",
+  "eventEditorLanguageKk": "Қазақша",
   "@eventEditorLanguageKk": {
-    "description": "Kazakh language option."
+    "description": "Event editor (BRQ-04): Қазақша"
   },
   "eventEditorLanguageEn": "English",
   "@eventEditorLanguageEn": {
-    "description": "English language option."
+    "description": "Event editor (BRQ-04): English"
   },
   "eventEditorLanguageOther": "Other",
   "@eventEditorLanguageOther": {
-    "description": "Other language option."
+    "description": "Event editor (BRQ-04): Other"
   },
-  "eventEditorRestrictionCheckbox": "Add a restriction",
+  "eventEditorRestrictionCheckbox": "Participation restriction",
   "@eventEditorRestrictionCheckbox": {
-    "description": "Checkbox that reveals the restriction fields."
+    "description": "Event editor (BRQ-04): Participation restriction"
   },
-  "eventEditorRestrictionDescription": "By age or gender, always with a reason.",
+  "eventEditorRestrictionDescription": "Age from 18 or women / men only, with a justification",
   "@eventEditorRestrictionDescription": {
-    "description": "Description of the restriction checkbox."
+    "description": "Event editor (BRQ-04): Age from 18 or women / men only, with a justification"
   },
   "eventEditorAgeMinLabel": "Minimum age",
   "@eventEditorAgeMinLabel": {
-    "description": "Label of the minimum age field."
+    "description": "Event editor (BRQ-04): Minimum age"
   },
   "eventEditorAgeMaxLabel": "Maximum age (optional)",
   "@eventEditorAgeMaxLabel": {
-    "description": "Label of the maximum age field."
+    "description": "Event editor (BRQ-04): Maximum age (optional)"
   },
-  "eventEditorGenderLabel": "Gender",
-  "@eventEditorGenderLabel": {
-    "description": "Label of the gender field."
-  },
-  "eventEditorGenderPlaceholder": "Any",
-  "@eventEditorGenderPlaceholder": {
-    "description": "Placeholder of the gender field."
-  },
-  "eventEditorGenderFemale": "Women",
-  "@eventEditorGenderFemale": {
-    "description": "Female gender option."
-  },
-  "eventEditorGenderMale": "Men",
-  "@eventEditorGenderMale": {
-    "description": "Male gender option."
-  },
-  "eventEditorJustificationLabel": "Reason for the restriction",
+  "eventEditorJustificationLabel": "Why the restriction",
   "@eventEditorJustificationLabel": {
-    "description": "Label of the justification field."
+    "description": "Event editor (BRQ-04): Why the restriction"
   },
-  "eventEditorJustificationPlaceholder": "Choose a reason",
+  "eventEditorJustificationPlaceholder": "Choose from the list",
   "@eventEditorJustificationPlaceholder": {
-    "description": "Placeholder of the justification field."
+    "description": "Event editor (BRQ-04): Choose from the list"
   },
-  "eventEditorJustificationComfort": "Comfort and trust in the group",
+  "eventEditorJustificationComfort": "Comfort and trust within the group",
   "@eventEditorJustificationComfort": {
-    "description": "Justification: comfort and trust (BRQ-04 R5)."
+    "description": "Event editor (BRQ-04): Comfort and trust within the group"
   },
-  "eventEditorJustificationAge": "Age-appropriate activity",
+  "eventEditorJustificationAge": "An age-appropriate activity",
   "@eventEditorJustificationAge": {
-    "description": "Justification: age-appropriate activity."
+    "description": "Event editor (BRQ-04): An age-appropriate activity"
   },
-  "eventEditorJustificationVenue": "Venue or legal requirement",
+  "eventEditorJustificationVenue": "A venue or legal requirement",
   "@eventEditorJustificationVenue": {
-    "description": "Justification: venue or legal requirement."
+    "description": "Event editor (BRQ-04): A venue or legal requirement"
   },
   "eventEditorSkillLabel": "Skill level",
   "@eventEditorSkillLabel": {
-    "description": "Label of the skill level field."
+    "description": "Event editor (BRQ-04): Skill level"
   },
-  "eventEditorSkillPlaceholder": "Not specified",
+  "eventEditorSkillPlaceholder": "Not set",
   "@eventEditorSkillPlaceholder": {
-    "description": "Placeholder of the skill level field."
+    "description": "Event editor (BRQ-04): Not set"
   },
   "eventEditorSkillAny": "Any level",
   "@eventEditorSkillAny": {
-    "description": "Any skill level."
+    "description": "Event editor (BRQ-04): Any level"
   },
   "eventEditorSkillBeginner": "Beginner",
   "@eventEditorSkillBeginner": {
-    "description": "Beginner skill level."
+    "description": "Event editor (BRQ-04): Beginner"
   },
   "eventEditorSkillIntermediate": "Intermediate",
   "@eventEditorSkillIntermediate": {
-    "description": "Intermediate skill level."
+    "description": "Event editor (BRQ-04): Intermediate"
   },
   "eventEditorSkillAdvanced": "Advanced",
   "@eventEditorSkillAdvanced": {
-    "description": "Advanced skill level."
+    "description": "Event editor (BRQ-04): Advanced"
   },
   "eventEditorEquipmentLabel": "Equipment",
   "@eventEditorEquipmentLabel": {
-    "description": "Label of the equipment field."
+    "description": "Event editor (BRQ-04): Equipment"
   },
-  "eventEditorEquipmentPlaceholder": "For example, sneakers and water",
+  "eventEditorEquipmentPlaceholder": "For example, trainers and water",
   "@eventEditorEquipmentPlaceholder": {
-    "description": "Placeholder of the equipment field."
+    "description": "Event editor (BRQ-04): For example, trainers and water"
   },
-  "eventEditorErrorRequired": "Fill in this field",
-  "@eventEditorErrorRequired": {
-    "description": "Error of an empty required field."
-  },
-  "eventEditorErrorVisibility": "Choose Public or Private",
-  "@eventEditorErrorVisibility": {
-    "description": "Error of the missing visibility."
-  },
-  "eventEditorErrorLength": "Use {min} to {max} characters",
+  "eventEditorErrorLength": "From {min} to {max} characters",
   "@eventEditorErrorLength": {
-    "description": "Error of a text that is too short or too long.",
+    "description": "Event editor (BRQ-04): From…",
     "placeholders": {
       "min": {
         "type": "int"
@@ -625,33 +557,33 @@
       }
     }
   },
-  "eventEditorErrorStartInPast": "The start must be in the future",
+  "eventEditorErrorStartInPast": "This time has already passed",
   "@eventEditorErrorStartInPast": {
-    "description": "Error of a start in the past (BRQ-04 R2)."
+    "description": "Event editor (BRQ-04): This time has already passed"
   },
-  "eventEditorErrorEndBeforeStart": "The end must be after the start",
+  "eventEditorErrorEndBeforeStart": "The end must be later than the start",
   "@eventEditorErrorEndBeforeStart": {
-    "description": "Error on the end time (BRQ-04 AC2)."
+    "description": "Event editor (BRQ-04): The end must be later than the start"
   },
   "eventEditorErrorCapacity": "At least 2 people: you and one more",
   "@eventEditorErrorCapacity": {
-    "description": "Error of a capacity below 2 (BRQ-04 R4)."
+    "description": "Event editor (BRQ-04): At least 2 people: you and one more"
   },
   "eventEditorErrorAgeBelowAdult": "The minimum is 18",
   "@eventEditorErrorAgeBelowAdult": {
-    "description": "Error of an age below 18 (BRQ-04 R5)."
+    "description": "Event editor (BRQ-04): The minimum is 18"
   },
-  "eventEditorErrorAgeRange": "The maximum must not be below the minimum",
+  "eventEditorErrorAgeRange": "The maximum cannot be below the minimum",
   "@eventEditorErrorAgeRange": {
-    "description": "Error of an inverted age range."
+    "description": "Event editor (BRQ-04): The maximum cannot be below the minimum"
   },
-  "eventEditorErrorJustification": "Choose a reason for the restriction",
+  "eventEditorErrorJustification": "Choose a justification: the event cannot be published without it",
   "@eventEditorErrorJustification": {
-    "description": "Error of a restriction without justification (BRQ-04 AC4)."
+    "description": "Event editor (BRQ-04): Choose a justification: the event cannot be published without it"
   },
-  "eventEditorErrorRestrictionEmpty": "Set an age or a gender, or remove the restriction",
+  "eventEditorErrorRestrictionEmpty": "Choose who can join or remove the restriction",
   "@eventEditorErrorRestrictionEmpty": {
-    "description": "Error of a restriction without any criterion."
+    "description": "Event editor (BRQ-04): Choose who can join or remove the restriction"
   },
   "eventPlaceTitle": "Event location",
   "@eventPlaceTitle": {
@@ -770,7 +702,7 @@
   },
   "eventPlaceClosedAtTime": "The place is closed at this time",
   "@eventPlaceClosedAtTime": {
-    "description": "Warning of BRQ-04 A19; saving is still allowed."
+    "description": "Event editor (BRQ-04): The place is closed at this time"
   },
   "eventPlaceAddressLabel": "Address",
   "@eventPlaceAddressLabel": {
@@ -796,186 +728,81 @@
   "@eventPlaceUseTyped": {
     "description": "Saves the typed address without a map point."
   },
-  "eventEditorLocationLabel": "Event location",
-  "@eventEditorLocationLabel": {
-    "description": "Label of the Event Location field."
-  },
-  "eventEditorLocationChoose": "Choose a place or enter an address",
-  "@eventEditorLocationChoose": {
-    "description": "Action of the empty Event Location."
-  },
-  "eventEditorLocationChange": "Change",
-  "@eventEditorLocationChange": {
-    "description": "Changes the Event Location or the Meeting Point."
-  },
   "eventEditorLocationNoPoint": "The map point is not set yet",
   "@eventEditorLocationNoPoint": {
-    "description": "Shown for an address typed without a map point."
+    "description": "Event editor (BRQ-04): The map point is not set yet"
   },
-  "eventEditorMeetingPointLabel": "Meeting point (optional)",
+  "eventEditorMeetingPointLabel": "Meeting point",
   "@eventEditorMeetingPointLabel": {
-    "description": "Label of the Meeting Point field (BRQ-04 R6)."
-  },
-  "eventEditorMeetingPointAdd": "Add a meeting point",
-  "@eventEditorMeetingPointAdd": {
-    "description": "Action of the empty Meeting Point."
-  },
-  "eventEditorMeetingPointRemove": "Remove",
-  "@eventEditorMeetingPointRemove": {
-    "description": "Removes the Meeting Point."
-  },
-  "eventEditorMeetingNoteLabel": "Note for the meeting point",
-  "@eventEditorMeetingNoteLabel": {
-    "description": "Label of the Meeting Point note."
+    "description": "Event editor (BRQ-04): Meeting point"
   },
   "eventEditorPhotosLabel": "Photos",
   "@eventEditorPhotosLabel": {
-    "description": "Heading of the photos section (BRQ-04 R7)."
+    "description": "Event editor (BRQ-04): Photos"
   },
-  "eventEditorPhotosHint": "Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.",
-  "@eventEditorPhotosHint": {
-    "description": "Hint of the photos section."
-  },
-  "eventEditorPhotosAdd": "Add photos",
+  "eventEditorPhotosAdd": "Add photo",
   "@eventEditorPhotosAdd": {
-    "description": "Opens the device picker."
+    "description": "Event editor (BRQ-04): Add photo"
   },
-  "eventEditorPhotosAltLabel": "Photos description",
+  "eventEditorPhotosAltLabel": "Photo description",
   "@eventEditorPhotosAltLabel": {
-    "description": "Label of the one optional description (alt text) of all photos of the event (BRQ-04 R7; founder decision 2026-12-05)."
+    "description": "Event editor (BRQ-04): Photo description"
   },
-  "eventEditorPhotosAltHelper": "Optional. One description for all photos: what they show, for people who cannot see them.",
+  "eventEditorPhotosAltHelper": "Optional · one description for all photos",
   "@eventEditorPhotosAltHelper": {
-    "description": "Helper of the photos description field."
-  },
-  "eventEditorPhotoCover": "Cover",
-  "@eventEditorPhotoCover": {
-    "description": "Label of the first photo."
-  },
-  "eventEditorPhotoMoveLeft": "Move left",
-  "@eventEditorPhotoMoveLeft": {
-    "description": "Moves the selected photo one place earlier in the row; the first photo is the cover."
-  },
-  "eventEditorPhotoMoveRight": "Move right",
-  "@eventEditorPhotoMoveRight": {
-    "description": "Moves the selected photo one place later in the row."
-  },
-  "eventEditorPhotoPosition": "Photo {index} of {total}",
-  "@eventEditorPhotoPosition": {
-    "description": "Screen-reader name of a photo thumbnail that has no description yet.",
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
+    "description": "Event editor (BRQ-04): Optional · one description for all photos"
   },
   "eventEditorPhotoRemove": "Remove photo",
   "@eventEditorPhotoRemove": {
-    "description": "Removes a photo from the event."
+    "description": "Event editor (BRQ-04): Remove photo"
   },
-  "eventEditorPhotoUploading": "Uploading {filename}",
-  "@eventEditorPhotoUploading": {
-    "description": "A photo that is being uploaded.",
-    "placeholders": {
-      "filename": {
-        "type": "String"
-      }
-    }
-  },
-  "eventEditorPhotoTooLarge": "{filename} is over 10 MB",
+  "eventEditorPhotoTooLarge": "The file is over 10 MB",
   "@eventEditorPhotoTooLarge": {
-    "description": "Reason: file over the limit.",
-    "placeholders": {
-      "filename": {
-        "type": "String"
-      }
-    }
+    "description": "Event editor (BRQ-04): The file is over 10 MB"
   },
-  "eventEditorPhotoUnsupported": "{filename} is not a JPEG, PNG or HEIC photo",
+  "eventEditorPhotoUnsupported": "Only JPEG, PNG and HEIC are accepted",
   "@eventEditorPhotoUnsupported": {
-    "description": "Reason: format not allowed.",
-    "placeholders": {
-      "filename": {
-        "type": "String"
-      }
-    }
+    "description": "Event editor (BRQ-04): Only JPEG, PNG and HEIC are accepted"
   },
-  "eventEditorPhotoUnreadable": "{filename} could not be used and was removed",
+  "eventEditorPhotoUnreadable": "The photo was not accepted and will not be added",
   "@eventEditorPhotoUnreadable": {
-    "description": "Reason: the content check rejected the image (BRQ-04 A17).",
-    "placeholders": {
-      "filename": {
-        "type": "String"
-      }
-    }
-  },
-  "eventEditorPhotoFailed": "{filename} did not upload. Try adding it again.",
-  "@eventEditorPhotoFailed": {
-    "description": "Reason: the upload failed.",
-    "placeholders": {
-      "filename": {
-        "type": "String"
-      }
-    }
-  },
-  "eventEditorPhotoDismiss": "Got it",
-  "@eventEditorPhotoDismiss": {
-    "description": "Dismisses a refused photo."
+    "description": "Event editor (BRQ-04): The photo was not accepted and will not be added"
   },
   "eventEditorPublish": "Publish",
   "@eventEditorPublish": {
-    "description": "Publish button of the event form (BRQ-04 S1.4)."
-  },
-  "eventEditorPublishFixFields": "Fix the highlighted fields. Your draft is kept.",
-  "@eventEditorPublishFixFields": {
-    "description": "Shown when Publish finds invalid fields (BRQ-04 A2)."
-  },
-  "eventEditorPublished": "Event published",
-  "@eventEditorPublished": {
-    "description": "Snackbar after a Private Event was published (BRQ-04 AC1)."
-  },
-  "eventEditorUnderReview": "Sent for review. We will notify you when it is decided.",
-  "@eventEditorUnderReview": {
-    "description": "Snackbar after a Public Event went to review (BRQ-04 S4, AC9)."
+    "description": "Event editor (BRQ-04): Publish"
   },
   "eventEditorRestrictedTitle": "You cannot publish events now",
   "@eventEditorRestrictedTitle": {
-    "description": "Title of the organizing restriction dialog (BRQ-04 A24)."
+    "description": "Event editor (BRQ-04): You cannot publish events now"
   },
-  "eventEditorRestrictedDescription": "Organizing is restricted on your account. Your draft is kept.",
+  "eventEditorRestrictedDescription": "Organizing events is restricted on your account. The draft is saved.",
   "@eventEditorRestrictedDescription": {
-    "description": "Description of the organizing restriction dialog when the server gives no reason."
+    "description": "Event editor (BRQ-04): Organizing events is restricted on your account. The draft is saved."
   },
   "eventEditorRestrictedAppeal": "Appeal",
   "@eventEditorRestrictedAppeal": {
-    "description": "Opens the appeal of the restriction."
+    "description": "Event editor (BRQ-04): Appeal"
   },
   "eventEditorRestrictedClose": "Close",
   "@eventEditorRestrictedClose": {
-    "description": "Closes the restriction dialog."
+    "description": "Event editor (BRQ-04): Close"
   },
-  "eventEditorProhibitedTitle": "Publication refused",
+  "eventEditorProhibitedTitle": "Rule P19",
   "@eventEditorProhibitedTitle": {
-    "description": "Title of the stop-word refusal (BRQ-04 S5.2, AC11)."
+    "description": "Event editor (BRQ-04): Rule P19"
   },
-  "eventEditorProhibitedDescription": "The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.",
+  "eventEditorProhibitedDescription": "Kezin is not for dating or meetups with intimate purposes. Change the description to continue.",
   "@eventEditorProhibitedDescription": {
-    "description": "Description of the stop-word refusal, citing rule P19."
+    "description": "Event editor (BRQ-04): Kezin is not for dating or meetups with intimate purposes. Change the descriptio…"
   },
-  "eventEditorProhibitedEdit": "Edit the text",
-  "@eventEditorProhibitedEdit": {
-    "description": "Closes the stop-word refusal."
-  },
-  "eventEditorPhotoInvalid": "A photo cannot be used. Remove it and add it again.",
+  "eventEditorPhotoInvalid": "A photo was not accepted. Remove it and add it again.",
   "@eventEditorPhotoInvalid": {
-    "description": "Shown when the server refuses an attached photo."
+    "description": "Event editor (BRQ-04): A photo was not accepted. Remove it and add it again."
   },
-  "eventEditorErrorPointMissing": "Choose the address from the search so the map point is set",
+  "eventEditorErrorPointMissing": "Choose an address from the search to set the map point",
   "@eventEditorErrorPointMissing": {
-    "description": "Error of an address typed without a map point."
+    "description": "Event editor (BRQ-04): Choose an address from the search to set the map point"
   },
   "eventPageUnderReview": "Under review",
   "@eventPageUnderReview": {
@@ -1139,55 +966,56 @@
   },
   "eventEditTitle": "Edit event",
   "@eventEditTitle": {
-    "description": "Title of the form when an own event is edited (BRQ-04 S2)."
+    "description": "Event editor (BRQ-04): Edit event"
   },
   "eventEditorSave": "Save",
   "@eventEditorSave": {
-    "description": "Save button when an own event is edited."
+    "description": "Event editor (BRQ-04): Save"
   },
   "eventEditorSaved": "Saved",
   "@eventEditorSaved": {
-    "description": "Snackbar after an edit was saved."
+    "description": "Event editor (BRQ-04): Saved"
   },
   "eventEditorSavedHidden": "Saved. The event is hidden until a moderator reviews the new text.",
   "@eventEditorSavedHidden": {
-    "description": "Snackbar when the edited text matched a stop word (BRQ-04 A16)."
+    "description": "Event editor (BRQ-04): Saved. The event is hidden until a moderator reviews the new text."
   },
-  "eventEditNoticeTitle": "Participants will be told",
+  "eventEditNoticeTitle": "Save the changes?",
   "@eventEditNoticeTitle": {
-    "description": "Title of the notice before a schedule or place change (BRQ-04 S2.2, AC5)."
+    "description": "Event editor (BRQ-04): Save the changes?"
   },
-  "eventEditNoticeDescription": "You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.",
+  "eventEditNoticeDescription": "{count, plural, =0{People who joined and people on the waitlist will be notified of the changes.} one{{count} participant and people on the waitlist will be notified of the changes.} other{{count} participants and people on the waitlist will be notified of the changes.}} Confirmations will be reset, and for 24 hours people can leave without consequences.",
   "@eventEditNoticeDescription": {
-    "description": "Description of the notice before a schedule or place change."
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-  "eventEditNoticeConfirm": "Save changes",
+  "eventEditNoticeConfirm": "Save and notify",
   "@eventEditNoticeConfirm": {
-    "description": "Confirms the edit after the notice."
+    "description": "Event editor (BRQ-04): Save and notify"
   },
-  "eventEditNoticeKeep": "Keep editing",
-  "@eventEditNoticeKeep": {
-    "description": "Closes the notice without saving."
-  },
-  "eventEditErrorCapacity": "The number of people cannot be below the number who joined.",
+  "eventEditErrorCapacity": "The capacity cannot be less than the number of people who joined.",
   "@eventEditErrorCapacity": {
-    "description": "Refusal of BRQ-04 A9, AC6."
+    "description": "Event editor (BRQ-04): The capacity cannot be less than the number of people who joined."
   },
-  "eventEditErrorRestriction": "A restriction cannot be added after people joined. Cancel the event and create it again.",
+  "eventEditErrorRestriction": "A restriction cannot be added once people joined. Cancel the event and create it again.",
   "@eventEditErrorRestriction": {
-    "description": "Refusal of BRQ-04 A9."
+    "description": "Event editor (BRQ-04): A restriction cannot be added once people joined. Cancel the event and create it…"
   },
-  "eventEditErrorNotEditable": "This event can no longer be edited.",
+  "eventEditErrorNotEditable": "This event can no longer be changed.",
   "@eventEditErrorNotEditable": {
-    "description": "Refusal when the event started or is not editable."
+    "description": "Event editor (BRQ-04): This event can no longer be changed."
   },
   "eventEditLoadErrorTitle": "The event did not load",
   "@eventEditLoadErrorTitle": {
-    "description": "Title when the event to edit could not be read."
+    "description": "Event editor (BRQ-04): The event did not load"
   },
-  "eventEditLoadRetry": "Try again",
+  "eventEditLoadRetry": "Retry",
   "@eventEditLoadRetry": {
-    "description": "Retry of the failed load."
+    "description": "Event editor (BRQ-04): Retry"
   },
   "eventActionsButton": "Actions",
   "@eventActionsButton": {
@@ -1937,11 +1765,768 @@
   "eventActionCheckOff": "Who was there",
   "eventAttendanceMarked": "Marked {marked} of {total}",
   "@eventAttendanceMarked": {
-    "placeholders": {"marked": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "marked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "eventAttendanceCame": "{came} of {total} came",
   "@eventAttendanceCame": {
-    "placeholders": {"came": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
-  "eventAttendanceNotRecorded": "Attendance not recorded"
+  "eventAttendanceNotRecorded": "Attendance not recorded",
+  "eventEditorCancel": "Cancel",
+  "@eventEditorCancel": {
+    "description": "Event editor (BRQ-04): Cancel"
+  },
+  "eventEditorDone": "Done",
+  "@eventEditorDone": {
+    "description": "Event editor (BRQ-04): Done"
+  },
+  "eventEditorAdd": "Add",
+  "@eventEditorAdd": {
+    "description": "Event editor (BRQ-04): Add"
+  },
+  "eventEditorChange": "Change",
+  "@eventEditorChange": {
+    "description": "Event editor (BRQ-04): Change"
+  },
+  "eventEditorEditBlock": "Edit: {block}",
+  "@eventEditorEditBlock": {
+    "description": "Event editor (BRQ-04): Edit:…",
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorAddBlock": "Add: {block}",
+  "@eventEditorAddBlock": {
+    "description": "Event editor (BRQ-04): Add:…",
+    "placeholders": {
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorRemaining": "Left to fill in: {count}",
+  "@eventEditorRemaining": {
+    "description": "Event editor (BRQ-04): Left to fill in:…",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorErrorsTitle": "{count, plural, one{{count} error on the page} other{{count} errors on the page}}",
+  "@eventEditorErrorsTitle": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorErrorsMessage": "Fix the blocks below. The draft is saved.",
+  "@eventEditorErrorsMessage": {
+    "description": "Event editor (BRQ-04): Fix the blocks below. The draft is saved."
+  },
+  "eventEditorDraftOfferTitle": "Continue the draft?",
+  "@eventEditorDraftOfferTitle": {
+    "description": "Event editor (BRQ-04): Continue the draft?"
+  },
+  "eventEditorDraftOfferSummary": "“{title}” · saved {savedAt}. You can continue it or start a new event.",
+  "@eventEditorDraftOfferSummary": {
+    "description": "Event editor (BRQ-04): “…",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "savedAt": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorDraftOfferHint": "You can continue it or start a new event.",
+  "@eventEditorDraftOfferHint": {
+    "description": "Event editor (BRQ-04): You can continue it or start a new event."
+  },
+  "eventEditorDraftRestored": "Draft restored",
+  "@eventEditorDraftRestored": {
+    "description": "Event editor (BRQ-04): Draft restored"
+  },
+  "eventEditorStartOver": "Start over",
+  "@eventEditorStartOver": {
+    "description": "Event editor (BRQ-04): Start over"
+  },
+  "eventEditorDeleteDraftTitle": "Delete the draft?",
+  "@eventEditorDeleteDraftTitle": {
+    "description": "Event editor (BRQ-04): Delete the draft?"
+  },
+  "eventEditorDeleteDraftDescription": "The draft and its photos will be deleted and cannot be restored. Published events are not affected.",
+  "@eventEditorDeleteDraftDescription": {
+    "description": "Event editor (BRQ-04): The draft and its photos will be deleted and cannot be restored. Published event…"
+  },
+  "eventEditorDeleteDraftConfirm": "Delete draft",
+  "@eventEditorDeleteDraftConfirm": {
+    "description": "Event editor (BRQ-04): Delete draft"
+  },
+  "eventEditorOfflineTitle": "No network",
+  "@eventEditorOfflineTitle": {
+    "description": "Event editor (BRQ-04): No network"
+  },
+  "eventEditorOfflineMessage": "The draft is kept on this device and will be sent when the internet is back. Publishing is not available yet.",
+  "@eventEditorOfflineMessage": {
+    "description": "Event editor (BRQ-04): The draft is kept on this device and will be sent when the internet is back. Pub…"
+  },
+  "eventEditorPublishFailed": "Could not publish. The draft is saved",
+  "@eventEditorPublishFailed": {
+    "description": "Event editor (BRQ-04): Could not publish. The draft is saved"
+  },
+  "eventEditorSaveFailed": "Could not save the changes",
+  "@eventEditorSaveFailed": {
+    "description": "Event editor (BRQ-04): Could not save the changes"
+  },
+  "eventEditorProhibitedOpenRule": "Open the rule",
+  "@eventEditorProhibitedOpenRule": {
+    "description": "Event editor (BRQ-04): Open the rule"
+  },
+  "eventEditorReviewTitle": "This event will be reviewed",
+  "@eventEditorReviewTitle": {
+    "description": "Event editor (BRQ-04): This event will be reviewed"
+  },
+  "eventEditorReviewMessage": "Events for two and events with a gender restriction are always reviewed by a moderator before publication, usually within 2 hours.",
+  "@eventEditorReviewMessage": {
+    "description": "Event editor (BRQ-04): Events for two and events with a gender restriction are always reviewed by a mod…"
+  },
+  "eventEditorDuplicatedTitle": "Everything is copied except the dates",
+  "@eventEditorDuplicatedTitle": {
+    "description": "Event editor (BRQ-04): Everything is copied except the dates"
+  },
+  "eventEditorDuplicatedMessage": "Participants, the chat and records are not copied. Set a new date and time.",
+  "@eventEditorDuplicatedMessage": {
+    "description": "Event editor (BRQ-04): Participants, the chat and records are not copied. Set a new date and time."
+  },
+  "eventEditorPublishedTitle": "Event published",
+  "@eventEditorPublishedTitle": {
+    "description": "Event editor (BRQ-04): Event published"
+  },
+  "eventEditorPublishedPrivate": "A private event is visible by link. Share it with the people you want to invite.",
+  "@eventEditorPublishedPrivate": {
+    "description": "Event editor (BRQ-04): A private event is visible by link. Share it with the people you want to invite."
+  },
+  "eventEditorPublishedPublic": "The event is visible in the feed and in search.",
+  "@eventEditorPublishedPublic": {
+    "description": "Event editor (BRQ-04): The event is visible in the feed and in search."
+  },
+  "eventEditorOpenEvent": "Open the event",
+  "@eventEditorOpenEvent": {
+    "description": "Event editor (BRQ-04): Open the event"
+  },
+  "eventEditorShare": "Share",
+  "@eventEditorShare": {
+    "description": "Event editor (BRQ-04): Share"
+  },
+  "eventEditorUnderReviewTitle": "Sent for review",
+  "@eventEditorUnderReviewTitle": {
+    "description": "Event editor (BRQ-04): Sent for review"
+  },
+  "eventEditorUnderReviewMessage": "A decision usually takes up to 2 hours (09:00–23:00), 24 hours at most. We will notify you when the event appears in the feed.",
+  "@eventEditorUnderReviewMessage": {
+    "description": "Event editor (BRQ-04): A decision usually takes up to 2 hours (09:00–23:00), 24 hours at most. We will …"
+  },
+  "eventEditorToEvent": "To the event",
+  "@eventEditorToEvent": {
+    "description": "Event editor (BRQ-04): To the event"
+  },
+  "eventEditorToHome": "To the home page",
+  "@eventEditorToHome": {
+    "description": "Event editor (BRQ-04): To the home page"
+  },
+  "eventEditorSavedNotified": "{count, plural, one{Saved. {count} person notified} other{Saved. {count} people notified}}",
+  "@eventEditorSavedNotified": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditLateTitle": "Less than 2 hours to the start",
+  "@eventEditLateTitle": {
+    "description": "Event editor (BRQ-04): Less than 2 hours to the start"
+  },
+  "eventEditLateDescription": "Participants have already confirmed. If half of them leave after the change, the edit counts as a cancellation of the event.",
+  "@eventEditLateDescription": {
+    "description": "Event editor (BRQ-04): Participants have already confirmed. If half of them leave after the change, the…"
+  },
+  "eventEditLateConfirm": "Save anyway",
+  "@eventEditLateConfirm": {
+    "description": "Event editor (BRQ-04): Save anyway"
+  },
+  "eventEditCapacityTitle": "The capacity cannot be reduced",
+  "@eventEditCapacityTitle": {
+    "description": "Event editor (BRQ-04): The capacity cannot be reduced"
+  },
+  "eventEditCapacityMessage": "{count, plural, one{{count} person has joined. Enter {count} or more.} other{{count} people have joined. Enter {count} or more.}}",
+  "@eventEditCapacityMessage": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorErrorCapacityJoined": "{count, plural, one{{count} person has joined: not less than {count}} other{{count} people have joined: not less than {count}}}",
+  "@eventEditorErrorCapacityJoined": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditRestrictionLockedLabel": "Restriction",
+  "@eventEditRestrictionLockedLabel": {
+    "description": "Event editor (BRQ-04): Restriction"
+  },
+  "eventEditRestrictionLockedValue": "No restrictions",
+  "@eventEditRestrictionLockedValue": {
+    "description": "Event editor (BRQ-04): No restrictions"
+  },
+  "eventEditRestrictionLockedHelper": "It cannot be added after people joined. Cancel the event and create a new one.",
+  "@eventEditRestrictionLockedHelper": {
+    "description": "Event editor (BRQ-04): It cannot be added after people joined. Cancel the event and create a new one."
+  },
+  "eventEditorTitlePlaceholder": "Event title",
+  "@eventEditorTitlePlaceholder": {
+    "description": "Event editor (BRQ-04): Event title"
+  },
+  "eventEditorCategoryMissing": "No category chosen",
+  "@eventEditorCategoryMissing": {
+    "description": "Event editor (BRQ-04): No category chosen"
+  },
+  "eventEditorTypeMissing": "No type chosen",
+  "@eventEditorTypeMissing": {
+    "description": "Event editor (BRQ-04): No type chosen"
+  },
+  "eventEditorErrorMin": "{min, plural, one{At least {min} character} other{At least {min} characters}}",
+  "@eventEditorErrorMin": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorErrorCategory": "Choose a category",
+  "@eventEditorErrorCategory": {
+    "description": "Event editor (BRQ-04): Choose a category"
+  },
+  "eventEditorErrorType": "Choose the type",
+  "@eventEditorErrorType": {
+    "description": "Event editor (BRQ-04): Choose the type"
+  },
+  "eventEditorTypeLocked": "The event type cannot be changed after publication",
+  "@eventEditorTypeLocked": {
+    "description": "Event editor (BRQ-04): The event type cannot be changed after publication"
+  },
+  "eventEditorWhenPlaceholder": "When we meet",
+  "@eventEditorWhenPlaceholder": {
+    "description": "Event editor (BRQ-04): When we meet"
+  },
+  "eventEditorWherePlaceholder": "Where we meet",
+  "@eventEditorWherePlaceholder": {
+    "description": "Event editor (BRQ-04): Where we meet"
+  },
+  "eventEditorPeoplePlaceholder": "How many people and how to join",
+  "@eventEditorPeoplePlaceholder": {
+    "description": "Event editor (BRQ-04): How many people and how to join"
+  },
+  "eventEditorExtrasPlaceholder": "Restriction, level, equipment",
+  "@eventEditorExtrasPlaceholder": {
+    "description": "Event editor (BRQ-04): Restriction, level, equipment"
+  },
+  "eventEditorErrorWhen": "Set the date and time",
+  "@eventEditorErrorWhen": {
+    "description": "Event editor (BRQ-04): Set the date and time"
+  },
+  "eventEditorErrorWhere": "Choose a place or enter an address",
+  "@eventEditorErrorWhere": {
+    "description": "Event editor (BRQ-04): Choose a place or enter an address"
+  },
+  "eventEditorWhenValue": "{date} · {time}",
+  "@eventEditorWhenValue": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPeopleValue": "{count, plural, one{Up to {count} person} other{Up to {count} people}} · {policy}",
+  "@eventEditorPeopleValue": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "policy": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPolicyOpenShort": "open joining",
+  "@eventEditorPolicyOpenShort": {
+    "description": "Event editor (BRQ-04): open joining"
+  },
+  "eventEditorPolicyApprovalShort": "joining by request",
+  "@eventEditorPolicyApprovalShort": {
+    "description": "Event editor (BRQ-04): joining by request"
+  },
+  "eventEditorExtrasEquipment": "Equipment: {equipment}",
+  "@eventEditorExtrasEquipment": {
+    "description": "Event editor (BRQ-04): Equipment:…",
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorExtrasRestriction": "Restriction: {restriction}",
+  "@eventEditorExtrasRestriction": {
+    "description": "Event editor (BRQ-04): Restriction:…",
+    "placeholders": {
+      "restriction": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorExtrasCost": "Costs outside Kezin: {amount} ₸",
+  "@eventEditorExtrasCost": {
+    "description": "Event editor (BRQ-04): Costs outside Kezin:…",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorAboutPlaceholder": "Tell what you will do and who the event suits",
+  "@eventEditorAboutPlaceholder": {
+    "description": "Event editor (BRQ-04): Tell what you will do and who the event suits"
+  },
+  "eventEditorPhotosOptional": "Optional · up to 5 photos",
+  "@eventEditorPhotosOptional": {
+    "description": "Event editor (BRQ-04): Optional · up to 5 photos"
+  },
+  "eventEditorPhotosPrompt": "Add photos of the event",
+  "@eventEditorPhotosPrompt": {
+    "description": "Event editor (BRQ-04): Add photos of the event"
+  },
+  "eventEditorPhotosChoose": "Choose photos",
+  "@eventEditorPhotosChoose": {
+    "description": "Event editor (BRQ-04): Choose photos"
+  },
+  "eventEditorPhotosRequirements": "Up to 5 photos · JPEG, PNG, HEIC · up to 10 MB",
+  "@eventEditorPhotosRequirements": {
+    "description": "Event editor (BRQ-04): Up to 5 photos · JPEG, PNG, HEIC · up to 10 MB"
+  },
+  "eventEditorSheetHeaderTitle": "Title and type",
+  "@eventEditorSheetHeaderTitle": {
+    "description": "Event editor (BRQ-04): Title and type"
+  },
+  "eventEditorTypeLabel": "Event type",
+  "@eventEditorTypeLabel": {
+    "description": "Event editor (BRQ-04): Event type"
+  },
+  "eventEditorErrorTypeSheet": "Choose the event type",
+  "@eventEditorErrorTypeSheet": {
+    "description": "Event editor (BRQ-04): Choose the event type"
+  },
+  "eventEditorTypeLockedSheet": "Cannot be changed after publication",
+  "@eventEditorTypeLockedSheet": {
+    "description": "Event editor (BRQ-04): Cannot be changed after publication"
+  },
+  "eventEditorCategoryMore": "More",
+  "@eventEditorCategoryMore": {
+    "description": "Event editor (BRQ-04): More"
+  },
+  "eventEditorStart": "Start",
+  "@eventEditorStart": {
+    "description": "Event editor (BRQ-04): Start"
+  },
+  "eventEditorEnd": "End",
+  "@eventEditorEnd": {
+    "description": "Event editor (BRQ-04): End"
+  },
+  "eventEditorDateLabel": "Date",
+  "@eventEditorDateLabel": {
+    "description": "Event editor (BRQ-04): Date"
+  },
+  "eventEditorTimeLabel": "Time",
+  "@eventEditorTimeLabel": {
+    "description": "Event editor (BRQ-04): Time"
+  },
+  "eventEditorDatePlaceholder": "DD.MM",
+  "@eventEditorDatePlaceholder": {
+    "description": "Event editor (BRQ-04): DD.MM"
+  },
+  "eventEditorTimePlaceholder": "HH:MM",
+  "@eventEditorTimePlaceholder": {
+    "description": "Event editor (BRQ-04): HH:MM"
+  },
+  "eventEditorDateExample": "For example, 14.12",
+  "@eventEditorDateExample": {
+    "description": "Event editor (BRQ-04): For example, 14.12"
+  },
+  "eventEditorEndAfterStart": "Filled in after the start",
+  "@eventEditorEndAfterStart": {
+    "description": "Event editor (BRQ-04): Filled in after the start"
+  },
+  "eventEditorSameDay": "The same day",
+  "@eventEditorSameDay": {
+    "description": "Event editor (BRQ-04): The same day"
+  },
+  "eventEditorToday": "Today, {date}",
+  "@eventEditorToday": {
+    "description": "Event editor (BRQ-04): Today,…",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorWhenCaption": "Almaty time · type the date and time or choose them with the icon",
+  "@eventEditorWhenCaption": {
+    "description": "Event editor (BRQ-04): Almaty time · type the date and time or choose them with the icon"
+  },
+  "eventEditorSoonTitle": "The event starts in less than an hour",
+  "@eventEditorSoonTitle": {
+    "description": "Event editor (BRQ-04): The event starts in less than an hour"
+  },
+  "eventEditorSoonMessage": "Participants will not get the 24-hour reminder. You can still publish.",
+  "@eventEditorSoonMessage": {
+    "description": "Event editor (BRQ-04): Participants will not get the 24-hour reminder. You can still publish."
+  },
+  "eventEditorPlaceClosedMessage": "{place} is open {hours} {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}, the event is at {time}. You can publish if you have an agreement with the venue.",
+  "@eventEditorPlaceClosedMessage": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPlaceClosedDayMessage": "{place} is closed {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}. You can publish if you have an agreement with the venue.",
+  "@eventEditorPlaceClosedDayMessage": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorHoursChangedTitle": "The hours of the place have changed",
+  "@eventEditorHoursChangedTitle": {
+    "description": "Event editor (BRQ-04): The hours of the place have changed"
+  },
+  "eventEditorHoursChangedMessage": "{place} is now open {hours} {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}, your event is at {time}. The address is kept: change the time or the place.",
+  "@eventEditorHoursChangedMessage": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorHoursChangedDayMessage": "{place} is now closed {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}. The address is kept: change the time or the place.",
+  "@eventEditorHoursChangedDayMessage": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorDatePickerTitle": "Choose a date",
+  "@eventEditorDatePickerTitle": {
+    "description": "Event editor (BRQ-04): Choose a date"
+  },
+  "eventEditorDatePickerConfirm": "Choose the date",
+  "@eventEditorDatePickerConfirm": {
+    "description": "Event editor (BRQ-04): Choose the date"
+  },
+  "eventEditorJoinOpenUnavailable": "Not available for events for two",
+  "@eventEditorJoinOpenUnavailable": {
+    "description": "Event editor (BRQ-04): Not available for events for two"
+  },
+  "eventEditorJoinAdjustedTitle": "Joining by request only",
+  "@eventEditorJoinAdjustedTitle": {
+    "description": "Event editor (BRQ-04): Joining by request only"
+  },
+  "eventEditorLanguagesHelper": "We filled in the app language. You can change it",
+  "@eventEditorLanguagesHelper": {
+    "description": "Event editor (BRQ-04): We filled in the app language. You can change it"
+  },
+  "eventEditorErrorLanguages": "Choose at least one language",
+  "@eventEditorErrorLanguages": {
+    "description": "Event editor (BRQ-04): Choose at least one language"
+  },
+  "eventEditorWhereHint": "Popular places of Almaty or any address",
+  "@eventEditorWhereHint": {
+    "description": "Event editor (BRQ-04): Popular places of Almaty or any address"
+  },
+  "eventEditorWherePopular": "Choose from popular places",
+  "@eventEditorWherePopular": {
+    "description": "Event editor (BRQ-04): Choose from popular places"
+  },
+  "eventEditorWhereAddress": "Enter an address",
+  "@eventEditorWhereAddress": {
+    "description": "Event editor (BRQ-04): Enter an address"
+  },
+  "eventEditorWhereChange": "Change the place",
+  "@eventEditorWhereChange": {
+    "description": "Event editor (BRQ-04): Change the place"
+  },
+  "eventEditorMeetingPointPlaceholder": "For example, the car park at Medeu",
+  "@eventEditorMeetingPointPlaceholder": {
+    "description": "Event editor (BRQ-04): For example, the car park at Medeu"
+  },
+  "eventEditorMeetingPointHelper": "Optional. Where we gather before the start",
+  "@eventEditorMeetingPointHelper": {
+    "description": "Event editor (BRQ-04): Optional. Where we gather before the start"
+  },
+  "eventEditorPhotosAltPlaceholder": "For example: a group by a stream on the trail",
+  "@eventEditorPhotosAltPlaceholder": {
+    "description": "Event editor (BRQ-04): For example: a group by a stream on the trail"
+  },
+  "eventEditorPhotoName": "Photo {index}",
+  "@eventEditorPhotoName": {
+    "description": "Event editor (BRQ-04): Photo…",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorPhotoSize": "{size} MB",
+  "@eventEditorPhotoSize": {
+    "description": "Event editor (BRQ-04): text with parameters, see the message.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoUploadingStatus": "Uploading…",
+  "@eventEditorPhotoUploadingStatus": {
+    "description": "Event editor (BRQ-04): Uploading…"
+  },
+  "eventEditorPhotoFailedStatus": "Could not upload: try again",
+  "@eventEditorPhotoFailedStatus": {
+    "description": "Event editor (BRQ-04): Could not upload: try again"
+  },
+  "eventEditorPhotoFailedMessage": "Could not upload the attachment",
+  "@eventEditorPhotoFailedMessage": {
+    "description": "Event editor (BRQ-04): Could not upload the attachment"
+  },
+  "eventEditorPhotoMenuTitle": "Event photos",
+  "@eventEditorPhotoMenuTitle": {
+    "description": "Event editor (BRQ-04): Event photos"
+  },
+  "eventEditorPhotoTake": "Take a photo",
+  "@eventEditorPhotoTake": {
+    "description": "Event editor (BRQ-04): Take a photo"
+  },
+  "eventEditorPhotoGallery": "Choose from the gallery",
+  "@eventEditorPhotoGallery": {
+    "description": "Event editor (BRQ-04): Choose from the gallery"
+  },
+  "eventEditorPhotoDelete": "Delete photo",
+  "@eventEditorPhotoDelete": {
+    "description": "Event editor (BRQ-04): Delete photo"
+  },
+  "eventEditorCameraAccessTitle": "Allow Kezin to use the camera?",
+  "@eventEditorCameraAccessTitle": {
+    "description": "Event editor (BRQ-04): Allow Kezin to use the camera?"
+  },
+  "eventEditorCameraAccessMessage": "The camera is needed to take a photo of the place of the event.",
+  "@eventEditorCameraAccessMessage": {
+    "description": "Event editor (BRQ-04): The camera is needed to take a photo of the place of the event."
+  },
+  "eventEditorPhotosAccessTitle": "Allow Kezin to access photos?",
+  "@eventEditorPhotosAccessTitle": {
+    "description": "Event editor (BRQ-04): Allow Kezin to access photos?"
+  },
+  "eventEditorPhotosAccessMessage": "Photos are needed to add them to the event. Kezin sees only the photos you choose.",
+  "@eventEditorPhotosAccessMessage": {
+    "description": "Event editor (BRQ-04): Photos are needed to add them to the event. Kezin sees only the photos you choos…"
+  },
+  "eventEditorAllow": "Allow",
+  "@eventEditorAllow": {
+    "description": "Event editor (BRQ-04): Allow"
+  },
+  "eventEditorNotNow": "Not now",
+  "@eventEditorNotNow": {
+    "description": "Event editor (BRQ-04): Not now"
+  },
+  "eventEditorCameraDenied": "No access to the camera",
+  "@eventEditorCameraDenied": {
+    "description": "Event editor (BRQ-04): No access to the camera"
+  },
+  "eventEditorPhotosDenied": "No access to photos",
+  "@eventEditorPhotosDenied": {
+    "description": "Event editor (BRQ-04): No access to photos"
+  },
+  "eventEditorAccessDeniedMessage": "Allow access in the device settings. The draft is saved.",
+  "@eventEditorAccessDeniedMessage": {
+    "description": "Event editor (BRQ-04): Allow access in the device settings. The draft is saved."
+  },
+  "eventEditorOpenSettings": "Open settings",
+  "@eventEditorOpenSettings": {
+    "description": "Event editor (BRQ-04): Open settings"
+  },
+  "eventEditorRestrictionWho": "Who can join",
+  "@eventEditorRestrictionWho": {
+    "description": "Event editor (BRQ-04): Who can join"
+  },
+  "eventEditorRestrictionWomen": "Women only",
+  "@eventEditorRestrictionWomen": {
+    "description": "Event editor (BRQ-04): Women only"
+  },
+  "eventEditorRestrictionMen": "Men only",
+  "@eventEditorRestrictionMen": {
+    "description": "Event editor (BRQ-04): Men only"
+  },
+  "eventEditorRestrictionAge": "By age",
+  "@eventEditorRestrictionAge": {
+    "description": "Event editor (BRQ-04): By age"
+  },
+  "eventEditorRestrictionAgeRange": "From {min} to {max} years old",
+  "@eventEditorRestrictionAgeRange": {
+    "description": "Event editor (BRQ-04): From…",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorRestrictionAgeFrom": "From {min} years old",
+  "@eventEditorRestrictionAgeFrom": {
+    "description": "Event editor (BRQ-04): From…",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorEquipmentHelper": "What to bring",
+  "@eventEditorEquipmentHelper": {
+    "description": "Event editor (BRQ-04): What to bring"
+  },
+  "eventEditorCostCheckbox": "Costs outside Kezin",
+  "@eventEditorCostCheckbox": {
+    "description": "Event editor (BRQ-04): Costs outside Kezin"
+  },
+  "eventEditorCostDescription": "For example, tickets or rent. Kezin charges nothing",
+  "@eventEditorCostDescription": {
+    "description": "Event editor (BRQ-04): For example, tickets or rent. Kezin charges nothing"
+  },
+  "eventEditorCostAmountLabel": "Amount, ₸",
+  "@eventEditorCostAmountLabel": {
+    "description": "Event editor (BRQ-04): Amount, ₸"
+  },
+  "eventEditorCostAmountHelper": "Per person",
+  "@eventEditorCostAmountHelper": {
+    "description": "Event editor (BRQ-04): Per person"
+  },
+  "eventEditorErrorCostAmount": "Enter the amount",
+  "@eventEditorErrorCostAmount": {
+    "description": "Event editor (BRQ-04): Enter the amount"
+  },
+  "eventEditorCostCoversLabel": "What it covers",
+  "@eventEditorCostCoversLabel": {
+    "description": "Event editor (BRQ-04): What it covers"
+  },
+  "eventEditorCostCoversPlaceholder": "For example: park entry and transfer",
+  "@eventEditorCostCoversPlaceholder": {
+    "description": "Event editor (BRQ-04): For example: park entry and transfer"
+  },
+  "eventEditorErrorCostCovers": "Say what the amount includes",
+  "@eventEditorErrorCostCovers": {
+    "description": "Event editor (BRQ-04): Say what the amount includes"
+  },
+  "eventEditorCostHowPaidLabel": "How it is paid",
+  "@eventEditorCostHowPaidLabel": {
+    "description": "Event editor (BRQ-04): How it is paid"
+  },
+  "eventEditorCostHowPaidOnSite": "To the organizer on site",
+  "@eventEditorCostHowPaidOnSite": {
+    "description": "Event editor (BRQ-04): To the organizer on site"
+  },
+  "eventEditorCostHowPaidTransfer": "By transfer to the organizer",
+  "@eventEditorCostHowPaidTransfer": {
+    "description": "Event editor (BRQ-04): By transfer to the organizer"
+  },
+  "eventEditorCostHowPaidVenue": "On site, everyone for themselves",
+  "@eventEditorCostHowPaidVenue": {
+    "description": "Event editor (BRQ-04): On site, everyone for themselves"
+  },
+  "eventEditorCostNotice": "The costs are shown on the event card. Payment happens outside Kezin.",
+  "@eventEditorCostNotice": {
+    "description": "Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside Kezin."
+  },
+  "eventEditorRuleText": "Rule P19 of the Community Rules: events with a sexual purpose and dating events are prohibited. The title and description of an event must not invite to them.",
+  "@eventEditorRuleText": {
+    "description": "Event editor (BRQ-04): Rule P19 of the Community Rules: events with a sexual purpose and dating events …"
+  },
+  "eventEditorRuleClose": "Got it",
+  "@eventEditorRuleClose": {
+    "description": "Event editor (BRQ-04): Got it"
+  },
+  "eventEditorCategoriesTitle": "Category",
+  "@eventEditorCategoriesTitle": {
+    "description": "Event editor (BRQ-04): Category"
+  }
 }

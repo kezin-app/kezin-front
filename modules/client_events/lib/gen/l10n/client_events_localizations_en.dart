@@ -262,26 +262,13 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorTitle => 'New event';
 
   @override
-  String get eventEditorClose => 'Close';
-
-  @override
-  String get eventEditorLoadingTitle => 'Opening the form';
-
-  @override
-  String get eventEditorChoiceTitle => 'You have an unfinished event';
-
-  @override
-  String get eventEditorChoiceDescription =>
-      'Continue where you stopped or start a new one.';
+  String get eventEditorLoadingTitle => 'Opening the editor';
 
   @override
   String get eventEditorContinueDraft => 'Continue draft';
 
   @override
   String get eventEditorNewEvent => 'New event';
-
-  @override
-  String get eventEditorVisibilityLabel => 'Who can see the event';
 
   @override
   String get eventEditorVisibilityPublic => 'Public';
@@ -299,58 +286,44 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorCategoryLabel => 'Category';
 
   @override
-  String get eventEditorCategoryPlaceholder => 'Choose a category';
-
-  @override
   String get eventEditorCategoriesEmpty => 'No categories yet';
 
   @override
   String get eventEditorCategoriesFailed =>
-      'Categories did not load. Your input is kept.';
-
-  @override
-  String get eventEditorStartDate => 'Start date';
+      'The categories did not load. What you entered is saved.';
 
   @override
   String get eventEditorStartTime => 'Start time';
 
   @override
-  String get eventEditorEndDate => 'End date';
-
-  @override
   String get eventEditorEndTime => 'End time';
 
   @override
-  String get eventEditorTimezone => 'Almaty time';
+  String get eventEditorTimezone => 'Almaty (UTC+5)';
 
   @override
-  String get eventEditorPickerConfirm => 'Confirm';
+  String get eventEditorCapacityLabel => 'Capacity';
 
   @override
-  String get eventEditorPickerDone => 'Done';
+  String get eventEditorCapacityHelper =>
+      'At least 2: you and at least one participant';
 
   @override
-  String get eventEditorCapacityLabel => 'Number of people';
-
-  @override
-  String get eventEditorCapacityHelper => 'Including you, at least 2';
-
-  @override
-  String get eventEditorJoinPolicyLabel => 'How people join';
+  String get eventEditorJoinPolicyLabel => 'How participants join';
 
   @override
   String get eventEditorJoinOpen => 'Open';
 
   @override
-  String get eventEditorJoinApproval => 'By approval';
+  String get eventEditorJoinApproval => 'By request';
 
   @override
   String get eventEditorJoinOpenDescription =>
-      'People join right away while there are seats.';
+      'People join at once while there are seats';
 
   @override
   String get eventEditorJoinApprovalDescription =>
-      'You confirm each participant.';
+      'You approve every participant';
 
   @override
   String get eventEditorSectionWhen => 'When';
@@ -362,26 +335,20 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorSectionWho => 'Who can join';
 
   @override
-  String get eventEditorSectionExtra => 'Additional';
+  String get eventEditorSectionExtra => 'Extras';
 
   @override
   String get eventEditorJoinAdjusted =>
-      'A public event for 2 people needs your approval for each request, so it was switched to By approval.';
+      'For public events for two you approve the participant yourself. The event will be reviewed before publication.';
 
   @override
   String get eventEditorLanguagesLabel => 'Event languages';
 
   @override
-  String get eventEditorLanguagesAdd => 'Add language';
+  String get eventEditorLanguageRu => 'Русский';
 
   @override
-  String get eventEditorLanguagesPlaceholder => 'Choose languages';
-
-  @override
-  String get eventEditorLanguageRu => 'Russian';
-
-  @override
-  String get eventEditorLanguageKk => 'Kazakh';
+  String get eventEditorLanguageKk => 'Қазақша';
 
   @override
   String get eventEditorLanguageEn => 'English';
@@ -390,11 +357,11 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorLanguageOther => 'Other';
 
   @override
-  String get eventEditorRestrictionCheckbox => 'Add a restriction';
+  String get eventEditorRestrictionCheckbox => 'Participation restriction';
 
   @override
   String get eventEditorRestrictionDescription =>
-      'By age or gender, always with a reason.';
+      'Age from 18 or women / men only, with a justification';
 
   @override
   String get eventEditorAgeMinLabel => 'Minimum age';
@@ -403,38 +370,26 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorAgeMaxLabel => 'Maximum age (optional)';
 
   @override
-  String get eventEditorGenderLabel => 'Gender';
+  String get eventEditorJustificationLabel => 'Why the restriction';
 
   @override
-  String get eventEditorGenderPlaceholder => 'Any';
-
-  @override
-  String get eventEditorGenderFemale => 'Women';
-
-  @override
-  String get eventEditorGenderMale => 'Men';
-
-  @override
-  String get eventEditorJustificationLabel => 'Reason for the restriction';
-
-  @override
-  String get eventEditorJustificationPlaceholder => 'Choose a reason';
+  String get eventEditorJustificationPlaceholder => 'Choose from the list';
 
   @override
   String get eventEditorJustificationComfort =>
-      'Comfort and trust in the group';
+      'Comfort and trust within the group';
 
   @override
-  String get eventEditorJustificationAge => 'Age-appropriate activity';
+  String get eventEditorJustificationAge => 'An age-appropriate activity';
 
   @override
-  String get eventEditorJustificationVenue => 'Venue or legal requirement';
+  String get eventEditorJustificationVenue => 'A venue or legal requirement';
 
   @override
   String get eventEditorSkillLabel => 'Skill level';
 
   @override
-  String get eventEditorSkillPlaceholder => 'Not specified';
+  String get eventEditorSkillPlaceholder => 'Not set';
 
   @override
   String get eventEditorSkillAny => 'Any level';
@@ -453,25 +408,19 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorEquipmentPlaceholder =>
-      'For example, sneakers and water';
-
-  @override
-  String get eventEditorErrorRequired => 'Fill in this field';
-
-  @override
-  String get eventEditorErrorVisibility => 'Choose Public or Private';
+      'For example, trainers and water';
 
   @override
   String eventEditorErrorLength(int min, int max) {
-    return 'Use $min to $max characters';
+    return 'From $min to $max characters';
   }
 
   @override
-  String get eventEditorErrorStartInPast => 'The start must be in the future';
+  String get eventEditorErrorStartInPast => 'This time has already passed';
 
   @override
   String get eventEditorErrorEndBeforeStart =>
-      'The end must be after the start';
+      'The end must be later than the start';
 
   @override
   String get eventEditorErrorCapacity => 'At least 2 people: you and one more';
@@ -481,15 +430,15 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorErrorAgeRange =>
-      'The maximum must not be below the minimum';
+      'The maximum cannot be below the minimum';
 
   @override
   String get eventEditorErrorJustification =>
-      'Choose a reason for the restriction';
+      'Choose a justification: the event cannot be published without it';
 
   @override
   String get eventEditorErrorRestrictionEmpty =>
-      'Set an age or a gender, or remove the restriction';
+      'Choose who can join or remove the restriction';
 
   @override
   String get eventPlaceTitle => 'Event location';
@@ -604,111 +553,47 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPlaceUseTyped => 'Use this address';
 
   @override
-  String get eventEditorLocationLabel => 'Event location';
-
-  @override
-  String get eventEditorLocationChoose => 'Choose a place or enter an address';
-
-  @override
-  String get eventEditorLocationChange => 'Change';
-
-  @override
   String get eventEditorLocationNoPoint => 'The map point is not set yet';
 
   @override
-  String get eventEditorMeetingPointLabel => 'Meeting point (optional)';
-
-  @override
-  String get eventEditorMeetingPointAdd => 'Add a meeting point';
-
-  @override
-  String get eventEditorMeetingPointRemove => 'Remove';
-
-  @override
-  String get eventEditorMeetingNoteLabel => 'Note for the meeting point';
+  String get eventEditorMeetingPointLabel => 'Meeting point';
 
   @override
   String get eventEditorPhotosLabel => 'Photos';
 
   @override
-  String get eventEditorPhotosHint =>
-      'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.';
+  String get eventEditorPhotosAdd => 'Add photo';
 
   @override
-  String get eventEditorPhotosAdd => 'Add photos';
-
-  @override
-  String get eventEditorPhotosAltLabel => 'Photos description';
+  String get eventEditorPhotosAltLabel => 'Photo description';
 
   @override
   String get eventEditorPhotosAltHelper =>
-      'Optional. One description for all photos: what they show, for people who cannot see them.';
-
-  @override
-  String get eventEditorPhotoCover => 'Cover';
-
-  @override
-  String get eventEditorPhotoMoveLeft => 'Move left';
-
-  @override
-  String get eventEditorPhotoMoveRight => 'Move right';
-
-  @override
-  String eventEditorPhotoPosition(int index, int total) {
-    return 'Photo $index of $total';
-  }
+      'Optional · one description for all photos';
 
   @override
   String get eventEditorPhotoRemove => 'Remove photo';
 
   @override
-  String eventEditorPhotoUploading(String filename) {
-    return 'Uploading $filename';
-  }
+  String get eventEditorPhotoTooLarge => 'The file is over 10 MB';
 
   @override
-  String eventEditorPhotoTooLarge(String filename) {
-    return '$filename is over 10 MB';
-  }
+  String get eventEditorPhotoUnsupported =>
+      'Only JPEG, PNG and HEIC are accepted';
 
   @override
-  String eventEditorPhotoUnsupported(String filename) {
-    return '$filename is not a JPEG, PNG or HEIC photo';
-  }
-
-  @override
-  String eventEditorPhotoUnreadable(String filename) {
-    return '$filename could not be used and was removed';
-  }
-
-  @override
-  String eventEditorPhotoFailed(String filename) {
-    return '$filename did not upload. Try adding it again.';
-  }
-
-  @override
-  String get eventEditorPhotoDismiss => 'Got it';
+  String get eventEditorPhotoUnreadable =>
+      'The photo was not accepted and will not be added';
 
   @override
   String get eventEditorPublish => 'Publish';
-
-  @override
-  String get eventEditorPublishFixFields =>
-      'Fix the highlighted fields. Your draft is kept.';
-
-  @override
-  String get eventEditorPublished => 'Event published';
-
-  @override
-  String get eventEditorUnderReview =>
-      'Sent for review. We will notify you when it is decided.';
 
   @override
   String get eventEditorRestrictedTitle => 'You cannot publish events now';
 
   @override
   String get eventEditorRestrictedDescription =>
-      'Organizing is restricted on your account. Your draft is kept.';
+      'Organizing events is restricted on your account. The draft is saved.';
 
   @override
   String get eventEditorRestrictedAppeal => 'Appeal';
@@ -717,22 +602,19 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorRestrictedClose => 'Close';
 
   @override
-  String get eventEditorProhibitedTitle => 'Publication refused';
+  String get eventEditorProhibitedTitle => 'Rule P19';
 
   @override
   String get eventEditorProhibitedDescription =>
-      'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.';
-
-  @override
-  String get eventEditorProhibitedEdit => 'Edit the text';
+      'Kezin is not for dating or meetups with intimate purposes. Change the description to continue.';
 
   @override
   String get eventEditorPhotoInvalid =>
-      'A photo cannot be used. Remove it and add it again.';
+      'A photo was not accepted. Remove it and add it again.';
 
   @override
   String get eventEditorErrorPointMissing =>
-      'Choose the address from the search so the map point is set';
+      'Choose an address from the search to set the map point';
 
   @override
   String get eventPageUnderReview => 'Under review';
@@ -868,34 +750,42 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
       'Saved. The event is hidden until a moderator reviews the new text.';
 
   @override
-  String get eventEditNoticeTitle => 'Participants will be told';
+  String get eventEditNoticeTitle => 'Save the changes?';
 
   @override
-  String get eventEditNoticeDescription =>
-      'You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.';
+  String eventEditNoticeDescription(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count participants and people on the waitlist will be notified of the changes.',
+      one:
+          '$count participant and people on the waitlist will be notified of the changes.',
+      zero: 'People who joined and people on the waitlist will be notified of the changes.',
+    );
+    return '$_temp0 Confirmations will be reset, and for 24 hours people can leave without consequences.';
+  }
 
   @override
-  String get eventEditNoticeConfirm => 'Save changes';
-
-  @override
-  String get eventEditNoticeKeep => 'Keep editing';
+  String get eventEditNoticeConfirm => 'Save and notify';
 
   @override
   String get eventEditErrorCapacity =>
-      'The number of people cannot be below the number who joined.';
+      'The capacity cannot be less than the number of people who joined.';
 
   @override
   String get eventEditErrorRestriction =>
-      'A restriction cannot be added after people joined. Cancel the event and create it again.';
+      'A restriction cannot be added once people joined. Cancel the event and create it again.';
 
   @override
-  String get eventEditErrorNotEditable => 'This event can no longer be edited.';
+  String get eventEditErrorNotEditable =>
+      'This event can no longer be changed.';
 
   @override
   String get eventEditLoadErrorTitle => 'The event did not load';
 
   @override
-  String get eventEditLoadRetry => 'Try again';
+  String get eventEditLoadRetry => 'Retry';
 
   @override
   String get eventActionsButton => 'Actions';
@@ -1492,4 +1382,620 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventAttendanceNotRecorded => 'Attendance not recorded';
+
+  @override
+  String get eventEditorCancel => 'Cancel';
+
+  @override
+  String get eventEditorDone => 'Done';
+
+  @override
+  String get eventEditorAdd => 'Add';
+
+  @override
+  String get eventEditorChange => 'Change';
+
+  @override
+  String eventEditorEditBlock(String block) {
+    return 'Edit: $block';
+  }
+
+  @override
+  String eventEditorAddBlock(String block) {
+    return 'Add: $block';
+  }
+
+  @override
+  String eventEditorRemaining(int count) {
+    return 'Left to fill in: $count';
+  }
+
+  @override
+  String eventEditorErrorsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count errors on the page',
+      one: '$count error on the page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorsMessage =>
+      'Fix the blocks below. The draft is saved.';
+
+  @override
+  String get eventEditorDraftOfferTitle => 'Continue the draft?';
+
+  @override
+  String eventEditorDraftOfferSummary(String title, String savedAt) {
+    return '“$title” · saved $savedAt. You can continue it or start a new event.';
+  }
+
+  @override
+  String get eventEditorDraftOfferHint =>
+      'You can continue it or start a new event.';
+
+  @override
+  String get eventEditorDraftRestored => 'Draft restored';
+
+  @override
+  String get eventEditorStartOver => 'Start over';
+
+  @override
+  String get eventEditorDeleteDraftTitle => 'Delete the draft?';
+
+  @override
+  String get eventEditorDeleteDraftDescription =>
+      'The draft and its photos will be deleted and cannot be restored. Published events are not affected.';
+
+  @override
+  String get eventEditorDeleteDraftConfirm => 'Delete draft';
+
+  @override
+  String get eventEditorOfflineTitle => 'No network';
+
+  @override
+  String get eventEditorOfflineMessage =>
+      'The draft is kept on this device and will be sent when the internet is back. Publishing is not available yet.';
+
+  @override
+  String get eventEditorPublishFailed =>
+      'Could not publish. The draft is saved';
+
+  @override
+  String get eventEditorSaveFailed => 'Could not save the changes';
+
+  @override
+  String get eventEditorProhibitedOpenRule => 'Open the rule';
+
+  @override
+  String get eventEditorReviewTitle => 'This event will be reviewed';
+
+  @override
+  String get eventEditorReviewMessage =>
+      'Events for two and events with a gender restriction are always reviewed by a moderator before publication, usually within 2 hours.';
+
+  @override
+  String get eventEditorDuplicatedTitle =>
+      'Everything is copied except the dates';
+
+  @override
+  String get eventEditorDuplicatedMessage =>
+      'Participants, the chat and records are not copied. Set a new date and time.';
+
+  @override
+  String get eventEditorPublishedTitle => 'Event published';
+
+  @override
+  String get eventEditorPublishedPrivate =>
+      'A private event is visible by link. Share it with the people you want to invite.';
+
+  @override
+  String get eventEditorPublishedPublic =>
+      'The event is visible in the feed and in search.';
+
+  @override
+  String get eventEditorOpenEvent => 'Open the event';
+
+  @override
+  String get eventEditorShare => 'Share';
+
+  @override
+  String get eventEditorUnderReviewTitle => 'Sent for review';
+
+  @override
+  String get eventEditorUnderReviewMessage =>
+      'A decision usually takes up to 2 hours (09:00–23:00), 24 hours at most. We will notify you when the event appears in the feed.';
+
+  @override
+  String get eventEditorToEvent => 'To the event';
+
+  @override
+  String get eventEditorToHome => 'To the home page';
+
+  @override
+  String eventEditorSavedNotified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved. $count people notified',
+      one: 'Saved. $count person notified',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditLateTitle => 'Less than 2 hours to the start';
+
+  @override
+  String get eventEditLateDescription =>
+      'Participants have already confirmed. If half of them leave after the change, the edit counts as a cancellation of the event.';
+
+  @override
+  String get eventEditLateConfirm => 'Save anyway';
+
+  @override
+  String get eventEditCapacityTitle => 'The capacity cannot be reduced';
+
+  @override
+  String eventEditCapacityMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have joined. Enter $count or more.',
+      one: '$count person has joined. Enter $count or more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventEditorErrorCapacityJoined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have joined: not less than $count',
+      one: '$count person has joined: not less than $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditRestrictionLockedLabel => 'Restriction';
+
+  @override
+  String get eventEditRestrictionLockedValue => 'No restrictions';
+
+  @override
+  String get eventEditRestrictionLockedHelper =>
+      'It cannot be added after people joined. Cancel the event and create a new one.';
+
+  @override
+  String get eventEditorTitlePlaceholder => 'Event title';
+
+  @override
+  String get eventEditorCategoryMissing => 'No category chosen';
+
+  @override
+  String get eventEditorTypeMissing => 'No type chosen';
+
+  @override
+  String eventEditorErrorMin(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'At least $min characters',
+      one: 'At least $min character',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventEditorErrorCategory => 'Choose a category';
+
+  @override
+  String get eventEditorErrorType => 'Choose the type';
+
+  @override
+  String get eventEditorTypeLocked =>
+      'The event type cannot be changed after publication';
+
+  @override
+  String get eventEditorWhenPlaceholder => 'When we meet';
+
+  @override
+  String get eventEditorWherePlaceholder => 'Where we meet';
+
+  @override
+  String get eventEditorPeoplePlaceholder => 'How many people and how to join';
+
+  @override
+  String get eventEditorExtrasPlaceholder => 'Restriction, level, equipment';
+
+  @override
+  String get eventEditorErrorWhen => 'Set the date and time';
+
+  @override
+  String get eventEditorErrorWhere => 'Choose a place or enter an address';
+
+  @override
+  String eventEditorWhenValue(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String eventEditorPeopleValue(int count, String policy) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count people',
+      one: 'Up to $count person',
+    );
+    return '$_temp0 · $policy';
+  }
+
+  @override
+  String get eventEditorPolicyOpenShort => 'open joining';
+
+  @override
+  String get eventEditorPolicyApprovalShort => 'joining by request';
+
+  @override
+  String eventEditorExtrasEquipment(String equipment) {
+    return 'Equipment: $equipment';
+  }
+
+  @override
+  String eventEditorExtrasRestriction(String restriction) {
+    return 'Restriction: $restriction';
+  }
+
+  @override
+  String eventEditorExtrasCost(int amount) {
+    return 'Costs outside Kezin: $amount ₸';
+  }
+
+  @override
+  String get eventEditorAboutPlaceholder =>
+      'Tell what you will do and who the event suits';
+
+  @override
+  String get eventEditorPhotosOptional => 'Optional · up to 5 photos';
+
+  @override
+  String get eventEditorPhotosPrompt => 'Add photos of the event';
+
+  @override
+  String get eventEditorPhotosChoose => 'Choose photos';
+
+  @override
+  String get eventEditorPhotosRequirements =>
+      'Up to 5 photos · JPEG, PNG, HEIC · up to 10 MB';
+
+  @override
+  String get eventEditorSheetHeaderTitle => 'Title and type';
+
+  @override
+  String get eventEditorTypeLabel => 'Event type';
+
+  @override
+  String get eventEditorErrorTypeSheet => 'Choose the event type';
+
+  @override
+  String get eventEditorTypeLockedSheet =>
+      'Cannot be changed after publication';
+
+  @override
+  String get eventEditorCategoryMore => 'More';
+
+  @override
+  String get eventEditorStart => 'Start';
+
+  @override
+  String get eventEditorEnd => 'End';
+
+  @override
+  String get eventEditorDateLabel => 'Date';
+
+  @override
+  String get eventEditorTimeLabel => 'Time';
+
+  @override
+  String get eventEditorDatePlaceholder => 'DD.MM';
+
+  @override
+  String get eventEditorTimePlaceholder => 'HH:MM';
+
+  @override
+  String get eventEditorDateExample => 'For example, 14.12';
+
+  @override
+  String get eventEditorEndAfterStart => 'Filled in after the start';
+
+  @override
+  String get eventEditorSameDay => 'The same day';
+
+  @override
+  String eventEditorToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get eventEditorWhenCaption =>
+      'Almaty time · type the date and time or choose them with the icon';
+
+  @override
+  String get eventEditorSoonTitle => 'The event starts in less than an hour';
+
+  @override
+  String get eventEditorSoonMessage =>
+      'Participants will not get the 24-hour reminder. You can still publish.';
+
+  @override
+  String eventEditorPlaceClosedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'on Monday',
+        'tue': 'on Tuesday',
+        'wed': 'on Wednesday',
+        'thu': 'on Thursday',
+        'fri': 'on Friday',
+        'sat': 'on Saturday',
+        'other': 'on Sunday',
+      },
+    );
+    return '$place is open $hours $_temp0, the event is at $time. You can publish if you have an agreement with the venue.';
+  }
+
+  @override
+  String eventEditorPlaceClosedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'on Monday',
+        'tue': 'on Tuesday',
+        'wed': 'on Wednesday',
+        'thu': 'on Thursday',
+        'fri': 'on Friday',
+        'sat': 'on Saturday',
+        'other': 'on Sunday',
+      },
+    );
+    return '$place is closed $_temp0. You can publish if you have an agreement with the venue.';
+  }
+
+  @override
+  String get eventEditorHoursChangedTitle =>
+      'The hours of the place have changed';
+
+  @override
+  String eventEditorHoursChangedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'on Monday',
+        'tue': 'on Tuesday',
+        'wed': 'on Wednesday',
+        'thu': 'on Thursday',
+        'fri': 'on Friday',
+        'sat': 'on Saturday',
+        'other': 'on Sunday',
+      },
+    );
+    return '$place is now open $hours $_temp0, your event is at $time. The address is kept: change the time or the place.';
+  }
+
+  @override
+  String eventEditorHoursChangedDayMessage(String place, String weekday) {
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        'mon': 'on Monday',
+        'tue': 'on Tuesday',
+        'wed': 'on Wednesday',
+        'thu': 'on Thursday',
+        'fri': 'on Friday',
+        'sat': 'on Saturday',
+        'other': 'on Sunday',
+      },
+    );
+    return '$place is now closed $_temp0. The address is kept: change the time or the place.';
+  }
+
+  @override
+  String get eventEditorDatePickerTitle => 'Choose a date';
+
+  @override
+  String get eventEditorDatePickerConfirm => 'Choose the date';
+
+  @override
+  String get eventEditorJoinOpenUnavailable =>
+      'Not available for events for two';
+
+  @override
+  String get eventEditorJoinAdjustedTitle => 'Joining by request only';
+
+  @override
+  String get eventEditorLanguagesHelper =>
+      'We filled in the app language. You can change it';
+
+  @override
+  String get eventEditorErrorLanguages => 'Choose at least one language';
+
+  @override
+  String get eventEditorWhereHint => 'Popular places of Almaty or any address';
+
+  @override
+  String get eventEditorWherePopular => 'Choose from popular places';
+
+  @override
+  String get eventEditorWhereAddress => 'Enter an address';
+
+  @override
+  String get eventEditorWhereChange => 'Change the place';
+
+  @override
+  String get eventEditorMeetingPointPlaceholder =>
+      'For example, the car park at Medeu';
+
+  @override
+  String get eventEditorMeetingPointHelper =>
+      'Optional. Where we gather before the start';
+
+  @override
+  String get eventEditorPhotosAltPlaceholder =>
+      'For example: a group by a stream on the trail';
+
+  @override
+  String eventEditorPhotoName(int index) {
+    return 'Photo $index';
+  }
+
+  @override
+  String eventEditorPhotoSize(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String get eventEditorPhotoUploadingStatus => 'Uploading…';
+
+  @override
+  String get eventEditorPhotoFailedStatus => 'Could not upload: try again';
+
+  @override
+  String get eventEditorPhotoFailedMessage => 'Could not upload the attachment';
+
+  @override
+  String get eventEditorPhotoMenuTitle => 'Event photos';
+
+  @override
+  String get eventEditorPhotoTake => 'Take a photo';
+
+  @override
+  String get eventEditorPhotoGallery => 'Choose from the gallery';
+
+  @override
+  String get eventEditorPhotoDelete => 'Delete photo';
+
+  @override
+  String get eventEditorCameraAccessTitle => 'Allow Kezin to use the camera?';
+
+  @override
+  String get eventEditorCameraAccessMessage =>
+      'The camera is needed to take a photo of the place of the event.';
+
+  @override
+  String get eventEditorPhotosAccessTitle => 'Allow Kezin to access photos?';
+
+  @override
+  String get eventEditorPhotosAccessMessage =>
+      'Photos are needed to add them to the event. Kezin sees only the photos you choose.';
+
+  @override
+  String get eventEditorAllow => 'Allow';
+
+  @override
+  String get eventEditorNotNow => 'Not now';
+
+  @override
+  String get eventEditorCameraDenied => 'No access to the camera';
+
+  @override
+  String get eventEditorPhotosDenied => 'No access to photos';
+
+  @override
+  String get eventEditorAccessDeniedMessage =>
+      'Allow access in the device settings. The draft is saved.';
+
+  @override
+  String get eventEditorOpenSettings => 'Open settings';
+
+  @override
+  String get eventEditorRestrictionWho => 'Who can join';
+
+  @override
+  String get eventEditorRestrictionWomen => 'Women only';
+
+  @override
+  String get eventEditorRestrictionMen => 'Men only';
+
+  @override
+  String get eventEditorRestrictionAge => 'By age';
+
+  @override
+  String eventEditorRestrictionAgeRange(int min, int max) {
+    return 'From $min to $max years old';
+  }
+
+  @override
+  String eventEditorRestrictionAgeFrom(int min) {
+    return 'From $min years old';
+  }
+
+  @override
+  String get eventEditorEquipmentHelper => 'What to bring';
+
+  @override
+  String get eventEditorCostCheckbox => 'Costs outside Kezin';
+
+  @override
+  String get eventEditorCostDescription =>
+      'For example, tickets or rent. Kezin charges nothing';
+
+  @override
+  String get eventEditorCostAmountLabel => 'Amount, ₸';
+
+  @override
+  String get eventEditorCostAmountHelper => 'Per person';
+
+  @override
+  String get eventEditorErrorCostAmount => 'Enter the amount';
+
+  @override
+  String get eventEditorCostCoversLabel => 'What it covers';
+
+  @override
+  String get eventEditorCostCoversPlaceholder =>
+      'For example: park entry and transfer';
+
+  @override
+  String get eventEditorErrorCostCovers => 'Say what the amount includes';
+
+  @override
+  String get eventEditorCostHowPaidLabel => 'How it is paid';
+
+  @override
+  String get eventEditorCostHowPaidOnSite => 'To the organizer on site';
+
+  @override
+  String get eventEditorCostHowPaidTransfer => 'By transfer to the organizer';
+
+  @override
+  String get eventEditorCostHowPaidVenue => 'On site, everyone for themselves';
+
+  @override
+  String get eventEditorCostNotice =>
+      'The costs are shown on the event card. Payment happens outside Kezin.';
+
+  @override
+  String get eventEditorRuleText =>
+      'Rule P19 of the Community Rules: events with a sexual purpose and dating events are prohibited. The title and description of an event must not invite to them.';
+
+  @override
+  String get eventEditorRuleClose => 'Got it';
+
+  @override
+  String get eventEditorCategoriesTitle => 'Category';
 }

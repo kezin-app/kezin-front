@@ -6,7 +6,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_edit_snapshot.dart';
 
-/// The organizer view of an event as the form's [EventDraft] (BRQ-04 S2).
+/// The organizer view of an event as the editor's [EventDraft] (BRQ-04 S2).
 /// An unknown option value reads as unset.
 extension EventEditViewMapper on api.EventEditView {
   EventEditSnapshot toSnapshot() {
@@ -14,6 +14,7 @@ extension EventEditViewMapper on api.EventEditView {
     final address = location?.address;
     final meeting = meetingPoint;
     final restriction = this.restriction;
+    final cost = attributes?.costOutside;
     return EventEditSnapshot(
       cityId: location?.city?.id,
       joinedCount: joinedCount ?? 0,
@@ -60,6 +61,13 @@ extension EventEditViewMapper on api.EventEditView {
               ),
         skillLevel: DraftSkillLevel.fromWire(attributes?.skillLevel),
         equipment: attributes?.equipment ?? '',
+        costOutside: cost == null
+            ? null
+            : DraftCostOutside(
+                amountKzt: cost.amountKzt,
+                covers: cost.covers,
+                howPaid: cost.howPaid ?? '',
+              ),
         photos: [
           for (final photo in photos ?? const <api.Photo>[])
             if (photo.mediaId != null)
@@ -73,23 +81,21 @@ extension EventEditViewMapper on api.EventEditView {
   }
 }
 
-/// The `events_update_event` request of an edited Draft. A removed Meeting
-/// Point, restriction or attribute set is sent as an explicit null.
+/// The `events_update_event` request of an edited Draft. The text (a changed
+/// title or description is screened again, BRQ-04 S2.3), the Meeting Point,
+/// the restriction and the attributes travel as extra keys of the generated
+/// request: the last three must be an explicit null when they were removed,
+/// which a generated field cannot say. The Meeting Point is a text in the
+/// editor: it goes as the address text, at its own point when it has one and
+/// at the point of the Event Location otherwise.
 extension EventUpdateRequestMapper on EventDraft {
   api.EventUpdateRequest toUpdateRequest({required String? cityId}) {
     final place = location;
     final meeting = meetingPoint;
     final restriction = this.restriction;
-    // The edit contract takes the text as well (BRQ-04 S2.3: a changed title
-    // or description is re-screened); the generated slice does not list it
-    // and keeps unknown keys, so it travels with the explicit nulls.
-    final cleared = <String, Object?>{
-      'title': title.trim(),
-      'description': description.trim(),
-      if (meeting == null) 'meeting_point': null,
-      if (restriction == null) 'restriction': null,
-      if (skillLevel == null && equipment.trim().isEmpty) 'attributes': null,
-    };
+    final cost = costOutside;
+    final noAttributes =
+        skillLevel == null && equipment.trim().isEmpty && cost == null;
     return api.EventUpdateRequest(
       categoryId: categoryId,
       languages: [for (final language in languages) language.wire],
@@ -110,39 +116,52 @@ extension EventUpdateRequestMapper on EventDraft {
                       ),
                     ),
             ),
-      meetingPoint: meeting == null
-          ? null
-          : api.MeetingPointInput(
-              address: api.Address(
-                text: meeting.address,
-                point: api.GeoPoint(
-                  lat: meeting.latitude ?? 0,
-                  lng: meeting.longitude ?? 0,
-                ),
-              ),
-              note: meeting.note.trim().isEmpty ? null : meeting.note.trim(),
-            ),
       capacity: capacity,
       joinPolicy: joinPolicy.wire,
-      restriction: restriction == null
-          ? null
-          : api.RestrictionInput(
-              ageMin: restriction.ageMin,
-              ageMax: restriction.ageMax,
-              gender: restriction.gender?.wire,
-              justification: restriction.justification?.wire ?? '',
-            ),
-      attributes: skillLevel == null && equipment.trim().isEmpty
-          ? null
-          : api.AttributesInput(
-              skillLevel: skillLevel?.wire,
-              equipment: equipment.trim().isEmpty ? null : equipment.trim(),
-            ),
       photos: [
         for (final photo in photos)
           api.PhotoInput(mediaId: photo.mediaId, altText: photoAltText),
       ],
-      additionalProperties: cleared,
+      additionalProperties: {
+        'title': title.trim(),
+        'description': description.trim(),
+        'meeting_point': meeting == null
+            ? null
+            : {
+                'address': {
+                  'text': meeting.address.trim(),
+                  'point': {
+                    'lat': meeting.latitude ?? place?.latitude ?? 0,
+                    'lng': meeting.longitude ?? place?.longitude ?? 0,
+                  },
+                },
+                'note': meeting.note.trim().isEmpty
+                    ? null
+                    : meeting.note.trim(),
+              },
+        'restriction': restriction == null
+            ? null
+            : {
+                'age_min': restriction.ageMin,
+                'age_max': restriction.ageMax,
+                'gender': restriction.gender?.wire,
+                'justification': restriction.justification?.wire ?? '',
+              },
+        'attributes': noAttributes
+            ? null
+            : {
+                'skill_level': ?skillLevel?.wire,
+                if (equipment.trim().isNotEmpty) 'equipment': equipment.trim(),
+                if (cost != null)
+                  'cost_outside': {
+                    'amount_kzt': cost.amountKzt ?? 0,
+                    'covers': cost.covers.trim(),
+                    'how_paid': cost.howPaid.trim().isEmpty
+                        ? null
+                        : cost.howPaid.trim(),
+                  },
+              },
+      },
     );
   }
 }

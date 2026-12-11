@@ -1,11 +1,12 @@
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_header.dart';
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_organizer.dart';
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_where.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
+import 'package:client_events/src/features/event_page/presentation/helpers/event_page_header_labels.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_facts.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_header.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_organizer.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_photos.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_where.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_reportable_photos.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +48,11 @@ class EventPageContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing24,
         children: [
-          EventPageHeader(event: event),
+          EventPageHeader(
+            title: event.title,
+            labels: eventHeaderLabels(context, event),
+            notes: eventHeaderNotes(context, event),
+          ),
           EventPageFacts(event: event),
           if (organizer != null) EventPageOrganizer(organizer: organizer),
           if (description != null && description.isNotEmpty)
@@ -68,9 +73,11 @@ class EventPageContent extends StatelessWidget {
                 ),
               ],
             ),
-          EventPagePhotos(photos: event.photos, title: event.title),
+          EventPageReportablePhotos(photos: event.photos, title: event.title),
           EventPageWhere(
-            event: event,
+            location: event.location,
+            meetingPoint: event.meetingPoint,
+            place: event.place,
             mapLayerBuilder: mapLayerBuilder,
             onRoute: onRoute,
             onAttributionTap: onAttributionTap,

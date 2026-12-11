@@ -159,7 +159,7 @@ void main() {
     );
   });
 
-  group('PlaceHoursBloc (BRQ-04 A19)', () {
+  group('PlaceHoursBloc (BRQ-04 A19, A20)', () {
     late _MockGet get;
 
     setUp(() => get = _MockGet());
@@ -205,13 +205,22 @@ void main() {
       expect(bloc.state.closedPlace, isNull);
     });
 
-    test('without a place or a time nothing is asked', () async {
-      final bloc = build()
-        ..add(const PlaceHoursEvent.checked())
-        ..add(PlaceHoursEvent.checked(placeId: 'n-1', startAt: start));
+    test('without a place nothing is asked', () async {
+      final bloc = build()..add(const PlaceHoursEvent.checked());
       await wait(Duration.zero);
 
       verifyNever(() => get(any()));
+      expect(bloc.state.place, isNull);
+    });
+
+    test('a place without a time is read for its card', () async {
+      when(
+        () => get(any()),
+      ).thenAnswer((_) async => Right(PlaceDetails(summary: nature())));
+      final bloc = build()..add(const PlaceHoursEvent.checked(placeId: 'n-1'));
+      await wait(Duration.zero);
+
+      expect(bloc.state.place, nature());
       expect(bloc.state.closedPlace, isNull);
     });
 

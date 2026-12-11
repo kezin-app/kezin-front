@@ -36,7 +36,9 @@ class PublishEventParams extends Equatable {
 /// the checks before a first publication (phone, risk acknowledgment and
 /// Organizer Terms, Story 104.1), then `events_create_event`. The Draft is
 /// removed from the device only once the server accepted it; every failure
-/// keeps it (A2, A24). "create" and "publish" are counted anonymously.
+/// keeps it (A2, A21, A24), and a retry carries the same idempotency key,
+/// so it never creates a second event. "create" and "publish" are counted
+/// anonymously.
 @lazySingleton
 class PublishEventUseCase extends UseCase<PublishResult, PublishEventParams> {
   PublishEventUseCase(

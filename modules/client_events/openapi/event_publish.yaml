@@ -124,6 +124,27 @@ components:
           type:
           - string
           - 'null'
+        cost_outside:
+          oneOf:
+          - $ref: '#/components/schemas/EventCostOutsideInput'
+          - type: 'null'
+    EventCostOutsideInput:
+      type: object
+      additionalProperties: true
+      description: Cost outside Kezin (BRQ-04 A4); Kezin handles no payments.
+      required:
+      - amount_kzt
+      - covers
+      - how_paid
+      properties:
+        amount_kzt:
+          type: integer
+        covers:
+          type: string
+        how_paid:
+          type:
+          - string
+          - 'null'
     EventPhotoInput:
       type: object
       additionalProperties: true

@@ -166,6 +166,27 @@ components:
           type:
           - string
           - 'null'
+        cost_outside:
+          oneOf:
+          - $ref: '#/components/schemas/CostOutside'
+          - type: 'null'
+    CostOutside:
+      type: object
+      additionalProperties: true
+      description: Cost outside Kezin (BRQ-04 A4); Kezin handles no payments.
+      required:
+      - amount_kzt
+      - covers
+      - how_paid
+      properties:
+        amount_kzt:
+          type: integer
+        covers:
+          type: string
+        how_paid:
+          type:
+          - string
+          - 'null'
     Photo:
       type: object
       additionalProperties: true
@@ -294,6 +315,10 @@ components:
           type:
           - string
           - 'null'
+        cost_outside:
+          oneOf:
+          - $ref: '#/components/schemas/CostOutside'
+          - type: 'null'
     PhotoInput:
       type: object
       additionalProperties: true
@@ -323,22 +348,10 @@ components:
           type: string
         location:
           $ref: '#/components/schemas/EventLocationInput'
-        meeting_point:
-          oneOf:
-          - $ref: '#/components/schemas/MeetingPointInput'
-          - type: 'null'
         capacity:
           type: integer
         join_policy:
           type: string
-        restriction:
-          oneOf:
-          - $ref: '#/components/schemas/RestrictionInput'
-          - type: 'null'
-        attributes:
-          oneOf:
-          - $ref: '#/components/schemas/AttributesInput'
-          - type: 'null'
         photos:
           type: array
           items:

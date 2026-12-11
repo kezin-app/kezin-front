@@ -13,18 +13,20 @@ class UpdateEventParams extends Equatable {
     required this.eventId,
     required this.draft,
     required this.cityId,
+    this.joinedCount = 0,
     this.now,
   });
 
   final String eventId;
   final EventDraft draft;
   final String? cityId;
+  final int joinedCount;
 
   /// The instant "in the future" is measured against; the clock by default.
   final DateTime? now;
 
   @override
-  List<Object?> get props => [eventId, draft, cityId, now];
+  List<Object?> get props => [eventId, draft, cityId, joinedCount, now];
 }
 
 /// Saves an edited event (BRQ-04 S2): the same rules as on creation first
@@ -40,6 +42,7 @@ class UpdateEventUseCase extends UseCase<EventUpdateResult, UpdateEventParams> {
     final issues = EventDraftRules.validate(
       params.draft,
       now: params.now ?? DateTime.now().toUtc(),
+      joinedCount: params.joinedCount,
     );
     if (issues.isNotEmpty) {
       return Left(

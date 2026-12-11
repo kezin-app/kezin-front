@@ -1,9 +1,8 @@
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
-import 'package:client_events/src/features/event_editor/domain/repositories/event_photo_picker.dart';
 import 'package:client_events/src/features/event_editor/domain/repositories/event_photo_repository.dart';
-import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -12,13 +11,11 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockRepository extends Mock implements EventPhotoRepository {}
 
-class _MockPicker extends Mock implements EventPhotoPicker {}
-
 AppPickedFile _file({String? type = 'image/jpeg', int size = 3}) =>
     AppPickedFile(
       bytes: List.filled(size, 1),
-      filename: 'a',
-      sourcePath: '/a',
+      filename: 'summit.jpg',
+      sourcePath: '/summit.jpg',
       contentType: type,
     );
 
@@ -77,21 +74,65 @@ void main() {
     );
   });
 
-  test('the picker is not opened without free places', () async {
-    final picker = _MockPicker();
+  test('the photo keeps the name and size of its file (A17)', () async {
+    final result = await UploadEventPhotoUseCase(repository)(
+      _file(size: 1234),
+    );
 
-    final result = await PickEventPhotosUseCase(picker)(0);
-
-    expect(result, const Right<Failure, List<AppPickedFile>>([]));
-    verifyNever(() => picker.pick(any()));
+    expect(
+      result.getOrElse(() => throw StateError('failed')),
+      const DraftPhoto(
+        mediaId: 'm',
+        url: 'u',
+        filename: 'summit.jpg',
+        sizeBytes: 1234,
+      ),
+    );
   });
 
-  test('the picker is asked for the free places', () async {
-    final picker = _MockPicker();
-    when(() => picker.pick(2)).thenAnswer((_) async => Right([_file()]));
+  test(
+    'a file of exactly 10 MB is accepted, one byte more is not (R7)',
+    () async {
+      final useCase = UploadEventPhotoUseCase(repository);
 
-    final result = await PickEventPhotosUseCase(picker)(2);
+      expect(
+        (await useCase(_file(size: EventDraftRules.photoMaxBytes))).isRight(),
+        isTrue,
+      );
+      expect(
+        _refusal(await useCase(_file(size: EventDraftRules.photoMaxBytes + 1))),
+        PhotoRefusal.tooLarge,
+      );
+    },
+  );
 
-    expect(result.getOrElse(() => []).length, 1);
+  test('the format is checked before the size (R7)', () async {
+    final result = await UploadEventPhotoUseCase(repository)(
+      _file(type: 'image/gif', size: EventDraftRules.photoMaxBytes + 1),
+    );
+
+    expect(_refusal(result), PhotoRefusal.unsupportedFormat);
+  });
+
+  test('the file is handed to the repository as picked', () async {
+    final file = _file();
+
+    await UploadEventPhotoUseCase(repository)(file);
+
+    verify(() => repository.upload(file)).called(1);
+  });
+
+  test('a refusal of the server passes through', () async {
+    const refused = EventPhotoRefusedFailure(
+      reason: PhotoRefusal.unreadable,
+      source: 'repository',
+    );
+    when(
+      () => repository.upload(any()),
+    ).thenAnswer((_) async => const Left(refused));
+
+    final result = await UploadEventPhotoUseCase(repository)(_file());
+
+    expect(result, const Left<Failure, DraftPhoto>(refused));
   });
 }

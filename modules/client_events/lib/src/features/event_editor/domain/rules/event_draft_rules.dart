@@ -2,8 +2,9 @@ import 'dart:math';
 
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft_review.dart';
 
-/// The fields of the form an issue can belong to.
+/// The fields of the editor an issue can belong to.
 enum EventDraftField {
   visibility,
   title,
@@ -21,6 +22,9 @@ enum EventDraftField {
   restriction,
   justification,
   equipment,
+  costAmount,
+  costCovers,
+  costHowPaid,
 }
 
 /// What is wrong with a field. [required] means "not filled in yet": it is
@@ -33,6 +37,9 @@ enum EventDraftIssue {
   startInPast,
   endNotAfterStart,
   capacityBelowTwo,
+
+  /// An edit sets the capacity below the people who joined (A9, AC6).
+  capacityBelowJoined,
   ageBelowEighteen,
   ageRangeInverted,
   justificationRequired,
@@ -42,19 +49,50 @@ enum EventDraftIssue {
   pointMissing,
 }
 
-/// The rules of a Draft (BRQ-04 R2–R5, A5, AC2–AC4), pure and testable.
+/// The rules of a Draft (BRQ-04 R2–R5, R17, R20, R21, A3, A5, A8, A9,
+/// AC2–AC4), pure and testable.
 abstract final class EventDraftRules {
   static const titleMin = 5;
   static const titleMax = 80;
   static const descriptionMin = 20;
   static const descriptionMax = 2000;
   static const capacityMin = 2;
+
+  /// The capacity the «Кто может присоединиться» sheet opens with for an
+  /// event that has none yet (the default of Figma `Editor/Sheet/People`).
+  static const capacityStart = 8;
   static const adultAge = 18;
   static const equipmentMax = 300;
   static const meetingNoteMax = 200;
   static const photoMax = 5;
   static const photoMaxBytes = 10 * 1024 * 1024;
   static const altTextMax = 120;
+  static const costTextMax = 200;
+
+  /// The start is "soon" within this time: no 24 h reminder (A3).
+  static const soon = Duration(hours: 1);
+
+  /// An edit this close to the start may count as a cancellation (A8).
+  static const lateEdit = Duration(hours: 2);
+
+  /// The event languages of a new event: the app UI language when it is one
+  /// of the event languages (R17, AC23).
+  static Set<DraftLanguage> defaultLanguages(String languageCode) {
+    final language = DraftLanguage.fromWire(languageCode);
+    return language == null || language == DraftLanguage.other
+        ? const {}
+        : {language};
+  }
+
+  /// A new event: nothing chosen but the languages (R17, R21) and, for
+  /// "Create an event here", the place.
+  static EventDraft fresh({
+    required String languageCode,
+    DraftLocation? location,
+  }) => EventDraft(
+    languages: defaultLanguages(languageCode),
+    location: location,
+  );
 
   /// Rule A5: a Public Event for two people uses Approval. The flag
   /// [EventDraft.joinPolicyAdjusted] tells the form to explain the switch
@@ -102,11 +140,70 @@ abstract final class EventDraftRules {
         meetingChanged;
   }
 
+  /// The required values still empty (R20, AC26, AC27): type, title,
+  /// category, description, date and time, place, capacity and languages.
+  /// Photos and the extras never count.
+  static int emptyRequired(EventDraft draft) => [
+    draft.visibility == null,
+    draft.title.trim().isEmpty,
+    draft.categoryId == null,
+    draft.description.trim().isEmpty,
+    draft.startAt == null || draft.endAt == null,
+    draft.location == null,
+    draft.capacity == null,
+    draft.languages.isEmpty,
+  ].where((empty) => empty).length;
+
+  /// A Public Event for two people and an event with a gender restriction
+  /// are always reviewed before publication (S5.4, AC10).
+  static bool needsModeratorReview(EventDraft draft) =>
+      (draft.visibility == DraftVisibility.public &&
+          draft.capacity == capacityMin) ||
+      draft.restriction?.gender != null;
+
+  /// Everything the rules say about [draft] at [now]. [joinedCount] and
+  /// [original] are those of the event being edited (A9); a new event has
+  /// neither.
+  static EventDraftReview review(
+    EventDraft draft, {
+    required DateTime now,
+    int joinedCount = 0,
+    EventDraft? original,
+  }) {
+    final start = draft.startAt;
+    return EventDraftReview(
+      issues: validate(draft, now: now, joinedCount: joinedCount),
+      emptyRequired: emptyRequired(draft),
+      needsModeratorReview: needsModeratorReview(draft),
+      startsWithinHour:
+          start != null && start.isAfter(now) && start.difference(now) < soon,
+      restrictionLocked:
+          original != null && original.restriction == null && joinedCount > 0,
+      joinedCount: joinedCount,
+    );
+  }
+
+  /// Whether an edit [lateEdit] or less before the start of an event people
+  /// joined is being saved (A8). The start is the one participants know.
+  static bool isLateEdit(
+    EventDraft original, {
+    required DateTime now,
+    required int joinedCount,
+  }) {
+    final start = original.startAt;
+    return joinedCount > 0 &&
+        start != null &&
+        start.isAfter(now) &&
+        start.difference(now) < lateEdit;
+  }
+
   /// One issue per invalid field; a valid Draft returns an empty map.
-  /// [now] is the instant "in the future" is measured against (R2).
+  /// [now] is the instant "in the future" is measured against (R2);
+  /// [joinedCount] is the floor of the capacity of an edited event (A9).
   static Map<EventDraftField, EventDraftIssue> validate(
     EventDraft draft, {
     required DateTime now,
+    int joinedCount = 0,
   }) {
     final issues = <EventDraftField, EventDraftIssue>{};
     if (draft.visibility == null) {
@@ -154,8 +251,8 @@ abstract final class EventDraftRules {
     } else if (!location.hasPoint && location.placeId == null) {
       issues[EventDraftField.location] = EventDraftIssue.pointMissing;
     }
-    final meetingNote = draft.meetingPoint?.note.trim().length ?? 0;
-    if (meetingNote > meetingNoteMax) {
+    final meetingText = draft.meetingPoint?.address.trim().length ?? 0;
+    if (meetingText > meetingNoteMax) {
       issues[EventDraftField.meetingPoint] = EventDraftIssue.tooLong;
     }
 
@@ -164,6 +261,8 @@ abstract final class EventDraftRules {
       issues[EventDraftField.capacity] = EventDraftIssue.required;
     } else if (capacity < capacityMin) {
       issues[EventDraftField.capacity] = EventDraftIssue.capacityBelowTwo;
+    } else if (capacity < joinedCount) {
+      issues[EventDraftField.capacity] = EventDraftIssue.capacityBelowJoined;
     }
 
     if (draft.languages.isEmpty) {
@@ -178,6 +277,22 @@ abstract final class EventDraftRules {
 
     if (draft.equipment.trim().length > equipmentMax) {
       issues[EventDraftField.equipment] = EventDraftIssue.tooLong;
+    }
+
+    final cost = draft.costOutside;
+    if (cost != null) {
+      if (cost.amountKzt == null) {
+        issues[EventDraftField.costAmount] = EventDraftIssue.required;
+      }
+      final covers = cost.covers.trim();
+      if (covers.isEmpty) {
+        issues[EventDraftField.costCovers] = EventDraftIssue.required;
+      } else if (covers.length > costTextMax) {
+        issues[EventDraftField.costCovers] = EventDraftIssue.tooLong;
+      }
+      if (cost.howPaid.trim().length > costTextMax) {
+        issues[EventDraftField.costHowPaid] = EventDraftIssue.tooLong;
+      }
     }
 
     final restriction = draft.restriction;

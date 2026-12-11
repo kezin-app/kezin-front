@@ -9,8 +9,9 @@ part 'place_hours_bloc.freezed.dart';
 part 'place_hours_event.dart';
 part 'place_hours_state.dart';
 
-/// Whether the chosen catalog place is closed at the event time (BRQ-04
-/// A19, AC17): a warning, never a block. A failed check shows nothing.
+/// The chosen catalog place as the editor shows it, and whether it is
+/// closed at the event time (BRQ-04 A19, A20, AC17): a warning, never a
+/// block. A failed read shows nothing.
 @injectable
 class PlaceHoursBloc extends Bloc<PlaceHoursEvent, PlaceHoursState> {
   PlaceHoursBloc(this._getPlace) : super(const PlaceHoursState()) {
@@ -23,7 +24,7 @@ class PlaceHoursBloc extends Bloc<PlaceHoursEvent, PlaceHoursState> {
     final placeId = event.placeId;
     final start = event.startAt;
     final end = event.endAt;
-    if (placeId == null || start == null || end == null) {
+    if (placeId == null) {
       emit(const PlaceHoursState());
       return;
     }
@@ -32,11 +33,7 @@ class PlaceHoursBloc extends Bloc<PlaceHoursEvent, PlaceHoursState> {
     );
     result.fold(
       (_) => emit(const PlaceHoursState()),
-      (details) => emit(
-        details.summary.isClosedForEvent
-            ? PlaceHoursState(closedPlace: details.summary)
-            : const PlaceHoursState(),
-      ),
+      (details) => emit(PlaceHoursState(place: details.summary)),
     );
   }
 }

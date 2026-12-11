@@ -353,7 +353,7 @@ class EventPlaceDetailRouteArgs {
 /// [EventPlacePickerScreen]
 class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
   EventPlacePickerRoute({
-    bool addressOnly = false,
+    bool addressFirst = false,
     String? categoryId,
     DateTime? startAt,
     DateTime? endAt,
@@ -362,7 +362,7 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
   }) : super(
          EventPlacePickerRoute.name,
          args: EventPlacePickerRouteArgs(
-           addressOnly: addressOnly,
+           addressFirst: addressFirst,
            categoryId: categoryId,
            startAt: startAt,
            endAt: endAt,
@@ -380,7 +380,7 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
         orElse: () => const EventPlacePickerRouteArgs(),
       );
       return EventPlacePickerScreen(
-        addressOnly: args.addressOnly,
+        addressFirst: args.addressFirst,
         categoryId: args.categoryId,
         startAt: args.startAt,
         endAt: args.endAt,
@@ -392,14 +392,14 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
 
 class EventPlacePickerRouteArgs {
   const EventPlacePickerRouteArgs({
-    this.addressOnly = false,
+    this.addressFirst = false,
     this.categoryId,
     this.startAt,
     this.endAt,
     this.key,
   });
 
-  final bool addressOnly;
+  final bool addressFirst;
 
   final String? categoryId;
 
@@ -411,14 +411,14 @@ class EventPlacePickerRouteArgs {
 
   @override
   String toString() {
-    return 'EventPlacePickerRouteArgs{addressOnly: $addressOnly, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, key: $key}';
+    return 'EventPlacePickerRouteArgs{addressFirst: $addressFirst, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! EventPlacePickerRouteArgs) return false;
-    return addressOnly == other.addressOnly &&
+    return addressFirst == other.addressFirst &&
         categoryId == other.categoryId &&
         startAt == other.startAt &&
         endAt == other.endAt &&
@@ -427,7 +427,7 @@ class EventPlacePickerRouteArgs {
 
   @override
   int get hashCode =>
-      addressOnly.hashCode ^
+      addressFirst.hashCode ^
       categoryId.hashCode ^
       startAt.hashCode ^
       endAt.hashCode ^

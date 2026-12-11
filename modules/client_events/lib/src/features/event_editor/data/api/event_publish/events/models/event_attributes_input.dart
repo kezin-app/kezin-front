@@ -2,6 +2,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'event_cost_outside_input.dart';
+
 part 'event_attributes_input.g.dart';
 
 @JsonSerializable(
@@ -13,6 +15,7 @@ class EventAttributesInput {
   const EventAttributesInput({
     this.skillLevel,
     this.equipment,
+    this.costOutside,
     this.additionalProperties = const {},
   });
 
@@ -25,7 +28,14 @@ class EventAttributesInput {
   @JsonKey(includeIfNull: false)
   final String? equipment;
 
-  static const _knownKeys = <String>{"skill_level", "equipment"};
+  @JsonKey(name: "cost_outside", includeIfNull: false)
+  final EventCostOutsideInput? costOutside;
+
+  static const _knownKeys = <String>{
+    "skill_level",
+    "equipment",
+    "cost_outside",
+  };
 
   @JsonKey(
     readValue: EventAttributesInput._extras,

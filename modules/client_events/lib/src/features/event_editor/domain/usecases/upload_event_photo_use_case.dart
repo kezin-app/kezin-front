@@ -9,7 +9,8 @@ import 'package:injectable/injectable.dart';
 
 /// Checks one picked photo against the limits (JPEG / PNG / HEIC, up to
 /// 10 MB; BRQ-04 R7) and uploads it. A file over the limit or of another
-/// format is refused with its reason before any request (A17).
+/// format is refused with its reason before any request (A17). The photo
+/// keeps the name and size of its file for the photo row.
 @lazySingleton
 class UploadEventPhotoUseCase extends UseCase<DraftPhoto, AppPickedFile> {
   UploadEventPhotoUseCase(this._repository);
@@ -36,6 +37,14 @@ class UploadEventPhotoUseCase extends UseCase<DraftPhoto, AppPickedFile> {
         ),
       );
     }
-    return _repository.upload(file);
+    final uploaded = await _repository.upload(file);
+    return uploaded.map(
+      (photo) => DraftPhoto(
+        mediaId: photo.mediaId,
+        url: photo.url,
+        filename: file.filename,
+        sizeBytes: file.bytes.length,
+      ),
+    );
   }
 }

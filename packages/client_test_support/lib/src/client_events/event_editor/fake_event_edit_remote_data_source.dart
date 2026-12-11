@@ -110,7 +110,7 @@ class FakeEventEditRemoteDataSource implements EventEditRemoteDataSource {
     if (capacity != null && capacity < event.roster.length) {
       refuse(409, 'EVENT_CAPACITY_BELOW_PARTICIPANTS');
     }
-    if (body.restriction != null &&
+    if (json['restriction'] != null &&
         event.restrictionGender == null &&
         event.restrictionAgeMin == null &&
         event.roster.isNotEmpty) {

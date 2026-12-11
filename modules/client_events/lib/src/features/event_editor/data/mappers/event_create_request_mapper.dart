@@ -4,12 +4,15 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 
 /// The `events_create_event` request of a Draft that passed the rules
 /// (BRQ-04 §4.7). A catalog place is sent by its id only; an address needs
-/// its map point.
+/// its map point. The Meeting Point is a text in the editor: it travels as
+/// the address text of the contract's Meeting Point, at its own point when
+/// it has one and at the point of the Event Location otherwise.
 extension EventCreateRequestMapper on EventDraft {
   api.EventCreateRequest toCreateRequest({required String cityId}) {
     final place = location;
     final meeting = meetingPoint;
     final restriction = this.restriction;
+    final cost = costOutside;
     return api.EventCreateRequest(
       clientDraftId: clientDraftId ?? '',
       type: visibility?.wire ?? '',
@@ -29,16 +32,13 @@ extension EventCreateRequestMapper on EventDraft {
       meetingPoint: meeting == null
           ? null
           : api.EventMeetingPointInput(
-              address:
-                  _address(
-                    meeting.address,
-                    meeting.latitude,
-                    meeting.longitude,
-                  ) ??
-                  api.Address(
-                    text: meeting.address,
-                    point: const api.GeoPoint(lat: 0, lng: 0),
-                  ),
+              address: api.Address(
+                text: meeting.address.trim(),
+                point: api.GeoPoint(
+                  lat: meeting.latitude ?? place?.latitude ?? 0,
+                  lng: meeting.longitude ?? place?.longitude ?? 0,
+                ),
+              ),
               note: meeting.note.trim().isEmpty ? null : meeting.note.trim(),
             ),
       capacity: capacity ?? 0,
@@ -51,11 +51,20 @@ extension EventCreateRequestMapper on EventDraft {
               gender: restriction.gender?.wire,
               justification: restriction.justification?.wire ?? '',
             ),
-      attributes: skillLevel == null && equipment.trim().isEmpty
+      attributes: skillLevel == null && equipment.trim().isEmpty && cost == null
           ? null
           : api.EventAttributesInput(
               skillLevel: skillLevel?.wire,
               equipment: equipment.trim().isEmpty ? null : equipment.trim(),
+              costOutside: cost == null
+                  ? null
+                  : api.EventCostOutsideInput(
+                      amountKzt: cost.amountKzt ?? 0,
+                      covers: cost.covers.trim(),
+                      howPaid: cost.howPaid.trim().isEmpty
+                          ? null
+                          : cost.howPaid.trim(),
+                    ),
             ),
       photos: [
         for (final photo in photos)

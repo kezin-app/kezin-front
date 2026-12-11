@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 

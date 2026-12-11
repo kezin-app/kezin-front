@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_map_layer.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/failures/event_not_found_failure.dart';
 import 'package:client_events/src/features/event_page/domain/failures/event_page_rate_limited_failure.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/get_event_page_use_case.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_map_layer.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';

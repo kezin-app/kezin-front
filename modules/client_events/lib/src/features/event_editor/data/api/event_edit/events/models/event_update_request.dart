@@ -2,11 +2,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'attributes_input.dart';
 import 'event_location_input.dart';
-import 'meeting_point_input.dart';
 import 'photo_input.dart';
-import 'restriction_input.dart';
 
 part 'event_update_request.g.dart';
 
@@ -23,11 +20,8 @@ class EventUpdateRequest {
     this.endAt,
     this.cityId,
     this.location,
-    this.meetingPoint,
     this.capacity,
     this.joinPolicy,
-    this.restriction,
-    this.attributes,
     this.photos,
     this.additionalProperties = const {},
   });
@@ -53,9 +47,6 @@ class EventUpdateRequest {
   @JsonKey(disallowNullValue: true, includeIfNull: false)
   final EventLocationInput? location;
 
-  @JsonKey(name: "meeting_point", includeIfNull: false)
-  final MeetingPointInput? meetingPoint;
-
   @JsonKey(
     disallowNullValue: true,
     includeIfNull: false,
@@ -67,12 +58,6 @@ class EventUpdateRequest {
   @JsonKey(name: "join_policy", disallowNullValue: true, includeIfNull: false)
   final String? joinPolicy;
 
-  @JsonKey(includeIfNull: false)
-  final RestrictionInput? restriction;
-
-  @JsonKey(includeIfNull: false)
-  final AttributesInput? attributes;
-
   @JsonKey(disallowNullValue: true, includeIfNull: false)
   final List<PhotoInput>? photos;
 
@@ -83,11 +68,8 @@ class EventUpdateRequest {
     "end_at",
     "city_id",
     "location",
-    "meeting_point",
     "capacity",
     "join_policy",
-    "restriction",
-    "attributes",
     "photos",
   };
 

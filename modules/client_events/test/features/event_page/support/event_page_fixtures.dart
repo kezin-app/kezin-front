@@ -1,9 +1,9 @@
-import 'package:client_events/src/features/event_page/domain/entities/event_catalog_place.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_catalog_place.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_organizer_info.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_place_hours.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_place_hours.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_skill_level.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
 import 'package:client_events/src/features/event_page/domain/entities/my_participation.dart';

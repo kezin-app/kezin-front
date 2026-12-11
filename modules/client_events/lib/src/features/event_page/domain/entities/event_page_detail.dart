@@ -1,10 +1,10 @@
+import 'package:client_events/src/common/event_view/domain/entities/event_catalog_place.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_image.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_author_action.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_catalog_place.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_cost_outside.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_image.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
-import 'package:client_events/src/features/event_page/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_skill_level.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
 import 'package:equatable/equatable.dart';

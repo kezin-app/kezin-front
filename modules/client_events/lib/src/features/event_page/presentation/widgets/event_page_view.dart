@@ -1,9 +1,9 @@
-import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
+import 'package:client_events/src/common/event_view/presentation/widgets/event_page_where.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_content.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_load_state.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_where.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';

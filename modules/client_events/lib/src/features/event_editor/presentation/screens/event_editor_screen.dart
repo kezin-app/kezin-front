@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_events/src/common/config/router/client_events_router.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/common/time/almaty_wall_time.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_save_check.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_capacity_below_participants_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_content_prohibited_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_draft_invalid_failure.dart';
@@ -12,22 +13,25 @@ import 'package:client_events/src/features/event_editor/domain/failures/event_ph
 import 'package:client_events/src/features/event_editor/domain/failures/event_restriction_after_join_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/publish_declined_failure.dart';
-import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
-import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_choice_view.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_bottom_bar.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_published_view.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_view.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The event form (BRQ-04 S1, R16), opened by path for a signed-in user. The
-/// Draft is kept per user on the device, under the id the [CurrentUserReader]
-/// gives. Closing returns to where ⊕ was tapped and keeps the Draft.
+/// The event editor (BRQ-04 S1, S2, S6, R16, R21, R22), opened by path for a
+/// signed-in user: a new event, a published event to edit ([eventId]) or the
+/// copy of an own event ([duplicateOf]). It looks like the event page and
+/// every block opens its own sheet. The Draft of a new event is kept per
+/// user on the device, under the id the [CurrentUserReader] gives. «Отмена»
+/// returns to where the editor was opened and keeps the Draft.
 @RoutePage()
 class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   const EventEditorScreen({
@@ -37,7 +41,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     super.key,
   });
 
-  /// The catalog place of "Create an event here" (Story 105.2).
+  /// The catalog place of "Create an event here".
   final String? placeId;
 
   /// The published event to edit (BRQ-04 S2); null creates a new one.
@@ -67,172 +71,208 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     child: this,
   );
 
-  /// Opens the picker for the Event Location or the Meeting Point and keeps
-  /// the answer in the Draft (BRQ-04 S7, R6). Closing the picker changes
-  /// nothing.
-  Future<void> _pick(BuildContext context, {required bool meetingPoint}) async {
-    final bloc = context.read<EventEditorBloc>();
-    final draft = bloc.state.draft;
-    final picked = await context.router.push<DraftLocation>(
-      EventPlacePickerRoute(
-        addressOnly: meetingPoint,
-        categoryId: draft.categoryId,
-        startAt: draft.startAt,
-        endAt: draft.endAt,
-      ),
-    );
-    if (picked == null) return;
-    final current = bloc.state.draft;
-    bloc.add(
-      EventEditorEvent.changed(
-        meetingPoint
-            ? current.copyWith(
-                meetingPoint: DraftMeetingPoint(
-                  address: picked.address,
-                  latitude: picked.latitude,
-                  longitude: picked.longitude,
-                  note: current.meetingPoint?.note ?? '',
-                ),
-              )
-            : current.copyWith(location: picked),
-      ),
-    );
-  }
+  static String _language(BuildContext context) =>
+      Localizations.localeOf(context).languageCode;
 
-  /// What a publication ended with (BRQ-04 S1.5, S4, S5, A2, A24): the event
-  /// page replaces the form; a failure keeps the Draft and says why.
-  void _onPublishChanged(BuildContext context, EventEditorState state) {
+  /// ⊕ with a Draft on the device (BRQ-04 S1.1, AC22): «Продолжить черновик»
+  /// or «Новая встреча». Closing the offer closes the editor; the Draft
+  /// stays.
+  Future<void> _offerDraft(BuildContext context, EventDraft kept) async {
     final l10n = context.l10n;
-    switch (state.publishStatus) {
-      case SuccessStateStatus():
-        final published = state.published;
-        if (published == null) return;
-        KezinSnackbar.show(
-          context,
-          message: published.underReview
-              ? l10n.eventEditorUnderReview
-              : l10n.eventEditorPublished,
-          tone: KezinSnackbarTone.success,
-        );
-        unawaited(
-          context.router.replacePath(
-            ClientEventsPaths.eventPageOf(published.eventId),
-          ),
-        );
-      case ErrorStateStatus(:final failure):
-        switch (failure) {
-          case PublishDeclinedFailure():
-            break;
-          case EventDraftInvalidFailure():
-            KezinSnackbar.show(
-              context,
-              message: l10n.eventEditorPublishFixFields,
-              tone: KezinSnackbarTone.error,
-            );
-          case OrganizingRestrictedFailure(:final reason, :final appealCaseId):
-            unawaited(_showRestricted(context, reason, appealCaseId));
-          case EventContentProhibitedFailure():
-            unawaited(
-              KezinAlert.show<void>(
-                context,
-                title: l10n.eventEditorProhibitedTitle,
-                description: l10n.eventEditorProhibitedDescription,
-                tone: KezinOverlayTone.error,
-                primaryAction: KezinOverlayAction(
-                  label: l10n.eventEditorProhibitedEdit,
-                ),
-              ),
-            );
-          case EventPhotoInvalidFailure():
-            KezinSnackbar.show(
-              context,
-              message: l10n.eventEditorPhotoInvalid,
-              tone: KezinSnackbarTone.error,
-            );
-          default:
-            KezinSnackbar.show(
-              context,
-              message: failure.messageTextOrDefault(context),
-              tone: KezinSnackbarTone.error,
-            );
-        }
-      default:
-        break;
+    final bloc = context.read<EventEditorBloc>();
+    final title = kept.title.trim();
+    final savedAt = kept.savedAt;
+    final proceed = await KezinAlert.show<bool>(
+      context,
+      title: l10n.eventEditorDraftOfferTitle,
+      description: title.isEmpty || savedAt == null
+          ? l10n.eventEditorDraftOfferHint
+          : l10n.eventEditorDraftOfferSummary(
+              title,
+              DateFormat(
+                'd MMMM, HH:mm',
+                Localizations.localeOf(context).toLanguageTag(),
+              ).format(almatyWallTime(savedAt)),
+            ),
+      primaryAction: KezinOverlayAction(
+        label: l10n.eventEditorContinueDraft,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: l10n.eventEditorNewEvent,
+        value: false,
+      ),
+    );
+    if (!context.mounted) return;
+    switch (proceed) {
+      case true:
+        bloc.add(const EventEditorEvent.continued());
+      case false:
+        bloc.add(EventEditorEvent.restarted(languageCode: _language(context)));
+      case null:
+        unawaited(context.router.maybePop());
     }
   }
 
-  /// What an edit ended with (BRQ-04 S2, A9, A16): the page reloads after a
-  /// save; a refusal keeps the form and says why.
+  /// «Черновик восстановлен» (A18) with «Начать заново», which deletes the
+  /// Draft once the Organizer confirmed (4.6 Draft → Deleted).
+  void _sayDraftRestored(BuildContext context) {
+    final l10n = context.l10n;
+    KezinSnackbar.show(
+      context,
+      message: l10n.eventEditorDraftRestored,
+      tone: KezinSnackbarTone.info,
+      actionLabel: l10n.eventEditorStartOver,
+      onAction: () => unawaited(_confirmStartOver(context)),
+    );
+  }
+
+  Future<void> _confirmStartOver(BuildContext context) async {
+    final l10n = context.l10n;
+    final bloc = context.read<EventEditorBloc>();
+    final languageCode = _language(context);
+    final confirmed = await KezinAlert.show<bool>(
+      context,
+      title: l10n.eventEditorDeleteDraftTitle,
+      description: l10n.eventEditorDeleteDraftDescription,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: l10n.eventEditorDeleteDraftConfirm,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: l10n.eventEditorCancel,
+        value: false,
+      ),
+    );
+    if (confirmed ?? false) {
+      bloc.add(EventEditorEvent.restarted(languageCode: languageCode));
+    }
+  }
+
+  void _publish(BuildContext context) => context.read<EventEditorBloc>().add(
+    EventEditorEvent.publishRequested(languageCode: _language(context)),
+  );
+
+  /// What a publication failed with (BRQ-04 S5, A2, A21, A24): the Draft is
+  /// kept. Errors of the values, rule P19 and no network show on the page;
+  /// anything else offers «Повторить», which never creates a second event.
+  void _onPublishFailed(BuildContext context, Failure failure) {
+    final l10n = context.l10n;
+    switch (failure) {
+      case PublishDeclinedFailure() ||
+          EventDraftInvalidFailure() ||
+          EventContentProhibitedFailure() ||
+          NoConnectionFailure():
+        break;
+      case OrganizingRestrictedFailure(:final reason, :final appealCaseId):
+        unawaited(_showRestricted(context, reason, appealCaseId));
+      case EventPhotoInvalidFailure():
+        KezinSnackbar.show(
+          context,
+          message: l10n.eventEditorPhotoInvalid,
+          tone: KezinSnackbarTone.error,
+        );
+      default:
+        KezinSnackbar.show(
+          context,
+          message: l10n.eventEditorPublishFailed,
+          tone: KezinSnackbarTone.error,
+          actionLabel: l10n.eventEditLoadRetry,
+          onAction: () => _publish(context),
+        );
+    }
+  }
+
+  /// What an edit ended with (BRQ-04 S2, A9, A16): the event page reloads
+  /// after a save; a refusal keeps the editor and says why.
   void _onSaveChanged(BuildContext context, EventEditorState state) {
     final l10n = context.l10n;
     switch (state.saveStatus) {
       case SuccessStateStatus():
+        final saved = state.saved;
+        final joined = state.review.joinedCount;
         KezinSnackbar.show(
           context,
-          message: (state.saved?.hiddenPendingReview ?? false)
+          message: (saved?.hiddenPendingReview ?? false)
               ? l10n.eventEditorSavedHidden
+              : (saved?.participantsNotified ?? false) && joined > 0
+              ? l10n.eventEditorSavedNotified(joined)
               : l10n.eventEditorSaved,
           tone: KezinSnackbarTone.success,
         );
         unawaited(context.router.maybePop(true));
       case ErrorStateStatus(:final failure):
         final message = switch (failure) {
-          EventDraftInvalidFailure() => l10n.eventEditorPublishFixFields,
+          EventDraftInvalidFailure() ||
+          EventContentProhibitedFailure() ||
+          NoConnectionFailure() => null,
           EventCapacityBelowParticipantsFailure() =>
             l10n.eventEditErrorCapacity,
           EventRestrictionAfterJoinFailure() => l10n.eventEditErrorRestriction,
           EventNotEditableFailure() => l10n.eventEditErrorNotEditable,
           EventPhotoInvalidFailure() => l10n.eventEditorPhotoInvalid,
-          _ => null,
+          _ => l10n.eventEditorSaveFailed,
         };
-        if (failure is EventContentProhibitedFailure) {
-          unawaited(
-            KezinAlert.show<void>(
-              context,
-              title: l10n.eventEditorProhibitedTitle,
-              description: l10n.eventEditorProhibitedDescription,
-              tone: KezinOverlayTone.error,
-              primaryAction: KezinOverlayAction(
-                label: l10n.eventEditorProhibitedEdit,
-              ),
-            ),
+        if (message != null) {
+          KezinSnackbar.show(
+            context,
+            message: message,
+            tone: KezinSnackbarTone.error,
           );
-          return;
         }
-        KezinSnackbar.show(
-          context,
-          message: message ?? failure.messageTextOrDefault(context),
-          tone: KezinSnackbarTone.error,
-        );
       default:
         break;
     }
   }
 
-  /// Save: a change of date, time or place is told to the Organizer first
-  /// (BRQ-04 S2.2, R8, AC5).
-  Future<void> _save(BuildContext context, EventEditorState state) async {
-    final bloc = context.read<EventEditorBloc>();
-    final original = state.original;
+  /// What Save must confirm first (BRQ-04 S2): an edit less than two hours
+  /// before the start (A8), then a change of date, time or place (R8, AC5).
+  Future<void> _confirmSave(BuildContext context, EventSaveCheck check) async {
     final l10n = context.l10n;
-    if (original != null &&
-        EventDraftRules.changesScheduleOrPlace(original, state.draft)) {
-      final confirmed = await KezinAlert.show<bool>(
+    final bloc = context.read<EventEditorBloc>();
+    if (check.withinTwoHours) {
+      final proceed = await KezinAlert.show<bool>(
+        context,
+        title: l10n.eventEditLateTitle,
+        description: l10n.eventEditLateDescription,
+        tone: KezinOverlayTone.warning,
+        primaryAction: KezinOverlayAction(
+          label: l10n.eventEditLateConfirm,
+          value: true,
+        ),
+        secondaryAction: KezinOverlayAction(
+          label: l10n.eventEditorCancel,
+          value: false,
+        ),
+      );
+      if (!(proceed ?? false)) {
+        bloc.add(const EventEditorEvent.saveDismissed());
+        return;
+      }
+    }
+    if (check.notifiesParticipants && context.mounted) {
+      final proceed = await KezinAlert.show<bool>(
         context,
         title: l10n.eventEditNoticeTitle,
-        description: l10n.eventEditNoticeDescription,
+        description: l10n.eventEditNoticeDescription(check.joinedCount),
+        tone: KezinOverlayTone.warning,
         primaryAction: KezinOverlayAction(
           label: l10n.eventEditNoticeConfirm,
           value: true,
         ),
         secondaryAction: KezinOverlayAction(
-          label: l10n.eventEditNoticeKeep,
+          label: l10n.eventEditorCancel,
           value: false,
         ),
       );
-      if (!(confirmed ?? false)) return;
+      if (!(proceed ?? false)) {
+        bloc.add(const EventEditorEvent.saveDismissed());
+        return;
+      }
     }
-    bloc.add(const EventEditorEvent.saveRequested());
+    bloc.add(const EventEditorEvent.saveConfirmed());
   }
 
   Future<void> _showRestricted(
@@ -277,106 +317,136 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final editing = eventId != null;
-    return BlocConsumer<EventEditorBloc, EventEditorState>(
-      listenWhen: (previous, current) =>
-          previous.publishStatus != current.publishStatus ||
-          previous.saveStatus != current.saveStatus,
-      listener: (context, state) {
-        if (editing) {
-          _onSaveChanged(context, state);
-        } else {
-          _onPublishChanged(context, state);
-        }
-      },
-      builder: (context, state) {
-        final bloc = context.read<EventEditorBloc>();
-        return Scaffold(
-          bottomNavigationBar: state.phase == EventEditorPhase.editing
-              ? KezinBottomActionBar(
-                  primary: KezinBottomAction(
-                    label: editing
-                        ? l10n.eventEditorSave
-                        : l10n.eventEditorPublish,
-                    loading: editing
-                        ? state.saveStatus.isLoading
-                        : state.publishStatus.isLoading,
-                    onPressed: editing
-                        ? (state.saveStatus.isLoading
-                              ? null
-                              : () => unawaited(_save(context, state)))
-                        : state.publishStatus.isLoading
-                        ? null
-                        : () => bloc.add(
-                            EventEditorEvent.publishRequested(
-                              languageCode: Localizations.localeOf(
-                                context,
-                              ).languageCode,
-                            ),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              previous.phase != current.phase &&
+              current.phase == EventEditorPhase.draftOffer,
+          listener: (context, state) {
+            final kept = state.keptDraft;
+            if (kept != null) unawaited(_offerDraft(context, kept));
+          },
+        ),
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              !previous.draftRestored && current.draftRestored,
+          listener: (context, state) => _sayDraftRestored(context),
+        ),
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              previous.publishStatus != current.publishStatus,
+          listener: (context, state) {
+            final status = state.publishStatus;
+            if (status is ErrorStateStatus) {
+              _onPublishFailed(context, status.failure);
+            }
+          },
+        ),
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              previous.saveStatus != current.saveStatus,
+          listener: _onSaveChanged,
+        ),
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              previous.saveCheck != current.saveCheck &&
+              current.saveCheck != null,
+          listener: (context, state) {
+            final check = state.saveCheck;
+            if (check != null) unawaited(_confirmSave(context, check));
+          },
+        ),
+        // The catalog place and its hours follow the place and the time of
+        // the Draft (A19, A20).
+        BlocListener<EventEditorBloc, EventEditorState>(
+          listenWhen: (previous, current) =>
+              previous.phase != current.phase ||
+              previous.draft.location?.placeId !=
+                  current.draft.location?.placeId ||
+              previous.draft.startAt != current.draft.startAt ||
+              previous.draft.endAt != current.draft.endAt,
+          listener: (context, state) => context.read<PlaceHoursBloc>().add(
+            PlaceHoursEvent.checked(
+              placeId: state.draft.location?.placeId,
+              startAt: state.draft.startAt,
+              endAt: state.draft.endAt,
+            ),
+          ),
+        ),
+      ],
+      child: BlocBuilder<EventEditorBloc, EventEditorState>(
+        buildWhen: (previous, current) =>
+            previous.phase != current.phase ||
+            previous.published != current.published ||
+            previous.retrying != current.retrying ||
+            previous.loadFailure != current.loadFailure ||
+            previous.isEdit != current.isEdit,
+        builder: (context, state) {
+          final bloc = context.read<EventEditorBloc>();
+          final published = state.published;
+          final editing =
+              state.phase == EventEditorPhase.editing && published == null;
+          return Scaffold(
+            appBar: KezinModalAppBar(
+              title: eventId == null
+                  ? l10n.eventEditorTitle
+                  : l10n.eventEditTitle,
+              cancelLabel: l10n.eventEditorCancel,
+              onCancel: () => unawaited(context.router.maybePop()),
+            ),
+            bottomNavigationBar: editing
+                ? EventEditorBottomBar(
+                    onPublish: () => _publish(context),
+                    onSave: () =>
+                        bloc.add(const EventEditorEvent.saveRequested()),
+                  )
+                : null,
+            body: SafeArea(
+              child: published != null
+                  ? EventEditorPublishedView(
+                      published: published,
+                      visibility: state.draft.visibility,
+                      onOpenEvent: () => unawaited(
+                        context.router.replacePath(
+                          ClientEventsPaths.eventPageOf(published.eventId),
+                        ),
+                      ),
+                      onShare: () => unawaited(
+                        context.router.replacePath(
+                          ClientEventsPaths.privateLinkOf(published.eventId),
+                        ),
+                      ),
+                      onHome: () => context.router.popUntilRoot(),
+                    )
+                  : switch (state.phase) {
+                      EventEditorPhase.loading ||
+                      EventEditorPhase.draftOffer => KezinAnswerPage(
+                        status: KezinAnswerPageStatus.loading,
+                        title: l10n.eventEditorLoadingTitle,
+                        description: '',
+                      ),
+                      EventEditorPhase.failed => KezinAnswerPage(
+                        status: KezinAnswerPageStatus.error,
+                        title: l10n.eventEditLoadErrorTitle,
+                        description:
+                            state.loadFailure?.messageTextOrDefault(context) ??
+                            '',
+                        primaryActionLabel: l10n.eventEditLoadRetry,
+                        primaryActionLoading: state.retrying,
+                        onPrimaryAction: () => bloc.add(
+                          EventEditorEvent.started(
+                            languageCode: _language(context),
+                            duplicateOf: duplicateOf,
                           ),
-                  ),
-                )
-              : null,
-          appBar: KezinAppBar(
-            title: editing ? l10n.eventEditTitle : l10n.eventEditorTitle,
-            showBack: false,
-            actions: [
-              KezinIconButton(
-                icon: KezinIcons.close,
-                semanticLabel: l10n.eventEditorClose,
-                onPressed: () => unawaited(context.router.maybePop()),
-              ),
-            ],
-          ),
-          body: SafeArea(
-            child: switch (state.phase) {
-              EventEditorPhase.loading => KezinAnswerPage(
-                status: KezinAnswerPageStatus.loading,
-                title: l10n.eventEditorLoadingTitle,
-                description: '',
-              ),
-              EventEditorPhase.failed => KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
-                title: l10n.eventEditLoadErrorTitle,
-                description:
-                    state.loadFailure?.messageTextOrDefault(context) ?? '',
-                primaryActionLabel: l10n.eventEditLoadRetry,
-                primaryActionLoading: state.retrying,
-                onPrimaryAction: () => bloc.add(
-                  EventEditorEvent.started(
-                    languageCode: Localizations.localeOf(context).languageCode,
-                  ),
-                ),
-              ),
-              EventEditorPhase.choice => EventEditorChoiceView(
-                onContinue: () => bloc.add(const EventEditorEvent.continued()),
-                onNewEvent: () => bloc.add(const EventEditorEvent.restarted()),
-              ),
-              EventEditorPhase.editing => EventEditorForm(
-                draft: state.draft,
-                categories: state.categories,
-                categoriesFailed: state.categoriesFailed,
-                issues: EventEditorIssueTexts.of(
-                  context,
-                  state.draft,
-                  showAll: state.showAllIssues,
-                ),
-                onChanged: (draft) => bloc.add(EventEditorEvent.changed(draft)),
-                onPickLocation: () =>
-                    unawaited(_pick(context, meetingPoint: false)),
-                visibilityLocked: editing,
-                uploads: state.uploads,
-                onAddPhotos: () =>
-                    bloc.add(const EventEditorEvent.photosRequested()),
-                onDismissUpload: (id) =>
-                    bloc.add(EventEditorEvent.uploadDismissed(id)),
-                onPickMeetingPoint: () =>
-                    unawaited(_pick(context, meetingPoint: true)),
-              ),
-            },
-          ),
-        );
-      },
+                        ),
+                      ),
+                      EventEditorPhase.editing => const EventEditorView(),
+                    },
+            ),
+          );
+        },
+      ),
     );
   }
 }

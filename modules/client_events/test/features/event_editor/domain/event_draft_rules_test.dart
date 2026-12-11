@@ -124,11 +124,11 @@ void main() {
       );
     });
 
-    test('a meeting point note over 200 characters is refused', () {
+    test('a meeting point text over 200 characters is refused', () {
       expect(
         check(
           validDraft().copyWith(
-            meetingPoint: DraftMeetingPoint(address: 'Gate', note: 'a' * 201),
+            meetingPoint: DraftMeetingPoint(address: 'a' * 201),
           ),
         ),
         {EventDraftField.meetingPoint: EventDraftIssue.tooLong},

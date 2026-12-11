@@ -446,442 +446,340 @@ abstract class ClientEventsLocalizations {
   /// **'Hours not specified'**
   String get eventPagePlaceHoursUnknown;
 
-  /// Title of the event form app bar.
+  /// Event editor (BRQ-04): New event
   ///
   /// In en, this message translates to:
   /// **'New event'**
   String get eventEditorTitle;
 
-  /// Close button of the event form; the Draft is kept.
+  /// Event editor (BRQ-04): Opening the editor
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get eventEditorClose;
-
-  /// Title of the loading state of the event form.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening the form'**
+  /// **'Opening the editor'**
   String get eventEditorLoadingTitle;
 
-  /// Title when a device Draft exists (BRQ-04 S1.1, AC22).
-  ///
-  /// In en, this message translates to:
-  /// **'You have an unfinished event'**
-  String get eventEditorChoiceTitle;
-
-  /// Description of the Draft choice.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue where you stopped or start a new one.'**
-  String get eventEditorChoiceDescription;
-
-  /// Continue the kept Draft.
+  /// Event editor (BRQ-04): Continue draft
   ///
   /// In en, this message translates to:
   /// **'Continue draft'**
   String get eventEditorContinueDraft;
 
-  /// Start a new event and drop the kept Draft.
+  /// Event editor (BRQ-04): New event
   ///
   /// In en, this message translates to:
   /// **'New event'**
   String get eventEditorNewEvent;
 
-  /// Label of the Public / Private choice.
-  ///
-  /// In en, this message translates to:
-  /// **'Who can see the event'**
-  String get eventEditorVisibilityLabel;
-
-  /// Public event option.
+  /// Event editor (BRQ-04): Public
   ///
   /// In en, this message translates to:
   /// **'Public'**
   String get eventEditorVisibilityPublic;
 
-  /// Private event option.
+  /// Event editor (BRQ-04): Private
   ///
   /// In en, this message translates to:
   /// **'Private'**
   String get eventEditorVisibilityPrivate;
 
-  /// Label of the title field.
+  /// Event editor (BRQ-04): Title
   ///
   /// In en, this message translates to:
   /// **'Title'**
   String get eventEditorTitleLabel;
 
-  /// Label of the description field.
+  /// Event editor (BRQ-04): Description
   ///
   /// In en, this message translates to:
   /// **'Description'**
   String get eventEditorDescriptionLabel;
 
-  /// Label of the category field.
+  /// Event editor (BRQ-04): Category
   ///
   /// In en, this message translates to:
   /// **'Category'**
   String get eventEditorCategoryLabel;
 
-  /// Placeholder of the category field.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a category'**
-  String get eventEditorCategoryPlaceholder;
-
-  /// Shown when the category list is empty.
+  /// Event editor (BRQ-04): No categories yet
   ///
   /// In en, this message translates to:
   /// **'No categories yet'**
   String get eventEditorCategoriesEmpty;
 
-  /// Helper when the category catalog failed.
+  /// Event editor (BRQ-04): The categories did not load. What you entered is saved.
   ///
   /// In en, this message translates to:
-  /// **'Categories did not load. Your input is kept.'**
+  /// **'The categories did not load. What you entered is saved.'**
   String get eventEditorCategoriesFailed;
 
-  /// Label of the start date field.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date'**
-  String get eventEditorStartDate;
-
-  /// Label of the start time field.
+  /// Event editor (BRQ-04): Start time
   ///
   /// In en, this message translates to:
   /// **'Start time'**
   String get eventEditorStartTime;
 
-  /// Label of the end date field.
-  ///
-  /// In en, this message translates to:
-  /// **'End date'**
-  String get eventEditorEndDate;
-
-  /// Label of the end time field.
+  /// Event editor (BRQ-04): End time
   ///
   /// In en, this message translates to:
   /// **'End time'**
   String get eventEditorEndTime;
 
-  /// Time zone note of the time pickers.
+  /// Event editor (BRQ-04): Almaty (UTC+5)
   ///
   /// In en, this message translates to:
-  /// **'Almaty time'**
+  /// **'Almaty (UTC+5)'**
   String get eventEditorTimezone;
 
-  /// Confirm button of the date picker.
+  /// Event editor (BRQ-04): Capacity
   ///
   /// In en, this message translates to:
-  /// **'Confirm'**
-  String get eventEditorPickerConfirm;
-
-  /// Done button of the time and multi-select pickers.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get eventEditorPickerDone;
-
-  /// Label of the capacity field.
-  ///
-  /// In en, this message translates to:
-  /// **'Number of people'**
+  /// **'Capacity'**
   String get eventEditorCapacityLabel;
 
-  /// Helper of the capacity field.
+  /// Event editor (BRQ-04): At least 2: you and at least one participant
   ///
   /// In en, this message translates to:
-  /// **'Including you, at least 2'**
+  /// **'At least 2: you and at least one participant'**
   String get eventEditorCapacityHelper;
 
-  /// Label of the Join Policy choice.
+  /// Event editor (BRQ-04): How participants join
   ///
   /// In en, this message translates to:
-  /// **'How people join'**
+  /// **'How participants join'**
   String get eventEditorJoinPolicyLabel;
 
-  /// Open Join Policy.
+  /// Event editor (BRQ-04): Open
   ///
   /// In en, this message translates to:
   /// **'Open'**
   String get eventEditorJoinOpen;
 
-  /// Approval Join Policy.
+  /// Event editor (BRQ-04): By request
   ///
   /// In en, this message translates to:
-  /// **'By approval'**
+  /// **'By request'**
   String get eventEditorJoinApproval;
 
-  /// What the Open option means.
+  /// Event editor (BRQ-04): People join at once while there are seats
   ///
   /// In en, this message translates to:
-  /// **'People join right away while there are seats.'**
+  /// **'People join at once while there are seats'**
   String get eventEditorJoinOpenDescription;
 
-  /// What the By approval option means.
+  /// Event editor (BRQ-04): You approve every participant
   ///
   /// In en, this message translates to:
-  /// **'You confirm each participant.'**
+  /// **'You approve every participant'**
   String get eventEditorJoinApprovalDescription;
 
-  /// Heading of the date and time fields.
+  /// Event editor (BRQ-04): When
   ///
   /// In en, this message translates to:
   /// **'When'**
   String get eventEditorSectionWhen;
 
-  /// Heading of the place fields.
+  /// Event editor (BRQ-04): Where
   ///
   /// In en, this message translates to:
   /// **'Where'**
   String get eventEditorSectionWhere;
 
-  /// Heading of the capacity, join and restriction fields.
+  /// Event editor (BRQ-04): Who can join
   ///
   /// In en, this message translates to:
   /// **'Who can join'**
   String get eventEditorSectionWho;
 
-  /// Heading of the optional fields.
+  /// Event editor (BRQ-04): Extras
   ///
   /// In en, this message translates to:
-  /// **'Additional'**
+  /// **'Extras'**
   String get eventEditorSectionExtra;
 
-  /// Explains rule A5 (BRQ-04 A5, AC3).
+  /// Event editor (BRQ-04): For public events for two you approve the participant yourself. The event will b…
   ///
   /// In en, this message translates to:
-  /// **'A public event for 2 people needs your approval for each request, so it was switched to By approval.'**
+  /// **'For public events for two you approve the participant yourself. The event will be reviewed before publication.'**
   String get eventEditorJoinAdjusted;
 
-  /// Label of the event languages field.
+  /// Event editor (BRQ-04): Event languages
   ///
   /// In en, this message translates to:
   /// **'Event languages'**
   String get eventEditorLanguagesLabel;
 
-  /// Add chip of the languages field.
+  /// Event editor (BRQ-04): Русский
   ///
   /// In en, this message translates to:
-  /// **'Add language'**
-  String get eventEditorLanguagesAdd;
-
-  /// Placeholder of the languages field.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose languages'**
-  String get eventEditorLanguagesPlaceholder;
-
-  /// Russian language option.
-  ///
-  /// In en, this message translates to:
-  /// **'Russian'**
+  /// **'Русский'**
   String get eventEditorLanguageRu;
 
-  /// Kazakh language option.
+  /// Event editor (BRQ-04): Қазақша
   ///
   /// In en, this message translates to:
-  /// **'Kazakh'**
+  /// **'Қазақша'**
   String get eventEditorLanguageKk;
 
-  /// English language option.
+  /// Event editor (BRQ-04): English
   ///
   /// In en, this message translates to:
   /// **'English'**
   String get eventEditorLanguageEn;
 
-  /// Other language option.
+  /// Event editor (BRQ-04): Other
   ///
   /// In en, this message translates to:
   /// **'Other'**
   String get eventEditorLanguageOther;
 
-  /// Checkbox that reveals the restriction fields.
+  /// Event editor (BRQ-04): Participation restriction
   ///
   /// In en, this message translates to:
-  /// **'Add a restriction'**
+  /// **'Participation restriction'**
   String get eventEditorRestrictionCheckbox;
 
-  /// Description of the restriction checkbox.
+  /// Event editor (BRQ-04): Age from 18 or women / men only, with a justification
   ///
   /// In en, this message translates to:
-  /// **'By age or gender, always with a reason.'**
+  /// **'Age from 18 or women / men only, with a justification'**
   String get eventEditorRestrictionDescription;
 
-  /// Label of the minimum age field.
+  /// Event editor (BRQ-04): Minimum age
   ///
   /// In en, this message translates to:
   /// **'Minimum age'**
   String get eventEditorAgeMinLabel;
 
-  /// Label of the maximum age field.
+  /// Event editor (BRQ-04): Maximum age (optional)
   ///
   /// In en, this message translates to:
   /// **'Maximum age (optional)'**
   String get eventEditorAgeMaxLabel;
 
-  /// Label of the gender field.
+  /// Event editor (BRQ-04): Why the restriction
   ///
   /// In en, this message translates to:
-  /// **'Gender'**
-  String get eventEditorGenderLabel;
-
-  /// Placeholder of the gender field.
-  ///
-  /// In en, this message translates to:
-  /// **'Any'**
-  String get eventEditorGenderPlaceholder;
-
-  /// Female gender option.
-  ///
-  /// In en, this message translates to:
-  /// **'Women'**
-  String get eventEditorGenderFemale;
-
-  /// Male gender option.
-  ///
-  /// In en, this message translates to:
-  /// **'Men'**
-  String get eventEditorGenderMale;
-
-  /// Label of the justification field.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason for the restriction'**
+  /// **'Why the restriction'**
   String get eventEditorJustificationLabel;
 
-  /// Placeholder of the justification field.
+  /// Event editor (BRQ-04): Choose from the list
   ///
   /// In en, this message translates to:
-  /// **'Choose a reason'**
+  /// **'Choose from the list'**
   String get eventEditorJustificationPlaceholder;
 
-  /// Justification: comfort and trust (BRQ-04 R5).
+  /// Event editor (BRQ-04): Comfort and trust within the group
   ///
   /// In en, this message translates to:
-  /// **'Comfort and trust in the group'**
+  /// **'Comfort and trust within the group'**
   String get eventEditorJustificationComfort;
 
-  /// Justification: age-appropriate activity.
+  /// Event editor (BRQ-04): An age-appropriate activity
   ///
   /// In en, this message translates to:
-  /// **'Age-appropriate activity'**
+  /// **'An age-appropriate activity'**
   String get eventEditorJustificationAge;
 
-  /// Justification: venue or legal requirement.
+  /// Event editor (BRQ-04): A venue or legal requirement
   ///
   /// In en, this message translates to:
-  /// **'Venue or legal requirement'**
+  /// **'A venue or legal requirement'**
   String get eventEditorJustificationVenue;
 
-  /// Label of the skill level field.
+  /// Event editor (BRQ-04): Skill level
   ///
   /// In en, this message translates to:
   /// **'Skill level'**
   String get eventEditorSkillLabel;
 
-  /// Placeholder of the skill level field.
+  /// Event editor (BRQ-04): Not set
   ///
   /// In en, this message translates to:
-  /// **'Not specified'**
+  /// **'Not set'**
   String get eventEditorSkillPlaceholder;
 
-  /// Any skill level.
+  /// Event editor (BRQ-04): Any level
   ///
   /// In en, this message translates to:
   /// **'Any level'**
   String get eventEditorSkillAny;
 
-  /// Beginner skill level.
+  /// Event editor (BRQ-04): Beginner
   ///
   /// In en, this message translates to:
   /// **'Beginner'**
   String get eventEditorSkillBeginner;
 
-  /// Intermediate skill level.
+  /// Event editor (BRQ-04): Intermediate
   ///
   /// In en, this message translates to:
   /// **'Intermediate'**
   String get eventEditorSkillIntermediate;
 
-  /// Advanced skill level.
+  /// Event editor (BRQ-04): Advanced
   ///
   /// In en, this message translates to:
   /// **'Advanced'**
   String get eventEditorSkillAdvanced;
 
-  /// Label of the equipment field.
+  /// Event editor (BRQ-04): Equipment
   ///
   /// In en, this message translates to:
   /// **'Equipment'**
   String get eventEditorEquipmentLabel;
 
-  /// Placeholder of the equipment field.
+  /// Event editor (BRQ-04): For example, trainers and water
   ///
   /// In en, this message translates to:
-  /// **'For example, sneakers and water'**
+  /// **'For example, trainers and water'**
   String get eventEditorEquipmentPlaceholder;
 
-  /// Error of an empty required field.
+  /// Event editor (BRQ-04): From…
   ///
   /// In en, this message translates to:
-  /// **'Fill in this field'**
-  String get eventEditorErrorRequired;
-
-  /// Error of the missing visibility.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Public or Private'**
-  String get eventEditorErrorVisibility;
-
-  /// Error of a text that is too short or too long.
-  ///
-  /// In en, this message translates to:
-  /// **'Use {min} to {max} characters'**
+  /// **'From {min} to {max} characters'**
   String eventEditorErrorLength(int min, int max);
 
-  /// Error of a start in the past (BRQ-04 R2).
+  /// Event editor (BRQ-04): This time has already passed
   ///
   /// In en, this message translates to:
-  /// **'The start must be in the future'**
+  /// **'This time has already passed'**
   String get eventEditorErrorStartInPast;
 
-  /// Error on the end time (BRQ-04 AC2).
+  /// Event editor (BRQ-04): The end must be later than the start
   ///
   /// In en, this message translates to:
-  /// **'The end must be after the start'**
+  /// **'The end must be later than the start'**
   String get eventEditorErrorEndBeforeStart;
 
-  /// Error of a capacity below 2 (BRQ-04 R4).
+  /// Event editor (BRQ-04): At least 2 people: you and one more
   ///
   /// In en, this message translates to:
   /// **'At least 2 people: you and one more'**
   String get eventEditorErrorCapacity;
 
-  /// Error of an age below 18 (BRQ-04 R5).
+  /// Event editor (BRQ-04): The minimum is 18
   ///
   /// In en, this message translates to:
   /// **'The minimum is 18'**
   String get eventEditorErrorAgeBelowAdult;
 
-  /// Error of an inverted age range.
+  /// Event editor (BRQ-04): The maximum cannot be below the minimum
   ///
   /// In en, this message translates to:
-  /// **'The maximum must not be below the minimum'**
+  /// **'The maximum cannot be below the minimum'**
   String get eventEditorErrorAgeRange;
 
-  /// Error of a restriction without justification (BRQ-04 AC4).
+  /// Event editor (BRQ-04): Choose a justification: the event cannot be published without it
   ///
   /// In en, this message translates to:
-  /// **'Choose a reason for the restriction'**
+  /// **'Choose a justification: the event cannot be published without it'**
   String get eventEditorErrorJustification;
 
-  /// Error of a restriction without any criterion.
+  /// Event editor (BRQ-04): Choose who can join or remove the restriction
   ///
   /// In en, this message translates to:
-  /// **'Set an age or a gender, or remove the restriction'**
+  /// **'Choose who can join or remove the restriction'**
   String get eventEditorErrorRestrictionEmpty;
 
   /// Title of the place picker (BRQ-04 S7).
@@ -1034,7 +932,7 @@ abstract class ClientEventsLocalizations {
   /// **'Closed'**
   String get eventPlaceDayClosed;
 
-  /// Warning of BRQ-04 A19; saving is still allowed.
+  /// Event editor (BRQ-04): The place is closed at this time
   ///
   /// In en, this message translates to:
   /// **'The place is closed at this time'**
@@ -1076,226 +974,118 @@ abstract class ClientEventsLocalizations {
   /// **'Use this address'**
   String get eventPlaceUseTyped;
 
-  /// Label of the Event Location field.
-  ///
-  /// In en, this message translates to:
-  /// **'Event location'**
-  String get eventEditorLocationLabel;
-
-  /// Action of the empty Event Location.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a place or enter an address'**
-  String get eventEditorLocationChoose;
-
-  /// Changes the Event Location or the Meeting Point.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get eventEditorLocationChange;
-
-  /// Shown for an address typed without a map point.
+  /// Event editor (BRQ-04): The map point is not set yet
   ///
   /// In en, this message translates to:
   /// **'The map point is not set yet'**
   String get eventEditorLocationNoPoint;
 
-  /// Label of the Meeting Point field (BRQ-04 R6).
+  /// Event editor (BRQ-04): Meeting point
   ///
   /// In en, this message translates to:
-  /// **'Meeting point (optional)'**
+  /// **'Meeting point'**
   String get eventEditorMeetingPointLabel;
 
-  /// Action of the empty Meeting Point.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a meeting point'**
-  String get eventEditorMeetingPointAdd;
-
-  /// Removes the Meeting Point.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get eventEditorMeetingPointRemove;
-
-  /// Label of the Meeting Point note.
-  ///
-  /// In en, this message translates to:
-  /// **'Note for the meeting point'**
-  String get eventEditorMeetingNoteLabel;
-
-  /// Heading of the photos section (BRQ-04 R7).
+  /// Event editor (BRQ-04): Photos
   ///
   /// In en, this message translates to:
   /// **'Photos'**
   String get eventEditorPhotosLabel;
 
-  /// Hint of the photos section.
+  /// Event editor (BRQ-04): Add photo
   ///
   /// In en, this message translates to:
-  /// **'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.'**
-  String get eventEditorPhotosHint;
-
-  /// Opens the device picker.
-  ///
-  /// In en, this message translates to:
-  /// **'Add photos'**
+  /// **'Add photo'**
   String get eventEditorPhotosAdd;
 
-  /// Label of the one optional description (alt text) of all photos of the event (BRQ-04 R7; founder decision 2026-12-05).
+  /// Event editor (BRQ-04): Photo description
   ///
   /// In en, this message translates to:
-  /// **'Photos description'**
+  /// **'Photo description'**
   String get eventEditorPhotosAltLabel;
 
-  /// Helper of the photos description field.
+  /// Event editor (BRQ-04): Optional · one description for all photos
   ///
   /// In en, this message translates to:
-  /// **'Optional. One description for all photos: what they show, for people who cannot see them.'**
+  /// **'Optional · one description for all photos'**
   String get eventEditorPhotosAltHelper;
 
-  /// Label of the first photo.
-  ///
-  /// In en, this message translates to:
-  /// **'Cover'**
-  String get eventEditorPhotoCover;
-
-  /// Moves the selected photo one place earlier in the row; the first photo is the cover.
-  ///
-  /// In en, this message translates to:
-  /// **'Move left'**
-  String get eventEditorPhotoMoveLeft;
-
-  /// Moves the selected photo one place later in the row.
-  ///
-  /// In en, this message translates to:
-  /// **'Move right'**
-  String get eventEditorPhotoMoveRight;
-
-  /// Screen-reader name of a photo thumbnail that has no description yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Photo {index} of {total}'**
-  String eventEditorPhotoPosition(int index, int total);
-
-  /// Removes a photo from the event.
+  /// Event editor (BRQ-04): Remove photo
   ///
   /// In en, this message translates to:
   /// **'Remove photo'**
   String get eventEditorPhotoRemove;
 
-  /// A photo that is being uploaded.
+  /// Event editor (BRQ-04): The file is over 10 MB
   ///
   /// In en, this message translates to:
-  /// **'Uploading {filename}'**
-  String eventEditorPhotoUploading(String filename);
+  /// **'The file is over 10 MB'**
+  String get eventEditorPhotoTooLarge;
 
-  /// Reason: file over the limit.
+  /// Event editor (BRQ-04): Only JPEG, PNG and HEIC are accepted
   ///
   /// In en, this message translates to:
-  /// **'{filename} is over 10 MB'**
-  String eventEditorPhotoTooLarge(String filename);
+  /// **'Only JPEG, PNG and HEIC are accepted'**
+  String get eventEditorPhotoUnsupported;
 
-  /// Reason: format not allowed.
+  /// Event editor (BRQ-04): The photo was not accepted and will not be added
   ///
   /// In en, this message translates to:
-  /// **'{filename} is not a JPEG, PNG or HEIC photo'**
-  String eventEditorPhotoUnsupported(String filename);
+  /// **'The photo was not accepted and will not be added'**
+  String get eventEditorPhotoUnreadable;
 
-  /// Reason: the content check rejected the image (BRQ-04 A17).
-  ///
-  /// In en, this message translates to:
-  /// **'{filename} could not be used and was removed'**
-  String eventEditorPhotoUnreadable(String filename);
-
-  /// Reason: the upload failed.
-  ///
-  /// In en, this message translates to:
-  /// **'{filename} did not upload. Try adding it again.'**
-  String eventEditorPhotoFailed(String filename);
-
-  /// Dismisses a refused photo.
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get eventEditorPhotoDismiss;
-
-  /// Publish button of the event form (BRQ-04 S1.4).
+  /// Event editor (BRQ-04): Publish
   ///
   /// In en, this message translates to:
   /// **'Publish'**
   String get eventEditorPublish;
 
-  /// Shown when Publish finds invalid fields (BRQ-04 A2).
-  ///
-  /// In en, this message translates to:
-  /// **'Fix the highlighted fields. Your draft is kept.'**
-  String get eventEditorPublishFixFields;
-
-  /// Snackbar after a Private Event was published (BRQ-04 AC1).
-  ///
-  /// In en, this message translates to:
-  /// **'Event published'**
-  String get eventEditorPublished;
-
-  /// Snackbar after a Public Event went to review (BRQ-04 S4, AC9).
-  ///
-  /// In en, this message translates to:
-  /// **'Sent for review. We will notify you when it is decided.'**
-  String get eventEditorUnderReview;
-
-  /// Title of the organizing restriction dialog (BRQ-04 A24).
+  /// Event editor (BRQ-04): You cannot publish events now
   ///
   /// In en, this message translates to:
   /// **'You cannot publish events now'**
   String get eventEditorRestrictedTitle;
 
-  /// Description of the organizing restriction dialog when the server gives no reason.
+  /// Event editor (BRQ-04): Organizing events is restricted on your account. The draft is saved.
   ///
   /// In en, this message translates to:
-  /// **'Organizing is restricted on your account. Your draft is kept.'**
+  /// **'Organizing events is restricted on your account. The draft is saved.'**
   String get eventEditorRestrictedDescription;
 
-  /// Opens the appeal of the restriction.
+  /// Event editor (BRQ-04): Appeal
   ///
   /// In en, this message translates to:
   /// **'Appeal'**
   String get eventEditorRestrictedAppeal;
 
-  /// Closes the restriction dialog.
+  /// Event editor (BRQ-04): Close
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get eventEditorRestrictedClose;
 
-  /// Title of the stop-word refusal (BRQ-04 S5.2, AC11).
+  /// Event editor (BRQ-04): Rule P19
   ///
   /// In en, this message translates to:
-  /// **'Publication refused'**
+  /// **'Rule P19'**
   String get eventEditorProhibitedTitle;
 
-  /// Description of the stop-word refusal, citing rule P19.
+  /// Event editor (BRQ-04): Kezin is not for dating or meetups with intimate purposes. Change the descriptio…
   ///
   /// In en, this message translates to:
-  /// **'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.'**
+  /// **'Kezin is not for dating or meetups with intimate purposes. Change the description to continue.'**
   String get eventEditorProhibitedDescription;
 
-  /// Closes the stop-word refusal.
+  /// Event editor (BRQ-04): A photo was not accepted. Remove it and add it again.
   ///
   /// In en, this message translates to:
-  /// **'Edit the text'**
-  String get eventEditorProhibitedEdit;
-
-  /// Shown when the server refuses an attached photo.
-  ///
-  /// In en, this message translates to:
-  /// **'A photo cannot be used. Remove it and add it again.'**
+  /// **'A photo was not accepted. Remove it and add it again.'**
   String get eventEditorPhotoInvalid;
 
-  /// Error of an address typed without a map point.
+  /// Event editor (BRQ-04): Choose an address from the search to set the map point
   ///
   /// In en, this message translates to:
-  /// **'Choose the address from the search so the map point is set'**
+  /// **'Choose an address from the search to set the map point'**
   String get eventEditorErrorPointMissing;
 
   /// Label of an event waiting for the moderator (BRQ-04 S4, AC9).
@@ -1508,82 +1298,76 @@ abstract class ClientEventsLocalizations {
   /// **'Cancel request'**
   String get eventActionCancelRequest;
 
-  /// Title of the form when an own event is edited (BRQ-04 S2).
+  /// Event editor (BRQ-04): Edit event
   ///
   /// In en, this message translates to:
   /// **'Edit event'**
   String get eventEditTitle;
 
-  /// Save button when an own event is edited.
+  /// Event editor (BRQ-04): Save
   ///
   /// In en, this message translates to:
   /// **'Save'**
   String get eventEditorSave;
 
-  /// Snackbar after an edit was saved.
+  /// Event editor (BRQ-04): Saved
   ///
   /// In en, this message translates to:
   /// **'Saved'**
   String get eventEditorSaved;
 
-  /// Snackbar when the edited text matched a stop word (BRQ-04 A16).
+  /// Event editor (BRQ-04): Saved. The event is hidden until a moderator reviews the new text.
   ///
   /// In en, this message translates to:
   /// **'Saved. The event is hidden until a moderator reviews the new text.'**
   String get eventEditorSavedHidden;
 
-  /// Title of the notice before a schedule or place change (BRQ-04 S2.2, AC5).
+  /// Event editor (BRQ-04): Save the changes?
   ///
   /// In en, this message translates to:
-  /// **'Participants will be told'**
+  /// **'Save the changes?'**
   String get eventEditNoticeTitle;
 
-  /// Description of the notice before a schedule or place change.
+  /// Event editor (BRQ-04): text with parameters, see the message.
   ///
   /// In en, this message translates to:
-  /// **'You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.'**
-  String get eventEditNoticeDescription;
+  /// **'{count, plural, =0{People who joined and people on the waitlist will be notified of the changes.} one{{count} participant and people on the waitlist will be notified of the changes.} other{{count} participants and people on the waitlist will be notified of the changes.}} Confirmations will be reset, and for 24 hours people can leave without consequences.'**
+  String eventEditNoticeDescription(int count);
 
-  /// Confirms the edit after the notice.
+  /// Event editor (BRQ-04): Save and notify
   ///
   /// In en, this message translates to:
-  /// **'Save changes'**
+  /// **'Save and notify'**
   String get eventEditNoticeConfirm;
 
-  /// Closes the notice without saving.
+  /// Event editor (BRQ-04): The capacity cannot be less than the number of people who joined.
   ///
   /// In en, this message translates to:
-  /// **'Keep editing'**
-  String get eventEditNoticeKeep;
-
-  /// Refusal of BRQ-04 A9, AC6.
-  ///
-  /// In en, this message translates to:
-  /// **'The number of people cannot be below the number who joined.'**
+  /// **'The capacity cannot be less than the number of people who joined.'**
   String get eventEditErrorCapacity;
 
-  /// Refusal of BRQ-04 A9.
+  /// Event editor (BRQ-04): A restriction cannot be added once people joined. Cancel the event and create it…
   ///
   /// In en, this message translates to:
-  /// **'A restriction cannot be added after people joined. Cancel the event and create it again.'**
+  /// **'A restriction cannot be added once people joined. Cancel the event and create it again.'**
   String get eventEditErrorRestriction;
 
-  /// Refusal when the event started or is not editable.
+  /// Event editor (BRQ-04): This event can no longer be changed.
   ///
   /// In en, this message translates to:
-  /// **'This event can no longer be edited.'**
+  /// **'This event can no longer be changed.'**
   String get eventEditErrorNotEditable;
 
-  /// Title when the event to edit could not be read.
+  /// Event editor (BRQ-04): The event did not load
   ///
   /// In en, this message translates to:
   /// **'The event did not load'**
   String get eventEditLoadErrorTitle;
 
-  /// Retry of the failed load.
+  /// Event editor (BRQ-04): Retry
   ///
   /// In en, this message translates to:
-  /// **'Try again'**
+  /// **'Retry'**
   String get eventEditLoadRetry;
 
   /// Button of the author's menu on the event page (BRQ-04 S8).
@@ -2569,6 +2353,904 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Attendance not recorded'**
   String get eventAttendanceNotRecorded;
+
+  /// Event editor (BRQ-04): Cancel
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eventEditorCancel;
+
+  /// Event editor (BRQ-04): Done
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventEditorDone;
+
+  /// Event editor (BRQ-04): Add
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get eventEditorAdd;
+
+  /// Event editor (BRQ-04): Change
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get eventEditorChange;
+
+  /// Event editor (BRQ-04): Edit:…
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {block}'**
+  String eventEditorEditBlock(String block);
+
+  /// Event editor (BRQ-04): Add:…
+  ///
+  /// In en, this message translates to:
+  /// **'Add: {block}'**
+  String eventEditorAddBlock(String block);
+
+  /// Event editor (BRQ-04): Left to fill in:…
+  ///
+  /// In en, this message translates to:
+  /// **'Left to fill in: {count}'**
+  String eventEditorRemaining(int count);
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} error on the page} other{{count} errors on the page}}'**
+  String eventEditorErrorsTitle(int count);
+
+  /// Event editor (BRQ-04): Fix the blocks below. The draft is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the blocks below. The draft is saved.'**
+  String get eventEditorErrorsMessage;
+
+  /// Event editor (BRQ-04): Continue the draft?
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the draft?'**
+  String get eventEditorDraftOfferTitle;
+
+  /// Event editor (BRQ-04): “…
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” · saved {savedAt}. You can continue it or start a new event.'**
+  String eventEditorDraftOfferSummary(String title, String savedAt);
+
+  /// Event editor (BRQ-04): You can continue it or start a new event.
+  ///
+  /// In en, this message translates to:
+  /// **'You can continue it or start a new event.'**
+  String get eventEditorDraftOfferHint;
+
+  /// Event editor (BRQ-04): Draft restored
+  ///
+  /// In en, this message translates to:
+  /// **'Draft restored'**
+  String get eventEditorDraftRestored;
+
+  /// Event editor (BRQ-04): Start over
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get eventEditorStartOver;
+
+  /// Event editor (BRQ-04): Delete the draft?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the draft?'**
+  String get eventEditorDeleteDraftTitle;
+
+  /// Event editor (BRQ-04): The draft and its photos will be deleted and cannot be restored. Published event…
+  ///
+  /// In en, this message translates to:
+  /// **'The draft and its photos will be deleted and cannot be restored. Published events are not affected.'**
+  String get eventEditorDeleteDraftDescription;
+
+  /// Event editor (BRQ-04): Delete draft
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get eventEditorDeleteDraftConfirm;
+
+  /// Event editor (BRQ-04): No network
+  ///
+  /// In en, this message translates to:
+  /// **'No network'**
+  String get eventEditorOfflineTitle;
+
+  /// Event editor (BRQ-04): The draft is kept on this device and will be sent when the internet is back. Pub…
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is kept on this device and will be sent when the internet is back. Publishing is not available yet.'**
+  String get eventEditorOfflineMessage;
+
+  /// Event editor (BRQ-04): Could not publish. The draft is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Could not publish. The draft is saved'**
+  String get eventEditorPublishFailed;
+
+  /// Event editor (BRQ-04): Could not save the changes
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the changes'**
+  String get eventEditorSaveFailed;
+
+  /// Event editor (BRQ-04): Open the rule
+  ///
+  /// In en, this message translates to:
+  /// **'Open the rule'**
+  String get eventEditorProhibitedOpenRule;
+
+  /// Event editor (BRQ-04): This event will be reviewed
+  ///
+  /// In en, this message translates to:
+  /// **'This event will be reviewed'**
+  String get eventEditorReviewTitle;
+
+  /// Event editor (BRQ-04): Events for two and events with a gender restriction are always reviewed by a mod…
+  ///
+  /// In en, this message translates to:
+  /// **'Events for two and events with a gender restriction are always reviewed by a moderator before publication, usually within 2 hours.'**
+  String get eventEditorReviewMessage;
+
+  /// Event editor (BRQ-04): Everything is copied except the dates
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is copied except the dates'**
+  String get eventEditorDuplicatedTitle;
+
+  /// Event editor (BRQ-04): Participants, the chat and records are not copied. Set a new date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants, the chat and records are not copied. Set a new date and time.'**
+  String get eventEditorDuplicatedMessage;
+
+  /// Event editor (BRQ-04): Event published
+  ///
+  /// In en, this message translates to:
+  /// **'Event published'**
+  String get eventEditorPublishedTitle;
+
+  /// Event editor (BRQ-04): A private event is visible by link. Share it with the people you want to invite.
+  ///
+  /// In en, this message translates to:
+  /// **'A private event is visible by link. Share it with the people you want to invite.'**
+  String get eventEditorPublishedPrivate;
+
+  /// Event editor (BRQ-04): The event is visible in the feed and in search.
+  ///
+  /// In en, this message translates to:
+  /// **'The event is visible in the feed and in search.'**
+  String get eventEditorPublishedPublic;
+
+  /// Event editor (BRQ-04): Open the event
+  ///
+  /// In en, this message translates to:
+  /// **'Open the event'**
+  String get eventEditorOpenEvent;
+
+  /// Event editor (BRQ-04): Share
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get eventEditorShare;
+
+  /// Event editor (BRQ-04): Sent for review
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review'**
+  String get eventEditorUnderReviewTitle;
+
+  /// Event editor (BRQ-04): A decision usually takes up to 2 hours (09:00–23:00), 24 hours at most. We will …
+  ///
+  /// In en, this message translates to:
+  /// **'A decision usually takes up to 2 hours (09:00–23:00), 24 hours at most. We will notify you when the event appears in the feed.'**
+  String get eventEditorUnderReviewMessage;
+
+  /// Event editor (BRQ-04): To the event
+  ///
+  /// In en, this message translates to:
+  /// **'To the event'**
+  String get eventEditorToEvent;
+
+  /// Event editor (BRQ-04): To the home page
+  ///
+  /// In en, this message translates to:
+  /// **'To the home page'**
+  String get eventEditorToHome;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Saved. {count} person notified} other{Saved. {count} people notified}}'**
+  String eventEditorSavedNotified(int count);
+
+  /// Event editor (BRQ-04): Less than 2 hours to the start
+  ///
+  /// In en, this message translates to:
+  /// **'Less than 2 hours to the start'**
+  String get eventEditLateTitle;
+
+  /// Event editor (BRQ-04): Participants have already confirmed. If half of them leave after the change, the…
+  ///
+  /// In en, this message translates to:
+  /// **'Participants have already confirmed. If half of them leave after the change, the edit counts as a cancellation of the event.'**
+  String get eventEditLateDescription;
+
+  /// Event editor (BRQ-04): Save anyway
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get eventEditLateConfirm;
+
+  /// Event editor (BRQ-04): The capacity cannot be reduced
+  ///
+  /// In en, this message translates to:
+  /// **'The capacity cannot be reduced'**
+  String get eventEditCapacityTitle;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person has joined. Enter {count} or more.} other{{count} people have joined. Enter {count} or more.}}'**
+  String eventEditCapacityMessage(int count);
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person has joined: not less than {count}} other{{count} people have joined: not less than {count}}}'**
+  String eventEditorErrorCapacityJoined(int count);
+
+  /// Event editor (BRQ-04): Restriction
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction'**
+  String get eventEditRestrictionLockedLabel;
+
+  /// Event editor (BRQ-04): No restrictions
+  ///
+  /// In en, this message translates to:
+  /// **'No restrictions'**
+  String get eventEditRestrictionLockedValue;
+
+  /// Event editor (BRQ-04): It cannot be added after people joined. Cancel the event and create a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be added after people joined. Cancel the event and create a new one.'**
+  String get eventEditRestrictionLockedHelper;
+
+  /// Event editor (BRQ-04): Event title
+  ///
+  /// In en, this message translates to:
+  /// **'Event title'**
+  String get eventEditorTitlePlaceholder;
+
+  /// Event editor (BRQ-04): No category chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No category chosen'**
+  String get eventEditorCategoryMissing;
+
+  /// Event editor (BRQ-04): No type chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No type chosen'**
+  String get eventEditorTypeMissing;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{min, plural, one{At least {min} character} other{At least {min} characters}}'**
+  String eventEditorErrorMin(int min);
+
+  /// Event editor (BRQ-04): Choose a category
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get eventEditorErrorCategory;
+
+  /// Event editor (BRQ-04): Choose the type
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the type'**
+  String get eventEditorErrorType;
+
+  /// Event editor (BRQ-04): The event type cannot be changed after publication
+  ///
+  /// In en, this message translates to:
+  /// **'The event type cannot be changed after publication'**
+  String get eventEditorTypeLocked;
+
+  /// Event editor (BRQ-04): When we meet
+  ///
+  /// In en, this message translates to:
+  /// **'When we meet'**
+  String get eventEditorWhenPlaceholder;
+
+  /// Event editor (BRQ-04): Where we meet
+  ///
+  /// In en, this message translates to:
+  /// **'Where we meet'**
+  String get eventEditorWherePlaceholder;
+
+  /// Event editor (BRQ-04): How many people and how to join
+  ///
+  /// In en, this message translates to:
+  /// **'How many people and how to join'**
+  String get eventEditorPeoplePlaceholder;
+
+  /// Event editor (BRQ-04): Restriction, level, equipment
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction, level, equipment'**
+  String get eventEditorExtrasPlaceholder;
+
+  /// Event editor (BRQ-04): Set the date and time
+  ///
+  /// In en, this message translates to:
+  /// **'Set the date and time'**
+  String get eventEditorErrorWhen;
+
+  /// Event editor (BRQ-04): Choose a place or enter an address
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place or enter an address'**
+  String get eventEditorErrorWhere;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String eventEditorWhenValue(String date, String time);
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Up to {count} person} other{Up to {count} people}} · {policy}'**
+  String eventEditorPeopleValue(int count, String policy);
+
+  /// Event editor (BRQ-04): open joining
+  ///
+  /// In en, this message translates to:
+  /// **'open joining'**
+  String get eventEditorPolicyOpenShort;
+
+  /// Event editor (BRQ-04): joining by request
+  ///
+  /// In en, this message translates to:
+  /// **'joining by request'**
+  String get eventEditorPolicyApprovalShort;
+
+  /// Event editor (BRQ-04): Equipment:…
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment: {equipment}'**
+  String eventEditorExtrasEquipment(String equipment);
+
+  /// Event editor (BRQ-04): Restriction:…
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction: {restriction}'**
+  String eventEditorExtrasRestriction(String restriction);
+
+  /// Event editor (BRQ-04): Costs outside Kezin:…
+  ///
+  /// In en, this message translates to:
+  /// **'Costs outside Kezin: {amount} ₸'**
+  String eventEditorExtrasCost(int amount);
+
+  /// Event editor (BRQ-04): Tell what you will do and who the event suits
+  ///
+  /// In en, this message translates to:
+  /// **'Tell what you will do and who the event suits'**
+  String get eventEditorAboutPlaceholder;
+
+  /// Event editor (BRQ-04): Optional · up to 5 photos
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · up to 5 photos'**
+  String get eventEditorPhotosOptional;
+
+  /// Event editor (BRQ-04): Add photos of the event
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos of the event'**
+  String get eventEditorPhotosPrompt;
+
+  /// Event editor (BRQ-04): Choose photos
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos'**
+  String get eventEditorPhotosChoose;
+
+  /// Event editor (BRQ-04): Up to 5 photos · JPEG, PNG, HEIC · up to 10 MB
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 photos · JPEG, PNG, HEIC · up to 10 MB'**
+  String get eventEditorPhotosRequirements;
+
+  /// Event editor (BRQ-04): Title and type
+  ///
+  /// In en, this message translates to:
+  /// **'Title and type'**
+  String get eventEditorSheetHeaderTitle;
+
+  /// Event editor (BRQ-04): Event type
+  ///
+  /// In en, this message translates to:
+  /// **'Event type'**
+  String get eventEditorTypeLabel;
+
+  /// Event editor (BRQ-04): Choose the event type
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the event type'**
+  String get eventEditorErrorTypeSheet;
+
+  /// Event editor (BRQ-04): Cannot be changed after publication
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be changed after publication'**
+  String get eventEditorTypeLockedSheet;
+
+  /// Event editor (BRQ-04): More
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get eventEditorCategoryMore;
+
+  /// Event editor (BRQ-04): Start
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get eventEditorStart;
+
+  /// Event editor (BRQ-04): End
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get eventEditorEnd;
+
+  /// Event editor (BRQ-04): Date
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventEditorDateLabel;
+
+  /// Event editor (BRQ-04): Time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get eventEditorTimeLabel;
+
+  /// Event editor (BRQ-04): DD.MM
+  ///
+  /// In en, this message translates to:
+  /// **'DD.MM'**
+  String get eventEditorDatePlaceholder;
+
+  /// Event editor (BRQ-04): HH:MM
+  ///
+  /// In en, this message translates to:
+  /// **'HH:MM'**
+  String get eventEditorTimePlaceholder;
+
+  /// Event editor (BRQ-04): For example, 14.12
+  ///
+  /// In en, this message translates to:
+  /// **'For example, 14.12'**
+  String get eventEditorDateExample;
+
+  /// Event editor (BRQ-04): Filled in after the start
+  ///
+  /// In en, this message translates to:
+  /// **'Filled in after the start'**
+  String get eventEditorEndAfterStart;
+
+  /// Event editor (BRQ-04): The same day
+  ///
+  /// In en, this message translates to:
+  /// **'The same day'**
+  String get eventEditorSameDay;
+
+  /// Event editor (BRQ-04): Today,…
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String eventEditorToday(String date);
+
+  /// Event editor (BRQ-04): Almaty time · type the date and time or choose them with the icon
+  ///
+  /// In en, this message translates to:
+  /// **'Almaty time · type the date and time or choose them with the icon'**
+  String get eventEditorWhenCaption;
+
+  /// Event editor (BRQ-04): The event starts in less than an hour
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts in less than an hour'**
+  String get eventEditorSoonTitle;
+
+  /// Event editor (BRQ-04): Participants will not get the 24-hour reminder. You can still publish.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants will not get the 24-hour reminder. You can still publish.'**
+  String get eventEditorSoonMessage;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is open {hours} {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}, the event is at {time}. You can publish if you have an agreement with the venue.'**
+  String eventEditorPlaceClosedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  );
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is closed {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}. You can publish if you have an agreement with the venue.'**
+  String eventEditorPlaceClosedDayMessage(String place, String weekday);
+
+  /// Event editor (BRQ-04): The hours of the place have changed
+  ///
+  /// In en, this message translates to:
+  /// **'The hours of the place have changed'**
+  String get eventEditorHoursChangedTitle;
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is now open {hours} {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}, your event is at {time}. The address is kept: change the time or the place.'**
+  String eventEditorHoursChangedMessage(
+    String place,
+    String weekday,
+    String hours,
+    String time,
+  );
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is now closed {weekday, select, mon{on Monday} tue{on Tuesday} wed{on Wednesday} thu{on Thursday} fri{on Friday} sat{on Saturday} other{on Sunday}}. The address is kept: change the time or the place.'**
+  String eventEditorHoursChangedDayMessage(String place, String weekday);
+
+  /// Event editor (BRQ-04): Choose a date
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get eventEditorDatePickerTitle;
+
+  /// Event editor (BRQ-04): Choose the date
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date'**
+  String get eventEditorDatePickerConfirm;
+
+  /// Event editor (BRQ-04): Not available for events for two
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for events for two'**
+  String get eventEditorJoinOpenUnavailable;
+
+  /// Event editor (BRQ-04): Joining by request only
+  ///
+  /// In en, this message translates to:
+  /// **'Joining by request only'**
+  String get eventEditorJoinAdjustedTitle;
+
+  /// Event editor (BRQ-04): We filled in the app language. You can change it
+  ///
+  /// In en, this message translates to:
+  /// **'We filled in the app language. You can change it'**
+  String get eventEditorLanguagesHelper;
+
+  /// Event editor (BRQ-04): Choose at least one language
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one language'**
+  String get eventEditorErrorLanguages;
+
+  /// Event editor (BRQ-04): Popular places of Almaty or any address
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places of Almaty or any address'**
+  String get eventEditorWhereHint;
+
+  /// Event editor (BRQ-04): Choose from popular places
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from popular places'**
+  String get eventEditorWherePopular;
+
+  /// Event editor (BRQ-04): Enter an address
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address'**
+  String get eventEditorWhereAddress;
+
+  /// Event editor (BRQ-04): Change the place
+  ///
+  /// In en, this message translates to:
+  /// **'Change the place'**
+  String get eventEditorWhereChange;
+
+  /// Event editor (BRQ-04): For example, the car park at Medeu
+  ///
+  /// In en, this message translates to:
+  /// **'For example, the car park at Medeu'**
+  String get eventEditorMeetingPointPlaceholder;
+
+  /// Event editor (BRQ-04): Optional. Where we gather before the start
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Where we gather before the start'**
+  String get eventEditorMeetingPointHelper;
+
+  /// Event editor (BRQ-04): For example: a group by a stream on the trail
+  ///
+  /// In en, this message translates to:
+  /// **'For example: a group by a stream on the trail'**
+  String get eventEditorPhotosAltPlaceholder;
+
+  /// Event editor (BRQ-04): Photo…
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index}'**
+  String eventEditorPhotoName(int index);
+
+  /// Event editor (BRQ-04): text with parameters, see the message.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String eventEditorPhotoSize(String size);
+
+  /// Event editor (BRQ-04): Uploading…
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get eventEditorPhotoUploadingStatus;
+
+  /// Event editor (BRQ-04): Could not upload: try again
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload: try again'**
+  String get eventEditorPhotoFailedStatus;
+
+  /// Event editor (BRQ-04): Could not upload the attachment
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the attachment'**
+  String get eventEditorPhotoFailedMessage;
+
+  /// Event editor (BRQ-04): Event photos
+  ///
+  /// In en, this message translates to:
+  /// **'Event photos'**
+  String get eventEditorPhotoMenuTitle;
+
+  /// Event editor (BRQ-04): Take a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get eventEditorPhotoTake;
+
+  /// Event editor (BRQ-04): Choose from the gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the gallery'**
+  String get eventEditorPhotoGallery;
+
+  /// Event editor (BRQ-04): Delete photo
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get eventEditorPhotoDelete;
+
+  /// Event editor (BRQ-04): Allow Kezin to use the camera?
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Kezin to use the camera?'**
+  String get eventEditorCameraAccessTitle;
+
+  /// Event editor (BRQ-04): The camera is needed to take a photo of the place of the event.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is needed to take a photo of the place of the event.'**
+  String get eventEditorCameraAccessMessage;
+
+  /// Event editor (BRQ-04): Allow Kezin to access photos?
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Kezin to access photos?'**
+  String get eventEditorPhotosAccessTitle;
+
+  /// Event editor (BRQ-04): Photos are needed to add them to the event. Kezin sees only the photos you choos…
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are needed to add them to the event. Kezin sees only the photos you choose.'**
+  String get eventEditorPhotosAccessMessage;
+
+  /// Event editor (BRQ-04): Allow
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get eventEditorAllow;
+
+  /// Event editor (BRQ-04): Not now
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get eventEditorNotNow;
+
+  /// Event editor (BRQ-04): No access to the camera
+  ///
+  /// In en, this message translates to:
+  /// **'No access to the camera'**
+  String get eventEditorCameraDenied;
+
+  /// Event editor (BRQ-04): No access to photos
+  ///
+  /// In en, this message translates to:
+  /// **'No access to photos'**
+  String get eventEditorPhotosDenied;
+
+  /// Event editor (BRQ-04): Allow access in the device settings. The draft is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access in the device settings. The draft is saved.'**
+  String get eventEditorAccessDeniedMessage;
+
+  /// Event editor (BRQ-04): Open settings
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get eventEditorOpenSettings;
+
+  /// Event editor (BRQ-04): Who can join
+  ///
+  /// In en, this message translates to:
+  /// **'Who can join'**
+  String get eventEditorRestrictionWho;
+
+  /// Event editor (BRQ-04): Women only
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get eventEditorRestrictionWomen;
+
+  /// Event editor (BRQ-04): Men only
+  ///
+  /// In en, this message translates to:
+  /// **'Men only'**
+  String get eventEditorRestrictionMen;
+
+  /// Event editor (BRQ-04): By age
+  ///
+  /// In en, this message translates to:
+  /// **'By age'**
+  String get eventEditorRestrictionAge;
+
+  /// Event editor (BRQ-04): From…
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} to {max} years old'**
+  String eventEditorRestrictionAgeRange(int min, int max);
+
+  /// Event editor (BRQ-04): From…
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} years old'**
+  String eventEditorRestrictionAgeFrom(int min);
+
+  /// Event editor (BRQ-04): What to bring
+  ///
+  /// In en, this message translates to:
+  /// **'What to bring'**
+  String get eventEditorEquipmentHelper;
+
+  /// Event editor (BRQ-04): Costs outside Kezin
+  ///
+  /// In en, this message translates to:
+  /// **'Costs outside Kezin'**
+  String get eventEditorCostCheckbox;
+
+  /// Event editor (BRQ-04): For example, tickets or rent. Kezin charges nothing
+  ///
+  /// In en, this message translates to:
+  /// **'For example, tickets or rent. Kezin charges nothing'**
+  String get eventEditorCostDescription;
+
+  /// Event editor (BRQ-04): Amount, ₸
+  ///
+  /// In en, this message translates to:
+  /// **'Amount, ₸'**
+  String get eventEditorCostAmountLabel;
+
+  /// Event editor (BRQ-04): Per person
+  ///
+  /// In en, this message translates to:
+  /// **'Per person'**
+  String get eventEditorCostAmountHelper;
+
+  /// Event editor (BRQ-04): Enter the amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount'**
+  String get eventEditorErrorCostAmount;
+
+  /// Event editor (BRQ-04): What it covers
+  ///
+  /// In en, this message translates to:
+  /// **'What it covers'**
+  String get eventEditorCostCoversLabel;
+
+  /// Event editor (BRQ-04): For example: park entry and transfer
+  ///
+  /// In en, this message translates to:
+  /// **'For example: park entry and transfer'**
+  String get eventEditorCostCoversPlaceholder;
+
+  /// Event editor (BRQ-04): Say what the amount includes
+  ///
+  /// In en, this message translates to:
+  /// **'Say what the amount includes'**
+  String get eventEditorErrorCostCovers;
+
+  /// Event editor (BRQ-04): How it is paid
+  ///
+  /// In en, this message translates to:
+  /// **'How it is paid'**
+  String get eventEditorCostHowPaidLabel;
+
+  /// Event editor (BRQ-04): To the organizer on site
+  ///
+  /// In en, this message translates to:
+  /// **'To the organizer on site'**
+  String get eventEditorCostHowPaidOnSite;
+
+  /// Event editor (BRQ-04): By transfer to the organizer
+  ///
+  /// In en, this message translates to:
+  /// **'By transfer to the organizer'**
+  String get eventEditorCostHowPaidTransfer;
+
+  /// Event editor (BRQ-04): On site, everyone for themselves
+  ///
+  /// In en, this message translates to:
+  /// **'On site, everyone for themselves'**
+  String get eventEditorCostHowPaidVenue;
+
+  /// Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside Kezin.
+  ///
+  /// In en, this message translates to:
+  /// **'The costs are shown on the event card. Payment happens outside Kezin.'**
+  String get eventEditorCostNotice;
+
+  /// Event editor (BRQ-04): Rule P19 of the Community Rules: events with a sexual purpose and dating events …
+  ///
+  /// In en, this message translates to:
+  /// **'Rule P19 of the Community Rules: events with a sexual purpose and dating events are prohibited. The title and description of an event must not invite to them.'**
+  String get eventEditorRuleText;
+
+  /// Event editor (BRQ-04): Got it
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get eventEditorRuleClose;
+
+  /// Event editor (BRQ-04): Category
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get eventEditorCategoriesTitle;
 }
 
 class _ClientEventsLocalizationsDelegate
