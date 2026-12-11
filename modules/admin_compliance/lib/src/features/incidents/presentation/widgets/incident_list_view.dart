@@ -84,7 +84,7 @@ class _IncidentsTable extends StatelessWidget {
     final format = ComplianceFormatter(l10n);
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     final query = state.query;
     final filtered = query.status != null;
     final sorted = query.sortKey == IncidentSortKey.discoveredAt ? 3 : 4;

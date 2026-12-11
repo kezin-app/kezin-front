@@ -85,7 +85,7 @@ class _ActionLogTable extends StatelessWidget {
     final format = ComplianceFormatter(l10n);
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing24,

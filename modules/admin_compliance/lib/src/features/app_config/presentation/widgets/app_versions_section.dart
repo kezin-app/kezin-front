@@ -56,7 +56,8 @@ class AppVersionsSection extends StatelessWidget {
                 const AppVersionsRefreshedEvent(),
               ),
             )
-          else if (state.status.isLoading && versions.items.isEmpty)
+          else if (versions.items.isEmpty &&
+              (state.status.isInitial || state.status.isLoading))
             KezinProgress(semanticLabel: l10n.complianceLoading),
           for (final config in versions.items)
             KezinCaseSection(
