@@ -138,5 +138,27 @@
   "maintenanceBannerTitleMultiDay": "Жоспарлы жұмыстар {start} – {end}",
   "maintenanceBlockingTitle": "Kezin {end} дейін техникалық қызмет көрсетуде",
   "maintenanceBlockingDescription": "Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.",
-  "updateAndMaintenanceRetry": "Қайталау"
+  "updateAndMaintenanceRetry": "Қайталау",
+  "pendingActionTitle": "Жалғастыру: {action}?",
+  "@pendingActionTitle": {
+    "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "joining the event"
+      }
+    }
+  },
+  "pendingActionConfirm": "Жалғастыру",
+  "@pendingActionConfirm": {
+    "description": "Button that runs the offered action after sign-in."
+  },
+  "pendingActionCancel": "Бас тарту",
+  "@pendingActionCancel": {
+    "description": "Button that drops the offered action after sign-in."
+  },
+  "pendingActionFailed": "Әрекетті орындау мүмкін болмады. Қайталап көріңіз.",
+  "@pendingActionFailed": {
+    "description": "Snackbar shown when the confirmed action failed."
+  }
 }

@@ -91,4 +91,7 @@ class ClientChatsLocalizationsEn extends ClientChatsLocalizations {
   String chatMessageBlock(String name) {
     return 'Block $name';
   }
+
+  @override
+  String get pendingActionOpenChat => 'opening the chat';
 }

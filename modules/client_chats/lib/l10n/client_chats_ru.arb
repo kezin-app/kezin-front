@@ -41,5 +41,6 @@
   "chatReadOnlyNotice": "Чат только что закрылся",
   "chatMessageReport": "Пожаловаться",
   "chatMessageBlock": "Заблокировать: {name}",
-  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}}
+  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}},
+  "pendingActionOpenChat": "открытие чата"
 }

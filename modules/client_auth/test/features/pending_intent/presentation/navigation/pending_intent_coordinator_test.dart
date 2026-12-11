@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:client_app/src/common/config/localization/app_localization_config.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
+import 'package:client_auth/src/features/pending_intent/domain/entities/pending_resolution.dart';
+import 'package:client_auth/src/features/pending_intent/domain/usecases/clear_pending_intent_use_case.dart';
+import 'package:client_auth/src/features/pending_intent/domain/usecases/resolve_pending_intent_use_case.dart';
+import 'package:client_auth/src/features/pending_intent/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -12,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
-import '../../../modules/design_system/test/support/package_assets.dart';
+import '../../../../../../design_system/test/support/package_assets.dart';
 
 class _MockResolve extends Mock implements ResolvePendingIntentUseCase {}
 
@@ -36,7 +37,8 @@ void main() {
   late _MockClear clear;
   late PendingActionRegistry handlers;
   late List<String> opened;
-  late PendingTabSelection tabs;
+  late ClientMainTab? requestedTab;
+  late Talker talker;
   late GlobalKey<NavigatorState> navigatorKey;
   late PendingIntentCoordinator coordinator;
 
@@ -55,8 +57,8 @@ void main() {
     clear = _MockClear();
     handlers = PendingActionRegistry();
     opened = [];
-    tabs = PendingTabSelection();
-    addTearDown(tabs.dispose);
+    requestedTab = null;
+    talker = Talker();
     navigatorKey = GlobalKey<NavigatorState>();
     when(() => clear(any())).thenAnswer((_) async => const Right(unit));
     coordinator = PendingIntentCoordinator(
@@ -64,8 +66,10 @@ void main() {
       clearUseCase: clear,
       handlers: handlers,
       openPath: opened.add,
-      tabSelection: tabs,
+      selectTab: (tab) => requestedTab = tab,
+      dropTab: () => requestedTab = null,
       context: () => navigatorKey.currentContext,
+      talker: talker,
     );
   });
 
@@ -77,8 +81,13 @@ void main() {
       navigatorKey: navigatorKey,
       theme: KezinTheme.light(),
       locale: const Locale('en'),
-      localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
-      supportedLocales: AppLocalizationConfig.supportedLocales,
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        DesignSystemLocalizations.delegate,
+        SharedLocalizations.delegate,
+        ClientAuthLocalizations.delegate,
+      ],
+      supportedLocales: ClientAuthLocalizations.supportedLocales,
       home: const Scaffold(body: SizedBox.shrink()),
     ),
   );
@@ -93,7 +102,7 @@ void main() {
 
       await coordinator.resume(_user());
 
-      expect(tabs.requested.value, ClientMainTab.notifications);
+      expect(requestedTab, ClientMainTab.notifications);
     });
 
     test('a profile opens through its path (A26)', () async {
@@ -104,7 +113,7 @@ void main() {
       await coordinator.resume(_user());
 
       expect(opened, [ClientProfilePaths.publicProfileOf('user-9')]);
-      expect(tabs.requested.value, isNull);
+      expect(requestedTab, isNull);
     });
 
     test('a request opens through its path (A18)', () async {
@@ -115,7 +124,7 @@ void main() {
       await coordinator.resume(_user());
 
       expect(opened, [ClientProfilePaths.requestDetailOf('request-5')]);
-      expect(tabs.requested.value, isNull);
+      expect(requestedTab, isNull);
     });
 
     test('an id with reserved characters stays one path segment', () async {
@@ -134,7 +143,7 @@ void main() {
 
       await coordinator.resume(_user());
 
-      expect(tabs.requested.value, isNull);
+      expect(requestedTab, isNull);
     });
 
     test('an unreadable store does nothing', () async {
@@ -144,17 +153,17 @@ void main() {
 
       await coordinator.resume(_user());
 
-      expect(tabs.requested.value, isNull);
+      expect(requestedTab, isNull);
     });
   });
 
   test('a user the use case refuses leaves no stale tab request', () async {
-    tabs.request(ClientMainTab.profile);
+    requestedTab = ClientMainTab.profile;
     resolveTo(const NoPendingResolution());
 
     await coordinator.resume(_user());
 
-    expect(tabs.requested.value, isNull);
+    expect(requestedTab, isNull);
   });
 
   test('two resumes resolve once', () async {
@@ -171,15 +180,15 @@ void main() {
 
   group('destination errors', () {
     test('a throwing path opener is reported and the Feed stays', () async {
-      final errors = <Object>[];
       coordinator = PendingIntentCoordinator(
         resolveUseCase: resolve,
         clearUseCase: clear,
         handlers: handlers,
         openPath: (_) => throw StateError('boom'),
-        tabSelection: tabs,
+        selectTab: (tab) => requestedTab = tab,
+        dropTab: () => requestedTab = null,
         context: () => null,
-        onError: (error, _) => errors.add(error),
+        talker: talker,
       );
       resolveTo(
         const OpenPendingDestination(PendingDestination.profile('user-9')),
@@ -187,8 +196,13 @@ void main() {
 
       await coordinator.resume(_user());
 
-      expect(errors, hasLength(1));
-      expect(tabs.requested.value, isNull);
+      final logged = talker.history
+          .where((data) => data.logLevel == LogLevel.error)
+          .toList();
+      expect(logged, hasLength(1));
+      expect(logged.single.message, 'Pending route failed');
+      expect(logged.single.exception, isA<StateError>());
+      expect(requestedTab, isNull);
     });
   });
 
@@ -278,11 +292,11 @@ void main() {
   });
 
   test('clear forgets the pending intent and a waiting tab', () async {
-    tabs.request(ClientMainTab.profile);
+    requestedTab = ClientMainTab.profile;
 
     await coordinator.clear();
 
-    expect(tabs.requested.value, isNull);
+    expect(requestedTab, isNull);
 
     verify(() => clear(any())).called(1);
   });

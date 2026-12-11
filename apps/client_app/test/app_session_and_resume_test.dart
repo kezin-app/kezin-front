@@ -19,6 +19,22 @@ Future<ClientAppLocalizations> _l10n([
   Locale locale = const Locale('en'),
 ]) => ClientAppLocalizations.delegate.load(locale);
 
+Future<ClientAuthLocalizations> _authL10n([
+  Locale locale = const Locale('en'),
+]) => ClientAuthLocalizations.delegate.load(locale);
+
+Future<ClientEventsLocalizations> _eventsL10n([
+  Locale locale = const Locale('en'),
+]) => ClientEventsLocalizations.delegate.load(locale);
+
+Future<ClientChatsLocalizations> _chatsL10n([
+  Locale locale = const Locale('en'),
+]) => ClientChatsLocalizations.delegate.load(locale);
+
+/// The prompt that offers the create-event action after sign-in.
+Future<String> _createEventPrompt() async => (await _authL10n())
+    .pendingActionTitle((await _eventsL10n()).pendingActionCreateEvent);
+
 Future<SharedLocalizations> _sharedL10n([
   Locale locale = const Locale('en'),
 ]) => SharedLocalizations.delegate.load(locale);
@@ -50,8 +66,8 @@ class _Action {
 
   /// The label the confirmation prompt names.
   final String Function(
-    ClientAppLocalizations app,
     ClientEventsLocalizations events,
+    ClientChatsLocalizations chats,
   )
   label;
 
@@ -63,19 +79,19 @@ final _actions = <_Action>[
   _Action(
     'create_event',
     const PendingAction(type: PendingAction.createEventType),
-    (l, _) => l.pendingActionCreateEvent,
+    (e, _) => e.pendingActionCreateEvent,
     (app) => expect(app.shows(EventEditorRoute.name), isTrue),
   ),
   _Action(
     'open_chat',
     const PendingAction(type: PendingAction.openChatType, eventId: 'e-1'),
-    (l, _) => l.pendingActionOpenChat,
+    (_, c) => c.pendingActionOpenChat,
     (app) => expect(app.shows(ChatRoute.name), isTrue),
   ),
   _Action(
     'join',
     const PendingAction(type: PendingAction.joinEventType, eventId: 'e-1'),
-    (_, e) => e.pendingJoinLabel,
+    (e, _) => e.pendingJoinLabel,
     (app) => expect(
       FakeCallControl.instance.calls(FakeParticipationRemoteDataSource.joinOp),
       1,
@@ -84,7 +100,7 @@ final _actions = <_Action>[
   _Action(
     'save',
     const PendingAction(type: PendingAction.saveEventType, eventId: 'e-1'),
-    (_, e) => e.pendingSaveLabel,
+    (e, _) => e.pendingSaveLabel,
     (app) => expect(
       FakeCallControl.instance.calls(FakeEventSaveRepository.setSavedOp),
       1,
@@ -127,7 +143,7 @@ void main() {
         );
         expect(await _pending(tester), isNull, reason: 'taken: resumes once');
         expect(
-          find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
+          find.text(await _createEventPrompt()),
           findsNothing,
         );
       });
@@ -215,9 +231,9 @@ void main() {
         tester,
       ) async {
         final l10n = await _l10n();
-        final events = await ClientEventsLocalizations.delegate.load(
-          const Locale('en'),
-        );
+        final auth = await _authL10n();
+        final events = await _eventsL10n();
+        final chats = await _chatsL10n();
         final app = await pumpClientApp(tester, app: const App());
         await tapMainTab(tester, l10n.mainNavigationProfile);
         await tapVisible(
@@ -228,11 +244,11 @@ void main() {
 
         await signInThroughTheApp(tester);
 
-        final title = l10n.pendingActionTitle(action.label(l10n, events));
+        final title = auth.pendingActionTitle(action.label(events, chats));
         expect(find.text(title), findsOneWidget, reason: 'never silently (R4)');
         expect(app.shows(EventEditorRoute.name), isFalse);
 
-        await tapAlertAction(tester, l10n.pendingActionConfirm);
+        await tapAlertAction(tester, auth.pendingActionConfirm);
         await settleApp(tester, seconds: 3);
 
         action.runs(app);
@@ -253,7 +269,7 @@ void main() {
         await _savePending(tester, action.intent);
         await signInThroughTheApp(tester);
 
-        await tapAlertAction(tester, l10n.pendingActionCancel);
+        await tapAlertAction(tester, (await _authL10n()).pendingActionCancel);
         await settleApp(tester);
 
         expect(app.shows(EventEditorRoute.name), isFalse);
@@ -312,7 +328,7 @@ void main() {
       expect(app.shows('AccountRestrictedRoute'), isTrue);
       expect(app.shows(EventEditorRoute.name), isFalse);
       expect(
-        find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
+        find.text(await _createEventPrompt()),
         findsNothing,
       );
       expect(await _pending(tester), isNull);
@@ -416,7 +432,7 @@ void main() {
       expect(app.shows('NotificationsTabRoute'), isTrue);
       expect(app.shows(AuthWrapperRoute.name), isFalse);
       expect(
-        find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
+        find.text(await _createEventPrompt()),
         findsNothing,
       );
     });
@@ -447,7 +463,7 @@ void main() {
       expect(await _pending(tester), isNull);
       expect(app.shows(EventEditorRoute.name), isFalse);
       expect(
-        find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
+        find.text(await _createEventPrompt()),
         findsNothing,
       );
     });

@@ -93,29 +93,8 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get sessionRevokedOk => 'Понятно';
 
   @override
-  String pendingActionTitle(String action) {
-    return 'Продолжить: $action?';
-  }
-
-  @override
-  String get pendingActionConfirm => 'Продолжить';
-
-  @override
-  String get pendingActionCancel => 'Отмена';
-
-  @override
-  String get pendingActionFailed =>
-      'Не удалось выполнить действие. Попробуйте ещё раз.';
-
-  @override
   String get requestActionDownload => 'Скачать';
 
   @override
-  String get pendingActionCreateEvent => 'создание встречи';
-
-  @override
   String get requestActionCancelRequest => 'Отменить запрос';
-
-  @override
-  String get pendingActionOpenChat => 'открытие чата';
 }

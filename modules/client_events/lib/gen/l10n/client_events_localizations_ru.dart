@@ -2071,4 +2071,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCategoriesTitle => 'Категория';
+
+  @override
+  String get pendingActionCreateEvent => 'создание встречи';
 }

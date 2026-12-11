@@ -41,5 +41,6 @@
   "chatReadOnlyNotice": "Чат жаңа ғана жабылды",
   "chatMessageReport": "Шағымдану",
   "chatMessageBlock": "Бұғаттау: {name}",
-  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}}
+  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}},
+  "pendingActionOpenChat": "чатты ашу"
 }

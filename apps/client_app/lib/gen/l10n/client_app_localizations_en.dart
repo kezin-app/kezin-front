@@ -94,28 +94,8 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get sessionRevokedOk => 'OK';
 
   @override
-  String pendingActionTitle(String action) {
-    return 'Continue with $action?';
-  }
-
-  @override
-  String get pendingActionConfirm => 'Continue';
-
-  @override
-  String get pendingActionCancel => 'Cancel';
-
-  @override
-  String get pendingActionFailed => 'Could not complete the action. Try again.';
-
-  @override
   String get requestActionDownload => 'Download';
 
   @override
-  String get pendingActionCreateEvent => 'creating an event';
-
-  @override
   String get requestActionCancelRequest => 'Cancel request';
-
-  @override
-  String get pendingActionOpenChat => 'opening the chat';
 }
