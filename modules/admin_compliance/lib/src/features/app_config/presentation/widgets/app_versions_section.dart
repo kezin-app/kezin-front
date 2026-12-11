@@ -73,6 +73,8 @@ class AppVersionsSection extends StatelessWidget {
                     )
                   : null,
               child: KezinCaseFacts(
+                // Four facts stay in one row from 1024 px.
+                minColumnWidth: 200,
                 facts: [
                   KezinCaseFact(
                     label: l10n.appVersionLatest,

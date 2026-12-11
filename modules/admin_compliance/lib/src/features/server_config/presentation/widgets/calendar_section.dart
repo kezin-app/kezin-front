@@ -88,7 +88,7 @@ class CalendarSection extends StatelessWidget {
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.calendarColumnState,
-                  width: 152,
+                  width: 192,
                   cellBuilder: (context, row) => KezinTableCell.status(
                     KezinStatusLabel(
                       label: row.isWorkingDay
