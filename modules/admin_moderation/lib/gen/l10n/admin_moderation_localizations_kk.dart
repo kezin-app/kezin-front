@@ -2112,6 +2112,10 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
       'Ешкім басқа туған күнмен қайта тіркелуге әрекет жасаған жоқ.';
 
   @override
+  String get ageReviewsEmptyFilteredDescription =>
+      'Мұндай күйдегі тексеру жоқ.';
+
+  @override
   String get ageReviewsErrorTitle => 'Жасты тексеру жүктелмеді';
 
   @override
@@ -2586,6 +2590,10 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get stopWordsEmptyDescription => 'Бұл сүзгілерге сәйкес термин жоқ.';
+
+  @override
+  String get stopWordsEmptyUnfilteredDescription =>
+      'Тізімде әзірге термин жоқ.';
 
   @override
   String get stopWordsErrorTitle => 'Тыйым сөздер жүктелмеді';

@@ -482,6 +482,10 @@ void main() {
     when(() => list(any())).thenAnswer((_) async => Right(stopWordPage([])));
     await pump(tester);
     expect(find.text('No stop words'), findsOneWidget);
+    // No filter is set, so the text does not blame the filters.
+    expect(find.text('The list has no terms yet.'), findsOneWidget);
+    await chooseFilter(tester, 'Language', 'Kazakh');
+    expect(find.text('No term matches these filters.'), findsOneWidget);
 
     when(() => list(any())).thenAnswer(
       (_) async => Left(_failure(500, 'INTERNAL')),

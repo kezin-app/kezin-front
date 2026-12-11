@@ -122,7 +122,9 @@ class AgeReviewsView extends StatelessWidget {
               loading: loading && !refreshing,
               empty: KezinTableMessage(
                 title: l10n.ageReviewsEmptyTitle,
-                description: l10n.ageReviewsEmptyDescription,
+                description: state.filter == null
+                    ? l10n.ageReviewsEmptyDescription
+                    : l10n.ageReviewsEmptyFilteredDescription,
               ),
               error: failure == null
                   ? null

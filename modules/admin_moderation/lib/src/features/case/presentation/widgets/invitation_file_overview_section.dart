@@ -32,6 +32,7 @@ class InvitationFileOverviewSection extends StatelessWidget {
     final decidedAt = file.decidedAt;
     return KezinCaseSection(
       title: l10n.inviteFileSectionOverview,
+      divider: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,

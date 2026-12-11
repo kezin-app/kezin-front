@@ -32,8 +32,10 @@ Future<AdminTestRouter> _pump(
 Finder _inTable(Finder finder) =>
     find.descendant(of: find.byType(KezinQueueTable), matching: finder);
 
-Future<void> _openFilters(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(KezinButton, _l10n.queueFilters));
+Future<void> _openFilters(WidgetTester tester, {String? label}) async {
+  await tester.tap(
+    find.widgetWithText(KezinButton, label ?? _l10n.queueFilters),
+  );
   await settleAdmin(tester);
 }
 
@@ -248,7 +250,8 @@ void main() {
       await _pump(tester);
       await _openFilters(tester);
       await _chooseAndApply(tester, _l10n.queueItemInvitationFile);
-      // The panel stays open after Apply.
+      // Apply closed the panel; the next choice is added to the first.
+      await _openFilters(tester, label: _l10n.queueFiltersWithCount(1));
       await _chooseAndApply(tester, _l10n.queueStatusClosed);
       expect(find.text(_l10n.queueEmptyTitle), findsOneWidget);
       expect(find.text(_l10n.queueEmptyFilteredDescription), findsOneWidget);

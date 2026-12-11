@@ -48,7 +48,7 @@ class ModerationSectionHeader extends StatelessWidget {
                 ModerationScreen.alerts => l10n.queueStaffAlerts,
                 ModerationScreen.stopWords => l10n.queueStopWords,
               },
-              onPressed: () => context.openAdminPath(
+              onPressed: () => context.switchAdminScreen(
                 switch (item) {
                   ModerationScreen.queue =>
                     AdminModerationNavigationPaths.queue,

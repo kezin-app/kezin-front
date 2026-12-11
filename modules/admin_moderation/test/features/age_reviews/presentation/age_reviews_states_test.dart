@@ -88,6 +88,10 @@ void main() {
       );
       await settleAdmin(tester);
       expect(find.text(l10n.ageReviewsEmptyTitle), findsOneWidget);
+      expect(
+        find.text(l10n.ageReviewsEmptyFilteredDescription),
+        findsOneWidget,
+      );
 
       // Open: three reviews with both buttons each.
       await chooseFilter(

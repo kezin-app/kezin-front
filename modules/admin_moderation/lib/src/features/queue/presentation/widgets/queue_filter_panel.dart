@@ -38,7 +38,7 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
   late QueueFilter _draft = widget.filter;
 
   /// Holds the panel's controls; on open, focus moves to the first one. Not
-  /// a scope: the panel sits beside the table, so Tab leaves it as usual.
+  /// a scope: the route of the panel keeps the focus in it.
   final _panel = FocusNode(
     debugLabel: 'Queue filter panel',
     skipTraversal: true,

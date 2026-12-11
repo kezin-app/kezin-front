@@ -2114,6 +2114,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
       'Nobody has retried to register with another date of birth.';
 
   @override
+  String get ageReviewsEmptyFilteredDescription => 'No review has this status.';
+
+  @override
   String get ageReviewsErrorTitle => 'Age reviews did not load';
 
   @override
@@ -2586,6 +2589,10 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get stopWordsEmptyDescription => 'No term matches these filters.';
+
+  @override
+  String get stopWordsEmptyUnfilteredDescription =>
+      'The list has no terms yet.';
 
   @override
   String get stopWordsErrorTitle => 'Stop words did not load';

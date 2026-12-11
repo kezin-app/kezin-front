@@ -241,6 +241,8 @@ void main() {
         ),
       ),
     ).called(1);
+    // Apply closes the panel, so the queue is in view again.
+    expect(find.byType(KezinDesktopFilterPanel), findsNothing);
     expect(find.widgetWithText(KezinButton, 'Filters (4)'), findsOneWidget);
   });
 

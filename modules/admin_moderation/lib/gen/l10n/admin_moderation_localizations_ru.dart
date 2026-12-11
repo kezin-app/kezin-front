@@ -2150,6 +2150,10 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
       'Никто не пытался зарегистрироваться повторно с другой датой рождения.';
 
   @override
+  String get ageReviewsEmptyFilteredDescription =>
+      'Нет проверок с этим статусом.';
+
+  @override
   String get ageReviewsErrorTitle => 'Проверки возраста не загрузились';
 
   @override
@@ -2624,6 +2628,10 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get stopWordsEmptyDescription => 'Нет терминов по этим фильтрам.';
+
+  @override
+  String get stopWordsEmptyUnfilteredDescription =>
+      'В списке пока нет терминов.';
 
   @override
   String get stopWordsErrorTitle => 'Стоп-слова не загрузились';

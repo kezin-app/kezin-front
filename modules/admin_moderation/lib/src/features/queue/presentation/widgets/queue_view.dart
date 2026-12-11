@@ -20,7 +20,7 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The moderation queue screen body (BRQ-13 S1): the table of queue items
-/// with the filter panel beside it. A `403` shows "Not available for your
+/// with the filter panel over the page. A `403` shows "Not available for your
 /// role" and nothing else; other failures are the table's own error state
 /// with a retry (no network has its own text).
 class QueueView extends StatefulWidget {
@@ -31,11 +31,8 @@ class QueueView extends StatefulWidget {
 }
 
 class _QueueViewState extends State<QueueView> {
-  static const double _panelWidth = 400;
-
-  bool _filtersOpen = false;
-
-  /// The Filters button gets focus back when the panel closes (NFR-06).
+  /// The Filters button gets focus back when the panel closes, also when a
+  /// click opened it (NFR-06).
   final _filtersButton = FocusNode(debugLabel: 'Queue filters button');
 
   @override
@@ -44,19 +41,24 @@ class _QueueViewState extends State<QueueView> {
     super.dispose();
   }
 
-  void _toggleFilters() {
-    if (_filtersOpen) {
-      _closeFilters();
-    } else {
-      setState(() => _filtersOpen = true);
-    }
-  }
-
-  void _closeFilters() {
-    setState(() => _filtersOpen = false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _filtersButton.requestFocus();
-    });
+  /// Opens the filters over the page; Apply narrows the queue and closes
+  /// them.
+  Future<void> _openFilters() async {
+    // The panel is built in its own route, which has no QueueBloc above it.
+    final bloc = context.read<QueueBloc>();
+    await KezinDesktopFilterPanel.show(
+      context,
+      semanticLabel: context.l10n.queueFilters,
+      builder: (context, close) => QueueFilterPanel(
+        filter: bloc.state.filter,
+        onClose: close,
+        onApply: (filter) {
+          bloc.add(QueueFilterChangedEvent(filter));
+          close();
+        },
+      ),
+    );
+    if (mounted) _filtersButton.requestFocus();
   }
 
   @override
@@ -83,30 +85,12 @@ class _QueueViewState extends State<QueueView> {
             _QueueHeader(
               state: state,
               filtersButton: _filtersButton,
-              onToggleFilters: _toggleFilters,
+              onOpenFilters: () => unawaited(_openFilters()),
             ),
             Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing24,
-                children: [
-                  Expanded(
-                    child: _QueueTable(state: state, onOpen: _open),
-                  ),
-                  if (_filtersOpen)
-                    SizedBox(
-                      width: _panelWidth,
-                      child: QueueFilterPanel(
-                        filter: state.filter,
-                        onClose: _closeFilters,
-                        onApply: (filter) {
-                          context.read<QueueBloc>().add(
-                            QueueFilterChangedEvent(filter),
-                          );
-                        },
-                      ),
-                    ),
-                ],
+              child: _QueueTable(
+                state: state,
+                onOpen: _open,
               ),
             ),
           ],
@@ -144,12 +128,12 @@ class _QueueViewState extends State<QueueView> {
 class _QueueHeader extends StatelessWidget {
   const _QueueHeader({
     required this.state,
-    required this.onToggleFilters,
+    required this.onOpenFilters,
     required this.filtersButton,
   });
 
   final QueueState state;
-  final VoidCallback onToggleFilters;
+  final VoidCallback onOpenFilters;
   final FocusNode filtersButton;
 
   /// Opens the registration dialog; a registered case reloads the queue,
@@ -200,7 +184,7 @@ class _QueueHeader extends StatelessWidget {
           type: KezinButtonType.outlined,
           expand: false,
           focusNode: filtersButton,
-          onPressed: onToggleFilters,
+          onPressed: onOpenFilters,
         ),
         if (state.canRegister)
           KezinButton(

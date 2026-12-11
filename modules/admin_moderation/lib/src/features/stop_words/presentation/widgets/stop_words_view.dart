@@ -189,7 +189,9 @@ class StopWordsView extends StatelessWidget {
               sortAscending: state.ascending,
               empty: KezinTableMessage(
                 title: l10n.stopWordsEmptyTitle,
-                description: l10n.stopWordsEmptyDescription,
+                description: state.language == null && state.severity == null
+                    ? l10n.stopWordsEmptyUnfilteredDescription
+                    : l10n.stopWordsEmptyDescription,
               ),
               error: failure == null
                   ? null
