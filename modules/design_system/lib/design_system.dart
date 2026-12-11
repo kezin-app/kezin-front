@@ -115,6 +115,7 @@ export 'src/common/selection/kezin_radio_group.dart';
 export 'src/common/selection/kezin_segment.dart';
 export 'src/common/selection/kezin_segmented_control.dart';
 export 'src/common/selection/kezin_switch.dart';
+export 'src/common/upload/kezin_attachment_card.dart';
 export 'src/common/upload/kezin_photo_upload_status.dart';
 export 'src/foundation/assets/kezin_assets.dart';
 export 'src/foundation/extensions/build_context_kezin_x.dart';

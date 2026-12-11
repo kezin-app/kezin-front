@@ -123,5 +123,28 @@ class KezinCalendarText {
     return TimeOfDay(hour: hour, minute: minute);
   }
 
+  /// "14.12": the day and the month of a masked date, the same in every
+  /// locale (the year is not typed).
+  static String dayMonth(int day, int month) =>
+      '${_twoDigits(day)}$dayMonthSeparator${_twoDigits(month)}';
+
+  static const String dayMonthSeparator = '.';
+
+  static final RegExp _dayMonth = RegExp(r'^(\d{2})\.(\d{2})$');
+
+  /// Reads a masked "ДД.ММ" text; null when it is not a day of a month
+  /// (29.02 reads, 30.02 and 31.04 do not).
+  static ({int day, int month})? parseDayMonth(String text) {
+    final match = _dayMonth.firstMatch(text.trim());
+    if (match == null) return null;
+    final day = int.tryParse(match.group(1) ?? '');
+    final month = int.tryParse(match.group(2) ?? '');
+    if (day == null || month == null) return null;
+    if (month < 1 || month > 12 || day < 1) return null;
+    // 2024 is a leap year: 29.02 is a day of some year.
+    if (day > DateUtils.getDaysInMonth(2024, month)) return null;
+    return (day: day, month: month);
+  }
+
   static String _twoDigits(int value) => value.toString().padLeft(2, '0');
 }

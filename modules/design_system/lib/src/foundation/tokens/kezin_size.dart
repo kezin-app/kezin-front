@@ -445,6 +445,9 @@ abstract final class KezinSize {
   /// `Mobile/PhotoUpload` preview height.
   static const double photoUploadPreview = 184;
 
+  /// `Shared/AttachmentCard` `Cover` height of `Type=Image`.
+  static const double attachmentCardCover = 160;
+
   /// Width `Mobile/PhotoUpload` and `Mobile/Pagination` fall back to inside
   /// an unbounded row (Figma 408: the 440 reference width minus 16 sides).
   static const double scaffoldDefaultWidth = 408;

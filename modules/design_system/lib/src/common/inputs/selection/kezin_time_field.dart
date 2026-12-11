@@ -1,4 +1,5 @@
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_pair_mask_formatter.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_parsed_field.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_picker_row.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
@@ -23,6 +24,11 @@ import 'package:material_ui/material_ui.dart';
 /// minutes are not a multiple of [minuteStep], shows an error and keeps
 /// the text; an emptied field reports null. The chevron opens the same
 /// picker.
+///
+/// Editable with [masked]: the time is typed as `ЧЧ:ММ` on the numeric
+/// keyboard; the mask writes the colon itself, a complete text is read at
+/// once and [onCompleted] lets the owner move the focus on. The clock icon
+/// at the end opens the picker.
 class KezinTimeField extends StatefulWidget {
   const KezinTimeField({
     required this.label,
@@ -30,6 +36,8 @@ class KezinTimeField extends StatefulWidget {
     this.value,
     this.onChanged,
     this.inputMode = KezinFieldInputMode.picker,
+    this.masked = false,
+    this.onCompleted,
     this.pickerTitle,
     this.minuteStep = 1,
     this.quickTimes = const [],
@@ -45,7 +53,11 @@ class KezinTimeField extends StatefulWidget {
     this.useRootNavigator = false,
     this.clearable = false,
     super.key,
-  }) : assert(label != '', 'A time field needs a label');
+  }) : assert(label != '', 'A time field needs a label'),
+       assert(
+         !masked || inputMode == KezinFieldInputMode.editable,
+         'Only an editable time field is masked',
+       );
 
   /// Figma `Label`.
   final String label;
@@ -63,6 +75,12 @@ class KezinTimeField extends StatefulWidget {
 
   /// Figma `Input Mode`.
   final KezinFieldInputMode inputMode;
+
+  /// Editable: the time is typed as `ЧЧ:ММ` under a mask.
+  final bool masked;
+
+  /// Masked: a complete time was typed.
+  final VoidCallback? onCompleted;
   final String? placeholder;
   final String? helperText;
   final String? errorText;
@@ -133,6 +151,7 @@ class _KezinTimeFieldState extends State<KezinTimeField> {
   @override
   Widget build(BuildContext context) {
     if (widget.inputMode == KezinFieldInputMode.editable) {
+      final masked = widget.masked;
       return KezinParsedField<TimeOfDay>(
         label: widget.label,
         value: widget.value,
@@ -140,7 +159,10 @@ class _KezinTimeFieldState extends State<KezinTimeField> {
         parse: _parse,
         openPicker: _pick,
         pickerLabel: DesignSystemLocalizations.of(context).fieldOpenTimePicker,
-        leadingIcon: KezinIcons.clock,
+        leadingIcon: masked ? null : KezinIcons.clock,
+        trailingIcon: masked ? KezinIcons.clock : null,
+        completeLength: masked ? KezinPairMaskFormatter.completeLength : null,
+        onCompleted: widget.onCompleted,
         onChanged: widget.onChanged,
         placeholder: widget.placeholder,
         helperText: widget.helperText,
@@ -148,8 +170,13 @@ class _KezinTimeFieldState extends State<KezinTimeField> {
         successText: widget.successText,
         required: widget.required,
         availability: widget.availability,
-        keyboardType: TextInputType.datetime,
-        inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9:.]'))],
+        keyboardType: masked ? TextInputType.number : TextInputType.datetime,
+        inputFormatters: [
+          if (masked)
+            const KezinPairMaskFormatter(':')
+          else
+            FilteringTextInputFormatter.allow(RegExp('[0-9:.]')),
+        ],
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
       );
