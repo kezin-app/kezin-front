@@ -1,5 +1,6 @@
 import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_period.dart';
+import 'package:admin_analytics/src/common/domain/usecases/get_analytics_access_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/get_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/list_event_metrics_use_case.dart';
@@ -18,11 +19,13 @@ part 'metrics_state.dart';
 class MetricsBloc extends Bloc<MetricsEvent, MetricsState> {
   MetricsBloc(
     this._getMetricsUseCase,
-    this._listEventMetricsUseCase, {
+    this._listEventMetricsUseCase,
+    GetAnalyticsAccessUseCase getAnalyticsAccess, {
     @ignoreParam DateTime Function()? now,
   }) : super(
          MetricsState(
            period: AnalyticsPeriod.lastDays((now ?? DateTime.now)(), 28),
+           access: getAnalyticsAccess(),
          ),
        ) {
     on<MetricsStartedEvent>((event, emit) => _load(emit));

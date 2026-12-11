@@ -77,7 +77,7 @@ void main() {
 
   Future<void> pump(WidgetTester tester) async {
     useDesktopWindow(tester);
-    final funnel = FunnelBloc(getFunnel, now: () => fixtureNow)
+    final funnel = FunnelBloc(getFunnel, accessUseCase(), now: () => fixtureNow)
       ..add(const FunnelStartedEvent());
     addTearDown(funnel.close);
     final counters = CountersBloc(listCounters, now: () => fixtureNow)

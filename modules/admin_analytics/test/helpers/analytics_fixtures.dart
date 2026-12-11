@@ -1,6 +1,8 @@
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
+import 'package:admin_analytics/src/common/domain/services/analytics_access_guard.dart';
+import 'package:admin_analytics/src/common/domain/usecases/get_analytics_access_use_case.dart';
 import 'package:admin_analytics/src/features/funnel/domain/entities/funnel.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
 import 'package:admin_analytics/src/features/user_counts/domain/entities/kz_user_count_summary.dart';
@@ -23,6 +25,20 @@ AdminCurrentStaff staffOf(AdminStaffRole role) => AdminCurrentStaff(
   displayName: 'Staff',
   role: role,
 );
+
+/// The access use case with a staff member of [role] signed in.
+GetAnalyticsAccessUseCase accessUseCase([
+  AdminStaffRole? role = AdminStaffRole.moderator,
+]) => GetAnalyticsAccessUseCase(AnalyticsAccessGuard(_Session(role)));
+
+class _Session extends Fake implements AdminStaffSessionContract {
+  _Session(this._role);
+
+  final AdminStaffRole? _role;
+
+  @override
+  AdminCurrentStaff? get currentStaff => _role == null ? null : staffOf(_role);
+}
 
 AdminApiFailure apiFailure(int status, String code) => AdminApiFailure(
   source: 'test',

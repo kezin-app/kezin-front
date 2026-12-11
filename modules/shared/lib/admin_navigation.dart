@@ -14,3 +14,4 @@ export 'src/features/admin/domain/contracts/admin_section_badges.dart';
 export 'src/features/admin/domain/contracts/admin_staff_role.dart';
 export 'src/features/admin/domain/contracts/admin_staff_session_contract.dart';
 export 'src/features/admin/presentation/navigation/admin_forbidden_x.dart';
+export 'src/features/admin/presentation/navigation/admin_section_screen_route.dart';

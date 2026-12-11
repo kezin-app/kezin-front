@@ -1,6 +1,6 @@
 import 'package:admin_users/src/common/config/constants/admin_users_navigation_paths.dart';
 import 'package:admin_users/src/common/domain/entities/users_section_access.dart';
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access_cubit.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +34,7 @@ class UsersSectionHeader extends StatelessWidget {
   @override
   Widget build(
     BuildContext context,
-  ) => BlocBuilder<UsersSectionAccessBloc, UsersSectionAccess>(
+  ) => BlocBuilder<UsersSectionAccessCubit, UsersSectionAccess>(
     builder: (context, access) {
       final l10n = context.l10n;
       final screens = [

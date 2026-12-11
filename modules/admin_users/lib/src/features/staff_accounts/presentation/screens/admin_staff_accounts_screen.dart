@@ -1,5 +1,5 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access_cubit.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_accounts_bloc.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/widgets/staff_accounts_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -21,11 +21,7 @@ class AdminStaffAccountsScreen extends StatelessWidget
         create: (context) =>
             sl<StaffAccountsBloc>()..add(const UserListStartedEvent()),
       ),
-      BlocProvider(
-        create: (context) =>
-            sl<UsersSectionAccessBloc>()
-              ..add(const UsersSectionAccessStarted()),
-      ),
+      BlocProvider(create: (context) => sl<UsersSectionAccessCubit>()),
     ],
     child: this,
   );

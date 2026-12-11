@@ -68,8 +68,12 @@ void main() {
 
   Future<void> pump(WidgetTester tester) async {
     useDesktopWindow(tester);
-    final metrics = MetricsBloc(get, list, now: () => fixtureNow)
-      ..add(const MetricsStartedEvent());
+    final metrics = MetricsBloc(
+      get,
+      list,
+      accessUseCase(),
+      now: () => fixtureNow,
+    )..add(const MetricsStartedEvent());
     addTearDown(metrics.close);
     final exports = MetricsExportBloc(export);
     addTearDown(exports.close);

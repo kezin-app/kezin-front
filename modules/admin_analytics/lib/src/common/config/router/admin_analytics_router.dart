@@ -27,16 +27,16 @@ final List<AutoRoute> adminAnalyticsRoutes = [
     page: adminAnalyticsShellRoute.page,
     path: AdminSection.metrics.segment,
     children: [
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminMetricsRoute.page,
         path: AdminAnalyticsNavigationPaths.metricsSegment,
         initial: true,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminFunnelRoute.page,
         path: AdminAnalyticsNavigationPaths.funnelSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminUserCountsRoute.page,
         path: AdminAnalyticsPaths.userCountsSegment,
       ),
