@@ -67,25 +67,60 @@ void main() {
       }
     });
 
-    test('the first matching pattern wins and later ones can be added', () {
-      final router = LinkRouter()
-        ..register(
+    test('the first matching pattern wins', () {
+      final router = LinkRouter(
+        patterns: [
           LinkPattern.withId(
             name: 'a',
             prefix: 'e',
             path: ClientEventsPaths.eventPageOf,
           ),
-        )
-        ..register(
           LinkPattern.withId(
             name: 'b',
-            prefix: 'i',
+            prefix: 'e',
             path: ClientProfilePaths.publicProfileOf,
           ),
-        );
+        ],
+      );
       expect(
-        router.resolve(Uri.parse('https://kezin.kz/i/tok')),
-        ClientProfilePaths.publicProfileOf('tok'),
+        router.resolve(Uri.parse('https://kezin.kz/e/tok')),
+        ClientEventsPaths.eventPageOf('tok'),
+      );
+    });
+  });
+
+  group('LinkRouter.kezin', () {
+    test('an event link opens the event page, in any language (103.2)', () {
+      final router = LinkRouter.kezin();
+
+      expect(
+        router.resolve(Uri.parse('https://kezin.kz/e/abc-1')),
+        ClientEventsPaths.eventPageOf('abc-1'),
+      );
+      expect(
+        router.resolve(Uri.parse('https://kezin.kz/ru/e/abc-1')),
+        ClientEventsPaths.eventPageOf('abc-1'),
+      );
+    });
+
+    test('a profile link opens the public profile (103.8)', () {
+      expect(
+        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/u/user-1')),
+        ClientProfilePaths.publicProfileOf('user-1'),
+      );
+    });
+
+    test('a private link opens the private invite (106.3)', () {
+      expect(
+        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/i/tok-1')),
+        ClientEventsPaths.privateInviteOf('tok-1'),
+      );
+    });
+
+    test('an unknown link resolves to nothing', () {
+      expect(
+        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/x/abc')),
+        isNull,
       );
     });
   });

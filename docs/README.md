@@ -12,8 +12,9 @@ Edit the same configuration and rerun the tool when the identity changes. See
 
 - [Failure handling](agent-guidelines/failure-handling.md) — failure ownership,
   backend and field errors, message rules, and presentation boundaries.
-- [Session navigation](agent-guidelines/session-navigation.md) — logout and
-  account-state navigation events.
+- [Session navigation](agent-guidelines/session-navigation.md) — logout,
+  account-state navigation events, and opening sign-in, registration and the
+  deletion notice.
 
 ## Architecture
 

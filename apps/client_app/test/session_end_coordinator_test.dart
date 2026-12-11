@@ -144,9 +144,7 @@ void main() {
     when(() => feedModeBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedModeBloc>(feedModeBloc);
     final popularPlacesBloc = _MockPopularPlacesBloc();
-    when(
-      () => popularPlacesBloc.state,
-    ).thenReturn(const PopularPlacesState());
+    when(() => popularPlacesBloc.state).thenReturn(const PopularPlacesState());
     when(() => popularPlacesBloc.stream)
         .thenAnswer((_) => const Stream.empty());
     when(popularPlacesBloc.close).thenAnswer((_) async {});
@@ -173,9 +171,8 @@ void main() {
     GetIt.instance.registerSingleton<FeedSaveBloc>(feedSaveBloc);
     final filterOptionsBloc = _MockFilterOptionsBloc();
     when(() => filterOptionsBloc.state).thenReturn(const FilterOptionsState());
-    when(
-      () => filterOptionsBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => filterOptionsBloc.stream)
+        .thenAnswer((_) => const Stream.empty());
     when(filterOptionsBloc.close).thenAnswer((_) async {});
     when(() => filterOptionsBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FilterOptionsBloc>(filterOptionsBloc);
@@ -442,7 +439,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    coordinator.onAuthenticated();
+    coordinator.completeReSignIn();
     await tester.pump();
     userState = _otherUser;
     userStates.add(_otherUser);
@@ -464,9 +461,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    coordinator
-      ..onAuthenticated()
-      ..onAuthenticated();
+    expect(coordinator.completeReSignIn(), isTrue);
+    expect(coordinator.completeReSignIn(), isTrue);
     await tester.pump();
     userStates.add(_signedIn);
     await tester.pumpAndSettle();
@@ -492,7 +488,7 @@ void main() {
       streamReads++;
       throw StateError('bloc broke');
     });
-    coordinator.onAuthenticated();
+    coordinator.completeReSignIn();
     await tester.pumpAndSettle();
 
     expect(streamReads, 1);
@@ -502,9 +498,7 @@ void main() {
   testWidgets(
     'a number with no account swaps the sign-in for the registration: '
     'the flow stays open and the stale user stays until it closes (D7)',
-    (
-      tester,
-    ) async {
+    (tester) async {
       await pumpApp(tester);
       unawaited(coordinator.handle(SessionEndReason.expired));
       await tester.pumpAndSettle();
@@ -542,7 +536,7 @@ void main() {
     unawaited(router.pushPath(ClientAuthPaths.signUp));
     await tester.pumpAndSettle();
 
-    coordinator.onAuthenticated();
+    coordinator.completeReSignIn();
     await tester.pump();
     userState = _otherUser;
     userStates.add(_otherUser);

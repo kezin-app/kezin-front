@@ -102,12 +102,6 @@ class SessionEndCoordinator {
     unawaited(_userSubscription?.cancel());
   }
 
-  /// The user signed in (any flow). After an expired session the flow
-  /// closes once the user is refreshed; otherwise the user is refreshed.
-  void onAuthenticated() {
-    if (!completeReSignIn()) userBloc.add(const UserEvent.refreshUser());
-  }
-
   /// The user logs out: what they were about to do is forgotten first, so it
   /// cannot race with a later save, then the session is closed.
   Future<void> signOut() async {

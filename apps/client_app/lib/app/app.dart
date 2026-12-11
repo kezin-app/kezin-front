@@ -8,8 +8,8 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
 import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
-import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
+import 'package:client_app/src/common/presentation/navigation/link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
@@ -90,9 +90,9 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   /// (Story 102.10).
   late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
     downloadExport: sl<OpenDataExportUseCase>().call,
-    cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
-      EventIdParams(eventId),
-    )).map((_) => unit),
+    cancelJoinRequest: (eventId) async =>
+        (await sl<CancelJoinRequestUseCase>()(EventIdParams(eventId)))
+            .map((_) => unit),
     openCase: (caseId) => _openPath(ClientSafetyPaths.reportCaseOf(caseId)),
     openAppeal: (path) async =>
         (await _appRouter.pushPath<bool>(path)) ?? false,
@@ -101,7 +101,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   /// Kezin links opened by the platform (Story 103.8); held until the user
   /// is settled.
   late final IncomingLinks _incomingLinks = IncomingLinks(
-    router: buildLinkRouter(),
+    router: LinkRouter.kezin(),
     open: _openPath,
     onError: (error, stackTrace) =>
         sl<Talker>().error('Link not opened', error, stackTrace),
@@ -131,9 +131,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   late final ReportOutbox _reportOutbox = ReportOutbox(
     isSignedIn: () => _userBloc.state.user != null,
     flush: () async =>
-        (await sl<FlushPendingReportsUseCase>()(
-          const NoParams(),
-        )).fold(
+        (await sl<FlushPendingReportsUseCase>()(const NoParams())).fold(
           (_) => const [],
           (receipts) => [for (final r in receipts) r.caseNumber],
         ),
@@ -143,9 +141,8 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       for (final number in numbers) {
         KezinSnackbar.show(
           context,
-          message: ClientSafetyLocalizations.of(
-            context,
-          ).reportQueuedSentSnackbar(number),
+          message: ClientSafetyLocalizations.of(context)
+              .reportQueuedSentSnackbar(number),
         );
       }
     },
@@ -243,9 +240,9 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
         OnboardingLauncher(
-          isDue: () async => (await sl<ShouldShowOnboardingUseCase>()(
-            const NoParams(),
-          )).getOrElse(() => false),
+          isDue: () async =>
+              (await sl<ShouldShowOnboardingUseCase>()(const NoParams()))
+                  .getOrElse(() => false),
           isGuest: () async => await settledUser(_userBloc) == null,
           open: () => unawaited(_appRouter.push(const OnboardingRoute())),
         ).run(),
@@ -305,9 +302,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
         value: UserBlocCurrentUserReader(_userBloc),
       ),
       RepositoryProvider<PendingIntentWriter>.value(value: _pendingWriter),
-      RepositoryProvider<AccountDeletionHandler>.value(
-        value: _accountDeletion,
-      ),
+      RepositoryProvider<AccountDeletionHandler>.value(value: _accountDeletion),
       RepositoryProvider.value(value: _pendingTabSelection),
       RepositoryProvider.value(value: _pendingActions),
       RepositoryProvider.value(value: _requestActions),
