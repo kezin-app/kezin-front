@@ -16,26 +16,33 @@ abstract class PlaceMediaRemoteDataSource {
 /// The data source on the generated `/v1/admin` client.
 @LazySingleton(as: PlaceMediaRemoteDataSource)
 class PlaceMediaRemoteDataSourceImpl implements PlaceMediaRemoteDataSource {
-  PlaceMediaRemoteDataSourceImpl(this._api, this._storage);
+  PlaceMediaRemoteDataSourceImpl(this._api);
 
   final AdminApi _api;
-
-  /// A `Dio` with no interceptors of the admin client.
-  final Dio _storage;
 
   @override
   Future<AdminMediaUploadResponse> createUpload(AdminMediaUploadRequest body) =>
       _api.adminMedia.adminMediaCreateUpload(body: body);
 
   @override
-  Future<void> putFile(AdminMediaUploadResponse upload, List<int> bytes) =>
-      _storage.put<void>(
+  Future<void> putFile(AdminMediaUploadResponse upload, List<int> bytes) async {
+    // A plain client: the presigned URL is bound to the headers it names.
+    final dio = Dio();
+    try {
+      await dio.put<void>(
         upload.uploadUrl,
-        data: Stream.fromIterable([bytes]),
+        data: Stream<List<int>>.value(bytes),
         options: Options(
-          headers: {...upload.uploadHeaders, 'Content-Length': bytes.length},
+          headers: {
+            ...upload.uploadHeaders,
+            Headers.contentLengthHeader: bytes.length,
+          },
         ),
       );
+    } finally {
+      dio.close();
+    }
+  }
 
   @override
   Future<AdminMediaObjectResponse> completeUpload(String mediaId) =>

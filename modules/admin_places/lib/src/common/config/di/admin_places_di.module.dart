@@ -91,6 +91,9 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
         gh<_i329.PlaceReferenceRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i845.PlaceMediaRemoteDataSource>(
+      () => _i845.PlaceMediaRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i23.PlaceRemoteDataSource>(
       () => _i23.PlaceRemoteDataSourceImpl(gh<_i35.AdminApi>()),
     );
@@ -110,12 +113,6 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
       () => _i708.SavePlaceUseCase(
         gh<_i899.PlaceFormRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i845.PlaceMediaRemoteDataSource>(
-      () => _i845.PlaceMediaRemoteDataSourceImpl(
-        gh<_i35.AdminApi>(),
-        gh<_i361.Dio>(),
       ),
     );
     gh.factory<_i655.PlaceConfirmBloc>(

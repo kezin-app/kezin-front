@@ -1,4 +1,5 @@
 import 'package:client_app/di/di.config.dart';
+import 'package:client_app/di/session_module.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
@@ -35,4 +36,5 @@ Future<void> configureDependencies() async {
     ..registerHeadersProvider(sl<AcceptLanguageHeadersProvider>())
     // X-Client-Instance, X-Client-Platform, X-App-Version (Story 101.2, D3).
     ..registerHeadersProvider(sl<ClientHeadersProvider>());
+  registerSessionObjects(sl);
 }

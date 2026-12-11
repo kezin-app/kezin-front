@@ -1,15 +1,17 @@
+import 'dart:async';
+
 import 'package:client_auth/src/features/app_update/presentation/blocs/app_update/app_update_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
-/// Provides the [AppUpdateBloc] to the app and asks for the app-update
-/// check once after the first frame and each time the app returns to the
-/// foreground (Story 101.8, D2, D6); the use case reuses an answer younger
-/// than 5 minutes. The caller owns [bloc] and closes it.
+/// Creates and closes the [AppUpdateBloc], provides it to [child] and asks
+/// for the app-update check once after the first frame and each time the app
+/// returns to the foreground (Story 101.8, D2, D6); the use case reuses an
+/// answer younger than 5 minutes.
 class AppUpdateScope extends StatefulWidget {
-  const AppUpdateScope({required this.bloc, required this.child, super.key});
+  const AppUpdateScope({required this.child, super.key});
 
-  final AppUpdateBloc bloc;
   final Widget child;
 
   @override
@@ -18,6 +20,8 @@ class AppUpdateScope extends StatefulWidget {
 
 class _AppUpdateScopeState extends State<AppUpdateScope>
     with WidgetsBindingObserver {
+  late final AppUpdateBloc _bloc = context.di<AppUpdateBloc>();
+
   @override
   void initState() {
     super.initState();
@@ -31,6 +35,7 @@ class _AppUpdateScopeState extends State<AppUpdateScope>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_bloc.close());
     super.dispose();
   }
 
@@ -44,12 +49,10 @@ class _AppUpdateScopeState extends State<AppUpdateScope>
   /// A callback may arrive after the bloc was closed (the app is being
   /// torn down); adding to a closed bloc throws.
   void _add(AppUpdateEvent event) {
-    if (!widget.bloc.isClosed) widget.bloc.add(event);
+    if (!_bloc.isClosed) _bloc.add(event);
   }
 
   @override
-  Widget build(BuildContext context) => BlocProvider<AppUpdateBloc>.value(
-    value: widget.bloc,
-    child: widget.child,
-  );
+  Widget build(BuildContext context) =>
+      BlocProvider<AppUpdateBloc>.value(value: _bloc, child: widget.child);
 }
