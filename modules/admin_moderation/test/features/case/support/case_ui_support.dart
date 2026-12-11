@@ -181,6 +181,18 @@ abstract final class Seeding {
   static FakeInvitationFiles get files => sl<FakeInvitationFiles>();
 }
 
+/// Opens the "Change assignee" menu of the case page.
+Future<void> openAssigneeMenu(
+  WidgetTester tester, {
+  Locale locale = const Locale('en'),
+}) async {
+  await tapVisible(
+    tester,
+    buttonLabelled(l10nOf(locale).caseChangeAssignee),
+  );
+  await settleAdmin(tester);
+}
+
 /// Taps [finder] after scrolling it into view.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
@@ -245,4 +257,46 @@ Future<void> expectLoads(
     settle: settleSlow,
   );
   await settleSlow(tester);
+}
+
+/// Chooses [item] of the "Change assignee" menu and checks that the request
+/// runs on the menu's button and nowhere else: it shows the loading state
+/// at the same size, no other button does, and a tap while it runs sends
+/// nothing. Then lets the call answer (failing with [failWith] when given).
+Future<void> expectAssigneeChoiceLoads(
+  WidgetTester tester, {
+  required String item,
+  required String operation,
+  ({int statusCode, String errorCode})? failWith,
+}) async {
+  final calls = FakeCallControl.instance;
+  final button = buttonLabelled(l10nOf(const Locale('en')).caseChangeAssignee);
+  final sizeBefore = tester.getSize(button);
+  final sentBefore = calls.calls(operation);
+  await openAssigneeMenu(tester);
+  calls.hold(operation);
+  if (failWith != null) {
+    calls.failNext(
+      operation,
+      statusCode: failWith.statusCode,
+      errorCode: failWith.errorCode,
+    );
+  }
+  await tester.tap(find.text(item));
+  // The menu closes before the request starts.
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(calls.calls(operation), sentBefore + 1);
+  expect(find.text(item), findsNothing);
+  expect(isLoadingAction(tester.widget(button)), isTrue);
+  expect(findLoadingActions(), findsOneWidget);
+  expect(tester.getSize(button), sizeBefore);
+  await tester.tap(button, warnIfMissed: false);
+  await tester.pump();
+  expect(calls.calls(operation), sentBefore + 1);
+
+  calls.release(operation);
+  await settleSlow(tester);
+  expect(findLoadingActions(), findsNothing);
 }

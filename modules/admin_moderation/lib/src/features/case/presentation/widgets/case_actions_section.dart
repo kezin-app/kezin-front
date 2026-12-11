@@ -25,6 +25,7 @@ class CaseActionsSection extends StatelessWidget {
     required this.opened,
     required this.formatter,
     this.eventReview,
+    this.isMainStep = true,
     super.key,
   });
 
@@ -34,6 +35,9 @@ class CaseActionsSection extends StatelessWidget {
   /// The review of the event of an `event_review` case: an action on the
   /// event expects the state it shows, not the one of the snapshot.
   final EventReview? eventReview;
+
+  /// Whether this is the next step of the case: its button is filled.
+  final bool isMainStep;
 
   CaseDetail get _detail => opened.detail;
 
@@ -56,6 +60,9 @@ class CaseActionsSection extends StatelessWidget {
       trailing: _canApply
           ? KezinButton(
               label: l10n.caseActionApplyButton,
+              type: isMainStep
+                  ? KezinButtonType.primary
+                  : KezinButtonType.outlined,
               size: KezinButtonSize.small,
               expand: false,
               onPressed: () => unawaited(

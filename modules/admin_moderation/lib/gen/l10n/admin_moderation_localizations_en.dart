@@ -74,7 +74,21 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueColumnKind => 'Kind';
 
   @override
+  String get queueColumnKindCategory => 'Kind and category';
+
+  @override
   String get queueColumnTarget => 'Target';
+
+  @override
+  String queueReportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '$count report',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get queueColumnCategory => 'Category';
@@ -84,6 +98,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get queueColumnStatus => 'Status';
+
+  @override
+  String get queueColumnStatusAssignee => 'Status and assignee';
 
   @override
   String get queueColumnReports => 'Reports';
@@ -374,6 +391,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Assign to me';
+
+  @override
+  String get caseChangeAssignee => 'Change assignee';
 
   @override
   String caseAssignTo(String name) {
@@ -971,6 +991,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Rule';
+
+  @override
+  String get caseActionRulePlaceholder => 'Choose a rule';
 
   @override
   String get caseActionRuleLabelOptional => 'Rule (optional)';

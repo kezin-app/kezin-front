@@ -68,7 +68,6 @@ class _CaseListViewState extends State<CaseListView> {
       labels: KezinCaseListTableLabels(
         tableLabel: widget.tableLabel,
         caseColumn: l10n.queueColumnCase,
-        kindColumn: l10n.queueColumnKind,
         targetColumn: l10n.queueColumnTarget,
         reporterColumn: l10n.caseListColumnReporter,
         statusColumn: l10n.queueColumnStatus,

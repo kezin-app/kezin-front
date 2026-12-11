@@ -200,7 +200,7 @@ class StopWordsView extends StatelessWidget {
           columns: [
             KezinTableColumn<StopWord>(
               label: l10n.stopWordsColumnTerm,
-              width: 256,
+              width: 200,
               flex: 1,
               onSort: () => bloc.add(
                 const StopWordsSortChangedEvent(StopWordSortKey.term),
@@ -209,7 +209,7 @@ class StopWordsView extends StatelessWidget {
             ),
             KezinTableColumn<StopWord>(
               label: l10n.stopWordsColumnLanguage,
-              width: 144,
+              width: 128,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(row.language.label(l10n)),
             ),
@@ -225,7 +225,7 @@ class StopWordsView extends StatelessWidget {
             ),
             KezinTableColumn<StopWord>(
               label: l10n.stopWordsColumnAdded,
-              width: 288,
+              width: 176,
               onSort: () => bloc.add(
                 const StopWordsSortChangedEvent(StopWordSortKey.addedAt),
               ),
@@ -234,7 +234,7 @@ class StopWordsView extends StatelessWidget {
             ),
             KezinTableColumn<StopWord>(
               label: l10n.stopWordsColumnUpdated,
-              width: 288,
+              width: 176,
               onSort: () => bloc.add(
                 const StopWordsSortChangedEvent(StopWordSortKey.updatedAt),
               ),
@@ -244,7 +244,7 @@ class StopWordsView extends StatelessWidget {
             if (state.canEdit)
               KezinTableColumn<StopWord>(
                 label: l10n.stopWordsColumnActions,
-                width: 288,
+                width: 232,
                 cellBuilder: (context, row) => KezinTableCell.actions([
                   KezinButton(
                     label: l10n.stopWordEdit,

@@ -170,6 +170,7 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
               _failureMessage = null;
             }),
             ruleLabel: l10n.caseActionRuleLabel,
+            rulePlaceholder: l10n.caseActionRulePlaceholder,
             ruleOptions: [
               for (final rule in ModerationRule.all)
                 KezinSelectOption(

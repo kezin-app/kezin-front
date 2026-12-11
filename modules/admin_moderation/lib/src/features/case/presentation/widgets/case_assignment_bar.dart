@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
@@ -8,7 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The assignment controls of an opened case (BRQ-13 4.7 case.assignee):
-/// assign to me, to another staff member, or unassign. Support gets none
+/// "Assign to me", and "Change assignee" with a menu of the other staff
+/// members and "Unassign". Support gets none
 /// (read-only, BRQ-13 4.2), so the whole bar is left out for it. One request
 /// runs at a time; the buttons wait while it does and the one that started
 /// it shows the loading state.
@@ -46,7 +49,6 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
       );
     }
 
-    bool loading(String key) => busy && _requested == key;
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -60,32 +62,48 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
             type: KezinButtonType.outlined,
             size: KezinButtonSize.small,
             expand: false,
-            loading: loading(_meKey),
+            loading: busy && _requested == _meKey,
             onPressed: busy || closed
                 ? null
                 : () => assign(const CaseAssigneeMe(), _meKey),
           ),
-          for (final staff in opened.assignableStaff)
-            KezinButton(
-              label: l10n.caseAssignTo(staff.displayName),
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              loading: loading(staff.userId),
-              onPressed: busy || closed
-                  ? null
-                  : () => assign(CaseAssigneeStaff(staff.userId), staff.userId),
-            ),
-          if (detail.assignee != null)
-            KezinButton(
-              label: l10n.caseUnassign,
-              type: KezinButtonType.text,
-              size: KezinButtonSize.small,
-              expand: false,
-              loading: loading(_nobodyKey),
-              onPressed: busy || closed
-                  ? null
-                  : () => assign(const CaseAssigneeNobody(), _nobodyKey),
+          if (opened.assignableStaff.isNotEmpty || detail.assignee != null)
+            // The menu opens under its own button.
+            Builder(
+              builder: (buttonContext) => KezinButton(
+                label: l10n.caseChangeAssignee,
+                type: KezinButtonType.outlined,
+                size: KezinButtonSize.small,
+                trailingIcon: KezinIcons.expandMore,
+                expand: false,
+                loading: busy && _requested != _meKey,
+                onPressed: busy || closed
+                    ? null
+                    : () => unawaited(
+                        KezinMenu.show(
+                          buttonContext,
+                          items: [
+                            for (final staff in opened.assignableStaff)
+                              KezinMenuItem(
+                                label: l10n.caseAssignTo(staff.displayName),
+                                onSelected: () => assign(
+                                  CaseAssigneeStaff(staff.userId),
+                                  staff.userId,
+                                ),
+                              ),
+                            if (detail.assignee != null)
+                              KezinMenuItem(
+                                label: l10n.caseUnassign,
+                                separated: opened.assignableStaff.isNotEmpty,
+                                onSelected: () => assign(
+                                  const CaseAssigneeNobody(),
+                                  _nobodyKey,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+              ),
             ),
         ],
       ),

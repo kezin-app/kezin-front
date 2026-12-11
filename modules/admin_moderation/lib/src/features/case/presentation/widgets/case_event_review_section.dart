@@ -16,7 +16,8 @@ import 'package:shared/ui_desktop.dart';
 
 /// The review of the event of an `event_review` case (BRQ-04 S4; BRQ-13 S1,
 /// R1, R3, A1, AC4): why the event is in review, its state, the 2-hour target
-/// and the 24-hour maximum as the server sent them, the "Always reviewed"
+/// and the 24-hour maximum when they differ from the case's own (those are in
+/// the head of the page), the "Always reviewed"
 /// and the auto-approved markers, and for the roles that may act "Approve
 /// event" and "Decline event" while the event waits, or "Keep published"
 /// once the event is published and the review is a post-publication one.
@@ -80,7 +81,7 @@ class CaseEventReviewSection extends StatelessWidget {
       title: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           if (review.postReviewFlagged)
             KezinBanner(
@@ -117,12 +118,13 @@ class CaseEventReviewSection extends StatelessWidget {
                   label: l10n.caseEventReviewFactRequested,
                   value: formatter.dateTime(requestedAt),
                 ),
-              if (targetDueAt != null)
+              if (targetDueAt != null &&
+                  targetDueAt != detail.deadlines.targetDueAt)
                 KezinCaseFact(
                   label: l10n.caseEventReviewFactTarget,
                   value: formatter.deadline(targetDueAt),
                 ),
-              if (dueAt != null)
+              if (dueAt != null && dueAt != detail.deadlines.legalDueAt)
                 KezinCaseFact(
                   label: l10n.caseEventReviewFactMaximum,
                   value: formatter.deadline(

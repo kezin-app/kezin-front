@@ -89,6 +89,7 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
     required this.reasonController,
     this.onTypeChanged,
     this.typePlaceholder,
+    this.rulePlaceholder,
     this.ruleRequired = true,
     this.ruleHelperText,
     this.ruleError,
@@ -124,6 +125,7 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
   final List<KezinSelectOption<String>> ruleOptions;
   final String? rule;
   final ValueChanged<String?> onRuleChanged;
+  final String? rulePlaceholder;
   final bool ruleRequired;
   final String? ruleHelperText;
   final String? ruleError;
@@ -227,6 +229,7 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
           label: ruleLabel,
           options: ruleOptions,
           value: rule,
+          placeholder: rulePlaceholder,
           required: ruleRequired,
           helperText: ruleHelperText,
           errorText: ruleError,

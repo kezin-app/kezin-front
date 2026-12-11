@@ -22,9 +22,16 @@ import 'package:material_ui/material_ui.dart';
 /// ended, leaves the text where it was (NFR-08). The server's answer is
 /// handled by the case page; this form shows the failure.
 class CaseReplyForm extends StatefulWidget {
-  const CaseReplyForm({required this.detail, super.key});
+  const CaseReplyForm({
+    required this.detail,
+    this.isMainStep = true,
+    super.key,
+  });
 
   final CaseDetail detail;
+
+  /// Whether this is the next step of the case: its button is filled.
+  final bool isMainStep;
 
   @override
   State<CaseReplyForm> createState() => _CaseReplyFormState();
@@ -274,6 +281,9 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
             alignment: AlignmentDirectional.centerStart,
             child: KezinButton(
               label: l10n.caseReplySubmit,
+              type: widget.isMainStep
+                  ? KezinButtonType.primary
+                  : KezinButtonType.outlined,
               size: KezinButtonSize.small,
               expand: false,
               loading: busy,

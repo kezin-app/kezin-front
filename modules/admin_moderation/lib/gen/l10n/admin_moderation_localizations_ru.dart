@@ -74,7 +74,23 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get queueColumnKind => 'Тип';
 
   @override
+  String get queueColumnKindCategory => 'Тип и категория';
+
+  @override
   String get queueColumnTarget => 'Объект';
+
+  @override
+  String queueReportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жалобы',
+      many: '$count жалоб',
+      few: '$count жалобы',
+      one: '$count жалоба',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get queueColumnCategory => 'Категория';
@@ -84,6 +100,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get queueColumnStatus => 'Статус';
+
+  @override
+  String get queueColumnStatusAssignee => 'Статус и исполнитель';
 
   @override
   String get queueColumnReports => 'Жалоб';
@@ -388,6 +407,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Назначить на меня';
+
+  @override
+  String get caseChangeAssignee => 'Сменить исполнителя';
 
   @override
   String caseAssignTo(String name) {
@@ -994,6 +1016,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Правило';
+
+  @override
+  String get caseActionRulePlaceholder => 'Выберите правило';
 
   @override
   String get caseActionRuleLabelOptional => 'Правило (необязательно)';

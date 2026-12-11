@@ -129,66 +129,51 @@ class AgeReviewsView extends StatelessWidget {
           columns: [
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnAttempted,
-              width: 160,
+              width: 144,
               cellBuilder: (context, row) => KezinTableCell.text(
                 format.birthDate(row.attemptedDateOfBirth),
               ),
             ),
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnFirst,
-              width: 160,
+              width: 144,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(format.birthDate(row.firstDateOfBirth)),
             ),
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnReceived,
-              width: 176,
+              width: 168,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(format.dateTime(row.createdAt)),
             ),
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnFlaggedUntil,
-              width: 144,
+              width: 136,
               cellBuilder: (context, row) =>
                   KezinTableCell.text(format.date(row.flaggedUntil)),
             ),
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnStatus,
-              width: 192,
+              width: 184,
               cellBuilder: (context, row) => KezinTableCell.status(
                 KezinStatusLabel(label: row.status.label(l10n)),
               ),
             ),
+            // An open review offers the decisions where a decided one shows
+            // what was decided.
             KezinTableColumn<AgeReview>(
               label: l10n.ageReviewsColumnDecision,
-              width: 240,
+              width: 328,
               flex: 1,
-              cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.decision(row)),
+              cellBuilder: (context, row) => row.isOpen && state.canDecide
+                  ? KezinTableCell.custom(
+                      _DecisionButtons(
+                        receivedAt: format.dateTime(row.createdAt),
+                        onDecide: (decision) => _decide(context, row, decision),
+                      ),
+                    )
+                  : KezinTableCell.text(format.decision(row)),
             ),
-            if (state.canDecide)
-              KezinTableColumn<AgeReview>(
-                label: l10n.ageReviewsColumnActions,
-                width: 560,
-                cellBuilder: (context, row) => row.isOpen
-                    ? KezinTableCell.actions([
-                        for (final decision in AgeReviewDecision.values)
-                          KezinButton(
-                            label: decision.label(l10n),
-                            type: decision == AgeReviewDecision.refused
-                                ? KezinButtonType.outlined
-                                : KezinButtonType.primary,
-                            size: KezinButtonSize.small,
-                            expand: false,
-                            semanticLabel: decision.semantics(
-                              l10n,
-                              format.dateTime(row.createdAt),
-                            ),
-                            onPressed: () => _decide(context, row, decision),
-                          ),
-                      ])
-                    : const KezinTableCell.text(''),
-              ),
           ],
           pagination: state.totalPages <= 1
               ? null
@@ -207,6 +192,37 @@ class AgeReviewsView extends StatelessWidget {
                 ),
         ),
       ),
+    );
+  }
+}
+
+/// The two decisions of an open review. Both are final and wait for a note
+/// in their dialog, so neither is the main action of the page.
+class _DecisionButtons extends StatelessWidget {
+  const _DecisionButtons({required this.receivedAt, required this.onDecide});
+
+  /// When the review was received; it tells the buttons of the rows apart
+  /// for screen readers.
+  final String receivedAt;
+  final ValueChanged<AgeReviewDecision> onDecide;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: KezinSpacing.spacing8,
+      runSpacing: KezinSpacing.spacing8,
+      children: [
+        for (final decision in AgeReviewDecision.values)
+          KezinButton(
+            label: decision.label(l10n),
+            type: KezinButtonType.outlined,
+            size: KezinButtonSize.small,
+            expand: false,
+            semanticLabel: decision.semantics(l10n, receivedAt),
+            onPressed: () => onDecide(decision),
+          ),
+      ],
     );
   }
 }

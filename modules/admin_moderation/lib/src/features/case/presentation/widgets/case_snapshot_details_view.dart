@@ -39,7 +39,7 @@ class CaseSnapshotDetailsView extends StatelessWidget {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing16,
       children: [
         if (facts.isNotEmpty) KezinCaseFacts(facts: facts),
         if (details.history.isNotEmpty)

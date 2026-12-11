@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_readable_width.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,13 +25,15 @@ class CaseImages extends StatelessWidget {
         if (resolveMediaImage(image.url) case final provider?)
           KezinGalleryImage(image: provider, alt: image.altText),
     ];
-    return KezinGallery(
-      images: photos,
-      onImageTap: (index) => KezinImageViewer.show(
-        context,
+    return ModerationReadableWidth(
+      child: KezinGallery(
         images: photos,
-        title: viewerTitle,
-        initialIndex: index,
+        onImageTap: (index) => KezinImageViewer.show(
+          context,
+          images: photos,
+          title: viewerTitle,
+          initialIndex: index,
+        ),
       ),
     );
   }

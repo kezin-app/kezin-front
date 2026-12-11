@@ -199,7 +199,7 @@ void main() {
         final l10n = l10nOf(const Locale('en'));
         for (final label in [
           l10n.caseAssignToMe,
-          l10n.caseUnassign,
+          l10n.caseChangeAssignee,
           l10n.caseActionApplyButton,
           l10n.casePoliceRecordButton,
           l10n.caseReplySubmit,
@@ -224,7 +224,7 @@ void main() {
     final l10n = l10nOf(const Locale('en'));
     expect(isDisabled(tester, buttonLabelled(l10n.caseAssignToMe)), isTrue);
     expect(
-      isDisabled(tester, buttonLabelled(l10n.caseAssignTo('Admin'))),
+      isDisabled(tester, buttonLabelled(l10n.caseChangeAssignee)),
       isTrue,
     );
   });

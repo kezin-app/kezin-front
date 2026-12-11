@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
@@ -47,10 +48,10 @@ class _InvitationFileReportsSectionState
           KezinCaseListRow(
             id: report.caseId,
             caseNumberLabel: report.caseNumber,
-            caseKindLabel: time.dateTime(report.createdAt),
+            caseKindLabel: ReportCaseKind.report.label(l10n),
+            receivedLabel: time.dateTime(report.createdAt),
             statusLabel: report.status.label(l10n),
-            severityLabel: l10n.queueNoSeverity,
-            targetLabel: report.eventTitle ?? l10n.queueNoSeverity,
+            targetLabel: report.eventTitle ?? l10n.queueEmptyValue,
             reporterLabel:
                 report.reporter?.displayName ?? l10n.caseReporterGuest,
             deadline: time.deadline(report.dueAt),
@@ -61,7 +62,7 @@ class _InvitationFileReportsSectionState
       title: l10n.inviteFileSectionReports,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           KezinBanner(title: l10n.inviteFileReportsNote),
           KezinCaseListTable(
@@ -69,11 +70,10 @@ class _InvitationFileReportsSectionState
             labels: KezinCaseListTableLabels(
               tableLabel: l10n.inviteFileReportsTableLabel,
               caseColumn: l10n.queueColumnCase,
-              kindColumn: l10n.inviteFileFactOpened,
+              receivedColumn: l10n.inviteFileFactOpened,
               targetColumn: l10n.queueColumnTarget,
               reporterColumn: l10n.caseListColumnReporter,
               statusColumn: l10n.queueColumnStatus,
-              severityColumn: l10n.queueColumnSeverity,
               deadlineColumn: l10n.queueColumnLegalDeadline,
             ),
             empty: KezinTableMessage(

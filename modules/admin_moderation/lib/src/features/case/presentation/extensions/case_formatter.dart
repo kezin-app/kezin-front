@@ -34,17 +34,14 @@ class CaseFormatter {
     return value;
   }
 
+  /// One deadline as the texts of a `KezinDeadlineBadge`.
+  KezinQueueDeadline deadlineOf(DateTime dueAt, {bool overdue = false}) =>
+      _time.deadline(dueAt, overdue: overdue);
+
   /// The legal deadline of [deadlines] with the server's markers.
-  String legalDeadline(ReportDeadlines deadlines) => deadline(
+  KezinQueueDeadline legalDeadline(ReportDeadlines deadlines) => _time.deadline(
     deadlines.legalDueAt,
     overdue: deadlines.isOverdue,
     alerted: deadlines.deadlineAlertedAt != null,
   );
-
-  /// The tone of the legal deadline for `KezinDeadlineBadge`.
-  KezinDeadlineTone legalTone(ReportDeadlines deadlines) => deadlines.isOverdue
-      ? KezinDeadlineTone.overdue
-      : deadlines.deadlineAlertedAt != null
-      ? KezinDeadlineTone.alerted
-      : KezinDeadlineTone.normal;
 }

@@ -27,10 +27,20 @@
   "queueFilterOverdueOnly": "Только просроченные",
   "queueColumnCase": "Обращение",
   "queueColumnKind": "Тип",
+  "queueColumnKindCategory": "Тип и категория",
   "queueColumnTarget": "Объект",
+  "queueReportsCount": "{count, plural, one{{count} жалоба} few{{count} жалобы} many{{count} жалоб} other{{count} жалобы}}",
+  "@queueReportsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "queueColumnCategory": "Категория",
   "queueColumnSeverity": "Серьёзность",
   "queueColumnStatus": "Статус",
+  "queueColumnStatusAssignee": "Статус и исполнитель",
   "queueColumnReports": "Жалоб",
   "queueColumnAssignee": "Исполнитель",
   "queueColumnLegalDeadline": "Юридический срок",
@@ -168,6 +178,7 @@
   "caseNotFoundTitle": "Обращение не найдено",
   "caseNotFoundDescription": "Возможно, его удалили или ссылка неверна.",
   "caseAssignToMe": "Назначить на меня",
+  "caseChangeAssignee": "Сменить исполнителя",
   "caseAssignTo": "Назначить: {name}",
   "@caseAssignTo": {
     "placeholders": {
@@ -491,6 +502,7 @@
   "caseActionChoiceRestore": "Восстановить",
   "caseActionChoiceLiftAutomatedDecision": "Снять автоматическое решение",
   "caseActionRuleLabel": "Правило",
+  "caseActionRulePlaceholder": "Выберите правило",
   "caseActionRuleLabelOptional": "Правило (необязательно)",
   "caseActionRuleHelper": "Указывается пользователю.",
   "caseActionReasonLabel": "Основание",

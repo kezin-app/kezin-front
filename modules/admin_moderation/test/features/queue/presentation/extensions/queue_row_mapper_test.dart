@@ -98,7 +98,7 @@ void main() {
     );
     expect(row.caseNumberLabel, 'No case number');
     expect(row.itemKindLabel, 'Case group');
-    expect(row.reportsCount, 4);
+    expect(row.reportsLabel, '4 reports');
     expect(row.severityLabel, 'Not set');
     expect(row.categoryLabel, 'No category');
     expect(row.assigneeLabel, 'Unassigned');

@@ -27,10 +27,20 @@
   "queueFilterOverdueOnly": "Тек мерзімі өткендер",
   "queueColumnCase": "Өтініш",
   "queueColumnKind": "Түрі",
+  "queueColumnKindCategory": "Түрі мен санаты",
   "queueColumnTarget": "Нысан",
+  "queueReportsCount": "{count} шағым",
+  "@queueReportsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "queueColumnCategory": "Санат",
   "queueColumnSeverity": "Маңыздылығы",
   "queueColumnStatus": "Күйі",
+  "queueColumnStatusAssignee": "Күйі мен орындаушысы",
   "queueColumnReports": "Шағым",
   "queueColumnAssignee": "Орындаушы",
   "queueColumnLegalDeadline": "Заңды мерзім",
@@ -168,6 +178,7 @@
   "caseNotFoundTitle": "Өтініш табылмады",
   "caseNotFoundDescription": "Ол жойылған болуы немесе сілтеме қате болуы мүмкін.",
   "caseAssignToMe": "Өзіме тағайындау",
+  "caseChangeAssignee": "Орындаушыны ауыстыру",
   "caseAssignTo": "{name} тағайындау",
   "@caseAssignTo": {
     "placeholders": {
@@ -491,6 +502,7 @@
   "caseActionChoiceRestore": "Қалпына келтіру",
   "caseActionChoiceLiftAutomatedDecision": "Автоматты шешімді алып тастау",
   "caseActionRuleLabel": "Ереже",
+  "caseActionRulePlaceholder": "Ережені таңдаңыз",
   "caseActionRuleLabelOptional": "Ереже (міндетті емес)",
   "caseActionRuleHelper": "Пайдаланушыға көрсетіледі.",
   "caseActionReasonLabel": "Негіздеме",

@@ -74,7 +74,15 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueColumnKind => 'Түрі';
 
   @override
+  String get queueColumnKindCategory => 'Түрі мен санаты';
+
+  @override
   String get queueColumnTarget => 'Нысан';
+
+  @override
+  String queueReportsCount(int count) {
+    return '$count шағым';
+  }
 
   @override
   String get queueColumnCategory => 'Санат';
@@ -84,6 +92,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get queueColumnStatus => 'Күйі';
+
+  @override
+  String get queueColumnStatusAssignee => 'Күйі мен орындаушысы';
 
   @override
   String get queueColumnReports => 'Шағым';
@@ -377,6 +388,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Өзіме тағайындау';
+
+  @override
+  String get caseChangeAssignee => 'Орындаушыны ауыстыру';
 
   @override
   String caseAssignTo(String name) {
@@ -962,6 +976,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Ереже';
+
+  @override
+  String get caseActionRulePlaceholder => 'Ережені таңдаңыз';
 
   @override
   String get caseActionRuleLabelOptional => 'Ереже (міндетті емес)';

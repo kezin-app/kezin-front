@@ -52,7 +52,7 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
       title: l10n.caseAutomatedTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           Text(
             l10n.caseAutomatedIntro,

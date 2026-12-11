@@ -50,7 +50,6 @@ abstract final class DesktopModerationFolder {
       KezinCaseListTableLabels(
         tableLabel: 'Обращения группы',
         caseColumn: 'Обращение',
-        kindColumn: 'Тип',
         targetColumn: 'Объект',
         reporterColumn: 'Автор жалобы',
         statusColumn: 'Статус',
@@ -119,13 +118,10 @@ abstract final class DesktopModerationFolder {
   static const KezinQueueTableLabels tableLabels = KezinQueueTableLabels(
     tableLabel: 'Очередь модерации',
     caseColumn: 'Обращение',
-    kindColumn: 'Тип',
+    kindColumn: 'Тип и категория',
     targetColumn: 'Объект',
-    categoryColumn: 'Категория',
     severityColumn: 'Серьёзность',
-    statusColumn: 'Статус',
-    reportsColumn: 'Жалоб',
-    assigneeColumn: 'Исполнитель',
+    statusColumn: 'Статус и исполнитель',
     legalDeadlineColumn: legalDeadline,
     targetDeadlineColumn: 'Целевой срок',
     emptyValue: '—',
@@ -143,7 +139,7 @@ abstract final class DesktopModerationFolder {
     required KezinDeadlineTone tone,
     String itemKind = 'Обращение',
     String caseKind = 'Жалоба',
-    int reports = 1,
+    String? reports,
   }) => KezinQueueRow(
     id: id,
     itemKindLabel: itemKind,
@@ -154,7 +150,7 @@ abstract final class DesktopModerationFolder {
     categoryLabel: 'Спам',
     severityLabel: 'S2',
     statusLabel: 'Получено',
-    reportsCount: reports,
+    reportsLabel: reports,
     assigneeLabel: 'Не назначено',
     isOverdue: tone == KezinDeadlineTone.overdue,
     legalDeadline: KezinQueueDeadline(
@@ -196,7 +192,7 @@ abstract final class DesktopModerationFolder {
       title: 'Дубли жалоб на встречу',
       tone: KezinDeadlineTone.normal,
       itemKind: 'Группа обращений',
-      reports: 4,
+      reports: '4 жалобы',
     ),
   ];
 

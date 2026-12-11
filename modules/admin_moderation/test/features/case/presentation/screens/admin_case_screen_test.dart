@@ -625,9 +625,9 @@ void main() {
       await pump(tester);
 
       expect(find.text('Assign to me'), findsOneWidget);
-      expect(find.text('Assign to Admin'), findsOneWidget);
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       expect(find.text('Unassign'), findsOneWidget);
-
       await tester.tap(find.text('Assign to Admin'));
       await _settle(tester);
       verify(
@@ -639,6 +639,8 @@ void main() {
         ),
       ).called(1);
 
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       await tester.tap(find.text('Unassign'));
       await _settle(tester);
       verify(
@@ -660,6 +662,8 @@ void main() {
       answer(Right(openedCase(caseDetail())));
       await pump(tester);
       expect(find.text('Unassigned'), findsOneWidget);
+      // Nobody to unassign and nobody else to assign: no menu.
+      expect(find.text('Change assignee'), findsNothing);
       // The reload after the assignment brings the server's case.
       answer(Right(openedCase(caseDetail(assignee: moderatorRef))));
 
@@ -672,6 +676,8 @@ void main() {
       expect(find.text('Moderator'), findsWidgets);
       expect(find.text('Assigned to Moderator.'), findsOneWidget);
       // Nobody to unassign before; now there is.
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       expect(find.text('Unassign'), findsOneWidget);
     });
 
@@ -737,8 +743,7 @@ void main() {
       await pump(tester);
 
       expect(find.text('Assign to me'), findsNothing);
-      expect(find.text('Assign to Admin'), findsNothing);
-      expect(find.text('Unassign'), findsNothing);
+      expect(find.text('Change assignee'), findsNothing);
       // The assignee is still shown as a fact.
       expect(find.text('Moderator'), findsWidgets);
     });

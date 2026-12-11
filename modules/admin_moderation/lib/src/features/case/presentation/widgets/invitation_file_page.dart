@@ -36,59 +36,53 @@ class InvitationFilePage extends StatelessWidget {
     final file = opened.file;
     final formatter = CaseFormatter(l10n: l10n, now: loadedAt);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              InvitationFileHeader(
-                file: file,
-                formatter: formatter,
-                actions: [
-                  KezinButton(
-                    label: l10n.caseRefresh,
-                    type: KezinButtonType.text,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    loading: refreshing,
-                    onPressed: refreshing
-                        ? null
-                        : () => context.read<InvitationFileBloc>().add(
-                            const InvitationFileRefreshedEvent(),
-                          ),
-                  ),
-                  KezinButton(
-                    label: l10n.caseBack,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () => context.router.maybePop(),
-                  ),
-                ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          InvitationFileHeader(
+            file: file,
+            formatter: formatter,
+            actions: [
+              KezinButton(
+                label: l10n.caseRefresh,
+                type: KezinButtonType.text,
+                size: KezinButtonSize.small,
+                expand: false,
+                loading: refreshing,
+                onPressed: refreshing
+                    ? null
+                    : () => context.read<InvitationFileBloc>().add(
+                        const InvitationFileRefreshedEvent(),
+                      ),
               ),
-              InvitationFileOverviewSection(file: file, formatter: formatter),
-              InvitationFileDecisionSection(
-                opened: opened,
-                formatter: formatter,
-              ),
-              InvitationFileReportsSection(
-                reports: file.reports,
-                now: loadedAt,
-              ),
-              InvitationFileHistorySection(
-                history: file.history,
-                formatter: formatter,
-              ),
-              InvitationFileRestrictionsSection(
-                actions: file.earlierRestrictions,
-                formatter: formatter,
+              KezinButton(
+                label: l10n.caseBack,
+                type: KezinButtonType.outlined,
+                size: KezinButtonSize.small,
+                expand: false,
+                onPressed: () => context.router.maybePop(),
               ),
             ],
           ),
-        ),
+          InvitationFileOverviewSection(file: file, formatter: formatter),
+          InvitationFileDecisionSection(
+            opened: opened,
+            formatter: formatter,
+          ),
+          InvitationFileReportsSection(
+            reports: file.reports,
+            now: loadedAt,
+          ),
+          InvitationFileHistorySection(
+            history: file.history,
+            formatter: formatter,
+          ),
+          InvitationFileRestrictionsSection(
+            actions: file.earlierRestrictions,
+            formatter: formatter,
+          ),
+        ],
       ),
     );
   }

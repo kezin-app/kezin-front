@@ -40,7 +40,9 @@ class QueueRowMapper {
           : severity.name.toUpperCase(),
       severitySemanticLabel: severity?.spoken(l10n),
       statusLabel: item.status.label(l10n),
-      reportsCount: item.reportsCount,
+      reportsLabel: item.reportsCount > 1
+          ? l10n.queueReportsCount(item.reportsCount)
+          : null,
       assigneeLabel: item.assignee?.displayName ?? l10n.queueUnassigned,
       isOverdue: deadlines.isOverdue,
       legalDeadline: deadline(

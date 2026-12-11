@@ -224,11 +224,23 @@ abstract class AdminModerationLocalizations {
   /// **'Kind'**
   String get queueColumnKind;
 
+  /// No description provided for @queueColumnKindCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind and category'**
+  String get queueColumnKindCategory;
+
   /// No description provided for @queueColumnTarget.
   ///
   /// In en, this message translates to:
   /// **'Target'**
   String get queueColumnTarget;
+
+  /// No description provided for @queueReportsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} report} other{{count} reports}}'**
+  String queueReportsCount(int count);
 
   /// No description provided for @queueColumnCategory.
   ///
@@ -247,6 +259,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get queueColumnStatus;
+
+  /// No description provided for @queueColumnStatusAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Status and assignee'**
+  String get queueColumnStatusAssignee;
 
   /// No description provided for @queueColumnReports.
   ///
@@ -715,6 +733,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Assign to me'**
   String get caseAssignToMe;
+
+  /// No description provided for @caseChangeAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Change assignee'**
+  String get caseChangeAssignee;
 
   /// No description provided for @caseAssignTo.
   ///
@@ -1771,6 +1795,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Rule'**
   String get caseActionRuleLabel;
+
+  /// No description provided for @caseActionRulePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a rule'**
+  String get caseActionRulePlaceholder;
 
   /// No description provided for @caseActionRuleLabelOptional.
   ///

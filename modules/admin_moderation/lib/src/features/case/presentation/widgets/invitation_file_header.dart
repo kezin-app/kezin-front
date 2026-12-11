@@ -2,9 +2,9 @@ import 'package:admin_moderation/src/common/presentation/extensions/admin_modera
 import 'package:admin_moderation/src/features/case/domain/entities/invitation_file.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/invitation_file_labels_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_state_row.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/ui_desktop.dart';
 
 /// The head of the invitation file: the sender as the page heading, the
 /// file's status and the nearest legal deadline of its reports with the
@@ -26,13 +26,9 @@ class InvitationFileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = context.kezinColors;
-    final tone = file.isOverdue
-        ? KezinDeadlineTone.overdue
-        : KezinDeadlineTone.normal;
-    final due = file.nearestDueAt;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing16,
       children: [
         Row(
           spacing: KezinSpacing.spacing8,
@@ -51,18 +47,15 @@ class InvitationFileHeader extends StatelessWidget {
             ...actions,
           ],
         ),
-        Wrap(
-          spacing: KezinSpacing.spacing16,
-          runSpacing: KezinSpacing.spacing8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            KezinStatusLabel(label: file.status.label(l10n)),
-            KezinDeadlineBadge(
-              deadlineLabel: l10n.inviteFileFactNearestDue,
-              relativeLabel: formatter.relativeOf(due),
-              absoluteLabel: formatter.dateTime(due),
-              tone: tone,
-              markerLabel: file.isOverdue ? l10n.queueDeadlineOverdue : null,
+        CaseStateRow(
+          statusLabel: file.status.label(l10n),
+          deadlines: [
+            CaseStateDeadline(
+              label: l10n.inviteFileFactNearestDue,
+              deadline: formatter.deadlineOf(
+                file.nearestDueAt,
+                overdue: file.isOverdue,
+              ),
             ),
           ],
         ),

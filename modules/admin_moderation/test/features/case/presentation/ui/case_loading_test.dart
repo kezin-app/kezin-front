@@ -91,12 +91,12 @@ void main() {
   for (final failing in [false, true]) {
     final suffix = failing ? ' failing' : '';
 
-    testWidgets('Unassign$suffix loads on its button', (tester) async {
+    testWidgets('Unassign$suffix loads on the menu button', (tester) async {
       await startAs(AdminStaffRole.admin);
       await openCase(tester, SeededCase.triaged, size: tallContent);
-      await expectLoads(
+      await expectAssigneeChoiceLoads(
         tester,
-        button: buttonLabelled(_l10n.caseUnassign),
+        item: _l10n.caseUnassign,
         operation: FakeCaseRemoteDataSource.assignOp,
         failWith: failing ? _fail : null,
       );

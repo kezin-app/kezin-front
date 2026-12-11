@@ -28,7 +28,7 @@ void main() {
       await pumpProduct(tester, _badge());
       expect(find.text('in 3 days'), findsOneWidget);
       expect(find.text('1 Dec, 10:00'), findsOneWidget);
-      expect(find.byType(KezinStatusLabel), findsNothing);
+      expect(find.byType(KezinIcon), findsNothing);
       expect(
         tester.widget<Text>(find.text('in 3 days')).style?.color,
         scheme.onSurface,
@@ -43,10 +43,7 @@ void main() {
         _badge(tone: KezinDeadlineTone.alerted, marker: '80 % used'),
       );
       expect(find.text('80 % used'), findsOneWidget);
-      expect(
-        tester.widget<KezinStatusLabel>(find.byType(KezinStatusLabel)).tone,
-        KezinStatusTone.warning,
-      );
+      expect(find.byType(KezinIcon), findsOneWidget);
       expect(
         tester.widget<Text>(find.text('in 3 days')).style?.color,
         scheme.onSurface,
@@ -59,10 +56,7 @@ void main() {
         _badge(tone: KezinDeadlineTone.overdue, marker: 'Overdue'),
       );
       expect(find.text('Overdue'), findsOneWidget);
-      expect(
-        tester.widget<KezinStatusLabel>(find.byType(KezinStatusLabel)).tone,
-        KezinStatusTone.error,
-      );
+      expect(find.byType(KezinIcon), findsOneWidget);
       expect(
         tester.widget<Text>(find.text('in 3 days')).style?.color,
         scheme.error,

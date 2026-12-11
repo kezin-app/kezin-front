@@ -6,6 +6,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_list_ite
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/event_review/event_review_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_main_step.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_actions_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_appeal_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_automated_decisions_section.dart';
@@ -56,94 +57,97 @@ class CasePage extends StatelessWidget {
     final formatter = CaseFormatter(l10n: l10n, now: loadedAt);
     final reporter = detail.reporter;
     final owner = detail.target.owner;
+    final mainStep = CaseMainStep.of(opened, review: eventReview?.review);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              CaseHeader(
-                detail: detail,
-                formatter: formatter,
-                actions: [
-                  KezinButton(
-                    label: l10n.caseRefresh,
-                    type: KezinButtonType.text,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    loading: refreshing,
-                    onPressed: refreshing
-                        ? null
-                        : () => context.read<CaseBloc>().add(
-                            const CaseRefreshedEvent(),
-                          ),
-                  ),
-                  KezinButton(
-                    label: l10n.caseBack,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () => context.router.maybePop(),
-                  ),
-                ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          CaseHeader(
+            detail: detail,
+            formatter: formatter,
+            actions: [
+              KezinButton(
+                label: l10n.caseRefresh,
+                type: KezinButtonType.text,
+                size: KezinButtonSize.small,
+                expand: false,
+                loading: refreshing,
+                onPressed: refreshing
+                    ? null
+                    : () => context.read<CaseBloc>().add(
+                        const CaseRefreshedEvent(),
+                      ),
               ),
-              if (detail.isInterimMeasurePending)
-                CaseInterimBanner(
-                  onApply: opened.canAct
-                      ? () => unawaited(CaseInterimFlow.run(context))
-                      : null,
-                ),
-              CaseOverviewSection(opened: opened, formatter: formatter),
-              if (opened.canTriage && detail.isTriageOpen)
-                CaseTriageSection(detail: detail),
-              if (detail.isAppeal)
-                CaseAppealSection(opened: opened, formatter: formatter),
-              CaseReportSection(
-                detail: detail,
-                showDescription: !detail.isAppeal,
+              KezinButton(
+                label: l10n.caseBack,
+                type: KezinButtonType.outlined,
+                size: KezinButtonSize.small,
+                expand: false,
+                onPressed: () => context.router.maybePop(),
               ),
-              CaseTargetSection(detail: detail, formatter: formatter),
-              if (reporter != null)
-                CasePartyCasesSection(
-                  title: l10n.caseSectionReporterCases,
-                  tableLabel: l10n.caseListTableLabelReporter,
-                  history: detail.reporterHistory,
-                  query: CaseListQuery.reporter(reporter.userId),
-                  caseId: detail.caseId,
-                ),
-              if (owner != null)
-                CasePartyCasesSection(
-                  title: l10n.caseSectionOwnerCases,
-                  tableLabel: l10n.caseListTableLabelOwner,
-                  history: detail.targetOwnerHistory,
-                  query: CaseListQuery.targetOwner(owner.userId),
-                  caseId: detail.caseId,
-                ),
-              if (detail.isAppeal)
-                CaseAutomatedDecisionsSection(
-                  opened: opened,
-                  formatter: formatter,
-                ),
-              if (eventReview case final review?)
-                CaseEventReviewSection(
-                  opened: opened,
-                  formatter: formatter,
-                  state: review,
-                ),
-              CaseActionsSection(
-                opened: opened,
-                formatter: formatter,
-                eventReview: eventReview?.review,
-              ),
-              CasePoliceReportSection(opened: opened, formatter: formatter),
-              CaseReplySection(opened: opened, formatter: formatter),
-              CaseTimelineSection(detail: detail, formatter: formatter),
             ],
           ),
-        ),
+          if (detail.isInterimMeasurePending)
+            CaseInterimBanner(
+              onApply: opened.canAct
+                  ? () => unawaited(CaseInterimFlow.run(context))
+                  : null,
+            ),
+          CaseOverviewSection(opened: opened, formatter: formatter),
+          if (opened.canTriage && detail.isTriageOpen)
+            CaseTriageSection(
+              detail: detail,
+              isMainStep: mainStep == CaseMainStep.triage,
+            ),
+          if (detail.isAppeal)
+            CaseAppealSection(opened: opened, formatter: formatter),
+          CaseReportSection(
+            detail: detail,
+            showDescription: !detail.isAppeal,
+          ),
+          CaseTargetSection(detail: detail, formatter: formatter),
+          if (reporter != null)
+            CasePartyCasesSection(
+              title: l10n.caseSectionReporterCases,
+              tableLabel: l10n.caseListTableLabelReporter,
+              history: detail.reporterHistory,
+              query: CaseListQuery.reporter(reporter.userId),
+              caseId: detail.caseId,
+            ),
+          if (owner != null)
+            CasePartyCasesSection(
+              title: l10n.caseSectionOwnerCases,
+              tableLabel: l10n.caseListTableLabelOwner,
+              history: detail.targetOwnerHistory,
+              query: CaseListQuery.targetOwner(owner.userId),
+              caseId: detail.caseId,
+            ),
+          if (detail.isAppeal)
+            CaseAutomatedDecisionsSection(
+              opened: opened,
+              formatter: formatter,
+            ),
+          if (eventReview case final review?)
+            CaseEventReviewSection(
+              opened: opened,
+              formatter: formatter,
+              state: review,
+            ),
+          CaseActionsSection(
+            opened: opened,
+            formatter: formatter,
+            eventReview: eventReview?.review,
+            isMainStep: mainStep == CaseMainStep.applyAction,
+          ),
+          CasePoliceReportSection(opened: opened, formatter: formatter),
+          CaseReplySection(
+            opened: opened,
+            formatter: formatter,
+            isMainStep: mainStep == CaseMainStep.reply,
+          ),
+          CaseTimelineSection(detail: detail, formatter: formatter),
+        ],
       ),
     );
   }

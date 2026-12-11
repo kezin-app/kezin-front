@@ -38,7 +38,7 @@ class CasePartyCasesSection extends StatelessWidget {
       title: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           if (counts != null)
             KezinCaseFacts(

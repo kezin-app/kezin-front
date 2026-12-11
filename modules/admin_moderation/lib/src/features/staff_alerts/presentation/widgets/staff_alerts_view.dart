@@ -140,16 +140,16 @@ class StaffAlertsView extends StatelessWidget {
             columns: [
               KezinTableColumn<StaffAlert>(
                 label: l10n.staffAlertsColumnType,
-                width: 232,
+                width: 176,
                 cellBuilder: (context, row) =>
                     KezinTableCell.text(row.type.label(l10n)),
               ),
               KezinTableColumn<StaffAlert>(
                 label: l10n.staffAlertsColumnAlert,
-                width: 360,
+                width: 320,
                 flex: 1,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text('${row.title}\n${row.body}'),
+                    KezinTableCell.custom(_AlertText(alert: row)),
               ),
               KezinTableColumn<StaffAlert>(
                 label: l10n.staffAlertsColumnReceived,
@@ -159,7 +159,7 @@ class StaffAlertsView extends StatelessWidget {
               ),
               KezinTableColumn<StaffAlert>(
                 label: l10n.staffAlertsColumnStatus,
-                width: 128,
+                width: 120,
                 cellBuilder: (context, row) => KezinTableCell.status(
                   KezinStatusLabel(
                     label: row.isUnread
@@ -170,7 +170,7 @@ class StaffAlertsView extends StatelessWidget {
               ),
               KezinTableColumn<StaffAlert>(
                 label: l10n.staffAlertsColumnActions,
-                width: 320,
+                width: 216,
                 cellBuilder: (context, row) {
                   final target = _target(row);
                   final link = row.link;
@@ -222,6 +222,39 @@ class StaffAlertsView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What happened, over what to do about it. An unread alert is bold; the
+/// status column says it in words.
+class _AlertText extends StatelessWidget {
+  const _AlertText({required this.alert});
+
+  final StaffAlert alert;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: KezinSpacing.spacing2,
+      children: [
+        Text(
+          alert.title,
+          style:
+              (alert.isUnread
+                      ? context.kezinTextEmphasized.bodyMedium
+                      : text.bodyMedium)
+                  ?.copyWith(color: scheme.onSurface),
+        ),
+        Text(
+          alert.body,
+          style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }
