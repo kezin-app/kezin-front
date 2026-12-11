@@ -1,21 +1,22 @@
-import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/features/app_update/presentation/blocs/app_update/app_update_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Asks for the app-update check once after the first frame and each time
-/// the app returns to the foreground (Story 101.8, D6); the use case reuses
-/// an answer younger than 5 minutes.
-class AppUpdateLifecycleObserver extends StatefulWidget {
-  const AppUpdateLifecycleObserver({required this.child, super.key});
+/// Provides the [AppUpdateBloc] to the app and asks for the app-update
+/// check once after the first frame and each time the app returns to the
+/// foreground (Story 101.8, D2, D6); the use case reuses an answer younger
+/// than 5 minutes. The caller owns [bloc] and closes it.
+class AppUpdateScope extends StatefulWidget {
+  const AppUpdateScope({required this.bloc, required this.child, super.key});
 
+  final AppUpdateBloc bloc;
   final Widget child;
 
   @override
-  State<AppUpdateLifecycleObserver> createState() =>
-      _AppUpdateLifecycleObserverState();
+  State<AppUpdateScope> createState() => _AppUpdateScopeState();
 }
 
-class _AppUpdateLifecycleObserverState extends State<AppUpdateLifecycleObserver>
+class _AppUpdateScopeState extends State<AppUpdateScope>
     with WidgetsBindingObserver {
   @override
   void initState() {
@@ -43,10 +44,12 @@ class _AppUpdateLifecycleObserverState extends State<AppUpdateLifecycleObserver>
   /// A callback may arrive after the bloc was closed (the app is being
   /// torn down); adding to a closed bloc throws.
   void _add(AppUpdateEvent event) {
-    final bloc = context.read<AppUpdateBloc>();
-    if (!bloc.isClosed) bloc.add(event);
+    if (!widget.bloc.isClosed) widget.bloc.add(event);
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) => BlocProvider<AppUpdateBloc>.value(
+    value: widget.bloc,
+    child: widget.child,
+  );
 }

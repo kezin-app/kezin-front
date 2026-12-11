@@ -467,4 +467,43 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get riskAckSaveFailed => 'Could not save your answer. Try again.';
+
+  @override
+  String get appUpdateBannerTitle => 'A new version is available';
+
+  @override
+  String get appUpdateAction => 'Update';
+
+  @override
+  String get appUpdateRequiredTitle => 'Update the app';
+
+  @override
+  String get appUpdateRequiredDescription =>
+      'This version of Kezin is no longer supported. Update the app to keep using it.';
+
+  @override
+  String get appUpdateStoreFailedDescription =>
+      'We couldn\'t open the store. Try again, or find Kezin in your app store.';
+
+  @override
+  String maintenanceBannerTitle(String date, String start, String end) {
+    return 'Planned maintenance $date $start–$end';
+  }
+
+  @override
+  String maintenanceBannerTitleMultiDay(String start, String end) {
+    return 'Planned maintenance $start – $end';
+  }
+
+  @override
+  String maintenanceBlockingTitle(String end) {
+    return 'Kezin is under maintenance until $end';
+  }
+
+  @override
+  String get maintenanceBlockingDescription =>
+      'Your unsaved changes are kept. Try again in a moment.';
+
+  @override
+  String get updateAndMaintenanceRetry => 'Try again';
 }

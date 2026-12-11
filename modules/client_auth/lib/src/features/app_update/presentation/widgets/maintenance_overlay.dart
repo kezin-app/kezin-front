@@ -1,6 +1,6 @@
-import 'package:client_app/src/common/client_app_localization_x.dart';
-import 'package:client_app/src/common/presentation/widgets/maintenance_time_format.dart';
-import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/features/app_update/presentation/blocs/maintenance/maintenance_bloc.dart';
+import 'package:client_auth/src/features/app_update/presentation/helpers/maintenance_time_format.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -74,7 +74,7 @@ class _MaintenanceOverlayState extends State<MaintenanceOverlay>
                       MaintenanceTimeFormat.dateTime(window.endsAt, locale),
                     ),
                     description: context.l10n.maintenanceBlockingDescription,
-                    primaryActionLabel: context.l10n.retry,
+                    primaryActionLabel: context.l10n.updateAndMaintenanceRetry,
                     primaryActionLoading: state.retrying,
                     onPrimaryAction: () => context.read<MaintenanceBloc>().add(
                       const MaintenanceEvent.retryRequested(),

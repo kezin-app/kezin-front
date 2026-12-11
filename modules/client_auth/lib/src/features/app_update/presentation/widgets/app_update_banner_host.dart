@@ -1,5 +1,6 @@
-import 'package:client_app/src/common/client_app_localization_x.dart';
-import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/features/app_update/domain/entities/app_update.dart';
+import 'package:client_auth/src/features/app_update/presentation/blocs/app_update/app_update_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +34,7 @@ class AppUpdateBannerHost extends StatelessWidget {
                     title: context.l10n.appUpdateBannerTitle,
                     layout: KezinBannerLayout.fullWidth,
                     primaryActionLabel: state.storeFailed
-                        ? context.l10n.retry
+                        ? context.l10n.updateAndMaintenanceRetry
                         : context.l10n.appUpdateAction,
                     onPrimaryAction: () => context.read<AppUpdateBloc>().add(
                       const AppUpdateEvent.openStoreRequested(),

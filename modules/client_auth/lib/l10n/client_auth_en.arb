@@ -476,5 +476,75 @@
   "riskAckSaveFailed": "Could not save your answer. Try again.",
   "@riskAckSaveFailed": {
     "description": "Snackbar when the acknowledgment could not be stored."
+  },
+  "appUpdateBannerTitle": "A new version is available",
+  "@appUpdateBannerTitle": {
+    "description": "Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2)."
+  },
+  "appUpdateAction": "Update",
+  "@appUpdateAction": {
+    "description": "Action that opens the app store page to update the app."
+  },
+  "appUpdateRequiredTitle": "Update the app",
+  "@appUpdateRequiredTitle": {
+    "description": "Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3)."
+  },
+  "appUpdateRequiredDescription": "This version of Kezin is no longer supported. Update the app to keep using it.",
+  "@appUpdateRequiredDescription": {
+    "description": "Explanation on the blocking update screen."
+  },
+  "appUpdateStoreFailedDescription": "We couldn't open the store. Try again, or find Kezin in your app store.",
+  "@appUpdateStoreFailedDescription": {
+    "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
+  },
+  "maintenanceBannerTitle": "Planned maintenance {date} {start}–{end}",
+  "@maintenanceBannerTitle": {
+    "description": "Banner while a maintenance window is near or running, within one day (BRQ-01 S9 step 5, R19). Times are Asia/Almaty.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "1 Dec"
+      },
+      "start": {
+        "type": "String",
+        "example": "20:00"
+      },
+      "end": {
+        "type": "String",
+        "example": "22:00"
+      }
+    }
+  },
+  "maintenanceBannerTitleMultiDay": "Planned maintenance {start} – {end}",
+  "@maintenanceBannerTitleMultiDay": {
+    "description": "Banner for a window that crosses midnight; start and end each carry a date and time.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      },
+      "end": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      }
+    }
+  },
+  "maintenanceBlockingTitle": "Kezin is under maintenance until {end}",
+  "@maintenanceBlockingTitle": {
+    "description": "Title of the blocking state shown while the service is down inside the window; {end} is a date and time in Asia/Almaty.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      }
+    }
+  },
+  "maintenanceBlockingDescription": "Your unsaved changes are kept. Try again in a moment.",
+  "@maintenanceBlockingDescription": {
+    "description": "Explanation on the maintenance screen; the action reads Try again."
+  },
+  "updateAndMaintenanceRetry": "Try again",
+  "@updateAndMaintenanceRetry": {
+    "description": "Action on the blocking update screen after the store failed to open, and on the maintenance screen; checks again."
   }
 }

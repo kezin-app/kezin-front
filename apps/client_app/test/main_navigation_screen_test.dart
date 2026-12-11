@@ -13,8 +13,6 @@ import 'package:client_app/src/common/presentation/navigation/user_bloc_current_
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
-import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
-import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';

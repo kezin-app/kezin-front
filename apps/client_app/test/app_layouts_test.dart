@@ -1,5 +1,6 @@
 import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
+import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_config.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
@@ -38,6 +39,9 @@ Future<ClientAppHandle> _pump(
 
 Future<ClientAppLocalizations> _l10n(ClientLayout layout) =>
     ClientAppLocalizations.delegate.load(layout.locale);
+
+Future<ClientAuthLocalizations> _authL10n(ClientLayout layout) =>
+    ClientAuthLocalizations.delegate.load(layout.locale);
 
 Future<SharedLocalizations> _sharedL10n(ClientLayout layout) =>
     SharedLocalizations.delegate.load(layout.locale);
@@ -179,7 +183,7 @@ void main() {
     tester,
     layout,
   ) async {
-    final l10n = await _l10n(layout);
+    final l10n = await _authL10n(layout);
     await _pump(tester, layout, config: appConfig(update: 'mandatory'));
     sl<FakeStoreOpener>().reachable = false;
 

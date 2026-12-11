@@ -465,4 +465,43 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   @override
   String get riskAckSaveFailed =>
       'Жауабыңызды сақтау мүмкін болмады. Қайта көріңіз.';
+
+  @override
+  String get appUpdateBannerTitle => 'Жаңа нұсқа қолжетімді';
+
+  @override
+  String get appUpdateAction => 'Жаңарту';
+
+  @override
+  String get appUpdateRequiredTitle => 'Қолданбаны жаңартыңыз';
+
+  @override
+  String get appUpdateRequiredDescription =>
+      'Kezin-нің бұл нұсқасына қолдау көрсетілмейді. Жалғастыру үшін қолданбаны жаңартыңыз.';
+
+  @override
+  String get appUpdateStoreFailedDescription =>
+      'Қолданбалар дүкенін ашу мүмкін болмады. Қайталап көріңіз немесе Kezin-ді дүкеннен өзіңіз табыңыз.';
+
+  @override
+  String maintenanceBannerTitle(String date, String start, String end) {
+    return 'Жоспарлы жұмыстар $date $start–$end';
+  }
+
+  @override
+  String maintenanceBannerTitleMultiDay(String start, String end) {
+    return 'Жоспарлы жұмыстар $start – $end';
+  }
+
+  @override
+  String maintenanceBlockingTitle(String end) {
+    return 'Kezin $end дейін техникалық қызмет көрсетуде';
+  }
+
+  @override
+  String get maintenanceBlockingDescription =>
+      'Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get updateAndMaintenanceRetry => 'Қайталау';
 }

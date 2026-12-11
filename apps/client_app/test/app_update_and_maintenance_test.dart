@@ -1,6 +1,6 @@
 import 'package:client_app/app/app.dart';
-import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
+import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_config.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
@@ -15,9 +15,9 @@ import 'package:intl/intl.dart';
 const _locales = [Locale('en'), Locale('ru'), Locale('kk')];
 const _store = 'https://apps.example/kezin';
 
-Future<ClientAppLocalizations> _l10n([
+Future<ClientAuthLocalizations> _l10n([
   Locale locale = const Locale('en'),
-]) => ClientAppLocalizations.delegate.load(locale);
+]) => ClientAuthLocalizations.delegate.load(locale);
 
 FakeStoreOpener get _opener => sl<FakeStoreOpener>();
 
@@ -120,7 +120,7 @@ void main() {
       await tapClearOfDock(tester, _button(l10n.appUpdateAction));
 
       expect(_opener.opened, isEmpty);
-      expect(_button(l10n.retry), findsOneWidget);
+      expect(_button(l10n.updateAndMaintenanceRetry), findsOneWidget);
       expect(_button(l10n.appUpdateAction), findsNothing);
     });
 
@@ -196,7 +196,7 @@ void main() {
       _opener.reachable = false;
       await tapClearOfDock(tester, _button(l10n.appUpdateAction));
       expect(find.text(l10n.appUpdateStoreFailedDescription), findsOneWidget);
-      expect(_button(l10n.retry), findsOneWidget);
+      expect(_button(l10n.updateAndMaintenanceRetry), findsOneWidget);
       expect(find.text(l10n.appUpdateRequiredTitle), findsOneWidget);
     });
 
@@ -337,7 +337,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text(l10n.maintenanceBlockingDescription), findsOneWidget);
-        expect(_button(l10n.retry), findsOneWidget);
+        expect(_button(l10n.updateAndMaintenanceRetry), findsOneWidget);
       });
     }
 
@@ -348,7 +348,7 @@ void main() {
       await answerServiceUnavailableThroughTheApp(tester);
 
       expect(find.text(l10n.maintenanceBlockingDescription), findsNothing);
-      expect(_button(l10n.retry), findsNothing);
+      expect(_button(l10n.updateAndMaintenanceRetry), findsNothing);
     });
 
     testWidgets('the system Back does not leave the state', (tester) async {
@@ -372,7 +372,7 @@ void main() {
         FakeAppConfigRemoteDataSource.getConfigOp,
       );
 
-      await tapClearOfDock(tester, _button(l10n.retry));
+      await tapClearOfDock(tester, _button(l10n.updateAndMaintenanceRetry));
 
       expect(find.text(l10n.maintenanceBlockingDescription), findsOneWidget);
     });
@@ -384,7 +384,7 @@ void main() {
       await answerServiceUnavailableThroughTheApp(tester);
       setAppConfig(appConfig());
 
-      await tapClearOfDock(tester, _button(l10n.retry));
+      await tapClearOfDock(tester, _button(l10n.updateAndMaintenanceRetry));
 
       expect(find.text(l10n.maintenanceBlockingDescription), findsNothing);
       expect(app.shows('FeedTabRoute'), isTrue);
@@ -399,7 +399,7 @@ void main() {
 
       await expectAppActionLoadsOnItsButton(
         tester,
-        button: _button(l10n.retry),
+        button: _button(l10n.updateAndMaintenanceRetry),
         operation: FakeAppConfigRemoteDataSource.getConfigOp,
       );
       // The service is up now, so the state is gone: the outage again.
@@ -407,7 +407,7 @@ void main() {
       await answerServiceUnavailableThroughTheApp(tester);
       await expectAppActionLoadsOnItsButton(
         tester,
-        button: _button(l10n.retry),
+        button: _button(l10n.updateAndMaintenanceRetry),
         operation: FakeAppConfigRemoteDataSource.getConfigOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
