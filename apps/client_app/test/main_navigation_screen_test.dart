@@ -39,6 +39,7 @@ import 'package:shared/shared.dart';
 
 import '../../../modules/design_system/test/support/package_assets.dart';
 import 'support/path_navigation_harness.dart';
+import 'support/route_stack.dart';
 
 class _MockRouteGuard extends Mock implements ClientAppRouteGuard {}
 
@@ -801,14 +802,14 @@ void main() {
       await pumpApp(tester);
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pumpAndSettle();
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
 
       await emitAppUpdate(tester, mandatory);
       final handled = await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
       expect(handled, isTrue);
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
       expect(find.text('Update the app'), findsOneWidget);
     });
 
@@ -862,7 +863,7 @@ void main() {
       expect(create < xs[2] && xs[2] < xs[3], isTrue);
       expect(find.text('Loading events'), findsOneWidget);
       expect(find.byType(KezinRegistrationWall), findsNothing);
-      expect(signInRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, AuthWrapperRoute.name);
     });
 
     testWidgets('the bar is hidden on a route without showBottomNav and '
@@ -946,7 +947,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
     });
 
     testWidgets('the wall actions save the tab and ask for sign-in', (
@@ -958,14 +959,14 @@ void main() {
       await tester.ensureVisible(find.text('Register'));
       await tester.tap(find.text('Register'));
       await tester.pumpAndSettle();
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Already have an account? Sign in'));
       await tester.tap(find.text('Already have an account? Sign in'));
       await tester.pumpAndSettle();
 
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
       expect(written, [
         const PendingDestination.tab(ClientMainTab.notifications),
         const PendingDestination.tab(ClientMainTab.notifications),
@@ -1000,7 +1001,7 @@ void main() {
       expect(written, [
         const PendingAction(type: PendingAction.createEventType),
       ]);
-      expect(signInRequest.requested.value, isTrue);
+      expectRouteShown(appRouter, AuthWrapperRoute.name);
     });
 
     testWidgets('a pending tab is selected once the user signs in', (
@@ -1189,7 +1190,7 @@ void main() {
         tester.widget<KezinNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
-      expect(signInRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, AuthWrapperRoute.name);
     });
 
     testWidgets('a signed-in user replaces the flow with the shell', (
@@ -1235,7 +1236,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(registration, findsNothing);
-      expect(registrationRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, RegistrationRoute.name);
       expect(find.text('Your notifications will be here'), findsOneWidget);
       expect(
         tester.widget<KezinNavigationItem>(item('Notifications')).selected,
@@ -1255,7 +1256,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(registration, findsNothing);
-      expect(registrationRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, RegistrationRoute.name);
       expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
     });
 
@@ -1270,7 +1271,7 @@ void main() {
       expect(registration, findsOneWidget);
 
       await emitUser(tester, _signedIn);
-      expect(registrationRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, RegistrationRoute.name);
       expect(registration, findsNothing);
       expect(tester.widget<KezinNavigationItem>(item('Feed')).selected, isTrue);
 
@@ -1304,7 +1305,7 @@ void main() {
 
       expect(pushed.map((route) => route.name), [EventEditorRoute.name]);
       expect(pushed.single.queryParams.optString('placeId'), isNull);
-      expect(signInRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, AuthWrapperRoute.name);
       expect(written, isEmpty);
     });
 
@@ -1485,7 +1486,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(signInRequest.requested.value, isFalse);
+      expectRouteGone(appRouter, AuthWrapperRoute.name);
       expect(find.text('Account deletion is pending'), findsOneWidget);
       expect(
         find.text('It will be deleted on December 27, 2026.'),
@@ -1496,7 +1497,7 @@ void main() {
       await tester.tap(find.text('Back to the app'));
       await tester.pumpAndSettle();
 
-      expect(deletionRequest.notice.value, isNull);
+      expectRouteGone(appRouter, AccountDeletionRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsWidgets);
     });
@@ -1505,13 +1506,17 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      deletionRequest.request(dueOn: DateTime(2026, 12, 27));
+      unawaited(
+        appRouter.pushPath(
+          ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Account deletion is pending'), findsOneWidget);
 
       await emitUser(tester, _signedIn);
 
-      expect(deletionRequest.notice.value, isNull);
+      expectRouteGone(appRouter, AccountDeletionRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsWidgets);
     });
