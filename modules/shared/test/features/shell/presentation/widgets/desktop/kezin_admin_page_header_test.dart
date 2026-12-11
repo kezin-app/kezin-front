@@ -123,6 +123,35 @@ void main() {
     expect(find.text('8'), findsOneWidget);
   });
 
+  testWidgets('status labels follow the title and wrap under a long one', (
+    tester,
+  ) async {
+    Widget header(String title) => KezinAdminPageHeader(
+      title: title,
+      recordCount: 2,
+      labels: const [
+        KezinStatusLabel(label: 'Draft'),
+        KezinStatusLabel(label: 'Private'),
+      ],
+      actions: [_button('Refresh', KezinButtonType.text)],
+    );
+    await pumpPage(tester, header('Terms'));
+    expect(tester.takeException(), isNull);
+    final title = tester.getRect(find.text('Terms'));
+    final draft = tester.getRect(find.byType(KezinStatusLabel).first);
+    final last = tester.getRect(find.byType(KezinStatusLabel).last);
+    expect(draft.left, greaterThan(title.right));
+    expect(draft.center.dy, closeTo(title.center.dy, 1));
+    expect(last.center.dy, closeTo(title.center.dy, 1));
+
+    await pumpPage(tester, header('A long title ' * 8), width: 600);
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getTopLeft(find.byType(KezinStatusLabel).last).dy,
+      greaterThan(tester.getTopLeft(find.textContaining('A long')).dy),
+    );
+  });
+
   testWidgets('back: a button above the title, with the name it is given', (
     tester,
   ) async {

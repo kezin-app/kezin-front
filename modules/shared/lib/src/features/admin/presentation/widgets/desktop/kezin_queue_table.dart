@@ -1,6 +1,5 @@
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/features/admin/presentation/widgets/desktop/internal/kezin_two_line_cell.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_queue_row.dart';
 
@@ -91,13 +90,11 @@ class KezinQueueTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.caseColumn,
           width: 128,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            KezinTwoLineCell(
-              primary: row.caseNumberLabel,
-              secondary: row.itemKindLabel,
-              emphasized: true,
-              isAlert: row.isOverdue,
-            ),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.caseNumberLabel,
+            secondary: row.itemKindLabel,
+            emphasized: true,
+            isAlert: row.isOverdue,
           ),
         ),
         KezinTableColumn(
@@ -129,22 +126,18 @@ class KezinQueueTable extends StatelessWidget {
           label: labels.targetColumn,
           width: 168,
           flex: 2,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            KezinTwoLineCell(
-              primary: row.title,
-              secondary: [row.targetTypeLabel, ?row.reportsLabel].join(' · '),
-            ),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.title,
+            secondary: [row.targetTypeLabel, ?row.reportsLabel].join(' · '),
           ),
         ),
         KezinTableColumn(
           label: labels.kindColumn,
           width: 152,
           flex: 1,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            KezinTwoLineCell(
-              primary: row.caseKindLabel,
-              secondary: row.categoryLabel,
-            ),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.caseKindLabel,
+            secondary: row.categoryLabel,
           ),
         ),
         KezinTableColumn(
@@ -158,11 +151,9 @@ class KezinQueueTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.statusColumn,
           width: 152,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            KezinTwoLineCell(
-              primary: row.statusLabel,
-              secondary: row.assigneeLabel,
-            ),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.statusLabel,
+            secondary: row.assigneeLabel,
           ),
         ),
       ],

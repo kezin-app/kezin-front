@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_actions.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_column.dart';
@@ -18,6 +19,9 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 /// disables its button; Close ([onClose]) is always there. With a height
 /// bound the content scrolls between the fixed header and actions. Without
 /// a width bound the panel takes the Figma 520.
+///
+/// [show] opens it over the page at the end edge, so the table behind it
+/// keeps its width and its columns.
 class KezinDesktopFilterPanel extends StatelessWidget {
   const KezinDesktopFilterPanel({
     required this.title,
@@ -46,6 +50,35 @@ class KezinDesktopFilterPanel extends StatelessWidget {
   final String applyLabel;
   final VoidCallback? onApply;
   final VoidCallback onClose;
+
+  /// Opens the panel [builder] returns over the page, at the end edge and as
+  /// high as the window; completes when it is closed. [builder] gets `close`
+  /// for the panel's Close and Apply; the scrim and Escape close it too.
+  /// Focus moves into the panel and returns to the opener.
+  ///
+  /// The panel is built in its own route: read the bloc of the page before
+  /// opening it, not from the context of [builder].
+  static Future<void> show(
+    BuildContext context, {
+    required String semanticLabel,
+    required Widget Function(BuildContext context, VoidCallback close) builder,
+  }) => KezinDrawer.show<void>(
+    context,
+    builder: (context) => Semantics(
+      scopesRoute: true,
+      namesRoute: true,
+      explicitChildNodes: true,
+      label: semanticLabel,
+      child: ColoredBox(
+        color: context.kezinColors.surface,
+        // As high as the window, also when the filters are few.
+        child: SizedBox(
+          height: double.infinity,
+          child: builder(context, () => Navigator.of(context).pop()),
+        ),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => KezinProductFallbackWidth(

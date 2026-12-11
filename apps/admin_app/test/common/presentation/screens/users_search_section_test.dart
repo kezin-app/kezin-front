@@ -74,4 +74,30 @@ void main() {
     expect(find.text('Madina B.'), findsOneWidget);
     expect(find.text('Timur A.'), findsNothing);
   });
+
+  testWidgets('a section switch returns to the list as it was left', (
+    tester,
+  ) async {
+    await openUsers(tester, StaffRole.superAdmin);
+    await tester.tap(find.text('Phone').first);
+    await ShellHarness.settle(tester);
+    await tester.enterText(find.byType(EditableText), '+77010000002');
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await _wait(tester);
+    expect(find.text('Daniyar K.'), findsOneWidget);
+
+    for (final screen in ['deletions', 'staff', 'deletions']) {
+      harness.pathOpener.switchTo('/home/users/$screen');
+      await _wait(tester);
+      expect(harness.router.currentUrl, '/home/users/$screen');
+    }
+    harness.pathOpener.switchTo('/home/users');
+    await _wait(tester);
+
+    // The same screen with its search, not a new one over the others.
+    expect(harness.router.currentUrl, '/home/users');
+    expect(find.text('Daniyar K.'), findsOneWidget);
+    expect(find.text('Aigerim S.'), findsNothing);
+  });
 }

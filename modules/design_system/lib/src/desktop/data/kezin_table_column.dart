@@ -4,14 +4,17 @@ import 'package:material_ui/material_ui.dart';
 /// Horizontal placement of a `Desktop/Table` column's header and cells,
 /// in the reading direction.
 enum KezinTableAlignment {
-  start(AlignmentDirectional.centerStart),
-  center(AlignmentDirectional.center),
-  end(AlignmentDirectional.centerEnd);
+  start(AlignmentDirectional.centerStart, TextAlign.start),
+  center(AlignmentDirectional.center, TextAlign.center),
+  end(AlignmentDirectional.centerEnd, TextAlign.end);
 
-  const KezinTableAlignment(this.alignment);
+  const KezinTableAlignment(this.alignment, this.textAlign);
 
   /// The vertically centred alignment of the cell content.
   final AlignmentDirectional alignment;
+
+  /// How the lines of a wrapped header label line up.
+  final TextAlign textAlign;
 }
 
 /// Builds the cell of [row] in one column, usually a `KezinTableCell`.

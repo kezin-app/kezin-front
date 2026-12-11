@@ -3,6 +3,7 @@ import 'package:design_system/src/common/containers/internal/kezin_finite_width.
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/illustrations/kezin_illustration.dart';
 import 'package:design_system/src/foundation/illustrations/kezin_illustrations.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,7 +50,7 @@ class KezinStateView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.actionLoading = false,
-    this.expandAction = true,
+    this.expandAction,
     super.key,
   }) : assert(
          actionLabel == null || onAction != null,
@@ -74,9 +75,9 @@ class KezinStateView extends StatelessWidget {
   /// loading state and ignores taps while the view stays as it is.
   final bool actionLoading;
 
-  /// Whether the action fills the width (a phone screen); false hugs its
-  /// label, centred, for a desktop page.
-  final bool expandAction;
+  /// Whether the action fills the width; false hugs its label, centred.
+  /// Null fills it on a phone and hugs under [KezinDesktopTheme].
+  final bool? expandAction;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +120,7 @@ class KezinStateView extends StatelessWidget {
                   label: actionLabel,
                   onPressed: onAction,
                   loading: actionLoading,
-                  expand: expandAction,
+                  expand: expandAction ?? !KezinDesktopTheme.of(context),
                 ),
               ),
           ],

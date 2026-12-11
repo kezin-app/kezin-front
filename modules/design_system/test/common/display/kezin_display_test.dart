@@ -409,6 +409,36 @@ void main() {
       expect(shape.borderRadius, KezinShape.radiusSmall);
     });
 
+    testWidgets('the desktop theme drops the strokes and keeps the fills', (
+      tester,
+    ) async {
+      ShapeDecoration decoration() =>
+          tester
+                  .widget<DecoratedBox>(
+                    find.descendant(
+                      of: find.byType(KezinStatusLabel),
+                      matching: find.byType(DecoratedBox),
+                    ),
+                  )
+                  .decoration
+              as ShapeDecoration;
+      for (final tone in KezinStatusTone.values) {
+        final label = KezinStatusLabel(label: 'Статус', tone: tone);
+        await pumpAction(tester, label);
+        final fill = decoration().color;
+        await pumpAction(
+          tester,
+          KezinDesktopTheme(child: label),
+        );
+        expect(decoration().color, fill, reason: tone.name);
+        expect(
+          (decoration().shape as RoundedRectangleBorder).side,
+          BorderSide.none,
+          reason: tone.name,
+        );
+      }
+    });
+
     testWidgets('each tone uses its tonal container and stroke', (
       tester,
     ) async {

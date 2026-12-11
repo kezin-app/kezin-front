@@ -3,6 +3,7 @@ import 'package:design_system/src/common/actions/internal/kezin_action_spinner.d
 import 'package:design_system/src/common/actions/kezin_button.dart';
 import 'package:design_system/src/common/actions/kezin_icon_button.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_field_owner.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_filter_scope.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/common/inputs/kezin_field_input.dart';
 import 'package:design_system/src/common/search/internal/kezin_search_control.dart';
@@ -11,6 +12,7 @@ import 'package:design_system/src/common/search/internal/kezin_search_root.dart'
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
@@ -101,15 +103,21 @@ class _KezinSearchBarState extends State<KezinSearchBar>
     final loading = widget.loading;
     final showClear = enabled && !loading && controller.text.isNotEmpty;
 
+    // The 48 clear button must not make the bar higher than the buttons and
+    // fields beside it on desktop.
+    final verticalPadding =
+        KezinDesktopTheme.of(context) || KezinFilterScope.of(context)
+        ? KezinSpacing.spacing0
+        : KezinSpacing.spacing4;
     final bar = KezinSearchRoot(
       child: KezinSearchControl(
         focusNode: focusNode,
         enabled: enabled,
         padding: EdgeInsetsDirectional.only(
           start: KezinSpacing.spacing16,
-          top: KezinSpacing.spacing4,
+          top: verticalPadding,
           end: showClear ? KezinSpacing.spacing4 : KezinSpacing.spacing16,
-          bottom: KezinSpacing.spacing4,
+          bottom: verticalPadding,
         ),
         child: Row(
           spacing: KezinSpacing.spacing12,

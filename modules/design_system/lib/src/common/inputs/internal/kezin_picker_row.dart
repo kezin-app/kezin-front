@@ -9,6 +9,7 @@ import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/theme/kezin_desktop_theme.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
@@ -32,9 +33,10 @@ import 'package:material_ui/material_ui.dart';
 /// The whole row (at least 48 high) is the target: a tap, Enter or Space
 /// calls [onOpen] with the pill's context, the anchor of the overlay.
 /// Below the width where the pill would get less than 80, the pill goes
-/// under the label. In a desktop `KezinFilterRow` the label is always above
-/// (`label/large` `On Surface Variant`) and the pill fills the field, 48
-/// high. [onClear] adds a clear button after the pill.
+/// under the label. Under [KezinDesktopTheme] the label is always above and
+/// the pill fills the field, 48 high, with the helper or error below it, as
+/// in a text field; in a `KezinFilterRow` the label is `label/large` `On
+/// Surface Variant`. [onClear] adds a clear button after the pill.
 /// Semantics: one button named by the label, valued by the value (or the
 /// placeholder), hinted by the helper or error, `expanded` while [open].
 class KezinPickerRow extends StatefulWidget {
@@ -117,6 +119,7 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
     final interactive = _interactive;
     final leadingIcon = widget.leadingIcon;
     final filter = KezinFilterScope.of(context);
+    final above = filter || KezinDesktopTheme.of(context);
     final labelStyle = filter
         ? text.labelLarge?.copyWith(color: scheme.onSurfaceVariant)
         : text.titleMedium?.copyWith(color: scheme.onSurface);
@@ -154,7 +157,7 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: filter ? KezinSize.buttonMedium : KezinSize.pickerRowPill,
+          minHeight: above ? KezinSize.buttonMedium : KezinSize.pickerRowPill,
         ),
         child: Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
@@ -175,15 +178,15 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
                   size: KezinSize.pickerRowIcon,
                   color: scheme.onSurfaceVariant,
                 ),
-              if (filter && shown == null) const Spacer(),
+              if (above && shown == null) const Spacer(),
               if (shown != null)
                 Flexible(
-                  // In a filter row the value takes the pill's width, so
-                  // the chevron sits at its end.
-                  fit: filter ? FlexFit.tight : FlexFit.loose,
+                  // Under its label the value takes the pill's width, so the
+                  // chevron sits at its end.
+                  fit: above ? FlexFit.tight : FlexFit.loose,
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxWidth: filter
+                      maxWidth: above
                           ? double.infinity
                           : KezinSize.pickerRowValueMaxWidth,
                     ),
@@ -211,32 +214,19 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
       ),
     );
 
-    final labelColumn = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing4,
-      children: [
-        ExcludeSemantics(
-          child: Row(
-            spacing: KezinSpacing.spacing4,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.label,
-                  style: labelStyle,
-                ),
-              ),
-              if (widget.required)
-                Text(
-                  '*',
-                  style: labelStyle?.copyWith(color: scheme.error),
-                ),
-            ],
-          ),
-        ),
-        // Announced when it appears; the row also reads it as hint.
-        if (error != null)
-          Semantics(
+    final labelRow = ExcludeSemantics(
+      child: Row(
+        spacing: KezinSpacing.spacing4,
+        children: [
+          Flexible(child: Text(widget.label, style: labelStyle)),
+          if (widget.required)
+            Text('*', style: labelStyle?.copyWith(color: scheme.error)),
+        ],
+      ),
+    );
+    // An error is announced when it appears; the row also reads it as hint.
+    final supportingText = error != null
+        ? Semantics(
             container: true,
             liveRegion: true,
             child: Text(
@@ -244,14 +234,19 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
               style: text.bodySmall?.copyWith(color: scheme.error),
             ),
           )
-        else if (supporting != null)
-          ExcludeSemantics(
+        : supporting != null
+        ? ExcludeSemantics(
             child: Text(
               supporting,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          ),
-      ],
+          )
+        : null;
+    final labelColumn = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: KezinSpacing.spacing4,
+      children: [labelRow, ?supportingText],
     );
 
     final onClear = widget.onClear;
@@ -271,18 +266,21 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
       ],
     );
 
-    final filterField = Column(
+    final fieldBelowLabel = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing8,
       children: [
-        labelColumn,
+        // A filter keeps its helper over the pill, so the pills of the row
+        // stay on one line; a form field has it below, like a text field.
+        if (filter) labelColumn else labelRow,
         Row(
           children: [
             Expanded(child: ExcludeSemantics(child: pill)),
             ?clear,
           ],
         ),
+        if (!filter) ?supportingText,
       ],
     );
 
@@ -353,7 +351,7 @@ class _KezinPickerRowState extends State<KezinPickerRow> {
         onTapDown: interactive ? (_) => _setPressed(true) : null,
         onTapUp: interactive ? (_) => _setPressed(false) : null,
         onTapCancel: interactive ? () => _setPressed(false) : null,
-        child: filter ? filterField : row,
+        child: above ? fieldBelowLabel : row,
       ),
     );
 

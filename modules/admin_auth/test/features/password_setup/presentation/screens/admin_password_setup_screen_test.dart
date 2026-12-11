@@ -248,6 +248,13 @@ void main() {
     await open(tester, '/sign-in/password-setup');
 
     expect(find.byType(KezinAnswerPage), findsOneWidget);
+    // In the middle of the window, with the action under the text.
+    final window = tester.getRect(find.byType(AdminPasswordSetupScreen));
+    final title = tester.getRect(find.text('This link no longer works'));
+    final action = tester.getRect(find.byType(KezinButton));
+    expect(title.center.dx, closeTo(window.center.dx, 0.5));
+    expect(action.center.dx, closeTo(window.center.dx, 0.5));
+    expect(action.bottom, lessThan(window.bottom - 100));
     verifyNothingSent();
   });
 

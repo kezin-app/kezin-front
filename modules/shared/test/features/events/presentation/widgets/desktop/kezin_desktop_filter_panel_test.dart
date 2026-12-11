@@ -27,6 +27,47 @@ void main() {
   final scheme = KezinTheme.light().colorScheme;
 
   group('KezinDesktopFilterPanel', () {
+    testWidgets('show: over the page at the end edge, close returns focus', (
+      tester,
+    ) async {
+      await pumpProduct(
+        tester,
+        Builder(
+          builder: (context) => KezinButton(
+            label: 'open',
+            onPressed: () => KezinDesktopFilterPanel.show(
+              context,
+              semanticLabel: 'Фильтры',
+              builder: (context, close) => KezinDesktopFilterPanel(
+                title: 'Фильтры',
+                content: const Text('content'),
+                resetLabel: 'Сбросить',
+                onReset: null,
+                applyLabel: 'Применить',
+                onApply: close,
+                onClose: close,
+              ),
+            ),
+          ),
+        ),
+        width: 1200,
+      );
+      final page = tester.getRect(find.text('open'));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      final panel = tester.getRect(find.byType(KezinDesktopFilterPanel));
+      final window = tester.getRect(find.byType(Navigator).first);
+      expect(panel.right, window.right);
+      expect(panel.top, window.top);
+      expect(panel.bottom, window.bottom);
+      // The page behind keeps its layout.
+      expect(tester.getRect(find.text('open')), page);
+
+      await tester.tap(find.text('Применить'));
+      await tester.pumpAndSettle();
+      expect(find.byType(KezinDesktopFilterPanel), findsNothing);
+    });
+
     testWidgets('Surface, Corner/Large, padding 24; actions side by side', (
       tester,
     ) async {

@@ -190,6 +190,50 @@ void main() {
       expect(name.overflow, isNot(TextOverflow.ellipsis));
     });
 
+    testWidgets('a wrapped label of an end column ends with its numbers', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        KezinTable<int>(
+          columns: [
+            KezinTableColumn(
+              label: 'Event views of the day',
+              width: 120,
+              alignment: KezinTableAlignment.end,
+              cellBuilder: (_, row) => KezinTableCell.text('$row'),
+            ),
+          ],
+          rows: const [1],
+          empty: _empty,
+        ),
+      );
+      expect(
+        tester.widget<Text>(find.text('Event views of the day')).textAlign,
+        TextAlign.end,
+      );
+    });
+
+    testWidgets('the retry of an error hugs its label', (tester) async {
+      await _pump(
+        tester,
+        KezinTable<_Person>(
+          columns: _columns(),
+          rows: const [],
+          empty: _empty,
+          error: KezinTableMessage(
+            title: 'Failed',
+            actionLabel: 'Retry',
+            onAction: () {},
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(KezinButton)).width,
+        lessThan(300),
+      );
+    });
+
     testWidgets('a flex column takes the leftover width', (tester) async {
       await _pump(
         tester,
@@ -988,7 +1032,7 @@ void main() {
       );
       expect(
         padding('A'),
-        const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+        const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),
       );
       expect(
         tester.widget<Text>(find.text('Text')).style?.color,
@@ -1038,6 +1082,74 @@ void main() {
         tester.getSize(find.byType(KezinTableCell)).width,
         lessThanOrEqualTo(240),
       );
+    });
+
+    testWidgets('text: a secondary line and a status after the value', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const SizedBox(
+          width: 400,
+          child: KezinTableCell.text(
+            'Dana',
+            secondary: 'Admin',
+            emphasized: true,
+            isAlert: true,
+            status: KezinStatusLabel(label: 'Emergency'),
+          ),
+        ),
+      );
+      final value = tester.getRect(find.text('Dana'));
+      final secondary = tester.getRect(find.text('Admin'));
+      final status = tester.getRect(find.byType(KezinStatusLabel));
+      expect(value.left, 16);
+      expect(secondary.left, value.left);
+      expect(secondary.top, greaterThan(value.bottom));
+      expect(status.left, value.right + KezinSpacing.spacing8);
+      expect(status.center.dy, closeTo(value.center.dy, 0.5));
+      final style = tester.widget<Text>(find.text('Dana')).style;
+      final context = tester.element(find.text('Dana'));
+      expect(style?.color, _colors(tester).error);
+      expect(
+        style?.fontWeight,
+        context.kezinTextEmphasized.bodyMedium.fontWeight,
+      );
+    });
+
+    testWidgets('the first action lines up with the column label', (
+      tester,
+    ) async {
+      Future<void> pumpActions(Widget action) => _pump(
+        tester,
+        SizedBox(width: 400, child: KezinTableCell.actions([action])),
+      );
+      // 16 is where the header cell puts the label of the column.
+      await pumpActions(
+        KezinButton(
+          label: 'Change',
+          type: KezinButtonType.text,
+          size: KezinButtonSize.small,
+          onPressed: () {},
+        ),
+      );
+      expect(tester.getRect(find.text('Change')).left, 16);
+      await pumpActions(
+        KezinButton(
+          label: 'Change',
+          type: KezinButtonType.outlined,
+          size: KezinButtonSize.small,
+          onPressed: () {},
+        ),
+      );
+      expect(tester.getRect(find.byType(KezinButton)).left, 16);
+      await pumpActions(
+        KezinTableRowMenu(
+          semanticLabel: 'More',
+          items: [KezinMenuItem(label: 'Open', onSelected: () {})],
+        ),
+      );
+      expect(tester.getRect(find.byType(KezinIcon)).left, 16);
     });
 
     testWidgets('actions that fit stay on one line', (tester) async {

@@ -1,7 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/features/admin/presentation/widgets/desktop/internal/kezin_two_line_cell.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_queue_row.dart';
 
@@ -133,12 +132,10 @@ class KezinCaseListTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.caseColumn,
           width: 160,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            KezinTwoLineCell(
-              primary: row.caseNumberLabel,
-              secondary: row.caseKindLabel,
-              emphasized: true,
-            ),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.caseNumberLabel,
+            secondary: row.caseKindLabel,
+            emphasized: true,
           ),
         ),
         KezinTableColumn(

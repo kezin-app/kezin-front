@@ -34,6 +34,7 @@ class _AppState extends State<App> {
   // returns to the queue or to the case the user came from.
   late final AdminPathOpener _pathOpener = AdminPathOpener(
     _appRouter.openInShell,
+    switchTo: _appRouter.switchInShell,
   );
   // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();

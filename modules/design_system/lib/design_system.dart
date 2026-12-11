@@ -126,6 +126,7 @@ export 'src/foundation/illustrations/kezin_illustrations.dart';
 export 'src/foundation/theme/extensions/kezin_brand_colors.dart';
 export 'src/foundation/theme/extensions/kezin_elevations.dart';
 export 'src/foundation/theme/extensions/kezin_emphasized_text_theme.dart';
+export 'src/foundation/theme/kezin_desktop_theme.dart';
 export 'src/foundation/theme/kezin_page_transitions_builder.dart';
 export 'src/foundation/theme/kezin_theme.dart';
 export 'src/foundation/tokens/kezin_elevation.dart';

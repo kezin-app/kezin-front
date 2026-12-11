@@ -72,7 +72,23 @@ class AdminAppRouter extends RootStackRouter {
   /// replace a screen of the same kind (a case by another case) and keep its
   /// state. Without a mounted shell, or a section that has not been opened
   /// yet (it has no router), the path is navigated.
-  Future<void> openInShell(String path) {
+  Future<void> openInShell(String path) => _showInShell(
+    path,
+    (stack, screens) => stack.pushAll(screens),
+  );
+
+  /// Shows the absolute [path] of a screen of a section's navigation: when
+  /// the section already has that screen, the screens over it close and it
+  /// comes back as it was left; otherwise it opens on top.
+  Future<void> switchInShell(String path) => _showInShell(
+    path,
+    (stack, screens) => stack.navigate(screens.last),
+  );
+
+  Future<void> _showInShell(
+    String path,
+    Future<void> Function(StackRouter stack, List<PageRouteInfo> screens) show,
+  ) {
     final tabs = innerRouterOf<StackRouter>(
       RootNavigationRoute.name,
     )?.innerRouterOf<TabsRouter>(MainNavigationRoute.name);
@@ -90,7 +106,7 @@ class AdminAppRouter extends RootStackRouter {
       return navigatePath(path);
     }
     tabs.setActiveIndex(index);
-    return stack.pushAll([...screens.map(PageRouteInfo.fromMatch)]);
+    return show(stack, [...screens.map(PageRouteInfo.fromMatch)]);
   }
 
   /// The match of the section in [matches] (those of an address), the one

@@ -14,6 +14,7 @@ export 'src/features/attendance/presentation/widgets/desktop/kezin_attendance_ta
 export 'src/features/events/presentation/widgets/desktop/kezin_admin_user_filter_content.dart';
 export 'src/features/events/presentation/widgets/desktop/kezin_desktop_filter_panel.dart';
 export 'src/features/places/presentation/widgets/desktop/kezin_desktop_location_picker.dart';
+export 'src/features/shell/presentation/widgets/desktop/admin_answer_page_frame.dart';
 export 'src/features/shell/presentation/widgets/desktop/admin_not_available_state.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_admin_page_header.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_desktop_footer.dart';

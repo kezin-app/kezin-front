@@ -1,5 +1,6 @@
 import 'package:design_system/src/common/actions/internal/kezin_action_frame.dart';
 import 'package:design_system/src/common/actions/internal/kezin_action_styles.dart';
+import 'package:design_system/src/common/actions/internal/kezin_cell_action_scope.dart';
 import 'package:design_system/src/common/actions/internal/kezin_loading_content.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
@@ -154,7 +155,10 @@ class KezinButton extends StatelessWidget {
       focusNode: focusNode,
       minSize: Size(KezinSize.buttonMinWidth, size.minHeight),
       padding: EdgeInsets.symmetric(
-        horizontal: size.sidePadding,
+        horizontal:
+            type == KezinButtonType.text && KezinCellActionScope.of(context)
+            ? KezinSpacing.spacing8
+            : size.sidePadding,
         vertical: size.verticalPadding,
       ),
       child: ExcludeSemantics(
