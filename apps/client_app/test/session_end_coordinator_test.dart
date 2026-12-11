@@ -6,16 +6,13 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
-// The phone step's bloc is internal to client_auth; the test provides a mock
-// of it the way the app's DI does.
+// The blocs of the flow steps are internal to client_auth; `testing.dart`
+// gives the test their types to mock, the way the app's DI provides them.
 import 'package:client_auth/client_auth.dart';
-import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
-import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
+import 'package:client_auth/testing.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_profile/client_profile.dart';
@@ -62,6 +59,8 @@ class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
+class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
+
 UserState _signedInAs(String id) => UserState(
   user: User(
     id: id,
@@ -95,13 +94,13 @@ void main() {
   late _MockMaintenanceBloc maintenanceBloc;
   late StreamController<UserState> userStates;
   late UserState userState;
-  late SignInRequest signInRequest;
   late ClientAppRouter router;
   late SessionEndCoordinator coordinator;
   late ApiClientFactory factory;
   late _MockTokenStorage tokenStorage;
   late _MockRestrictionHolder restrictionHolder;
   late int otherAccountSignIns;
+  late int pagesClosed;
 
   setUpAll(() {
     registerFallbackValue(const UserEvent.refreshUser());
@@ -121,6 +120,7 @@ void main() {
     tokenStorage = _MockTokenStorage();
     restrictionHolder = _MockRestrictionHolder();
     otherAccountSignIns = 0;
+    pagesClosed = 0;
     when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
     when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
     when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
@@ -191,11 +191,38 @@ void main() {
     when(() => authProviderBloc.stream).thenAnswer((_) => const Stream.empty());
     when(authProviderBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthProviderBloc>(authProviderBloc);
+    // The registration after a number with no account: loaded, on its first
+    // step.
+    final registrationBloc = _MockRegistrationBloc();
+    when(() => registrationBloc.state).thenReturn(
+      RegistrationState(
+        loadStatus: const StateStatus.success(),
+        data: RegistrationData(
+          documents: [
+            for (final type in LegalDocumentType.values)
+              LegalDocument(type: type, version: '1.0', title: type.name),
+          ],
+          cities: const [
+            CatalogCity(
+              id: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
+              slug: 'almaty',
+              name: 'Almaty',
+              isDefault: true,
+            ),
+          ],
+          categories: const [],
+          defaultCityId: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
+        ),
+      ),
+    );
+    when(() => registrationBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(registrationBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
   });
 
   tearDown(() async {
     coordinator.dispose();
-    await userStates.close();
+    if (!userStates.isClosed) await userStates.close();
     await GetIt.instance.reset();
   });
 
@@ -209,20 +236,15 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    signInRequest = SignInRequest();
-    addTearDown(signInRequest.dispose);
-    final registrationRequest = RegistrationRequest();
-    addTearDown(registrationRequest.dispose);
     final pendingWriter = _MockPendingWriter();
     router = ClientAppRouter(
       routeGuard: ClientAppRouteGuard(
         isSignedIn: () => userState.user != null,
         isPhoneVerified: () => false,
-        signInRequest: signInRequest,
-        registrationRequest: registrationRequest,
         pendingWriter: pendingWriter,
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,
+        sessionEnded: () => coordinator.sessionEnded,
       ),
     );
     addTearDown(router.dispose);
@@ -231,10 +253,11 @@ void main() {
     factory = ApiClientFactory(tokenStorage: tokenStorage, talker: Talker());
     coordinator = SessionEndCoordinator(
       userBloc: userBloc,
-      signInRequest: signInRequest,
+      router: router,
       context: () => router.navigatorKey.currentContext,
       restrictionHolder: restrictionHolder,
-      onOtherAccountSignedIn: () => otherAccountSignIns++,
+      forgetIntent: () async => otherAccountSignIns++,
+      closePages: () => pagesClosed++,
     )..bind(factory);
     await tester.pumpWidget(
       MultiRepositoryProvider(
@@ -242,8 +265,6 @@ void main() {
           RepositoryProvider<CurrentUserReader>.value(
             value: UserBlocCurrentUserReader(userBloc),
           ),
-          RepositoryProvider.value(value: signInRequest),
-          RepositoryProvider.value(value: registrationRequest),
           RepositoryProvider<PendingIntentWriter>.value(value: pendingWriter),
           RepositoryProvider.value(value: pendingTabs),
         ],
@@ -322,6 +343,7 @@ void main() {
       same(shell),
     );
     expect(otherAccountSignIns, 0);
+    expect(pagesClosed, 0, reason: 'the same account keeps its pages');
   });
 
   testWidgets('Not now ends in guest mode', (tester) async {
@@ -350,6 +372,7 @@ void main() {
     expectRouteGone(router, AuthWrapperRoute.name);
 
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+    expect(pagesClosed, 1, reason: 'guest mode closes the pages above');
   });
 
   testWidgets('a revoked session shows one popup, then guest mode (A19)', (
@@ -427,8 +450,10 @@ void main() {
 
     expect(find.text('My meetup'), findsNothing);
     expect(find.text('Loading events'), findsOneWidget);
-    // The pending intent of the previous account is forgotten (D6).
+    // The pending intent of the previous account is forgotten (D6), and the
+    // pages above the shell close (D4).
     expect(otherAccountSignIns, 1);
+    expect(pagesClosed, 1);
   });
 
   testWidgets('the authenticated event closes the flow and frees the '
@@ -474,6 +499,127 @@ void main() {
     expectRouteGone(router, AuthWrapperRoute.name);
   });
 
+  testWidgets(
+    'a number with no account swaps the sign-in for the registration: '
+    'the flow stays open and the stale user stays until it closes (D7)',
+    (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      unawaited(coordinator.handle(SessionEndReason.expired));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      expectRouteShown(router, AuthWrapperRoute.name);
+
+      // The sign-in flow opens the registration, as `routeSignInOutcome` does.
+      unawaited(router.pushPath(ClientAuthPaths.signUp));
+      await tester.pumpAndSettle();
+
+      expectRouteShown(router, RegistrationRoute.name);
+      expectRouteGone(router, AuthWrapperRoute.name);
+      verifyNever(() => userBloc.add(any()));
+      expect(pagesClosed, 0, reason: 'not guest mode: the flow is still open');
+      expect(coordinator.sessionEnded, isTrue, reason: 'the stale user stays');
+
+      // Leaving the registration without completing it is guest mode.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expectRouteGone(router, RegistrationRoute.name);
+      verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+      expect(pagesClosed, 1);
+    },
+  );
+
+  testWidgets('the registration that follows the swap ends the re-sign-in: '
+      'another account closes the pages (D4, D7)', (tester) async {
+    await pumpApp(tester);
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    unawaited(router.pushPath(ClientAuthPaths.signUp));
+    await tester.pumpAndSettle();
+
+    coordinator.onAuthenticated();
+    await tester.pump();
+    userState = _otherUser;
+    userStates.add(_otherUser);
+    await tester.pumpAndSettle();
+
+    expectRouteGone(router, RegistrationRoute.name);
+    expect(pagesClosed, 1);
+    expect(otherAccountSignIns, 1);
+    expect(coordinator.sessionEnded, isFalse);
+  });
+
+  testWidgets('a re-sign-in whose user loads as a guest closes the pages', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(coordinator.completeReSignIn(), isTrue);
+    await tester.pump();
+    userState = const UserState(status: StateStatus.success());
+    userStates.add(userState);
+    await tester.pumpAndSettle();
+
+    expectRouteGone(router, AuthWrapperRoute.name);
+    expect(pagesClosed, 1);
+    expect(otherAccountSignIns, 0);
+  });
+
+  testWidgets('an app that goes away during a re-sign-in leaves its router '
+      'alone', (tester) async {
+    await pumpApp(tester);
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(coordinator.completeReSignIn(), isTrue);
+    coordinator.dispose();
+    // Not awaited: the controller belongs to the zone outside the test.
+    unawaited(userStates.close());
+    await tester.pumpAndSettle();
+
+    expectRouteShown(router, AuthWrapperRoute.name);
+    expect(pagesClosed, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('signing out forgets the intent first, then logs out', () async {
+    final log = <String>[];
+    when(() => userBloc.add(any())).thenAnswer((invocation) {
+      log.add('bloc:${invocation.positionalArguments.single}');
+    });
+    final bareRouter = ClientAppRouter(
+      routeGuard: ClientAppRouteGuard(
+        isSignedIn: () => true,
+        isPhoneVerified: () => false,
+        pendingWriter: _MockPendingWriter(),
+        profileWallName: ProfileWallRoute.name,
+        requestWallName: RequestWallRoute.name,
+      ),
+    );
+    addTearDown(bareRouter.dispose);
+    coordinator = SessionEndCoordinator(
+      userBloc: userBloc,
+      router: bareRouter,
+      context: () => null,
+      forgetIntent: () async => log.add('forget'),
+    );
+
+    await coordinator.signOut();
+
+    expect(log, ['forget', 'bloc:${const UserEvent.logout()}']);
+  });
+
   testWidgets('a popup that cannot be shown still reloads the user', (
     tester,
   ) async {
@@ -486,11 +632,19 @@ void main() {
         },
       ),
     );
-    signInRequest = SignInRequest();
-    addTearDown(signInRequest.dispose);
+    final bareRouter = ClientAppRouter(
+      routeGuard: ClientAppRouteGuard(
+        isSignedIn: () => true,
+        isPhoneVerified: () => false,
+        pendingWriter: _MockPendingWriter(),
+        profileWallName: ProfileWallRoute.name,
+        requestWallName: RequestWallRoute.name,
+      ),
+    );
+    addTearDown(bareRouter.dispose);
     coordinator = SessionEndCoordinator(
       userBloc: userBloc,
-      signInRequest: signInRequest,
+      router: bareRouter,
       context: () => bare,
     );
 

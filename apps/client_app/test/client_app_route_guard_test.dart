@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_profile/client_profile.dart';
@@ -14,23 +12,34 @@ import 'package:shared/shared.dart';
 
 class _MockStackRouter extends Mock implements StackRouter {}
 
-class _MockPendingWriter extends Mock implements PendingIntentWriter {}
+class _FakeRoute extends Fake implements RouteData<dynamic> {
+  _FakeRoute(this.name);
 
-class _MockRouteData extends Mock implements RouteData<dynamic> {}
+  @override
+  final String name;
+}
+
+class _FakePage extends Fake implements AutoRoutePage<dynamic> {
+  _FakePage(String name) : routeData = _FakeRoute(name);
+
+  @override
+  final RouteData<dynamic> routeData;
+}
+
+class _MockPendingWriter extends Mock implements PendingIntentWriter {}
 
 class _FakeRouteMatch extends Fake implements RouteMatch<dynamic> {}
 
-RouteData<dynamic> _routeNamed(String name) {
-  final page = _MockRouteData();
-  when(() => page.name).thenReturn(name);
-  return page;
-}
+RouteData<dynamic> _routeNamed(String name) => _FakeRoute(name);
 
 void main() {
   late bool signedIn;
   late bool phoneVerified;
-  late SignInRequest signInRequest;
-  late RegistrationRequest registrationRequest;
+  late bool sessionEnded;
+  UserStatus? statusOf;
+  late List<String> openRoutes;
+  late List<String> pushed;
+  late List<Completer<void>> frames;
   late _MockPendingWriter writer;
   late _MockStackRouter stackRouter;
   late ClientAppRouteGuard guard;
@@ -46,28 +55,46 @@ void main() {
     signedIn = false;
     phoneVerified = false;
     log = [];
-    signInRequest = SignInRequest();
-    registrationRequest = RegistrationRequest();
-    addTearDown(signInRequest.dispose);
-    addTearDown(registrationRequest.dispose);
+    sessionEnded = false;
+    statusOf = null;
+    openRoutes = [];
+    pushed = [];
+    frames = [];
     writer = _MockPendingWriter();
     when(() => writer.write(any())).thenAnswer((_) async {
-      // The sign-in flow must not be requested before the intent is written.
-      log.add('write:${signInRequest.requested.value}');
+      // The sign-in flow must not be pushed before the intent is written.
+      log.add('write:${pushed.contains(ClientAuthPaths.signIn)}');
     });
     stackRouter = _MockStackRouter();
+    when(() => stackRouter.stack).thenAnswer(
+      (_) => [for (final name in openRoutes) _FakePage(name)],
+    );
     when(
       () => stackRouter.pushPath(any(), onFailure: any(named: 'onFailure')),
-    ).thenAnswer((_) async => null);
-    when(() => stackRouter.removeWhere(any())).thenReturn(true);
+    ).thenAnswer((invocation) async {
+      pushed.add(invocation.positionalArguments.single as String);
+      return null;
+    });
+    when(() => stackRouter.removeWhere(any())).thenAnswer((invocation) {
+      final test =
+          invocation.positionalArguments.single
+              as bool Function(RouteData<dynamic>);
+      openRoutes.removeWhere((name) => test(_FakeRoute(name)));
+      return true;
+    });
     guard = ClientAppRouteGuard(
       isSignedIn: () => signedIn,
       isPhoneVerified: () => phoneVerified,
-      signInRequest: signInRequest,
-      registrationRequest: registrationRequest,
       pendingWriter: writer,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
+      accountStatus: () => statusOf,
+      sessionEnded: () => sessionEnded,
+      nextFrame: () {
+        final frame = Completer<void>();
+        frames.add(frame);
+        return frame.future;
+      },
     );
     router = ClientAppRouter(routeGuard: guard);
     addTearDown(router.dispose);
@@ -92,7 +119,16 @@ void main() {
     );
     final result = await completer.future;
     await pumpEventQueue();
+    if (result.continueNavigation) openRoutes.add(match.name);
     return result.continueNavigation;
+  }
+
+  /// A frame ends: the guard forgets the pushes it waited for.
+  Future<void> frame() async {
+    for (final frame in frames) {
+      if (!frame.isCompleted) frame.complete();
+    }
+    await pumpEventQueue();
   }
 
   String? pushedPath() {
@@ -109,14 +145,17 @@ void main() {
     () => stackRouter.pushPath(any(), onFailure: any(named: 'onFailure')),
   );
 
+  /// The guest was sent to `/sign-in` once, and nothing else was pushed.
+  void expectSignInPushed() => expect(pushed, [ClientAuthPaths.signIn]);
+
   group('routes resolve', () {
     final cases = <String, String>{
       ClientEventsPaths.eventPageOf('e1'): EventPageRoute.name,
       ClientProfilePaths.publicProfileOf('u1'): PublicProfileRoute.name,
       ClientAppPaths.profileWallOf('u1'): ProfileWallRoute.name,
       ClientAppPaths.requestWallOf('r1'): RequestWallRoute.name,
-      ClientAuthPaths.signInWith(): SignInGateRoute.name,
-      ClientAuthPaths.signUp: SignUpGateRoute.name,
+      ClientAuthPaths.signInWith(): AuthWrapperRoute.name,
+      ClientAuthPaths.signUp: RegistrationRoute.name,
       ClientProfilePaths.deletionNoticeDue(): DeletionNoticeRoute.name,
       ClientAuthPaths.phoneVerification: PhoneVerificationWrapperRoute.name,
     };
@@ -164,60 +203,149 @@ void main() {
     });
   });
 
-  group('gate paths', () {
-    test('sign-in flips the sign-in request and blocks', () async {
-      registrationRequest.request();
-
-      final proceeds = await navigate(ClientAuthPaths.signInWith());
-
-      expect(proceeds, isFalse);
-      expect(signInRequest.requested.value, isTrue);
-      expect(registrationRequest.requested.value, isFalse);
+  group('the sign-in flow and the registration (BRQ-01 R18, AC22)', () {
+    test('/sign-in opens for a guest', () async {
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      expectNothingPushed();
     });
 
-    test('sign-in works for a signed-in user too', () async {
-      signedIn = true;
+    test('/sign-up opens for a guest', () async {
+      expect(await navigate(ClientAuthPaths.signUp), isTrue);
+    });
+
+    test('/sign-in opens over the registration and removes it', () async {
+      openRoutes.add(RegistrationRoute.name);
+
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      expect(openRoutes, [AuthWrapperRoute.name]);
+    });
+
+    test('/sign-up opens over the sign-in and removes it', () async {
+      openRoutes.add(AuthWrapperRoute.name);
+
+      expect(await navigate(ClientAuthPaths.signUp), isTrue);
+      expect(openRoutes, [RegistrationRoute.name]);
+    });
+
+    test('opening one removes the deletion notice too', () async {
+      openRoutes.add(DeletionNoticeRoute.name);
+
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      expect(openRoutes, [AuthWrapperRoute.name]);
+    });
+
+    test('a flow that is open is not opened twice', () async {
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      await frame();
 
       expect(await navigate(ClientAuthPaths.signInWith()), isFalse);
-      expect(signInRequest.requested.value, isTrue);
+      expect(openRoutes, [AuthWrapperRoute.name]);
     });
 
-    test('sign-up flips the registration request and blocks', () async {
-      signInRequest.request();
+    test('two pushes in the same turn open one flow', () async {
+      final first = navigate(ClientAuthPaths.signInWith());
+      final second = navigate(ClientAuthPaths.signInWith());
 
-      final proceeds = await navigate(ClientAuthPaths.signUp);
+      expect(await first, isTrue);
+      expect(await second, isFalse);
+    });
 
-      expect(proceeds, isFalse);
-      expect(registrationRequest.requested.value, isTrue);
-      expect(signInRequest.requested.value, isFalse);
+    test('a push that was refused or failed is forgotten after the '
+        'frame', () async {
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      // The route never reached the stack.
+      openRoutes.clear();
+      expect(await navigate(ClientAuthPaths.signInWith()), isFalse);
+
+      await frame();
+
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+    });
+
+    test('a later step opened by path is refused, for a guest too', () async {
+      for (final path in [
+        '${ClientAuthPaths.signIn}/code',
+        '${ClientAuthPaths.signUp}/birth-date',
+        '${ClientAuthPaths.signUp}/stop',
+        '${ClientAuthPaths.signUp}/profile',
+      ]) {
+        expect(await navigate(path), isFalse, reason: path);
+      }
+      expect(openRoutes, isEmpty);
     });
 
     test(
-      'the deletion notice opens for a guest and closes the flows',
+      'is refused for a signed-in user whose session is intact (D6)',
       () async {
-        signInRequest.request();
-        registrationRequest.request();
+        signedIn = true;
 
-        final proceeds = await navigate(
-          ClientProfilePaths.deletionNoticeDue(
-            dueOn: DateTime.utc(2026, 12, 31).toIso8601String(),
-          ),
-        );
-
-        expect(proceeds, isTrue);
-        expect(signInRequest.requested.value, isFalse);
-        expect(registrationRequest.requested.value, isFalse);
+        expect(await navigate(ClientAuthPaths.signInWith()), isFalse);
+        expect(await navigate(ClientAuthPaths.signUp), isFalse);
       },
     );
 
-    test('the deletion notice is refused while a user is signed in', () async {
+    test('opens for a signed-in user whose session ended', () async {
       signedIn = true;
-      signInRequest.request();
+      sessionEnded = true;
+
+      expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      await frame();
+      expect(await navigate(ClientAuthPaths.signUp), isTrue);
+      expect(openRoutes, [RegistrationRoute.name]);
+    });
+
+    test(
+      'the session end is checked before the account status (G1, R4)',
+      () async {
+        signedIn = true;
+        sessionEnded = true;
+        for (final status in [UserStatus.suspended, UserStatus.banned]) {
+          statusOf = status;
+          openRoutes.clear();
+          await frame();
+
+          expect(
+            await navigate(ClientAuthPaths.signInWith()),
+            isTrue,
+            reason: status.name,
+          );
+        }
+      },
+    );
+
+    test(
+      'a restricted account whose session is intact cannot open it',
+      () async {
+        signedIn = true;
+        statusOf = UserStatus.suspended;
+
+        expect(await navigate(ClientAuthPaths.signInWith()), isFalse);
+      },
+    );
+  });
+
+  group('the deletion notice', () {
+    test('opens for a guest and removes the flows', () async {
+      openRoutes.addAll([AuthWrapperRoute.name, RegistrationRoute.name]);
+
+      final proceeds = await navigate(
+        ClientProfilePaths.deletionNoticeDue(
+          dueOn: DateTime.utc(2026, 12, 31).toIso8601String(),
+        ),
+      );
+
+      expect(proceeds, isTrue);
+      expect(openRoutes, [DeletionNoticeRoute.name]);
+    });
+
+    test('is refused while a user is signed in, who keeps the flows', () async {
+      signedIn = true;
+      openRoutes.add(AuthWrapperRoute.name);
 
       final proceeds = await navigate(ClientProfilePaths.deletionNoticeDue());
 
       expect(proceeds, isFalse);
-      expect(signInRequest.requested.value, isTrue);
+      expect(openRoutes, [AuthWrapperRoute.name]);
       expectNothingPushed();
     });
   });
@@ -226,7 +354,6 @@ void main() {
     test('opens the event page', () async {
       expect(await navigate(ClientEventsPaths.eventPageOf('e1')), isTrue);
       expectNothingPushed();
-      expect(signInRequest.requested.value, isFalse);
     });
 
     test('meets the registration wall on a profile', () async {
@@ -288,10 +415,9 @@ void main() {
               as PendingAction;
       expect(action.type, PendingAction.openChatType);
       expect(action.eventId, 'e1');
-      // The action was written before the sign-in flow was requested.
+      // The action was written before the sign-in flow was pushed.
       expect(log, ['write:false']);
-      expect(signInRequest.requested.value, isTrue);
-      expectNothingPushed();
+      expectSignInPushed();
     });
 
     test('is signed in first for the event form, with the action', () async {
@@ -303,7 +429,7 @@ void main() {
               as PendingAction;
       expect(action.type, PendingAction.createEventType);
       expect(log, ['write:false']);
-      expect(signInRequest.requested.value, isTrue);
+      expectSignInPushed();
     });
 
     test('the event form with a duplicate also needs sign-in', () async {
@@ -311,7 +437,7 @@ void main() {
         await navigate(ClientEventsPaths.duplicateEvent('e1')),
         isFalse,
       );
-      expect(signInRequest.requested.value, isTrue);
+      expectSignInPushed();
     });
 
     test('is signed in first to block, with no pending action', () async {
@@ -321,7 +447,7 @@ void main() {
 
       expect(proceeds, isFalse);
       verifyNever(() => writer.write(any()));
-      expect(signInRequest.requested.value, isTrue);
+      expectSignInPushed();
     });
 
     test('cannot open the scanner', () async {
@@ -329,17 +455,18 @@ void main() {
 
       expect(proceeds, isFalse);
       verifyNever(() => writer.write(any()));
-      expect(signInRequest.requested.value, isFalse);
       expectNothingPushed();
     });
 
-    test('a sign-in request drops a registration request', () async {
-      registrationRequest.request();
+    test('the sign-in drops a registration in progress', () async {
+      openRoutes.add(RegistrationRoute.name);
 
       await navigate(ClientChatsPaths.chatOf('e1'));
+      // The push the guard made reaches the guard again, as it does in the
+      // router.
+      expect(await navigate(pushed.single), isTrue);
 
-      expect(registrationRequest.requested.value, isFalse);
-      expect(signInRequest.requested.value, isTrue);
+      expect(openRoutes, [AuthWrapperRoute.name]);
     });
 
     test('the private invitation and the walls pass untouched (BRQ-01 R1, '
@@ -368,9 +495,9 @@ void main() {
           ClientSafetyPaths.decisionOf('d1'),
           ClientSafetyPaths.automatedDecisionOf('d1'),
         ]) {
-          signInRequest.clear();
+          pushed.clear();
           expect(await navigate(path), isFalse, reason: path);
-          expect(signInRequest.requested.value, isTrue, reason: path);
+          expectSignInPushed();
         }
         verifyNever(() => writer.write(any()));
       },
@@ -384,14 +511,14 @@ void main() {
         ClientSafetyPaths.blockedUsers,
         ClientNotificationsPaths.settings,
       ]) {
-        signInRequest.clear();
+        pushed.clear();
         clearInteractions(writer);
         expect(await navigate(path), isFalse, reason: path);
         verify(
           () =>
               writer.write(const PendingDestination.tab(ClientMainTab.profile)),
         ).called(1);
-        expect(signInRequest.requested.value, isTrue, reason: path);
+        expectSignInPushed();
       }
     });
   });
@@ -469,7 +596,6 @@ void main() {
         expect(await navigate(path), isFalse, reason: path);
       }
       verifyNever(() => writer.write(any()));
-      expect(signInRequest.requested.value, isFalse);
       expectNothingPushed();
     });
 
@@ -483,7 +609,6 @@ void main() {
         expect(await navigate(path), isTrue, reason: path);
       }
       verifyNever(() => writer.write(any()));
-      expect(signInRequest.requested.value, isFalse);
       expectNothingPushed();
     });
   });

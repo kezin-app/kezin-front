@@ -8,8 +8,6 @@ import 'package:client_app/src/common/presentation/screens/profile_tab_screen.da
 import 'package:client_app/src/common/presentation/screens/profile_wall_screen.dart';
 import 'package:client_app/src/common/presentation/screens/request_wall_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
-import 'package:client_app/src/common/presentation/screens/sign_in_gate_screen.dart';
-import 'package:client_app/src/common/presentation/screens/sign_up_gate_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_attendance/client_attendance.dart';
@@ -26,17 +24,12 @@ import 'package:shared/shared.dart';
 
 part 'client_app_router.gr.dart';
 
-/// Root paths of the sign-in flow and the registration presented above a
-/// page pushed over the root. Only the `AuthFlowPresenter` opens them.
-const String _signInFlowPath = '/sign-in-flow';
-const String _registrationFlowPath = '/sign-up-flow';
-
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class ClientAppRouter extends RootStackRouter {
   ClientAppRouter({required this.routeGuard});
 
-  /// Decides what a path does for a guest and for the gate paths (see
-  /// [ClientAppRouteGuard]).
+  /// Decides what a path does for a guest, for a signed-in user and for the
+  /// auth routes (see [ClientAppRouteGuard]).
   final ClientAppRouteGuard routeGuard;
 
   @override
@@ -68,25 +61,17 @@ class ClientAppRouter extends RootStackRouter {
     // 108.1): the Organizer's QR code.
     ...clientAttendanceRoutes,
     ...clientEventsSharingRoutes,
-    // The sign-in flow and the registration above a page pushed over the
-    // root, which hides the ones of the root stack (`AuthFlowPresenter`).
-    ...clientAuthFlowRoutesAt(
-      signInPath: _signInFlowPath,
-      registrationPath: _registrationFlowPath,
-    ),
+    // The sign-in flow and the registration (`ClientAuthPaths.signIn`,
+    // `signUp`): real root routes above whatever the person sees.
+    ...clientAuthFlowRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: ClientAppPaths.profileWall),
     AutoRoute(page: RequestWallRoute.page, path: ClientAppPaths.requestWall),
-    // Gate paths: the guard turns them into root stack state and blocks the
-    // navigation, so their pages are never built.
-    AutoRoute(page: SignInGateRoute.page, path: ClientAuthPaths.signIn),
-    AutoRoute(page: SignUpGateRoute.page, path: ClientAuthPaths.signUp),
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',
       initial: true,
       children: [
         AutoRoute(page: SplashRoute.page, path: 'splash'),
-        ...clientAuthRoutes,
         ...clientProfileRootRoutes,
         // BRQ-01 R18: Feed · My events · ⊕ · Notifications · Profile, in
         // the order of `ClientMainTab` (⊕ is an action, not a tab).

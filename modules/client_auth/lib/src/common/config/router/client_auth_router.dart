@@ -26,7 +26,7 @@ part 'client_auth_router.gr.dart';
 class ClientAuthRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-    ...clientAuthRoutes,
+    ...clientAuthFlowRoutes,
     ...clientAuthPhoneVerificationRoutes,
     ...clientAuthRiskAcknowledgmentRoutes,
   ];
@@ -73,41 +73,27 @@ final List<AutoRoute> _signInSteps = [
   AutoRoute(page: AuthCodeRoute.page, path: ClientAuthNavigationPaths.code),
 ];
 
-final List<AutoRoute> clientAuthRoutes = [
-  AutoRoute(
-    page: AuthWrapperRoute.page,
-    path: ClientAuthNavigationPaths.auth,
-    children: _signInSteps,
-  ),
-  AutoRoute(
-    page: RegistrationRoute.page,
-    path: ClientAuthNavigationPaths.registration,
-    children: registrationRoutes,
-  ),
-];
-
-/// The same sign-in flow and registration as routes of the app's root
-/// router, at the given root paths. A page pushed over the root hides the
-/// flows of the root stack (`clientAuthRoutes`); the app presents them with
-/// these instead, above that page.
+/// The sign-in flow and the registration as routes of the app's root router,
+/// at `ClientAuthPaths.signIn` and `ClientAuthPaths.signUp`. They open above
+/// whatever the person sees: the shell, a tab or a page pushed over it. Their
+/// steps (`phone`, `code`, `consents`, ...) are children that the flow opens
+/// itself; the app's route guard refuses a step opened by path.
 ///
-/// The flow leaves at once, with no exit animation: a route that is still
-/// leaving takes the pageless routes above it along (the "Continue with
-/// joining?" prompt a pending action opens right after the sign-in).
-List<AutoRoute> clientAuthFlowRoutesAt({
-  required String signInPath,
-  required String registrationPath,
-}) => [
+/// Each flow slides up and leaves at once, with no exit animation: a route
+/// that is still leaving takes the pageless routes above it along (the
+/// "Continue with joining?" prompt a pending action opens right after the
+/// sign-in).
+final List<AutoRoute> clientAuthFlowRoutes = [
   CustomRoute<void>(
     page: AuthWrapperRoute.page,
-    path: signInPath,
+    path: ClientAuthPaths.signIn,
     transitionsBuilder: TransitionsBuilders.slideBottom,
     reverseDuration: Duration.zero,
     children: _signInSteps,
   ),
   CustomRoute<void>(
     page: RegistrationRoute.page,
-    path: registrationPath,
+    path: ClientAuthPaths.signUp,
     transitionsBuilder: TransitionsBuilders.slideBottom,
     reverseDuration: Duration.zero,
     children: registrationRoutes,

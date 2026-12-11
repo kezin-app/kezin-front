@@ -151,14 +151,11 @@ void main() {
       expect(app.shows('MainNavigationRoute'), isFalse);
     });
 
-    // Fails today: above a page the flow is a root route, and the guard
-    // refuses it to a restricted account. "Sign in" then ends on the guest
-    // Feed with no flow. Story 1-4 checks "session ended" before the account
-    // status (risk R4) and removes this skip.
+    // The session end is checked before the account status (risk R4): the
+    // guard refuses `/sign-in` to a restricted account, except after its
+    // session ended.
     testWidgets('over the appeal form: the flow opens on top, and signing in '
-        'returns to the form (SKIPPED until story 1-4 fixes the guard)', (
-      tester,
-    ) async {
+        'returns to the form', (tester) async {
       final app = await pumpSuspended(tester);
       await app.open(ClientSafetyPaths.appealOf('case-1'));
       expect(app.rootStack.last, AppealFormRoute.name);
@@ -170,7 +167,17 @@ void main() {
 
       _expectNoFlow(app);
       expect(app.rootStack, [RootNavigationRoute.name, AppealFormRoute.name]);
-    }, skip: true);
+    });
+
+    testWidgets('a suspended account whose session is intact cannot open the '
+        'sign-in by path (D6)', (tester) async {
+      final app = await pumpSuspended(tester);
+
+      await app.open(ClientAuthPaths.signInWith());
+
+      _expectNoFlow(app);
+      expect(app.routeChain.last, AccountRestrictedRoute.name);
+    });
   });
 
   group('G2: two quick taps open one flow (BRQ-01 S2)', () {
@@ -460,5 +467,132 @@ void main() {
 
     expect(find.text(profile.userDeletionRequestedDueOn(dueOn)), findsNothing);
     await _expectGuestFeed(tester, app);
+  });
+
+  group('G5: the session load fails after sign-in (D3, BRQ-01 S2, spec '
+      '101-5)', () {
+    testWidgets('above a page: the flow and the page close, the failure page '
+        'shows and the intent stays stored', (tester) async {
+      final l10n = await _l10n();
+      final events = await _eventsL10n();
+      final app = await _openEvent(tester);
+      await tapVisible(tester, _button(events.eventActionJoin));
+      _expectSignInShown(app);
+      FakeCallControl.instance.failNextOffline(
+        FakeUserProfileRemoteDataSource.getCurrentUserOp,
+      );
+
+      await signInThroughTheApp(tester);
+
+      _expectNoFlow(app);
+      expect(app.rootStack, [RootNavigationRoute.name]);
+      expect(find.text(l10n.sessionLoadFailureTitle), findsOneWidget);
+      expect(find.text(l10n.retry), findsOneWidget);
+      expect(
+        find.text(l10n.pendingActionTitle(events.pendingJoinLabel)),
+        findsNothing,
+        reason: 'nothing resumes on a failure',
+      );
+      expect(
+        await _pending(tester),
+        const PendingAction(type: PendingAction.joinEventType, eventId: 'e-1'),
+        reason: 'the intent stays for the next sign-in',
+      );
+    });
+
+    testWidgets('from a tab: the flow closes and the failure page shows', (
+      tester,
+    ) async {
+      final l10n = await _l10n();
+      final app = await _askFromTab(tester, l10n.mainNavigationNotifications);
+      FakeCallControl.instance.failNextOffline(
+        FakeUserProfileRemoteDataSource.getCurrentUserOp,
+      );
+
+      await signInThroughTheApp(tester);
+
+      _expectNoFlow(app);
+      expect(app.rootStack, [RootNavigationRoute.name]);
+      expect(find.text(l10n.sessionLoadFailureTitle), findsOneWidget);
+    });
+  });
+
+  group('G6: another account signs in after the session expired (D4, '
+      'BRQ-01 S2)', () {
+    testWidgets('over an open event form: the form closes and the person '
+        'lands on the Feed', (tester) async {
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        viewer: const ClientViewer.signedIn(),
+      );
+      await app.open(ClientEventsPaths.createEvent());
+      expect(app.rootStack, [RootNavigationRoute.name, EventEditorRoute.name]);
+
+      await _expireAndAskToSignIn(tester);
+      _expectSignInShown(app);
+      await signInThroughTheApp(
+        tester,
+        account: const ClientViewer.signedIn(userId: 'user-2'),
+      );
+
+      _expectNoFlow(app);
+      expect(app.rootStack, [RootNavigationRoute.name]);
+      expect(app.shows('FeedTabRoute'), isTrue);
+      expect(find.byType(KezinPhoneField, skipOffstage: false), findsNothing);
+    });
+  });
+
+  group('the sign-in swapped for the registration during a re-sign-in (D7, '
+      'BRQ-01 A18, S5)', () {
+    testWidgets('the flow counts as open and the stale user stays under it; '
+        'completing the registration lands on the Feed', (tester) async {
+      final app = await pumpClientApp(
+        tester,
+        app: const App(),
+        // Not the user the registration creates (`user-1`).
+        viewer: const ClientViewer.signedIn(userId: 'old-user'),
+      );
+      await app.open(ClientEventsPaths.createEvent());
+      await _expireAndAskToSignIn(tester);
+
+      await signInWithoutAccountThroughTheApp(tester);
+
+      _expectRegistrationShown(app);
+      expect(app.rootStack, [
+        RootNavigationRoute.name,
+        EventEditorRoute.name,
+        RegistrationRoute.name,
+      ], reason: 'the stale user and its form stay under the registration');
+
+      await fillRegistrationThroughTheApp(tester);
+      await submitRegistrationThroughTheApp(tester);
+
+      _expectNoFlow(app);
+      expect(app.rootStack, [RootNavigationRoute.name]);
+      expect(app.shows('FeedTabRoute'), isTrue);
+    });
+  });
+
+  group('a later step opened by path (BRQ-01 AC22, risk R5)', () {
+    testWidgets('does nothing while the flow is open', (tester) async {
+      final l10n = await _l10n();
+      final app = await _askFromTab(tester, l10n.mainNavigationNotifications);
+      final before = app.rootStack;
+
+      await app.open('${ClientAuthPaths.signIn}/code');
+
+      expect(app.rootStack, before);
+      _expectSignInShown(app);
+    });
+
+    testWidgets('opens nothing for a guest', (tester) async {
+      final app = await pumpClientApp(tester, app: const App());
+
+      await app.open('${ClientAuthPaths.signUp}/profile');
+
+      _expectNoFlow(app);
+      expect(app.rootStack, [RootNavigationRoute.name]);
+    });
   });
 }

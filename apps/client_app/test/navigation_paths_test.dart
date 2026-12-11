@@ -1,7 +1,5 @@
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -15,16 +13,10 @@ void main() {
   late ClientAppRouter router;
 
   setUp(() {
-    final signInRequest = SignInRequest();
-    final registrationRequest = RegistrationRequest();
-    addTearDown(signInRequest.dispose);
-    addTearDown(registrationRequest.dispose);
     router = ClientAppRouter(
       routeGuard: ClientAppRouteGuard(
         isSignedIn: () => true,
         isPhoneVerified: () => false,
-        signInRequest: signInRequest,
-        registrationRequest: registrationRequest,
         pendingWriter: _MockPendingWriter(),
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,

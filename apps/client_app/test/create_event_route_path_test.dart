@@ -1,5 +1,6 @@
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
+import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +39,7 @@ void main() {
 
       expect(opened, isTrue);
       expect(harness.written, isEmpty);
-      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.signInPushed, isFalse);
     });
 
     test('a guest is sent to sign-in with the pending create_event, '
@@ -49,17 +50,18 @@ void main() {
       expect(harness.written, [
         const PendingAction(type: PendingAction.createEventType),
       ]);
-      expect(harness.signInRequestedAtWrite, [false]);
-      expect(harness.signInRequest.requested.value, isTrue);
+      expect(harness.signInPushedAtWrite, [false]);
+      expect(harness.signInPushed, isTrue);
     });
 
     test('the sign-in replaces a registration in progress', () async {
-      harness.registrationRequest.request();
+      harness.openRoutes.add(RegistrationRoute.name);
 
       await harness.navigate(ClientEventsPaths.createEvent());
+      // The push of the guard reaches the guard again, as in the router.
+      await harness.navigate(harness.pushedPaths.single);
 
-      expect(harness.registrationRequest.requested.value, isFalse);
-      expect(harness.signInRequest.requested.value, isTrue);
+      expect(harness.openRoutes, [AuthWrapperRoute.name]);
     });
   });
 

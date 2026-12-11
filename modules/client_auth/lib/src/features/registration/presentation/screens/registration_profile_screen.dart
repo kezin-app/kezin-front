@@ -51,7 +51,7 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
   void _onSubmitChanged(BuildContext context, RegistrationState state) {
     switch (state.submitStatus) {
       case SuccessStateStatus():
-        // The root resolver drops the flow once the user loads (D6).
+        // The app closes the flow once the user has loaded.
         context.read<CoreNavigationBloc>().add(
           const CoreNavigationEvent.authenticated(),
         );

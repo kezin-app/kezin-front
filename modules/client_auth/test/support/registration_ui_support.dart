@@ -15,7 +15,7 @@ import 'auth_ui_support.dart';
 
 /// Opens the registration over a host page (as the app stacks it over the
 /// guest shell) with the token of a new identity held. [path] is a step of
-/// the registration (`/registration/birth-date`).
+/// the registration (`/test-sign-up/birth-date`).
 Future<ClientTestRouter> openRegistration(
   WidgetTester tester, {
   Locale locale = const Locale('en'),

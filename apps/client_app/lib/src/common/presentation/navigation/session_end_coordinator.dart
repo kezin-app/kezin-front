@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -14,10 +15,13 @@ import 'package:shared/shared.dart';
 ///
 /// - [SessionEndReason.expired]: a "Sign in" dialog over the current
 ///   screen. The stale user stays in the [UserBloc] while it is open, so
-///   the screen and its form stay mounted. "Sign in" stacks the sign-in
-///   flow over it; signing in closes the flow onto the same screen. "Not
-///   now", closing the flow without signing in, or a failing flow end in
-///   guest mode.
+///   the screen and its form stay mounted. "Sign in" opens `/sign-in` over
+///   it; signing in closes the flow onto the same screen. "Not now" or a
+///   flow closed without signing in end in guest mode. The flow counts as
+///   closed when, after a frame, neither `/sign-in` nor `/sign-up` is on the
+///   root stack; a number with no account swaps one for the other, which
+///   keeps the flow open and the stale user in place until the registration
+///   completes or closes.
 /// - [SessionEndReason.revoked]: a "You were signed out" popup, then guest
 ///   mode.
 ///
@@ -27,31 +31,33 @@ import 'package:shared/shared.dart';
 class SessionEndCoordinator {
   SessionEndCoordinator({
     required this.userBloc,
-    required this.signInRequest,
+    required this.router,
     required this.context,
     this.restrictionHolder,
-    this.onOtherAccountSignedIn,
-    this.onGuestMode,
+    this.forgetIntent,
+    this.closePages,
   }) {
-    signInRequest.requested.addListener(_onSignInRequestChanged);
     _userSubscription = userBloc.stream.listen(_onUserState);
   }
 
   final UserBloc userBloc;
-  final SignInRequest signInRequest;
+
+  /// The root router: it opens `/sign-in` and tells whether a flow is open.
+  final StackRouter router;
 
   /// Forgotten when the session ends, so a later sign-in starts clean.
   final AccountRestrictionHolder? restrictionHolder;
 
-  /// Called when another account than the one that expired signs in again:
-  /// what the previous account was about to do is forgotten (Story 101.7,
-  /// D6).
-  final VoidCallback? onOtherAccountSignedIn;
+  /// Forgets what the previous account was about to do (Story 101.7, D6): when
+  /// another account than the one that expired signs in again, and at a
+  /// logout.
+  final Future<void> Function()? forgetIntent;
 
-  /// Called when the session ended for good and the user is a guest again:
-  /// the pages above the shell (a form of the signed-out user) close, so the
-  /// guest lands on the shell (spec 101-5: "guest mode, Feed").
-  final VoidCallback? onGuestMode;
+  /// Closes the pages above the shell (a form of the signed-out user), so the
+  /// person lands on the shell: when the session ended for good and the user
+  /// is a guest again (spec 101-5: "guest mode, Feed"), and when another
+  /// account signed in (D4).
+  final VoidCallback? closePages;
 
   /// The context of the root navigator, or null before it exists.
   final BuildContext? Function() context;
@@ -65,6 +71,18 @@ class SessionEndCoordinator {
   bool _reSigningIn = false;
   bool _closing = false;
   String? _staleUserId;
+
+  /// A flow was on the root stack since the re-sign-in began.
+  bool _flowSeen = false;
+
+  /// The push of the flow ended without the flow on the stack.
+  bool _pushEnded = false;
+  bool _watching = false;
+  bool _disposed = false;
+
+  /// Whether the session has ended and the stale user is still shown: the
+  /// person may sign in again, whatever the account status is.
+  bool get sessionEnded => _ended;
 
   /// Reports of the factory's session endings go to [handle]. They are not
   /// awaited: the interceptor waits for its handler, and the dialog waits
@@ -80,7 +98,7 @@ class SessionEndCoordinator {
   void dispose() {
     final handler = _factoryHandler;
     if (handler != null) _factory?.unregisterSessionEndHandler(handler);
-    signInRequest.requested.removeListener(_onSignInRequestChanged);
+    _disposed = true;
     unawaited(_userSubscription?.cancel());
   }
 
@@ -88,6 +106,16 @@ class SessionEndCoordinator {
   /// closes once the user is refreshed; otherwise the user is refreshed.
   void onAuthenticated() {
     if (!completeReSignIn()) userBloc.add(const UserEvent.refreshUser());
+  }
+
+  /// The user logs out: what they were about to do is forgotten first, so it
+  /// cannot race with a later save, then the session is closed.
+  Future<void> signOut() async {
+    try {
+      await forgetIntent?.call();
+    } finally {
+      userBloc.add(const UserEvent.logout());
+    }
   }
 
   /// Reports that the session ended. Always resolves; the dialog result is
@@ -168,46 +196,102 @@ class SessionEndCoordinator {
 
     if (signIn ?? false) {
       // The flow keeps `_busy` set until it ends.
-      _reSigningIn = true;
-      signInRequest.request();
+      _startReSignIn();
       return;
     }
     _busy = false;
     _enterGuestMode();
   }
 
-  Future<void> _closeSignInAfterRefresh() async {
-    User? fresh;
-    try {
-      fresh = await settledUser(userBloc, refresh: true);
-    } on Object {
-      userBloc.add(const UserEvent.refreshUser());
-    } finally {
-      _reSigningIn = false;
-      _closing = false;
-      _busy = false;
-      _ended = false;
-      signInRequest.clear();
-      // Another account must not land on the previous user's screens and
-      // forms: the root stack rebuilds itself on the Feed when the user id
-      // changes.
-      if (fresh != null && fresh.id != _staleUserId) {
-        onOtherAccountSignedIn?.call();
-      }
-    }
+  /// Opens `/sign-in` and watches the root stack for the flow to close.
+  void _startReSignIn() {
+    _reSigningIn = true;
+    _flowSeen = false;
+    _pushEnded = false;
+    _watchAfterFrames();
+    unawaited(
+      router
+          .pushPath<Object?>(ClientAuthPaths.signIn)
+          .then<void>(
+            (_) => _onPushEnded(),
+            onError: (Object _) => _onPushEnded(),
+          ),
+    );
   }
 
-  /// The flow was closed without signing in: guest mode.
-  void _onSignInRequestChanged() {
-    if (signInRequest.requested.value || !_reSigningIn || _closing) return;
+  /// The future of the push ends on Back, and when a refused push never shows
+  /// the flow. It does not end when the flow is removed while covered or
+  /// swapped for the registration, so it only asks for a look at the stack.
+  void _onPushEnded() {
+    _pushEnded = true;
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  /// Looks at the root stack after every frame while the flow is open. A flow
+  /// that the user leaves with Back, that a guard swaps, or that another part
+  /// of the app removes, changes what the navigator shows, so a frame follows.
+  void _watchAfterFrames() {
+    if (_watching) return;
+    _watching = true;
+    void look(Duration _) {
+      _checkFlow();
+      if (_reSigningIn && !_closing && !_disposed) {
+        WidgetsBinding.instance.addPostFrameCallback(look);
+      } else {
+        _watching = false;
+      }
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback(look);
+  }
+
+  /// Decides from the root stack, after the frame, whether the flow is
+  /// closed: neither `/sign-in` nor `/sign-up` is on it.
+  void _checkFlow() {
+    if (!_reSigningIn || _closing || _disposed) return;
+    if (AuthFlowRoutes.isOpen(router)) {
+      _flowSeen = true;
+      return;
+    }
+    if (!_flowSeen && !_pushEnded) return;
     _reSigningIn = false;
     _busy = false;
     _enterGuestMode();
   }
 
+  Future<void> _closeSignInAfterRefresh() async {
+    UserState? fresh;
+    try {
+      fresh = await refreshedUserState(userBloc);
+    } on Object {
+      if (!_disposed) userBloc.add(const UserEvent.refreshUser());
+    } finally {
+      _reSigningIn = false;
+      _closing = false;
+      _busy = false;
+      _ended = false;
+      // The app may have gone away while the user loaded: its router is
+      // disposed then.
+      if (!_disposed) _closeReSignIn(fresh);
+    }
+  }
+
+  /// Closes the flow onto the screen that fits [fresh], the loaded state.
+  void _closeReSignIn(UserState? fresh) {
+    AuthFlowRoutes.close(router);
+    if (fresh == null) return;
+    final user = fresh.user;
+    if (user?.id == _staleUserId) return;
+    // Another account, or a guest, must not land on the previous user's
+    // screens and forms: the root stack rebuilds itself when the user
+    // changes, and the pages above it close (D4).
+    closePages?.call();
+    if (user != null) unawaited(forgetIntent?.call());
+  }
+
   void _enterGuestMode() {
     userBloc.add(const UserEvent.refreshUser());
-    onGuestMode?.call();
+    closePages?.call();
   }
 
   void _onUserState(UserState state) {

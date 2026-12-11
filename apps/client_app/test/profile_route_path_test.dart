@@ -192,7 +192,7 @@ void main() {
         ),
       );
       expect(harness.written, hasLength(3));
-      expect(harness.signInRequest.requested.value, isTrue);
+      expect(harness.signInPushed, isTrue);
     });
   });
 

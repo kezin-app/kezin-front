@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
@@ -15,40 +13,74 @@ class MockPendingIntentWriter extends Mock implements PendingIntentWriter {}
 
 class MockRouteData extends Mock implements RouteData<dynamic> {}
 
+class FakeRouteData extends Fake implements RouteData<dynamic> {
+  FakeRouteData(this.name);
+
+  @override
+  final String name;
+}
+
+class FakeAutoRoutePage extends Fake implements AutoRoutePage<dynamic> {
+  FakeAutoRoutePage(String name) : routeData = FakeRouteData(name);
+
+  @override
+  final RouteData<dynamic> routeData;
+}
+
 /// A real [ClientAppRouter] and [ClientAppRouteGuard] with a mocktail
-/// [StackRouter] for what the guard pushes, so a test navigates by path and
-/// reads what the guard did without building any screen.
+/// [StackRouter] for what the guard pushes and removes, so a test navigates by
+/// path and reads what the guard did without building any screen.
+///
+/// The mock stack is a list of route names ([openRoutes]): the guard reads it
+/// and removes from it. A frame passes when the test calls [endFrame].
 class PathNavigationHarness {
   PathNavigationHarness({this.signedIn = false}) {
     registerFallbackValue(const PendingAction(type: 'fallback'));
     registerFallbackValue((RouteData<dynamic> _) => true);
     when(() => writer.write(any())).thenAnswer((invocation) async {
       written.add(invocation.positionalArguments.single as PendingIntent);
-      signInRequestedAtWrite.add(signInRequest.requested.value);
+      signInPushedAtWrite.add(signInPushed);
     });
-    when(() => stack.pushPath<Object?>(any())).thenAnswer((_) async => null);
-    when(() => stack.removeWhere(any())).thenReturn(true);
+    when(() => stack.stack).thenAnswer(
+      (_) => [for (final name in openRoutes) FakeAutoRoutePage(name)],
+    );
+    when(() => stack.pushPath<Object?>(any())).thenAnswer((invocation) async {
+      pushedPaths.add(invocation.positionalArguments.single as String);
+      return null;
+    });
+    when(() => stack.removeWhere(any())).thenAnswer((invocation) {
+      final test =
+          invocation.positionalArguments.single
+              as bool Function(RouteData<dynamic>);
+      openRoutes.removeWhere((name) => test(FakeRouteData(name)));
+      return true;
+    });
     guard = ClientAppRouteGuard(
       isSignedIn: () => signedIn,
       isPhoneVerified: () => false,
-      signInRequest: signInRequest,
-      registrationRequest: registrationRequest,
       pendingWriter: writer,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
+      accountStatus: () => status,
+      sessionEnded: () => sessionEnded,
+      nextFrame: () {
+        final frame = Completer<void>();
+        frames.add(frame);
+        return frame.future;
+      },
     );
     router = ClientAppRouter(routeGuard: guard);
-    addTearDown(() {
-      router.dispose();
-      signInRequest.dispose();
-      registrationRequest.dispose();
-    });
+    addTearDown(router.dispose);
   }
 
   bool signedIn;
 
-  final SignInRequest signInRequest = SignInRequest();
-  final RegistrationRequest registrationRequest = RegistrationRequest();
+  /// Whether the session has ended and the stale user is still shown.
+  bool sessionEnded = false;
+
+  /// The account status of the signed-in user; null: active.
+  UserStatus? status;
+
   final MockPendingIntentWriter writer = MockPendingIntentWriter();
 
   /// What the guard pushes or removes on the stack.
@@ -57,11 +89,24 @@ class PathNavigationHarness {
   late final ClientAppRouteGuard guard;
   late final ClientAppRouter router;
 
+  /// The names of the routes on the mock root stack, bottom first.
+  final List<String> openRoutes = [];
+
+  /// The frames the guard waits for; [endFrame] completes them.
+  final List<Completer<void>> frames = [];
+
   /// The intents the guard wrote, in order.
   final List<PendingIntent> written = [];
 
-  /// For each write: whether the sign-in was already requested by then.
-  final List<bool> signInRequestedAtWrite = [];
+  /// The paths the guard pushed, in order.
+  final List<String> pushedPaths = [];
+
+  /// For each write: whether `/sign-in` was already pushed by then.
+  final List<bool> signInPushedAtWrite = [];
+
+  /// Whether the guard pushed `/sign-in`.
+  bool get signInPushed =>
+      pushedPaths.any((path) => path.startsWith(ClientAuthPaths.signIn));
 
   /// The route [path] resolves to on the app router, or fails the test.
   RouteMatch<dynamic> match(String path) {
@@ -71,12 +116,24 @@ class PathNavigationHarness {
   }
 
   /// Runs [path] through the guard; `true` when the navigation continues.
+  /// A route the guard lets through is put on the mock stack, as the router
+  /// would, so the next navigation sees it.
   Future<bool> navigate(String path) async {
     final completer = Completer<ResolverResult>();
-    final resolver = NavigationResolver(router, completer, match(path));
+    final route = match(path);
+    final resolver = NavigationResolver(router, completer, route);
     guard.onNavigation(resolver, stack);
     final result = await completer.future;
     await pumpEventQueue();
+    if (result.continueNavigation) openRoutes.add(route.name);
     return result.continueNavigation;
+  }
+
+  /// A frame ends: the guard forgets the pushes it was waiting for.
+  Future<void> endFrame() async {
+    for (final frame in frames) {
+      if (!frame.isCompleted) frame.complete();
+    }
+    await pumpEventQueue();
   }
 }
