@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_app/app/localization/admin_accept_language_headers_provider.dart';
 import 'package:admin_app/di/di.dart';
-import 'package:admin_app/src/common/config/network/admin_accept_language_headers_provider.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';

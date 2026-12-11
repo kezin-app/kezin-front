@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:admin_app/src/common/admin_app_localization_x.dart';
-import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
-import 'package:admin_app/src/common/config/router/admin_app_router.dart';
-import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
+import 'package:admin_app/app/localization/admin_app_localization_x.dart';
+import 'package:admin_app/app/localization/app_localization_config.dart';
+import 'package:admin_app/src/desktop_gate/admin_desktop_gate.dart';
+import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
