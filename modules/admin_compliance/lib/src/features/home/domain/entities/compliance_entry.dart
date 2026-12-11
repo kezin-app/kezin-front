@@ -25,8 +25,7 @@ enum ComplianceEntry {
     AdminStaffRole.support,
   }),
 
-  /// The app versions and the map configuration (Story 207.3); read by
-  /// every role.
+  /// The app versions (Story 207.3); read by every role.
   appConfig({
     AdminStaffRole.superAdmin,
     AdminStaffRole.admin,

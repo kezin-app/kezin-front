@@ -44,18 +44,4 @@ class AppConfigRepositoryImpl implements AppConfigRepository {
         );
         return response.toEntity();
       });
-
-  @override
-  FutureEither<MapConfig> getMapConfig() => _run(
-    'getMapConfig',
-    () async => (await _remoteDataSource.getMapConfig()).toEntity(),
-  );
-
-  @override
-  FutureEither<MapConfig> updateMapConfig(MapConfig config) => _run(
-    'updateMapConfig',
-    () async => (await _remoteDataSource.updateMapConfig(
-      config.toRequest(),
-    )).toEntity(),
-  );
 }

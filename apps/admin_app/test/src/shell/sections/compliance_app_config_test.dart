@@ -5,8 +5,8 @@ import 'package:shared/admin_navigation.dart';
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
 
-/// Story 207.3 in the shell: the app versions and the map configuration by
-/// role (BRQ-01 S9, R15; BRQ-14 S3 step 4, R7; BRQ-13 4.2).
+/// Story 207.3 in the shell: the app versions by role (BRQ-01 S9,
+/// R15; BRQ-13 4.2).
 void main() {
   usePackageAssets();
 
@@ -56,31 +56,13 @@ void main() {
     );
   });
 
-  testWidgets('the map attribution must keep the OSM credit', (tester) async {
-    await open(tester, AdminStaffRole.admin);
-    await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Attribution'),
-      'Tiles',
-    );
-    final save = find.widgetWithText(KezinButton, 'Save map');
-    await tester.ensureVisible(save);
-    await tester.pump();
-    await tester.tap(save);
-    await ShellHarness.settle(tester);
-    expect(
-      find.textContaining('The attribution must contain'),
-      findsOneWidget,
-    );
-  });
-
   for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
-    testWidgets('${role.name} reads the versions and the map only', (
+    testWidgets('${role.name} reads the versions only', (
       tester,
     ) async {
       await open(tester, role);
       expect(find.text('iOS'), findsOneWidget);
       expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
-      expect(find.widgetWithText(KezinButton, 'Save map'), findsNothing);
     });
   }
 
@@ -89,7 +71,7 @@ void main() {
     await harness.signIn(tester, AdminStaffRole.support);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
-    await tester.tap(find.text('App versions and map'));
+    await tester.tap(find.text('App versions'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(

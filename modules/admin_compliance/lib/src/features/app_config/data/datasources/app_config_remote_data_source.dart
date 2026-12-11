@@ -1,7 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:injectable/injectable.dart';
 
-/// The `admin_app_configs_*` operations of the app versions and the map:
+/// The `admin_app_configs_*` operations of the app versions:
 /// answers with the generated client's types or throws what it throws (a
 /// `DioException`).
 abstract class AppConfigRemoteDataSource {
@@ -10,12 +10,6 @@ abstract class AppConfigRemoteDataSource {
   Future<AdminAppVersion> updateVersion(
     ClientPlatform platform,
     AdminAppVersionUpdateRequest body,
-  );
-
-  Future<AdminAppMapConfig> getMapConfig();
-
-  Future<AdminAppMapConfig> updateMapConfig(
-    AdminAppMapConfigUpdateRequest body,
   );
 }
 
@@ -41,13 +35,4 @@ class AppConfigRemoteDataSourceImpl implements AppConfigRemoteDataSource {
     platform: platform,
     body: body,
   );
-
-  @override
-  Future<AdminAppMapConfig> getMapConfig() =>
-      _api.adminAppConfigs.adminAppConfigsGetMapConfig();
-
-  @override
-  Future<AdminAppMapConfig> updateMapConfig(
-    AdminAppMapConfigUpdateRequest body,
-  ) => _api.adminAppConfigs.adminAppConfigsUpdateMapConfig(body: body);
 }
