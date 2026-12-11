@@ -7,7 +7,6 @@ import 'package:client_app/src/common/config/router/client_app_route_guard.dart'
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
 // The blocs of the flow steps are internal to client_auth; `testing.dart`
 // gives the test their types to mock, the way the app's DI provides them.

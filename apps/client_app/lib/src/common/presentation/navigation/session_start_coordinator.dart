@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:shared/shared.dart';

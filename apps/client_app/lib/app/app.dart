@@ -14,8 +14,6 @@ import 'package:client_app/src/common/presentation/navigation/pending_actions.da
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
-import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_feed/client_feed.dart';

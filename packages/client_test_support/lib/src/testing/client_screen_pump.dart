@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
@@ -118,7 +116,7 @@ Future<ClientTestRouter> pumpClientRoutes(
   final app = MultiRepositoryProvider(
     providers: [
       RepositoryProvider<CurrentUserReader>.value(
-        value: _UserBlocCurrentUserReader(userBloc),
+        value: UserBlocCurrentUserReader(userBloc),
       ),
       RepositoryProvider<PendingIntentWriter>.value(
         value: shell.pendingIntentWriter,
@@ -166,7 +164,7 @@ Future<ClientTestRouter> pumpClientRoutes(
 void _wireGates(ClientTestRouter shell) {
   final session = shell.viewerSession;
   shell.phoneVerificationGate = ClientPhoneVerificationGate(
-    currentUser: () => _settledUser(shell.userBloc),
+    currentUser: () => settledUser(shell.userBloc),
     openPath: (path) async {
       shell
         ..phoneVerificationPrompts += 1
@@ -174,7 +172,7 @@ void _wireGates(ClientTestRouter shell) {
       final answer = shell.phoneVerificationAnswer;
       if (answer ?? false) {
         session.viewer = session.viewer.copyWith(phoneVerified: true);
-        await _settledUser(shell.userBloc, refresh: true);
+        await settledUser(shell.userBloc, refresh: true);
       }
       return answer;
     },
@@ -202,31 +200,4 @@ void _wireGates(ClientTestRouter shell) {
       ),
     ),
   );
-}
-
-/// The user once the `UserBloc` has answered (the same wait the app does).
-Future<User?> _settledUser(UserBloc bloc, {bool refresh = false}) async {
-  if (!refresh) {
-    final state = bloc.state;
-    if (!state.status.isLoading && !state.status.isInitial) return state.user;
-  }
-  final settled = bloc.stream.firstWhere(
-    (state) => !state.status.isLoading && !state.status.isInitial,
-    orElse: () => bloc.state,
-  );
-  if (refresh) bloc.add(const UserEvent.refreshUser());
-  try {
-    return (await settled.timeout(const Duration(seconds: 5))).user;
-  } on TimeoutException {
-    return bloc.state.user;
-  }
-}
-
-class _UserBlocCurrentUserReader implements CurrentUserReader {
-  const _UserBlocCurrentUserReader(this._userBloc);
-
-  final UserBloc _userBloc;
-
-  @override
-  String? get userId => _userBloc.state.user?.id;
 }
