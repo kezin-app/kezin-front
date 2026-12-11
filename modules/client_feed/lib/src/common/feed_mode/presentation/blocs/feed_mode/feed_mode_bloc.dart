@@ -27,9 +27,12 @@ class FeedModeBloc extends Bloc<FeedModeEvent, FeedModeState> {
 
   Future<void> _onStarted(_Started event, Emitter<FeedModeState> emit) async {
     final result = await _load(const NoParams());
-    // A failed read leaves the default; the server still orders the feed by
-    // the stored mode and the next toggle saves an explicit value.
-    emit(state.copyWith(mode: result.getOrElse(() => FeedMode.personalized)));
+    // A toggle made meanwhile is newer than what was read.
+    if (state.saving) return;
+    // A failed read keeps the mode shown, at first the default; the server
+    // still orders the feed by the stored mode and the next toggle saves an
+    // explicit value.
+    emit(state.copyWith(mode: result.getOrElse(() => state.mode)));
   }
 
   Future<void> _onToggled(_Toggled event, Emitter<FeedModeState> emit) async {

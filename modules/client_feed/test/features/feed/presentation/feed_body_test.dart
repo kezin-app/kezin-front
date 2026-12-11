@@ -39,12 +39,15 @@ import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.
 import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_category_chips.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_refresh_gap.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_entry.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_screen.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -211,7 +214,7 @@ void main() {
           ],
           child: MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light(),
+            theme: KezinTheme.light().copyWith(platform: defaultTargetPlatform),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientFeedLocalizations.delegate,
@@ -453,6 +456,63 @@ void main() {
       verify(() => useCase(const LoadFeedParams())).called(2);
       expect(text('Sunday hike e-9'), findsOneWidget);
     });
+
+    testWidgets(
+      'a pull keeps the top in place and spins between the chips and the list',
+      (tester) async {
+        answer(1, Right(feedPage([feedCard()])));
+        await pump(tester);
+        final reload = Completer<Either<Failure, FeedPage>>();
+        when(
+          () => useCase(const LoadFeedParams()),
+        ).thenAnswer((_) => reload.future);
+        final chips = find.byType(FeedCategoryChips);
+        final card = find.byType(KezinEventCard);
+        final spinner = find.byType(RefreshProgressIndicator);
+        final chipsAtRest = tester.getRect(chips);
+        final cardAtRest = tester.getTopLeft(card).dy;
+
+        // The pull has to pass a quarter of the 4000 high test view.
+        final gesture = await tester.startGesture(tester.getCenter(card));
+        for (var i = 0; i < 30; i++) {
+          await gesture.moveBy(const Offset(0, 100));
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+
+        expect(tester.getRect(chips), chipsAtRest);
+        expect(
+          tester.getTopLeft(spinner).dy,
+          greaterThanOrEqualTo(chipsAtRest.bottom),
+        );
+        expect(tester.getTopLeft(card).dy, greaterThan(cardAtRest));
+
+        await gesture.up();
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+
+        expect(tester.getRect(chips), chipsAtRest);
+        expect(
+          tester.getTopLeft(spinner).dy,
+          greaterThanOrEqualTo(chipsAtRest.bottom),
+        );
+        expect(
+          tester.getBottomLeft(spinner).dy,
+          lessThanOrEqualTo(
+            tester.getBottomLeft(find.byType(FeedRefreshGap)).dy,
+          ),
+        );
+
+        reload.complete(Right(feedPage([feedCard()])));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+
+        expect(spinner, findsNothing);
+        expect(tester.getTopLeft(card).dy, cardAtRest);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
   });
 
   group('few events and an empty city (Story 103.7)', () {
