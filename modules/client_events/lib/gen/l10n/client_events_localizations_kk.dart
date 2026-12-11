@@ -529,6 +529,20 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceAddressTitle => 'Кездесу мекенжайы';
 
   @override
+  String get eventPlacePopularTitle => 'Танымал орындар';
+
+  @override
+  String get eventPlaceBrowseEmptyDescription => 'Басқа атауды көріңіз.';
+
+  @override
+  String get eventPlaceBrowseEmptyCategoryDescription =>
+      '«Барлығы» немесе басқа санатты таңдаңыз.';
+
+  @override
+  String get eventPlaceBrowseErrorDescription =>
+      'Интернетті тексеріп, қайталаңыз.';
+
+  @override
   String eventPlaceHoursOpen(String hours) {
     return 'Ашық $hours';
   }

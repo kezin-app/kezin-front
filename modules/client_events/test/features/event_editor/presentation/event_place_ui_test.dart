@@ -203,6 +203,48 @@ void main() {
     });
   });
 
+  group('every popular place, from "All" of the feed (BRQ-03 S1 step 6)', () {
+    Future<ClientTestRouter> openPlaces(WidgetTester tester) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      final shell = await pumpClientRoutes(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      unawaited(shell.root.pushPath(ClientEventsPaths.popularPlaces));
+      await settleClient(tester);
+      return shell;
+    }
+
+    testWidgets('lists the whole catalog without "Enter address"; a tap '
+        'opens the page of the place', (tester) async {
+      await openPlaces(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlacePopularTitle), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
+      expect(find.text('Tea House'), findsOneWidget);
+      expect(find.text(l10n.eventPlaceEnterAddress), findsNothing);
+
+      await tapAndSettle(tester, find.text('Kok-Zhailau'));
+      expect(buttonLabelled(l10n.eventPlaceCreateHere), findsOneWidget);
+      expect(buttonLabelled(l10n.eventPlaceChoose), findsNothing);
+    });
+
+    testWidgets('a search never points to an address', (tester) async {
+      await openPlaces(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await _typeSearch(tester, find.byType(KezinSearchBar), 'tea');
+      expect(find.text(l10n.eventPlaceFound(1)), findsOneWidget);
+      expect(find.text(l10n.eventPlaceNotInCatalog), findsNothing);
+      await _typeSearch(tester, find.byType(KezinSearchBar), 'nothing like it');
+      expect(
+        find.text(l10n.eventPlaceBrowseEmptyDescription),
+        findsOneWidget,
+      );
+    });
+  });
+
   group('place details (BRQ-04 S7.3, S7.4, AC16)', () {
     Future<_Opened> openDetails(
       WidgetTester tester, {

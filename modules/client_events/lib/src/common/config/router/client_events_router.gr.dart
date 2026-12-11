@@ -548,6 +548,22 @@ class PlacePageRouteArgs {
 }
 
 /// generated route for
+/// [PopularPlacesScreen]
+class PopularPlacesRoute extends PageRouteInfo<void> {
+  const PopularPlacesRoute({List<PageRouteInfo>? children})
+    : super(PopularPlacesRoute.name, initialChildren: children);
+
+  static const String name = 'PopularPlacesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const PopularPlacesScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [PrivateInviteScreen]
 class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
   PrivateInviteRoute({

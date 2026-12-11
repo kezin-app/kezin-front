@@ -10,6 +10,10 @@ abstract final class ClientEventsPaths {
   /// (Story 105.7).
   static const String eventEditor = '/create-event';
 
+  /// A root path: every popular place, opened by "All" of "Popular places"
+  /// (BRQ-03 S1 step 6); a guest is sent to sign-in first (BRQ-01 R1).
+  static const String popularPlaces = '/places';
+
   /// A root path: the page of a catalog place, opened from "Popular places"
   /// (BRQ-03 A12); a guest is sent to sign-in first (BRQ-01 R1).
   static const String placePage = '/place/:placeId';
