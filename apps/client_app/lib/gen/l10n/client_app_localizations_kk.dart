@@ -27,66 +27,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get registrationWallRegister => 'Тіркелу';
-
-  @override
-  String get registrationWallSignIn => 'Аккаунтыңыз бар ма? Кіру';
-
-  @override
-  String get myEventsWallTitle => 'Мұнда сіздің кездесулеріңіз болады';
-
-  @override
-  String get myEventsWallDescription =>
-      'Тіркеліңіз — сіз жазылған кездесулер чаттарымен бірге осында пайда болады.';
-
-  @override
-  String get myEventsWallBenefitSignUps =>
-      'Сіздің жазылуларыңыз бен кездесулеріңіз';
-
-  @override
-  String get myEventsWallBenefitChats => 'Кездесу чаттары';
-
-  @override
-  String get myEventsWallBenefitReminders =>
-      'Еске салғыштар және қатысуды растау';
-
-  @override
-  String get notificationsWallTitle => 'Мұнда хабарландырулар болады';
-
-  @override
-  String get notificationsWallDescription =>
-      'Тіркелгеннен кейін мұнда кездесулеріңіздегі өзгерістер, өтінімдер мен өтініштерге жауаптар келеді.';
-
-  @override
-  String get notificationsWallBenefitChanges =>
-      'Кездесулеріңізді ауыстыру және болдырмау';
-
-  @override
-  String get notificationsWallBenefitReplies =>
-      'Өтінімдер мен өтініштерге жауаптар';
-
-  @override
-  String get notificationsWallBenefitInvitations => 'Кездесуге шақырулар';
-
-  @override
-  String get profileWallTitle => 'Профиліңізді жасаңыз';
-
-  @override
-  String get profileWallDescription =>
-      'Профильмен кездесулерге жазылып, өз кездесулеріңізді өткізе аласыз.';
-
-  @override
-  String get profileWallBenefitProfile =>
-      'Мұқабасы мен қызығушылықтары бар профиль';
-
-  @override
-  String get profileWallBenefitEvents => 'Өз кездесулеріңізді құру';
-
-  @override
-  String get profileWallBenefitSettings =>
-      'Баптаулар, келісімдер және деректер';
-
-  @override
   String get profilePreferencesNotificationsAndSounds =>
       'Хабарландырулар мен дыбыстар';
 

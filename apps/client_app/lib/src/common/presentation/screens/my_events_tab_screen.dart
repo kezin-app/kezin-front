@@ -1,6 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/client_app_localization_x.dart';
-import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,23 +14,13 @@ class MyEventsTabScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final userId = context.select<UserBloc, String?>(
       (bloc) => bloc.state.user?.id,
     );
     final guest = userId == null;
     return MainTabTickerMode(
       child: guest
-          ? GuestTabWall(
-              tab: ClientMainTab.myEvents,
-              title: l10n.myEventsWallTitle,
-              description: l10n.myEventsWallDescription,
-              benefits: [
-                l10n.myEventsWallBenefitSignUps,
-                l10n.myEventsWallBenefitChats,
-                l10n.myEventsWallBenefitReminders,
-              ],
-            )
+          ? const MyEventsGuestWall()
           : MyEventsView(
               ownerId: userId,
               onFindEvent: () =>

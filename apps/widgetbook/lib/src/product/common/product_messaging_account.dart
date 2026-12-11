@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:kezin_widgetbook/src/product/common/guest_wall_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -20,6 +21,7 @@ abstract final class ProductMessagingAccount {
     'AuthHero',
     'LogoutOptions',
     'RegistrationWall',
+    'GuestWall',
     'ReportForm',
     'BlockConfirmation',
   ];
@@ -32,6 +34,7 @@ abstract final class ProductMessagingAccount {
     'AuthHero',
     'OTPLimitDialog',
     'RegistrationWall',
+    'GuestWall',
   ];
 
   /// `Product / Common / Messaging`.
@@ -51,6 +54,11 @@ abstract final class ProductMessagingAccount {
 
   /// Panels: Figma 560 and the narrowest 320.
   static const List<double> panelWidths = [560, 320];
+
+  /// A guest wall page: a phone width and the narrowest 320; the page is as
+  /// tall as a phone.
+  static const List<double> wallPageWidths = [390, 320];
+  static const double wallPageHeight = 720;
 
   /// Overlay contents: Figma 408 / 392 / 358 and the narrowest 320.
   static const List<double> sheetWidths = [408, 320];
@@ -227,6 +235,7 @@ abstract final class ProductMessagingAccount {
     _authHero(),
     _logoutOptions(),
     _registrationWall(),
+    _guestWall(),
     _reportForm(),
     _blockConfirmation(),
   ];
@@ -502,6 +511,41 @@ abstract final class ProductMessagingAccount {
               onDocuments: () {},
             ),
           ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _guestWall() => WidgetbookComponent(
+    name: 'GuestWall',
+    useCases: [
+      for (final (name, showBackBar) in const [
+        ('Tab', false),
+        ('Full page', true),
+      ])
+        WidgetbookUseCase(
+          name: name,
+          builder: (context) {
+            final (title, description, benefits) = wallContexts.entries
+                .firstWhere((entry) => entry.key == 'MyEvents')
+                .value;
+            return ActionStage(
+              width: _width(context, wallPageWidths),
+              child: SizedBox(
+                height: wallPageHeight,
+                child: GuestWallStage(
+                  child: GuestWall(
+                    title: title,
+                    description: description,
+                    benefits: benefits,
+                    destination: const PendingDestination.tab(
+                      ClientMainTab.myEvents,
+                    ),
+                    showBackBar: showBackBar,
+                  ),
+                ),
+              ),
+            );
+          },
         ),
     ],
   );

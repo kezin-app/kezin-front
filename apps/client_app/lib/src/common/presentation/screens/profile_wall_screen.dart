@@ -22,6 +22,7 @@ class ProfileWallScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final shared = SharedLocalizations.of(context);
     final padding =
         MediaQuery.paddingOf(context) +
         const EdgeInsets.all(KezinSpacing.spacing24);
@@ -43,12 +44,12 @@ class ProfileWallScreen extends StatelessWidget {
                   l10n.otherProfileWallBenefitJoin,
                   l10n.otherProfileWallBenefitChats,
                 ],
-                registerLabel: l10n.registrationWallRegister,
+                registerLabel: shared.registrationWallRegister,
                 onRegister: () => context.startSignIn(
                   intent: PendingDestination.profile(userId),
                   mode: SignInMode.register,
                 ),
-                signInLabel: l10n.registrationWallSignIn,
+                signInLabel: shared.registrationWallSignIn,
                 onSignIn: () => context.startSignIn(
                   intent: PendingDestination.profile(userId),
                 ),

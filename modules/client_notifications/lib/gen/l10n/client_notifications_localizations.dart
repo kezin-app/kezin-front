@@ -379,6 +379,36 @@ abstract class ClientNotificationsLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get notificationTypeOther;
+
+  /// Title of the guest wall of the notifications tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notifications will be here'**
+  String get notificationsWallTitle;
+
+  /// Description under the title of the guest wall of the notifications tab.
+  ///
+  /// In en, this message translates to:
+  /// **'After you register, changes to your meetups and replies to your requests and appeals will arrive here.'**
+  String get notificationsWallDescription;
+
+  /// What an account unlocks: a benefit row of the guest wall of the notifications tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled and cancelled meetups'**
+  String get notificationsWallBenefitChanges;
+
+  /// What an account unlocks: a benefit row of the guest wall of the notifications tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies to requests and appeals'**
+  String get notificationsWallBenefitReplies;
+
+  /// What an account unlocks: a benefit row of the guest wall of the notifications tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup invitations'**
+  String get notificationsWallBenefitInvitations;
 }
 
 class _ClientNotificationsLocalizationsDelegate

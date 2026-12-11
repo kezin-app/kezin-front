@@ -162,4 +162,22 @@ class ClientNotificationsLocalizationsEn
 
   @override
   String get notificationTypeOther => 'Other';
+
+  @override
+  String get notificationsWallTitle => 'Your notifications will be here';
+
+  @override
+  String get notificationsWallDescription =>
+      'After you register, changes to your meetups and replies to your requests and appeals will arrive here.';
+
+  @override
+  String get notificationsWallBenefitChanges =>
+      'Rescheduled and cancelled meetups';
+
+  @override
+  String get notificationsWallBenefitReplies =>
+      'Replies to requests and appeals';
+
+  @override
+  String get notificationsWallBenefitInvitations => 'Meetup invitations';
 }

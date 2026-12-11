@@ -43,7 +43,6 @@ export 'src/features/auth/presentation/widgets/common/kezin_account_menu_item.da
 export 'src/features/auth/presentation/widgets/common/kezin_auth_hero.dart';
 export 'src/features/auth/presentation/widgets/common/kezin_logout_options.dart';
 export 'src/features/auth/presentation/widgets/common/kezin_otp_limit_dialog.dart';
-export 'src/features/auth/presentation/widgets/common/kezin_registration_wall.dart';
 export 'src/features/catalogs/data/datasources/catalog_remote_data_source.dart';
 export 'src/features/catalogs/data/repositories/catalog_repository_impl.dart';
 export 'src/features/catalogs/domain/entities/catalog_category.dart';
@@ -88,4 +87,6 @@ export 'src/features/shell/domain/contracts/pending_action_registry.dart';
 export 'src/features/shell/domain/contracts/pending_intent_store.dart';
 export 'src/features/shell/domain/contracts/request_action_registry.dart';
 export 'src/features/shell/presentation/navigation/core_navigation_listener.dart';
+export 'src/features/shell/presentation/widgets/common/guest_wall.dart';
 export 'src/features/shell/presentation/widgets/common/kezin_footer_link.dart';
+export 'src/features/shell/presentation/widgets/common/kezin_registration_wall.dart';

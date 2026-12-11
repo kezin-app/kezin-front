@@ -50,5 +50,25 @@
   "planSavedEmptyTitle": "Әзірге ештеңе сақталмаған",
   "planSavedEmptyDescription": "Кездесуді кейінге сақтау үшін оның карточкасындағы бетбелгіні басыңыз.",
   "planChatEntry": "Чат",
-  "planChatEntryUnread": "Чат · {count}"
+  "planChatEntryUnread": "Чат · {count}",
+  "myEventsWallTitle": "Мұнда сіздің кездесулеріңіз болады",
+  "@myEventsWallTitle": {
+    "description": "Title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallDescription": "Тіркеліңіз — сіз жазылған кездесулер чаттарымен бірге осында пайда болады.",
+  "@myEventsWallDescription": {
+    "description": "Description under the title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitSignUps": "Сіздің жазылуларыңыз бен кездесулеріңіз",
+  "@myEventsWallBenefitSignUps": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitChats": "Кездесу чаттары",
+  "@myEventsWallBenefitChats": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitReminders": "Еске салғыштар және қатысуды растау",
+  "@myEventsWallBenefitReminders": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  }
 }

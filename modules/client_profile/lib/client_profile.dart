@@ -22,6 +22,7 @@ export 'src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc
 export 'src/features/own_profile/presentation/widgets/own_profile_view.dart';
 export 'src/features/profile/presentation/blocs/user/user_bloc.dart';
 export 'src/features/profile/presentation/blocs/user_profile/user_profile_bloc.dart';
+export 'src/features/profile/presentation/widgets/profile_guest_wall.dart';
 export 'src/features/profile/presentation/widgets/profile_scope.dart';
 export 'src/features/profile/presentation/widgets/profile_sign_out_group.dart';
 export 'src/features/profile_photos/domain/entities/photo_kind.dart';

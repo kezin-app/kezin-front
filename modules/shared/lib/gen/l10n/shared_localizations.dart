@@ -412,6 +412,18 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Open Talker'**
   String get debugTalkerOpen;
+
+  /// Primary button of the guest wall: opens registration.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registrationWallRegister;
+
+  /// Text button of the guest wall: opens sign-in for an existing account.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get registrationWallSignIn;
 }
 
 class _SharedLocalizationsDelegate

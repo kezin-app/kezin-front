@@ -13,7 +13,6 @@ import 'package:client_app/src/common/presentation/navigation/user_bloc_current_
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
-import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 // The phone step's and the registration's blocs are internal to
@@ -532,14 +531,14 @@ void main() {
         'state goes (R13)', (tester) async {
       await pumpApp(tester);
       await tapTab(tester, 'My events');
-      final before = tester.state<State>(find.byType(GuestTabWall).first);
+      final before = tester.state<State>(find.byType(GuestWall).first);
 
       await emitMaintenance(tester, blocking);
       await emitMaintenance(tester, const MaintenanceState());
 
       expect(find.textContaining('under maintenance'), findsNothing);
       expect(
-        tester.state<State>(find.byType(GuestTabWall).first),
+        tester.state<State>(find.byType(GuestWall).first),
         same(before),
       );
     });
@@ -749,19 +748,19 @@ void main() {
     ) async {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
-      final before = tester.state<State>(find.byType(GuestTabWall).first);
+      final before = tester.state<State>(find.byType(GuestWall).first);
 
       await emitAppUpdate(tester, optional);
       expect(find.byType(KezinBanner), findsOneWidget);
       expect(
-        tester.state<State>(find.byType(GuestTabWall).first),
+        tester.state<State>(find.byType(GuestWall).first),
         same(before),
       );
 
       await emitAppUpdate(tester, const AppUpdateState());
       expect(find.byType(KezinBanner), findsNothing);
       expect(
-        tester.state<State>(find.byType(GuestTabWall).first),
+        tester.state<State>(find.byType(GuestWall).first),
         same(before),
       );
     });
@@ -984,7 +983,7 @@ void main() {
       final viewport = tester.getRect(
         find
             .descendant(
-              of: find.byType(GuestTabWall),
+              of: find.byType(GuestWall),
               matching: find.byType(Scrollable),
             )
             .first,
@@ -1122,58 +1121,6 @@ void main() {
 
       expect(position(notifications).pixels, 0);
       expect(position(myEvents).pixels, 150);
-    });
-  });
-
-  group('guest tab wall', () {
-    testWidgets('Register and Sign in open the sign-in path in their mode '
-        'after saving the tab', (tester) async {
-      final router = MockStackRouter();
-      when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
-      await tester.pumpWidget(
-        RepositoryProvider<PendingIntentWriter>.value(
-          value: pendingWriter,
-          child: MaterialApp(
-            theme: KezinTheme.light(),
-            locale: const Locale('en'),
-            localizationsDelegates:
-                AppLocalizationConfig.appLocalizationsDelegates,
-            supportedLocales: AppLocalizationConfig.supportedLocales,
-            home: StackRouterScope(
-              controller: router,
-              stateHash: 0,
-              child: const GuestTabWall(
-                tab: ClientMainTab.myEvents,
-                title: 'Title',
-                description: 'Description',
-                benefits: ['One'],
-              ),
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Register'));
-      await tester.pump();
-      await tester.pump();
-      await tester.tap(find.text('Already have an account? Sign in'));
-      await tester.pump();
-      await tester.pump();
-
-      verifyInOrder([
-        () => pendingWriter.write(
-          const PendingDestination.tab(ClientMainTab.myEvents),
-        ),
-        () => router.pushPath<Object?>(
-          ClientAuthPaths.signInWith(mode: SignInMode.register.name),
-        ),
-        () => pendingWriter.write(
-          const PendingDestination.tab(ClientMainTab.myEvents),
-        ),
-        () => router.pushPath<Object?>(
-          ClientAuthPaths.signInWith(mode: SignInMode.signIn.name),
-        ),
-      ]);
     });
   });
 

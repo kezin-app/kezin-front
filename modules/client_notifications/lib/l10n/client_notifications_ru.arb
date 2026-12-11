@@ -45,5 +45,25 @@
   "notificationTypeAccount": "Входы и аккаунт",
   "notificationTypeDataExport": "Выгрузка моих данных",
   "notificationTypeCheckOff": "Напоминание отметить, кто был",
-  "notificationTypeOther": "Другое"
+  "notificationTypeOther": "Другое",
+  "notificationsWallTitle": "Здесь будут уведомления",
+  "@notificationsWallTitle": {
+    "description": "Title of the guest wall of the notifications tab."
+  },
+  "notificationsWallDescription": "После регистрации сюда придут изменения ваших встреч, ответы на заявки и обращения.",
+  "@notificationsWallDescription": {
+    "description": "Description under the title of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitChanges": "Перенос и отмена ваших встреч",
+  "@notificationsWallBenefitChanges": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitReplies": "Ответы на заявки и обращения",
+  "@notificationsWallBenefitReplies": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitInvitations": "Приглашения на встречи",
+  "@notificationsWallBenefitInvitations": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  }
 }

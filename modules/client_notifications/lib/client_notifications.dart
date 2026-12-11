@@ -7,5 +7,6 @@ export 'src/common/config/router/client_notifications_router.dart';
 export 'src/features/notification_center/domain/usecases/refresh_notification_badge_use_case.dart';
 export 'src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
 export 'src/features/notification_center/presentation/widgets/notification_center_view.dart';
+export 'src/features/notification_center/presentation/widgets/notifications_guest_wall.dart';
 export 'src/features/push/presentation/widgets/push_host.dart';
 export 'src/features/push/presentation/widgets/push_prompt_banner.dart';

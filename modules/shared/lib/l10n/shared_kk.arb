@@ -51,5 +51,13 @@
   "adminNotAvailableTitle": "Рөліңіз үшін қолжетімсіз",
   "adminNotAvailableDescription": "Рөліңіз бұл экранды ашуға немесе бұл әрекетті орындауға мүмкіндік бермейді. Қолжетімділік қажет болса, суперәкімшіге хабарласыңыз.",
   "profileViewAvatar": "Профиль фотосын ашу",
-  "debugTalkerOpen": "Talker ашу"
+  "debugTalkerOpen": "Talker ашу",
+  "registrationWallRegister": "Тіркелу",
+  "@registrationWallRegister": {
+    "description": "Primary button of the guest wall: opens registration."
+  },
+  "registrationWallSignIn": "Аккаунтыңыз бар ма? Кіру",
+  "@registrationWallSignIn": {
+    "description": "Text button of the guest wall: opens sign-in for an existing account."
+  }
 }

@@ -39,6 +39,9 @@ Future<ClientAppHandle> _pump(
 Future<ClientAppLocalizations> _l10n(ClientLayout layout) =>
     ClientAppLocalizations.delegate.load(layout.locale);
 
+Future<SharedLocalizations> _sharedL10n(ClientLayout layout) =>
+    SharedLocalizations.delegate.load(layout.locale);
+
 void main() {
   testClientLayouts('the guest shell: Feed and the bar', (
     tester,
@@ -63,7 +66,10 @@ void main() {
         },
       );
 
-      expect(find.text(l10n.registrationWallRegister), findsOneWidget);
+      expect(
+        find.text((await _sharedL10n(layout)).registrationWallRegister),
+        findsOneWidget,
+      );
     });
   }
 
@@ -218,7 +224,10 @@ void main() {
     final l10n = await _l10n(layout);
     final app = await _pump(tester, layout);
     await tapMainTab(tester, l10n.mainNavigationProfile);
-    await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+    await tapVisible(
+      tester,
+      find.text((await _sharedL10n(layout)).registrationWallSignIn),
+    );
     await tester.runAsync(
       () => sl<PendingIntentStore>().save(
         const PendingAction(type: PendingAction.createEventType),

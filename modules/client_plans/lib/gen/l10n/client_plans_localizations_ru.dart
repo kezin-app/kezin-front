@@ -208,4 +208,21 @@ class ClientPlansLocalizationsRu extends ClientPlansLocalizations {
   String planChatEntryUnread(String count) {
     return 'Чат · $count';
   }
+
+  @override
+  String get myEventsWallTitle => 'Здесь будут ваши встречи';
+
+  @override
+  String get myEventsWallDescription =>
+      'Зарегистрируйтесь — и встречи, на которые вы записались, появятся здесь вместе с их чатами.';
+
+  @override
+  String get myEventsWallBenefitSignUps => 'Ваши записи и ваши встречи';
+
+  @override
+  String get myEventsWallBenefitChats => 'Чаты встреч';
+
+  @override
+  String get myEventsWallBenefitReminders =>
+      'Напоминания и подтверждение участия';
 }

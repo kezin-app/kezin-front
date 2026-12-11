@@ -185,4 +185,10 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get debugTalkerOpen => 'Открыть Talker';
+
+  @override
+  String get registrationWallRegister => 'Зарегистрироваться';
+
+  @override
+  String get registrationWallSignIn => 'Уже есть аккаунт? Войти';
 }

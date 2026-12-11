@@ -752,4 +752,20 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   @override
   String get dataExportContentsFooter =>
       'Данных других людей в файле не будет.';
+
+  @override
+  String get profileWallTitle => 'Создайте свой профиль';
+
+  @override
+  String get profileWallDescription =>
+      'С профилем можно записываться на встречи и проводить свои.';
+
+  @override
+  String get profileWallBenefitProfile => 'Профиль с обложкой и интересами';
+
+  @override
+  String get profileWallBenefitEvents => 'Создание своих встреч';
+
+  @override
+  String get profileWallBenefitSettings => 'Настройки, согласия и данные';
 }

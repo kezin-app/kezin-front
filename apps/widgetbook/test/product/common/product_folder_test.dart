@@ -47,6 +47,7 @@ void main() {
     'AuthHero': KezinAuthHero,
     'LogoutOptions': KezinLogoutOptions,
     'RegistrationWall': KezinRegistrationWall,
+    'GuestWall': GuestWall,
     'ReportForm': KezinReportForm,
     'BlockConfirmation': KezinBlockConfirmation,
     'EventFilterContent': KezinEventFilterContent,
@@ -135,6 +136,7 @@ void main() {
       'MyEvents',
       'Notifications',
     ]);
+    expect(useCases['GuestWall'], ['Tab', 'Full page']);
     expect(useCases['ReportForm'], ['Form', 'Sent']);
     expect(useCases['BlockConfirmation'], ['Confirm', 'Blocked']);
     expect(useCases['EventFilterContent'], ['Default']);

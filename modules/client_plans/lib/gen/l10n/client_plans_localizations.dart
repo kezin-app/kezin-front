@@ -409,6 +409,36 @@ abstract class ClientPlansLocalizations {
   /// In en, this message translates to:
   /// **'Chat · {count}'**
   String planChatEntryUnread(String count);
+
+  /// Title of the guest wall of the myEvents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meetups will be here'**
+  String get myEventsWallTitle;
+
+  /// Description under the title of the guest wall of the myEvents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Register and the meetups you join will appear here together with their chats.'**
+  String get myEventsWallDescription;
+
+  /// What an account unlocks: a benefit row of the guest wall of the myEvents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-ups and your meetups'**
+  String get myEventsWallBenefitSignUps;
+
+  /// What an account unlocks: a benefit row of the guest wall of the myEvents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup chats'**
+  String get myEventsWallBenefitChats;
+
+  /// What an account unlocks: a benefit row of the guest wall of the myEvents tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and attendance confirmation'**
+  String get myEventsWallBenefitReminders;
 }
 
 class _ClientPlansLocalizationsDelegate

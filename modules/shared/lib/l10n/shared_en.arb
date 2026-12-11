@@ -209,5 +209,13 @@
   "debugTalkerOpen": "Open Talker",
   "@debugTalkerOpen": {
     "description": "Label of the debug-only button that opens the Talker log viewer."
+  },
+  "registrationWallRegister": "Register",
+  "@registrationWallRegister": {
+    "description": "Primary button of the guest wall: opens registration."
+  },
+  "registrationWallSignIn": "Already have an account? Sign in",
+  "@registrationWallSignIn": {
+    "description": "Text button of the guest wall: opens sign-in for an existing account."
   }
 }

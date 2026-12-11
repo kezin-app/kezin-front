@@ -164,4 +164,22 @@ class ClientNotificationsLocalizationsKk
 
   @override
   String get notificationTypeOther => 'Басқа';
+
+  @override
+  String get notificationsWallTitle => 'Мұнда хабарландырулар болады';
+
+  @override
+  String get notificationsWallDescription =>
+      'Тіркелгеннен кейін мұнда кездесулеріңіздегі өзгерістер, өтінімдер мен өтініштерге жауаптар келеді.';
+
+  @override
+  String get notificationsWallBenefitChanges =>
+      'Кездесулеріңізді ауыстыру және болдырмау';
+
+  @override
+  String get notificationsWallBenefitReplies =>
+      'Өтінімдер мен өтініштерге жауаптар';
+
+  @override
+  String get notificationsWallBenefitInvitations => 'Кездесуге шақырулар';
 }

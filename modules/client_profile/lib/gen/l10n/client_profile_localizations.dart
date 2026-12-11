@@ -1321,6 +1321,36 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'The file will not contain other people\'s data.'**
   String get dataExportContentsFooter;
+
+  /// Title of the guest wall of the profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your profile'**
+  String get profileWallTitle;
+
+  /// Description under the title of the guest wall of the profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'With a profile you can join meetups and host your own.'**
+  String get profileWallDescription;
+
+  /// What an account unlocks: a benefit row of the guest wall of the profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'A profile with a cover and interests'**
+  String get profileWallBenefitProfile;
+
+  /// What an account unlocks: a benefit row of the guest wall of the profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your own meetups'**
+  String get profileWallBenefitEvents;
+
+  /// What an account unlocks: a benefit row of the guest wall of the profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, consents and data'**
+  String get profileWallBenefitSettings;
 }
 
 class _ClientProfileLocalizationsDelegate

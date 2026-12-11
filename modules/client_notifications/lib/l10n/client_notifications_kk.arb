@@ -45,5 +45,25 @@
   "notificationTypeAccount": "Кірулер және аккаунт",
   "notificationTypeDataExport": "Деректерімді жүктеу",
   "notificationTypeCheckOff": "Кім келгенін белгілеу туралы еске салу",
-  "notificationTypeOther": "Басқа"
+  "notificationTypeOther": "Басқа",
+  "notificationsWallTitle": "Мұнда хабарландырулар болады",
+  "@notificationsWallTitle": {
+    "description": "Title of the guest wall of the notifications tab."
+  },
+  "notificationsWallDescription": "Тіркелгеннен кейін мұнда кездесулеріңіздегі өзгерістер, өтінімдер мен өтініштерге жауаптар келеді.",
+  "@notificationsWallDescription": {
+    "description": "Description under the title of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitChanges": "Кездесулеріңізді ауыстыру және болдырмау",
+  "@notificationsWallBenefitChanges": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitReplies": "Өтінімдер мен өтініштерге жауаптар",
+  "@notificationsWallBenefitReplies": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitInvitations": "Кездесуге шақырулар",
+  "@notificationsWallBenefitInvitations": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  }
 }
