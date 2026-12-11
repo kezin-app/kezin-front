@@ -10,9 +10,14 @@ abstract final class ClientAuthPaths {
   /// once accepted.
   static const String riskAcknowledgment = '/risk-acknowledgment/:kind';
 
-  /// Gate paths: the app router turns them into the sign-in and registration
-  /// states of the root stack and blocks the navigation itself.
+  /// A root path: the sign-in flow, a real route above whatever the person
+  /// sees. Only a guest, or a person whose session ended and who signs in
+  /// again, can open it; the steps below it (`/sign-in/code`) are never opened
+  /// by path.
   static const String signIn = '/sign-in';
+
+  /// A root path: the registration, a real route above whatever the person
+  /// sees. It opens under the same conditions as [signIn] and replaces it.
   static const String signUp = '/sign-up';
 
   /// [mode] is the `name` of `SignInMode`.

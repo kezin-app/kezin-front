@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/widgets/app_update_banner_host.dart';
 import 'package:client_app/src/common/presentation/widgets/chat_badge_sync.dart';
@@ -11,7 +10,6 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_banner_ho
 import 'package:client_app/src/common/presentation/widgets/notification_badge_sync.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart' show sl;
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -59,41 +57,36 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           },
           child: ChatBadgeSync(
             child: NotificationBadgeSync(
-              child: _FeedOnRegistration(
+              child: _PendingTabOnSignIn(
                 tabsRouter: tabsRouter,
-                child: _PendingTabOnSignIn(
-                  tabsRouter: tabsRouter,
-                  child: Scaffold(
-                    extendBody: true,
-                    body: MaintenanceBannerHost(
-                      child: AppUpdateBannerHost(child: child),
-                    ),
-                    bottomNavigationBar: ValueListenableBuilder<bool>(
-                      valueListenable: _bottomNavVisible,
-                      builder: (context, visible, child) => visible
-                          ? _MyEventsBadge(
-                              builder: (context, badge) => _NotificationsBadge(
-                                builder: (context, notificationsBadge) =>
-                                    ClientMainNavigationBar(
-                                      myEventsBadgeCount: badge,
-                                      notificationsBadgeCount:
-                                          notificationsBadge,
-                                      selectedTab: ClientMainTab
-                                          .values[tabsRouter.activeIndex],
-                                      onTabSelected: (tab) {
-                                        if (tab.index ==
-                                            tabsRouter.activeIndex) {
-                                          _reselection.reselect();
-                                        } else {
-                                          tabsRouter.setActiveIndex(tab.index);
-                                        }
-                                      },
-                                      onCreate: () => _onCreate(context),
-                                    ),
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
+                child: Scaffold(
+                  extendBody: true,
+                  body: MaintenanceBannerHost(
+                    child: AppUpdateBannerHost(child: child),
+                  ),
+                  bottomNavigationBar: ValueListenableBuilder<bool>(
+                    valueListenable: _bottomNavVisible,
+                    builder: (context, visible, child) => visible
+                        ? _MyEventsBadge(
+                            builder: (context, badge) => _NotificationsBadge(
+                              builder: (context, notificationsBadge) =>
+                                  ClientMainNavigationBar(
+                                    myEventsBadgeCount: badge,
+                                    notificationsBadgeCount: notificationsBadge,
+                                    selectedTab: ClientMainTab
+                                        .values[tabsRouter.activeIndex],
+                                    onTabSelected: (tab) {
+                                      if (tab.index == tabsRouter.activeIndex) {
+                                        _reselection.reselect();
+                                      } else {
+                                        tabsRouter.setActiveIndex(tab.index);
+                                      }
+                                    },
+                                    onCreate: () => _onCreate(context),
+                                  ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 ),
               ),
@@ -118,46 +111,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 }
 
-/// Selects the Feed each time a registration creates an account (Story
-/// 101.3, D6; BRQ-01 S5.5).
-class _FeedOnRegistration extends StatefulWidget {
-  const _FeedOnRegistration({required this.tabsRouter, required this.child});
-
-  final TabsRouter tabsRouter;
-  final Widget child;
-
-  @override
-  State<_FeedOnRegistration> createState() => _FeedOnRegistrationState();
-}
-
-class _FeedOnRegistrationState extends State<_FeedOnRegistration> {
-  late final ValueListenable<int> _completions = context
-      .read<RegistrationRequest>()
-      .completions;
-
-  @override
-  void initState() {
-    super.initState();
-    _completions.addListener(_openFeed);
-  }
-
-  @override
-  void dispose() {
-    _completions.removeListener(_openFeed);
-    super.dispose();
-  }
-
-  void _openFeed() =>
-      widget.tabsRouter.setActiveIndex(ClientMainTab.feed.index);
-
-  @override
-  Widget build(BuildContext context) => widget.child;
-}
-
-/// Selects the tab a resumed pending destination asks for (BRQ-01 S2, S11;
-/// Story 101.7, D4), also when the request arrived before the shell was
-/// built. It runs after [_FeedOnRegistration], so a registration still ends
-/// on the destination.
+/// Selects the tab the session start or a resumed pending destination asks
+/// for (BRQ-01 S2, S5.5, S11; Story 101.7, D4), also when the request arrived
+/// before the shell was built. A registration asks for the Feed first; a
+/// pending tab that follows wins over it.
 class _PendingTabOnSignIn extends StatefulWidget {
   const _PendingTabOnSignIn({required this.tabsRouter, required this.child});
 

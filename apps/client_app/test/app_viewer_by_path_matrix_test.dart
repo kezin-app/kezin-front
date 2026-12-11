@@ -336,18 +336,57 @@ const List<PathRow> _rows = [
     guest: Refused(),
     signedIn: Refused(requestsAllowed: true),
   ),
+  // BRQ-01 AC22, S5: the sign-in flow and the registration are real root
+  // routes. A signed-in user whose session is intact never meets them (D6);
+  // after the session ended they open (pinned in `app_sign_in_behaviour_test`).
   PathRow(
     ClientAuthPaths.signIn,
-    brq: 'BRQ-01 AC22 (flips the sign-in request)',
+    brq: 'BRQ-01 AC22 (the sign-in flow is a route; refused when signed in)',
     guest: Content([AuthWrapperRoute.name]),
-    signedIn: Unasserted(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signIn}/phone',
+    brq: 'BRQ-01 AC22 (the first step: the flow itself)',
+    guest: Content([AuthWrapperRoute.name]),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signIn}/code',
+    brq: 'BRQ-01 AC22 (a later step needs the phone step first)',
+    guest: Refused(),
+    signedIn: Refused(),
   ),
   PathRow(
     ClientAuthPaths.signUp,
-    brq: 'BRQ-01 S5 (flips the registration request)',
+    brq: 'BRQ-01 S5 (the registration is a route; refused when signed in)',
     // The registration starts without an identity and falls back to the
     // sign-in flow, where a new person registers after the phone check.
     guest: Content([RegistrationRoute.name, AuthWrapperRoute.name]),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signUp}/consents',
+    brq: 'BRQ-01 S5 (the first step: the registration itself)',
+    guest: Content([RegistrationRoute.name, AuthWrapperRoute.name]),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signUp}/birth-date',
+    brq: 'BRQ-01 S5 (a later step needs the earlier ones)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signUp}/stop',
+    brq: 'BRQ-01 S5 (a later step needs the earlier ones)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '${ClientAuthPaths.signUp}/profile',
+    brq: 'BRQ-01 S5 (a later step needs the earlier ones)',
+    guest: Refused(),
     signedIn: Refused(),
   ),
   PathRow(
@@ -362,102 +401,6 @@ const List<PathRow> _rows = [
   PathRow(
     '/splash',
     brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/auth',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/auth/phone',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/auth/code',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/registration',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/registration/consents',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/registration/birth-date',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/registration/stop',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/registration/profile',
-    brq: 'BRQ-01 R18',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-in-flow',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-in-flow/phone',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-in-flow/code',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-up-flow',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-up-flow/consents',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-up-flow/birth-date',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-up-flow/stop',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
-    guest: Refused(),
-    signedIn: Refused(),
-  ),
-  PathRow(
-    '/sign-up-flow/profile',
-    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
     guest: Refused(),
     signedIn: Refused(),
   ),

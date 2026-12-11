@@ -131,7 +131,7 @@ class RegistrationHarness {
   final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
 
-  /// The gate paths the flow pushed, as the app router receives them.
+  /// The auth paths the flow pushed, as the app router receives them.
   final List<String> openedPaths = [];
   late RegistrationTestRouter router;
 
@@ -235,7 +235,7 @@ class RegistrationShellRoute extends PageRouteInfo<void> {
   );
 }
 
-/// The registration of `clientAuthRoutes` over a shell, as the client app
+/// The registration of `clientAuthFlowRoutes` over a shell, as the client app
 /// stacks it.
 class RegistrationTestRouter extends RootStackRouter {
   RegistrationTestRouter(this.openedPaths);
@@ -248,7 +248,7 @@ class RegistrationTestRouter extends RootStackRouter {
     AutoRoute(page: RegistrationShellRoute.page, path: '/', initial: true),
     AutoRoute(
       page: RegistrationRoute.page,
-      path: '/registration',
+      path: '/test-sign-up',
       children: registrationRoutes,
     ),
   ];

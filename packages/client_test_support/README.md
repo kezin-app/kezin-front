@@ -104,7 +104,7 @@ handle:
 | `ClientTestRouter` | |
 |---|---|
 | `pushedPaths` | every path a screen asked the shell to open (`pushPath`, `navigatePath`, `context.startSignIn`...), with its query. A path the routes under test do not contain is recorded and answered without opening anything (the screen stays on top); a path they contain opens for real. |
-| `signInRequested`, `registrationRequested`, `authWallRequested`, `authRequests` | the sign-in or registration wall (`/sign-in?mode=…`, `/sign-up`) |
+| `signInRequested`, `registrationRequested`, `authWallRequested`, `authRequests` | the sign-in or registration paths a screen opened (`/sign-in?mode=…`, `/sign-up`); the shell answers them without opening a page |
 | `pendingIntents` | what screens wrote before asking for sign-in |
 | `phoneVerificationPrompts`, `phoneVerificationAnswer` | prompts shown; answer `true` (default: verified, the viewer's phone becomes verified), `false` (cancelled), `null` (dismissed) |
 | `riskAcknowledgmentPrompts`, `riskAcknowledgmentAnswer` | kinds asked; answer `true` (default: accepted, the viewer's acknowledgment becomes current), `false`, `null` |
@@ -344,10 +344,10 @@ missing, keep the test as a named `skip:` and report it.
   images over the network; widget tests get HTTP 400 for them. Expect image
   error placeholders and keep map screens to what the module's
   existing tests do.
-- **Routes needing app-level providers** the pump does not give: `SignInRequest`,
-  `RegistrationRequest` and `PendingTabSelection`
-  (classes of `apps/client_app`, read only by the app shell), the app update and
-  maintenance scopes. Pass what a screen needs with `wrap:`.
+- **Routes needing app-level providers** the pump does not give:
+  `PendingTabSelection` (a class of `apps/client_app`, read only by the app
+  shell), the app update and maintenance scopes. Pass what a screen needs with
+  `wrap:`.
 - `GetIt` is global: tests of one package run sequentially, so
   `ClientFakeEnvironment.create` per test is safe; never run two environments at
   once.

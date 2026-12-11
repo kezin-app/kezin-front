@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +10,8 @@ import 'package:shared/shared.dart';
 
 /// Resumes what a guest was about to do once sign-in or registration has
 /// completed and the user is loaded (BRQ-01 S2, S11, R4, A5, A26, AC4;
-/// Story 101.7, D4, D6).
+/// Story 101.7, D4, D6). The `SessionStartCoordinator` calls it with the
+/// loaded user, after the flow has left the navigator.
 ///
 /// - A tab is selected in the shell; a profile is opened through the
 ///   the path opener when one is provided (otherwise the shell
@@ -27,7 +26,6 @@ import 'package:shared/shared.dart';
 ///   never shown twice.
 class PendingIntentCoordinator {
   PendingIntentCoordinator({
-    required this.userBloc,
     required this.resolveUseCase,
     required this.clearUseCase,
     required this.handlers,
@@ -35,20 +33,13 @@ class PendingIntentCoordinator {
     required this.tabSelection,
     required this.context,
     this.onError,
-    this.flowClosed,
   });
-
-  /// Completes once a sign-in flow that is leaving the root stack is gone
-  /// (`AuthFlowPresenter.closed`). A prompt opened while it still leaves
-  /// would leave with it.
-  final Future<void> Function()? flowClosed;
 
   /// Told about errors that are swallowed (a throwing route opener).
   final void Function(Object error, StackTrace stackTrace)? onError;
 
   bool _running = false;
 
-  final UserBloc userBloc;
   final PendingActionRegistry handlers;
   final void Function(String path) openPath;
   final PendingTabSelection tabSelection;
@@ -59,28 +50,19 @@ class PendingIntentCoordinator {
   final ResolvePendingIntentUseCase resolveUseCase;
   final ClearPendingIntentUseCase clearUseCase;
 
-  /// The user signed in or registered: waits for the loaded user and
-  /// resumes the pending intent, if any.
-  Future<void> onAuthenticated() async {
+  /// The user signed in or registered and is loaded: resumes the pending
+  /// intent, if any.
+  Future<void> resume(User user) async {
     if (_running) return;
     _running = true;
     try {
-      await _resume();
+      await _resume(user);
     } finally {
       _running = false;
     }
   }
 
-  Future<void> _resume() async {
-    final User? user;
-    try {
-      user = await settledUser(userBloc, refresh: true);
-    } on Object {
-      return;
-    }
-    // The user did not load: the intent stays for the next sign-in.
-    if (user == null) return;
-
+  Future<void> _resume(User user) async {
     final result = await resolveUseCase(
       ResolvePendingIntentParams(user: user, handlers: handlers),
     );
@@ -124,7 +106,6 @@ class PendingIntentCoordinator {
   }
 
   Future<void> _offer(PendingAction action) async {
-    await flowClosed?.call();
     final handler = handlers.handlerFor(action.type);
     final overlayContext = context();
     if (handler == null || overlayContext == null || !overlayContext.mounted) {

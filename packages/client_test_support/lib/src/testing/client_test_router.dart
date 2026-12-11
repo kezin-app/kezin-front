@@ -21,11 +21,11 @@ Widget _buildUnknownPage(RouteData<dynamic> _) => const SizedBox.shrink();
 /// The root router the screens under test run in: the real routes of one or
 /// more modules plus a catch-all, with a guard that records every
 /// navigation. The real app router and its guard (the auth walls, the
-/// sign-in and sign-up gates) are tested in `apps/client_app`; here the
-/// guard only records and, for the paths the app answers with a flag instead
-/// of a screen (`/sign-in`, `/sign-up`, `/deletion-notice`) or that the
-/// routes under test do not contain, answers without opening anything, so
-/// the screen under test stays on top.
+/// sign-in and sign-up routes) are tested in `apps/client_app`; here the
+/// guard only records and, for the paths the app opens as pages of its own
+/// (`/sign-in`, `/sign-up`, `/deletion-notice`) or that the routes under test
+/// do not contain, answers without opening anything, so the screen under test
+/// stays on top.
 class ClientTestRootRouter extends RootStackRouter {
   ClientTestRootRouter(this.moduleRoutes, this._owner);
 
@@ -64,11 +64,13 @@ class _RecordingGuard extends AutoRouteGuard {
       return;
     }
     _owner.pushedPaths.add(path);
-    final answeredByFlag =
+    final openedByTheApp =
         route.path == ClientAuthPaths.signIn ||
         route.path == ClientAuthPaths.signUp ||
         route.path == ClientProfilePaths.deletionNotice;
-    resolver.next(!answeredByFlag && route.name != clientTestUnknownRouteName);
+    resolver.next(
+      !openedByTheApp && route.name != clientTestUnknownRouteName,
+    );
   }
 }
 

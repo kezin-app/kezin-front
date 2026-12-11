@@ -1,19 +1,25 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_auth/client_auth.dart'
-    show AuthWrapperRoute, RegistrationRoute;
+    show AuthPhoneRoute, RegistrationConsentsRoute;
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
 /// The one place that decides what a path does for a guest and for the
 /// states that are not routes (BRQ-01 R18, S11, AC20, AC22).
 ///
-/// - The sign-in and sign-up gate paths flip the matching request of the
-///   root stack and block the navigation itself.
+/// - The sign-in flow and the registration (`ClientAuthPaths.signIn`,
+///   `signUp`) are real routes of the root stack. They open for a guest, or
+///   for a person whose session ended and whose stale user is still shown
+///   ([sessionEnded]); that check comes before the account status, so a
+///   suspended account whose session expired can sign in again. Opening one
+///   removes the other and the deletion notice. A flow that is open, or whose
+///   push is still running, is not opened twice, and a later step opened by
+///   path (`/sign-in/code`) is refused.
 /// - The deletion notice (`ClientProfilePaths.deletionNotice`) is a real
 ///   route for a guest only: it closes the sign-in and the registration and
 ///   opens above whatever the guest sees. A signed-in user never meets it.
@@ -22,7 +28,8 @@ import 'package:shared/shared.dart';
 ///   screen the guest came from.
 /// - A guest who reports meets the complaint channel.
 /// - A guest who opens the chat or the event form is signed in first, with a
-///   pending action that resumes after sign-in.
+///   pending action that resumes after sign-in: the intent is written, then
+///   `/sign-in` is pushed.
 /// - A guest who blocks someone is signed in first; the in-app scanner needs
 ///   a signed-in user.
 /// - Any other path is closed to a guest: it never builds its screen and
@@ -30,9 +37,6 @@ import 'package:shared/shared.dart';
 ///   Profile tab as the pending destination for the account pages (BRQ-01 R1,
 ///   S2, S11). Only the paths in [_guestPaths] stay open: the event page, the
 ///   private invitation, the complaint channel, the onboarding and the walls.
-/// - The sign-in flow and the registration above a page pushed over the root
-///   (`AuthFlowPresenter`) open only while the presenter has them requested; a
-///   link to them opens nothing.
 /// - A suspended, banned, deletion-pending or deleted account has the
 ///   full-screen state instead of the app (BRQ-01 A19): every path is
 ///   refused, except the appeal chain of a suspended or banned account
@@ -44,13 +48,13 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   ClientAppRouteGuard({
     required this.isSignedIn,
     required this.isPhoneVerified,
-    required this.signInRequest,
-    required this.registrationRequest,
     required this.pendingWriter,
     required this.profileWallName,
     required this.requestWallName,
     this.accountStatus,
-  });
+    this.sessionEnded,
+    Future<void> Function()? nextFrame,
+  }) : _nextFrame = nextFrame ?? _waitForFrame;
 
   /// The account status of the signed-in user; null for a guest or while
   /// unknown (treated as active).
@@ -60,9 +64,27 @@ class ClientAppRouteGuard extends AutoRouteGuard {
 
   /// Whether the signed-in user's phone is verified (false for a guest).
   final bool Function() isPhoneVerified;
-  final SignInRequest signInRequest;
-  final RegistrationRequest registrationRequest;
+
+  /// Whether the session has ended and the stale user is still shown: the
+  /// person may sign in again whatever the account status is. Null: never.
+  final bool Function()? sessionEnded;
   final PendingIntentWriter pendingWriter;
+
+  /// Completes after the next frame: by then a push that was approved is on
+  /// the stack, or was refused or failed.
+  final Future<void> Function() _nextFrame;
+
+  /// The auth flows whose push the guard approved and that the stack does not
+  /// show yet. Two pushes in the same turn both pass a check that only looks
+  /// at the stack; this closes that gap.
+  final Set<String> _pushing = {};
+
+  static Future<void> _waitForFrame() async {
+    final binding = WidgetsBinding.instance;
+    final done = binding.endOfFrame;
+    binding.scheduleFrame();
+    await done;
+  }
 
   /// Route names of the registration walls (`ProfileWallRoute.name`,
   /// `RequestWallRoute.name`).
@@ -72,38 +94,23 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
     final route = resolver.route;
+    if (AuthFlowRoutes.isFlow(route.name)) {
+      _onAuthFlow(resolver, router, route);
+      return;
+    }
     if (_stateReplacesApp(route)) {
       resolver.next(false);
-      return;
-    }
-    // The flows presented above a page pushed over the root open only for
-    // the presenter, while the matching request stands.
-    if (route.name == AuthWrapperRoute.name) {
-      resolver.next(signInRequest.presentedAbove.value);
-      return;
-    }
-    if (route.name == RegistrationRoute.name) {
-      resolver.next(registrationRequest.presentedAbove.value);
       return;
     }
     final query = route.queryParams;
     final params = route.params;
     switch (route.path) {
-      case ClientAuthPaths.signIn:
-        resolver.next(false);
-        registrationRequest.clear();
-        signInRequest.request();
-      case ClientAuthPaths.signUp:
-        resolver.next(false);
-        registrationRequest.request();
-        signInRequest.clear();
       case ClientProfilePaths.deletionNotice:
         if (isSignedIn()) {
           resolver.next(false);
           return;
         }
-        signInRequest.clear();
-        registrationRequest.clear();
+        AuthFlowRoutes.close(router);
         resolver.next();
       case ClientAppPaths.profileWall || ClientAppPaths.requestWall:
         // The walls are for a guest; a signed-in user never sees one.
@@ -157,6 +164,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         resolver.next(false);
         unawaited(
           _signIn(
+            router,
             PendingAction(
               type: PendingAction.openChatType,
               eventId: params.getString('eventId'),
@@ -170,7 +178,10 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         }
         resolver.next(false);
         unawaited(
-          _signIn(const PendingAction(type: PendingAction.createEventType)),
+          _signIn(
+            router,
+            const PendingAction(type: PendingAction.createEventType),
+          ),
         );
       case ClientSafetyPaths.block:
         if (isSignedIn()) {
@@ -178,7 +189,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
           return;
         }
         resolver.next(false);
-        unawaited(_signIn());
+        unawaited(_signIn(router));
       case ClientAttendancePaths.scanner:
         resolver.next(isSignedIn());
       case ClientAuthPaths.phoneVerification:
@@ -189,7 +200,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
           return;
         }
         resolver.next(false);
-        unawaited(_guestWall(route));
+        unawaited(_guestWall(router, route));
     }
   }
 
@@ -255,20 +266,64 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   /// and the screen is never built. The gates of the sign-in itself (phone
   /// verification, risk acknowledgment) have no guest meaning and just
   /// refuse.
-  Future<void> _guestWall(RouteMatch<dynamic> route) async {
+  Future<void> _guestWall(
+    StackRouter router,
+    RouteMatch<dynamic> route,
+  ) async {
     if (route.path == ClientAuthPaths.riskAcknowledgment) return;
     if (_accountPaths.contains(route.path)) {
-      await _signIn(const PendingDestination.tab(ClientMainTab.profile));
+      await _signIn(
+        router,
+        const PendingDestination.tab(ClientMainTab.profile),
+      );
     } else if (_createEventSteps.contains(route.name)) {
-      await _signIn(const PendingAction(type: PendingAction.createEventType));
+      await _signIn(
+        router,
+        const PendingAction(type: PendingAction.createEventType),
+      );
     } else {
-      await _signIn();
+      await _signIn(router);
     }
   }
 
-  Future<void> _signIn([PendingIntent? intent]) async {
+  /// Writes the intent, then opens the sign-in flow by its path.
+  Future<void> _signIn(StackRouter router, [PendingIntent? intent]) async {
     if (intent != null) await pendingWriter.write(intent);
-    registrationRequest.clear();
-    signInRequest.request();
+    unawaited(router.pushPath(ClientAuthPaths.signIn));
+  }
+
+  void _onAuthFlow(
+    NavigationResolver resolver,
+    StackRouter router,
+    RouteMatch<dynamic> route,
+  ) {
+    final name = route.name;
+    final canOpen = !isSignedIn() || (sessionEnded?.call() ?? false);
+    if (_isLaterStep(route) ||
+        !canOpen ||
+        _pushing.contains(name) ||
+        AuthFlowRoutes.isOpenAs(router, name)) {
+      resolver.next(false);
+      return;
+    }
+    AuthFlowRoutes.closeOthersOf(router, name);
+    _pushing.add(name);
+    unawaited(_nextFrame().whenComplete(() => _pushing.remove(name)));
+    resolver.next();
+  }
+
+  /// The first steps of the flows: `/sign-in` and `/sign-up` themselves open
+  /// them.
+  static const Set<String> _firstSteps = {
+    AuthPhoneRoute.name,
+    RegistrationConsentsRoute.name,
+  };
+
+  /// A later step of a flow opened by its path (`/sign-in/code`,
+  /// `/sign-up/profile`): it needs the arguments or the earlier steps the flow
+  /// itself gives it. The router adds the first step to a match without one.
+  static bool _isLaterStep(RouteMatch<dynamic> route) {
+    final step = route.children?.firstOrNull;
+    return step != null && !_firstSteps.contains(step.name);
   }
 }

@@ -4,7 +4,6 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -14,8 +13,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 import '../../../modules/design_system/test/support/package_assets.dart';
-
-class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockResolve extends Mock implements ResolvePendingIntentUseCase {}
 
@@ -30,15 +27,11 @@ User _user({UserStatus status = UserStatus.active}) => User(
   createdAt: DateTime.utc(2026),
 );
 
-UserState _stateOf(User? user) =>
-    UserState(user: user, status: const StateStatus.success());
-
 const _createEvent = PendingAction(type: PendingAction.createEventType);
 
 void main() {
   usePackageAssets();
 
-  late _MockUserBloc userBloc;
   late _MockResolve resolve;
   late _MockClear clear;
   late PendingActionRegistry handlers;
@@ -46,7 +39,6 @@ void main() {
   late PendingTabSelection tabs;
   late GlobalKey<NavigatorState> navigatorKey;
   late PendingIntentCoordinator coordinator;
-  late UserState userState;
 
   setUpAll(() {
     registerFallbackValue(
@@ -56,11 +48,9 @@ void main() {
       ),
     );
     registerFallbackValue(const NoParams());
-    registerFallbackValue(const UserEvent.refreshUser());
   });
 
   setUp(() {
-    userBloc = _MockUserBloc();
     resolve = _MockResolve();
     clear = _MockClear();
     handlers = PendingActionRegistry();
@@ -68,12 +58,8 @@ void main() {
     tabs = PendingTabSelection();
     addTearDown(tabs.dispose);
     navigatorKey = GlobalKey<NavigatorState>();
-    userState = _stateOf(_user());
-    when(() => userBloc.state).thenAnswer((_) => userState);
-    when(() => userBloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => clear(any())).thenAnswer((_) async => const Right(unit));
     coordinator = PendingIntentCoordinator(
-      userBloc: userBloc,
       resolveUseCase: resolve,
       clearUseCase: clear,
       handlers: handlers,
@@ -105,10 +91,9 @@ void main() {
         ),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(tabs.requested.value, ClientMainTab.notifications);
-      verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
     });
 
     test('a profile opens through its path (A26)', () async {
@@ -116,7 +101,7 @@ void main() {
         const OpenPendingDestination(PendingDestination.profile('user-9')),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(opened, [ClientProfilePaths.publicProfileOf('user-9')]);
       expect(tabs.requested.value, isNull);
@@ -127,7 +112,7 @@ void main() {
         const OpenPendingDestination(PendingDestination.request('request-5')),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(opened, [ClientProfilePaths.requestDetailOf('request-5')]);
       expect(tabs.requested.value, isNull);
@@ -138,7 +123,7 @@ void main() {
         const OpenPendingDestination(PendingDestination.profile('a/b c')),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(opened, [ClientProfilePaths.publicProfileOf('a/b c')]);
       expect(opened.single, isNot(contains('a/b')));
@@ -147,7 +132,7 @@ void main() {
     test('nothing pending does nothing', () async {
       resolveTo(const NoPendingResolution());
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(tabs.requested.value, isNull);
     });
@@ -157,41 +142,27 @@ void main() {
         (_) async => const Left(NoConnectionFailure(source: 'test')),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(tabs.requested.value, isNull);
     });
   });
 
-  group('users that cannot resume', () {
-    test(
-      'a guest after the load keeps the intent for the next sign-in',
-      () async {
-        userState = _stateOf(null);
+  test('a user the use case refuses leaves no stale tab request', () async {
+    tabs.request(ClientMainTab.profile);
+    resolveTo(const NoPendingResolution());
 
-        await coordinator.onAuthenticated();
+    await coordinator.resume(_user());
 
-        verifyNever(() => resolve(any()));
-        verifyNever(() => clear(any()));
-      },
-    );
-
-    test('a user the use case refuses leaves no stale tab request', () async {
-      tabs.request(ClientMainTab.profile);
-      resolveTo(const NoPendingResolution());
-
-      await coordinator.onAuthenticated();
-
-      expect(tabs.requested.value, isNull);
-    });
+    expect(tabs.requested.value, isNull);
   });
 
-  test('two authenticated events resolve once', () async {
+  test('two resumes resolve once', () async {
     final gate = Completer<Either<Failure, PendingResolution>>();
     when(() => resolve(any())).thenAnswer((_) => gate.future);
 
-    final first = coordinator.onAuthenticated();
-    await coordinator.onAuthenticated();
+    final first = coordinator.resume(_user());
+    await coordinator.resume(_user());
     gate.complete(const Right(NoPendingResolution()));
     await first;
 
@@ -202,7 +173,6 @@ void main() {
     test('a throwing path opener is reported and the Feed stays', () async {
       final errors = <Object>[];
       coordinator = PendingIntentCoordinator(
-        userBloc: userBloc,
         resolveUseCase: resolve,
         clearUseCase: clear,
         handlers: handlers,
@@ -215,7 +185,7 @@ void main() {
         const OpenPendingDestination(PendingDestination.profile('user-9')),
       );
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
 
       expect(errors, hasLength(1));
       expect(tabs.requested.value, isNull);
@@ -246,7 +216,7 @@ void main() {
       registerHandler();
       resolveTo(const ConfirmPendingAction(_createEvent));
 
-      unawaited(coordinator.onAuthenticated());
+      unawaited(coordinator.resume(_user()));
       await tester.pumpAndSettle();
 
       expect(find.text('Continue with creating an event?'), findsOneWidget);
@@ -264,7 +234,7 @@ void main() {
       registerHandler();
       resolveTo(const ConfirmPendingAction(_createEvent));
 
-      unawaited(coordinator.onAuthenticated());
+      unawaited(coordinator.resume(_user()));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
@@ -280,7 +250,7 @@ void main() {
       registerHandler(throws: true);
       resolveTo(const ConfirmPendingAction(_createEvent));
 
-      unawaited(coordinator.onAuthenticated());
+      unawaited(coordinator.resume(_user()));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       // The Snackbar closes by itself, so the frames are stepped.
@@ -300,7 +270,7 @@ void main() {
       await pumpHost(tester);
       resolveTo(const ConfirmPendingAction(_createEvent));
 
-      await coordinator.onAuthenticated();
+      await coordinator.resume(_user());
       await tester.pumpAndSettle();
 
       expect(find.text('Continue'), findsNothing);

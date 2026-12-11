@@ -38,7 +38,7 @@ void main() {
 
         expect(opened, isTrue);
         expect(harness.written, isEmpty);
-        expect(harness.signInRequest.requested.value, isFalse);
+        expect(harness.signInPushed, isFalse);
         verifyNever(() => harness.stack.pushPath<Object?>(any()));
       });
     }

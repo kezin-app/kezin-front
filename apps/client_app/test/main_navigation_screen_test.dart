@@ -6,9 +6,9 @@ import 'package:client_app/src/common/config/router/client_app_route_guard.dart'
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
+import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
@@ -100,6 +100,7 @@ void main() {
     registerFallbackValue(const PendingAction(type: 'fallback'));
     registerFallbackValue(_FakeNavigationResolver());
     registerFallbackValue(MockStackRouter());
+    registerFallbackValue(const UserEvent.refreshUser());
     registerFallbackValue(const FeedEvent.started());
     registerFallbackValue(const PopularPlacesEvent.started());
     registerFallbackValue(const NearYouEvent.started());
@@ -126,8 +127,6 @@ void main() {
   late AppUpdateState appUpdateState;
   late StreamController<UserState> userStates;
   late UserState userState;
-  late SignInRequest signInRequest;
-  late RegistrationRequest registrationRequest;
   late ClientAppRouter appRouter;
   late MockPendingIntentWriter pendingWriter;
 
@@ -138,6 +137,12 @@ void main() {
   /// guard stops them, so their screens (and DI) are never built.
   late List<RouteMatch<dynamic>> pushed;
   late PendingTabSelection pendingTabs;
+
+  /// The app's sequence after `authenticated`, over the mocked user bloc.
+  late SessionStartCoordinator sessionStart;
+
+  /// What resuming the pending intent does after a sign-in.
+  late Future<void> Function(User user) onResume;
 
   setUp(() {
     written = [];
@@ -166,6 +171,8 @@ void main() {
     when(() => userBloc.state).thenAnswer((_) => userState);
     when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
     when(() => userBloc.close()).thenAnswer((_) async {});
+    when(() => userBloc.add(any())).thenReturn(null);
+    onResume = (_) async {};
     // The Feed tab (Story 103.3) owns a bloc from DI; here it stays loading.
     final feedBloc = _MockFeedBloc();
     when(() => feedBloc.state).thenReturn(const FeedState());
@@ -328,10 +335,6 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    signInRequest = SignInRequest();
-    addTearDown(signInRequest.dispose);
-    registrationRequest = RegistrationRequest();
-    addTearDown(registrationRequest.dispose);
     pendingTabs = PendingTabSelection();
     addTearDown(pendingTabs.dispose);
     final ClientAppRouteGuard routeGuard;
@@ -349,8 +352,6 @@ void main() {
       routeGuard = ClientAppRouteGuard(
         isSignedIn: () => userState.user != null,
         isPhoneVerified: () => false,
-        signInRequest: signInRequest,
-        registrationRequest: registrationRequest,
         pendingWriter: pendingWriter,
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,
@@ -358,14 +359,21 @@ void main() {
     }
     appRouter = ClientAppRouter(routeGuard: routeGuard);
     addTearDown(appRouter.dispose);
+    sessionStart = SessionStartCoordinator(
+      userBloc: userBloc,
+      completeReSignIn: () => false,
+      closeFlows: () => AuthFlowRoutes.close(appRouter),
+      closePages: appRouter.popUntilRoot,
+      flowLeft: AuthFlowRoutes.untilLeft,
+      tabSelection: pendingTabs,
+      resumeIntent: (user) => onResume(user),
+    );
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
           RepositoryProvider<CurrentUserReader>.value(
             value: UserBlocCurrentUserReader(userBloc),
           ),
-          RepositoryProvider.value(value: signInRequest),
-          RepositoryProvider.value(value: registrationRequest),
           RepositoryProvider<PendingIntentWriter>.value(value: pendingWriter),
           RepositoryProvider.value(value: pendingTabs),
         ],
@@ -393,6 +401,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// The person completes the flow: the app starts the session (the sequence
+  /// after `authenticated`) and the user bloc loads, then ends with [result].
+  Future<void> authenticate(WidgetTester tester, UserState result) async {
+    unawaited(sessionStart.onAuthenticated());
+    await tester.pump();
+    await emitUser(tester, const UserState(status: StateStatus.loading()));
+    await emitUser(tester, result);
   }
 
   Finder item(String label) => find.widgetWithText(KezinNavigationItem, label);
@@ -1050,7 +1067,7 @@ void main() {
       unawaited(appRouter.pushPath(ClientAuthPaths.signInWith()));
       await tester.pumpAndSettle();
 
-      await emitUser(tester, _signedIn);
+      await authenticate(tester, _signedIn);
       pendingTabs.request(ClientMainTab.notifications);
       await tester.pumpAndSettle();
 
@@ -1067,15 +1084,10 @@ void main() {
       await pumpApp(tester);
       unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
-      await emitUser(tester, const UserState(status: StateStatus.loading()));
+      // The pending intent resumes after the user appeared, as the app does.
+      onResume = (_) async => pendingTabs.request(ClientMainTab.myEvents);
 
-      userState = _signedIn;
-      userStates.add(_signedIn);
-      // The resolver answers after the user appeared, as the coordinator
-      // does.
-      await tester.pump();
-      pendingTabs.request(ClientMainTab.myEvents);
-      await tester.pumpAndSettle();
+      await authenticate(tester, _signedIn);
 
       expect(
         tester.widget<KezinNavigationItem>(item('My events')).selected,
@@ -1220,6 +1232,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(authScreen, findsOneWidget);
 
+      unawaited(sessionStart.onAuthenticated());
+      await tester.pump();
       await emitUser(tester, const UserState(status: StateStatus.loading()));
       expect(authScreen, findsOneWidget);
       await emitUser(tester, _signedIn);
@@ -1239,7 +1253,7 @@ void main() {
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pumpAndSettle();
 
-      await emitUser(tester, _signedIn);
+      await authenticate(tester, _signedIn);
       expect(authScreen, findsNothing);
       expect(find.byType(ClientMainNavigationBar), findsOneWidget);
 
@@ -1349,6 +1363,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // The account is created: the session loads under the flow.
+      unawaited(sessionStart.onAuthenticated());
+      await tester.pump();
       await emitUser(tester, const UserState(status: StateStatus.loading()));
       expect(registration, findsOneWidget);
 
@@ -1671,8 +1687,7 @@ void main() {
         coordinator = AccountStateCoordinator(
           userBloc: userBloc,
           restrictionHolder: _MockRestrictionHolder(),
-          signInRequest: signInRequest,
-          registrationRequest: registrationRequest,
+          closeFlows: () => AuthFlowRoutes.close(appRouter),
           openPath: (path) => unawaited(appRouter.pushPath(path)),
         );
         addTearDown(coordinator.dispose);

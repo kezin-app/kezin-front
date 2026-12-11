@@ -27,7 +27,7 @@ void main() {
 
       expect(opened, isTrue);
       expect(harness.written, isEmpty);
-      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.signInPushed, isFalse);
     });
 
     test('a guest is signed in with the pending open_chat, written '
@@ -38,8 +38,8 @@ void main() {
       expect(harness.written, [
         const PendingAction(type: PendingAction.openChatType, eventId: 'e-1'),
       ]);
-      expect(harness.signInRequestedAtWrite, [false]);
-      expect(harness.signInRequest.requested.value, isTrue);
+      expect(harness.signInPushedAtWrite, [false]);
+      expect(harness.signInPushed, isTrue);
     });
   });
 
@@ -87,7 +87,7 @@ void main() {
           ),
         ),
       ).called(1);
-      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.signInPushed, isFalse);
     });
 
     test(
@@ -147,7 +147,7 @@ void main() {
       final opened = await harness.navigate(blockPath);
 
       expect(opened, isTrue);
-      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.signInPushed, isFalse);
     });
 
     test('a guest is signed in first, with nothing pending', () async {
@@ -155,7 +155,7 @@ void main() {
 
       expect(opened, isFalse);
       expect(harness.written, isEmpty);
-      expect(harness.signInRequest.requested.value, isTrue);
+      expect(harness.signInPushed, isTrue);
     });
   });
 
@@ -183,7 +183,7 @@ void main() {
 
       expect(opened, isFalse);
       expect(harness.written, isEmpty);
-      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.signInPushed, isFalse);
       verifyNever(() => harness.stack.pushPath<Object?>(any()));
     });
   });

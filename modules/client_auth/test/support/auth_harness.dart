@@ -130,7 +130,7 @@ class AuthHarness {
       MockAccountRestrictionHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
 
-  /// The gate paths the flow pushed, as the app router receives them.
+  /// The auth paths the flow pushed, as the app router receives them.
   final List<String> openedPaths = [];
   late AuthTestRouter router;
 
@@ -190,7 +190,7 @@ class AuthHarness {
   }
 }
 
-/// The flow of `clientAuthRoutes` as the root of a test app.
+/// The sign-in flow of `clientAuthFlowRoutes` as the root of a test app.
 class AuthTestRouter extends RootStackRouter {
   AuthTestRouter(this.openedPaths);
 
@@ -211,8 +211,9 @@ class AuthTestRouter extends RootStackRouter {
   ];
 }
 
-/// The gate paths of `ClientAuthPaths` the way the app router handles them:
-/// the path is recorded in [opened] and the navigation is blocked.
+/// The auth paths of `ClientAuthPaths` as the module tests receive them: the
+/// path is recorded in [opened] and the navigation is blocked, so the screen
+/// under test stays on top (the real app opens them as routes).
 List<AutoRoute> gateRoutes(List<String> opened) => [
   for (final path in [
     ClientAuthPaths.signIn,

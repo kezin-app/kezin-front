@@ -7,21 +7,19 @@ import 'package:client_app/src/common/config/router/client_app_route_guard.dart'
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
-import 'package:client_app/src/common/presentation/navigation/auth_flow_presenter.dart';
+import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/report_outbox.dart';
 import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/save_pending_intent_writer.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
+import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
@@ -58,12 +56,11 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     routeGuard: ClientAppRouteGuard(
       isSignedIn: () => _userBloc.state.user != null,
       isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
-      signInRequest: _signInRequest,
-      registrationRequest: _registrationRequest,
       pendingWriter: _pendingWriter,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
       accountStatus: () => _userBloc.state.user?.status,
+      sessionEnded: () => _sessionEnd.sessionEnded,
     ),
   );
 
@@ -83,8 +80,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   /// Opens [path] over the current screen.
   void _openPath(String path) => unawaited(_appRouter.pushPath(path));
-  final SignInRequest _signInRequest = SignInRequest();
-  final RegistrationRequest _registrationRequest = RegistrationRequest();
 
   final PendingTabSelection _pendingTabSelection = PendingTabSelection();
 
@@ -157,40 +152,41 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     },
   );
   late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
-    userBloc: _userBloc,
     resolveUseCase: sl<ResolvePendingIntentUseCase>(),
     clearUseCase: sl<ClearPendingIntentUseCase>(),
     handlers: _pendingActions,
     openPath: _openPath,
-    flowClosed: () => _authFlowPresenter.closed(),
     tabSelection: _pendingTabSelection,
     context: () => _appRouter.navigatorKey.currentContext,
     onError: (error, stackTrace) =>
         sl<Talker>().error('Pending route failed', error, stackTrace),
   );
-  late final PendingIntentWiring _pendingWiring = PendingIntentWiring(
-    coordinator: _pendingIntent,
+  late final SessionStartCoordinator _sessionStart = SessionStartCoordinator(
+    userBloc: _userBloc,
     completeReSignIn: () => _sessionEnd.completeReSignIn(),
+    closeFlows: () => AuthFlowRoutes.close(_appRouter),
+    closePages: _appRouter.popUntilRoot,
+    flowLeft: AuthFlowRoutes.untilLeft,
+    tabSelection: _pendingTabSelection,
+    resumeIntent: _pendingIntent.resume,
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Session start failed', error, stackTrace),
   );
   late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
     userBloc: _userBloc,
-    signInRequest: _signInRequest,
+    router: _appRouter,
     context: () => _appRouter.navigatorKey.currentContext,
     restrictionHolder: sl<AccountRestrictionHolder>(),
-    onOtherAccountSignedIn: () => _pendingWiring.onOtherAccountSignedIn(),
-    onGuestMode: _appRouter.popUntilRoot,
+    forgetIntent: _pendingIntent.clear,
+    closePages: _appRouter.popUntilRoot,
   );
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
     restrictionHolder: sl<AccountRestrictionHolder>(),
     openPath: _openPath,
-    signInRequest: _signInRequest,
-    registrationRequest: _registrationRequest,
+    closeFlows: () => AuthFlowRoutes.close(_appRouter),
   );
 
-  /// Shows the sign-in flow above a page pushed over the root; created in
-  /// [initState], so it listens to the requests from the start.
-  late final AuthFlowPresenter _authFlowPresenter;
   late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
   late final MaintenanceBloc _maintenanceBloc = sl<MaintenanceBloc>();
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
@@ -239,11 +235,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
     }
     _sessionEnd.bind(_apiClientFactory);
-    _authFlowPresenter = AuthFlowPresenter(
-      router: _appRouter,
-      signInRequest: _signInRequest,
-      registrationRequest: _registrationRequest,
-    );
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).
     WidgetsBinding.instance.addPostFrameCallback(
@@ -296,12 +287,9 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _reportOutbox.dispose();
-    _authFlowPresenter.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();
     _showTalkerDock.dispose();
-    _signInRequest.dispose();
-    _registrationRequest.dispose();
     _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
@@ -315,8 +303,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
-      RepositoryProvider.value(value: _signInRequest),
-      RepositoryProvider.value(value: _registrationRequest),
       RepositoryProvider<CurrentUserReader>.value(
         value: UserBlocCurrentUserReader(_userBloc),
       ),
@@ -349,7 +335,8 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             builder: (context, themeMode, child) =>
                 BlocBuilder<LocaleBloc, LocaleState>(
                   builder: (context, localeState) => CoreNavigationListener(
-                    onAuthenticated: _pendingWiring.onAuthenticated,
+                    onAuthenticated: () =>
+                        unawaited(_sessionStart.onAuthenticated()),
                     onLoggedOut: _logout,
                     onRefreshUser: () {
                       _userBloc.add(const UserEvent.refreshUser());
@@ -440,13 +427,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     }
   }
 
-  void _logout() {
-    unawaited(_pendingWiring.onLoggedOut(_logoutAndRefreshSession));
-  }
-
-  Future<void> _logoutAndRefreshSession() async {
-    _userBloc.add(const UserEvent.logout());
-  }
+  void _logout() => unawaited(_sessionEnd.signOut());
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {
     sl<Talker>().error('Navigation command failed', error, stackTrace);

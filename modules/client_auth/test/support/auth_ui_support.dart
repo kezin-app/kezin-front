@@ -20,15 +20,15 @@ final PageInfo _hostPage = PageInfo(
 
 /// The sign-in, registration, phone-verification and risk-acknowledgment
 /// routes at the root of the router, as `ClientAppRouter` mounts them (the
-/// sign-in and the registration under the root navigation, the other two
-/// over the whole app).
+/// sign-in and the registration at the root, the other two over the whole
+/// app).
 final List<AutoRoute> authUiRoutes = [
   // The page the flows that the app pushes over its shell are pushed over:
   // it has a Scaffold, so a Snackbar shown as a flow closes stays visible.
   AutoRoute(page: _hostPage, path: hostPath),
   AutoRoute(
     page: AuthWrapperRoute.page,
-    path: '/auth',
+    path: signInPath,
     children: [
       AutoRoute(page: AuthPhoneRoute.page, path: 'phone', initial: true),
       AutoRoute(page: AuthCodeRoute.page, path: 'code'),
@@ -36,7 +36,7 @@ final List<AutoRoute> authUiRoutes = [
   ),
   AutoRoute(
     page: RegistrationRoute.page,
-    path: '/registration',
+    path: registrationPath,
     children: registrationRoutes,
   ),
   ...clientAuthPhoneVerificationRoutes,
@@ -44,8 +44,12 @@ final List<AutoRoute> authUiRoutes = [
 ];
 
 const String hostPath = '/host';
-const String signInPath = '/auth';
-const String registrationPath = '/registration';
+
+/// The flows sit at paths of the test router that are not the app's own:
+/// the harness answers `ClientAuthPaths.signIn` and `signUp` as gates (it
+/// records them and blocks them), as the pushes of a flow under test.
+const String signInPath = '/test-sign-in';
+const String registrationPath = '/test-sign-up';
 const String phoneVerificationPath = ClientAuthPaths.phoneVerification;
 
 /// A Kazakhstan number as a user types it (10 national digits).

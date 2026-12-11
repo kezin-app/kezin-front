@@ -211,38 +211,6 @@ class RootNavigationRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [SignInGateScreen]
-class SignInGateRoute extends PageRouteInfo<void> {
-  const SignInGateRoute({List<PageRouteInfo>? children})
-    : super(SignInGateRoute.name, initialChildren: children);
-
-  static const String name = 'SignInGateRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const SignInGateScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [SignUpGateScreen]
-class SignUpGateRoute extends PageRouteInfo<void> {
-  const SignUpGateRoute({List<PageRouteInfo>? children})
-    : super(SignUpGateRoute.name, initialChildren: children);
-
-  static const String name = 'SignUpGateRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const SignUpGateScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [SplashScreen]
 class SplashRoute extends PageRouteInfo<void> {
   const SplashRoute({List<PageRouteInfo>? children})

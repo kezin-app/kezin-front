@@ -34,3 +34,42 @@ Future<User?> settledUser(
     return bloc.state.user;
   }
 }
+
+/// Reloads the user of [bloc] and returns the state that load ends with, or
+/// null when the bloc closes first. It waits for as long as the load runs:
+/// `UserBloc` ends every load within 10 seconds, so there is no limit here.
+///
+/// A load that was already running is cancelled by the new request, but it may
+/// still end in the turn before the bloc handles that request. The wait takes
+/// a settled state as its own only after it has seen its load start: a
+/// loading state, or one turn of the event loop with the bloc still loading
+/// (a state equal to the one before is not emitted again).
+Future<UserState?> refreshedUserState(UserBloc bloc) {
+  final done = Completer<UserState?>();
+  var started = !bloc.state.status.isLoading;
+  late final StreamSubscription<UserState> subscription;
+  subscription = bloc.stream.listen(
+    (state) {
+      if (state.status.isLoading) {
+        started = true;
+      } else if (started && !state.status.isInitial && !done.isCompleted) {
+        done.complete(state);
+      }
+    },
+    onDone: () {
+      if (!done.isCompleted) done.complete(null);
+    },
+  );
+  // A bloc that was settled before the request announces its own loading
+  // state; one that was loading may not, so the first turn decides.
+  final wasLoading = bloc.state.status.isLoading;
+  bloc.add(const UserEvent.refreshUser());
+  if (wasLoading) {
+    unawaited(
+      Future<void>(() {
+        if (bloc.state.status.isLoading) started = true;
+      }),
+    );
+  }
+  return done.future.whenComplete(subscription.cancel);
+}

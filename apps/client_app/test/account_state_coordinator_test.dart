@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
-import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,8 +17,7 @@ void main() {
   late _MockUserBloc userBloc;
   late _MockHolder holder;
   late List<String> opened;
-  late SignInRequest signIn;
-  late RegistrationRequest registration;
+  late int flowsClosed;
   late AccountStateCoordinator coordinator;
   late UserState userState;
   late StreamController<UserState> userStates;
@@ -47,8 +44,7 @@ void main() {
     userBloc = _MockUserBloc();
     holder = _MockHolder();
     opened = [];
-    signIn = SignInRequest()..request();
-    registration = RegistrationRequest()..request();
+    flowsClosed = 0;
     userState = UserState(
       user: userWith(),
       status: const StateStatus.success(),
@@ -60,16 +56,13 @@ void main() {
       userBloc: userBloc,
       restrictionHolder: holder,
       openPath: opened.add,
-      signInRequest: signIn,
-      registrationRequest: registration,
+      closeFlows: () => flowsClosed++,
     );
   });
 
   tearDown(() async {
     coordinator.dispose();
     await userStates.close();
-    signIn.dispose();
-    registration.dispose();
   });
 
   final suspended = AccountRestriction(
@@ -142,8 +135,7 @@ void main() {
       AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
     );
 
-    expect(signIn.requested.value, isFalse);
-    expect(registration.requested.value, isFalse);
+    expect(flowsClosed, 1, reason: 'the flows are removed from the stack');
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
   });
 
