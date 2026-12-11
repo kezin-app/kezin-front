@@ -1,6 +1,5 @@
 import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';

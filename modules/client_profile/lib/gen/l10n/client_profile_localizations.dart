@@ -1351,6 +1351,48 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Settings, consents and data'**
   String get profileWallBenefitSettings;
+
+  /// Title of the registration wall a guest sees when opening someone else's profile (BRQ-01 S11, AC20).
+  ///
+  /// In en, this message translates to:
+  /// **'Register to open the profile'**
+  String get otherProfileWallTitle;
+
+  /// No description provided for @otherProfileWallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles are visible only to Kezin members. Registration takes a couple of minutes.'**
+  String get otherProfileWallDescription;
+
+  /// No description provided for @otherProfileWallBenefitProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer profiles and stats'**
+  String get otherProfileWallBenefitProfiles;
+
+  /// No description provided for @otherProfileWallBenefitJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining meetups and the waitlist'**
+  String get otherProfileWallBenefitJoin;
+
+  /// No description provided for @otherProfileWallBenefitChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup chats and reminders'**
+  String get otherProfileWallBenefitChats;
+
+  /// Title of the registration wall a guest meets when a link opens a request (BRQ-02 S8, A18).
+  ///
+  /// In en, this message translates to:
+  /// **'Register to open your request'**
+  String get requestWallTitle;
+
+  /// Description of the registration wall for a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Your requests are visible only to you after you sign in. Registration takes a couple of minutes.'**
+  String get requestWallDescription;
 }
 
 class _ClientProfileLocalizationsDelegate

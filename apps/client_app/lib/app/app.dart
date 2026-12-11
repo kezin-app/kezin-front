@@ -56,8 +56,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       isSignedIn: () => _userBloc.state.user != null,
       isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
       pendingWriter: _pendingWriter,
-      profileWallName: ProfileWallRoute.name,
-      requestWallName: RequestWallRoute.name,
       accountStatus: () => _userBloc.state.user?.status,
       sessionEnded: () => _sessionEnd.sessionEnded,
     ),

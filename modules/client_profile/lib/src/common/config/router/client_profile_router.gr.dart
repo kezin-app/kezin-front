@@ -283,6 +283,58 @@ class ProfileEditorRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ProfileWallScreen]
+class ProfileWallRoute extends PageRouteInfo<ProfileWallRouteArgs> {
+  ProfileWallRoute({
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ProfileWallRoute.name,
+         args: ProfileWallRouteArgs(userId: userId, key: key),
+         rawPathParams: {'userId': userId},
+         initialChildren: children,
+       );
+
+  static const String name = 'ProfileWallRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ProfileWallRouteArgs>(
+        orElse: () =>
+            ProfileWallRouteArgs(userId: pathParams.getString('userId')),
+      );
+      return ProfileWallScreen(userId: args.userId, key: args.key);
+    },
+  );
+}
+
+class ProfileWallRouteArgs {
+  const ProfileWallRouteArgs({required this.userId, this.key});
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ProfileWallRouteArgs{userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ProfileWallRouteArgs) return false;
+    return userId == other.userId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [PublicProfileScreen]
 class PublicProfileRoute extends PageRouteInfo<PublicProfileRouteArgs> {
   PublicProfileRoute({
@@ -384,6 +436,58 @@ class RequestDetailRouteArgs {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! RequestDetailRouteArgs) return false;
+    return requestId == other.requestId && key == other.key;
+  }
+
+  @override
+  int get hashCode => requestId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [RequestWallScreen]
+class RequestWallRoute extends PageRouteInfo<RequestWallRouteArgs> {
+  RequestWallRoute({
+    required String requestId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RequestWallRoute.name,
+         args: RequestWallRouteArgs(requestId: requestId, key: key),
+         rawPathParams: {'requestId': requestId},
+         initialChildren: children,
+       );
+
+  static const String name = 'RequestWallRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<RequestWallRouteArgs>(
+        orElse: () =>
+            RequestWallRouteArgs(requestId: pathParams.getString('requestId')),
+      );
+      return RequestWallScreen(requestId: args.requestId, key: args.key);
+    },
+  );
+}
+
+class RequestWallRouteArgs {
+  const RequestWallRouteArgs({required this.requestId, this.key});
+
+  final String requestId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RequestWallRouteArgs{requestId: $requestId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RequestWallRouteArgs) return false;
     return requestId == other.requestId && key == other.key;
   }
 

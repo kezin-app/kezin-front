@@ -7,7 +7,6 @@ export 'src/common/localization/supported_locale_resolver.dart';
 export 'src/common/media/media_image.dart';
 export 'src/common/media/media_url.dart';
 export 'src/common/navigation/client_main_tab.dart';
-export 'src/common/navigation/paths/client_app_paths.dart';
 export 'src/common/navigation/paths/client_attendance_paths.dart';
 export 'src/common/navigation/paths/client_auth_paths.dart';
 export 'src/common/navigation/paths/client_chats_paths.dart';

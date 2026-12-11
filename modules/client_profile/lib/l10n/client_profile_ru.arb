@@ -298,5 +298,12 @@
   "profileWallBenefitSettings": "Настройки, согласия и данные",
   "@profileWallBenefitSettings": {
     "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
-  }
+  },
+  "otherProfileWallTitle": "Зарегистрируйтесь, чтобы открыть профиль",
+  "otherProfileWallDescription": "Профили людей видны только участникам Kezin. Регистрация займёт пару минут.",
+  "otherProfileWallBenefitProfiles": "Профили и статистика организаторов",
+  "otherProfileWallBenefitJoin": "Запись на встречи и лист ожидания",
+  "otherProfileWallBenefitChats": "Чаты встреч и напоминания",
+  "requestWallTitle": "Зарегистрируйтесь, чтобы открыть запрос",
+  "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут."
 }

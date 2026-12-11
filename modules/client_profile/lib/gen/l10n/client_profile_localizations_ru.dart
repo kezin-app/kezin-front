@@ -768,4 +768,29 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get profileWallBenefitSettings => 'Настройки, согласия и данные';
+
+  @override
+  String get otherProfileWallTitle =>
+      'Зарегистрируйтесь, чтобы открыть профиль';
+
+  @override
+  String get otherProfileWallDescription =>
+      'Профили людей видны только участникам Kezin. Регистрация займёт пару минут.';
+
+  @override
+  String get otherProfileWallBenefitProfiles =>
+      'Профили и статистика организаторов';
+
+  @override
+  String get otherProfileWallBenefitJoin => 'Запись на встречи и лист ожидания';
+
+  @override
+  String get otherProfileWallBenefitChats => 'Чаты встреч и напоминания';
+
+  @override
+  String get requestWallTitle => 'Зарегистрируйтесь, чтобы открыть запрос';
+
+  @override
+  String get requestWallDescription =>
+      'Ваши запросы видны только вам после входа. Регистрация занимает пару минут.';
 }

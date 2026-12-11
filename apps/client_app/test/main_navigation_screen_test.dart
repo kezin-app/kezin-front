@@ -352,8 +352,6 @@ void main() {
         isSignedIn: () => userState.user != null,
         isPhoneVerified: () => false,
         pendingWriter: pendingWriter,
-        profileWallName: ProfileWallRoute.name,
-        requestWallName: RequestWallRoute.name,
       );
     }
     appRouter = ClientAppRouter(routeGuard: routeGuard);

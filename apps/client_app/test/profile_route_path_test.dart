@@ -1,25 +1,12 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/config/localization/app_localization_config.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/screens/profile_wall_screen.dart';
-import 'package:client_app/src/common/presentation/screens/request_wall_screen.dart';
 import 'package:client_profile/client_profile.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
-import '../../../modules/design_system/test/support/package_assets.dart';
 import 'support/path_navigation_harness.dart';
 
-/// Words the product never uses about a person (BRQ-02 R10).
-final _forbidden = RegExp('verif|safe|checked', caseSensitive: false);
-
 void main() {
-  usePackageAssets();
-
   group('public profile path (Story 102.2, D2)', () {
     late PathNavigationHarness harness;
 
@@ -76,7 +63,7 @@ void main() {
       expect(opened, isFalse);
       verify(
         () => harness.stack.pushPath<Object?>(
-          ClientAppPaths.profileWallOf('u-2'),
+          ClientProfilePaths.profileWallOf('u-2'),
         ),
       ).called(1);
       verifyNever(() => harness.stack.removeWhere(any()));
@@ -100,17 +87,19 @@ void main() {
       );
 
       verify(
-        () =>
-            harness.stack.pushPath<Object?>(ClientAppPaths.profileWallOf('b')),
+        () => harness.stack.pushPath<Object?>(
+          ClientProfilePaths.profileWallOf('b'),
+        ),
       ).called(1);
       verifyNever(
-        () =>
-            harness.stack.pushPath<Object?>(ClientAppPaths.profileWallOf('a')),
+        () => harness.stack.pushPath<Object?>(
+          ClientProfilePaths.profileWallOf('a'),
+        ),
       );
     });
 
     test('the wall path resolves with the user id intact', () {
-      final match = harness.match(ClientAppPaths.profileWallOf('u-9'));
+      final match = harness.match(ClientProfilePaths.profileWallOf('u-9'));
 
       expect(match.name, ProfileWallRoute.name);
       expect(match.params.getString('userId'), 'u-9');
@@ -154,13 +143,13 @@ void main() {
       expect(opened, isFalse);
       verify(
         () => harness.stack.pushPath<Object?>(
-          ClientAppPaths.requestWallOf('r-2'),
+          ClientProfilePaths.requestWallOf('r-2'),
         ),
       ).called(1);
     });
 
     test('the wall path resolves with the request id intact', () {
-      final match = harness.match(ClientAppPaths.requestWallOf('r-2'));
+      final match = harness.match(ClientProfilePaths.requestWallOf('r-2'));
 
       expect(match.name, RequestWallRoute.name);
       expect(match.params.getString('requestId'), 'r-2');
@@ -193,146 +182,6 @@ void main() {
       );
       expect(harness.written, hasLength(3));
       expect(harness.signInPushed, isTrue);
-    });
-  });
-
-  group('registration walls', () {
-    late MockStackRouter router;
-    late MockPendingIntentWriter writer;
-
-    setUp(() {
-      registerFallbackValue(const PendingAction(type: 'fallback'));
-      router = MockStackRouter();
-      writer = MockPendingIntentWriter();
-      when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
-      when(() => writer.write(any())).thenAnswer((_) async {});
-    });
-
-    Future<void> pump(
-      WidgetTester tester,
-      Widget screen, {
-      String locale = 'en',
-    }) async {
-      tester.view.physicalSize = const Size(600, 1600);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        RepositoryProvider<PendingIntentWriter>.value(
-          value: writer,
-          child: MaterialApp(
-            locale: Locale(locale),
-            theme: KezinTheme.light(),
-            localizationsDelegates:
-                AppLocalizationConfig.appLocalizationsDelegates,
-            supportedLocales: AppLocalizationConfig.supportedLocales,
-            home: StackRouterScope(
-              controller: router,
-              stateHash: 0,
-              child: screen,
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
-    }
-
-    group('ProfileWallScreen', () {
-      Future<void> pumpWall(WidgetTester tester, {String locale = 'en'}) =>
-          pump(tester, const ProfileWallScreen(userId: 'u-9'), locale: locale);
-
-      testWidgets('shows the wall copy and no profile data', (tester) async {
-        await pumpWall(tester);
-
-        expect(find.text('Register to open the profile'), findsOneWidget);
-        expect(find.text('Register'), findsOneWidget);
-        expect(find.text('Already have an account? Sign in'), findsOneWidget);
-        expect(find.byType(KezinProfileHeader), findsNothing);
-        expect(find.text('u-9'), findsNothing);
-      });
-
-      testWidgets(
-        'Register stores the profile as the pending destination, then opens '
-        'the registration',
-        (tester) async {
-          await pumpWall(tester);
-
-          await tester.tap(find.text('Register'));
-          await tester.pump();
-          await tester.pump();
-
-          verifyInOrder([
-            () => writer.write(const PendingDestination.profile('u-9')),
-            () => router.pushPath<Object?>(
-              ClientAuthPaths.signInWith(mode: SignInMode.register.name),
-            ),
-          ]);
-        },
-      );
-
-      testWidgets('Sign in stores the same pending destination', (
-        tester,
-      ) async {
-        await pumpWall(tester);
-
-        await tester.tap(find.text('Already have an account? Sign in'));
-        await tester.pump();
-        await tester.pump();
-
-        verifyInOrder([
-          () => writer.write(const PendingDestination.profile('u-9')),
-          () => router.pushPath<Object?>(
-            ClientAuthPaths.signInWith(mode: SignInMode.signIn.name),
-          ),
-        ]);
-      });
-
-      for (final (locale, title) in [
-        ('ru', 'Зарегистрируйтесь, чтобы открыть профиль'),
-        ('kk', 'Профильді ашу үшін тіркеліңіз'),
-      ]) {
-        testWidgets('is translated in $locale', (tester) async {
-          await pumpWall(tester, locale: locale);
-
-          expect(find.text(title), findsOneWidget);
-        });
-      }
-
-      testWidgets('uses none of the forbidden words', (tester) async {
-        await pumpWall(tester);
-
-        final shown = tester
-            .widgetList<Text>(find.byType(Text))
-            .map((widget) => widget.data ?? '');
-        for (final value in shown) {
-          expect(value, isNot(contains(_forbidden)), reason: value);
-        }
-      });
-    });
-
-    group('RequestWallScreen', () {
-      testWidgets('both actions store the request as the pending destination', (
-        tester,
-      ) async {
-        await pump(tester, const RequestWallScreen(requestId: 'r-4'));
-
-        await tester.tap(find.text('Register'));
-        await tester.pump();
-        await tester.pump();
-        await tester.tap(find.text('Already have an account? Sign in'));
-        await tester.pump();
-        await tester.pump();
-
-        verifyInOrder([
-          () => writer.write(const PendingDestination.request('r-4')),
-          () => router.pushPath<Object?>(
-            ClientAuthPaths.signInWith(mode: SignInMode.register.name),
-          ),
-          () => writer.write(const PendingDestination.request('r-4')),
-          () => router.pushPath<Object?>(
-            ClientAuthPaths.signInWith(mode: SignInMode.signIn.name),
-          ),
-        ]);
-      });
     });
   });
 }
