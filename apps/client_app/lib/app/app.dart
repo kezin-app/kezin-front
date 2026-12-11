@@ -5,7 +5,6 @@ import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
 import 'package:client_app/src/common/presentation/navigation/auth_flow_presenter.dart';
@@ -61,7 +60,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
       signInRequest: _signInRequest,
       registrationRequest: _registrationRequest,
-      accountDeletionRequest: _accountDeletionRequest,
       pendingWriter: _pendingWriter,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
@@ -87,8 +85,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void _openPath(String path) => unawaited(_appRouter.pushPath(path));
   final SignInRequest _signInRequest = SignInRequest();
   final RegistrationRequest _registrationRequest = RegistrationRequest();
-  final AccountDeletionRequest _accountDeletionRequest =
-      AccountDeletionRequest();
 
   final PendingTabSelection _pendingTabSelection = PendingTabSelection();
 
@@ -187,7 +183,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
     restrictionHolder: sl<AccountRestrictionHolder>(),
-    deletionRequest: _accountDeletionRequest,
+    openPath: _openPath,
     signInRequest: _signInRequest,
     registrationRequest: _registrationRequest,
   );
@@ -306,7 +302,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     _showTalkerDock.dispose();
     _signInRequest.dispose();
     _registrationRequest.dispose();
-    _accountDeletionRequest.dispose();
     _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
@@ -322,7 +317,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     providers: [
       RepositoryProvider.value(value: _signInRequest),
       RepositoryProvider.value(value: _registrationRequest),
-      RepositoryProvider.value(value: _accountDeletionRequest),
       RepositoryProvider<CurrentUserReader>.value(
         value: UserBlocCurrentUserReader(_userBloc),
       ),

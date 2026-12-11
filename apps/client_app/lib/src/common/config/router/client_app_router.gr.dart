@@ -11,22 +11,6 @@
 part of 'client_app_router.dart';
 
 /// generated route for
-/// [DeletionNoticeGateScreen]
-class DeletionNoticeGateRoute extends PageRouteInfo<void> {
-  const DeletionNoticeGateRoute({List<PageRouteInfo>? children})
-    : super(DeletionNoticeGateRoute.name, initialChildren: children);
-
-  static const String name = 'DeletionNoticeGateRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const DeletionNoticeGateScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [FeedTabScreen]
 class FeedTabRoute extends PageRouteInfo<void> {
   const FeedTabRoute({List<PageRouteInfo>? children})

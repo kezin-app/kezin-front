@@ -34,7 +34,7 @@ extension SignInFailureNavigationX on BuildContext {
     if (failure is! AccountDeletionPendingFailure) return false;
     unawaited(
       router.pushPath(
-        ClientAuthPaths.deletionNoticeDue(
+        ClientProfilePaths.deletionNoticeDue(
           dueOn: failure.dueOn?.toIso8601String(),
         ),
       ),

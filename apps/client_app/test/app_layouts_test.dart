@@ -146,7 +146,7 @@ void main() {
 
     await app.open('/deletion-notice?dueOn=2026-12-24');
 
-    expect(app.shows('AccountDeletionRoute'), isTrue);
+    expect(app.shows('DeletionNoticeRoute'), isTrue);
   });
 
   testClientLayouts('the optional update banner and the maintenance banner '

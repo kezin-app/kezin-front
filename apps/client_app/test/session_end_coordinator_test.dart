@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -214,8 +213,6 @@ void main() {
     addTearDown(signInRequest.dispose);
     final registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
-    final deletionRequest = AccountDeletionRequest();
-    addTearDown(deletionRequest.dispose);
     final pendingWriter = _MockPendingWriter();
     router = ClientAppRouter(
       routeGuard: ClientAppRouteGuard(
@@ -223,7 +220,6 @@ void main() {
         isPhoneVerified: () => false,
         signInRequest: signInRequest,
         registrationRequest: registrationRequest,
-        accountDeletionRequest: deletionRequest,
         pendingWriter: pendingWriter,
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,
@@ -248,7 +244,6 @@ void main() {
           ),
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
-          RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider<PendingIntentWriter>.value(value: pendingWriter),
           RepositoryProvider.value(value: pendingTabs),
         ],

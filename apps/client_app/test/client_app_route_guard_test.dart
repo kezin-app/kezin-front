@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
@@ -32,7 +31,6 @@ void main() {
   late bool phoneVerified;
   late SignInRequest signInRequest;
   late RegistrationRequest registrationRequest;
-  late AccountDeletionRequest deletionRequest;
   late _MockPendingWriter writer;
   late _MockStackRouter stackRouter;
   late ClientAppRouteGuard guard;
@@ -50,10 +48,8 @@ void main() {
     log = [];
     signInRequest = SignInRequest();
     registrationRequest = RegistrationRequest();
-    deletionRequest = AccountDeletionRequest();
     addTearDown(signInRequest.dispose);
     addTearDown(registrationRequest.dispose);
-    addTearDown(deletionRequest.dispose);
     writer = _MockPendingWriter();
     when(() => writer.write(any())).thenAnswer((_) async {
       // The sign-in flow must not be requested before the intent is written.
@@ -69,7 +65,6 @@ void main() {
       isPhoneVerified: () => phoneVerified,
       signInRequest: signInRequest,
       registrationRequest: registrationRequest,
-      accountDeletionRequest: deletionRequest,
       pendingWriter: writer,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
@@ -122,7 +117,7 @@ void main() {
       ClientAppPaths.requestWallOf('r1'): RequestWallRoute.name,
       ClientAuthPaths.signInWith(): SignInGateRoute.name,
       ClientAuthPaths.signUp: SignUpGateRoute.name,
-      ClientAuthPaths.deletionNoticeDue(): DeletionNoticeGateRoute.name,
+      ClientProfilePaths.deletionNoticeDue(): DeletionNoticeRoute.name,
       ClientAuthPaths.phoneVerification: PhoneVerificationWrapperRoute.name,
     };
     for (final MapEntry(key: path, value: name) in cases.entries) {
@@ -197,29 +192,33 @@ void main() {
       expect(signInRequest.requested.value, isFalse);
     });
 
-    test('the deletion notice carries dueOn and blocks', () async {
-      signInRequest.request();
-      registrationRequest.request();
-      final dueOn = DateTime.utc(2026, 12, 31);
+    test(
+      'the deletion notice opens for a guest and closes the flows',
+      () async {
+        signInRequest.request();
+        registrationRequest.request();
 
-      final proceeds = await navigate(
-        ClientAuthPaths.deletionNoticeDue(dueOn: dueOn.toIso8601String()),
-      );
+        final proceeds = await navigate(
+          ClientProfilePaths.deletionNoticeDue(
+            dueOn: DateTime.utc(2026, 12, 31).toIso8601String(),
+          ),
+        );
+
+        expect(proceeds, isTrue);
+        expect(signInRequest.requested.value, isFalse);
+        expect(registrationRequest.requested.value, isFalse);
+      },
+    );
+
+    test('the deletion notice is refused while a user is signed in', () async {
+      signedIn = true;
+      signInRequest.request();
+
+      final proceeds = await navigate(ClientProfilePaths.deletionNoticeDue());
 
       expect(proceeds, isFalse);
-      expect(deletionRequest.notice.value, AccountDeletionNotice(dueOn: dueOn));
-      expect(signInRequest.requested.value, isFalse);
-      expect(registrationRequest.requested.value, isFalse);
-    });
-
-    test('the deletion notice without a date has no dueOn', () async {
-      await navigate(ClientAuthPaths.deletionNoticeDue());
-      expect(deletionRequest.notice.value, const AccountDeletionNotice());
-    });
-
-    test('an unreadable dueOn is dropped', () async {
-      await navigate(ClientAuthPaths.deletionNoticeDue(dueOn: 'soon'));
-      expect(deletionRequest.notice.value, const AccountDeletionNotice());
+      expect(signInRequest.requested.value, isTrue);
+      expectNothingPushed();
     });
   });
 

@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
-import 'package:client_app/src/common/presentation/screens/deletion_notice_gate_screen.dart';
 import 'package:client_app/src/common/presentation/screens/feed_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.dart';
@@ -51,7 +50,8 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed for the risk acknowledgment (Story 104.1).
     ...clientAuthRiskAcknowledgmentRoutes,
     // Over the whole app, opened by path (`ClientProfilePaths`, Story 102.2,
-    // D2): the public profile, or the wall for a guest.
+    // D2): the public profile, or the wall for a guest; the deletion notice
+    // for a guest only.
     ...clientFeedRoutes,
     ...clientProfilePublicRoutes,
     // Over the whole app, opened by path (`ClientEventsPaths`, Story 103.2,
@@ -80,10 +80,6 @@ class ClientAppRouter extends RootStackRouter {
     // navigation, so their pages are never built.
     AutoRoute(page: SignInGateRoute.page, path: ClientAuthPaths.signIn),
     AutoRoute(page: SignUpGateRoute.page, path: ClientAuthPaths.signUp),
-    AutoRoute(
-      page: DeletionNoticeGateRoute.page,
-      path: ClientAuthPaths.deletionNotice,
-    ),
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',

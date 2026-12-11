@@ -217,7 +217,7 @@ List<AutoRoute> gateRoutes(List<String> opened) => [
   for (final path in [
     ClientAuthPaths.signIn,
     ClientAuthPaths.signUp,
-    ClientAuthPaths.deletionNotice,
+    ClientProfilePaths.deletionNotice,
   ])
     AutoRoute(
       page: PageInfo.emptyShell('Gate$path'),

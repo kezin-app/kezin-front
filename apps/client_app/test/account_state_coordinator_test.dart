@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -19,7 +18,7 @@ class _MockHolder extends Mock implements AccountRestrictionHolder {}
 void main() {
   late _MockUserBloc userBloc;
   late _MockHolder holder;
-  late AccountDeletionRequest deletion;
+  late List<String> opened;
   late SignInRequest signIn;
   late RegistrationRequest registration;
   late AccountStateCoordinator coordinator;
@@ -47,7 +46,7 @@ void main() {
   setUp(() {
     userBloc = _MockUserBloc();
     holder = _MockHolder();
-    deletion = AccountDeletionRequest();
+    opened = [];
     signIn = SignInRequest()..request();
     registration = RegistrationRequest()..request();
     userState = UserState(
@@ -60,15 +59,15 @@ void main() {
     coordinator = AccountStateCoordinator(
       userBloc: userBloc,
       restrictionHolder: holder,
-      deletionRequest: deletion,
+      openPath: opened.add,
       signInRequest: signIn,
       registrationRequest: registration,
     );
   });
 
   tearDown(() async {
+    coordinator.dispose();
     await userStates.close();
-    deletion.dispose();
     signIn.dispose();
     registration.dispose();
   });
@@ -136,18 +135,96 @@ void main() {
     ).called(1);
   });
 
-  test('a pending deletion opens the deletion state over the guest', () {
+  const settledGuest = UserState(status: StateStatus.success());
+
+  test('a pending deletion closes the flows and refreshes the user', () {
     coordinator.handle(
       AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
     );
 
-    expect(
-      deletion.notice.value,
-      AccountDeletionNotice(dueOn: DateTime(2026, 12, 27)),
-    );
     expect(signIn.requested.value, isFalse);
     expect(registration.requested.value, isFalse);
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  test('a pending deletion opens the notice once the user has settled as a '
+      'guest, and once only', () async {
+    coordinator.handle(
+      AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
+    );
+    // The session is still loading: no notice yet.
+    userStates.add(
+      UserState(user: userWith(), status: const StateStatus.loading()),
+    );
+    await pumpEventQueue();
+    expect(opened, isEmpty);
+
+    userStates.add(settledGuest);
+    await pumpEventQueue();
+    userStates.add(settledGuest);
+    await pumpEventQueue();
+
+    expect(opened, [
+      ClientProfilePaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 27).toIso8601String(),
+      ),
+    ]);
+  });
+
+  test(
+    'a pending deletion without a date opens the notice without one',
+    () async {
+      coordinator.handle(const AccountDeletionPendingReport());
+      userStates.add(settledGuest);
+      await pumpEventQueue();
+
+      expect(opened, [ClientProfilePaths.deletionNoticeDue()]);
+    },
+  );
+
+  test('a pending deletion opens no notice while a user is signed in; an '
+      'older load that still ends with the user does not lose it', () async {
+    coordinator.handle(
+      AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
+    );
+    userStates.add(
+      UserState(user: userWith(), status: const StateStatus.success()),
+    );
+    await pumpEventQueue();
+    expect(opened, isEmpty);
+
+    userStates.add(settledGuest);
+    await pumpEventQueue();
+
+    expect(opened, [
+      ClientProfilePaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 27).toIso8601String(),
+      ),
+    ]);
+  });
+
+  test('two reports open one notice', () async {
+    coordinator
+      ..handle(AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)))
+      ..handle(AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 28)));
+    userStates.add(settledGuest);
+    await pumpEventQueue();
+
+    expect(opened, [
+      ClientProfilePaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 28).toIso8601String(),
+      ),
+    ]);
+  });
+
+  test('a disposed coordinator opens nothing', () async {
+    coordinator
+      ..handle(const AccountDeletionPendingReport())
+      ..dispose();
+    userStates.add(settledGuest);
+    await pumpEventQueue();
+
+    expect(opened, isEmpty);
   });
 
   test('parallel reports share one refresh until it settles', () async {

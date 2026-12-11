@@ -552,7 +552,7 @@ void main() {
       expect(
         shell.pushedPaths,
         contains(
-          ClientAuthPaths.deletionNoticeDue(
+          ClientProfilePaths.deletionNoticeDue(
             dueOn: deletionDue.toIso8601String(),
           ),
         ),

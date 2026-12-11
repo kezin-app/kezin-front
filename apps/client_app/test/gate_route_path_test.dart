@@ -1,4 +1,4 @@
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
+import 'package:client_profile/client_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
@@ -79,48 +79,41 @@ void main() {
     });
   });
 
-  group('deletion notice gate path (BRQ-01 A19)', () {
-    test('shows the notice with the due date and closes sign-in and '
-        'registration', () async {
+  group('deletion notice path (BRQ-01 A19)', () {
+    test('opens for a guest and closes sign-in and registration', () async {
       harness.signInRequest.request();
       harness.registrationRequest.request();
 
       final opened = await harness.navigate(
-        ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
+      );
+
+      expect(opened, isTrue);
+      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.registrationRequest.requested.value, isFalse);
+    });
+
+    test('is refused for a signed-in user, who keeps the flows', () async {
+      harness.signedIn = true;
+      harness.signInRequest.request();
+
+      final opened = await harness.navigate(
+        ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
       );
 
       expect(opened, isFalse);
-      expect(harness.signInRequest.requested.value, isFalse);
-      expect(harness.registrationRequest.requested.value, isFalse);
-      expect(
-        harness.deletionRequest.notice.value,
-        AccountDeletionNotice(dueOn: DateTime(2026, 12, 27)),
-      );
+      expect(harness.signInRequest.requested.value, isTrue);
     });
 
-    test('shows the notice without a date', () async {
-      await harness.navigate(ClientAuthPaths.deletionNoticeDue());
+    test('is a page of its own, not a gate', () {
+      final match = harness.match(ClientProfilePaths.deletionNoticeDue());
 
-      expect(
-        harness.deletionRequest.notice.value,
-        const AccountDeletionNotice(),
-      );
-    });
-
-    test('an unreadable date is shown as no date', () async {
-      await harness.navigate(
-        ClientAuthPaths.deletionNoticeDue(dueOn: 'someday'),
-      );
-
-      expect(
-        harness.deletionRequest.notice.value,
-        const AccountDeletionNotice(),
-      );
+      expect(match.name, DeletionNoticeRoute.name);
     });
 
     test('the due date travels in the path as a primitive', () {
       final match = harness.match(
-        ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
       );
 
       expect(match.queryParams.optString('dueOn'), '2026-12-27');

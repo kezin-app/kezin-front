@@ -351,9 +351,9 @@ const List<PathRow> _rows = [
     signedIn: Refused(),
   ),
   PathRow(
-    ClientAuthPaths.deletionNotice,
+    ClientProfilePaths.deletionNotice,
     brq: 'BRQ-01 A19 (a refused sign-in)',
-    guest: Content([AccountDeletionRoute.name]),
+    guest: Content([DeletionNoticeRoute.name]),
     signedIn: Refused(),
   ),
   // The root and its children: the shell and its tabs. They are not deep

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_deletion_screen.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_restricted_screen.dart';
+import 'package:client_profile/src/features/account_status/presentation/screens/deletion_notice_screen.dart';
 import 'package:core/core_navigation/core_navigation_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -269,6 +270,33 @@ void main() {
         isTrue,
       );
     });
+  });
+
+  group('DeletionNoticeScreen', () {
+    testWidgets('shows the date of the dueOn value and "Back to the app"', (
+      tester,
+    ) async {
+      await pump(tester, const DeletionNoticeScreen(dueOn: '2026-12-27'));
+
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+      expect(
+        find.text('It will be deleted on December 27, 2026.'),
+        findsOneWidget,
+      );
+      expect(find.text('Back to the app'), findsOneWidget);
+      expect(find.text('Sign out'), findsNothing);
+    });
+
+    for (final dueOn in [null, '', 'someday']) {
+      testWidgets('an unreadable or missing dueOn (${dueOn ?? 'null'}) shows '
+          'no date', (tester) async {
+        await pump(tester, DeletionNoticeScreen(dueOn: dueOn));
+
+        expect(find.text('Account deletion is pending'), findsOneWidget);
+        expect(find.textContaining('will be deleted'), findsNothing);
+        expect(find.text('Back to the app'), findsOneWidget);
+      });
+    }
   });
 
   group('AccountDeletionScreen', () {
