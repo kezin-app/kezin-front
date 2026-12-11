@@ -20,6 +20,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../support/keyboard.dart';
 import '../../../../support/registration_harness.dart';
 
 /// 17 years and 364 days old today in Asia/Almaty.
@@ -85,6 +86,48 @@ void main() {
     await tester.tap(continueButton);
     await tester.pumpAndSettle();
   }
+
+  group('keyboard', () {
+    testWidgets('the action of the date of birth sits on the keyboard and '
+        'works without closing it', (tester) async {
+      await harness.pump(tester);
+      await tester.tap(c1);
+      await tester.pump();
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(KezinDateField),
+          matching: find.byType(EditableText),
+        ),
+        '10121990',
+      );
+      await openKeyboard(tester);
+
+      expect(gapAboveKeyboard(tester, continueButton), KezinSpacing.spacing8);
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegistrationProfileScreen), findsOneWidget);
+    });
+
+    testWidgets('"Create account" sits on the keyboard; Done only hides it', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+      await toProfile(tester);
+      await tester.enterText(nameInput, 'Aigerim');
+      await openKeyboard(tester);
+
+      expect(gapAboveKeyboard(tester, createButton), KezinSpacing.spacing8);
+
+      expect(tester.testTextInput.isVisible, isTrue);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isFalse);
+      verifyNever(() => harness.repository.register(any()));
+    });
+  });
 
   group('consents (S5.1–S5.2)', () {
     testWidgets('Continue waits for C1; C5 alone is not enough (A13, AC9)', (

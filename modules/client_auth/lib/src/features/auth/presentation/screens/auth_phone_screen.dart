@@ -45,6 +45,13 @@ class AuthPhoneScreen extends StatefulWidget implements AutoRouteWrapper {
 }
 
 class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
+  /// Keeps "Get code", right under the field, above the open keyboard: the
+  /// supporting text of the field, the gaps and the button.
+  static const _getCodeVisible = EdgeInsets.only(
+    top: KezinSpacing.spacing20,
+    bottom: KezinSpacing.spacing64 + KezinSize.buttonMedium,
+  );
+
   final TextEditingController _controller = TextEditingController();
   KezinCountry _country = KezinCountry.fallback;
 
@@ -205,7 +212,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       errorText: invalid ? l10n.authPhoneInvalid : null,
                       textInputAction: TextInputAction.done,
                       onChanged: (_) => _edited(),
-                      onSubmitted: (_) => _submit(),
+                      scrollPadding: _getCodeVisible,
                     ),
                     KezinButton(
                       label: l10n.authGetCode,

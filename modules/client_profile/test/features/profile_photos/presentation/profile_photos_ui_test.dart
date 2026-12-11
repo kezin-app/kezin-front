@@ -307,6 +307,23 @@ void main() {
       expect(save(), findsOneWidget);
     });
 
+    testWidgets('the open keyboard leaves no hole between the field and '
+        'Save', (tester) async {
+      await _pump(tester, avatar: true);
+      await openDescription(tester);
+      double gap() =>
+          tester.getTopLeft(save()).dy - tester.getBottomLeft(field()).dy;
+      final closed = gap();
+
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: 200 * tester.view.devicePixelRatio,
+      );
+      addTearDown(tester.view.resetViewInsets);
+      await settleClient(tester);
+
+      expect(gap(), closed);
+    });
+
     testWidgets('Save keeps the text on the photo and tells it', (
       tester,
     ) async {

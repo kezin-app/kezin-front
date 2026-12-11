@@ -52,6 +52,7 @@ class KezinPhoneField extends StatefulWidget {
     this.onSubmitted,
     this.textInputAction,
     this.autofocus = false,
+    this.scrollPadding = KezinFieldInput.defaultScrollPadding,
     super.key,
   }) : assert(label != '', 'A phone field needs a persistent label');
 
@@ -97,6 +98,10 @@ class KezinPhoneField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final TextInputAction? textInputAction;
   final bool autofocus;
+
+  /// The space kept visible around the caret when the keyboard opens, for
+  /// example the button under the field.
+  final EdgeInsets scrollPadding;
 
   @override
   State<KezinPhoneField> createState() => _KezinPhoneFieldState();
@@ -218,6 +223,7 @@ class _KezinPhoneFieldState extends State<KezinPhoneField>
                     inputFormatters: [KezinPhoneFormatter(widget.country)],
                     textInputAction: widget.textInputAction,
                     autofocus: widget.autofocus,
+                    scrollPadding: widget.scrollPadding,
                     onChanged: onChanged == null
                         ? null
                         : (text) => onChanged(_e164(text)),

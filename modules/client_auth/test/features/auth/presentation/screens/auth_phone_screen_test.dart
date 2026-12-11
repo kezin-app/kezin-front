@@ -13,6 +13,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../support/auth_harness.dart';
+import '../../../../support/keyboard.dart';
 
 void main() {
   usePackageAssets();
@@ -67,6 +68,35 @@ void main() {
     // Editing the number clears the error.
     await enterNumber(tester, '701123');
     expect(find.text('Enter the full phone number'), findsNothing);
+  });
+
+  testWidgets('"Get code" stays above the open keyboard', (tester) async {
+    tester.view
+      ..physicalSize = const Size(402, 874)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await harness.pump(tester);
+
+    await tester.showKeyboard(phoneInput);
+    await openKeyboard(tester);
+
+    final button = find.widgetWithText(KezinButton, 'Get code');
+    expect(gapAboveKeyboard(tester, button), greaterThanOrEqualTo(0));
+    expect(button.hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('Done on the keyboard only hides it, no request', (tester) async {
+    answerRequest(() => Right(smsCodeRequest(clock.now())));
+    await harness.pump(tester);
+
+    await enterNumber(tester, '701 123 45 67');
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+
+    expect(tester.testTextInput.isVisible, isFalse);
+    verifyNever(() => harness.repository.requestSmsCode(any()));
+    expect(find.byType(AuthCodeScreen), findsNothing);
   });
 
   testWidgets('a valid number opens the code screen', (tester) async {

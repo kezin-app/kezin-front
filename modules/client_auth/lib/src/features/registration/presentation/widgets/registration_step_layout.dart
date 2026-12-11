@@ -1,4 +1,5 @@
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/common/presentation/widgets/auth_bottom_action.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,16 +49,9 @@ class RegistrationStepLayout extends StatelessWidget {
       ),
       // The action sits in the bottom bar, so a Snackbar about it floats
       // above it instead of hiding the button the person taps to retry.
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            KezinSpacing.spacing16,
-            0,
-            KezinSpacing.spacing16,
-            KezinSpacing.spacing24,
-          ),
-          child: action,
-        ),
+      bottomNavigationBar: AuthBottomAction(
+        bottomGap: KezinSpacing.spacing24,
+        child: action,
       ),
       body: SafeArea(
         bottom: false,
