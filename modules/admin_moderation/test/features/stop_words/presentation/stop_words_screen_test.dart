@@ -23,6 +23,7 @@ import 'package:shared/ui_desktop.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/queue_fixtures.dart';
+import '../../../helpers/queue_ui_harness.dart';
 import '../../../helpers/stop_word_fixtures.dart';
 
 class _MockList extends Mock implements ListStopWordsUseCase {}
@@ -212,15 +213,8 @@ void main() {
   ) async {
     await pump(tester);
 
-    await tester.tap(find.text('Kazakh'));
-    await _settle(tester);
-    await tester.tap(
-      find.descendant(
-        of: find.byType(KezinSegmentedControl),
-        matching: find.text('Clear'),
-      ),
-    );
-    await _settle(tester);
+    await chooseFilter(tester, 'Language', 'Kazakh');
+    await chooseFilter(tester, 'Severity', 'Clear');
 
     final params = verify(() => list(captureAny())).captured
         .cast<ListStopWordsParams>();

@@ -46,7 +46,7 @@ class CaseTargetSection extends StatelessWidget {
       title: l10n.caseSectionTarget,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           KezinCaseFacts(
             facts: [

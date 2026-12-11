@@ -210,11 +210,13 @@ void main() {
       await pump(tester);
 
       expect(find.text('Overdue'), findsOneWidget);
-      expect(find.text('2 days overdue'), findsWidgets);
-      expect(
-        tester.widget<Text>(find.text('Case C-case-1')).style?.color,
-        KezinTheme.light().colorScheme.error,
-      );
+      for (final mark in ['Overdue', '2 days overdue']) {
+        expect(
+          tester.widget<Text>(find.text(mark)).style?.color,
+          KezinTheme.light().colorScheme.error,
+          reason: mark,
+        );
+      }
     });
 
     testWidgets('an 80 % case shows the marker and is not red', (tester) async {
@@ -224,7 +226,7 @@ void main() {
       expect(find.text('80 % of the time used'), findsOneWidget);
       expect(find.text('Overdue'), findsNothing);
       expect(
-        tester.widget<Text>(find.text('Case C-case-1')).style?.color,
+        tester.widget<Text>(find.text('80 % of the time used')).style?.color,
         KezinTheme.light().colorScheme.onSurface,
       );
     });
@@ -625,9 +627,9 @@ void main() {
       await pump(tester);
 
       expect(find.text('Assign to me'), findsOneWidget);
-      expect(find.text('Assign to Admin'), findsOneWidget);
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       expect(find.text('Unassign'), findsOneWidget);
-
       await tester.tap(find.text('Assign to Admin'));
       await _settle(tester);
       verify(
@@ -639,6 +641,8 @@ void main() {
         ),
       ).called(1);
 
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       await tester.tap(find.text('Unassign'));
       await _settle(tester);
       verify(
@@ -660,6 +664,8 @@ void main() {
       answer(Right(openedCase(caseDetail())));
       await pump(tester);
       expect(find.text('Unassigned'), findsOneWidget);
+      // Nobody to unassign and nobody else to assign: no menu.
+      expect(find.text('Change assignee'), findsNothing);
       // The reload after the assignment brings the server's case.
       answer(Right(openedCase(caseDetail(assignee: moderatorRef))));
 
@@ -672,6 +678,8 @@ void main() {
       expect(find.text('Moderator'), findsWidgets);
       expect(find.text('Assigned to Moderator.'), findsOneWidget);
       // Nobody to unassign before; now there is.
+      await tester.tap(find.text('Change assignee'));
+      await _settle(tester);
       expect(find.text('Unassign'), findsOneWidget);
     });
 
@@ -737,8 +745,7 @@ void main() {
       await pump(tester);
 
       expect(find.text('Assign to me'), findsNothing);
-      expect(find.text('Assign to Admin'), findsNothing);
-      expect(find.text('Unassign'), findsNothing);
+      expect(find.text('Change assignee'), findsNothing);
       // The assignee is still shown as a fact.
       expect(find.text('Moderator'), findsWidgets);
     });

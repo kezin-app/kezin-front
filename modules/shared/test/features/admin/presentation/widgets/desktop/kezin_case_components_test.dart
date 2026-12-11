@@ -29,7 +29,6 @@ KezinCaseListRow _row(
 const _labels = KezinCaseListTableLabels(
   tableLabel: 'Cases',
   caseColumn: 'Case',
-  kindColumn: 'Kind',
   targetColumn: 'Target',
   reporterColumn: 'Reporter',
   statusColumn: 'Status',

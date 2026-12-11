@@ -15,6 +15,12 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueTitle => 'Модерация кезегі';
 
   @override
+  String get moderationScreensLabel => 'Модерация экрандары';
+
+  @override
+  String get moderationLinkQueue => 'Кезек';
+
+  @override
   String get queueTableLabel => 'Модерация кезегі';
 
   @override
@@ -71,13 +77,15 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueColumnCase => 'Өтініш';
 
   @override
-  String get queueColumnKind => 'Түрі';
+  String get queueColumnKindCategory => 'Түрі мен санаты';
 
   @override
   String get queueColumnTarget => 'Нысан';
 
   @override
-  String get queueColumnCategory => 'Санат';
+  String queueReportsCount(int count) {
+    return '$count шағым';
+  }
 
   @override
   String get queueColumnSeverity => 'Маңыздылығы';
@@ -86,10 +94,7 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueColumnStatus => 'Күйі';
 
   @override
-  String get queueColumnReports => 'Шағым';
-
-  @override
-  String get queueColumnAssignee => 'Орындаушы';
+  String get queueColumnStatusAssignee => 'Күйі мен орындаушысы';
 
   @override
   String get queueColumnLegalDeadline => 'Заңды мерзім';
@@ -377,6 +382,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Өзіме тағайындау';
+
+  @override
+  String get caseChangeAssignee => 'Орындаушыны ауыстыру';
 
   @override
   String caseAssignTo(String name) {
@@ -962,6 +970,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Ереже';
+
+  @override
+  String get caseActionRulePlaceholder => 'Ережені таңдаңыз';
 
   @override
   String get caseActionRuleLabelOptional => 'Ереже (міндетті емес)';
@@ -2092,9 +2103,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get ageReviewsColumnDecision => 'Шешім';
-
-  @override
-  String get ageReviewsColumnActions => 'Әрекеттер';
 
   @override
   String get ageReviewsEmptyTitle => 'Жасты тексеру жоқ';

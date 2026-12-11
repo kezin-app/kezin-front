@@ -110,6 +110,18 @@ abstract class AdminModerationLocalizations {
   /// **'Moderation queue'**
   String get queueTitle;
 
+  /// No description provided for @moderationScreensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation screens'**
+  String get moderationScreensLabel;
+
+  /// No description provided for @moderationLinkQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get moderationLinkQueue;
+
   /// No description provided for @queueTableLabel.
   ///
   /// In en, this message translates to:
@@ -218,11 +230,11 @@ abstract class AdminModerationLocalizations {
   /// **'Case'**
   String get queueColumnCase;
 
-  /// No description provided for @queueColumnKind.
+  /// No description provided for @queueColumnKindCategory.
   ///
   /// In en, this message translates to:
-  /// **'Kind'**
-  String get queueColumnKind;
+  /// **'Kind and category'**
+  String get queueColumnKindCategory;
 
   /// No description provided for @queueColumnTarget.
   ///
@@ -230,11 +242,11 @@ abstract class AdminModerationLocalizations {
   /// **'Target'**
   String get queueColumnTarget;
 
-  /// No description provided for @queueColumnCategory.
+  /// No description provided for @queueReportsCount.
   ///
   /// In en, this message translates to:
-  /// **'Category'**
-  String get queueColumnCategory;
+  /// **'{count, plural, one{{count} report} other{{count} reports}}'**
+  String queueReportsCount(int count);
 
   /// No description provided for @queueColumnSeverity.
   ///
@@ -248,17 +260,11 @@ abstract class AdminModerationLocalizations {
   /// **'Status'**
   String get queueColumnStatus;
 
-  /// No description provided for @queueColumnReports.
+  /// No description provided for @queueColumnStatusAssignee.
   ///
   /// In en, this message translates to:
-  /// **'Reports'**
-  String get queueColumnReports;
-
-  /// No description provided for @queueColumnAssignee.
-  ///
-  /// In en, this message translates to:
-  /// **'Assignee'**
-  String get queueColumnAssignee;
+  /// **'Status and assignee'**
+  String get queueColumnStatusAssignee;
 
   /// No description provided for @queueColumnLegalDeadline.
   ///
@@ -715,6 +721,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Assign to me'**
   String get caseAssignToMe;
+
+  /// No description provided for @caseChangeAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Change assignee'**
+  String get caseChangeAssignee;
 
   /// No description provided for @caseAssignTo.
   ///
@@ -1771,6 +1783,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Rule'**
   String get caseActionRuleLabel;
+
+  /// No description provided for @caseActionRulePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a rule'**
+  String get caseActionRulePlaceholder;
 
   /// No description provided for @caseActionRuleLabelOptional.
   ///
@@ -3715,12 +3733,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Decision'**
   String get ageReviewsColumnDecision;
-
-  /// No description provided for @ageReviewsColumnActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get ageReviewsColumnActions;
 
   /// No description provided for @ageReviewsEmptyTitle.
   ///

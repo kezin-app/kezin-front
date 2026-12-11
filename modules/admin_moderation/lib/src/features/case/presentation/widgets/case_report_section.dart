@@ -32,7 +32,7 @@ class CaseReportSection extends StatelessWidget {
       title: l10n.caseSectionReport,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           if (showDescription)
             Text(

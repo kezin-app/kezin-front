@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/features/admin/presentation/widgets/desktop/internal/kezin_two_line_cell.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_queue_row.dart';
 
@@ -14,10 +15,11 @@ class KezinCaseListRow {
     required this.caseNumberLabel,
     required this.caseKindLabel,
     required this.statusLabel,
-    required this.severityLabel,
     required this.targetLabel,
     required this.reporterLabel,
     required this.deadline,
+    this.severityLabel,
+    this.receivedLabel,
     this.reporterImage,
     this.severitySemanticLabel,
   });
@@ -27,7 +29,13 @@ class KezinCaseListRow {
   final String caseNumberLabel;
   final String caseKindLabel;
   final String statusLabel;
-  final String severityLabel;
+
+  /// Null when the table has no severity column.
+  final String? severityLabel;
+
+  /// When the case was received; shown only with
+  /// [KezinCaseListTableLabels.receivedColumn].
+  final String? receivedLabel;
 
   /// What a screen reader says instead of [severityLabel] (`S1` is read
   /// as a level); null reads [severityLabel].
@@ -51,22 +59,28 @@ class KezinCaseListTableLabels {
   const KezinCaseListTableLabels({
     required this.tableLabel,
     required this.caseColumn,
-    required this.kindColumn,
-    required this.targetColumn,
     required this.reporterColumn,
     required this.statusColumn,
-    required this.severityColumn,
     required this.deadlineColumn,
+    this.targetColumn,
+    this.severityColumn,
+    this.receivedColumn,
   });
 
   final String tableLabel;
   final String caseColumn;
-  final String kindColumn;
-  final String targetColumn;
   final String reporterColumn;
   final String statusColumn;
-  final String severityColumn;
   final String deadlineColumn;
+
+  /// Null hides the target (a list whose cases name none).
+  final String? targetColumn;
+
+  /// Null hides the severity (a list whose cases carry none).
+  final String? severityColumn;
+
+  /// The column of the date each case was received; null hides it.
+  final String? receivedColumn;
 }
 
 /// `Product/Desktop/Moderation/CaseListTable`: cases as a table of the Web
@@ -74,7 +88,8 @@ class KezinCaseListTableLabels {
 /// reporter, case number and own deadline (BRQ-13 A3), and the prior cases of
 /// the reporter or the target's owner (S1 step 3). A `KezinTable` of
 /// `KezinCaseListRow`s in the server's order; a row opens its case with
-/// [onRowTap] and is reachable by keyboard.
+/// [onRowTap] and is reachable by keyboard. The case number carries the case
+/// kind under it and the deadline follows, so both are in view at every width.
 ///
 /// The table is one semantics container named by
 /// [KezinCaseListTableLabels.tableLabel]. Loading, empty and error states
@@ -117,45 +132,18 @@ class KezinCaseListTable extends StatelessWidget {
       columns: [
         KezinTableColumn(
           label: labels.caseColumn,
-          width: 168,
-          cellBuilder: (context, row) =>
-              KezinTableCell.text(row.caseNumberLabel),
-        ),
-        KezinTableColumn(
-          label: labels.reporterColumn,
-          width: 200,
-          flex: 1,
-          cellBuilder: (context, row) =>
-              KezinTableCell.user(row.reporterLabel, image: row.reporterImage),
-        ),
-        KezinTableColumn(
-          label: labels.kindColumn,
-          width: 144,
-          cellBuilder: (context, row) => KezinTableCell.text(row.caseKindLabel),
-        ),
-        KezinTableColumn(
-          label: labels.targetColumn,
-          width: 200,
-          flex: 1,
-          cellBuilder: (context, row) => KezinTableCell.text(row.targetLabel),
-        ),
-        KezinTableColumn(
-          label: labels.severityColumn,
-          width: 112,
-          cellBuilder: (context, row) => KezinTableCell.text(
-            row.severityLabel,
-            semanticLabel: row.severitySemanticLabel,
+          width: 160,
+          cellBuilder: (context, row) => KezinTableCell.custom(
+            KezinTwoLineCell(
+              primary: row.caseNumberLabel,
+              secondary: row.caseKindLabel,
+              emphasized: true,
+            ),
           ),
         ),
         KezinTableColumn(
-          label: labels.statusColumn,
-          width: 144,
-          cellBuilder: (context, row) =>
-              KezinTableCell.status(KezinStatusLabel(label: row.statusLabel)),
-        ),
-        KezinTableColumn(
           label: labels.deadlineColumn,
-          width: 200,
+          width: 168,
           cellBuilder: (context, row) => KezinTableCell.custom(
             KezinDeadlineBadge(
               deadlineLabel: labels.deadlineColumn,
@@ -165,6 +153,42 @@ class KezinCaseListTable extends StatelessWidget {
               markerLabel: row.deadline.markerLabel,
             ),
           ),
+        ),
+        if (labels.receivedColumn case final received?)
+          KezinTableColumn(
+            label: received,
+            width: 176,
+            cellBuilder: (context, row) =>
+                KezinTableCell.text(row.receivedLabel ?? ''),
+          ),
+        KezinTableColumn(
+          label: labels.reporterColumn,
+          width: 184,
+          flex: 1,
+          cellBuilder: (context, row) =>
+              KezinTableCell.user(row.reporterLabel, image: row.reporterImage),
+        ),
+        if (labels.targetColumn case final target?)
+          KezinTableColumn(
+            label: target,
+            width: 200,
+            flex: 2,
+            cellBuilder: (context, row) => KezinTableCell.text(row.targetLabel),
+          ),
+        if (labels.severityColumn case final severity?)
+          KezinTableColumn(
+            label: severity,
+            width: 120,
+            cellBuilder: (context, row) => KezinTableCell.text(
+              row.severityLabel ?? '',
+              semanticLabel: row.severitySemanticLabel,
+            ),
+          ),
+        KezinTableColumn(
+          label: labels.statusColumn,
+          width: 144,
+          cellBuilder: (context, row) =>
+              KezinTableCell.status(KezinStatusLabel(label: row.statusLabel)),
         ),
       ],
     ),

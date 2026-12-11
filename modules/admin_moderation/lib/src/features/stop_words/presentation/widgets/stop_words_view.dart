@@ -1,4 +1,5 @@
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_section_header.dart';
 import 'package:admin_moderation/src/features/stop_words/domain/entities/stop_word.dart';
 import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_archive/stop_word_archive_bloc.dart';
 import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_update/stop_word_update_bloc.dart';
@@ -26,17 +27,7 @@ import 'package:shared/ui_desktop.dart';
 class StopWordsView extends StatelessWidget {
   const StopWordsView({super.key});
 
-  static const _languages = <StopWordLanguage?>[
-    null,
-    StopWordLanguage.kk,
-    StopWordLanguage.ru,
-    StopWordLanguage.en,
-  ];
-  static const _severities = <StopWordSeverity?>[
-    null,
-    StopWordSeverity.clear,
-    StopWordSeverity.ambiguous,
-  ];
+  static const _all = 'all';
 
   Future<void> _add(BuildContext context) async {
     final bloc = context.read<StopWordsBloc>();
@@ -121,167 +112,184 @@ class StopWordsView extends StatelessWidget {
       StopWordSortKey.addedAt => 3,
       StopWordSortKey.updatedAt => 4,
     };
-    return Padding(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Semantics(
-        container: true,
-        explicitChildNodes: true,
-        label: l10n.stopWordsTableLabel,
-        child: KezinTable<StopWord>(
-          rows: state.items,
-          loading: loading && !refreshing,
-          sortColumnIndex: sorted,
-          sortAscending: state.ascending,
-          empty: KezinTableMessage(
-            title: l10n.stopWordsEmptyTitle,
-            description: l10n.stopWordsEmptyDescription,
-          ),
-          error: failure == null
-              ? null
-              : KezinTableMessage(
-                  title: offline
-                      ? l10n.caseOfflineTitle
-                      : l10n.stopWordsErrorTitle,
-                  description: offline
-                      ? l10n.caseOfflineDescription
-                      : l10n.stopWordsErrorDescription,
-                  actionLabel: l10n.caseRetry,
-                  onAction: () => bloc.add(const StopWordsRefreshedEvent()),
-                ),
-          header: KezinTableHeader(
-            title: l10n.stopWordsTitle,
-            description: l10n.stopWordsDescription,
-            recordCount: failure == null ? state.totalItems : null,
-            actions: [
-              KezinButton(
-                label: l10n.queueRefresh,
-                type: KezinButtonType.text,
-                loading: refreshing,
-                onPressed: () => bloc.add(const StopWordsRefreshedEvent()),
-              ),
-              if (state.canEdit)
-                KezinButton(
-                  label: l10n.stopWordsAdd,
-                  expand: false,
-                  onPressed: () => _add(context),
-                ),
-            ],
-            filters: [
-              KezinSegmentedControl(
-                segments: [
-                  KezinSegment(label: l10n.stopWordsFilterAll),
-                  for (final language in StopWordLanguage.values)
-                    KezinSegment(label: language.label(l10n)),
-                ],
-                selectedIndex: _languages.indexOf(state.language),
-                onChanged: (index) => bloc.add(
-                  StopWordsFilterChangedEvent(
-                    language: _languages[index],
-                    severity: state.severity,
-                  ),
-                ),
-              ),
-              KezinSegmentedControl(
-                segments: [
-                  KezinSegment(label: l10n.stopWordsFilterAll),
-                  for (final severity in StopWordSeverity.values)
-                    KezinSegment(label: severity.label(l10n)),
-                ],
-                selectedIndex: _severities.indexOf(state.severity),
-                onChanged: (index) => bloc.add(
-                  StopWordsFilterChangedEvent(
-                    language: state.language,
-                    severity: _severities[index],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          columns: [
-            KezinTableColumn<StopWord>(
-              label: l10n.stopWordsColumnTerm,
-              width: 256,
-              flex: 1,
-              onSort: () => bloc.add(
-                const StopWordsSortChangedEvent(StopWordSortKey.term),
-              ),
-              cellBuilder: (context, row) => KezinTableCell.text(row.term),
-            ),
-            KezinTableColumn<StopWord>(
-              label: l10n.stopWordsColumnLanguage,
-              width: 144,
-              cellBuilder: (context, row) =>
-                  KezinTableCell.text(row.language.label(l10n)),
-            ),
-            KezinTableColumn<StopWord>(
-              label: l10n.stopWordsColumnSeverity,
-              width: 160,
-              cellBuilder: (context, row) => KezinTableCell.status(
-                KezinStatusLabel(
-                  label: row.severity.label(l10n),
-                  tone: row.severity.tone,
-                ),
-              ),
-            ),
-            KezinTableColumn<StopWord>(
-              label: l10n.stopWordsColumnAdded,
-              width: 288,
-              onSort: () => bloc.add(
-                const StopWordsSortChangedEvent(StopWordSortKey.addedAt),
-              ),
-              cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.added(row)),
-            ),
-            KezinTableColumn<StopWord>(
-              label: l10n.stopWordsColumnUpdated,
-              width: 288,
-              onSort: () => bloc.add(
-                const StopWordsSortChangedEvent(StopWordSortKey.updatedAt),
-              ),
-              cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.updated(row)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing24,
+      children: [
+        ModerationSectionHeader(
+          screen: ModerationScreen.stopWords,
+          title: l10n.stopWordsTitle,
+          description: l10n.stopWordsDescription,
+          recordCount: failure == null ? state.totalItems : null,
+          actions: [
+            KezinButton(
+              label: l10n.queueRefresh,
+              type: KezinButtonType.text,
+              expand: false,
+              loading: refreshing,
+              onPressed: () => bloc.add(const StopWordsRefreshedEvent()),
             ),
             if (state.canEdit)
-              KezinTableColumn<StopWord>(
-                label: l10n.stopWordsColumnActions,
-                width: 288,
-                cellBuilder: (context, row) => KezinTableCell.actions([
-                  KezinButton(
-                    label: l10n.stopWordEdit,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    semanticLabel: l10n.stopWordEditSemantics(row.term),
-                    onPressed: () => _edit(context, row),
-                  ),
-                  KezinButton(
-                    label: l10n.stopWordRemove,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    semanticLabel: l10n.stopWordRemoveSemantics(row.term),
-                    onPressed: () => _remove(context, row),
-                  ),
-                ]),
+              KezinButton(
+                label: l10n.stopWordsAdd,
+                expand: false,
+                onPressed: () => _add(context),
               ),
           ],
-          pagination: state.totalPages <= 1
-              ? null
-              : KezinDesktopPagination(
-                  currentIndex: (state.page - 1).clamp(
-                    0,
-                    state.totalPages - 1,
-                  ),
-                  pageCount: state.totalPages,
-                  rangeLabel: l10n.caseGroupPagination(
-                    state.page,
-                    state.totalPages,
-                  ),
-                  onChanged: (index) =>
-                      bloc.add(StopWordsPageChangedEvent(index + 1)),
-                ),
         ),
-      ),
+        KezinFilterRow(
+          filters: [
+            KezinSelectField<String>(
+              label: l10n.stopWordsColumnLanguage,
+              options: [
+                KezinSelectOption(value: _all, label: l10n.stopWordsFilterAll),
+                for (final language in StopWordLanguage.values)
+                  KezinSelectOption(
+                    value: language.name,
+                    label: language.label(l10n),
+                  ),
+              ],
+              value: state.language?.name ?? _all,
+              onChanged: (id) => bloc.add(
+                StopWordsFilterChangedEvent(
+                  language: StopWordLanguage.values.asNameMap()[id],
+                  severity: state.severity,
+                ),
+              ),
+            ),
+            KezinSelectField<String>(
+              label: l10n.stopWordsColumnSeverity,
+              options: [
+                KezinSelectOption(value: _all, label: l10n.stopWordsFilterAll),
+                for (final severity in StopWordSeverity.values)
+                  KezinSelectOption(
+                    value: severity.name,
+                    label: severity.label(l10n),
+                  ),
+              ],
+              value: state.severity?.name ?? _all,
+              onChanged: (id) => bloc.add(
+                StopWordsFilterChangedEvent(
+                  language: state.language,
+                  severity: StopWordSeverity.values.asNameMap()[id],
+                ),
+              ),
+            ),
+          ],
+        ),
+        Expanded(
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            label: l10n.stopWordsTableLabel,
+            child: KezinTable<StopWord>(
+              rows: state.items,
+              loading: loading && !refreshing,
+              sortColumnIndex: sorted,
+              sortAscending: state.ascending,
+              empty: KezinTableMessage(
+                title: l10n.stopWordsEmptyTitle,
+                description: l10n.stopWordsEmptyDescription,
+              ),
+              error: failure == null
+                  ? null
+                  : KezinTableMessage(
+                      title: offline
+                          ? l10n.caseOfflineTitle
+                          : l10n.stopWordsErrorTitle,
+                      description: offline
+                          ? l10n.caseOfflineDescription
+                          : l10n.stopWordsErrorDescription,
+                      actionLabel: l10n.caseRetry,
+                      onAction: () => bloc.add(const StopWordsRefreshedEvent()),
+                    ),
+              columns: [
+                KezinTableColumn<StopWord>(
+                  label: l10n.stopWordsColumnTerm,
+                  width: 168,
+                  flex: 1,
+                  onSort: () => bloc.add(
+                    const StopWordsSortChangedEvent(StopWordSortKey.term),
+                  ),
+                  cellBuilder: (context, row) => KezinTableCell.text(row.term),
+                ),
+                KezinTableColumn<StopWord>(
+                  label: l10n.stopWordsColumnLanguage,
+                  width: 128,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(row.language.label(l10n)),
+                ),
+                KezinTableColumn<StopWord>(
+                  label: l10n.stopWordsColumnSeverity,
+                  width: 160,
+                  cellBuilder: (context, row) => KezinTableCell.status(
+                    KezinStatusLabel(
+                      label: row.severity.label(l10n),
+                      tone: row.severity.tone,
+                    ),
+                  ),
+                ),
+                KezinTableColumn<StopWord>(
+                  label: l10n.stopWordsColumnAdded,
+                  width: 200,
+                  onSort: () => bloc.add(
+                    const StopWordsSortChangedEvent(StopWordSortKey.addedAt),
+                  ),
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(format.added(row)),
+                ),
+                KezinTableColumn<StopWord>(
+                  label: l10n.stopWordsColumnUpdated,
+                  width: 200,
+                  onSort: () => bloc.add(
+                    const StopWordsSortChangedEvent(StopWordSortKey.updatedAt),
+                  ),
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(format.updated(row)),
+                ),
+                if (state.canEdit)
+                  KezinTableColumn<StopWord>(
+                    label: l10n.stopWordsColumnActions,
+                    width: 256,
+                    cellBuilder: (context, row) => KezinTableCell.actions([
+                      KezinButton(
+                        label: l10n.stopWordEdit,
+                        type: KezinButtonType.outlined,
+                        size: KezinButtonSize.small,
+                        expand: false,
+                        semanticLabel: l10n.stopWordEditSemantics(row.term),
+                        onPressed: () => _edit(context, row),
+                      ),
+                      KezinButton(
+                        label: l10n.stopWordRemove,
+                        type: KezinButtonType.outlined,
+                        size: KezinButtonSize.small,
+                        expand: false,
+                        semanticLabel: l10n.stopWordRemoveSemantics(row.term),
+                        onPressed: () => _remove(context, row),
+                      ),
+                    ]),
+                  ),
+              ],
+              pagination: state.totalPages <= 1
+                  ? null
+                  : KezinDesktopPagination(
+                      currentIndex: (state.page - 1).clamp(
+                        0,
+                        state.totalPages - 1,
+                      ),
+                      pageCount: state.totalPages,
+                      rangeLabel: l10n.caseGroupPagination(
+                        state.page,
+                        state.totalPages,
+                      ),
+                      onChanged: (index) =>
+                          bloc.add(StopWordsPageChangedEvent(index + 1)),
+                    ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

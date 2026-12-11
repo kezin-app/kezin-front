@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "queueTitle": "Moderation queue",
+  "moderationScreensLabel": "Moderation screens",
+  "moderationLinkQueue": "Queue",
   "queueTableLabel": "Moderation queue",
   "queueRefresh": "Refresh",
   "queueFilters": "Filters",
@@ -26,13 +28,19 @@
   "queueFilterAssigneeUnassigned": "Unassigned",
   "queueFilterOverdueOnly": "Overdue only",
   "queueColumnCase": "Case",
-  "queueColumnKind": "Kind",
+  "queueColumnKindCategory": "Kind and category",
   "queueColumnTarget": "Target",
-  "queueColumnCategory": "Category",
+  "queueReportsCount": "{count, plural, one{{count} report} other{{count} reports}}",
+  "@queueReportsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "queueColumnSeverity": "Severity",
   "queueColumnStatus": "Status",
-  "queueColumnReports": "Reports",
-  "queueColumnAssignee": "Assignee",
+  "queueColumnStatusAssignee": "Status and assignee",
   "queueColumnLegalDeadline": "Legal deadline",
   "queueColumnTargetDeadline": "Target deadline",
   "queueEmptyValue": "-",
@@ -168,6 +176,7 @@
   "caseNotFoundTitle": "Case not found",
   "caseNotFoundDescription": "It may have been removed or the link is wrong.",
   "caseAssignToMe": "Assign to me",
+  "caseChangeAssignee": "Change assignee",
   "caseAssignTo": "Assign to {name}",
   "@caseAssignTo": {
     "placeholders": {
@@ -499,6 +508,7 @@
   "caseActionChoiceRestore": "Restore",
   "caseActionChoiceLiftAutomatedDecision": "Lift an automated decision",
   "caseActionRuleLabel": "Rule",
+  "caseActionRulePlaceholder": "Choose a rule",
   "caseActionRuleLabelOptional": "Rule (optional)",
   "caseActionRuleHelper": "Cited to the user.",
   "caseActionReasonLabel": "Reason",
@@ -1064,7 +1074,6 @@
   "ageReviewsColumnFlaggedUntil": "Flagged until",
   "ageReviewsColumnStatus": "Status",
   "ageReviewsColumnDecision": "Decision",
-  "ageReviewsColumnActions": "Actions",
   "ageReviewsEmptyTitle": "No age reviews",
   "ageReviewsEmptyDescription": "Nobody has retried to register with another date of birth.",
   "ageReviewsErrorTitle": "Age reviews did not load",

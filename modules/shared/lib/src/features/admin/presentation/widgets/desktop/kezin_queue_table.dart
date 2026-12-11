@@ -1,6 +1,6 @@
-import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/features/admin/presentation/widgets/desktop/internal/kezin_two_line_cell.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
 import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_queue_row.dart';
 
@@ -13,11 +13,8 @@ class KezinQueueTableLabels {
     required this.caseColumn,
     required this.kindColumn,
     required this.targetColumn,
-    required this.categoryColumn,
     required this.severityColumn,
     required this.statusColumn,
-    required this.reportsColumn,
-    required this.assigneeColumn,
     required this.legalDeadlineColumn,
     required this.targetDeadlineColumn,
     required this.emptyValue,
@@ -25,13 +22,14 @@ class KezinQueueTableLabels {
 
   final String tableLabel;
   final String caseColumn;
+
+  /// The column of the case kind over its category.
   final String kindColumn;
   final String targetColumn;
-  final String categoryColumn;
   final String severityColumn;
+
+  /// The column of the status over the assignee.
   final String statusColumn;
-  final String reportsColumn;
-  final String assigneeColumn;
   final String legalDeadlineColumn;
   final String targetDeadlineColumn;
   final String emptyValue;
@@ -40,10 +38,14 @@ class KezinQueueTableLabels {
 /// `Product/Desktop/Moderation/QueueTable`: the moderation queue of the Web
 /// Admin (admin app only), a `KezinTable` of `KezinQueueRow`s in the order
 /// the server sent them (nearest legal deadline first, so overdue items
-/// lead). One row shows the item kind and case number, the case kind, the
-/// target type and title, category, severity, status, number of reports,
-/// assignee and the legal and target deadlines as `KezinDeadlineBadge`s
-/// (BRQ-13 S1 step 1, A2, R1; NFR-11).
+/// lead). One row shows the case number and item kind, the legal and target
+/// deadlines as `KezinDeadlineBadge`s, the target title with its type and
+/// number of reports, the case kind and category, the severity, and the
+/// status with the assignee (BRQ-13 S1 step 1, A2, R1; NFR-11).
+///
+/// The deadlines come right after the case, so they are in view at every
+/// width, and the columns fit a 1440 window with the sidebar open. Every
+/// row is high enough for a marked deadline, so the rows are even.
 ///
 /// An overdue row has its case number in red with the badge's "Overdue"
 /// label. The table is one semantics container named by
@@ -88,56 +90,19 @@ class KezinQueueTable extends StatelessWidget {
       columns: [
         KezinTableColumn(
           label: labels.caseColumn,
-          width: 168,
-          cellBuilder: (context, row) =>
-              KezinTableCell.custom(_CaseCell(row: row)),
-        ),
-        KezinTableColumn(
-          label: labels.kindColumn,
-          width: 144,
-          cellBuilder: (context, row) => KezinTableCell.text(row.caseKindLabel),
-        ),
-        KezinTableColumn(
-          label: labels.targetColumn,
-          width: 240,
-          flex: 2,
-          cellBuilder: (context, row) =>
-              KezinTableCell.custom(_TargetCell(row: row)),
-        ),
-        KezinTableColumn(
-          label: labels.categoryColumn,
-          width: 160,
-          cellBuilder: (context, row) => KezinTableCell.text(row.categoryLabel),
-        ),
-        KezinTableColumn(
-          label: labels.severityColumn,
-          width: 120,
-          cellBuilder: (context, row) => KezinTableCell.text(
-            row.severityLabel,
-            semanticLabel: row.severitySemanticLabel,
+          width: 128,
+          cellBuilder: (context, row) => KezinTableCell.custom(
+            KezinTwoLineCell(
+              primary: row.caseNumberLabel,
+              secondary: row.itemKindLabel,
+              emphasized: true,
+              isAlert: row.isOverdue,
+            ),
           ),
         ),
         KezinTableColumn(
-          label: labels.statusColumn,
-          width: 144,
-          cellBuilder: (context, row) =>
-              KezinTableCell.status(KezinStatusLabel(label: row.statusLabel)),
-        ),
-        KezinTableColumn(
-          label: labels.reportsColumn,
-          width: 96,
-          alignment: KezinTableAlignment.end,
-          cellBuilder: (context, row) =>
-              KezinTableCell.text('${row.reportsCount}'),
-        ),
-        KezinTableColumn(
-          label: labels.assigneeColumn,
-          width: 160,
-          cellBuilder: (context, row) => KezinTableCell.text(row.assigneeLabel),
-        ),
-        KezinTableColumn(
           label: labels.legalDeadlineColumn,
-          width: 200,
+          width: 184,
           cellBuilder: (context, row) => KezinTableCell.custom(
             _DeadlineCell(
               name: labels.legalDeadlineColumn,
@@ -147,7 +112,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.targetDeadlineColumn,
-          width: 200,
+          width: 184,
           cellBuilder: (context, row) {
             final deadline = row.targetDeadline;
             return deadline == null
@@ -160,80 +125,74 @@ class KezinQueueTable extends StatelessWidget {
                   );
           },
         ),
+        KezinTableColumn(
+          label: labels.targetColumn,
+          width: 168,
+          flex: 2,
+          cellBuilder: (context, row) => KezinTableCell.custom(
+            KezinTwoLineCell(
+              primary: row.title,
+              secondary: [row.targetTypeLabel, ?row.reportsLabel].join(' · '),
+            ),
+          ),
+        ),
+        KezinTableColumn(
+          label: labels.kindColumn,
+          width: 152,
+          flex: 1,
+          cellBuilder: (context, row) => KezinTableCell.custom(
+            KezinTwoLineCell(
+              primary: row.caseKindLabel,
+              secondary: row.categoryLabel,
+            ),
+          ),
+        ),
+        KezinTableColumn(
+          label: labels.severityColumn,
+          width: 144,
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.severityLabel,
+            semanticLabel: row.severitySemanticLabel,
+          ),
+        ),
+        KezinTableColumn(
+          label: labels.statusColumn,
+          width: 152,
+          cellBuilder: (context, row) => KezinTableCell.custom(
+            KezinTwoLineCell(
+              primary: row.statusLabel,
+              secondary: row.assigneeLabel,
+            ),
+          ),
+        ),
       ],
     ),
   );
 }
 
-class _CaseCell extends StatelessWidget {
-  const _CaseCell({required this.row});
-
-  final KezinQueueRow row;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
-    final emphasized = context.kezinTextEmphasized;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing2,
-      children: [
-        Text(
-          row.caseNumberLabel,
-          style: emphasized.bodyMedium.copyWith(
-            color: row.isOverdue ? scheme.error : scheme.onSurface,
-          ),
-        ),
-        Text(
-          row.itemKindLabel,
-          style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-        ),
-      ],
-    );
-  }
-}
-
-class _TargetCell extends StatelessWidget {
-  const _TargetCell({required this.row});
-
-  final KezinQueueRow row;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing2,
-      children: [
-        Text(
-          row.title,
-          style: text.bodyMedium?.copyWith(color: scheme.onSurface),
-        ),
-        Text(
-          row.targetTypeLabel,
-          style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-        ),
-      ],
-    );
-  }
-}
-
 class _DeadlineCell extends StatelessWidget {
   const _DeadlineCell({required this.name, required this.deadline});
+
+  /// The height of a marked deadline (times and marker): a row without one
+  /// takes it too.
+  static const double _minHeight = 56;
 
   final String name;
   final KezinQueueDeadline deadline;
 
   @override
-  Widget build(BuildContext context) => KezinDeadlineBadge(
-    deadlineLabel: name,
-    relativeLabel: deadline.relativeLabel,
-    absoluteLabel: deadline.absoluteLabel,
-    tone: deadline.tone,
-    markerLabel: deadline.markerLabel,
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: _minHeight),
+    child: Align(
+      alignment: AlignmentDirectional.centerStart,
+      heightFactor: 1,
+      child: KezinDeadlineBadge(
+        deadlineLabel: name,
+        relativeLabel: deadline.relativeLabel,
+        absoluteLabel: deadline.absoluteLabel,
+        tone: deadline.tone,
+        markerLabel: deadline.markerLabel,
+      ),
+    ),
   );
 }

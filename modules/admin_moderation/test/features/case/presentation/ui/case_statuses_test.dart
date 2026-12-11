@@ -199,7 +199,7 @@ void main() {
         final l10n = l10nOf(const Locale('en'));
         for (final label in [
           l10n.caseAssignToMe,
-          l10n.caseUnassign,
+          l10n.caseChangeAssignee,
           l10n.caseActionApplyButton,
           l10n.casePoliceRecordButton,
           l10n.caseReplySubmit,
@@ -224,7 +224,7 @@ void main() {
     final l10n = l10nOf(const Locale('en'));
     expect(isDisabled(tester, buttonLabelled(l10n.caseAssignToMe)), isTrue);
     expect(
-      isDisabled(tester, buttonLabelled(l10n.caseAssignTo('Admin'))),
+      isDisabled(tester, buttonLabelled(l10n.caseChangeAssignee)),
       isTrue,
     );
   });
@@ -235,13 +235,13 @@ void main() {
     await openCase(tester, SeededCase.report);
     final l10n = l10nOf(const Locale('en'));
     expect(find.text(l10n.queueDeadlineOverdue), findsWidgets);
-    final heading = tester.widget<Text>(
-      find.text(l10n.caseTitle('C-2026-0412')),
+    final marker = tester.widget<Text>(
+      find.text(l10n.queueDeadlineOverdue).first,
     );
     final scheme = Theme.of(
       tester.element(find.byType(KezinStatusLabel).first),
     ).colorScheme;
-    expect(heading.style?.color, scheme.error);
+    expect(marker.style?.color, scheme.error);
   });
 
   testWidgets('a case inside its deadline carries no overdue mark', (

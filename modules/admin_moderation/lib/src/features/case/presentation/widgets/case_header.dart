@@ -1,15 +1,19 @@
+import 'dart:async';
+
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_state_row.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The head of the case view: the case number as the page heading, its
-/// status and, from the server's flags, the legal deadline with the
-/// "Overdue" or 80 % marker (BRQ-13 A2, NFR-11). The back and refresh
-/// buttons are the caller's.
+/// status and the deadlines the server sent, the legal one with the
+/// "Overdue" or 80 % marker (BRQ-13 A2, R1, NFR-11). The actions are
+/// the caller's.
 class CaseHeader extends StatelessWidget {
   const CaseHeader({
     required this.detail,
@@ -25,50 +29,42 @@ class CaseHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
     final deadlines = detail.deadlines;
-    final tone = formatter.legalTone(deadlines);
-    final due = deadlines.legalDueAt;
+    final targetDue = deadlines.targetDueAt;
+    final triageDue = deadlines.triageDueAt;
+    // An appeal names its two deadlines as the target and the maximum time
+    // of the decision (BRQ-13 A10).
+    final decisionTimes = detail.isAppeal;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing16,
       children: [
-        Row(
-          spacing: KezinSpacing.spacing8,
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  l10n.caseTitle(detail.caseNumber),
-                  style: context.kezinText.headlineSmall?.copyWith(
-                    color: tone == KezinDeadlineTone.overdue
-                        ? scheme.error
-                        : scheme.onSurface,
-                  ),
-                ),
-              ),
-            ),
-            ...actions,
-          ],
+        KezinAdminPageHeader(
+          title: l10n.caseTitle(detail.caseNumber),
+          onBack: () => unawaited(context.router.maybePop()),
+          actions: actions,
         ),
-        Wrap(
-          spacing: KezinSpacing.spacing16,
-          runSpacing: KezinSpacing.spacing8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            KezinStatusLabel(label: detail.status.label(l10n)),
-            KezinDeadlineBadge(
-              deadlineLabel: l10n.caseFactLegalDeadline,
-              relativeLabel: formatter.relativeOf(due),
-              absoluteLabel: formatter.dateTime(due),
-              tone: tone,
-              markerLabel: switch (tone) {
-                KezinDeadlineTone.overdue => l10n.queueDeadlineOverdue,
-                KezinDeadlineTone.alerted => l10n.queueDeadlineAlerted,
-                KezinDeadlineTone.normal => null,
-              },
+        CaseStateRow(
+          statusLabel: detail.status.label(l10n),
+          deadlines: [
+            CaseStateDeadline(
+              label: decisionTimes
+                  ? l10n.caseAppealFactMaximum
+                  : l10n.caseFactLegalDeadline,
+              deadline: formatter.legalDeadline(deadlines),
             ),
+            if (targetDue != null)
+              CaseStateDeadline(
+                label: decisionTimes
+                    ? l10n.caseAppealFactTarget
+                    : l10n.caseFactTargetDeadline,
+                deadline: formatter.deadlineOf(targetDue),
+              ),
+            if (triageDue != null)
+              CaseStateDeadline(
+                label: l10n.caseFactTriageDeadline,
+                deadline: formatter.deadlineOf(triageDue),
+              ),
           ],
         ),
       ],

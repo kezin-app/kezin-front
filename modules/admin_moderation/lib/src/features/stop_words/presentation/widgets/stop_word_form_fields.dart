@@ -61,25 +61,40 @@ class StopWordFormFields extends StatelessWidget {
                   if (value != null) onLanguageChanged(value);
                 },
         ),
-        KezinRadioGroup<StopWordSeverity>(
-          groupValue: severity,
-          semanticLabel: l10n.stopWordSeverityLabel,
-          onChanged: (value) {
-            if (!busy) onSeverityChanged(value);
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing8,
-            children: [
-              for (final value in StopWordSeverity.values)
-                KezinRadio<StopWordSeverity>(
-                  value: value,
-                  label: value.label(l10n),
-                  description: value.hint(l10n),
-                  availability: availability,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing8,
+          children: [
+            // The radio group carries this name for screen readers.
+            ExcludeSemantics(
+              child: Text(
+                l10n.stopWordSeverityLabel,
+                style: context.kezinText.titleMedium?.copyWith(
+                  color: context.kezinColors.onSurface,
                 ),
-            ],
-          ),
+              ),
+            ),
+            KezinRadioGroup<StopWordSeverity>(
+              groupValue: severity,
+              semanticLabel: l10n.stopWordSeverityLabel,
+              onChanged: (value) {
+                if (!busy) onSeverityChanged(value);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: KezinSpacing.spacing8,
+                children: [
+                  for (final value in StopWordSeverity.values)
+                    KezinRadio<StopWordSeverity>(
+                      value: value,
+                      label: value.label(l10n),
+                      description: value.hint(l10n),
+                      availability: availability,
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );

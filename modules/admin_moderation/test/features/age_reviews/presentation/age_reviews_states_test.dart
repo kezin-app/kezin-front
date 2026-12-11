@@ -57,7 +57,7 @@ void main() {
         locale: locale,
       );
       // All: three open and one refused.
-      expect(find.text(l10n.ageReviewStatusOpen), findsNWidgets(4));
+      expect(find.text(l10n.ageReviewStatusOpen), findsNWidgets(3));
       expect(find.text(l10n.ageReviewStatusRefused), findsWidgets);
       expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(3));
       expect(find.text(l10n.ageReviewAllowRegistration), findsNWidgets(3));
@@ -70,19 +70,31 @@ void main() {
       );
 
       // Refused: the decided one only, no buttons.
-      await tester.tap(find.text(l10n.ageReviewStatusRefused).first);
+      await chooseFilter(
+        tester,
+        l10n.ageReviewsColumnStatus,
+        l10n.ageReviewStatusRefused,
+      );
       await settleAdmin(tester);
       expect(find.text(l10n.ageReviewKeepRefusal), findsNothing);
       expect(find.text(l10n.ageReviewAllowRegistration), findsNothing);
       expect(find.text(l10n.ageReviewsEmptyTitle), findsNothing);
 
       // Allowed: nothing seeded, the empty state.
-      await tester.tap(find.text(l10n.ageReviewStatusAllowed).first);
+      await chooseFilter(
+        tester,
+        l10n.ageReviewsColumnStatus,
+        l10n.ageReviewStatusAllowed,
+      );
       await settleAdmin(tester);
       expect(find.text(l10n.ageReviewsEmptyTitle), findsOneWidget);
 
       // Open: three reviews with both buttons each.
-      await tester.tap(find.text(l10n.ageReviewStatusOpen).first);
+      await chooseFilter(
+        tester,
+        l10n.ageReviewsColumnStatus,
+        l10n.ageReviewStatusOpen,
+      );
       await settleAdmin(tester);
       expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(3));
     });

@@ -281,7 +281,8 @@ void main() {
           );
         }
         // The list and the badge keep working in every state.
-        expect(find.text(_l10n.staffAlertsTitle), findsOneWidget);
+        // The page title and its link in the section navigation.
+        expect(find.text(_l10n.staffAlertsTitle), findsNWidgets(2));
       });
     }
   }

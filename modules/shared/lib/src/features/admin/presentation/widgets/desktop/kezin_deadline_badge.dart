@@ -21,11 +21,12 @@ enum KezinDeadlineTone {
 /// language and both written by the caller from the server's timestamp, so
 /// the component computes no deadline.
 ///
-/// An overdue or alerted deadline shows a `KezinStatusLabel` with the
+/// An overdue or alerted deadline adds a line with a warning icon and the
 /// caller's `markerLabel` ("Overdue", "80 % of the time used"), and the
 /// relative text turns red when overdue: colour is never the only cue (A2,
-/// NFR-06). The whole badge is one semantics node that reads the deadline's
-/// name, the marker, and both times.
+/// NFR-06). The times stay on the same lines in every tone, so deadlines in
+/// a column or a row line up. The whole badge is one semantics node that
+/// reads the deadline's name, the marker, and both times.
 class KezinDeadlineBadge extends StatelessWidget {
   const KezinDeadlineBadge({
     required this.deadlineLabel,
@@ -80,23 +81,57 @@ class KezinDeadlineBadge extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing2,
           children: [
-            if (markerLabel != null)
-              KezinStatusLabel(
-                label: markerLabel,
-                tone: overdue ? KezinStatusTone.error : KezinStatusTone.warning,
-              ),
             Text(
               relativeLabel,
-              style: (overdue ? emphasized.bodyMedium : text.bodyMedium)
-                  ?.copyWith(color: overdue ? scheme.error : scheme.onSurface),
+              style:
+                  (markerLabel == null
+                          ? text.bodyMedium
+                          : emphasized.bodyMedium)
+                      ?.copyWith(
+                        color: overdue ? scheme.error : scheme.onSurface,
+                      ),
             ),
             Text(
               absoluteLabel,
               style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
+            if (markerLabel != null)
+              _Marker(label: markerLabel, overdue: overdue),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _Marker extends StatelessWidget {
+  const _Marker({required this.label, required this.overdue});
+
+  final String label;
+  final bool overdue;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final color = overdue ? scheme.error : scheme.onSurface;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: KezinSpacing.spacing4,
+      children: [
+        KezinIcon(
+          KezinIcons.warning,
+          size: KezinSize.iconSmall,
+          color: color,
+        ),
+        Flexible(
+          child: Text(
+            label,
+            style: context.kezinTextEmphasized.labelSmall.copyWith(
+              color: color,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

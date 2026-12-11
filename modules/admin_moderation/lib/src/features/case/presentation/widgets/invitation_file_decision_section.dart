@@ -32,7 +32,7 @@ class InvitationFileDecisionSection extends StatelessWidget {
       title: l10n.inviteFileSectionDecision,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           if (file.isOpen && automated != null)
             KezinBanner(

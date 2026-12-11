@@ -45,9 +45,9 @@ class KezinQueueRow {
     required this.categoryLabel,
     required this.severityLabel,
     required this.statusLabel,
-    required this.reportsCount,
     required this.assigneeLabel,
     required this.legalDeadline,
+    this.reportsLabel,
     this.targetDeadline,
     this.isOverdue = false,
     this.severitySemanticLabel,
@@ -72,8 +72,8 @@ class KezinQueueRow {
   final String? severitySemanticLabel;
   final String statusLabel;
 
-  /// Reports behind the item: member cases of a group or file, 1 otherwise.
-  final int reportsCount;
+  /// "4 reports": the member cases of a group or a file; null for one case.
+  final String? reportsLabel;
   final String assigneeLabel;
 
   /// The statutory deadline (`legal_due_at`).

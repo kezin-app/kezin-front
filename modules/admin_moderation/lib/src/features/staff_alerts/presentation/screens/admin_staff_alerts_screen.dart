@@ -28,10 +28,6 @@ class AdminStaffAlertsScreen extends StatelessWidget
   );
 
   @override
-  Widget build(BuildContext context) => const Column(
-    children: [
-      StaffWebPushNotice(),
-      Expanded(child: StaffAlertsView()),
-    ],
-  );
+  Widget build(BuildContext context) =>
+      const StaffAlertsView(notice: StaffWebPushNotice());
 }

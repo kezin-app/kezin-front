@@ -83,17 +83,18 @@ void main() {
         find.text(_l10n.caseAssignedTo('Moderator')),
         findsOneWidget,
       );
-      expect(buttonLabelled(_l10n.caseUnassign), findsOneWidget);
+      await openAssigneeMenu(tester);
+      expect(find.text(_l10n.caseUnassign), findsOneWidget);
     });
 
-    testWidgets('Assign to a staff member loads on its own button', (
+    testWidgets('Assign to a staff member loads on the menu button', (
       tester,
     ) async {
       await startAs(AdminStaffRole.moderator);
       await openCase(tester, SeededCase.report, size: tallContent);
-      await expectLoads(
+      await expectAssigneeChoiceLoads(
         tester,
-        button: buttonLabelled(_l10n.caseAssignTo('Admin')),
+        item: _l10n.caseAssignTo('Admin'),
         operation: FakeCaseRemoteDataSource.assignOp,
       );
     });
@@ -107,7 +108,8 @@ void main() {
       await tester.tap(buttonLabelled(_l10n.caseAssignToMe));
       await settleAdmin(tester);
       expect(find.text(_l10n.caseAssignError), findsOneWidget);
-      expect(buttonLabelled(_l10n.caseUnassign), findsNothing);
+      await openAssigneeMenu(tester);
+      expect(find.text(_l10n.caseUnassign), findsNothing);
     });
 
     testWidgets('triage: Set severity waits for a choice, then answers with '

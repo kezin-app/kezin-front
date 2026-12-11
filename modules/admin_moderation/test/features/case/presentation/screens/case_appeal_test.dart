@@ -324,7 +324,7 @@ void main() {
     testWidgets('an overdue maximum is marked in words', (tester) async {
       await pump(tester, openedCase(appealCase(overdue: true)));
 
-      expect(find.textContaining('Overdue: '), findsWidgets);
+      expect(find.text('Overdue'), findsWidgets);
     });
 
     testWidgets('an objection to an automated decision has no decider', (

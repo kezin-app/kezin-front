@@ -8,7 +8,6 @@ import 'package:admin_moderation/src/features/case/presentation/widgets/invitati
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_overview_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_reports_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_restrictions_section.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,59 +35,45 @@ class InvitationFilePage extends StatelessWidget {
     final file = opened.file;
     final formatter = CaseFormatter(l10n: l10n, now: loadedAt);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              InvitationFileHeader(
-                file: file,
-                formatter: formatter,
-                actions: [
-                  KezinButton(
-                    label: l10n.caseRefresh,
-                    type: KezinButtonType.text,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    loading: refreshing,
-                    onPressed: refreshing
-                        ? null
-                        : () => context.read<InvitationFileBloc>().add(
-                            const InvitationFileRefreshedEvent(),
-                          ),
-                  ),
-                  KezinButton(
-                    label: l10n.caseBack,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () => context.router.maybePop(),
-                  ),
-                ],
-              ),
-              InvitationFileOverviewSection(file: file, formatter: formatter),
-              InvitationFileDecisionSection(
-                opened: opened,
-                formatter: formatter,
-              ),
-              InvitationFileReportsSection(
-                reports: file.reports,
-                now: loadedAt,
-              ),
-              InvitationFileHistorySection(
-                history: file.history,
-                formatter: formatter,
-              ),
-              InvitationFileRestrictionsSection(
-                actions: file.earlierRestrictions,
-                formatter: formatter,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          InvitationFileHeader(
+            file: file,
+            formatter: formatter,
+            actions: [
+              KezinButton(
+                label: l10n.caseRefresh,
+                type: KezinButtonType.text,
+                expand: false,
+                loading: refreshing,
+                onPressed: refreshing
+                    ? null
+                    : () => context.read<InvitationFileBloc>().add(
+                        const InvitationFileRefreshedEvent(),
+                      ),
               ),
             ],
           ),
-        ),
+          InvitationFileOverviewSection(file: file, formatter: formatter),
+          InvitationFileDecisionSection(
+            opened: opened,
+            formatter: formatter,
+          ),
+          InvitationFileReportsSection(
+            reports: file.reports,
+            now: loadedAt,
+          ),
+          InvitationFileHistorySection(
+            history: file.history,
+            formatter: formatter,
+          ),
+          InvitationFileRestrictionsSection(
+            actions: file.earlierRestrictions,
+            formatter: formatter,
+          ),
+        ],
       ),
     );
   }

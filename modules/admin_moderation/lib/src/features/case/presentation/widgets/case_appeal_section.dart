@@ -12,8 +12,8 @@ import 'package:shared/ui_desktop.dart';
 
 /// The appeal of an `appeal` case (BRQ-13 A4, A10, R1; BRQ-11 S4): what is
 /// appealed (a case reply, a moderation decision or an automated decision)
-/// and who decided it, the appeal text, the target and the maximum decision
-/// time as the server sent them (10 / 20 days; 2 / 3 working days for an
+/// and who decided it, the appeal text (the target and the maximum decision
+/// time are in the head of the page: 10 / 20 days; 2 / 3 working days for an
 /// objection to an automated decision) and, for the roles that may act, "Decide
 /// appeal". Once decided it shows the outcome. Support reads it with no
 /// control. The queue cannot tell an objection from an appeal, so this page
@@ -36,8 +36,6 @@ class CaseAppealSection extends StatelessWidget {
     final detail = opened.detail;
     final subject = detail.appealSubject;
     final description = detail.description;
-    final deadlines = detail.deadlines;
-    final targetDue = deadlines.targetDueAt;
     final outcome = detail.appealOutcome;
     final originalCaseId = subject?.caseId;
     final decidedBy = subject?.decidedBy;
@@ -45,7 +43,7 @@ class CaseAppealSection extends StatelessWidget {
       title: l10n.caseAppealTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           Text(
             description ?? l10n.caseAppealNoText,
@@ -67,16 +65,6 @@ class CaseAppealSection extends StatelessWidget {
                   value: decidedBy?.displayName ?? l10n.caseAppealDecidedByNone,
                 ),
               ],
-              if (targetDue != null)
-                KezinCaseFact(
-                  label: l10n.caseAppealFactTarget,
-                  value: formatter.deadline(targetDue),
-                ),
-              KezinCaseFact(
-                label: l10n.caseAppealFactMaximum,
-                value: formatter.legalDeadline(deadlines),
-                isAlert: deadlines.isOverdue,
-              ),
               if (outcome != null)
                 KezinCaseFact(
                   label: l10n.caseAppealFactOutcome,

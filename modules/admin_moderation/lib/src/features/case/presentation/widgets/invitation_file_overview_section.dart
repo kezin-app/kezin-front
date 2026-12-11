@@ -34,7 +34,7 @@ class InvitationFileOverviewSection extends StatelessWidget {
       title: l10n.inviteFileSectionOverview,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           KezinCaseFacts(
             facts: [
@@ -49,14 +49,6 @@ class InvitationFileOverviewSection extends StatelessWidget {
               KezinCaseFact(
                 label: l10n.inviteFileFactReports,
                 value: context.formatCount(file.reports.length),
-              ),
-              KezinCaseFact(
-                label: l10n.inviteFileFactNearestDue,
-                value: formatter.deadline(
-                  file.nearestDueAt,
-                  overdue: file.isOverdue,
-                ),
-                isAlert: file.isOverdue,
               ),
               if (decision != null)
                 KezinCaseFact(

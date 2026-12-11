@@ -19,7 +19,6 @@ class CaseListView extends StatefulWidget {
     required this.emptyTitle,
     required this.emptyDescription,
     required this.onOpen,
-    this.header,
     super.key,
   });
 
@@ -27,7 +26,6 @@ class CaseListView extends StatefulWidget {
   final String emptyTitle;
   final String emptyDescription;
   final ValueChanged<String> onOpen;
-  final Widget? header;
 
   @override
   State<CaseListView> createState() => _CaseListViewState();
@@ -68,7 +66,6 @@ class _CaseListViewState extends State<CaseListView> {
       labels: KezinCaseListTableLabels(
         tableLabel: widget.tableLabel,
         caseColumn: l10n.queueColumnCase,
-        kindColumn: l10n.queueColumnKind,
         targetColumn: l10n.queueColumnTarget,
         reporterColumn: l10n.caseListColumnReporter,
         statusColumn: l10n.queueColumnStatus,
@@ -89,7 +86,6 @@ class _CaseListViewState extends State<CaseListView> {
               actionLabel: l10n.caseRetry,
               onAction: () => bloc.add(const CaseListRefreshedEvent()),
             ),
-      header: widget.header,
       onRowTap: (row) => widget.onOpen(row.id),
       pagination: state.totalPages <= 1
           ? null

@@ -1,6 +1,8 @@
 {
   "@@locale": "kk",
   "queueTitle": "Модерация кезегі",
+  "moderationScreensLabel": "Модерация экрандары",
+  "moderationLinkQueue": "Кезек",
   "queueTableLabel": "Модерация кезегі",
   "queueRefresh": "Жаңарту",
   "queueFilters": "Сүзгілер",
@@ -26,13 +28,19 @@
   "queueFilterAssigneeUnassigned": "Тағайындалмаған",
   "queueFilterOverdueOnly": "Тек мерзімі өткендер",
   "queueColumnCase": "Өтініш",
-  "queueColumnKind": "Түрі",
+  "queueColumnKindCategory": "Түрі мен санаты",
   "queueColumnTarget": "Нысан",
-  "queueColumnCategory": "Санат",
+  "queueReportsCount": "{count} шағым",
+  "@queueReportsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "queueColumnSeverity": "Маңыздылығы",
   "queueColumnStatus": "Күйі",
-  "queueColumnReports": "Шағым",
-  "queueColumnAssignee": "Орындаушы",
+  "queueColumnStatusAssignee": "Күйі мен орындаушысы",
   "queueColumnLegalDeadline": "Заңды мерзім",
   "queueColumnTargetDeadline": "Мақсатты мерзім",
   "queueEmptyValue": "-",
@@ -168,6 +176,7 @@
   "caseNotFoundTitle": "Өтініш табылмады",
   "caseNotFoundDescription": "Ол жойылған болуы немесе сілтеме қате болуы мүмкін.",
   "caseAssignToMe": "Өзіме тағайындау",
+  "caseChangeAssignee": "Орындаушыны ауыстыру",
   "caseAssignTo": "{name} тағайындау",
   "@caseAssignTo": {
     "placeholders": {
@@ -491,6 +500,7 @@
   "caseActionChoiceRestore": "Қалпына келтіру",
   "caseActionChoiceLiftAutomatedDecision": "Автоматты шешімді алып тастау",
   "caseActionRuleLabel": "Ереже",
+  "caseActionRulePlaceholder": "Ережені таңдаңыз",
   "caseActionRuleLabelOptional": "Ереже (міндетті емес)",
   "caseActionRuleHelper": "Пайдаланушыға көрсетіледі.",
   "caseActionReasonLabel": "Негіздеме",
@@ -1028,7 +1038,6 @@
   "ageReviewsColumnFlaggedUntil": "Белгі мерзімі",
   "ageReviewsColumnStatus": "Күйі",
   "ageReviewsColumnDecision": "Шешім",
-  "ageReviewsColumnActions": "Әрекеттер",
   "ageReviewsEmptyTitle": "Жасты тексеру жоқ",
   "ageReviewsEmptyDescription": "Ешкім басқа туған күнмен қайта тіркелуге әрекет жасаған жоқ.",
   "ageReviewsErrorTitle": "Жасты тексеру жүктелмеді",

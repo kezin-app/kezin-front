@@ -11,9 +11,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The case's own facts: kind, status, severity, category, assignee and the
-/// deadlines as the server sent them (BRQ-13 S1 step 3, R1, A2), with the
-/// assignment controls for the roles that have them.
+/// The case's own facts: kind, source, severity, category, assignee and dates
+/// (BRQ-13 S1 step 3), with the assignment controls for the roles that have
+/// them. The status and the deadlines are in the head of the page.
 class CaseOverviewSection extends StatelessWidget {
   const CaseOverviewSection({
     required this.opened,
@@ -32,8 +32,6 @@ class CaseOverviewSection extends StatelessWidget {
     final category = detail.category;
     final severity = detail.severity;
     final suggested = detail.severityGuidance.suggestedSeverity;
-    final targetDue = deadlines.targetDueAt;
-    final triageDue = deadlines.triageDueAt;
     final review = detail.reviewDueAt;
     final outcome = detail.outcome;
     final group = detail.group;
@@ -50,7 +48,7 @@ class CaseOverviewSection extends StatelessWidget {
       title: l10n.caseSectionOverview,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           KezinCaseFacts(
             facts: [
@@ -61,10 +59,6 @@ class CaseOverviewSection extends StatelessWidget {
               KezinCaseFact(
                 label: l10n.caseFactSource,
                 value: detail.source.label(l10n),
-              ),
-              KezinCaseFact(
-                label: l10n.caseFactStatus,
-                value: detail.status.label(l10n),
               ),
               KezinCaseFact(
                 label: l10n.caseFactSeverity,
@@ -91,22 +85,7 @@ class CaseOverviewSection extends StatelessWidget {
                 label: l10n.caseFactReceived,
                 value: formatter.dateTime(deadlines.createdAt),
               ),
-              KezinCaseFact(
-                label: l10n.caseFactLegalDeadline,
-                value: formatter.legalDeadline(deadlines),
-                isAlert: deadlines.isOverdue,
-              ),
-              if (targetDue != null)
-                KezinCaseFact(
-                  label: l10n.caseFactTargetDeadline,
-                  value: formatter.deadline(targetDue),
-                ),
-              if (triageDue != null)
-                KezinCaseFact(
-                  label: l10n.caseFactTriageDeadline,
-                  value: formatter.deadline(triageDue),
-                ),
-              if (review != null)
+              if (review != null && review != deadlines.legalDueAt)
                 KezinCaseFact(
                   label: l10n.caseFactReviewDue,
                   value: formatter.deadline(review),

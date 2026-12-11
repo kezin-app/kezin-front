@@ -12,6 +12,7 @@ import '../../support/case_ui_support.dart';
 /// Support reads cases and complaints and acts on nothing.
 List<ShownWhen<AdminStaffRole>> _unassignedReport(
   AdminModerationLocalizations l10n,
+  Locale locale,
 ) => [
   ShownWhen(
     'the case heading',
@@ -29,7 +30,7 @@ List<ShownWhen<AdminStaffRole>> _unassignedReport(
     'Back',
     brq: 'BRQ-13 S1 step 3',
     when: allRoles.toSet(),
-    finder: () => buttonLabelled(l10n.caseBack),
+    finder: () => backAction(locale),
   ),
   ShownWhen(
     'the report section (reporter text)',
@@ -85,13 +86,11 @@ List<ShownWhen<AdminStaffRole>> _unassignedReport(
     when: actingRoles,
     finder: () => buttonLabelled(l10n.caseAssignToMe),
   ),
-  // The list of assignable staff leaves out the signed-in member, so the
-  // super admin is offered to the others only.
   ShownWhen(
-    'Assign to another staff member (the super admin)',
+    'Change assignee (the menu of the other staff members)',
     brq: 'BRQ-13 4.2, 4.7 case.assignee',
-    when: const {AdminStaffRole.admin, AdminStaffRole.moderator},
-    finder: () => buttonLabelled(l10n.caseAssignTo('Super admin')),
+    when: actingRoles,
+    finder: () => buttonLabelled(l10n.caseChangeAssignee),
   ),
   ShownWhen(
     'the triage section',
@@ -136,10 +135,10 @@ List<ShownWhen<AdminStaffRole>> _assignedTriaged(
   AdminModerationLocalizations l10n,
 ) => [
   ShownWhen(
-    'Unassign',
+    'Change assignee (with Unassign)',
     brq: 'BRQ-13 4.2, 4.7 case.assignee',
     when: actingRoles,
-    finder: () => buttonLabelled(l10n.caseUnassign),
+    finder: () => buttonLabelled(l10n.caseChangeAssignee),
   ),
   ShownWhen(
     'Restore on the active interim measure',
@@ -171,7 +170,7 @@ void main() {
         (tester) async {
           await startAs(role);
           await openCase(tester, SeededCase.report, locale: locale);
-          expectShownWhen(_unassignedReport(l10n), role);
+          expectShownWhen(_unassignedReport(l10n, locale), role);
         },
       );
 
@@ -185,6 +184,23 @@ void main() {
         },
       );
     }
+  }
+
+  for (final role in actingRoles) {
+    testWidgets('the assignee menu offers ${role.name} the other staff members '
+        'and Unassign', (tester) async {
+      await startAs(role);
+      await openCase(tester, SeededCase.triaged, size: tallContent);
+      await openAssigneeMenu(tester);
+      final l10n = l10nOf(const Locale('en'));
+      // The list leaves out the signed-in member, so the super admin is
+      // offered to the others only.
+      expect(
+        find.text(l10n.caseAssignTo('Super admin')),
+        role == AdminStaffRole.superAdmin ? findsNothing : findsOneWidget,
+      );
+      expect(find.text(l10n.caseUnassign), findsOneWidget);
+    });
   }
 
   for (final role in allRoles) {
@@ -211,7 +227,7 @@ void main() {
     final l10n = l10nOf(const Locale('en'));
     for (final label in [
       l10n.caseAssignToMe,
-      l10n.caseUnassign,
+      l10n.caseChangeAssignee,
       l10n.caseActionApplyButton,
       l10n.casePoliceRecordButton,
       l10n.caseReplySubmit,

@@ -11,13 +11,10 @@ import '../../../../../support/product_harness.dart';
 const _labels = KezinQueueTableLabels(
   tableLabel: 'Moderation queue',
   caseColumn: 'Case',
-  kindColumn: 'Kind',
+  kindColumn: 'Kind and category',
   targetColumn: 'Target',
-  categoryColumn: 'Category',
   severityColumn: 'Severity',
-  statusColumn: 'Status',
-  reportsColumn: 'Reports',
-  assigneeColumn: 'Assignee',
+  statusColumn: 'Status and assignee',
   legalDeadlineColumn: 'Legal deadline',
   targetDeadlineColumn: 'Target deadline',
   emptyValue: '-',
@@ -38,7 +35,7 @@ KezinQueueRow _row(
   categoryLabel: 'Spam',
   severityLabel: 'S2',
   statusLabel: 'Received',
-  reportsCount: 3,
+  reportsLabel: '3 reports',
   assigneeLabel: 'Unassigned',
   isOverdue: overdue,
   legalDeadline: KezinQueueDeadline(
@@ -69,6 +66,7 @@ Future<void> _pump(
   ValueChanged<KezinQueueRow>? onRowTap,
   bool loading = false,
   KezinTableMessage? error,
+  double width = 1400,
 }) => pumpProduct(
   tester,
   SizedBox(
@@ -82,7 +80,7 @@ Future<void> _pump(
       onRowTap: onRowTap,
     ),
   ),
-  width: 1400,
+  width: width,
   locale: const Locale('en'),
 );
 
@@ -96,13 +94,10 @@ void main() {
       await _pump(tester, [_row('1', overdue: true), _row('2'), _row('3')]);
       for (final label in [
         'Case',
-        'Kind',
+        'Kind and category',
         'Target',
-        'Category',
         'Severity',
-        'Status',
-        'Reports',
-        'Assignee',
+        'Status and assignee',
         'Legal deadline',
         'Target deadline',
       ]) {
@@ -114,7 +109,8 @@ void main() {
       ];
       expect(tops, [...tops]..sort());
       expect(find.text('Title 1'), findsOneWidget);
-      expect(find.text('3'), findsNWidgets(3));
+      expect(find.text('Event · 3 reports'), findsNWidgets(3));
+      expect(find.text('Unassigned'), findsNWidgets(3));
     });
 
     testWidgets('an overdue row is red and says Overdue in words', (
@@ -136,6 +132,32 @@ void main() {
       expect(
         tester.widget<Text>(find.text('2 days overdue')).style?.color,
         scheme.error,
+      );
+    });
+
+    testWidgets('the deadlines show without scrolling and rows are even', (
+      tester,
+    ) async {
+      await _pump(tester, [
+        _row('1', alerted: true),
+        _row('2'),
+        _row('3'),
+      ], width: 1144);
+      expect(
+        tester.getTopRight(find.text('Target deadline')).dx,
+        lessThan(600),
+      );
+      expect(
+        tester.getTopRight(find.text('Status and assignee')).dx,
+        lessThanOrEqualTo(1144),
+      );
+      final centers = [
+        for (final id in ['1', '2', '3'])
+          tester.getCenter(find.text('C-$id')).dy,
+      ];
+      expect(
+        centers[1] - centers[0],
+        moreOrLessEquals(centers[2] - centers[1], epsilon: 1),
       );
     });
 

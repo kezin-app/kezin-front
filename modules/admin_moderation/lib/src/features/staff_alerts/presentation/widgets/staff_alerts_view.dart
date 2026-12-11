@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_section_header.dart';
 import 'package:admin_moderation/src/features/staff_alerts/domain/entities/staff_alert.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alert_read/staff_alert_read_bloc.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts/staff_alerts_bloc.dart';
@@ -19,7 +20,11 @@ import 'package:shared/ui_desktop.dart';
 /// incident. Opening an alert marks it read. A link to a section the role
 /// cannot open, or to a screen that is not built yet, is not shown.
 class StaffAlertsView extends StatelessWidget {
-  const StaffAlertsView({super.key});
+  const StaffAlertsView({this.notice, super.key});
+
+  /// A banner between the header and the filters, with its own gap below
+  /// (it may draw nothing); null shows none.
+  final Widget? notice;
 
   /// What opening [alert] opens, or null when it shows no link: the role
   /// cannot open it (the use case left no link) or it has no object.
@@ -82,146 +87,205 @@ class StaffAlertsView extends StatelessWidget {
         AdminSection.moderation,
         state.unreadCount,
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        child: Semantics(
-          container: true,
-          explicitChildNodes: true,
-          label: l10n.staffAlertsTableLabel,
-          child: KezinTable<StaffAlert>(
-            rows: state.items,
-            loading: loading && !refreshing,
-            empty: KezinTableMessage(
-              title: state.unreadOnly
-                  ? l10n.staffAlertsEmptyUnreadTitle
-                  : l10n.staffAlertsEmptyTitle,
-              description: l10n.staffAlertsEmptyDescription,
-            ),
-            error: failure == null
-                ? null
-                : KezinTableMessage(
-                    title: offline
-                        ? l10n.caseOfflineTitle
-                        : l10n.staffAlertsErrorTitle,
-                    description: offline
-                        ? l10n.caseOfflineDescription
-                        : l10n.staffAlertsErrorDescription,
-                    actionLabel: l10n.caseRetry,
-                    onAction: () => bloc.add(const StaffAlertsRefreshedEvent()),
-                  ),
-            onRowTap: (row) => unawaited(_open(context, row, _target(row))),
-            header: KezinTableHeader(
-              title: l10n.staffAlertsTitle,
-              description: l10n.staffAlertsDescription,
-              recordCount: failure == null ? state.totalItems : null,
-              actions: [
-                KezinButton(
-                  label: l10n.queueRefresh,
-                  type: KezinButtonType.text,
-                  loading: refreshing,
-                  onPressed: () => bloc.add(const StaffAlertsRefreshedEvent()),
-                ),
-              ],
-              filters: [
-                KezinSegmentedControl(
-                  segments: [
-                    KezinSegment(label: l10n.staffAlertsFilterAll),
-                    KezinSegment(
-                      label: l10n.staffAlertsFilterUnread(state.unreadCount),
-                    ),
-                  ],
-                  selectedIndex: state.unreadOnly ? 1 : 0,
-                  onChanged: (index) => bloc.add(
-                    StaffAlertsFilterChangedEvent(unreadOnly: index == 1),
-                  ),
-                ),
-              ],
-            ),
-            columns: [
-              KezinTableColumn<StaffAlert>(
-                label: l10n.staffAlertsColumnType,
-                width: 232,
-                cellBuilder: (context, row) =>
-                    KezinTableCell.text(row.type.label(l10n)),
-              ),
-              KezinTableColumn<StaffAlert>(
-                label: l10n.staffAlertsColumnAlert,
-                width: 360,
-                flex: 1,
-                cellBuilder: (context, row) =>
-                    KezinTableCell.text('${row.title}\n${row.body}'),
-              ),
-              KezinTableColumn<StaffAlert>(
-                label: l10n.staffAlertsColumnReceived,
-                width: 176,
-                cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.dateTime(row.createdAt)),
-              ),
-              KezinTableColumn<StaffAlert>(
-                label: l10n.staffAlertsColumnStatus,
-                width: 128,
-                cellBuilder: (context, row) => KezinTableCell.status(
-                  KezinStatusLabel(
-                    label: row.isUnread
-                        ? l10n.staffAlertUnread
-                        : l10n.staffAlertRead,
-                  ),
-                ),
-              ),
-              KezinTableColumn<StaffAlert>(
-                label: l10n.staffAlertsColumnActions,
-                width: 320,
-                cellBuilder: (context, row) {
-                  final target = _target(row);
-                  final link = row.link;
-                  if (target != null && link != null) {
-                    return KezinTableCell.actions([
-                      KezinButton(
-                        label: link.label(l10n),
-                        type: KezinButtonType.outlined,
-                        size: KezinButtonSize.small,
-                        expand: false,
-                        semanticLabel: l10n.staffAlertOpenSemantics(row.title),
-                        loading: readingId == row.alertId,
-                        onPressed: () => unawaited(_open(context, row, target)),
-                      ),
-                    ]);
-                  }
-                  if (!row.isUnread) return const KezinTableCell.text('');
-                  return KezinTableCell.actions([
-                    KezinButton(
-                      label: l10n.staffAlertMarkRead,
-                      type: KezinButtonType.text,
-                      size: KezinButtonSize.small,
-                      expand: false,
-                      semanticLabel: l10n.staffAlertMarkReadSemantics(
-                        row.title,
-                      ),
-                      loading: readingId == row.alertId,
-                      onPressed: () => unawaited(_open(context, row, null)),
-                    ),
-                  ]);
-                },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          ModerationSectionHeader(
+            screen: ModerationScreen.alerts,
+            title: l10n.staffAlertsTitle,
+            description: l10n.staffAlertsDescription,
+            recordCount: failure == null ? state.totalItems : null,
+            actions: [
+              KezinButton(
+                label: l10n.queueRefresh,
+                type: KezinButtonType.text,
+                expand: false,
+                loading: refreshing,
+                onPressed: () => bloc.add(const StaffAlertsRefreshedEvent()),
               ),
             ],
-            pagination: state.totalPages <= 1
-                ? null
-                : KezinDesktopPagination(
-                    currentIndex: (state.page - 1).clamp(
-                      0,
-                      state.totalPages - 1,
-                    ),
-                    pageCount: state.totalPages,
-                    rangeLabel: l10n.caseGroupPagination(
-                      state.page,
-                      state.totalPages,
-                    ),
-                    onChanged: (index) =>
-                        bloc.add(StaffAlertsPageChangedEvent(index + 1)),
-                  ),
           ),
-        ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ?notice,
+              KezinFilterRow(
+                // A toggle hugs its label, so the count is never cut.
+                toggles: [
+                  KezinFilterField(
+                    label: l10n.staffAlertsColumnStatus,
+                    child: KezinSegmentedControl(
+                      semanticLabel: l10n.staffAlertsColumnStatus,
+                      segments: [
+                        KezinSegment(label: l10n.staffAlertsFilterAll),
+                        KezinSegment(
+                          label: l10n.staffAlertsFilterUnread(
+                            state.unreadCount,
+                          ),
+                        ),
+                      ],
+                      selectedIndex: state.unreadOnly ? 1 : 0,
+                      onChanged: (index) => bloc.add(
+                        StaffAlertsFilterChangedEvent(unreadOnly: index == 1),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Expanded(
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              label: l10n.staffAlertsTableLabel,
+              child: KezinTable<StaffAlert>(
+                rows: state.items,
+                loading: loading && !refreshing,
+                empty: KezinTableMessage(
+                  title: state.unreadOnly
+                      ? l10n.staffAlertsEmptyUnreadTitle
+                      : l10n.staffAlertsEmptyTitle,
+                  description: l10n.staffAlertsEmptyDescription,
+                ),
+                error: failure == null
+                    ? null
+                    : KezinTableMessage(
+                        title: offline
+                            ? l10n.caseOfflineTitle
+                            : l10n.staffAlertsErrorTitle,
+                        description: offline
+                            ? l10n.caseOfflineDescription
+                            : l10n.staffAlertsErrorDescription,
+                        actionLabel: l10n.caseRetry,
+                        onAction: () =>
+                            bloc.add(const StaffAlertsRefreshedEvent()),
+                      ),
+                onRowTap: (row) => unawaited(_open(context, row, _target(row))),
+                columns: [
+                  KezinTableColumn<StaffAlert>(
+                    label: l10n.staffAlertsColumnType,
+                    width: 176,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(row.type.label(l10n)),
+                  ),
+                  KezinTableColumn<StaffAlert>(
+                    label: l10n.staffAlertsColumnAlert,
+                    width: 288,
+                    flex: 1,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.custom(_AlertText(alert: row)),
+                  ),
+                  KezinTableColumn<StaffAlert>(
+                    label: l10n.staffAlertsColumnReceived,
+                    width: 176,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(format.dateTime(row.createdAt)),
+                  ),
+                  KezinTableColumn<StaffAlert>(
+                    label: l10n.staffAlertsColumnStatus,
+                    width: 152,
+                    cellBuilder: (context, row) => KezinTableCell.status(
+                      KezinStatusLabel(
+                        label: row.isUnread
+                            ? l10n.staffAlertUnread
+                            : l10n.staffAlertRead,
+                      ),
+                    ),
+                  ),
+                  KezinTableColumn<StaffAlert>(
+                    label: l10n.staffAlertsColumnActions,
+                    width: 304,
+                    cellBuilder: (context, row) {
+                      final target = _target(row);
+                      final link = row.link;
+                      if (target != null && link != null) {
+                        return KezinTableCell.actions([
+                          KezinButton(
+                            label: link.label(l10n),
+                            type: KezinButtonType.outlined,
+                            size: KezinButtonSize.small,
+                            expand: false,
+                            semanticLabel: l10n.staffAlertOpenSemantics(
+                              row.title,
+                            ),
+                            loading: readingId == row.alertId,
+                            onPressed: () =>
+                                unawaited(_open(context, row, target)),
+                          ),
+                        ]);
+                      }
+                      if (!row.isUnread) return const KezinTableCell.text('');
+                      return KezinTableCell.actions([
+                        KezinButton(
+                          label: l10n.staffAlertMarkRead,
+                          type: KezinButtonType.text,
+                          size: KezinButtonSize.small,
+                          expand: false,
+                          semanticLabel: l10n.staffAlertMarkReadSemantics(
+                            row.title,
+                          ),
+                          loading: readingId == row.alertId,
+                          onPressed: () => unawaited(_open(context, row, null)),
+                        ),
+                      ]);
+                    },
+                  ),
+                ],
+                pagination: state.totalPages <= 1
+                    ? null
+                    : KezinDesktopPagination(
+                        currentIndex: (state.page - 1).clamp(
+                          0,
+                          state.totalPages - 1,
+                        ),
+                        pageCount: state.totalPages,
+                        rangeLabel: l10n.caseGroupPagination(
+                          state.page,
+                          state.totalPages,
+                        ),
+                        onChanged: (index) =>
+                            bloc.add(StaffAlertsPageChangedEvent(index + 1)),
+                      ),
+              ),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+/// What happened, over what to do about it. An unread alert is bold; the
+/// status column says it in words.
+class _AlertText extends StatelessWidget {
+  const _AlertText({required this.alert});
+
+  final StaffAlert alert;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: KezinSpacing.spacing2,
+      children: [
+        Text(
+          alert.title,
+          style:
+              (alert.isUnread
+                      ? context.kezinTextEmphasized.bodyMedium
+                      : text.bodyMedium)
+                  ?.copyWith(color: scheme.onSurface),
+        ),
+        Text(
+          alert.body,
+          style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }

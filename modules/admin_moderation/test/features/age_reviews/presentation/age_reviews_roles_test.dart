@@ -11,8 +11,8 @@ void main() {
   for (final locale in queueUiLocales) {
     final l10n = moderationL10n(locale);
     // BRQ-13 4.2 and R11 (Support is read-only), BRQ-01 A14: every role
-    // opens the list; only the roles that act see the decision column and
-    // the two decision buttons of an open review (decision of 202.9).
+    // opens the list; only the roles that act see the two decision buttons
+    // of an open review (decision of 202.9).
     final rules = <ShownWhen<AdminStaffRole>>[
       ShownWhen(
         'the review table with its title',
@@ -21,14 +21,10 @@ void main() {
         finder: () => find.text(l10n.ageReviewsTitle),
       ),
       ShownWhen(
-        'the Actions column',
-        brq: 'BRQ-13 4.2 (Support cannot apply any action)',
-        when: const {
-          AdminStaffRole.superAdmin,
-          AdminStaffRole.admin,
-          AdminStaffRole.moderator,
-        },
-        finder: () => find.text(l10n.ageReviewsColumnActions),
+        'the Decision column',
+        brq: 'BRQ-01 A14, BRQ-13 A7',
+        when: AdminStaffRole.values.toSet(),
+        finder: () => find.text(l10n.ageReviewsColumnDecision),
       ),
       ShownWhen(
         'Keep refusal buttons',

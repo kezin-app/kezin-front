@@ -1,6 +1,7 @@
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_readable_width.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
@@ -17,9 +18,16 @@ import 'package:shared/ui_desktop.dart';
 /// deadline; the legal deadline does not change. Offered by the case page
 /// only to the roles that may triage and while the case is open for it.
 class CaseTriageSection extends StatefulWidget {
-  const CaseTriageSection({required this.detail, super.key});
+  const CaseTriageSection({
+    required this.detail,
+    this.isMainStep = true,
+    super.key,
+  });
 
   final CaseDetail detail;
+
+  /// Whether this is the next step of the case: its button is filled.
+  final bool isMainStep;
 
   @override
   State<CaseTriageSection> createState() => _CaseTriageSectionState();
@@ -72,73 +80,78 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
     final chosen = _severity;
     return KezinCaseSection(
       title: l10n.caseSectionTriage,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing12,
-        children: [
-          Text(
-            l10n.caseTriageIntro,
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          if (suggested != null)
+      child: ModerationReadableWidth(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: KezinSpacing.spacing16,
+          children: [
             Text(
-              l10n.caseTriageSuggested(suggested.code),
+              l10n.caseTriageIntro,
+              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            if (suggested != null)
+              Text(
+                l10n.caseTriageSuggested(suggested.code),
+                style: text.bodyMedium?.copyWith(color: scheme.onSurface),
+              ),
+            Text(
+              l10n.caseTriageRepetition(guidance.sameLevelActionsLast12Months),
               style: text.bodyMedium?.copyWith(color: scheme.onSurface),
             ),
-          Text(
-            l10n.caseTriageRepetition(guidance.sameLevelActionsLast12Months),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurface),
-          ),
-          Text(
-            l10n.caseTriageRule,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          KezinRadioGroup<ReportSeverity>(
-            groupValue: chosen,
-            semanticLabel: l10n.caseTriageGroupLabel,
-            onChanged: (value) {
-              if (!busy) setState(() => _severity = value);
-            },
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final severity in ReportSeverity.values)
-                  KezinRadio<ReportSeverity>(
-                    value: severity,
-                    label: severity.code,
-                    description: severity.meaning(l10n),
-                    availability: busy
-                        ? KezinFieldAvailability.disabled
-                        : KezinFieldAvailability.enabled,
-                  ),
-              ],
+            Text(
+              l10n.caseTriageRule,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          ),
-          KezinTextArea(
-            label: l10n.caseTriageNoteLabel,
-            helperText: l10n.caseTriageNoteHelper,
-            controller: _note,
-            maxLength: TriageCaseUseCase.noteMaxLength,
-            availability: busy
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
-          ),
-          KezinButton(
-            label: l10n.caseTriageSubmit,
-            size: KezinButtonSize.small,
-            expand: false,
-            loading: busy,
-            onPressed: busy || chosen == null
-                ? null
-                : () => context.read<CaseTriageBloc>().add(
-                    CaseTriageSubmittedEvent(
-                      caseId: widget.detail.caseId,
-                      severity: chosen,
-                      note: _note.text,
+            KezinRadioGroup<ReportSeverity>(
+              groupValue: chosen,
+              semanticLabel: l10n.caseTriageGroupLabel,
+              onChanged: (value) {
+                if (!busy) setState(() => _severity = value);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final severity in ReportSeverity.values)
+                    KezinRadio<ReportSeverity>(
+                      value: severity,
+                      label: severity.code,
+                      description: severity.meaning(l10n),
+                      availability: busy
+                          ? KezinFieldAvailability.disabled
+                          : KezinFieldAvailability.enabled,
                     ),
-                  ),
-          ),
-        ],
+                ],
+              ),
+            ),
+            KezinTextArea(
+              label: l10n.caseTriageNoteLabel,
+              helperText: l10n.caseTriageNoteHelper,
+              controller: _note,
+              maxLength: TriageCaseUseCase.noteMaxLength,
+              availability: busy
+                  ? KezinFieldAvailability.disabled
+                  : KezinFieldAvailability.enabled,
+            ),
+            KezinButton(
+              label: l10n.caseTriageSubmit,
+              type: widget.isMainStep
+                  ? KezinButtonType.primary
+                  : KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              loading: busy,
+              onPressed: busy || chosen == null
+                  ? null
+                  : () => context.read<CaseTriageBloc>().add(
+                      CaseTriageSubmittedEvent(
+                        caseId: widget.detail.caseId,
+                        severity: chosen,
+                        note: _note.text,
+                      ),
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }

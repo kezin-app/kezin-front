@@ -233,6 +233,7 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
               ),
               KezinSelectField<String>(
                 label: l10n.caseActionRuleLabel,
+                placeholder: l10n.caseActionRulePlaceholder,
                 options: [
                   for (final rule in ModerationRule.all)
                     KezinSelectOption(

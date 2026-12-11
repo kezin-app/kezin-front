@@ -15,6 +15,12 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get queueTitle => 'Очередь модерации';
 
   @override
+  String get moderationScreensLabel => 'Экраны модерации';
+
+  @override
+  String get moderationLinkQueue => 'Очередь';
+
+  @override
   String get queueTableLabel => 'Очередь модерации';
 
   @override
@@ -71,13 +77,23 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get queueColumnCase => 'Обращение';
 
   @override
-  String get queueColumnKind => 'Тип';
+  String get queueColumnKindCategory => 'Тип и категория';
 
   @override
   String get queueColumnTarget => 'Объект';
 
   @override
-  String get queueColumnCategory => 'Категория';
+  String queueReportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жалобы',
+      many: '$count жалоб',
+      few: '$count жалобы',
+      one: '$count жалоба',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get queueColumnSeverity => 'Серьёзность';
@@ -86,10 +102,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get queueColumnStatus => 'Статус';
 
   @override
-  String get queueColumnReports => 'Жалоб';
-
-  @override
-  String get queueColumnAssignee => 'Исполнитель';
+  String get queueColumnStatusAssignee => 'Статус и исполнитель';
 
   @override
   String get queueColumnLegalDeadline => 'Юридический срок';
@@ -388,6 +401,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Назначить на меня';
+
+  @override
+  String get caseChangeAssignee => 'Сменить исполнителя';
 
   @override
   String caseAssignTo(String name) {
@@ -994,6 +1010,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Правило';
+
+  @override
+  String get caseActionRulePlaceholder => 'Выберите правило';
 
   @override
   String get caseActionRuleLabelOptional => 'Правило (необязательно)';
@@ -2122,9 +2141,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get ageReviewsColumnDecision => 'Решение';
-
-  @override
-  String get ageReviewsColumnActions => 'Действия';
 
   @override
   String get ageReviewsEmptyTitle => 'Нет проверок возраста';

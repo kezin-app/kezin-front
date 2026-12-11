@@ -385,6 +385,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             ruleLabel: needsRule
                 ? l10n.caseActionRuleLabel
                 : l10n.caseActionRuleLabelOptional,
+            rulePlaceholder: l10n.caseActionRulePlaceholder,
             ruleOptions: [
               for (final rule in ModerationRule.all)
                 KezinSelectOption(

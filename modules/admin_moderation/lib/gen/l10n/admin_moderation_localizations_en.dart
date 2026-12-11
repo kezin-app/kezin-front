@@ -15,6 +15,12 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueTitle => 'Moderation queue';
 
   @override
+  String get moderationScreensLabel => 'Moderation screens';
+
+  @override
+  String get moderationLinkQueue => 'Queue';
+
+  @override
   String get queueTableLabel => 'Moderation queue';
 
   @override
@@ -71,13 +77,21 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueColumnCase => 'Case';
 
   @override
-  String get queueColumnKind => 'Kind';
+  String get queueColumnKindCategory => 'Kind and category';
 
   @override
   String get queueColumnTarget => 'Target';
 
   @override
-  String get queueColumnCategory => 'Category';
+  String queueReportsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '$count report',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get queueColumnSeverity => 'Severity';
@@ -86,10 +100,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueColumnStatus => 'Status';
 
   @override
-  String get queueColumnReports => 'Reports';
-
-  @override
-  String get queueColumnAssignee => 'Assignee';
+  String get queueColumnStatusAssignee => 'Status and assignee';
 
   @override
   String get queueColumnLegalDeadline => 'Legal deadline';
@@ -374,6 +385,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseAssignToMe => 'Assign to me';
+
+  @override
+  String get caseChangeAssignee => 'Change assignee';
 
   @override
   String caseAssignTo(String name) {
@@ -971,6 +985,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseActionRuleLabel => 'Rule';
+
+  @override
+  String get caseActionRulePlaceholder => 'Choose a rule';
 
   @override
   String get caseActionRuleLabelOptional => 'Rule (optional)';
@@ -2088,9 +2105,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get ageReviewsColumnDecision => 'Decision';
-
-  @override
-  String get ageReviewsColumnActions => 'Actions';
 
   @override
   String get ageReviewsEmptyTitle => 'No age reviews';
