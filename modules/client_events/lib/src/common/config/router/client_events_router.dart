@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/constants/client_events_navigation_paths.dart';
+import 'package:client_events/src/features/event_editor/presentation/screens/event_address_search_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_cancel_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_editor_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
@@ -61,6 +62,10 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventPlaceDetailRoute.page,
     path: ClientEventsNavigationPaths.eventPlaceDetail,
+  ),
+  AutoRoute(
+    page: EventAddressSearchRoute.page,
+    path: ClientEventsNavigationPaths.eventAddressSearch,
   ),
   AutoRoute(
     page: PlacePageRoute.page,

@@ -386,7 +386,7 @@ abstract class ClientEventsLocalizations {
   /// **'{name} · event author'**
   String eventPageOrganizerNameRole(String name);
 
-  /// Meeting Point label of the map.
+  /// Meeting Point label.
   ///
   /// In en, this message translates to:
   /// **'Meeting point: {address}'**
@@ -398,29 +398,17 @@ abstract class ClientEventsLocalizations {
   /// **'Meeting point: {address} ({note})'**
   String eventPageMeetLabelNote(String address, String note);
 
-  /// Event Location label of the map.
+  /// Event Location label.
   ///
   /// In en, this message translates to:
   /// **'Event: {address}'**
   String eventPageVisitLabel(String address);
 
-  /// Button that opens the device map app.
+  /// Button that opens the route in 2GIS or the device map app.
   ///
   /// In en, this message translates to:
   /// **'Route'**
   String get eventPageRoute;
-
-  /// Screen reader name of the meeting marker.
-  ///
-  /// In en, this message translates to:
-  /// **'Meeting point'**
-  String get eventPageMeetMarker;
-
-  /// Screen reader name of the event marker.
-  ///
-  /// In en, this message translates to:
-  /// **'Event location'**
-  String get eventPageVisitMarker;
 
   /// Hours of a place on the event date.
   ///
@@ -788,22 +776,16 @@ abstract class ClientEventsLocalizations {
   /// **'Event location'**
   String get eventPlaceTitle;
 
-  /// Tab with the catalog of places.
-  ///
-  /// In en, this message translates to:
-  /// **'Popular places'**
-  String get eventPlaceTabPlaces;
-
-  /// Tab and action to enter an address (BRQ-04 S7.5).
+  /// Action that opens the address entry (BRQ-04 S7.5).
   ///
   /// In en, this message translates to:
   /// **'Enter address'**
-  String get eventPlaceTabAddress;
+  String get eventPlaceEnterAddress;
 
   /// Label of the place search field.
   ///
   /// In en, this message translates to:
-  /// **'Search by name'**
+  /// **'Place name'**
   String get eventPlaceSearchLabel;
 
   /// Filter chip: places that fit the event category.
@@ -859,6 +841,66 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No meetups yet} =1{1 meetup} other{{count} meetups}}'**
   String eventPlaceUpcoming(int count);
+
+  /// Category chip of the place picker that lists every place.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get eventPlaceAllCategories;
+
+  /// What the Nature group holds (BRQ-04 S7.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Mountains, trails, parks, lakes'**
+  String get eventPlaceGroupNatureHint;
+
+  /// What the Venues group holds (BRQ-04 S7.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Cafés, anticafés, studios, halls'**
+  String get eventPlaceGroupVenuesHint;
+
+  /// How many places a name search found.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place found} other{{count} places found}}'**
+  String eventPlaceFound(int count);
+
+  /// Under the results of a name search (BRQ-04 S7.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find the place? Tap “Enter address”: the event will show the address without a place card.'**
+  String get eventPlaceNotInCatalog;
+
+  /// No places in the chosen category.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “All” or enter an address.'**
+  String get eventPlaceEmptyCategoryDescription;
+
+  /// The place picker could not load (BRQ-04 A21).
+  ///
+  /// In en, this message translates to:
+  /// **'The place catalog did not load'**
+  String get eventPlaceCatalogErrorTitle;
+
+  /// The place picker could not load; the address entry stays available (BRQ-04 A21).
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. You can enter an address with the button below.'**
+  String get eventPlaceCatalogErrorDescription;
+
+  /// Number of upcoming meetups on a place card of the picker.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No meetups yet} =1{1 meetup here} other{{count} meetups here}}'**
+  String eventPlaceMeetupsHere(int count);
+
+  /// Title of the address entry (BRQ-04 S7.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Event address'**
+  String get eventPlaceAddressTitle;
 
   /// Opening hours of the event date, for example "Open 10:00–22:00".
   ///

@@ -634,14 +634,11 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get legalPublishAction => 'Қазір күшіне енгізу';
 
   @override
-  String get complianceEntryAppConfig => 'Қолданба нұсқалары және карта';
+  String get complianceEntryAppConfig => 'Қолданба нұсқалары';
 
   @override
   String get complianceEntryAppConfigDescription =>
-      'Платформалар бойынша қолданбаның соңғы және ең төменгі нұсқасы және OpenStreetMap тайл баптаулары.';
-
-  @override
-  String get appConfigTitle => 'Қолданба нұсқалары және карта';
+      'Платформалар бойынша қолданбаның соңғы және ең төменгі нұсқасы.';
 
   @override
   String get appConfigUpdated => 'Жаңартылған';
@@ -653,14 +650,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   @override
   String get appConfigErrorVersionOrder =>
       'Ең төменгі нұсқа соңғы нұсқадан жоғары болмауы керек.';
-
-  @override
-  String get appConfigErrorTileUrl =>
-      'Тайл мекенжайында {z}, {x} және {y} болуы керек, басқа үлгілер болмауы керек.';
-
-  @override
-  String get appConfigErrorAttribution =>
-      'Авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек.';
 
   @override
   String get appConfigErrorKeyUnknown => 'Мұндай параметр жоқ.';
@@ -732,55 +721,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   @override
   String get appVersionFormatError =>
       'Нұсқаны үш сан түрінде енгізіңіз, мысалы 1.4.0.';
-
-  @override
-  String get mapConfigTitle => 'Карта';
-
-  @override
-  String get mapConfigRulesTitle => 'Тек OpenStreetMap';
-
-  @override
-  String get mapConfigRulesMessage =>
-      'Тайл мекенжайында {z}, {x} және {y} болуы керек, ал авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек. Карта сұраулары пайдаланушы идентификаторын ешқашан қамтымайды.';
-
-  @override
-  String get mapConfigTileUrl => 'Тайл мекенжайының үлгісі';
-
-  @override
-  String get mapConfigTileUrlHelper =>
-      'Мысалы, https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-
-  @override
-  String get mapConfigAttribution => 'Авторлықты көрсету';
-
-  @override
-  String get mapConfigAttributionHelper =>
-      '«© OpenStreetMap contributors» болуы керек.';
-
-  @override
-  String get mapConfigAttributionUrl => 'Авторлық сілтемесі';
-
-  @override
-  String get mapConfigMinZoom => 'Ең төменгі масштаб';
-
-  @override
-  String get mapConfigMaxZoom => 'Ең жоғары масштаб';
-
-  @override
-  String get mapConfigCenterLat => 'Әдепкі орталық, ендік';
-
-  @override
-  String get mapConfigCenterLng => 'Әдепкі орталық, бойлық';
-
-  @override
-  String get mapConfigNumberError =>
-      'Дұрыс санды енгізіңіз: масштаб 0-ден 22-ге дейін, ендік -90-нан 90-ға дейін, бойлық -180-ден 180-ге дейін.';
-
-  @override
-  String get mapConfigSave => 'Картаны сақтау';
-
-  @override
-  String get mapConfigSaved => 'Карта баптаулары сақталды.';
 
   @override
   String get complianceEntryServerConfig => 'Параметрлер және жұмыс күндері';

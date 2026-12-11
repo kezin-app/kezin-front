@@ -45,7 +45,6 @@ void main() {
           selectedLabel: 'Выбранное место',
           selectedName: '',
           selectedAddress: _address,
-          map: null,
           errorTitle: '',
           errorMessage: '',
           retryLabel: 'Повторить',

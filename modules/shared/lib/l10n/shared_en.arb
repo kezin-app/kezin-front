@@ -150,14 +150,6 @@
   "@qrCodeLoading": {
     "description": "Accessible name of Product/Shared/QRCode in State=Loading."
   },
-  "mapAttribution": "© OpenStreetMap contributors",
-  "@mapAttribution": {
-    "description": "OpenStreetMap licence attribution, always visible on Product/Shared/MapPreview (BRQ-14 S3.4); the same text in every language."
-  },
-  "mapUnavailable": "Map unavailable",
-  "@mapUnavailable": {
-    "description": "Shown in the map area of Product/Shared/MapPreview when no map can be shown (BRQ-14 A5)."
-  },
   "locationSelected": "Selected",
   "@locationSelected": {
     "description": "Mark of Product/Shared/LocationCard in Selection=Selected: the place chosen while creating an event (BRQ-04 S7)."
@@ -168,7 +160,7 @@
   },
   "mapRouteHint": "Opens the maps app",
   "@mapRouteHint": {
-    "description": "Accessible hint of the Route button of Product/Shared/MapPreview: it hands off to the device's map app (BRQ-14 S3.3)."
+    "description": "Accessible hint of the Route button of Product/Shared/PlaceRoute: it opens 2GIS or the device's map app (BRQ-14 S3.2)."
   },
   "notificationUnread": "Unread",
   "@notificationUnread": {

@@ -141,12 +141,6 @@ class SharedLocalizationsEn extends SharedLocalizations {
   String get qrCodeLoading => 'Loading QR code';
 
   @override
-  String get mapAttribution => '© OpenStreetMap contributors';
-
-  @override
-  String get mapUnavailable => 'Map unavailable';
-
-  @override
   String get locationSelected => 'Selected';
 
   @override

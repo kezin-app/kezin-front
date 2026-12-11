@@ -6,8 +6,8 @@ import 'package:admin_compliance/src/common/presentation/extensions/compliance_l
 import 'package:admin_compliance/src/features/app_config/domain/entities/app_config.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_versions/app_versions_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/extensions/app_config_labels_x.dart';
-import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_config_section_heading.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_version_edit_dialog.dart';
+import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_versions_rule.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,11 +41,7 @@ class AppVersionsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          AppConfigSectionHeading(
-            title: l10n.appVersionsTitle,
-            ruleTitle: l10n.appVersionsMandatoryTitle,
-            ruleMessage: l10n.appVersionsMandatoryMessage,
-          ),
+          const AppVersionsRule(),
           if (failure != null)
             KezinBanner(
               tone: KezinBannerTone.error,

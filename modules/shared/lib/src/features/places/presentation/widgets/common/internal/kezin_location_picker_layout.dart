@@ -10,12 +10,9 @@ import 'package:shared/src/features/places/presentation/widgets/common/kezin_loc
 
 /// The body shared by `KezinMobileLocationPicker` and
 /// `KezinDesktopLocationPicker`: header, target chips, the search column
-/// (field, results or the selected place), the map or the error, and the
-/// Cancel / Choose actions, all in a column of gap 24. [desktop] lays the
-/// search column (`KezinSize.locationPickerSearchWidth`) beside the map
-/// (gap 24) from `KezinSize.locationPickerSideBySideMin`, so the map is at
-/// least as wide as the column, puts the actions side by side and uses a
-/// `headline/small` title. An empty selected name or empty error texts
+/// (field, results or the selected place), the error, and the Cancel /
+/// Choose actions, all in a column of gap 24. [desktop] puts the actions
+/// side by side and uses a `headline/small` title. An empty selected name or empty error texts
 /// hide their block (release fallback of the public asserts).
 class KezinLocationPickerLayout extends StatelessWidget {
   const KezinLocationPickerLayout({
@@ -35,7 +32,6 @@ class KezinLocationPickerLayout extends StatelessWidget {
     required this.selectedLabel,
     required this.selectedName,
     required this.selectedAddress,
-    required this.map,
     required this.errorTitle,
     required this.errorMessage,
     required this.retryLabel,
@@ -59,7 +55,6 @@ class KezinLocationPickerLayout extends StatelessWidget {
   final String? selectedLabel;
   final String? selectedName;
   final String? selectedAddress;
-  final Widget? map;
   final String? errorTitle;
   final String? errorMessage;
   final String? retryLabel;
@@ -71,8 +66,6 @@ class KezinLocationPickerLayout extends StatelessWidget {
     final onTargetChanged = this.onTargetChanged;
     final visitLabel = this.visitLabel ?? '';
     final meetLabel = this.meetLabel ?? '';
-    final searchColumn = _SearchColumn(layout: this);
-    final mapOrError = _MapOrError(layout: this);
     return KezinPanelColumn(
       gap: KezinSpacing.spacing24,
       header: [
@@ -91,14 +84,15 @@ class KezinLocationPickerLayout extends StatelessWidget {
             onChanged: onTargetChanged,
           ),
       ],
-      body: desktop
-          ? _SideBySide(start: searchColumn, end: mapOrError)
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              spacing: KezinSpacing.spacing24,
-              children: [searchColumn, mapOrError],
-            ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          _SearchColumn(layout: this),
+          if (status == KezinLocationPickerStatus.error) _Error(layout: this),
+        ],
+      ),
       footer: KezinPanelActions(
         secondaryLabel: cancelLabel,
         onSecondary: onCancel,
@@ -208,18 +202,14 @@ class _SearchColumn extends StatelessWidget {
   }
 }
 
-/// The caller's map (Search, Selected) or `Shared/StateView` Error with
-/// Retry (Error), whose texts are a live region.
-class _MapOrError extends StatelessWidget {
-  const _MapOrError({required this.layout});
+/// `Shared/StateView` Error with Retry, whose texts are a live region.
+class _Error extends StatelessWidget {
+  const _Error({required this.layout});
 
   final KezinLocationPickerLayout layout;
 
   @override
   Widget build(BuildContext context) {
-    if (layout.status != KezinLocationPickerStatus.error) {
-      return layout.map ?? const SizedBox.shrink();
-    }
     final title = layout.errorTitle ?? '';
     final message = layout.errorMessage ?? '';
     if (title.isEmpty && message.isEmpty) return const SizedBox.shrink();
@@ -239,36 +229,4 @@ class _MapOrError extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Desktop: [start] (the search column) beside [end] (gap 24) from
-/// `KezinSize.locationPickerSideBySideMin`, otherwise one over the other.
-class _SideBySide extends StatelessWidget {
-  const _SideBySide({required this.start, required this.end});
-
-  final Widget start;
-  final Widget end;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) =>
-        constraints.maxWidth >= KezinSize.locationPickerSideBySideMin
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              SizedBox(
-                width: KezinSize.locationPickerSearchWidth,
-                child: start,
-              ),
-              Expanded(child: end),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            spacing: KezinSpacing.spacing24,
-            children: [start, end],
-          ),
-  );
 }

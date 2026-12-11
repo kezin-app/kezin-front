@@ -108,6 +108,8 @@ import 'package:client_events/src/features/event_editor/domain/usecases/check_ev
     as _i468;
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart'
     as _i1033;
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_categories_use_case.dart'
+    as _i369;
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart'
     as _i176;
 import 'package:client_events/src/features/event_editor/domain/usecases/list_place_events_use_case.dart'
@@ -312,6 +314,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         () => _i468.CheckEventSaveUseCase());
     gh.lazySingleton<_i595.CheckEventEditorConnectionUseCase>(() =>
         _i595.CheckEventEditorConnectionUseCase(gh<_i811.CatalogRepository>()));
+    gh.lazySingleton<_i369.ListEventCategoriesUseCase>(
+        () => _i369.ListEventCategoriesUseCase(gh<_i811.CatalogRepository>()));
     gh.singleton<_i221.SystemShare>(() => const _i307.SharePlusSystemShare());
     gh.singleton<_i198.PhotoAccessPromptRepository>(
         () => _i60.LocalPhotoAccessPromptRepository(gh<_i494.LocalStorage>()));
@@ -621,6 +625,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
           gh<_i638.RegeneratePrivateLinkUseCase>(),
           gh<_i635.RevokePrivateLinkUseCase>(),
         ));
+    gh.factoryParam<_i752.PlaceListBloc, _i176.ListEventPlacesParams, dynamic>((
+      params,
+      _,
+    ) =>
+        _i752.PlaceListBloc(
+          params,
+          gh<_i176.ListEventPlacesUseCase>(),
+          gh<_i369.ListEventCategoriesUseCase>(),
+        ));
     gh.factoryParam<_i264.ReceivedInvitationBloc, String, dynamic>((
       eventId,
       _,
@@ -651,14 +664,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
           gh<_i139.GetInvitationQuotaUseCase>(),
           gh<_i1073.SearchInvitationCandidatesUseCase>(),
           gh<_i374.SendInvitationsUseCase>(),
-        ));
-    gh.factoryParam<_i752.PlaceListBloc, _i176.ListEventPlacesParams, dynamic>((
-      params,
-      _,
-    ) =>
-        _i752.PlaceListBloc(
-          params,
-          gh<_i176.ListEventPlacesUseCase>(),
         ));
     gh.factory<_i1020.AddressSearchBloc>(() =>
         _i1020.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()));

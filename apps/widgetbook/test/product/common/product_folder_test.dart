@@ -38,7 +38,7 @@ void main() {
     'AttendanceConfirmation': KezinAttendanceConfirmation,
     'QRCode': KezinEventQrCode,
     'LocationCard': KezinLocationCard,
-    'MapPreview': KezinMapPreview,
+    'PlaceRoute': KezinPlaceRoute,
     'NotificationItem': KezinNotificationItem,
     'MessageBubble': KezinMessageBubble,
     'MessageComposer': KezinMessageComposer,
@@ -103,7 +103,7 @@ void main() {
     ]);
     expect(useCases['QRCode'], ['Active', 'Inactive', 'Loading']);
     expect(useCases['LocationCard'], ['None', 'Selected']);
-    expect(useCases['MapPreview'], ['Visit', 'Meet', 'Both']);
+    expect(useCases['PlaceRoute'], ['Visit', 'Meet', 'Both', 'RouteOnly']);
     expect(useCases['NotificationItem'], [
       'Reminder',
       'Update',
@@ -208,15 +208,10 @@ void main() {
     await pumpCatalogue(tester, '/?path=${path('LocationCard', 'Selected')}');
     expect(first<KezinLocationCard>(tester).selected, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
-    await pumpCatalogue(tester, '/?path=${path('MapPreview', 'Both')}');
-    expect(first<KezinMapPreview>(tester).target, KezinMapTarget.both);
-    final legend = tester
-        .widgetList<KezinMapMarker>(find.byType(KezinMapMarker))
-        .where((marker) => marker.small);
-    expect(legend.map((marker) => marker.kind), [
-      KezinMapMarkerKind.meet,
-      KezinMapMarkerKind.visit,
-    ]);
+    await pumpCatalogue(tester, '/?path=${path('PlaceRoute', 'Both')}');
+    final both = first<KezinPlaceRoute>(tester);
+    expect(both.meetLabel, ProductEventsPlaces.meetLabel);
+    expect(both.visitLabel, ProductEventsPlaces.visitLabel);
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('QRCode', 'Inactive')}');
     expect(

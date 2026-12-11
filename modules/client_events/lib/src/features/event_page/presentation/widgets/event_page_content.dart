@@ -17,17 +17,13 @@ import 'package:material_ui/material_ui.dart';
 class EventPageContent extends StatelessWidget {
   const EventPageContent({
     required this.event,
-    this.mapLayerBuilder,
     this.onRoute,
-    this.onAttributionTap,
     this.membersSection,
     super.key,
   });
 
   final EventPageDetail event;
-  final EventMapLayerBuilder? mapLayerBuilder;
   final ValueChanged<EventMapPoint>? onRoute;
-  final VoidCallback? onAttributionTap;
 
   /// The members of the event, for its Organizer and participants only.
   final Widget? membersSection;
@@ -78,9 +74,7 @@ class EventPageContent extends StatelessWidget {
             location: event.location,
             meetingPoint: event.meetingPoint,
             place: event.place,
-            mapLayerBuilder: mapLayerBuilder,
             onRoute: onRoute,
-            onAttributionTap: onAttributionTap,
           ),
           ?membersSection,
         ],

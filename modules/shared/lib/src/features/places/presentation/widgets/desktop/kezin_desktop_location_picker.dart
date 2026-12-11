@@ -10,9 +10,8 @@ import 'package:shared/src/features/places/presentation/widgets/common/kezin_loc
 ///
 /// `Surface`, Corner/Extra-large, padding 24, column gap 24: header
 /// ([title] `headline/small`, Close), the optional target chips, the
-/// search column (320: [search], then [results] or the chosen place) beside
-/// the [map] or the `Shared/StateView` Error (gap 24; one over the other
-/// below 600), and the actions side by side in equal halves (gap 12):
+/// search column ([search], then [results] or the chosen place), the
+/// `Shared/StateView` Error (Error), and the actions side by side in equal halves (gap 12):
 /// `Button/Outlined` Medium [cancelLabel] and `Button/Primary` Medium
 /// [confirmLabel]. With a height bound the middle scrolls between the fixed
 /// header and actions. Without a width bound it takes the Figma 960.
@@ -36,7 +35,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
     this.selectedLabel,
     this.selectedName,
     this.selectedAddress,
-    this.map,
     this.errorTitle,
     this.errorMessage,
     this.retryLabel,
@@ -103,11 +101,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
   final String? selectedName;
   final String? selectedAddress;
 
-  /// Search and Selected: the screen's `KezinMapPreview` with its markers
-  /// (the OpenStreetMap layer and the attribution are the preview's);
-  /// null shows nothing.
-  final Widget? map;
-
   /// Error: `Shared/StateView` Error texts (a live region) and the optional
   /// Retry; both texts empty hide it in release.
   final String? errorTitle;
@@ -141,7 +134,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
           selectedLabel: selectedLabel,
           selectedName: selectedName,
           selectedAddress: selectedAddress,
-          map: map,
           errorTitle: errorTitle,
           errorMessage: errorMessage,
           retryLabel: retryLabel,

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/router/client_events_router.dart';
-import 'package:client_events/src/common/event_view/presentation/helpers/event_map_links.dart';
+import 'package:client_events/src/common/event_view/presentation/helpers/event_route_links.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
@@ -88,7 +88,6 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
         body: EventPageView(
           onBack: () => unawaited(context.router.maybePop()),
           onRoute: (point) => unawaited(openRoute(point)),
-          onAttributionTap: () => unawaited(openMapAttribution()),
           membersBuilder: (context, event) => BlocProvider(
             key: ValueKey('members-${event.eventId}'),
             create: (context) =>

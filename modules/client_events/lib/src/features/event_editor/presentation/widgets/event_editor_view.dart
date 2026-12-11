@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:client_events/src/common/event_view/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/common/event_view/presentation/widgets/event_page_organizer.dart';
-import 'package:client_events/src/common/event_view/presentation/widgets/event_page_where.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_editor_block.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_about_block.dart';
@@ -25,10 +24,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// When Publish or Save finds something to fix, the page scrolls to the
 /// first block in error (A2).
 class EventEditorView extends StatefulWidget {
-  const EventEditorView({this.mapLayerBuilder, super.key});
-
-  /// Replaces the OpenStreetMap layer in tests.
-  final EventMapLayerBuilder? mapLayerBuilder;
+  const EventEditorView({super.key});
 
   @override
   State<EventEditorView> createState() => _EventEditorViewState();
@@ -99,7 +95,6 @@ class _EventEditorViewState extends State<EventEditorView> {
               onOpen: () => _open(EventEditorBlock.photos),
             ),
             EventEditorPlaceBlock(
-              mapLayerBuilder: widget.mapLayerBuilder,
               onOpen: () => _open(EventEditorBlock.where),
             ),
           ],

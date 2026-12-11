@@ -11,6 +11,22 @@
 part of 'client_events_router.dart';
 
 /// generated route for
+/// [EventAddressSearchScreen]
+class EventAddressSearchRoute extends PageRouteInfo<void> {
+  const EventAddressSearchRoute({List<PageRouteInfo>? children})
+    : super(EventAddressSearchRoute.name, initialChildren: children);
+
+  static const String name = 'EventAddressSearchRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const EventAddressSearchScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [EventCancelScreen]
 class EventCancelRoute extends PageRouteInfo<EventCancelRouteArgs> {
   EventCancelRoute({
@@ -353,7 +369,6 @@ class EventPlaceDetailRouteArgs {
 /// [EventPlacePickerScreen]
 class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
   EventPlacePickerRoute({
-    bool addressFirst = false,
     String? categoryId,
     DateTime? startAt,
     DateTime? endAt,
@@ -362,7 +377,6 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
   }) : super(
          EventPlacePickerRoute.name,
          args: EventPlacePickerRouteArgs(
-           addressFirst: addressFirst,
            categoryId: categoryId,
            startAt: startAt,
            endAt: endAt,
@@ -380,7 +394,6 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
         orElse: () => const EventPlacePickerRouteArgs(),
       );
       return EventPlacePickerScreen(
-        addressFirst: args.addressFirst,
         categoryId: args.categoryId,
         startAt: args.startAt,
         endAt: args.endAt,
@@ -392,14 +405,11 @@ class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
 
 class EventPlacePickerRouteArgs {
   const EventPlacePickerRouteArgs({
-    this.addressFirst = false,
     this.categoryId,
     this.startAt,
     this.endAt,
     this.key,
   });
-
-  final bool addressFirst;
 
   final String? categoryId;
 
@@ -411,15 +421,14 @@ class EventPlacePickerRouteArgs {
 
   @override
   String toString() {
-    return 'EventPlacePickerRouteArgs{addressFirst: $addressFirst, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, key: $key}';
+    return 'EventPlacePickerRouteArgs{categoryId: $categoryId, startAt: $startAt, endAt: $endAt, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! EventPlacePickerRouteArgs) return false;
-    return addressFirst == other.addressFirst &&
-        categoryId == other.categoryId &&
+    return categoryId == other.categoryId &&
         startAt == other.startAt &&
         endAt == other.endAt &&
         key == other.key;
@@ -427,11 +436,7 @@ class EventPlacePickerRouteArgs {
 
   @override
   int get hashCode =>
-      addressFirst.hashCode ^
-      categoryId.hashCode ^
-      startAt.hashCode ^
-      endAt.hashCode ^
-      key.hashCode;
+      categoryId.hashCode ^ startAt.hashCode ^ endAt.hashCode ^ key.hashCode;
 }
 
 /// generated route for
