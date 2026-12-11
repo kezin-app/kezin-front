@@ -1,8 +1,11 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/navigation/paths/client_preferences_paths.dart';
 import 'package:shared/src/common/navigation/pending_intent.dart';
 import 'package:shared/src/common/navigation/sign_in_entry_x.dart';
 import 'package:shared/src/features/shell/domain/contracts/main_tab_reselection.dart';
@@ -15,7 +18,8 @@ import 'package:shared/src/features/shell/presentation/widgets/common/kezin_regi
 /// «Зарегистрироваться» and «Уже есть аккаунт? Войти» both open the sign-in
 /// flow over the current screen (AC22) through `context.startSignIn`, and
 /// [destination] is written as the pending intent so the same place opens
-/// after signing in (BRQ-01 S2, R4).
+/// after signing in (BRQ-01 S2, R4). «Документы и правила» opens the legal
+/// documents without signing in (BRQ-14 S2.4, AC5).
 ///
 /// The content is centred and scrolls. It runs under the floating main
 /// navigation (the shell sets `Scaffold.extendBody`), so it scrolls behind
@@ -93,6 +97,12 @@ class _GuestWallState extends State<GuestWall> {
                   signInLabel: l10n.registrationWallSignIn,
                   onSignIn: () =>
                       context.startSignIn(intent: widget.destination),
+                  documentsLabel: l10n.registrationWallDocuments,
+                  onDocuments: () => unawaited(
+                    context.router.pushPath(
+                      ClientPreferencesPaths.legalDocuments,
+                    ),
+                  ),
                 ),
               ),
             ),

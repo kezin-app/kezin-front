@@ -129,5 +129,111 @@
   "settingsSignOutDialogMessage": "You will need to sign in again to access your account.",
   "settingsCommercial": "Commercial activity",
   "settingsCommercialDescription": "If you charge for your events",
-  "settingsDevices": "Devices"
+  "settingsDevices": "Devices",
+  "legalDocumentsTitle": "Documents",
+  "@legalDocumentsTitle": {
+    "description": "App bar title of the list of legal documents (BRQ-14 S2)."
+  },
+  "legalDocumentTitle": "Document",
+  "@legalDocumentTitle": {
+    "description": "App bar title of one legal document."
+  },
+  "settingsDocuments": "Documents and rules",
+  "@settingsDocuments": {
+    "description": "Settings row that opens the legal documents (BRQ-14 S2.4)."
+  },
+  "legalRowVersion": "Version {version} · from {date}",
+  "@legalRowVersion": {
+    "description": "Version and effective date under the title of a document in the list.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalDocumentVersion": "Version {version} · effective from {date}",
+  "@legalDocumentVersion": {
+    "description": "Version and effective date on the document page.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalSummaryOverline": "In short",
+  "@legalSummaryOverline": {
+    "description": "Overline of the short summary of a document (BRQ-14 S2.2)."
+  },
+  "legalSummaryTitle": "What you need to know",
+  "@legalSummaryTitle": {
+    "description": "Title of the short summary of a document."
+  },
+  "legalKazakhPrevails": "If the texts in different languages differ, the Kazakh text prevails.",
+  "@legalKazakhPrevails": {
+    "description": "Note under the full text (BRQ-14 R4)."
+  },
+  "legalOfflineTitle": "No network",
+  "@legalOfflineTitle": {
+    "description": "Banner title when saved documents are shown (BRQ-14 A4)."
+  },
+  "legalListSaved": "The saved list is shown.",
+  "@legalListSaved": {
+    "description": "Banner message on the saved list of documents."
+  },
+  "legalDocumentSaved": "Saved version {version} is shown.",
+  "@legalDocumentSaved": {
+    "description": "Banner message on a saved document (BRQ-14 A4).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalUpcomingTitle": "New version: {title}",
+  "@legalUpcomingTitle": {
+    "description": "Title of the notice of an announced version (BRQ-14 A3).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "legalUpcomingMessage": "{days, plural, =0{Effective from {date}, today.} =1{Effective from {date}, in 1 day.} other{Effective from {date}, in {days} days.}} See what changes.",
+  "@legalUpcomingMessage": {
+    "description": "When the announced version takes effect (BRQ-14 A3).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "legalUpcomingOpen": "View",
+  "@legalUpcomingOpen": {
+    "description": "Opens the announced version."
+  },
+  "legalLoadingTitle": "Loading documents",
+  "@legalLoadingTitle": {
+    "description": "Title while legal documents load."
+  },
+  "legalErrorTitle": "Could not load the documents",
+  "@legalErrorTitle": {
+    "description": "Title when legal documents cannot be loaded."
+  },
+  "legalEmptyTitle": "No documents yet",
+  "@legalEmptyTitle": {
+    "description": "Title when the server has no published documents."
+  },
+  "legalEmptyDescription": "Check back later.",
+  "@legalEmptyDescription": {
+    "description": "Description when the server has no published documents."
+  }
 }

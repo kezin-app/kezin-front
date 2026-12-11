@@ -412,6 +412,12 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account? Sign in'**
   String get registrationWallSignIn;
+
+  /// Link of the guest wall that opens the legal documents without sign-in (BRQ-14 S2.4, AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and rules'**
+  String get registrationWallDocuments;
 }
 
 class _SharedLocalizationsDelegate

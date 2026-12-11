@@ -26,7 +26,8 @@ import 'package:shared/shared.dart';
 /// Sign-in, step 1: the phone number, +7 preselected (BRQ-01 S3.1, A7,
 /// A10, A11), or "Continue with Apple / Google" (S4): a provider sign-in
 /// is routed like the SMS one; a cancel or failure stays here with a
-/// Snackbar.
+/// Snackbar. The legal documents open from here without signing in
+/// (BRQ-14 S2.4, AC5).
 @RoutePage()
 class AuthPhoneScreen extends StatefulWidget implements AutoRouteWrapper {
   const AuthPhoneScreen({super.key});
@@ -221,6 +222,16 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       ),
                       onGoogle: () => context.read<AuthProviderBloc>().add(
                         const AuthProviderEvent.googleRequested(),
+                      ),
+                    ),
+                    Center(
+                      child: KezinLink(
+                        label: l10n.authDocuments,
+                        onPressed: () => unawaited(
+                          context.router.pushPath(
+                            ClientPreferencesPaths.legalDocuments,
+                          ),
+                        ),
                       ),
                     ),
                   ],

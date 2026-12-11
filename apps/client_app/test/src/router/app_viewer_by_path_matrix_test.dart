@@ -7,6 +7,7 @@ import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_notifications/client_notifications.dart';
+import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -119,6 +120,20 @@ const List<PathRow> _rows = [
     brq: 'BRQ-01 A6',
     guest: Content([GuestComplaintRoute.name]),
     signedIn: Content([GuestComplaintRoute.name]),
+  ),
+  PathRow(
+    ClientPreferencesPaths.legalDocuments,
+    brq: 'BRQ-14 S2.4, AC5; restricted session',
+    guest: Content([LegalDocumentsRoute.name]),
+    signedIn: Content([LegalDocumentsRoute.name]),
+    restricted: Content([LegalDocumentsRoute.name]),
+  ),
+  PathRow(
+    ClientPreferencesPaths.legalDocument,
+    brq: 'BRQ-14 S2.4, AC5; restricted session',
+    guest: Content([LegalDocumentRoute.name]),
+    signedIn: Content([LegalDocumentRoute.name]),
+    restricted: Content([LegalDocumentRoute.name]),
   ),
   PathRow(
     ClientSafetyPaths.reportForm,
@@ -688,7 +703,7 @@ void main() {
   }
 
   group('what a restricted account may still open', () {
-    test('only the appeal chain, by path', () {
+    test('only the appeal chain and the legal documents, by path', () {
       final open = _rows
           .where((row) => row.restricted != null)
           .map((row) => row.template)
@@ -698,6 +713,8 @@ void main() {
         ClientSafetyPaths.decision,
         ClientSafetyPaths.automatedDecision,
         ClientSafetyPaths.appeal,
+        ClientPreferencesPaths.legalDocuments,
+        ClientPreferencesPaths.legalDocument,
       });
     });
   });

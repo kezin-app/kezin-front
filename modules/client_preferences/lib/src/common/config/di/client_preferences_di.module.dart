@@ -8,6 +8,22 @@ import 'dart:async' as _i687;
 
 import 'package:client_preferences/src/common/domain/interface_language_sync.dart'
     as _i883;
+import 'package:client_preferences/src/features/legal_documents/data/datasources/legal_documents_local_data_source.dart'
+    as _i1065;
+import 'package:client_preferences/src/features/legal_documents/data/datasources/published_legal_documents_remote_data_source.dart'
+    as _i236;
+import 'package:client_preferences/src/features/legal_documents/data/repositories/legal_documents_repository_impl.dart'
+    as _i959;
+import 'package:client_preferences/src/features/legal_documents/domain/repositories/legal_documents_repository.dart'
+    as _i123;
+import 'package:client_preferences/src/features/legal_documents/domain/usecases/load_legal_document_use_case.dart'
+    as _i1072;
+import 'package:client_preferences/src/features/legal_documents/domain/usecases/load_legal_documents_use_case.dart'
+    as _i930;
+import 'package:client_preferences/src/features/legal_documents/presentation/blocs/legal_document/legal_document_bloc.dart'
+    as _i564;
+import 'package:client_preferences/src/features/legal_documents/presentation/blocs/legal_documents/legal_documents_bloc.dart'
+    as _i740;
 import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart'
     as _i932;
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart'
@@ -76,17 +92,42 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
+    gh.singleton<_i1065.LegalDocumentsLocalDataSource>(
+      () => _i1065.LegalDocumentsLocalDataSourceImpl(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i236.PublishedLegalDocumentsRemoteDataSource>(
+      () => _i236.PublishedLegalDocumentsRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
     gh.lazySingleton<_i176.AcceptLanguageHeadersProvider>(
       () => _i176.AcceptLanguageHeadersProvider(gh<_i494.LocalStorage>()),
     );
     gh.singleton<_i897.SettingsRemoteDataSource>(
       () => _i897.SettingsRemoteDataSourceImpl(gh<_i932.KezinSettingsApi>()),
     );
+    gh.singleton<_i123.LegalDocumentsRepository>(
+      () => _i959.LegalDocumentsRepositoryImpl(
+        gh<_i236.PublishedLegalDocumentsRemoteDataSource>(),
+        gh<_i1065.LegalDocumentsLocalDataSource>(),
+      ),
+    );
     gh.singleton<_i762.SettingsRepository>(
       () => _i690.SettingsRepositoryImpl(gh<_i897.SettingsRemoteDataSource>()),
     );
+    gh.lazySingleton<_i1072.LoadLegalDocumentUseCase>(
+      () =>
+          _i1072.LoadLegalDocumentUseCase(gh<_i123.LegalDocumentsRepository>()),
+    );
+    gh.lazySingleton<_i930.LoadLegalDocumentsUseCase>(
+      () =>
+          _i930.LoadLegalDocumentsUseCase(gh<_i123.LegalDocumentsRepository>()),
+    );
     gh.singleton<_i811.MarketingConsentStore>(
       () => _i422.SettingsMarketingConsentStore(gh<_i762.SettingsRepository>()),
+    );
+    gh.factory<_i564.LegalDocumentBloc>(
+      () => _i564.LegalDocumentBloc(gh<_i1072.LoadLegalDocumentUseCase>()),
     );
     gh.singleton<_i883.InterfaceLanguageSync>(
       () =>
@@ -114,6 +155,9 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
         gh<_i883.InterfaceLanguageSync>(),
         gh<_i915.SystemAppLanguageDataSource>(),
       ),
+    );
+    gh.factory<_i740.LegalDocumentsBloc>(
+      () => _i740.LegalDocumentsBloc(gh<_i930.LoadLegalDocumentsUseCase>()),
     );
     gh.lazySingleton<_i973.GetUserLanguageUseCase>(
       () => _i973.GetUserLanguageUseCase(gh<_i796.UserPreferencesRepository>()),

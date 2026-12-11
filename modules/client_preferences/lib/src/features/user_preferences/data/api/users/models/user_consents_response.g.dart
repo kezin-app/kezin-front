@@ -38,10 +38,10 @@ UserConsentsResponse _$UserConsentsResponseFromJson(Map<String, dynamic> json) {
         .map((e) => UserPendingConsent.fromJson(e as Map<String, dynamic>))
         .toList(),
     additionalProperties:
-        UserConsentsResponse._extras(json, 'additionalProperties') == null
+        UserConsentsResponse._extras(json, 'additional_properties') == null
         ? const {}
         : UserConsentsResponse._readExtras(
-            UserConsentsResponse._extras(json, 'additionalProperties'),
+            UserConsentsResponse._extras(json, 'additional_properties'),
           ),
   );
 }

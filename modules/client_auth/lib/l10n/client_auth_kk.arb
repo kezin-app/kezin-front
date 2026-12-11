@@ -160,5 +160,6 @@
   "pendingActionFailed": "Әрекетті орындау мүмкін болмады. Қайталап көріңіз.",
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
-  }
+  },
+  "authDocuments": "Құжаттар мен ережелер"
 }

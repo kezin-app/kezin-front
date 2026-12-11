@@ -24,6 +24,7 @@ class SettingsContent extends StatelessWidget {
     this.onBlockedUsers,
     this.onCommercial,
     this.onDevices,
+    this.onDocuments,
     this.onSignOut,
     super.key,
   });
@@ -56,6 +57,9 @@ class SettingsContent extends StatelessWidget {
   /// "Devices" (BRQ-01 A19); shown when the app can open it.
   final VoidCallback? onDevices;
 
+  /// "Documents and rules" (BRQ-14 S2.4); shown when the app can open it.
+  final VoidCallback? onDocuments;
+
   /// "Log out" (BRQ-01 FR-010); the screen asks first.
   final VoidCallback? onSignOut;
 
@@ -76,6 +80,7 @@ class SettingsContent extends StatelessWidget {
             onDevices: onDevices,
             onBlockedUsers: onBlockedUsers,
             onDownloadData: onDownloadData,
+            onDocuments: onDocuments,
             onReportProblem: onReportProblem,
           ),
           _LeaveGroup(onSignOut: onSignOut, onDeleteAccount: onDeleteAccount),
@@ -286,6 +291,7 @@ class _AccountGroup extends StatelessWidget {
     this.onCommercial,
     this.onDevices,
     this.onBlockedUsers,
+    this.onDocuments,
     this.onReportProblem,
   });
 
@@ -293,6 +299,7 @@ class _AccountGroup extends StatelessWidget {
   final VoidCallback? onCommercial;
   final VoidCallback? onDevices;
   final VoidCallback? onBlockedUsers;
+  final VoidCallback? onDocuments;
   final VoidCallback? onReportProblem;
 
   @override
@@ -315,6 +322,8 @@ class _AccountGroup extends StatelessWidget {
           title: l10n.settingsDownloadData,
           onTap: onDownloadData,
         ),
+        if (onDocuments case final onDocuments?)
+          KezinSettingsRow(title: l10n.settingsDocuments, onTap: onDocuments),
         if (onReportProblem case final onReport?)
           KezinSettingsRow(title: l10n.settingsReportProblem, onTap: onReport),
       ],

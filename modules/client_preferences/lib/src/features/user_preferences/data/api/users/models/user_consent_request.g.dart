@@ -27,10 +27,10 @@ UserConsentRequest _$UserConsentRequestFromJson(Map<String, dynamic> json) {
         .map((e) => UserDocumentVersion.fromJson(e as Map<String, dynamic>))
         .toList(),
     additionalProperties:
-        UserConsentRequest._extras(json, 'additionalProperties') == null
+        UserConsentRequest._extras(json, 'additional_properties') == null
         ? const {}
         : UserConsentRequest._readExtras(
-            UserConsentRequest._extras(json, 'additionalProperties'),
+            UserConsentRequest._extras(json, 'additional_properties'),
           ),
   );
 }

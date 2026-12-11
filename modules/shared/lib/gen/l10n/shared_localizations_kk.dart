@@ -186,4 +186,7 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get registrationWallSignIn => 'Аккаунтыңыз бар ма? Кіру';
+
+  @override
+  String get registrationWallDocuments => 'Құжаттар мен ережелер';
 }

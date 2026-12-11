@@ -52,6 +52,12 @@ final _matrix = <ShownWhen<_Platform>>[
     finder: () => find.byType(KezinButton),
   ),
   ShownWhen(
+    'the link to the legal documents',
+    brq: 'BRQ-14 S2.4, AC5',
+    when: {_Platform.ios, _Platform.android, _Platform.noProviders},
+    finder: () => find.byType(KezinLink),
+  ),
+  ShownWhen(
     'Continue with Apple',
     brq: 'BRQ-01 S4, 5 (Apple on iOS only)',
     when: {_Platform.ios},

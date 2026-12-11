@@ -520,4 +520,7 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get pendingActionFailed => 'Could not complete the action. Try again.';
+
+  @override
+  String get authDocuments => 'Documents and rules';
 }

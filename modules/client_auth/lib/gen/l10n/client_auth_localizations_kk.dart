@@ -519,4 +519,7 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   @override
   String get pendingActionFailed =>
       'Әрекетті орындау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get authDocuments => 'Құжаттар мен ережелер';
 }

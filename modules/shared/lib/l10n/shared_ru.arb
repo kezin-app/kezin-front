@@ -57,5 +57,6 @@
   "registrationWallSignIn": "Уже есть аккаунт? Войти",
   "@registrationWallSignIn": {
     "description": "Text button of the guest wall: opens sign-in for an existing account."
-  }
+  },
+  "registrationWallDocuments": "Документы и правила"
 }

@@ -33,10 +33,10 @@ UserConsentState _$UserConsentStateFromJson(Map<String, dynamic> json) {
     changedAt: UserConsentState._read_changedAt(json['changed_at']),
     method: UserConsentState._read_method(json['method']),
     additionalProperties:
-        UserConsentState._extras(json, 'additionalProperties') == null
+        UserConsentState._extras(json, 'additional_properties') == null
         ? const {}
         : UserConsentState._readExtras(
-            UserConsentState._extras(json, 'additionalProperties'),
+            UserConsentState._extras(json, 'additional_properties'),
           ),
   );
 }

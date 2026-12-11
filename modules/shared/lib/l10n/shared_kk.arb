@@ -57,5 +57,6 @@
   "registrationWallSignIn": "Аккаунтыңыз бар ма? Кіру",
   "@registrationWallSignIn": {
     "description": "Text button of the guest wall: opens sign-in for an existing account."
-  }
+  },
+  "registrationWallDocuments": "Құжаттар мен ережелер"
 }
