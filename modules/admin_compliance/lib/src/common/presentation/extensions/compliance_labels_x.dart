@@ -14,6 +14,20 @@ extension StaffRoleLabelX on AdminStaffRole {
 }
 
 extension LogActorLabelX on LogActor {
+  /// The name alone: "System", the display name, or the role of a deleted
+  /// account.
+  String name(AdminComplianceLocalizations l10n) {
+    final name = displayName;
+    return kind == LogActorKind.system || name == null ? label(l10n) : name;
+  }
+
+  /// The role as a second line under [name], or null when [name] already
+  /// says all there is.
+  String? roleUnderName(AdminComplianceLocalizations l10n) =>
+      kind == LogActorKind.system || displayName == null
+      ? null
+      : role?.label(l10n);
+
   /// "Name, Role", "System", or the role alone for a deleted account.
   String label(AdminComplianceLocalizations l10n) {
     if (kind == LogActorKind.system) return l10n.complianceActorSystem;

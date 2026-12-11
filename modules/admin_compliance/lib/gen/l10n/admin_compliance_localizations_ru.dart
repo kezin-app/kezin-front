@@ -174,9 +174,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   String get actionLogColumnActor => 'Исполнитель';
 
   @override
-  String get actionLogColumnSession => 'Сессия';
-
-  @override
   String get actionLogColumnAction => 'Действие';
 
   @override
@@ -1150,9 +1147,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   @override
   String get incidentFieldErrorDiscovered =>
       'Время обнаружения не может быть в будущем.';
-
-  @override
-  String get incidentFactStatus => 'Статус';
 
   @override
   String get incidentFactClassification => 'Оценка';

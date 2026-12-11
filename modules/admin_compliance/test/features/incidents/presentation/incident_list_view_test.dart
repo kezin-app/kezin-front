@@ -114,7 +114,7 @@ void main() {
         .where((label) => label.tone == KezinStatusTone.error)
         .toList();
     expect(labels.length, 1);
-    expect(labels.single.label, startsWith('Overdue: '));
+    expect(labels.single.label, 'Overdue');
   });
 
   testWidgets('opens an incident from its row', (tester) async {

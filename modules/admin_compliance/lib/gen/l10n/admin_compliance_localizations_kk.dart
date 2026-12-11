@@ -174,9 +174,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get actionLogColumnActor => 'Орындаушы';
 
   @override
-  String get actionLogColumnSession => 'Сессия';
-
-  @override
   String get actionLogColumnAction => 'Әрекет';
 
   @override
@@ -1149,9 +1146,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   @override
   String get incidentFieldErrorDiscovered =>
       'Анықталған уақыт болашақта болмауы керек.';
-
-  @override
-  String get incidentFactStatus => 'Мәртебесі';
 
   @override
   String get incidentFactClassification => 'Баға';

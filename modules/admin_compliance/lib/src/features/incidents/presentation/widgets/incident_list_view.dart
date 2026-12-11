@@ -179,13 +179,13 @@ class _IncidentsTable extends StatelessWidget {
               columns: [
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnNumber,
-                  width: 136,
+                  width: 128,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.number),
                 ),
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnTitle,
-                  width: 232,
+                  width: 224,
                   flex: 1,
                   cellBuilder: (context, row) => KezinTableCell.text(row.title),
                 ),
@@ -212,28 +212,25 @@ class _IncidentsTable extends StatelessWidget {
                 ),
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnDeadline,
-                  width: 288,
+                  width: 272,
                   onSort: () => bloc.add(
                     const IncidentListSortChangedEvent(
                       IncidentSortKey.authorityDueAt,
                     ),
                   ),
-                  cellBuilder: (context, row) => row.isAuthorityOverdue
-                      ? KezinTableCell.status(
-                          KezinStatusLabel(
-                            label:
-                                '${l10n.incidentsOverdue}: '
-                                '${format.dateTime(row.authorityDueAt)}',
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    format.dateTime(row.authorityDueAt),
+                    status: row.isAuthorityOverdue
+                        ? KezinStatusLabel(
+                            label: l10n.incidentsOverdue,
                             tone: KezinStatusTone.error,
-                          ),
-                        )
-                      : KezinTableCell.text(
-                          format.dateTime(row.authorityDueAt),
-                        ),
+                          )
+                        : null,
+                  ),
                 ),
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnActions,
-                  width: 144,
+                  width: 104,
                   cellBuilder: (context, row) => KezinTableCell.actions([
                     KezinButton(
                       label: l10n.incidentsOpen,

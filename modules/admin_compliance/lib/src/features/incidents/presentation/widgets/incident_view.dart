@@ -70,6 +70,12 @@ class IncidentView extends StatelessWidget {
                 onBack: () => context.router.maybePop(),
                 backLabel: l10n.incidentsTitle,
                 title: '${incident.summary.number}: ${incident.summary.title}',
+                labels: [
+                  KezinStatusLabel(
+                    label: incident.summary.status.label(l10n),
+                    tone: incident.summary.status.tone,
+                  ),
+                ],
               ),
               IncidentDeadlineBanner(incident: incident),
               IncidentFacts(incident: incident),
@@ -135,10 +141,6 @@ class IncidentFacts extends StatelessWidget {
       children: [
         KezinCaseFacts(
           facts: [
-            KezinCaseFact(
-              label: l10n.incidentFactStatus,
-              value: summary.status.label(l10n),
-            ),
             KezinCaseFact(
               label: l10n.incidentFactClassification,
               value: summary.classification.label(l10n),

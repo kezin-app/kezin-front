@@ -198,30 +198,40 @@ class _IncidentRegisterDialogContentState
                 maxLength: IncidentRules.descriptionMax,
                 availability: availability,
               ),
-              KezinDateField(
-                label: l10n.incidentFieldDiscoveredDate,
-                value: _date,
-                firstDate: DateTime(_now.year - 2),
-                lastDate: DateUtils.dateOnly(_now),
-                confirmLabel: l10n.incidentRegisterConfirm,
-                required: true,
-                errorText: _errors.contains(_Field.discovered)
-                    ? l10n.incidentFieldErrorDiscovered
-                    : null,
-                onChanged: (value) {
-                  if (value != null) setState(() => _date = value);
-                },
-                availability: availability,
-              ),
-              KezinTimeField(
-                label: l10n.incidentFieldDiscoveredTime,
-                value: _time,
-                confirmLabel: l10n.incidentRegisterConfirm,
-                required: true,
-                onChanged: (value) {
-                  if (value != null) setState(() => _time = value);
-                },
-                availability: availability,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing16,
+                children: [
+                  Expanded(
+                    child: KezinDateField(
+                      label: l10n.incidentFieldDiscoveredDate,
+                      value: _date,
+                      firstDate: DateTime(_now.year - 2),
+                      lastDate: DateUtils.dateOnly(_now),
+                      confirmLabel: l10n.incidentRegisterConfirm,
+                      required: true,
+                      errorText: _errors.contains(_Field.discovered)
+                          ? l10n.incidentFieldErrorDiscovered
+                          : null,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _date = value);
+                      },
+                      availability: availability,
+                    ),
+                  ),
+                  Expanded(
+                    child: KezinTimeField(
+                      label: l10n.incidentFieldDiscoveredTime,
+                      value: _time,
+                      confirmLabel: l10n.incidentRegisterConfirm,
+                      required: true,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _time = value);
+                      },
+                      availability: availability,
+                    ),
+                  ),
+                ],
               ),
               KezinTextField(
                 label: l10n.incidentFieldResponsible,

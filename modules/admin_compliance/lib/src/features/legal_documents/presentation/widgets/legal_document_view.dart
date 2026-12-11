@@ -108,6 +108,12 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                 version.type.label(l10n),
                 version.version,
               ),
+              labels: [
+                KezinStatusLabel(
+                  label: version.status.label(l10n),
+                  tone: version.status.tone,
+                ),
+              ],
               actions: [
                 if (editable) ...[
                   if (document.canPublishNow)

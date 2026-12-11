@@ -62,13 +62,15 @@ void main() {
     expect(find.text('Full profile view'), findsOneWidget);
     expect(find.text('Data export'), findsWidgets);
     expect(find.text('CSV export'), findsWidgets);
-    expect(find.text('Aigerim Admin, Admin'), findsWidgets);
+    // The name over the role, the object's type over its id.
+    expect(find.text('Aigerim Admin'), findsWidgets);
+    expect(find.text('Admin'), findsWidgets);
     expect(
       find.text('Handling a data-subject request'),
       findsNWidgets(2),
     );
     expect(
-      find.textContaining('user b0000000-0000-4000-8000-000000000001'),
+      find.text('b0000000-0000-4000-8000-000000000001'),
       findsWidgets,
     );
     // An entry with no reason says so.

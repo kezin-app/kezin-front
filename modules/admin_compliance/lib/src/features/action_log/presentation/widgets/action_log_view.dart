@@ -22,19 +22,26 @@ import 'package:shared/ui_desktop.dart';
 /// the entry's details and chain hash. There is no edit or delete control;
 /// the screen says so. The emergency admin's actions are marked and can be
 /// listed alone.
-class ActionLogView extends StatefulWidget {
+class ActionLogView extends StatelessWidget {
   const ActionLogView({super.key});
 
-  @override
-  State<ActionLogView> createState() => _ActionLogViewState();
-}
+  Future<void> _openFilters(BuildContext context) {
+    final bloc = context.read<ActionLogBloc>();
+    return KezinDesktopFilterPanel.show(
+      context,
+      semanticLabel: context.l10n.complianceFiltersTitle,
+      builder: (context, close) => ActionLogFilterPanel(
+        filter: bloc.state.filter,
+        onClose: close,
+        onApply: (filter) {
+          bloc.add(ActionLogFilterChangedEvent(filter));
+          close();
+        },
+      ),
+    );
+  }
 
-class _ActionLogViewState extends State<ActionLogView> {
-  static const _panelWidth = 360.0;
-
-  bool _filtersOpen = false;
-
-  Future<void> _open(ActionLogEntry entry) async {
+  Future<void> _open(BuildContext context, ActionLogEntry entry) async {
     final bloc = sl<ActionLogEntryBloc>();
     try {
       await ActionLogEntryDialog.show(context, bloc: bloc, entry: entry);
@@ -53,20 +60,8 @@ class _ActionLogViewState extends State<ActionLogView> {
           }
           return _ActionLogTable(
             state: state,
-            onOpen: (entry) => unawaited(_open(entry)),
-            onToggleFilters: () => setState(() => _filtersOpen = !_filtersOpen),
-            filterPanel: _filtersOpen
-                ? SizedBox(
-                    width: _panelWidth,
-                    child: ActionLogFilterPanel(
-                      filter: state.filter,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (filter) => context.read<ActionLogBloc>().add(
-                        ActionLogFilterChangedEvent(filter),
-                      ),
-                    ),
-                  )
-                : null,
+            onOpen: (entry) => unawaited(_open(context, entry)),
+            onOpenFilters: () => unawaited(_openFilters(context)),
           );
         },
       );
@@ -76,16 +71,12 @@ class _ActionLogTable extends StatelessWidget {
   const _ActionLogTable({
     required this.state,
     required this.onOpen,
-    required this.onToggleFilters,
-    required this.filterPanel,
+    required this.onOpenFilters,
   });
 
   final ActionLogState state;
   final ValueChanged<ActionLogEntry> onOpen;
-  final VoidCallback onToggleFilters;
-
-  /// The open filter panel beside the table, or null.
-  final Widget? filterPanel;
+  final VoidCallback onOpenFilters;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +110,7 @@ class _ActionLogTable extends StatelessWidget {
                   : l10n.complianceFiltersTitle,
               type: KezinButtonType.outlined,
               expand: false,
-              onPressed: onToggleFilters,
+              onPressed: onOpenFilters,
             ),
           ],
         ),
@@ -128,123 +119,100 @@ class _ActionLogTable extends StatelessWidget {
           message: l10n.actionLogImmutableMessage,
         ),
         Expanded(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              Expanded(
-                child: Semantics(
-                  container: true,
-                  explicitChildNodes: true,
-                  label: l10n.actionLogTableLabel,
-                  child: KezinTable<ActionLogEntry>(
-                    rows: state.items,
-                    loading: loading && !state.refreshing,
-                    onRowTap: onOpen,
-                    empty: KezinTableMessage(
-                      title: state.filter.isActive
-                          ? l10n.actionLogEmptyFilteredTitle
-                          : l10n.actionLogEmptyTitle,
-                      description: state.filter.isActive
-                          ? l10n.actionLogEmptyFilteredDescription
-                          : l10n.actionLogEmptyDescription,
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            label: l10n.actionLogTableLabel,
+            child: KezinTable<ActionLogEntry>(
+              rows: state.items,
+              loading: loading && !state.refreshing,
+              onRowTap: onOpen,
+              empty: KezinTableMessage(
+                title: state.filter.isActive
+                    ? l10n.actionLogEmptyFilteredTitle
+                    : l10n.actionLogEmptyTitle,
+                description: state.filter.isActive
+                    ? l10n.actionLogEmptyFilteredDescription
+                    : l10n.actionLogEmptyDescription,
+              ),
+              error: failure == null
+                  ? null
+                  : KezinTableMessage(
+                      title: offline
+                          ? l10n.complianceOfflineTitle
+                          : l10n.complianceErrorTitle,
+                      description: offline
+                          ? l10n.complianceOfflineDescription
+                          : failure.complianceMessage(l10n),
+                      actionLabel: l10n.complianceRetry,
+                      onAction: () => bloc.add(const ActionLogRefreshedEvent()),
                     ),
-                    error: failure == null
-                        ? null
-                        : KezinTableMessage(
-                            title: offline
-                                ? l10n.complianceOfflineTitle
-                                : l10n.complianceErrorTitle,
-                            description: offline
-                                ? l10n.complianceOfflineDescription
-                                : failure.complianceMessage(l10n),
-                            actionLabel: l10n.complianceRetry,
-                            onAction: () =>
-                                bloc.add(const ActionLogRefreshedEvent()),
-                          ),
-                    columns: [
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnTime,
-                        width: 176,
-                        cellBuilder: (context, row) => KezinTableCell.text(
-                          format.dateTime(row.occurredAt),
-                        ),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnActor,
-                        width: 256,
-                        flex: 1,
-                        cellBuilder: (context, row) =>
-                            KezinTableCell.text(row.actor.label(l10n)),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnSession,
-                        width: 160,
-                        cellBuilder: (context, row) => row.actor.isEmergency
-                            ? KezinTableCell.status(
-                                KezinStatusLabel(
-                                  label: l10n.actionLogSessionEmergency,
-                                  tone: KezinStatusTone.warning,
-                                ),
-                              )
-                            : const KezinTableCell.text(''),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnAction,
-                        width: 296,
-                        flex: 1,
-                        cellBuilder: (context, row) =>
-                            KezinTableCell.text(row.action),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnModule,
-                        width: 144,
-                        cellBuilder: (context, row) =>
-                            KezinTableCell.text(row.module),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnObject,
-                        width: 144,
-                        cellBuilder: (context, row) =>
-                            KezinTableCell.text(row.objectType),
-                      ),
-                      KezinTableColumn<ActionLogEntry>(
-                        label: l10n.actionLogColumnActions,
-                        width: 176,
-                        cellBuilder: (context, row) => KezinTableCell.actions([
-                          KezinButton(
-                            label: l10n.actionLogOpen,
-                            type: KezinButtonType.text,
-                            size: KezinButtonSize.small,
-                            expand: false,
-                            semanticLabel: l10n.actionLogOpenSemantics(
-                              row.action,
-                            ),
-                            onPressed: () => onOpen(row),
-                          ),
-                        ]),
-                      ),
-                    ],
-                    pagination: state.totalPages <= 1
-                        ? null
-                        : KezinDesktopPagination(
-                            currentIndex: (state.page - 1).clamp(
-                              0,
-                              state.totalPages - 1,
-                            ),
-                            pageCount: state.totalPages,
-                            rangeLabel: l10n.compliancePagination(
-                              state.page,
-                              state.totalPages,
-                            ),
-                            onChanged: (index) =>
-                                bloc.add(ActionLogPageChangedEvent(index + 1)),
-                          ),
+              columns: [
+                KezinTableColumn<ActionLogEntry>(
+                  label: l10n.actionLogColumnTime,
+                  width: 184,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(format.dateTime(row.occurredAt)),
+                ),
+                KezinTableColumn<ActionLogEntry>(
+                  label: l10n.actionLogColumnActor,
+                  width: 232,
+                  flex: 1,
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    row.actor.name(l10n),
+                    secondary: row.actor.roleUnderName(l10n),
+                    status: row.actor.isEmergency
+                        ? KezinStatusLabel(
+                            label: l10n.actionLogSessionEmergency,
+                            tone: KezinStatusTone.warning,
+                          )
+                        : null,
                   ),
                 ),
-              ),
-              ?filterPanel,
-            ],
+                KezinTableColumn<ActionLogEntry>(
+                  label: l10n.actionLogColumnAction,
+                  width: 280,
+                  flex: 1,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(row.action, secondary: row.module),
+                ),
+                KezinTableColumn<ActionLogEntry>(
+                  label: l10n.actionLogColumnObject,
+                  width: 168,
+                  cellBuilder: (context, row) =>
+                      KezinTableCell.text(row.objectType),
+                ),
+                KezinTableColumn<ActionLogEntry>(
+                  label: l10n.actionLogColumnActions,
+                  width: 136,
+                  cellBuilder: (context, row) => KezinTableCell.actions([
+                    KezinButton(
+                      label: l10n.actionLogOpen,
+                      type: KezinButtonType.text,
+                      size: KezinButtonSize.small,
+                      expand: false,
+                      semanticLabel: l10n.actionLogOpenSemantics(row.action),
+                      onPressed: () => onOpen(row),
+                    ),
+                  ]),
+                ),
+              ],
+              pagination: state.totalPages <= 1
+                  ? null
+                  : KezinDesktopPagination(
+                      currentIndex: (state.page - 1).clamp(
+                        0,
+                        state.totalPages - 1,
+                      ),
+                      pageCount: state.totalPages,
+                      rangeLabel: l10n.compliancePagination(
+                        state.page,
+                        state.totalPages,
+                      ),
+                      onChanged: (index) =>
+                          bloc.add(ActionLogPageChangedEvent(index + 1)),
+                    ),
+            ),
           ),
         ),
       ],

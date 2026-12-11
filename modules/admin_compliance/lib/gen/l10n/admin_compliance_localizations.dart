@@ -392,12 +392,6 @@ abstract class AdminComplianceLocalizations {
   /// **'Actor'**
   String get actionLogColumnActor;
 
-  /// No description provided for @actionLogColumnSession.
-  ///
-  /// In en, this message translates to:
-  /// **'Session'**
-  String get actionLogColumnSession;
-
   /// No description provided for @actionLogColumnAction.
   ///
   /// In en, this message translates to:
@@ -2143,12 +2137,6 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'The discovery time cannot be in the future.'**
   String get incidentFieldErrorDiscovered;
-
-  /// No description provided for @incidentFactStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get incidentFactStatus;
 
   /// No description provided for @incidentFactClassification.
   ///
