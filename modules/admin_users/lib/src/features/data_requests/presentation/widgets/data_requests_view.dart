@@ -147,9 +147,9 @@ class DataRequestsView extends StatelessWidget {
                   KezinTableColumn(
                     label: l10n.dsrColumnReceived,
                     width: 180,
-                    cellBuilder: (context, request) => KezinTableCell.date(
-                      '${format.dateTime(request.receivedAt)}\n'
-                      '${request.channel.label(l10n)}',
+                    cellBuilder: (context, request) => KezinTableCell.text(
+                      format.dateTime(request.receivedAt),
+                      secondary: request.channel.label(l10n),
                     ),
                   ),
                   KezinTableColumn(

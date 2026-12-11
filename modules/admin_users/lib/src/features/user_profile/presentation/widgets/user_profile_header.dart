@@ -1,4 +1,5 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
 import 'package:design_system/design_system.dart';
@@ -37,6 +38,7 @@ class UserProfileHeader extends StatelessWidget {
     final l10n = context.l10n;
     return KezinAdminPageHeader(
       title: profile.displayName ?? l10n.usersErasedName,
+      labels: [UserStatusChip(status: profile.status)],
       description: profile.level.label(l10n),
       onBack: onBack,
       actions: [

@@ -202,35 +202,23 @@ class StaffAccountsView extends StatelessWidget {
                     label: l10n.staffColumnName,
                     width: 240,
                     flex: 2,
-                    cellBuilder: (context, account) => KezinTableCell.user(
+                    cellBuilder: (context, account) => KezinTableCell.text(
                       account.displayName,
                       secondary: account.email,
+                      status: account.isEmergency
+                          ? KezinStatusLabel(
+                              label: l10n.staffEmergencyMarker,
+                              tone: KezinStatusTone.warning,
+                            )
+                          : null,
                     ),
                   ),
                   KezinTableColumn(
                     label: l10n.staffColumnRole,
                     width: 190,
                     flex: 1,
-                    cellBuilder: (context, account) => KezinTableCell.custom(
-                      Wrap(
-                        spacing: KezinSpacing.spacing8,
-                        runSpacing: KezinSpacing.spacing4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            account.role.label(l10n),
-                            style: context.kezinText.bodyMedium?.copyWith(
-                              color: context.kezinColors.onSurface,
-                            ),
-                          ),
-                          if (account.isEmergency)
-                            KezinStatusLabel(
-                              label: l10n.staffEmergencyMarker,
-                              tone: KezinStatusTone.warning,
-                            ),
-                        ],
-                      ),
-                    ),
+                    cellBuilder: (context, account) =>
+                        KezinTableCell.text(account.role.label(l10n)),
                   ),
                   KezinTableColumn(
                     label: l10n.staffColumnState,

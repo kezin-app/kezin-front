@@ -116,21 +116,16 @@ class AccountDeletionsView extends StatelessWidget {
                   KezinTableColumn(
                     label: l10n.deletionColumnDue,
                     width: 240,
-                    cellBuilder: (context, job) => KezinTableCell.custom(
-                      Wrap(
-                        spacing: KezinSpacing.spacing8,
-                        runSpacing: KezinSpacing.spacing4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(AdminUsersFormatter(l10n).dateText(job.dueOn)),
-                          if (job.dueSoon &&
-                              job.status != AccountDeletionStatus.completed)
-                            KezinStatusLabel(
+                    cellBuilder: (context, job) => KezinTableCell.text(
+                      AdminUsersFormatter(l10n).dateText(job.dueOn),
+                      status:
+                          job.dueSoon &&
+                              job.status != AccountDeletionStatus.completed
+                          ? KezinStatusLabel(
                               label: l10n.deletionDueSoon,
                               tone: KezinStatusTone.error,
-                            ),
-                        ],
-                      ),
+                            )
+                          : null,
                     ),
                   ),
                   KezinTableColumn(

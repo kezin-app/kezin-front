@@ -63,7 +63,7 @@ class UsersSectionHeader extends StatelessWidget {
                   UsersSectionScreen.deletions => l10n.usersLinkDeletions,
                   UsersSectionScreen.staff => l10n.usersLinkStaff,
                 },
-                onPressed: () => context.openAdminPath(switch (item) {
+                onPressed: () => context.switchAdminScreen(switch (item) {
                   UsersSectionScreen.users => AdminUsersNavigationPaths.search,
                   UsersSectionScreen.deletions =>
                     AdminUsersNavigationPaths.deletions,

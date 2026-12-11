@@ -79,7 +79,6 @@ class UserProfileView extends StatelessWidget {
           final offline = failure is NoConnectionFailure;
           return Center(
             child: KezinStateView(
-              expandAction: false,
               type: missing || linkInvalid
                   ? KezinStateViewType.empty
                   : offline
