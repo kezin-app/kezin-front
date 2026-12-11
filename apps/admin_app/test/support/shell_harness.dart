@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
-import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
-import 'package:admin_app/src/common/config/router/admin_app_router.dart';
+import 'package:admin_app/app/localization/app_localization_config.dart';
+import 'package:admin_app/src/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';

@@ -1,0 +1,22 @@
+import 'package:admin_app/app/localization/admin_app_localization_x.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// "Page not found" inside the shell, for an address under `/home` that
+/// matches no section.
+@RoutePage()
+class AdminNotFoundScreen extends StatelessWidget {
+  const AdminNotFoundScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Center(
+      child: KezinStateView(
+        title: l10n.pageNotFoundTitle,
+        description: l10n.pageNotFoundDescription,
+      ),
+    );
+  }
+}
