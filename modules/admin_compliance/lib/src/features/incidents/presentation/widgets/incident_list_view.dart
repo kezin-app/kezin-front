@@ -212,7 +212,7 @@ class _IncidentsTable extends StatelessWidget {
                 ),
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnDeadline,
-                  width: 248,
+                  width: 288,
                   onSort: () => bloc.add(
                     const IncidentListSortChangedEvent(
                       IncidentSortKey.authorityDueAt,
@@ -233,7 +233,7 @@ class _IncidentsTable extends StatelessWidget {
                 ),
                 KezinTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnActions,
-                  width: 112,
+                  width: 144,
                   cellBuilder: (context, row) => KezinTableCell.actions([
                     KezinButton(
                       label: l10n.incidentsOpen,
