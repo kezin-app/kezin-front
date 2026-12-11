@@ -147,6 +147,21 @@ void main() {
     });
   });
 
+  test(
+    'two different flows asked for in one frame: only the first opens',
+    () async {
+      expect(await harness.navigate(ClientAuthPaths.signInWith()), isTrue);
+      expect(await harness.navigate(ClientAuthPaths.signUp), isFalse);
+      expect(harness.openRoutes, [AuthWrapperRoute.name]);
+
+      harness.endFrame();
+      await pumpEventQueue();
+
+      expect(await harness.navigate(ClientAuthPaths.signUp), isTrue);
+      expect(harness.openRoutes, [RegistrationRoute.name]);
+    },
+  );
+
   group('the risk acknowledgment path', () {
     final path = ClientAuthPaths.riskAcknowledgmentFor('participant');
 

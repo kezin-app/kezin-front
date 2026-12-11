@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:admin_app/src/common/admin_app_localization_x.dart';
-import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
-import 'package:admin_app/src/common/config/router/admin_app_router.dart';
-import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
-import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
+import 'package:admin_app/app/localization/admin_app_localization_x.dart';
+import 'package:admin_app/app/localization/app_localization_config.dart';
+import 'package:admin_app/src/desktop_gate/admin_desktop_gate.dart';
+import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,7 +22,6 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final AdminAppRouter _appRouter = AdminAppRouter();
   // No initial event: RootNavigationScreen starts the session check once
@@ -38,10 +37,10 @@ class _AppState extends State<App> {
   );
   // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
+  bool _signingOut = false;
 
   @override
   void dispose() {
-    _showTalkerDock.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_sessionBloc.close());
     _appRouter.dispose();
@@ -59,17 +58,17 @@ class _AppState extends State<App> {
     ],
     child: CoreNavigationListener(
       onAuthenticated: _checkSession,
-      onLoggedOut: _signOut,
+      onLoggedOut: () => unawaited(_signOut()),
       onRefreshUser: _checkSession,
       onNavigationError: _handleNavigationError,
       router: _appRouter,
       child: MaterialApp.router(
-        builder: (context, child) => AdminDebugOverlay(
+        builder: (context, child) => DebugOverlay(
+          navigatorKey: _appRouter.navigatorKey,
           environment: Env.flavor,
           bannerColor: context.kezinColors.primary,
-          showTalkerDock: _showTalkerDock,
           talkerEnabled: Env.logging.enabled,
-          onOpenTalker: () => _openTalker(context),
+          inspectorEnabled: false,
           child: AdminDesktopGate(child: child ?? const SizedBox.shrink()),
         ),
         debugShowCheckedModeBanner: false,
@@ -96,29 +95,28 @@ class _AppState extends State<App> {
     ),
   );
 
-  Future<void> _openTalker(BuildContext context) async {
-    _showTalkerDock.value = false;
-    try {
-      await _appRouter.navigatorKey.currentState?.push(
-        MaterialPageRoute<void>(
-          // talker_flutter still builds on the in-framework Material library.
-          // ignore: deprecated_member_use, temporary bridge until talker_flutter migrates to material_ui.
-          builder: (_) => MaterialUiCompatibilityBridge(
-            child: TalkerScreen(talker: context.di<Talker>()),
-          ),
-          settings: const RouteSettings(name: 'TalkerScreen'),
-        ),
-      );
-    } finally {
-      _showTalkerDock.value = true;
-    }
-  }
-
   void _checkSession() =>
       _sessionBloc.add(const StaffSessionEvent.checkRequested());
 
-  void _signOut() =>
-      _sessionBloc.add(const StaffSessionEvent.signOutRequested());
+  /// Everything an explicit sign-out does, whoever asked for it. A session
+  /// the server ended does not come here, so this browser keeps its alerts.
+  Future<void> _signOut() async {
+    if (_signingOut) return;
+    _signingOut = true;
+    try {
+      // This browser stops getting pushes for the member signing out. The
+      // wait is limited (StaffWebPushBloc.signOutWait).
+      await sl<StaffWebPushBloc>().unregisterBeforeSignOut();
+    } on Object catch (error, stackTrace) {
+      // The server removes the token with the session, so signing out goes on.
+      sl<Talker>().error('Push token removal failed', error, stackTrace);
+    } finally {
+      _signingOut = false;
+    }
+    if (!mounted) return;
+    _appRouter.markUrlStateForReplace();
+    _sessionBloc.add(const StaffSessionEvent.signOutRequested());
+  }
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {
     sl<Talker>().error('Navigation command failed', error, stackTrace);

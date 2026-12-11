@@ -222,7 +222,7 @@ void main() {
 
   tearDown(() async {
     coordinator.dispose();
-    await userStates.close();
+    if (!userStates.isClosed) await userStates.close();
     await GetIt.instance.reset();
   });
 
@@ -552,6 +552,45 @@ void main() {
     expect(pagesClosed, 1);
     expect(otherAccountSignIns, 1);
     expect(coordinator.sessionEnded, isFalse);
+  });
+
+  testWidgets('a re-sign-in whose user loads as a guest closes the pages', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(coordinator.completeReSignIn(), isTrue);
+    await tester.pump();
+    userState = const UserState(status: StateStatus.success());
+    userStates.add(userState);
+    await tester.pumpAndSettle();
+
+    expectRouteGone(router, AuthWrapperRoute.name);
+    expect(pagesClosed, 1);
+    expect(otherAccountSignIns, 0);
+  });
+
+  testWidgets('an app that goes away during a re-sign-in leaves its router '
+      'alone', (tester) async {
+    await pumpApp(tester);
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(coordinator.completeReSignIn(), isTrue);
+    coordinator.dispose();
+    // Not awaited: the controller belongs to the zone outside the test.
+    unawaited(userStates.close());
+    await tester.pumpAndSettle();
+
+    expectRouteShown(router, AuthWrapperRoute.name);
+    expect(pagesClosed, 0);
+    expect(tester.takeException(), isNull);
   });
 
   test('signing out forgets the intent first, then logs out', () async {

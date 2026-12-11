@@ -289,6 +289,7 @@ void main() {
       sessionEnded = true;
 
       expect(await navigate(ClientAuthPaths.signInWith()), isTrue);
+      await frame();
       expect(await navigate(ClientAuthPaths.signUp), isTrue);
       expect(openRoutes, [RegistrationRoute.name]);
     });

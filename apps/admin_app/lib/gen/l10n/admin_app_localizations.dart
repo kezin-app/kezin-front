@@ -134,24 +134,6 @@ abstract class AdminAppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
-  /// No description provided for @devTalkerOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Talker'**
-  String get devTalkerOpen;
-
-  /// No description provided for @devTalkerDockLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Move Talker control to the right'**
-  String get devTalkerDockLeft;
-
-  /// No description provided for @devTalkerDockRight.
-  ///
-  /// In en, this message translates to:
-  /// **'Move Talker control to the left'**
-  String get devTalkerDockRight;
-
   /// No description provided for @sessionLoadFailureTitle.
   ///
   /// In en, this message translates to:

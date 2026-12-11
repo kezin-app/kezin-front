@@ -49,7 +49,6 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> with WidgetsBindingObserver {
-  final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter(
@@ -289,7 +288,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     _reportOutbox.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();
-    _showTalkerDock.dispose();
     _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
@@ -345,8 +343,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                     router: _appRouter,
                     child: MaterialApp.router(
                       builder: (context, child) => DebugOverlay(
-                        showTalkerDock: _showTalkerDock,
-                        onOpenTalker: () => _openTalker(context),
+                        navigatorKey: _appRouter.navigatorKey,
                         bannerColor: context.kezinColors.primary,
                         environment: Env.flavor,
                         // Above the navigator, so nothing it shows escapes the
@@ -408,24 +405,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       ),
     ),
   );
-
-  Future<void> _openTalker(BuildContext context) async {
-    _showTalkerDock.value = false;
-    try {
-      await _appRouter.navigatorKey.currentState?.push(
-        MaterialPageRoute<void>(
-          // talker_flutter still builds on the in-framework Material library.
-          // ignore: deprecated_member_use, temporary bridge until talker_flutter migrates to material_ui.
-          builder: (_) => MaterialUiCompatibilityBridge(
-            child: TalkerScreen(talker: context.di<Talker>()),
-          ),
-          settings: const RouteSettings(name: 'TalkerScreen'),
-        ),
-      );
-    } finally {
-      _showTalkerDock.value = true;
-    }
-  }
 
   void _logout() => unawaited(_sessionEnd.signOut());
 

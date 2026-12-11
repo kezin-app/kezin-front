@@ -1,11 +1,12 @@
 import 'package:admin_api/admin_api.dart' as api;
 import 'package:admin_auth/admin_auth.dart';
+import 'package:shared/admin_navigation.dart';
 
 const admin = StaffMember(
   userId: 'staff-admin',
   email: 'admin@kezin.test',
   displayName: 'Admin',
-  role: StaffRole.admin,
+  role: AdminStaffRole.admin,
   isEmergency: false,
 );
 
@@ -31,7 +32,7 @@ const moderator = StaffMember(
   userId: 'staff-moderator',
   email: 'moderator@kezin.test',
   displayName: 'Moderator',
-  role: StaffRole.moderator,
+  role: AdminStaffRole.moderator,
   isEmergency: false,
 );
 

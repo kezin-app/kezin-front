@@ -76,7 +76,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
 
   /// The auth flows whose push the guard approved and that the stack does not
   /// show yet. Two pushes in the same turn both pass a check that only looks
-  /// at the stack; this closes that gap.
+  /// at the stack; this closes that gap, also for the two different flows.
   final Set<String> _pushing = {};
 
   static Future<void> _waitForFrame() async {
@@ -301,7 +301,7 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     final canOpen = !isSignedIn() || (sessionEnded?.call() ?? false);
     if (_isLaterStep(route) ||
         !canOpen ||
-        _pushing.contains(name) ||
+        _pushing.isNotEmpty ||
         AuthFlowRoutes.isOpenAs(router, name)) {
       resolver.next(false);
       return;

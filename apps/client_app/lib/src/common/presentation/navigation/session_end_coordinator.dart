@@ -264,22 +264,29 @@ class SessionEndCoordinator {
     try {
       fresh = await refreshedUserState(userBloc);
     } on Object {
-      userBloc.add(const UserEvent.refreshUser());
+      if (!_disposed) userBloc.add(const UserEvent.refreshUser());
     } finally {
       _reSigningIn = false;
       _closing = false;
       _busy = false;
       _ended = false;
-      AuthFlowRoutes.close(router);
-      // Another account must not land on the previous user's screens and
-      // forms: the root stack rebuilds itself on the Feed when the user id
-      // changes, and the pages above it close (D4).
-      final user = fresh?.user;
-      if (user != null && user.id != _staleUserId) {
-        closePages?.call();
-        unawaited(forgetIntent?.call());
-      }
+      // The app may have gone away while the user loaded: its router is
+      // disposed then.
+      if (!_disposed) _closeReSignIn(fresh);
     }
+  }
+
+  /// Closes the flow onto the screen that fits [fresh], the loaded state.
+  void _closeReSignIn(UserState? fresh) {
+    AuthFlowRoutes.close(router);
+    if (fresh == null) return;
+    final user = fresh.user;
+    if (user?.id == _staleUserId) return;
+    // Another account, or a guest, must not land on the previous user's
+    // screens and forms: the root stack rebuilds itself when the user
+    // changes, and the pages above it close (D4).
+    closePages?.call();
+    if (user != null) unawaited(forgetIntent?.call());
   }
 
   void _enterGuestMode() {
