@@ -61,6 +61,8 @@ class InviteUsersBloc extends Bloc<InviteUsersEvent, InviteUsersState> {
     emit(state.copyWith(query: event.query));
     // Typing waits for a pause before the search runs.
     await Future<void>.delayed(searchDelay);
+    // A newer query replaced this one during the pause.
+    if (emit.isDone) return;
     emit(state.copyWith(searching: true));
     final result = await _search(SearchCandidatesParams(eventId, event.query));
     result.fold(
