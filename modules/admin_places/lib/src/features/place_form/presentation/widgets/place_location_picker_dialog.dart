@@ -11,9 +11,8 @@ import 'package:shared/ui_desktop.dart';
 /// The dialog in which a moderator picks the map point of a place from an
 /// address or a place name (BRQ-13 S6 step 1; BRQ-14 S3): search, the matches
 /// as cards, then "Choose this place". Completes with the chosen
-/// [PlaceLocation], or null when it is cancelled. The map layer is the
-/// `KezinMapPreview`'s own "Map unavailable" until a map is wired; the point
-/// is shown as coordinates in the form.
+/// [PlaceLocation], or null when it is cancelled. The point is shown as
+/// coordinates in the form.
 abstract final class PlaceLocationPickerDialog {
   static Future<PlaceLocation?> show(BuildContext context) {
     final bloc = context.read<PlaceLocationSearchBloc>();
@@ -42,7 +41,6 @@ class _PlaceLocationPickerState extends State<_PlaceLocationPicker> {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        // Without a map beside the search a narrow panel is enough.
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: KezinSize.productPanelWidth,

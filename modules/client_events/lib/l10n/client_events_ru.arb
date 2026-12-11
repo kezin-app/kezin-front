@@ -51,8 +51,6 @@
   "eventPageMeetLabelNote": "Сбор: {address} ({note})",
   "eventPageVisitLabel": "Активность: {address}",
   "eventPageRoute": "Маршрут",
-  "eventPageMeetMarker": "Место сбора",
-  "eventPageVisitMarker": "Место встречи",
   "eventPagePlaceHoursOpen": "Открыто {intervals}",
   "eventPagePlaceHoursClosed": "В эту дату закрыто",
   "eventPagePlaceHoursAsOf": "{hours} · по данным на {date}",

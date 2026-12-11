@@ -127,10 +127,6 @@ abstract final class ProductFiltersPickers {
     'пр. Достык, 104',
   ];
 
-  static const String meetLine = 'Сбор: парковка у Медеу';
-
-  static const String visitLine = 'Активность: Көк-Жайлау';
-
   /// BRQ-04 A21: the catalog failed; the address search stays.
   static const String errorTitle = 'Не удалось загрузить места';
 
@@ -310,11 +306,6 @@ class _PickerHostState extends State<_PickerHost> {
           KezinSettingsRow(title: result, onTap: () => _select(result)),
       ],
     );
-    const map = KezinMapPreview(
-      target: KezinMapTarget.both,
-      meetLabel: ProductFiltersPickers.meetLine,
-      visitLabel: ProductFiltersPickers.visitLine,
-    );
     final error = _status == KezinLocationPickerStatus.error;
     void onTargetChanged(KezinLocationPickerTarget target) => setState(() {
       _target = target;
@@ -338,7 +329,6 @@ class _PickerHostState extends State<_PickerHost> {
             selectedLabel: ProductFiltersPickers.selectedLabel,
             selectedName: place,
             selectedAddress: ProductFiltersPickers.address,
-            map: map,
             errorTitle: ProductFiltersPickers.errorTitle,
             errorMessage: ProductFiltersPickers.errorMessage,
             retryLabel: ProductFiltersPickers.retry,
@@ -360,7 +350,6 @@ class _PickerHostState extends State<_PickerHost> {
             selectedLabel: ProductFiltersPickers.selectedLabel,
             selectedName: place,
             selectedAddress: ProductFiltersPickers.address,
-            map: map,
             errorTitle: ProductFiltersPickers.errorTitle,
             errorMessage: ProductFiltersPickers.errorMessage,
             retryLabel: ProductFiltersPickers.retry,

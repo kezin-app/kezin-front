@@ -330,6 +330,8 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
       expect(find.text('Medeu · Almaty, Kok-Zhailau'), findsOneWidget);
       expect(find.text('3 meetups'), findsOneWidget);
+      // The directions carry the route button and no map (BRQ-14 S3).
+      expect(find.text('Route'), findsOneWidget);
       expect(find.text('The place is closed at this time'), findsNothing);
 
       await tester.tap(find.text('Choose this place'));

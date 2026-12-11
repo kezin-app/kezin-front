@@ -240,12 +240,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPageRoute => 'Маршрут';
 
   @override
-  String get eventPageMeetMarker => 'Место сбора';
-
-  @override
-  String get eventPageVisitMarker => 'Место встречи';
-
-  @override
   String eventPagePlaceHoursOpen(String intervals) {
     return 'Открыто $intervals';
   }

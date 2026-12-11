@@ -10,8 +10,8 @@ import 'package:shared/src/features/places/presentation/widgets/common/kezin_loc
 ///
 /// `Surface`, padding 16, column gap 24: header ([title] `title/large`,
 /// Close), the optional target chips, the [search] slot with the [results]
-/// (Search) or the chosen place (Selected), the [map] slot (Search,
-/// Selected) or `Shared/StateView` Error with Retry (Error), and the
+/// (Search) or the chosen place (Selected),
+/// `Shared/StateView` Error with Retry (Error), and the
 /// actions stacked (gap 12): `Button/Outlined` Medium [cancelLabel] over
 /// `Button/Primary` Medium [confirmLabel]. With a height bound the middle
 /// scrolls between the fixed header and actions.
@@ -19,7 +19,7 @@ import 'package:shared/src/features/places/presentation/widgets/common/kezin_loc
 /// It is the body of a full-screen route the screen opens above the form
 /// (an overlay, decision L6); the route owns the safe area and the
 /// keyboard inset. Kezin computes no address here: the screen searches,
-/// geocodes, drops the pin and decides the status.
+/// geocodes and decides the status.
 class KezinMobileLocationPicker extends StatelessWidget {
   const KezinMobileLocationPicker({
     required this.title,
@@ -37,7 +37,6 @@ class KezinMobileLocationPicker extends StatelessWidget {
     this.selectedLabel,
     this.selectedName,
     this.selectedAddress,
-    this.map,
     this.errorTitle,
     this.errorMessage,
     this.retryLabel,
@@ -104,11 +103,6 @@ class KezinMobileLocationPicker extends StatelessWidget {
   final String? selectedName;
   final String? selectedAddress;
 
-  /// Search and Selected: the screen's `KezinMapPreview` with its markers
-  /// (the OpenStreetMap layer and the attribution are the preview's);
-  /// null shows nothing.
-  final Widget? map;
-
   /// Error: `Shared/StateView` Error texts (a live region) and the optional
   /// Retry; both texts empty hide it in release.
   final String? errorTitle;
@@ -138,7 +132,6 @@ class KezinMobileLocationPicker extends StatelessWidget {
         selectedLabel: selectedLabel,
         selectedName: selectedName,
         selectedAddress: selectedAddress,
-        map: map,
         errorTitle: errorTitle,
         errorMessage: errorMessage,
         retryLabel: retryLabel,

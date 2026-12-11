@@ -283,7 +283,7 @@
   },
   "eventPageMeetLabel": "Meeting point: {address}",
   "@eventPageMeetLabel": {
-    "description": "Meeting Point label of the map.",
+    "description": "Meeting Point label.",
     "placeholders": {
       "address": {
         "type": "String"
@@ -304,7 +304,7 @@
   },
   "eventPageVisitLabel": "Event: {address}",
   "@eventPageVisitLabel": {
-    "description": "Event Location label of the map.",
+    "description": "Event Location label.",
     "placeholders": {
       "address": {
         "type": "String"
@@ -313,15 +313,7 @@
   },
   "eventPageRoute": "Route",
   "@eventPageRoute": {
-    "description": "Button that opens the device map app."
-  },
-  "eventPageMeetMarker": "Meeting point",
-  "@eventPageMeetMarker": {
-    "description": "Screen reader name of the meeting marker."
-  },
-  "eventPageVisitMarker": "Event location",
-  "@eventPageVisitMarker": {
-    "description": "Screen reader name of the event marker."
+    "description": "Button that opens the route in 2GIS or the device map app."
   },
   "eventPagePlaceHoursOpen": "Open {intervals}",
   "@eventPagePlaceHoursOpen": {

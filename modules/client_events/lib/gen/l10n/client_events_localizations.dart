@@ -386,7 +386,7 @@ abstract class ClientEventsLocalizations {
   /// **'{name} · event author'**
   String eventPageOrganizerNameRole(String name);
 
-  /// Meeting Point label of the map.
+  /// Meeting Point label.
   ///
   /// In en, this message translates to:
   /// **'Meeting point: {address}'**
@@ -398,29 +398,17 @@ abstract class ClientEventsLocalizations {
   /// **'Meeting point: {address} ({note})'**
   String eventPageMeetLabelNote(String address, String note);
 
-  /// Event Location label of the map.
+  /// Event Location label.
   ///
   /// In en, this message translates to:
   /// **'Event: {address}'**
   String eventPageVisitLabel(String address);
 
-  /// Button that opens the device map app.
+  /// Button that opens the route in 2GIS or the device map app.
   ///
   /// In en, this message translates to:
   /// **'Route'**
   String get eventPageRoute;
-
-  /// Screen reader name of the meeting marker.
-  ///
-  /// In en, this message translates to:
-  /// **'Meeting point'**
-  String get eventPageMeetMarker;
-
-  /// Screen reader name of the event marker.
-  ///
-  /// In en, this message translates to:
-  /// **'Event location'**
-  String get eventPageVisitMarker;
 
   /// Hours of a place on the event date.
   ///

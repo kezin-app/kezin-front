@@ -323,18 +323,6 @@ abstract class SharedLocalizations {
   /// **'Loading QR code'**
   String get qrCodeLoading;
 
-  /// OpenStreetMap licence attribution, always visible on Product/Shared/MapPreview (BRQ-14 S3.4); the same text in every language.
-  ///
-  /// In en, this message translates to:
-  /// **'© OpenStreetMap contributors'**
-  String get mapAttribution;
-
-  /// Shown in the map area of Product/Shared/MapPreview when no map can be shown (BRQ-14 A5).
-  ///
-  /// In en, this message translates to:
-  /// **'Map unavailable'**
-  String get mapUnavailable;
-
   /// Mark of Product/Shared/LocationCard in Selection=Selected: the place chosen while creating an event (BRQ-04 S7).
   ///
   /// In en, this message translates to:
@@ -347,7 +335,7 @@ abstract class SharedLocalizations {
   /// **'Event cancelled'**
   String get eventCancelled;
 
-  /// Accessible hint of the Route button of Product/Shared/MapPreview: it hands off to the device's map app (BRQ-14 S3.3).
+  /// Accessible hint of the Route button of Product/Shared/PlaceRoute: it opens 2GIS or the device's map app (BRQ-14 S3.2).
   ///
   /// In en, this message translates to:
   /// **'Opens the maps app'**

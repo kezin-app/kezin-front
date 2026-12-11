@@ -641,24 +641,8 @@ abstract final class KezinSize {
   /// Padding of the plate of `Product/Shared/QRCode` around the code.
   static const double qrPlatePadding = 32;
 
-  /// Height of the map area of `Product/Shared/MapPreview`.
-  static const double mapPreviewHeight = 240;
-
-  /// Figma width of `Product/Shared/MapPreview`; used only when the parent
-  /// gives no width.
-  static const double mapPreviewWidth = 560;
-
-  /// A map marker (`KezinMapMarker`) on the map, its 2 dp ring included:
-  /// the Figma marker frame is 32 wide, the same as [iconLarge], and the
-  /// two are kept equal on purpose (one large glyph box).
-  static const double mapMarker = iconLarge;
-
-  /// Glyph inside a 32 map marker.
-  static const double mapMarkerIcon = 20;
-
-  /// A map marker beside its label under the map of
-  /// `Product/Shared/MapPreview`.
-  static const double mapMarkerSmall = 24;
+  /// Circle behind the glyph of a label of `Product/Shared/PlaceRoute`.
+  static const double placeLabelMarker = 24;
 
   /// Fallback width of the wide product panels (`Product/Shared/
   /// NotificationItem`, `ReportForm`, `MessageComposer`; Figma 560).
@@ -684,14 +668,6 @@ abstract final class KezinSize {
   /// Figma width of `Product/Desktop/LocationPicker` (a dialog panel); used
   /// only when the parent gives no width.
   static const double locationPickerDesktopWidth = 960;
-
-  /// Search column of `Product/Desktop/LocationPicker` beside the map.
-  static const double locationPickerSearchWidth = 320;
-
-  /// Narrowest content of `Product/Desktop/LocationPicker` that lays the
-  /// search column beside the map: the map gets at least the column's
-  /// width (320 + 24 + 320); below it the two stack.
-  static const double locationPickerSideBySideMin = 664;
 
   /// Largest viewfinder of `Product/Mobile/QRScanner` (Figma 344 in a 440
   /// frame with 48 padding).
