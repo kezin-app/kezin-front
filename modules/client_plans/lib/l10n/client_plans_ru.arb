@@ -50,5 +50,25 @@
   "planSavedEmptyTitle": "Пока ничего не сохранено",
   "planSavedEmptyDescription": "Нажмите на закладку на карточке встречи, чтобы сохранить её на потом.",
   "planChatEntry": "Чат",
-  "planChatEntryUnread": "Чат · {count}"
+  "planChatEntryUnread": "Чат · {count}",
+  "myEventsWallTitle": "Здесь будут ваши встречи",
+  "@myEventsWallTitle": {
+    "description": "Title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallDescription": "Зарегистрируйтесь — и встречи, на которые вы записались, появятся здесь вместе с их чатами.",
+  "@myEventsWallDescription": {
+    "description": "Description under the title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitSignUps": "Ваши записи и ваши встречи",
+  "@myEventsWallBenefitSignUps": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitChats": "Чаты встреч",
+  "@myEventsWallBenefitChats": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitReminders": "Напоминания и подтверждение участия",
+  "@myEventsWallBenefitReminders": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  }
 }

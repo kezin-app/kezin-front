@@ -4,6 +4,7 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
+import 'package:client_notifications/client_notifications.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
@@ -18,6 +19,18 @@ import 'package:shared/shared.dart';
 Future<ClientAppLocalizations> _l10n([
   Locale locale = const Locale('en'),
 ]) => ClientAppLocalizations.delegate.load(locale);
+
+Future<SharedLocalizations> _sharedL10n([
+  Locale locale = const Locale('en'),
+]) => SharedLocalizations.delegate.load(locale);
+
+Future<ClientNotificationsLocalizations> _notificationsL10n([
+  Locale locale = const Locale('en'),
+]) => ClientNotificationsLocalizations.delegate.load(locale);
+
+Future<ClientProfileLocalizations> _profileL10n([
+  Locale locale = const Locale('en'),
+]) => ClientProfileLocalizations.delegate.load(locale);
 
 Future<PendingIntent?> _pending(WidgetTester tester) async {
   final either = await tester.runAsync(() => sl<PendingIntentStore>().peek());
@@ -100,13 +113,19 @@ void main() {
             _ => l10n.mainNavigationProfile,
           },
         );
-        await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+        await tapVisible(
+          tester,
+          find.text((await _sharedL10n()).registrationWallSignIn),
+        );
         expect(await _pending(tester), PendingDestination.tab(tab.$1));
 
         await signInThroughTheApp(tester);
 
         expect(app.shows(tab.$2), isTrue);
-        expect(find.text(l10n.registrationWallRegister), findsNothing);
+        expect(
+          find.text((await _sharedL10n()).registrationWallRegister),
+          findsNothing,
+        );
         expect(await _pending(tester), isNull, reason: 'taken: resumes once');
         expect(
           find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
@@ -135,12 +154,14 @@ void main() {
       testWidgets(
         'the ${wall.$1} wall: Sign in opens the flow over the wall',
         (tester) async {
-          final l10n = await _l10n();
           final app = await pumpClientApp(tester, app: const App());
           await app.open(wall.$2);
           expect(app.shows(wall.$3), isTrue);
 
-          await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+          await tapVisible(
+            tester,
+            find.text((await _sharedL10n()).registrationWallSignIn),
+          );
 
           expect(await _pending(tester), wall.$4);
           expect(app.shows(AuthWrapperRoute.name), isTrue);
@@ -155,7 +176,10 @@ void main() {
       final l10n = await _l10n();
       final app = await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, l10n.mainNavigationProfile);
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
       await _savePending(tester, const PendingDestination.profile('u-2'));
 
       await signInThroughTheApp(tester);
@@ -171,7 +195,10 @@ void main() {
       final l10n = await _l10n();
       final app = await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, l10n.mainNavigationProfile);
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
       await _savePending(tester, const PendingDestination.request('r-1'));
 
       await signInThroughTheApp(tester);
@@ -194,7 +221,10 @@ void main() {
         );
         final app = await pumpClientApp(tester, app: const App());
         await tapMainTab(tester, l10n.mainNavigationProfile);
-        await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+        await tapVisible(
+          tester,
+          find.text((await _sharedL10n()).registrationWallSignIn),
+        );
         await _savePending(tester, action.intent);
 
         await signInThroughTheApp(tester);
@@ -217,7 +247,10 @@ void main() {
         final l10n = await _l10n();
         final app = await pumpClientApp(tester, app: const App());
         await tapMainTab(tester, l10n.mainNavigationProfile);
-        await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+        await tapVisible(
+          tester,
+          find.text((await _sharedL10n()).registrationWallSignIn),
+        );
         await _savePending(tester, action.intent);
         await signInThroughTheApp(tester);
 
@@ -245,7 +278,10 @@ void main() {
       final l10n = await _l10n();
       await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
       await tester.binding.handlePopRoute();
       await settleApp(tester);
 
@@ -263,7 +299,10 @@ void main() {
       final l10n = await _l10n();
       final app = await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
       await _savePending(
         tester,
         const PendingAction(type: PendingAction.createEventType),
@@ -306,7 +345,10 @@ void main() {
       );
       // A guest again: the protected tabs are walls.
       await tapMainTab(tester, l10n.mainNavigationProfile);
-      expect(find.text(l10n.profileWallTitle), findsOneWidget);
+      expect(
+        find.text((await _profileL10n()).profileWallTitle),
+        findsOneWidget,
+      );
     });
   });
 
@@ -328,7 +370,10 @@ void main() {
       expect(alertAction(l10n.sessionExpiredNotNow), findsOneWidget);
       // The screen stays mounted under the dialog (AC13).
       expect(app.shows('NotificationsTabRoute'), isTrue);
-      expect(find.text(l10n.notificationsWallTitle), findsNothing);
+      expect(
+        find.text((await _notificationsL10n()).notificationsWallTitle),
+        findsNothing,
+      );
     });
 
     testWidgets('"Not now" returns to the guest shell', (tester) async {
@@ -347,7 +392,10 @@ void main() {
       expect(find.text(l10n.sessionExpiredTitle), findsNothing);
       expect(app.shows('FeedTabRoute'), isTrue);
       await tapMainTab(tester, l10n.mainNavigationNotifications);
-      expect(find.text(l10n.notificationsWallTitle), findsOneWidget);
+      expect(
+        find.text((await _notificationsL10n()).notificationsWallTitle),
+        findsOneWidget,
+      );
     });
 
     testWidgets('"Sign in" with the same account closes onto the same screen '

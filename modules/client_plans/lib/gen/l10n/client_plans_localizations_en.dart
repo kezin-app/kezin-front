@@ -206,4 +206,21 @@ class ClientPlansLocalizationsEn extends ClientPlansLocalizations {
   String planChatEntryUnread(String count) {
     return 'Chat · $count';
   }
+
+  @override
+  String get myEventsWallTitle => 'Your meetups will be here';
+
+  @override
+  String get myEventsWallDescription =>
+      'Register and the meetups you join will appear here together with their chats.';
+
+  @override
+  String get myEventsWallBenefitSignUps => 'Your sign-ups and your meetups';
+
+  @override
+  String get myEventsWallBenefitChats => 'Meetup chats';
+
+  @override
+  String get myEventsWallBenefitReminders =>
+      'Reminders and attendance confirmation';
 }

@@ -882,5 +882,25 @@
   "dataExportContentsFooter": "The file will not contain other people's data.",
   "@dataExportContentsFooter": {
     "description": "Footer of the export contents list (BRQ-02 R8, AC10)."
+  },
+  "profileWallTitle": "Create your profile",
+  "@profileWallTitle": {
+    "description": "Title of the guest wall of the profile tab."
+  },
+  "profileWallDescription": "With a profile you can join meetups and host your own.",
+  "@profileWallDescription": {
+    "description": "Description under the title of the guest wall of the profile tab."
+  },
+  "profileWallBenefitProfile": "A profile with a cover and interests",
+  "@profileWallBenefitProfile": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitEvents": "Creating your own meetups",
+  "@profileWallBenefitEvents": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitSettings": "Settings, consents and data",
+  "@profileWallBenefitSettings": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
   }
 }

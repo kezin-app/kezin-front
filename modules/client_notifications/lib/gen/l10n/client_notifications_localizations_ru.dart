@@ -162,4 +162,20 @@ class ClientNotificationsLocalizationsRu
 
   @override
   String get notificationTypeOther => 'Другое';
+
+  @override
+  String get notificationsWallTitle => 'Здесь будут уведомления';
+
+  @override
+  String get notificationsWallDescription =>
+      'После регистрации сюда придут изменения ваших встреч, ответы на заявки и обращения.';
+
+  @override
+  String get notificationsWallBenefitChanges => 'Перенос и отмена ваших встреч';
+
+  @override
+  String get notificationsWallBenefitReplies => 'Ответы на заявки и обращения';
+
+  @override
+  String get notificationsWallBenefitInvitations => 'Приглашения на встречи';
 }

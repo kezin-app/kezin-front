@@ -5,6 +5,9 @@ import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
+import 'package:client_notifications/client_notifications.dart';
+import 'package:client_plans/client_plans.dart';
+import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
@@ -19,6 +22,19 @@ const _locales = [Locale('en'), Locale('ru'), Locale('kk')];
 
 Future<ClientAppLocalizations> _l10n(Locale locale) =>
     ClientAppLocalizations.delegate.load(locale);
+
+Future<SharedLocalizations> _sharedL10n([
+  Locale locale = const Locale('en'),
+]) => SharedLocalizations.delegate.load(locale);
+
+Future<ClientPlansLocalizations> _plansL10n(Locale locale) =>
+    ClientPlansLocalizations.delegate.load(locale);
+
+Future<ClientNotificationsLocalizations> _notificationsL10n(Locale locale) =>
+    ClientNotificationsLocalizations.delegate.load(locale);
+
+Future<ClientProfileLocalizations> _profileL10n(Locale locale) =>
+    ClientProfileLocalizations.delegate.load(locale);
 
 /// The operations a protected tab loads from; none runs for a guest.
 const _tabOps = <String>[
@@ -42,7 +58,7 @@ class _Tab {
   final ClientMainTab tab;
   final String route;
   final String Function(ClientAppLocalizations) label;
-  final String Function(ClientAppLocalizations) wallTitle;
+  final Future<String> Function(Locale) wallTitle;
 }
 
 final _protectedTabs = <_Tab>[
@@ -50,19 +66,19 @@ final _protectedTabs = <_Tab>[
     ClientMainTab.myEvents,
     'MyEventsTabRoute',
     (l) => l.mainNavigationMyEvents,
-    (l) => l.myEventsWallTitle,
+    (locale) async => (await _plansL10n(locale)).myEventsWallTitle,
   ),
   _Tab(
     ClientMainTab.notifications,
     'NotificationsTabRoute',
     (l) => l.mainNavigationNotifications,
-    (l) => l.notificationsWallTitle,
+    (locale) async => (await _notificationsL10n(locale)).notificationsWallTitle,
   ),
   _Tab(
     ClientMainTab.profile,
     'ProfileTabRoute',
     (l) => l.mainNavigationProfile,
-    (l) => l.profileWallTitle,
+    (locale) async => (await _profileL10n(locale)).profileWallTitle,
   ),
 ];
 
@@ -164,9 +180,15 @@ void main() {
             app.routeChain,
             containsAllInOrder(['MainNavigationRoute', tab.route]),
           );
-          expect(find.text(tab.wallTitle(l10n)), findsOneWidget);
-          expect(find.text(l10n.registrationWallRegister), findsOneWidget);
-          expect(find.text(l10n.registrationWallSignIn), findsOneWidget);
+          expect(find.text(await tab.wallTitle(locale)), findsOneWidget);
+          expect(
+            find.text((await _sharedL10n(locale)).registrationWallRegister),
+            findsOneWidget,
+          );
+          expect(
+            find.text((await _sharedL10n(locale)).registrationWallSignIn),
+            findsOneWidget,
+          );
           expect(_bar(), findsOneWidget, reason: 'the bar stays (AC21)');
           expect(_counts(), before, reason: 'R17: no data of the tab');
           expect(
@@ -181,13 +203,15 @@ void main() {
       testWidgets('the Feed is never a wall in ${locale.languageCode}', (
         tester,
       ) async {
-        final l10n = await _l10n(locale);
         await pumpClientApp(tester, app: const App(), locale: locale);
 
         for (final tab in _protectedTabs) {
-          expect(find.text(tab.wallTitle(l10n)), findsNothing);
+          expect(find.text(await tab.wallTitle(locale)), findsNothing);
         }
-        expect(find.text(l10n.registrationWallRegister), findsNothing);
+        expect(
+          find.text((await _sharedL10n(locale)).registrationWallRegister),
+          findsNothing,
+        );
       });
     }
 
@@ -198,7 +222,10 @@ void main() {
         final app = await pumpClientApp(tester, app: const App());
         await tapMainTab(tester, tab.label(l10n));
 
-        await tapVisible(tester, find.text(l10n.registrationWallRegister));
+        await tapVisible(
+          tester,
+          find.text((await _sharedL10n()).registrationWallRegister),
+        );
         expect(app.shows(AuthWrapperRoute.name), isTrue);
         expect(await _pending(tester), PendingDestination.tab(tab.tab));
 
@@ -206,9 +233,15 @@ void main() {
         await tester.binding.handlePopRoute();
         await settleApp(tester);
         expect(app.shows(tab.route), isTrue);
-        expect(find.text(tab.wallTitle(l10n)), findsOneWidget);
+        expect(
+          find.text(await tab.wallTitle(const Locale('en'))),
+          findsOneWidget,
+        );
 
-        await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+        await tapVisible(
+          tester,
+          find.text((await _sharedL10n()).registrationWallSignIn),
+        );
         expect(app.shows(AuthWrapperRoute.name), isTrue);
         expect(await _pending(tester), PendingDestination.tab(tab.tab));
       });
@@ -238,8 +271,14 @@ void main() {
           await tapMainTab(tester, tab.label(l10n));
 
           expect(app.shows(tab.route), isTrue);
-          expect(find.text(tab.wallTitle(l10n)), findsNothing);
-          expect(find.text(l10n.registrationWallRegister), findsNothing);
+          expect(
+            find.text(await tab.wallTitle(const Locale('en'))),
+            findsNothing,
+          );
+          expect(
+            find.text((await _sharedL10n()).registrationWallRegister),
+            findsNothing,
+          );
           expect(_bar(), findsOneWidget);
           final item = tester.widget<KezinNavigationItem>(
             mainTabItem(tab.label(l10n)),

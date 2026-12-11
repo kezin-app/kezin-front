@@ -185,4 +185,10 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get debugTalkerOpen => 'Open Talker';
+
+  @override
+  String get registrationWallRegister => 'Register';
+
+  @override
+  String get registrationWallSignIn => 'Already have an account? Sign in';
 }

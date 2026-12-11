@@ -278,5 +278,25 @@
   "dataExportContentEvents": "Кездесулер",
   "dataExportContentMessages": "Сіздің хабарламаларыңыз",
   "dataExportContentReports": "Сіздің шағымдарыңыз",
-  "dataExportContentsFooter": "Файлда басқа адамдардың деректері болмайды."
+  "dataExportContentsFooter": "Файлда басқа адамдардың деректері болмайды.",
+  "profileWallTitle": "Профиліңізді жасаңыз",
+  "@profileWallTitle": {
+    "description": "Title of the guest wall of the profile tab."
+  },
+  "profileWallDescription": "Профильмен кездесулерге жазылып, өз кездесулеріңізді өткізе аласыз.",
+  "@profileWallDescription": {
+    "description": "Description under the title of the guest wall of the profile tab."
+  },
+  "profileWallBenefitProfile": "Мұқабасы мен қызығушылықтары бар профиль",
+  "@profileWallBenefitProfile": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitEvents": "Өз кездесулеріңізді құру",
+  "@profileWallBenefitEvents": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitSettings": "Баптаулар, келісімдер және деректер",
+  "@profileWallBenefitSettings": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  }
 }

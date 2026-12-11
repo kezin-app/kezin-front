@@ -27,64 +27,6 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Profile';
 
   @override
-  String get registrationWallRegister => 'Register';
-
-  @override
-  String get registrationWallSignIn => 'Already have an account? Sign in';
-
-  @override
-  String get myEventsWallTitle => 'Your meetups will be here';
-
-  @override
-  String get myEventsWallDescription =>
-      'Register and the meetups you join will appear here together with their chats.';
-
-  @override
-  String get myEventsWallBenefitSignUps => 'Your sign-ups and your meetups';
-
-  @override
-  String get myEventsWallBenefitChats => 'Meetup chats';
-
-  @override
-  String get myEventsWallBenefitReminders =>
-      'Reminders and attendance confirmation';
-
-  @override
-  String get notificationsWallTitle => 'Your notifications will be here';
-
-  @override
-  String get notificationsWallDescription =>
-      'After you register, changes to your meetups and replies to your requests and appeals will arrive here.';
-
-  @override
-  String get notificationsWallBenefitChanges =>
-      'Rescheduled and cancelled meetups';
-
-  @override
-  String get notificationsWallBenefitReplies =>
-      'Replies to requests and appeals';
-
-  @override
-  String get notificationsWallBenefitInvitations => 'Meetup invitations';
-
-  @override
-  String get profileWallTitle => 'Create your profile';
-
-  @override
-  String get profileWallDescription =>
-      'With a profile you can join meetups and host your own.';
-
-  @override
-  String get profileWallBenefitProfile =>
-      'A profile with a cover and interests';
-
-  @override
-  String get profileWallBenefitEvents => 'Creating your own meetups';
-
-  @override
-  String get profileWallBenefitSettings => 'Settings, consents and data';
-
-  @override
   String get profilePreferencesNotificationsAndSounds =>
       'Notifications and sounds';
 

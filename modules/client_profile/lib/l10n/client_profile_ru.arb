@@ -278,5 +278,25 @@
   "dataExportContentEvents": "Встречи",
   "dataExportContentMessages": "Ваши сообщения",
   "dataExportContentReports": "Ваши жалобы",
-  "dataExportContentsFooter": "Данных других людей в файле не будет."
+  "dataExportContentsFooter": "Данных других людей в файле не будет.",
+  "profileWallTitle": "Создайте свой профиль",
+  "@profileWallTitle": {
+    "description": "Title of the guest wall of the profile tab."
+  },
+  "profileWallDescription": "С профилем можно записываться на встречи и проводить свои.",
+  "@profileWallDescription": {
+    "description": "Description under the title of the guest wall of the profile tab."
+  },
+  "profileWallBenefitProfile": "Профиль с обложкой и интересами",
+  "@profileWallBenefitProfile": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitEvents": "Создание своих встреч",
+  "@profileWallBenefitEvents": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  },
+  "profileWallBenefitSettings": "Настройки, согласия и данные",
+  "@profileWallBenefitSettings": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
+  }
 }

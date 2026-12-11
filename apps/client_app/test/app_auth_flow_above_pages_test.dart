@@ -28,6 +28,10 @@ Future<ClientAppLocalizations> _l10n() =>
 Future<ClientEventsLocalizations> _eventsL10n() =>
     ClientEventsLocalizations.delegate.load(_en);
 
+Future<SharedLocalizations> _sharedL10n([
+  Locale locale = const Locale('en'),
+]) => SharedLocalizations.delegate.load(locale);
+
 Future<PendingIntent?> _pending(WidgetTester tester) async {
   final either = await tester.runAsync(() => sl<PendingIntentStore>().peek());
   return either?.fold((_) => null, (intent) => intent);
@@ -170,8 +174,10 @@ final _entries = <_Entry>[
     pageRoute: ProfileWallRoute.name,
     intent: const PendingDestination.profile('u-2'),
     ask: (tester) async {
-      final l10n = await _l10n();
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
     },
     resumes: (app) {
       expect(app.rootStack.last, PublicProfileRoute.name);
@@ -184,8 +190,10 @@ final _entries = <_Entry>[
     pageRoute: RequestWallRoute.name,
     intent: const PendingDestination.request('r-1'),
     ask: (tester) async {
-      final l10n = await _l10n();
-      await tapVisible(tester, find.text(l10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
     },
     resumes: (app) {
       expect(

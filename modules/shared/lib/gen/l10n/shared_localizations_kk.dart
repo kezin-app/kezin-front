@@ -186,4 +186,10 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get debugTalkerOpen => 'Talker ашу';
+
+  @override
+  String get registrationWallRegister => 'Тіркелу';
+
+  @override
+  String get registrationWallSignIn => 'Аккаунтыңыз бар ма? Кіру';
 }

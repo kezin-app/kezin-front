@@ -3,6 +3,7 @@ import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
+import 'package:client_notifications/client_notifications.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -36,6 +37,14 @@ Future<ClientEventsLocalizations> _eventsL10n() =>
 
 Future<ClientProfileLocalizations> _profileL10n() =>
     ClientProfileLocalizations.delegate.load(_en);
+
+Future<SharedLocalizations> _sharedL10n([
+  Locale locale = const Locale('en'),
+]) => SharedLocalizations.delegate.load(locale);
+
+Future<ClientNotificationsLocalizations> _notificationsL10n([
+  Locale locale = const Locale('en'),
+]) => ClientNotificationsLocalizations.delegate.load(locale);
 
 Future<PendingIntent?> _pending(WidgetTester tester) async {
   final either = await tester.runAsync(() => sl<PendingIntentStore>().peek());
@@ -90,7 +99,11 @@ Future<void> _expectGuestFeed(WidgetTester tester, ClientAppHandle app) async {
   expect(app.shows('FeedTabRoute'), isTrue);
   expect(find.text(l10n.sessionExpiredTitle), findsNothing);
   await tapMainTab(tester, l10n.mainNavigationProfile);
-  expect(find.text(l10n.profileWallTitle), findsOneWidget, reason: 'a guest');
+  expect(
+    find.text((await _profileL10n()).profileWallTitle),
+    findsOneWidget,
+    reason: 'a guest',
+  );
 }
 
 Future<ClientAppHandle> _openEvent(WidgetTester tester) async {
@@ -365,7 +378,10 @@ void main() {
       final l10n = await _l10n();
       final app = await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, l10n.mainNavigationMyEvents);
-      await tapVisible(tester, find.text(l10n.registrationWallRegister));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallRegister),
+      );
       await signInWithoutAccountThroughTheApp(tester);
       await fillRegistrationThroughTheApp(tester);
 
@@ -392,7 +408,10 @@ void main() {
     _expectNoFlow(app);
     expect(app.shows('NotificationsTabRoute'), isTrue);
     expect(_selected(tester, l10n.mainNavigationNotifications), isTrue);
-    expect(find.text(l10n.notificationsWallTitle), findsNothing);
+    expect(
+      find.text((await _notificationsL10n()).notificationsWallTitle),
+      findsNothing,
+    );
   });
 
   testWidgets('B8: signing in after the session expired returns to the same '

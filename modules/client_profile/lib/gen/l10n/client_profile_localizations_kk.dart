@@ -735,4 +735,22 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   @override
   String get dataExportContentsFooter =>
       'Файлда басқа адамдардың деректері болмайды.';
+
+  @override
+  String get profileWallTitle => 'Профиліңізді жасаңыз';
+
+  @override
+  String get profileWallDescription =>
+      'Профильмен кездесулерге жазылып, өз кездесулеріңізді өткізе аласыз.';
+
+  @override
+  String get profileWallBenefitProfile =>
+      'Мұқабасы мен қызығушылықтары бар профиль';
+
+  @override
+  String get profileWallBenefitEvents => 'Өз кездесулеріңізді құру';
+
+  @override
+  String get profileWallBenefitSettings =>
+      'Баптаулар, келісімдер және деректер';
 }

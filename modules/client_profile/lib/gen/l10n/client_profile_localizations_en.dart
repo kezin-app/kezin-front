@@ -739,4 +739,21 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   @override
   String get dataExportContentsFooter =>
       'The file will not contain other people\'s data.';
+
+  @override
+  String get profileWallTitle => 'Create your profile';
+
+  @override
+  String get profileWallDescription =>
+      'With a profile you can join meetups and host your own.';
+
+  @override
+  String get profileWallBenefitProfile =>
+      'A profile with a cover and interests';
+
+  @override
+  String get profileWallBenefitEvents => 'Creating your own meetups';
+
+  @override
+  String get profileWallBenefitSettings => 'Settings, consents and data';
 }

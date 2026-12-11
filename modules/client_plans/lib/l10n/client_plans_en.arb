@@ -251,5 +251,25 @@
         "type": "String"
       }
     }
+  },
+  "myEventsWallTitle": "Your meetups will be here",
+  "@myEventsWallTitle": {
+    "description": "Title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallDescription": "Register and the meetups you join will appear here together with their chats.",
+  "@myEventsWallDescription": {
+    "description": "Description under the title of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitSignUps": "Your sign-ups and your meetups",
+  "@myEventsWallBenefitSignUps": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitChats": "Meetup chats",
+  "@myEventsWallBenefitChats": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
+  },
+  "myEventsWallBenefitReminders": "Reminders and attendance confirmation",
+  "@myEventsWallBenefitReminders": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the myEvents tab."
   }
 }

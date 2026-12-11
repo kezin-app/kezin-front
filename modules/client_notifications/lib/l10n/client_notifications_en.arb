@@ -158,5 +158,25 @@
   "notificationTypeOther": "Other",
   "@notificationTypeOther": {
     "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationsWallTitle": "Your notifications will be here",
+  "@notificationsWallTitle": {
+    "description": "Title of the guest wall of the notifications tab."
+  },
+  "notificationsWallDescription": "After you register, changes to your meetups and replies to your requests and appeals will arrive here.",
+  "@notificationsWallDescription": {
+    "description": "Description under the title of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitChanges": "Rescheduled and cancelled meetups",
+  "@notificationsWallBenefitChanges": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitReplies": "Replies to requests and appeals",
+  "@notificationsWallBenefitReplies": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
+  },
+  "notificationsWallBenefitInvitations": "Meetup invitations",
+  "@notificationsWallBenefitInvitations": {
+    "description": "What an account unlocks: a benefit row of the guest wall of the notifications tab."
   }
 }

@@ -11,6 +11,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/shared.dart';
 
 const _locales = [Locale('en'), Locale('ru'), Locale('kk')];
 
@@ -21,6 +22,10 @@ Future<ClientProfileLocalizations> _l10n(Locale locale) =>
 
 Future<ClientAppLocalizations> _appL10n(Locale locale) =>
     ClientAppLocalizations.delegate.load(locale);
+
+Future<SharedLocalizations> _sharedL10n([
+  Locale locale = const Locale('en'),
+]) => SharedLocalizations.delegate.load(locale);
 
 /// The full-screen state replaced the whole app: no shell, no bar, no tab.
 void _expectNoShell(ClientAppHandle app) {
@@ -233,7 +238,10 @@ void main() {
       final appL10n = await _appL10n(const Locale('en'));
       final app = await pumpClientApp(tester, app: const App());
       await tapMainTab(tester, appL10n.mainNavigationProfile);
-      await tapVisible(tester, find.text(appL10n.registrationWallSignIn));
+      await tapVisible(
+        tester,
+        find.text((await _sharedL10n()).registrationWallSignIn),
+      );
 
       await signInThroughTheApp(
         tester,
