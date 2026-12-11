@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 /// The two Medium actions of a product panel or picker: the
 /// `Button/Outlined` [secondaryLabel] and the `Button/Primary`
 /// [primaryLabel] — [stacked] one over the other over the full width (gap
-/// [gap], the outlined one first, as Figma) or side by side in equal halves
-/// (gap 12). With [divided] a 1 dp `Outline Variant` line runs on top, 16
-/// above the buttons. A null callback disables its button.
+/// [gap], the primary one first, like every sheet) or side by side in equal
+/// halves (gap 12). With [divided] a 1 dp `Outline Variant` line runs on top,
+/// 16 above the buttons. A null callback disables its button.
 class KezinPanelActions extends StatelessWidget {
   const KezinPanelActions({
     required this.secondaryLabel,
@@ -42,7 +42,7 @@ class KezinPanelActions extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             spacing: gap,
-            children: [secondary, primary],
+            children: [primary, secondary],
           )
         : Row(
             crossAxisAlignment: CrossAxisAlignment.start,

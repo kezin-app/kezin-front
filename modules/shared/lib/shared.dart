@@ -13,6 +13,7 @@ export 'src/common/navigation/paths/client_chats_paths.dart';
 export 'src/common/navigation/paths/client_events_paths.dart';
 export 'src/common/navigation/paths/client_notifications_paths.dart';
 export 'src/common/navigation/paths/client_path_builder.dart';
+export 'src/common/navigation/paths/client_preferences_paths.dart';
 export 'src/common/navigation/paths/client_profile_paths.dart';
 export 'src/common/navigation/paths/client_safety_paths.dart';
 export 'src/common/navigation/pending_intent.dart';

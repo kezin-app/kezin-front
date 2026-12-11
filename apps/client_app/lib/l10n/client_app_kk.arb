@@ -5,41 +5,6 @@
   "mainNavigationCreate": "Құру",
   "mainNavigationNotifications": "Хабарлар",
   "mainNavigationProfile": "Профиль",
-  "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
-  "@appVersionWithBuild": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "appNameValue": "Қолданба: {appName}",
-  "@appNameValue": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      }
-    }
-  },
-  "appPackageNameValue": "Пакет: {packageName}",
-  "@appPackageNameValue": {
-    "placeholders": {
-      "packageName": {
-        "type": "String"
-      }
-    }
-  },
-  "appBuildNumberValue": "Жинақ нөмірі: {buildNumber}",
-  "@appBuildNumberValue": {
-    "placeholders": {
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
   "sessionLoadFailureTitle": "Сессияны жүктеу мүмкін болмады",
   "retry": "Қайталау",
   "sessionExpiredTitle": "Сессия мерзімі аяқталды",
@@ -48,8 +13,5 @@
   "sessionExpiredNotNow": "Қазір емес",
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
-  "sessionRevokedOk": "Түсінікті",
-  "profileSettings": "Баптаулар",
-  "commercialScreenTitle": "Коммерциялық қызмет",
-  "commercialLoading": "Жүктелуде"
+  "sessionRevokedOk": "Түсінікті"
 }

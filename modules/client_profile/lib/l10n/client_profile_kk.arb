@@ -307,5 +307,42 @@
   "requestActionDownload": "Жүктеу",
   "requestActionCancelRequest": "Сұранысты болдырмау",
   "requestActionOpenReply": "Жауапты ашу",
-  "requestActionAppeal": "Шағымдану"
+  "requestActionAppeal": "Шағымдану",
+  "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
+  "@appVersionWithBuild": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "appNameValue": "Қолданба: {appName}",
+  "@appNameValue": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "appPackageNameValue": "Пакет: {packageName}",
+  "@appPackageNameValue": {
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
+  },
+  "appBuildNumberValue": "Жинақ нөмірі: {buildNumber}",
+  "@appBuildNumberValue": {
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSettings": "Баптаулар",
+  "commercialScreenTitle": "Коммерциялық қызмет"
 }

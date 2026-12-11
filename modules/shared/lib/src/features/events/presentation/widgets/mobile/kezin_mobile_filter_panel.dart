@@ -9,10 +9,10 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_head
 ///
 /// Column gap 16: the header ([title] `title/large`, optional [subtitle]
 /// `body/small`, Close), the [content] slot (`KezinEventFilterContent`) and
-/// the actions under a 1 dp `Outline Variant` line: `Button/Outlined`
-/// Medium [resetLabel] («Сбросить», clears all) over `Button/Primary`
+/// the actions under a 1 dp `Outline Variant` line: `Button/Primary`
 /// Medium [applyLabel] — the caller's live «Показать 12 встреч» (BRQ-03 S3
-/// step 2, decision F8); gap 8. A null [onReset] or [onApply] disables its
+/// step 2, decision F8) — over `Button/Outlined` Medium [resetLabel]
+/// («Сбросить», clears all); gap 8. A null [onReset] or [onApply] disables its
 /// button; Close ([onClose]) is always there.
 ///
 /// No own surface or side padding: it is the slot of

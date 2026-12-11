@@ -1,26 +1,11 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart' show DeepLink;
-import 'package:client_app/app/theme/app_theme_scope.dart';
-import 'package:client_app/src/common/config/localization/app_localization_config.dart';
-import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
-import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
-import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
-import 'package:client_app/src/common/presentation/navigation/link_router.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
-import 'package:client_attendance/client_attendance.dart';
+import 'package:client_app/app/localization/app_localization_config.dart';
+import 'package:client_app/src/links/incoming_links.dart';
+import 'package:client_app/src/router/client_app_router.dart';
+import 'package:client_app/src/session/session_scope.dart';
+import 'package:client_app/src/shell/app_overlays.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_feed/client_feed.dart';
-import 'package:client_notifications/client_notifications.dart';
 import 'package:client_preferences/client_preferences.dart';
-import 'package:client_profile/client_profile.dart';
-import 'package:client_safety/client_safety.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,284 +13,35 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-class App extends StatefulWidget {
+/// The root of the app: the router, the scopes (outermost first: session,
+/// language, update, maintenance, theme) and `MaterialApp.router`. What each
+/// scope owns is in its own class; the objects that outlive them are in the
+/// container (`registerSessionObjects`).
+class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  State<App> createState() => _AppState();
-}
-
-class _AppState extends State<App> with WidgetsBindingObserver {
-  late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
-  late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
-  late final ClientAppRouter _appRouter = ClientAppRouter(
-    routeGuard: ClientAppRouteGuard(
-      isSignedIn: () => _userBloc.state.user != null,
-      isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
-      pendingWriter: _pendingWriter,
-      accountStatus: () => _userBloc.state.user?.status,
-      sessionEnded: () => _sessionEnd.sessionEnded,
-    ),
-  );
-
-  /// Writes the pending intent of a guest before the sign-in flow opens
-  /// (Story 101.7, D3).
-  late final PendingIntentWriter _pendingWriter = sl<PendingIntentWriter>();
-
-  /// Opens [path] over the current screen.
-  void _openPath(String path) => unawaited(_appRouter.pushPath(path));
-
-  final PendingTabSelection _pendingTabSelection = PendingTabSelection();
-
-  /// Epics 104-111 register the handlers of their pending actions here
-  /// (Story 101.7, D5).
-  final PendingActionRegistry _pendingActions = PendingActionRegistry();
-
-  /// Kezin links opened by the platform (Story 103.8); held until the user
-  /// is settled.
-  late final IncomingLinks _incomingLinks = IncomingLinks(
-    router: LinkRouter.kezin(),
-    open: _openPath,
-    onError: (error, stackTrace) =>
-        sl<Talker>().error('Link not opened', error, stackTrace),
-  );
-  late final PhoneVerificationGate _phoneVerificationGate =
-      ClientPhoneVerificationGate(
-        currentUser: () => settledUser(_userBloc),
-        openPath: _openPhoneVerification,
-      );
-
-  /// The checks before the first join or publication (Story 104.1): the
-  /// phone check, then the risk acknowledgment.
-  late final BeforeFirstJoinGate _beforeFirstJoinGate =
-      ClientBeforeFirstJoinGate(
-        EnsureBeforeFirstJoinUseCase(
-          phoneGate: _phoneVerificationGate,
-          getState: sl<GetRiskAcknowledgmentUseCase>(),
-          prompt: ClientRiskAcknowledgmentPrompt(
-            openPath: (path) => _appRouter.pushPath<bool>(path),
-          ),
-        ),
-      );
-  late final UserBloc _userBloc = sl<UserBloc>()
-    ..add(const UserEvent.refreshUser());
-
-  late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
-    handlers: _pendingActions,
-    openPath: _openPath,
-    selectTab: _pendingTabSelection.request,
-    dropTab: _pendingTabSelection.take,
-    context: () => _appRouter.navigatorKey.currentContext,
-  );
-  late final SessionStartCoordinator _sessionStart = SessionStartCoordinator(
-    userBloc: _userBloc,
-    completeReSignIn: () => _sessionEnd.completeReSignIn(),
-    closeFlows: () => AuthFlowRoutes.close(_appRouter),
-    closePages: _appRouter.popUntilRoot,
-    flowLeft: AuthFlowRoutes.untilLeft,
-    tabSelection: _pendingTabSelection,
-    resumeIntent: _pendingIntent.resume,
-    onError: (error, stackTrace) =>
-        sl<Talker>().error('Session start failed', error, stackTrace),
-  );
-  late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
-    userBloc: _userBloc,
-    router: _appRouter,
-    context: () => _appRouter.navigatorKey.currentContext,
-    restrictionHolder: sl<AccountRestrictionHolder>(),
-    forgetIntent: _pendingIntent.clear,
-    closePages: _appRouter.popUntilRoot,
-  );
-  late final AccountStateCoordinator _accountState = AccountStateCoordinator(
-    userBloc: _userBloc,
-    restrictionHolder: sl<AccountRestrictionHolder>(),
-    openPath: _openPath,
-    closeFlows: () => AuthFlowRoutes.close(_appRouter),
-  );
-
-  late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
-  late final MaintenanceBloc _maintenanceBloc = sl<MaintenanceBloc>();
-  late final LocaleBloc _localeBloc = sl<LocaleBloc>()
-    ..add(
-      LocaleEvent.started(
-        deviceLanguageCode:
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-      ),
-    );
-
-  /// Pushes the phone verification; once it ends as verified the refreshed
-  /// user is awaited, so the next gate call sees the verified phone.
-  Future<bool?> _openPhoneVerification(String path) async {
-    final verified = await _appRouter.pushPath<bool>(path);
-    if (verified ?? false) await settledUser(_userBloc, refresh: true);
-    return verified;
-  }
-
-  /// A requested deletion ends the session on the server, so the tokens go,
-  /// the flow closes and the deletion-pending state shows (BRQ-01 A19).
-  late final AccountDeletionHandler _accountDeletion =
-      AppAccountDeletionHandler(
-        clearTokens: () async {
-          try {
-            await sl<TokenStorage>().clearTokens();
-          } on Object catch (error, stackTrace) {
-            sl<Talker>().error('Tokens not cleared', error, stackTrace);
-          }
-        },
-        closeFlow: () => _appRouter.removeWhere(
-          (route) => route.name == DeleteAccountRoute.name,
-        ),
-        report: (dueOn) =>
-            _accountState.handle(AccountDeletionPendingReport(dueOn: dueOn)),
-      );
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    registerPendingActions(_pendingActions);
-    // The publication of an event runs the checks before a first
-    // publication through the same gate as the join (Story 105.4).
-    if (!sl.isRegistered<BeforeFirstJoinGate>()) {
-      sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
-    }
-    _sessionEnd.bind(_apiClientFactory);
-    _accountState.bind(_apiClientFactory);
-    // A link of a cold start opens once the user is known (Story 103.8).
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => unawaited(_markLinksReady()),
-    );
-    // The optional guest onboarding at the first launch (Story 103.1).
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => unawaited(
-        OnboardingLauncher(
-          isGuest: () async => await settledUser(_userBloc) == null,
-          open: () => unawaited(_appRouter.push(const OnboardingRoute())),
-        ).run(),
-      ),
-    );
-  }
-
-  Future<void> _markLinksReady() async {
-    try {
-      await settledUser(_userBloc);
-    } on Object catch (error, stackTrace) {
-      sl<Talker>().error('User not settled for links', error, stackTrace);
-    }
-    _incomingLinks.markReady();
-  }
-
-  // The app's language may have been changed in the system settings while
-  // the app was open or in the background: the choice is read again.
-  @override
-  void didChangeLocales(List<Locale>? locales) => _readLanguageAgain();
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _readLanguageAgain();
-  }
-
-  void _readLanguageAgain() {
-    if (_localeBloc.isClosed) return;
-    _localeBloc.add(
-      LocaleEvent.started(
-        deviceLanguageCode:
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _accountState.dispose();
-    _sessionEnd.dispose();
-    _pendingTabSelection.dispose();
-    unawaited(_navigationBloc.close());
-    unawaited(_userBloc.close());
-    unawaited(_localeBloc.close());
-    unawaited(_appUpdateBloc.close());
-    unawaited(_maintenanceBloc.close());
-    _appRouter.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => MultiRepositoryProvider(
-    providers: [
-      RepositoryProvider<CurrentUserReader>.value(
-        value: UserBlocCurrentUserReader(_userBloc),
-      ),
-      RepositoryProvider<PendingIntentWriter>.value(value: _pendingWriter),
-      RepositoryProvider<AccountDeletionHandler>.value(value: _accountDeletion),
-      RepositoryProvider.value(value: _pendingTabSelection),
-      RepositoryProvider.value(value: _pendingActions),
-      RepositoryProvider<PhoneVerificationGate>.value(
-        value: _phoneVerificationGate,
-      ),
-      RepositoryProvider<BeforeFirstJoinGate>.value(
-        value: _beforeFirstJoinGate,
-      ),
-    ],
-    child: MultiBlocProvider(
-      providers: [
-        BlocProvider.value(value: _navigationBloc),
-        BlocProvider.value(value: _userBloc),
-        BlocProvider.value(value: _localeBloc),
-      ],
-      child: AppUpdateScope(
-        bloc: _appUpdateBloc,
-        child: MaintenanceScope(
-          bloc: _maintenanceBloc,
-          apiClientFactory: _apiClientFactory,
-          child: AppThemeScope(
-            builder: (context, themeMode, child) =>
-                BlocBuilder<LocaleBloc, LocaleState>(
-                  builder: (context, localeState) => CoreNavigationListener(
-                    onAuthenticated: () =>
-                        unawaited(_sessionStart.onAuthenticated()),
-                    onLoggedOut: _logout,
-                    onRefreshUser: () {
-                      _userBloc.add(const UserEvent.refreshUser());
-                    },
-                    onNavigationError: _handleNavigationError,
-                    router: _appRouter,
-                    child: MaterialApp.router(
-                      builder: (context, child) => DebugOverlay(
-                        navigatorKey: _appRouter.navigatorKey,
-                        bannerColor: context.kezinColors.primary,
-                        environment: Env.flavor,
-                        // Above the navigator, so nothing it shows escapes the
-                        // blocking update state (Story 101.8, D4).
-                        // The maintenance state sits below it: a mandatory
-                        // update wins (Story 101.9).
-                        child: MandatoryUpdateOverlay(
-                          child: MaintenanceOverlay(
-                            // Sends the scans queued offline (Story 108.2).
-                            child: BlocBuilder<UserBloc, UserState>(
-                              buildWhen: (previous, next) =>
-                                  previous.user?.id != next.user?.id,
-                              builder: (context, userState) => PushHost(
-                                signedIn: userState.user != null,
-                                onOpen: _incomingLinks.open,
-                                child: PendingScanSync(
-                                  userId: userState.user?.id,
-                                  // Sends the reports queued offline (Story
-                                  // 111.1); its snackbar shows above pages.
-                                  child: PendingReportsSync(
-                                    signedIn: userState.user != null,
-                                    child: child ?? const SizedBox.shrink(),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+  Widget build(BuildContext context) {
+    final router = sl<ClientAppRouter>();
+    final incomingLinks = sl<IncomingLinks>();
+    return SessionScope(
+      child: LocaleScope(
+        child: AppUpdateScope(
+          child: MaintenanceScope(
+            apiClientFactory: sl<ApiClientFactory>(),
+            child: AppThemeScope(
+              builder: (context, themeMode, child) =>
+                  BlocBuilder<LocaleBloc, LocaleState>(
+                    builder: (context, localeState) => MaterialApp.router(
+                      builder: (context, navigator) => AppOverlays(
+                        router: router,
+                        incomingLinks: incomingLinks,
+                        child: navigator ?? const SizedBox.shrink(),
                       ),
                       debugShowCheckedModeBanner: false,
-                      routerConfig: _appRouter.config(
+                      routerConfig: router.config(
                         deepLinkTransformer: (uri) async =>
-                            _incomingLinks.observe(uri),
+                            incomingLinks.observe(uri),
                         // A link the router cannot match (every Kezin link:
                         // `IncomingLinks` opens it) starts the app normally.
                         deepLinkBuilder: (link) =>
@@ -333,16 +69,10 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                               ),
                     ),
                   ),
-                ),
+            ),
           ),
         ),
       ),
-    ),
-  );
-
-  void _logout() => unawaited(_sessionEnd.signOut());
-
-  void _handleNavigationError(Object error, StackTrace stackTrace) {
-    sl<Talker>().error('Navigation command failed', error, stackTrace);
+    );
   }
 }

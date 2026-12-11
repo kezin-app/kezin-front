@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:client_app/app/app.dart';
+import 'package:client_app/app/first_frame_icons.dart';
 import 'package:client_app/di/di.dart';
-import 'package:client_app/src/common/presentation/first_frame_icons.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';

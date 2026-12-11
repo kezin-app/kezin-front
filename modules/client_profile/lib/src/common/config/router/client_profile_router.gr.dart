@@ -135,6 +135,22 @@ class AccountRestrictedRouteArgs {
 }
 
 /// generated route for
+/// [CommercialScreen]
+class CommercialRoute extends PageRouteInfo<void> {
+  const CommercialRoute({List<PageRouteInfo>? children})
+    : super(CommercialRoute.name, initialChildren: children);
+
+  static const String name = 'CommercialRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const CommercialScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [DataExportScreen]
 class DataExportRoute extends PageRouteInfo<void> {
   const DataExportRoute({List<PageRouteInfo>? children})
@@ -507,6 +523,22 @@ class SessionsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return WrappedRoute(child: const SessionsScreen());
+    },
+  );
+}
+
+/// generated route for
+/// [UserProfileScreen]
+class UserProfileRoute extends PageRouteInfo<void> {
+  const UserProfileRoute({List<PageRouteInfo>? children})
+    : super(UserProfileRoute.name, initialChildren: children);
+
+  static const String name = 'UserProfileRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const UserProfileScreen());
     },
   );
 }

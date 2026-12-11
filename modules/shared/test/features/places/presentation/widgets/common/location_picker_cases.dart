@@ -355,11 +355,12 @@ void locationPickerCases({required bool desktop}) {
       final cancel = tester.getRect(find.widgetWithText(KezinButton, _cancel));
       final choose = tester.getRect(find.widgetWithText(KezinButton, _choose));
       final padding = desktop ? 24.0 : 16.0;
-      expect(choose.bottom, closeTo(box.bottom - padding, 1));
+      final lowest = desktop ? choose : cancel;
+      expect(lowest.bottom, closeTo(box.bottom - padding, 1));
       if (desktop) {
         expect(choose.left, closeTo(cancel.right + 12, 1));
       } else {
-        expect(choose.top, closeTo(cancel.bottom + 12, 1));
+        expect(cancel.top, closeTo(choose.bottom + 12, 1));
       }
     });
 

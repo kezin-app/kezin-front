@@ -932,5 +932,42 @@
   "requestActionAppeal": "Appeal",
   "@requestActionAppeal": {
     "description": "Button of a report reply or a moderation decision in My requests: opens the appeal form (BRQ-11)."
-  }
+  },
+  "appVersionWithBuild": "Version {version} ({buildNumber})",
+  "@appVersionWithBuild": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "appNameValue": "App: {appName}",
+  "@appNameValue": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "appPackageNameValue": "Package: {packageName}",
+  "@appPackageNameValue": {
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
+  },
+  "appBuildNumberValue": "Build number: {buildNumber}",
+  "@appBuildNumberValue": {
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSettings": "Settings",
+  "commercialScreenTitle": "Commercial activity"
 }

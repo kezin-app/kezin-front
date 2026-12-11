@@ -27,26 +27,6 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String appVersionWithBuild(String version, String buildNumber) {
-    return 'Версия $version ($buildNumber)';
-  }
-
-  @override
-  String appNameValue(String appName) {
-    return 'Приложение: $appName';
-  }
-
-  @override
-  String appPackageNameValue(String packageName) {
-    return 'Пакет: $packageName';
-  }
-
-  @override
-  String appBuildNumberValue(String buildNumber) {
-    return 'Номер сборки: $buildNumber';
-  }
-
-  @override
   String get sessionLoadFailureTitle => 'Не удалось загрузить сессию';
 
   @override
@@ -73,13 +53,4 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Понятно';
-
-  @override
-  String get profileSettings => 'Настройки';
-
-  @override
-  String get commercialScreenTitle => 'Коммерческая деятельность';
-
-  @override
-  String get commercialLoading => 'Загружаем';
 }

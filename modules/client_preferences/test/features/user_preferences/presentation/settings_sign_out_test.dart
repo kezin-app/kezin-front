@@ -70,6 +70,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // The row may stop at the very edge of the screen.
+    await tester.ensureVisible(find.text(l10n.settingsSignOut));
+    await settleClient(tester);
     await tester.tap(find.text(l10n.settingsSignOut));
     await settleClient(tester);
     expect(find.text(l10n.settingsSignOutDialogTitle), findsOneWidget);

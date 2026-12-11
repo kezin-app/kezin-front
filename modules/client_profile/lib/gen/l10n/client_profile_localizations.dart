@@ -1405,6 +1405,42 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Appeal'**
   String get requestActionAppeal;
+
+  /// No description provided for @appVersionWithBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({buildNumber})'**
+  String appVersionWithBuild(String version, String buildNumber);
+
+  /// No description provided for @appNameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'App: {appName}'**
+  String appNameValue(String appName);
+
+  /// No description provided for @appPackageNameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Package: {packageName}'**
+  String appPackageNameValue(String packageName);
+
+  /// No description provided for @appBuildNumberValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Build number: {buildNumber}'**
+  String appBuildNumberValue(String buildNumber);
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @commercialScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial activity'**
+  String get commercialScreenTitle;
 }
 
 class _ClientProfileLocalizationsDelegate

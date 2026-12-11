@@ -12,6 +12,8 @@ import 'package:client_profile/src/features/profile_editor/presentation/screens/
 import 'package:client_profile/src/features/public_profile/presentation/screens/profile_wall_screen.dart';
 import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
+import 'package:client_profile/src/profile_tab/presentation/screens/commercial_screen.dart';
+import 'package:client_profile/src/profile_tab/presentation/screens/user_profile_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
@@ -52,6 +54,10 @@ final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: SessionsRoute.page,
     path: ClientProfilePaths.devices,
+  ),
+  AutoRoute(
+    page: CommercialRoute.page,
+    path: ClientProfilePaths.commercial,
   ),
   // The registration walls a guest meets instead of a profile or a request
   // (BRQ-01 S11).

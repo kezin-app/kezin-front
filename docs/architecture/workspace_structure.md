@@ -39,7 +39,9 @@ The folders under `lib/` of `client_app` and `admin_app` are named by purpose an
 - `src/links/`: handling of incoming links (client only).
 - `src/desktop_gate/`: the page shown when the window is too narrow (admin only).
 
-Do not add a `common/` or a `features/` folder to an app: code that needs only one module plus `shared` belongs in that module. `client_app` is still moving to this layout and keeps `src/common/` until then.
+Do not add a `common/` or a `features/` folder to an app: code that needs only one module plus `shared` belongs in that module. Code stays in the app only if it must know several modules or controls the whole app; a module gets what it lacks from the app as primitives or callbacks (`signedIn`, `userId`).
+
+In `client_app` each area with startup or cleanup has a scope: a widget that creates, starts and disposes its own objects (`SessionScope` in the app, `AppUpdateScope`, `MaintenanceScope`, `LocaleScope` and `AppThemeScope` in their modules). `app.dart` only lists the router, the scopes and `MaterialApp.router`; what must sit above the navigator is in `AppOverlays`. Objects that outlive a widget are in `di/session_module.dart`.
 
 Tests mirror `lib/`. Tests that open module screens inside the admin shell are in `test/src/shell/sections/`.
 

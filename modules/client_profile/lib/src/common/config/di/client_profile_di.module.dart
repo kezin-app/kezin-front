@@ -470,11 +470,12 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i273.MyRequestsBloc>(
       () => _i273.MyRequestsBloc(gh<_i478.GetRequestsUseCase>()),
     );
-    gh.factory<_i100.UserBloc>(
+    gh.lazySingleton<_i100.UserBloc>(
       () => _i100.UserBloc(
         gh<_i225.GetCurrentUserUseCase>(),
         gh<_i527.LogOutUseCase>(),
       ),
+      dispose: _i100.disposeUserBloc,
     );
     gh.factoryParam<_i364.RequestDetailBloc, String, dynamic>(
       (

@@ -97,7 +97,7 @@ Future<ClientTestRouter> pumpClientRoutes(
   final themeBloc = sl<ThemeBloc>();
   final coreNavigation = CoreNavigationBloc();
   addTearDown(() async {
-    await userBloc.close();
+    // The container closes the `UserBloc`: it is a singleton.
     await localeBloc.close();
     await themeBloc.close();
     await coreNavigation.close();

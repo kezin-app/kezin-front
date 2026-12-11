@@ -27,26 +27,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String appVersionWithBuild(String version, String buildNumber) {
-    return 'Нұсқа $version ($buildNumber)';
-  }
-
-  @override
-  String appNameValue(String appName) {
-    return 'Қолданба: $appName';
-  }
-
-  @override
-  String appPackageNameValue(String packageName) {
-    return 'Пакет: $packageName';
-  }
-
-  @override
-  String appBuildNumberValue(String buildNumber) {
-    return 'Жинақ нөмірі: $buildNumber';
-  }
-
-  @override
   String get sessionLoadFailureTitle => 'Сессияны жүктеу мүмкін болмады';
 
   @override
@@ -73,13 +53,4 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Түсінікті';
-
-  @override
-  String get profileSettings => 'Баптаулар';
-
-  @override
-  String get commercialScreenTitle => 'Коммерциялық қызмет';
-
-  @override
-  String get commercialLoading => 'Жүктелуде';
 }

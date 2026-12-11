@@ -34,7 +34,7 @@ void main() {
   usePackageAssets();
 
   group('KezinMobileFilterPanel', () {
-    testWidgets('header, content, stacked Reset over Apply; callbacks', (
+    testWidgets('header, content, stacked Apply over Reset; callbacks', (
       tester,
     ) async {
       final log = <String>[];
@@ -45,7 +45,7 @@ void main() {
         find.widgetWithText(KezinButton, 'Сбросить'),
       );
       final apply = tester.getRect(find.widgetWithText(KezinButton, _apply));
-      expect(apply.top, reset.bottom + KezinSpacing.spacing8);
+      expect(reset.top, apply.bottom + KezinSpacing.spacing8);
       expect(reset.width, 408);
       expect(
         tester
@@ -54,7 +54,7 @@ void main() {
         KezinButtonType.outlined,
       );
       // Actions stay at the bottom of the bounded panel; content scrolls.
-      expect(apply.bottom, closeTo(16 + 720, 1));
+      expect(reset.bottom, closeTo(16 + 720, 1));
       // Outer (idle) and body scroll views.
       expect(find.byType(SingleChildScrollView), findsNWidgets(2));
       await tester.tap(find.text('Сбросить'));

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_profile/src/features/profile/domain/usecases/get_current_user_use_case.dart';
 import 'package:client_profile/src/features/profile/domain/usecases/log_out_use_case.dart';
@@ -15,7 +17,15 @@ part 'user_state.dart';
 
 const _requestTimeout = Duration(seconds: 10);
 
-@injectable
+/// Closes the singleton when the container is reset. The close is not awaited:
+/// a load that is still running ends on its own, and a container reset in the
+/// middle of a widget test must not wait for it on the fake clock.
+void disposeUserBloc(UserBloc bloc) => unawaited(bloc.close());
+
+/// The one `UserBloc` of the app: a lazy singleton, so the gates, the
+/// coordinators and the screens all read the same user. The container closes
+/// it when it is reset; no widget owns it.
+@LazySingleton(dispose: disposeUserBloc)
 class UserBloc extends Bloc<UserEvent, UserState> {
   UserBloc(this.getUserUseCase, this.logOutUseCase) : super(const UserState()) {
     on<UserEvent>(_onEvent, transformer: restartable());

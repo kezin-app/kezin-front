@@ -27,26 +27,6 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Profile';
 
   @override
-  String appVersionWithBuild(String version, String buildNumber) {
-    return 'Version $version ($buildNumber)';
-  }
-
-  @override
-  String appNameValue(String appName) {
-    return 'App: $appName';
-  }
-
-  @override
-  String appPackageNameValue(String packageName) {
-    return 'Package: $packageName';
-  }
-
-  @override
-  String appBuildNumberValue(String buildNumber) {
-    return 'Build number: $buildNumber';
-  }
-
-  @override
   String get sessionLoadFailureTitle => 'Unable to load your session';
 
   @override
@@ -73,13 +53,4 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'OK';
-
-  @override
-  String get profileSettings => 'Settings';
-
-  @override
-  String get commercialScreenTitle => 'Commercial activity';
-
-  @override
-  String get commercialLoading => 'Loading';
 }

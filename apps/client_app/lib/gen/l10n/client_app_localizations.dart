@@ -134,30 +134,6 @@ abstract class ClientAppLocalizations {
   /// **'Profile'**
   String get mainNavigationProfile;
 
-  /// No description provided for @appVersionWithBuild.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version} ({buildNumber})'**
-  String appVersionWithBuild(String version, String buildNumber);
-
-  /// No description provided for @appNameValue.
-  ///
-  /// In en, this message translates to:
-  /// **'App: {appName}'**
-  String appNameValue(String appName);
-
-  /// No description provided for @appPackageNameValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Package: {packageName}'**
-  String appPackageNameValue(String packageName);
-
-  /// No description provided for @appBuildNumberValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Build number: {buildNumber}'**
-  String appBuildNumberValue(String buildNumber);
-
   /// No description provided for @sessionLoadFailureTitle.
   ///
   /// In en, this message translates to:
@@ -211,24 +187,6 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get sessionRevokedOk;
-
-  /// No description provided for @profileSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get profileSettings;
-
-  /// No description provided for @commercialScreenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Commercial activity'**
-  String get commercialScreenTitle;
-
-  /// No description provided for @commercialLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading'**
-  String get commercialLoading;
 }
 
 class _ClientAppLocalizationsDelegate

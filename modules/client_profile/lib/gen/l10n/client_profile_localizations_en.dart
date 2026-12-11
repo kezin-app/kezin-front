@@ -784,4 +784,30 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get requestActionAppeal => 'Appeal';
+
+  @override
+  String appVersionWithBuild(String version, String buildNumber) {
+    return 'Version $version ($buildNumber)';
+  }
+
+  @override
+  String appNameValue(String appName) {
+    return 'App: $appName';
+  }
+
+  @override
+  String appPackageNameValue(String packageName) {
+    return 'Package: $packageName';
+  }
+
+  @override
+  String appBuildNumberValue(String buildNumber) {
+    return 'Build number: $buildNumber';
+  }
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get commercialScreenTitle => 'Commercial activity';
 }

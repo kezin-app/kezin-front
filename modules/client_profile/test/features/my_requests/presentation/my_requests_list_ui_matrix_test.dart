@@ -3,7 +3,9 @@
 // repository; only the remote data source is a fake.
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/helpers/request_labels.dart';
+import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
