@@ -11,11 +11,19 @@ abstract final class ClientProfilePaths {
   static const String dataExport = '/data-export';
   static const String deleteAccount = '/delete-account';
 
+  /// A root path: the notice of a pending deletion, for a guest only. It opens
+  /// above whatever the guest sees; "Back to the app" closes it.
+  static const String deletionNotice = '/deletion-notice';
+
   static String publicProfileOf(String userId) =>
       buildClientPath(publicProfile, params: {'userId': userId});
 
   static String requestDetailOf(String requestId) =>
       buildClientPath(requestDetail, params: {'requestId': requestId});
+
+  /// [dueOn] is an ISO 8601 date.
+  static String deletionNoticeDue({String? dueOn}) =>
+      buildClientPath(deletionNotice, query: {'dueOn': dueOn});
 
   /// [reason] is the `name` of `DeleteAccountReason`.
   static String deleteAccountFor({String? reason}) =>

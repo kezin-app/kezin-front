@@ -132,7 +132,7 @@ void main() {
     await enterCode(tester, '000000');
 
     expect(harness.openedPaths, [
-      ClientAuthPaths.deletionNoticeDue(
+      ClientProfilePaths.deletionNoticeDue(
         dueOn: DateTime(2026, 12, 27).toIso8601String(),
       ),
     ]);

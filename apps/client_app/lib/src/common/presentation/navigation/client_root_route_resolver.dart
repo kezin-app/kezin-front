@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -19,8 +18,9 @@ import 'package:shared/shared.dart';
 ///
 /// A suspended or banned user sees the restricted state, a user with a
 /// deletion request or a deleted one the deletion state (BRQ-01 A19, Story
-/// 101.6). A sign-in or refresh refused for a pending deletion
-/// ([deletion]) stacks the deletion state over the guest shell instead.
+/// 101.6). A guest who meets a pending deletion sees the notice, a route of
+/// the root router (`ClientProfilePaths.deletionNotice`), not part of this
+/// stack.
 ///
 /// A signed-in user keeps their screen; only a "Sign in" after the session
 /// expired ([signInRequested], Story 101.5) stacks the auth flow over it,
@@ -33,7 +33,6 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
   bool registrationRequested = false,
-  AccountDeletionNotice? deletion,
   bool flowPresentedAbove = false,
   bool lastSettledWasGuest = false,
 }) {
@@ -42,7 +41,6 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
     lastSettledWasGuest: lastSettledWasGuest,
     signInRequested: signInRequested,
     registrationRequested: registrationRequested,
-    deletion: deletion,
   );
   if (!flowPresentedAbove) return routes;
   return [
@@ -57,16 +55,8 @@ List<PageRouteInfo<dynamic>> _routesForUserState(
   UserState state, {
   required bool signInRequested,
   required bool registrationRequested,
-  required AccountDeletionNotice? deletion,
   required bool lastSettledWasGuest,
 }) {
-  if (deletion != null && state.user == null) {
-    return [
-      const MainNavigationRoute(),
-      AccountDeletionRoute(dueOn: deletion.dueOn, signedIn: false),
-    ];
-  }
-
   final user = state.user;
   if (user != null) {
     return [

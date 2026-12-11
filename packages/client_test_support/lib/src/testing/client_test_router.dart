@@ -67,7 +67,7 @@ class _RecordingGuard extends AutoRouteGuard {
     final answeredByFlag =
         route.path == ClientAuthPaths.signIn ||
         route.path == ClientAuthPaths.signUp ||
-        route.path == ClientAuthPaths.deletionNotice;
+        route.path == ClientProfilePaths.deletionNotice;
     resolver.next(!answeredByFlag && route.name != clientTestUnknownRouteName);
   }
 }

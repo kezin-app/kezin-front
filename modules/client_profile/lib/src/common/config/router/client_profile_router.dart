@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/config/constants/client_profile_navigation_paths.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_deletion_screen.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_restricted_screen.dart';
+import 'package:client_profile/src/features/account_status/presentation/screens/deletion_notice_screen.dart';
 import 'package:client_profile/src/features/data_export/presentation/screens/data_export_screen.dart';
 import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
@@ -45,6 +46,12 @@ final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: DeleteAccountRoute.page,
     path: ClientProfilePaths.deleteAccount,
+  ),
+  // The notice of a pending deletion for a guest, above whatever the guest
+  // sees (BRQ-01 A19).
+  AutoRoute(
+    page: DeletionNoticeRoute.page,
+    path: ClientProfilePaths.deletionNotice,
   ),
 ];
 

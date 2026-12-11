@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +33,6 @@ class PathNavigationHarness {
       isPhoneVerified: () => false,
       signInRequest: signInRequest,
       registrationRequest: registrationRequest,
-      accountDeletionRequest: deletionRequest,
       pendingWriter: writer,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
@@ -44,7 +42,6 @@ class PathNavigationHarness {
       router.dispose();
       signInRequest.dispose();
       registrationRequest.dispose();
-      deletionRequest.dispose();
     });
   }
 
@@ -52,7 +49,6 @@ class PathNavigationHarness {
 
   final SignInRequest signInRequest = SignInRequest();
   final RegistrationRequest registrationRequest = RegistrationRequest();
-  final AccountDeletionRequest deletionRequest = AccountDeletionRequest();
   final MockPendingIntentWriter writer = MockPendingIntentWriter();
 
   /// What the guard pushes or removes on the stack.

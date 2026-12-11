@@ -202,6 +202,55 @@ class DeleteAccountRouteArgs {
 }
 
 /// generated route for
+/// [DeletionNoticeScreen]
+class DeletionNoticeRoute extends PageRouteInfo<DeletionNoticeRouteArgs> {
+  DeletionNoticeRoute({String? dueOn, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DeletionNoticeRoute.name,
+        args: DeletionNoticeRouteArgs(dueOn: dueOn, key: key),
+        rawQueryParams: {'dueOn': dueOn},
+        initialChildren: children,
+      );
+
+  static const String name = 'DeletionNoticeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<DeletionNoticeRouteArgs>(
+        orElse: () =>
+            DeletionNoticeRouteArgs(dueOn: queryParams.optString('dueOn')),
+      );
+      return DeletionNoticeScreen(dueOn: args.dueOn, key: args.key);
+    },
+  );
+}
+
+class DeletionNoticeRouteArgs {
+  const DeletionNoticeRouteArgs({this.dueOn, this.key});
+
+  final String? dueOn;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DeletionNoticeRouteArgs{dueOn: $dueOn, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DeletionNoticeRouteArgs) return false;
+    return dueOn == other.dueOn && key == other.key;
+  }
+
+  @override
+  int get hashCode => dueOn.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [MyRequestsScreen]
 class MyRequestsRoute extends PageRouteInfo<void> {
   const MyRequestsRoute({List<PageRouteInfo>? children})

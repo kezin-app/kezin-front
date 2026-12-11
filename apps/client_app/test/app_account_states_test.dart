@@ -326,7 +326,7 @@ void main() {
 
       await app.open('/deletion-notice?dueOn=2026-12-24');
 
-      expect(app.shows('AccountDeletionRoute'), isTrue);
+      expect(app.shows('DeletionNoticeRoute'), isTrue);
       expect(
         find.text(l10n.userDeletionRequestedDueOn(DateTime(2026, 12, 24))),
         findsOneWidget,

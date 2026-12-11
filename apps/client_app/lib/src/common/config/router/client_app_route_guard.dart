@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart'
@@ -13,8 +12,11 @@ import 'package:shared/shared.dart';
 /// The one place that decides what a path does for a guest and for the
 /// states that are not routes (BRQ-01 R18, S11, AC20, AC22).
 ///
-/// - The sign-in, sign-up and deletion-notice gate paths flip the matching
-///   request of the root stack and block the navigation itself.
+/// - The sign-in and sign-up gate paths flip the matching request of the
+///   root stack and block the navigation itself.
+/// - The deletion notice (`ClientProfilePaths.deletionNotice`) is a real
+///   route for a guest only: it closes the sign-in and the registration and
+///   opens above whatever the guest sees. A signed-in user never meets it.
 /// - A guest who opens a profile or a request meets the registration wall; a
 ///   signed-in user drops that wall first, so Back leaves the page for the
 ///   screen the guest came from.
@@ -44,7 +46,6 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     required this.isPhoneVerified,
     required this.signInRequest,
     required this.registrationRequest,
-    required this.accountDeletionRequest,
     required this.pendingWriter,
     required this.profileWallName,
     required this.requestWallName,
@@ -61,7 +62,6 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   final bool Function() isPhoneVerified;
   final SignInRequest signInRequest;
   final RegistrationRequest registrationRequest;
-  final AccountDeletionRequest accountDeletionRequest;
   final PendingIntentWriter pendingWriter;
 
   /// Route names of the registration walls (`ProfileWallRoute.name`,
@@ -97,13 +97,14 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         resolver.next(false);
         registrationRequest.request();
         signInRequest.clear();
-      case ClientAuthPaths.deletionNotice:
-        resolver.next(false);
+      case ClientProfilePaths.deletionNotice:
+        if (isSignedIn()) {
+          resolver.next(false);
+          return;
+        }
         signInRequest.clear();
         registrationRequest.clear();
-        accountDeletionRequest.request(
-          dueOn: DateTime.tryParse(query.optString('dueOn') ?? ''),
-        );
+        resolver.next();
       case ClientAppPaths.profileWall || ClientAppPaths.requestWall:
         // The walls are for a guest; a signed-in user never sees one.
         resolver.next(!isSignedIn());

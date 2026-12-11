@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/client_root_route_resolver.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
@@ -12,7 +11,6 @@ List<String> _names(
   UserState state, {
   bool signInRequested = false,
   bool registrationRequested = false,
-  AccountDeletionNotice? deletion,
   bool flowPresentedAbove = false,
   bool lastSettledWasGuest = false,
 }) => [
@@ -20,7 +18,6 @@ List<String> _names(
     state,
     signInRequested: signInRequested,
     registrationRequested: registrationRequested,
-    deletion: deletion,
     flowPresentedAbove: flowPresentedAbove,
     lastSettledWasGuest: lastSettledWasGuest,
   ))
@@ -200,27 +197,6 @@ void main() {
     expect(
       route.args?.restriction,
       const AccountRestriction(status: UserStatus.suspended),
-    );
-  });
-
-  test('a refused sign-in stacks the deletion state over the guest shell', () {
-    expect(
-      _names(
-        const UserState(status: StateStatus.success()),
-        signInRequested: true,
-        deletion: const AccountDeletionNotice(),
-      ),
-      [MainNavigationRoute.name, AccountDeletionRoute.name],
-    );
-  });
-
-  test('a deletion notice does not override a signed-in user', () {
-    expect(
-      _names(
-        UserState(user: _user(), status: const StateStatus.success()),
-        deletion: const AccountDeletionNotice(),
-      ),
-      [MainNavigationRoute.name],
     );
   });
 }

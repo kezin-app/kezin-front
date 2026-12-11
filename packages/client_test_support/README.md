@@ -345,7 +345,7 @@ missing, keep the test as a named `skip:` and report it.
   error placeholders and keep map screens to what the module's
   existing tests do.
 - **Routes needing app-level providers** the pump does not give: `SignInRequest`,
-  `RegistrationRequest`, `AccountDeletionRequest` and `PendingTabSelection`
+  `RegistrationRequest` and `PendingTabSelection`
   (classes of `apps/client_app`, read only by the app shell), the app update and
   maintenance scopes. Pass what a screen needs with `wrap:`.
 - `GetIt` is global: tests of one package run sequentially, so

@@ -1,6 +1,5 @@
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
@@ -18,17 +17,14 @@ void main() {
   setUp(() {
     final signInRequest = SignInRequest();
     final registrationRequest = RegistrationRequest();
-    final deletionRequest = AccountDeletionRequest();
     addTearDown(signInRequest.dispose);
     addTearDown(registrationRequest.dispose);
-    addTearDown(deletionRequest.dispose);
     router = ClientAppRouter(
       routeGuard: ClientAppRouteGuard(
         isSignedIn: () => true,
         isPhoneVerified: () => false,
         signInRequest: signInRequest,
         registrationRequest: registrationRequest,
-        accountDeletionRequest: deletionRequest,
         pendingWriter: _MockPendingWriter(),
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,

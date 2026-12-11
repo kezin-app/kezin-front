@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_profile/client_profile.dart';
@@ -14,22 +13,27 @@ import 'package:shared/shared.dart';
 ///   operation of a restricted session) is kept in the
 ///   [AccountRestrictionHolder] and the user is refreshed, so the root
 ///   resolver switches to the restricted state. No token is cleared.
-/// - A pending deletion (the session was ended by the refresh) opens the
-///   deletion state over the guest Feed and reloads the user as a guest.
+/// - A pending deletion (the session was ended by the refresh) closes the
+///   sign-in and the registration, forgets the held restriction and reloads
+///   the user. Once the user has settled as a guest, the deletion notice
+///   opens by its path, once. It never opens while a user is signed in: the
+///   route guard refuses it then.
 class AccountStateCoordinator {
   AccountStateCoordinator({
     required this.userBloc,
     required this.restrictionHolder,
-    required this.deletionRequest,
+    required this.openPath,
     required this.signInRequest,
     required this.registrationRequest,
   });
 
   final UserBloc userBloc;
   final AccountRestrictionHolder restrictionHolder;
-  final AccountDeletionRequest deletionRequest;
   final SignInRequest signInRequest;
   final RegistrationRequest registrationRequest;
+
+  /// Opens a path above the current screen.
+  final void Function(String path) openPath;
 
   ApiClientFactory? _factory;
   Future<void> Function(AccountStateReport)? _handler;
@@ -43,6 +47,8 @@ class AccountStateCoordinator {
   }
 
   void dispose() {
+    unawaited(_noticeWait?.cancel());
+    _noticeWait = null;
     final handler = _handler;
     if (handler != null) _factory?.unregisterAccountStateHandler(handler);
   }
@@ -52,13 +58,40 @@ class AccountStateCoordinator {
       case AccountRestrictionReport():
         _onRestriction(report);
       case AccountDeletionPendingReport(:final dueOn):
-        // The session ended: a guest sees the state over the Feed.
+        // The session ended: the user reloads as a guest, who then sees the
+        // notice above the Feed.
         signInRequest.clear();
         registrationRequest.clear();
         restrictionHolder.clear();
-        deletionRequest.request(dueOn: dueOn);
+        _openNoticeOnceGuest(dueOn);
         _refresh();
     }
+  }
+
+  /// How long a pending notice waits for the user to settle. The user bloc
+  /// ends every load within 10 seconds.
+  static const _noticeTimeout = Duration(seconds: 15);
+
+  StreamSubscription<UserState>? _noticeWait;
+
+  /// Opens the notice when the next settled state has no user. A signed-in
+  /// user gets none; a newer report replaces a waiting one, so the notice
+  /// opens once.
+  void _openNoticeOnceGuest(DateTime? dueOn) {
+    unawaited(_noticeWait?.cancel());
+    _noticeWait = userBloc.stream
+        .where((state) => state.status.isSuccess)
+        .take(1)
+        .timeout(_noticeTimeout, onTimeout: (sink) => sink.close())
+        .listen((state) {
+          _noticeWait = null;
+          if (state.user != null) return;
+          openPath(
+            ClientProfilePaths.deletionNoticeDue(
+              dueOn: dueOn?.toIso8601String(),
+            ),
+          );
+        });
   }
 
   void _onRestriction(AccountRestrictionReport report) {

@@ -4,7 +4,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
+import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
+import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -46,6 +47,8 @@ class _MockRouteGuard extends Mock implements ClientAppRouteGuard {}
 class _FakeNavigationResolver extends Fake implements NavigationResolver {}
 
 class _MockUserBloc extends Mock implements UserBloc {}
+
+class _MockRestrictionHolder extends Mock implements AccountRestrictionHolder {}
 
 class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
@@ -125,7 +128,6 @@ void main() {
   late UserState userState;
   late SignInRequest signInRequest;
   late RegistrationRequest registrationRequest;
-  late AccountDeletionRequest deletionRequest;
   late ClientAppRouter appRouter;
   late MockPendingIntentWriter pendingWriter;
 
@@ -330,8 +332,6 @@ void main() {
     addTearDown(signInRequest.dispose);
     registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
-    deletionRequest = AccountDeletionRequest();
-    addTearDown(deletionRequest.dispose);
     pendingTabs = PendingTabSelection();
     addTearDown(pendingTabs.dispose);
     final ClientAppRouteGuard routeGuard;
@@ -351,7 +351,6 @@ void main() {
         isPhoneVerified: () => false,
         signInRequest: signInRequest,
         registrationRequest: registrationRequest,
-        accountDeletionRequest: deletionRequest,
         pendingWriter: pendingWriter,
         profileWallName: ProfileWallRoute.name,
         requestWallName: RequestWallRoute.name,
@@ -367,7 +366,6 @@ void main() {
           ),
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
-          RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider<PendingIntentWriter>.value(value: pendingWriter),
           RepositoryProvider.value(value: pendingTabs),
         ],
@@ -1565,7 +1563,7 @@ void main() {
 
       unawaited(
         appRouter.pushPath(
-          ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+          ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
         ),
       );
       await tester.pumpAndSettle();
@@ -1581,7 +1579,7 @@ void main() {
       await tester.tap(find.text('Back to the app'));
       await tester.pumpAndSettle();
 
-      expectRouteGone(appRouter, AccountDeletionRoute.name);
+      expectRouteGone(appRouter, DeletionNoticeRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsWidgets);
     });
@@ -1592,7 +1590,7 @@ void main() {
       await pumpApp(tester);
       unawaited(
         appRouter.pushPath(
-          ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+          ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
         ),
       );
       await tester.pumpAndSettle();
@@ -1600,9 +1598,145 @@ void main() {
 
       await emitUser(tester, _signedIn);
 
-      expectRouteGone(appRouter, AccountDeletionRoute.name);
+      expectRouteGone(appRouter, DeletionNoticeRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsWidgets);
+    });
+
+    testWidgets('the notice opens above a page pushed over the shell, and '
+        'Back returns to the page (D2)', (tester) async {
+      await pumpApp(tester);
+      unawaited(appRouter.pushPath(ClientProfilePaths.publicProfileOf('u-1')));
+      await tester.pumpAndSettle();
+      expectRouteShown(appRouter, ProfileWallRoute.name);
+
+      unawaited(
+        appRouter.pushPath(
+          ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(appRouter.stack.last.routeData.name, DeletionNoticeRoute.name);
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+
+      await tester.tap(find.text('Back to the app'));
+      await tester.pumpAndSettle();
+
+      expectRouteGone(appRouter, DeletionNoticeRoute.name);
+      expectRouteShown(appRouter, ProfileWallRoute.name);
+    });
+
+    testWidgets('an unreadable or missing date shows no date', (tester) async {
+      await pumpApp(tester);
+      unawaited(
+        appRouter.pushPath(
+          ClientProfilePaths.deletionNoticeDue(dueOn: 'someday'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+      expect(find.textContaining('It will be deleted on'), findsNothing);
+      expect(find.text('Back to the app'), findsOneWidget);
+    });
+
+    testWidgets('a signed-in user is refused the path and keeps the app', (
+      tester,
+    ) async {
+      await pumpApp(tester, state: _signedIn);
+
+      unawaited(
+        appRouter.pushPath(
+          ClientProfilePaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expectRouteGone(appRouter, DeletionNoticeRoute.name);
+      expect(find.byType(KezinNavigationItem), findsWidgets);
+    });
+
+    group('reported by the server', () {
+      late AccountStateCoordinator coordinator;
+
+      /// The signed-in user with a load running, as the user bloc holds it.
+      final reloading = UserState(
+        user: _signedIn.user,
+        status: const StateStatus.loading(),
+      );
+
+      Future<void> pumpSignedInWithCoordinator(WidgetTester tester) async {
+        await pumpApp(tester, state: _signedIn);
+        coordinator = AccountStateCoordinator(
+          userBloc: userBloc,
+          restrictionHolder: _MockRestrictionHolder(),
+          signInRequest: signInRequest,
+          registrationRequest: registrationRequest,
+          openPath: (path) => unawaited(appRouter.pushPath(path)),
+        );
+        addTearDown(coordinator.dispose);
+      }
+
+      testWidgets('a pending deletion of a signed-in user shows the notice '
+          'once the user is a guest, once', (tester) async {
+        await pumpSignedInWithCoordinator(tester);
+
+        coordinator.handle(
+          AccountDeletionPendingReport(dueOn: DateTime(2026, 12, 27)),
+        );
+        await emitUser(tester, reloading);
+
+        // The user is still signed in: the app shows no notice.
+        expectRouteGone(appRouter, DeletionNoticeRoute.name);
+        expect(find.byType(KezinNavigationItem), findsWidgets);
+
+        await emitUser(tester, _guest);
+
+        expect(routeCountInApp(appRouter, DeletionNoticeRoute.name), 1);
+        expect(find.text('Account deletion is pending'), findsOneWidget);
+        expect(
+          find.text('It will be deleted on December 27, 2026.'),
+          findsOneWidget,
+        );
+
+        // A later guest state does not open it again.
+        await emitUser(
+          tester,
+          const UserState(status: StateStatus.loading()),
+        );
+        await emitUser(tester, _guest);
+        expect(routeCountInApp(appRouter, DeletionNoticeRoute.name), 1);
+      });
+
+      testWidgets('a deletion requested in the app ends on the notice with '
+          'its date', (tester) async {
+        await pumpSignedInWithCoordinator(tester);
+        final handler = AppAccountDeletionHandler(
+          clearTokens: () async {},
+          closeFlow: () {},
+          report: (dueOn) => coordinator.handle(
+            AccountDeletionPendingReport(dueOn: dueOn),
+          ),
+        );
+
+        await handler.onDeletionRequested(DateTime(2026, 12, 27));
+        await emitUser(tester, reloading);
+        await emitUser(tester, _guest);
+
+        expect(routeCountInApp(appRouter, DeletionNoticeRoute.name), 1);
+        expect(
+          find.text('It will be deleted on December 27, 2026.'),
+          findsOneWidget,
+        );
+        expect(find.text('Sign out'), findsNothing);
+
+        await tester.tap(find.text('Back to the app'));
+        await tester.pumpAndSettle();
+
+        expectRouteGone(appRouter, DeletionNoticeRoute.name);
+        expect(find.byType(KezinNavigationItem), findsWidgets);
+      });
     });
   });
 

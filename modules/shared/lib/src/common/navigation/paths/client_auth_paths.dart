@@ -10,11 +10,10 @@ abstract final class ClientAuthPaths {
   /// once accepted.
   static const String riskAcknowledgment = '/risk-acknowledgment/:kind';
 
-  /// Gate paths: the app router turns them into the sign-in, registration and
-  /// deletion states of the root stack and blocks the navigation itself.
+  /// Gate paths: the app router turns them into the sign-in and registration
+  /// states of the root stack and blocks the navigation itself.
   static const String signIn = '/sign-in';
   static const String signUp = '/sign-up';
-  static const String deletionNotice = '/deletion-notice';
 
   /// [mode] is the `name` of `SignInMode`.
   static String signInWith({String? mode}) =>
@@ -22,8 +21,4 @@ abstract final class ClientAuthPaths {
 
   static String riskAcknowledgmentFor(String kind) =>
       buildClientPath(riskAcknowledgment, params: {'kind': kind});
-
-  /// [dueOn] is an ISO 8601 date.
-  static String deletionNoticeDue({String? dueOn}) =>
-      buildClientPath(deletionNotice, query: {'dueOn': dueOn});
 }
