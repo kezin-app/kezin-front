@@ -31,6 +31,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 import '../../../modules/design_system/test/support/package_assets.dart';
+import 'support/route_stack.dart';
 
 class _MockUserBloc extends Mock implements UserBloc {}
 
@@ -308,7 +309,7 @@ void main() {
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
 
-    expect(signInRequest.requested.value, isTrue);
+    expectRouteShown(router, AuthWrapperRoute.name);
     expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
 
     // The user signs in again: the flow closes onto the same screen.
@@ -318,7 +319,7 @@ void main() {
     userStates.add(_signedIn);
     await tester.pumpAndSettle();
 
-    expect(signInRequest.requested.value, isFalse);
+    expectRouteGone(router, AuthWrapperRoute.name);
     expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
     expect(find.text('My meetup'), findsOneWidget);
     expect(
@@ -337,7 +338,7 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
-    expect(signInRequest.requested.value, isFalse);
+    expectRouteGone(router, AuthWrapperRoute.name);
   });
 
   testWidgets('closing the sign-in flow without signing in ends in guest '
@@ -348,8 +349,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
-    signInRequest.clear();
+    expectRouteShown(router, AuthWrapperRoute.name);
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+    expectRouteGone(router, AuthWrapperRoute.name);
 
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
   });
@@ -449,7 +452,7 @@ void main() {
     await tester.pumpAndSettle();
 
     verify(() => userBloc.add(any())).called(1);
-    expect(signInRequest.requested.value, isFalse);
+    expectRouteGone(router, AuthWrapperRoute.name);
 
     // Not busy any more: a new session end shows the dialog again.
     unawaited(coordinator.handle(SessionEndReason.expired));
@@ -473,7 +476,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(streamReads, 1);
-    expect(signInRequest.requested.value, isFalse);
+    expectRouteGone(router, AuthWrapperRoute.name);
   });
 
   testWidgets('a popup that cannot be shown still reloads the user', (
