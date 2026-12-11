@@ -1,4 +1,5 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_accounts_bloc.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/widgets/staff_accounts_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -14,13 +15,21 @@ class AdminStaffAccountsScreen extends StatelessWidget
   const AdminStaffAccountsScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        sl<StaffAccountsBloc>()..add(const UserListStartedEvent()),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            sl<StaffAccountsBloc>()..add(const UserListStartedEvent()),
+      ),
+      BlocProvider(
+        create: (context) =>
+            sl<UsersSectionAccessBloc>()
+              ..add(const UsersSectionAccessStarted()),
+      ),
+    ],
     child: this,
   );
 
   @override
-  Widget build(BuildContext context) =>
-      StaffAccountsView(onBack: () => context.router.maybePop());
+  Widget build(BuildContext context) => const StaffAccountsView();
 }

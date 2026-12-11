@@ -12,6 +12,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/pump_users.dart';
+import '../../../helpers/section_access.dart';
 import '../../../helpers/user_fixtures.dart';
 
 class _MockList extends Mock implements ListAccountDeletionsUseCase {}
@@ -46,7 +47,7 @@ void main() {
       tester,
       BlocProvider.value(
         value: bloc,
-        child: AccountDeletionsView(onBack: () {}),
+        child: const SectionAccessScope(child: AccountDeletionsView()),
       ),
     );
   }
@@ -104,7 +105,7 @@ void main() {
     expect(find.text('Requested'), findsOneWidget);
     expect(find.text('Completed'), findsOneWidget);
     expect(find.text('user_data: Open complaint'), findsOneWidget);
-    expect(find.text('12/15/2026'), findsNWidgets(4));
+    expect(find.text('Dec 15, 2026'), findsNWidgets(4));
     // Only the open job the server flags is marked.
     expect(find.text('Due soon'), findsOneWidget);
     expect(find.text('Staff · Data-subject request'), findsWidgets);

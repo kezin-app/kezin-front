@@ -7,6 +7,10 @@
 import 'dart:async' as _i687;
 
 import 'package:admin_api/admin_api.dart' as _i35;
+import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart'
+    as _i56;
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart'
+    as _i26;
 import 'package:admin_users/src/features/account_deletions/data/datasources/account_deletion_remote_data_source.dart'
     as _i662;
 import 'package:admin_users/src/features/account_deletions/data/repositories/account_deletion_repository_impl.dart'
@@ -103,14 +107,10 @@ import 'package:admin_users/src/features/user_search/data/repositories/user_sear
     as _i548;
 import 'package:admin_users/src/features/user_search/domain/repositories/user_search_repository.dart'
     as _i302;
-import 'package:admin_users/src/features/user_search/domain/usecases/get_users_section_access_use_case.dart'
-    as _i101;
 import 'package:admin_users/src/features/user_search/domain/usecases/search_users_use_case.dart'
     as _i53;
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart'
     as _i1037;
-import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart'
-    as _i39;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -144,8 +144,8 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i21.UserTabRemoteDataSource>(
       () => _i21.UserTabRemoteDataSourceImpl(gh<_i35.AdminApi>()),
     );
-    gh.lazySingleton<_i101.GetUsersSectionAccessUseCase>(
-      () => _i101.GetUsersSectionAccessUseCase(
+    gh.lazySingleton<_i56.GetUsersSectionAccessUseCase>(
+      () => _i56.GetUsersSectionAccessUseCase(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -165,10 +165,6 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
       () => _i537.AccountDeletionRepositoryImpl(
         gh<_i662.AccountDeletionRemoteDataSource>(),
       ),
-    );
-    gh.factory<_i39.UsersSectionAccessBloc>(
-      () =>
-          _i39.UsersSectionAccessBloc(gh<_i101.GetUsersSectionAccessUseCase>()),
     );
     gh.lazySingleton<_i53.SearchUsersUseCase>(
       () => _i53.SearchUsersUseCase(
@@ -197,6 +193,10 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i967.LegalHoldRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+    );
+    gh.factory<_i26.UsersSectionAccessBloc>(
+      () =>
+          _i26.UsersSectionAccessBloc(gh<_i56.GetUsersSectionAccessUseCase>()),
     );
     gh.lazySingleton<_i610.UserProfileRepository>(
       () => _i564.UserProfileRepositoryImpl(

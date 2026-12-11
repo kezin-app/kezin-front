@@ -1,13 +1,13 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
+import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_page.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_query.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_status_filter.dart';
-import 'package:admin_users/src/features/user_search/domain/usecases/get_users_section_access_use_case.dart';
 import 'package:admin_users/src/features/user_search/domain/usecases/search_users_use_case.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
-import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:core/core.dart';
@@ -23,6 +23,7 @@ import 'package:shared/ui_desktop.dart';
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/pump_users.dart';
 import '../../../../helpers/user_fixtures.dart';
+import '../../../../helpers/users_ui.dart';
 
 class _MockUseCase extends Mock implements SearchUsersUseCase {}
 
@@ -123,6 +124,28 @@ void main() {
     expect(find.text('No phone'), findsNWidgets(2));
     expect(find.text('Erased account'), findsOneWidget);
     expect(find.textContaining('+7'), findsNothing);
+  });
+
+  testWidgets('before the first request it shows loading rows, not empty', (
+    tester,
+  ) async {
+    final bloc = UserSearchBloc(useCase);
+    addTearDown(bloc.close);
+    await pumpUsers(
+      tester,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider(
+            create: (_) => UsersSectionAccessBloc(_MockAccessUseCase()),
+          ),
+        ],
+        child: const UserSearchView(),
+      ),
+    );
+
+    expect(find.text('No users found'), findsNothing);
+    expect(tableSkeletonRows, findsWidgets);
   });
 
   testWidgets('shows the empty state', (tester) async {

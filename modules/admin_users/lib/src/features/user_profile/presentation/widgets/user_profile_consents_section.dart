@@ -1,7 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
@@ -16,7 +16,7 @@ class UserProfileConsentsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = DateFormat.yMd(l10n.localeName).add_Hm();
+    final format = AdminUsersFormatter(l10n);
     return KezinCaseSection(
       title: l10n.profileSectionConsents,
       child: KezinCaseFacts(
@@ -28,7 +28,7 @@ class UserProfileConsentsSection extends StatelessWidget {
                 consent.granted
                     ? l10n.profileConsentGiven
                     : l10n.profileConsentWithdrawn,
-                format.format(consent.recordedAt.toLocal()),
+                format.dateTime(consent.recordedAt),
                 consent.documents.map((d) => d.version).join(', '),
               ),
             ),

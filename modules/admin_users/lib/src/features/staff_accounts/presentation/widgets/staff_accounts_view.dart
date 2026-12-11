@@ -1,7 +1,9 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_failure_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/common/presentation/widgets/user_reason_dialog.dart';
+import 'package:admin_users/src/common/presentation/widgets/users_section_header.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account_action_params.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_account_action_bloc.dart';
@@ -14,7 +16,6 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -27,9 +28,7 @@ import 'package:shared/ui_desktop.dart';
 /// reason in a dialog. One's own account offers neither a role change nor a
 /// disable. There is no MFA state or reset (Q13).
 class StaffAccountsView extends StatelessWidget {
-  const StaffAccountsView({required this.onBack, super.key});
-
-  final VoidCallback onBack;
+  const StaffAccountsView({super.key});
 
   void _reload(BuildContext context) =>
       context.read<StaffAccountsBloc>().add(const UserListRefreshedEvent());
@@ -150,28 +149,15 @@ class StaffAccountsView extends StatelessWidget {
         }
         final bloc = context.read<StaffAccountsBloc>();
         final opened = state.data;
-        final loading = state.status.isLoading;
-        final format = DateFormat.yMd(l10n.localeName).add_Hm();
-        return Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
-          child: KezinTable<StaffAccount>(
-            rows: opened?.accounts ?? const [],
-            loading: loading && !state.refreshing,
-            empty: KezinTableMessage(
-              title: l10n.staffEmptyTitle,
-              description: l10n.staffEmptyDescription,
-            ),
-            error: failure == null || opened != null
-                ? null
-                : KezinTableMessage(
-                    title: failure is NoConnectionFailure
-                        ? l10n.usersOfflineTitle
-                        : l10n.usersErrorTitle,
-                    description: failure.usersMessage(l10n),
-                    actionLabel: l10n.usersRetry,
-                    onAction: () => bloc.add(const UserListRefreshedEvent()),
-                  ),
-            header: KezinTableHeader(
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
+        final format = AdminUsersFormatter(l10n);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            UsersSectionHeader(
+              screen: UsersSectionScreen.staff,
               title: l10n.staffTitle,
               description: l10n.staffSubtitle,
               recordCount: opened?.totalItems,
@@ -187,174 +173,152 @@ class StaffAccountsView extends StatelessWidget {
                         ),
                 ),
                 KezinButton(
-                  label: l10n.profileBack,
-                  type: KezinButtonType.outlined,
-                  onPressed: onBack,
-                ),
-                KezinButton(
                   label: l10n.staffCreate,
                   onPressed: () => _create(context),
                 ),
               ],
             ),
-            columns: [
-              KezinTableColumn(
-                label: l10n.staffColumnName,
-                width: 220,
-                flex: 1,
-                cellBuilder: (context, account) => KezinTableCell.custom(
-                  Row(
-                    spacing: KezinSpacing.spacing8,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          account.displayName,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (account.isEmergency)
-                        KezinStatusLabel(
-                          label: l10n.staffEmergencyMarker,
-                          tone: KezinStatusTone.warning,
-                        ),
-                    ],
-                  ),
+            Expanded(
+              child: KezinTable<StaffAccount>(
+                rows: opened?.accounts ?? const [],
+                loading: loading && !state.refreshing,
+                empty: KezinTableMessage(
+                  title: l10n.staffEmptyTitle,
+                  description: l10n.staffEmptyDescription,
                 ),
-              ),
-              KezinTableColumn(
-                label: l10n.staffColumnEmail,
-                width: 240,
-                flex: 1,
-                cellBuilder: (context, account) =>
-                    KezinTableCell.text(account.email),
-              ),
-              KezinTableColumn(
-                label: l10n.staffColumnRole,
-                width: 140,
-                cellBuilder: (context, account) =>
-                    KezinTableCell.text(account.role.label(l10n)),
-              ),
-              KezinTableColumn(
-                label: l10n.staffColumnState,
-                width: 160,
-                cellBuilder: (context, account) => KezinTableCell.status(
-                  KezinStatusLabel(
-                    label: account.state.label(l10n),
-                    tone: account.state.tone,
+                error: failure == null || opened != null
+                    ? null
+                    : KezinTableMessage(
+                        title: failure is NoConnectionFailure
+                            ? l10n.usersOfflineTitle
+                            : l10n.usersErrorTitle,
+                        description: failure.usersMessage(l10n),
+                        actionLabel: l10n.usersRetry,
+                        onAction: () =>
+                            bloc.add(const UserListRefreshedEvent()),
+                      ),
+                columns: [
+                  KezinTableColumn(
+                    label: l10n.staffColumnName,
+                    width: 240,
+                    flex: 2,
+                    cellBuilder: (context, account) => KezinTableCell.text(
+                      account.displayName,
+                      secondary: account.email,
+                      status: account.isEmergency
+                          ? KezinStatusLabel(
+                              label: l10n.staffEmergencyMarker,
+                              tone: KezinStatusTone.warning,
+                            )
+                          : null,
+                    ),
                   ),
-                ),
-              ),
-              KezinTableColumn(
-                label: l10n.staffColumnLastSignIn,
-                width: 170,
-                cellBuilder: (context, account) => KezinTableCell.date(
-                  switch (account.lastSignInAt) {
-                    final at? => format.format(at.toLocal()),
-                    _ => l10n.staffNeverSignedIn,
-                  },
-                ),
-              ),
-              KezinTableColumn(
-                label: l10n.staffColumnActions,
-                width: 640,
-                cellBuilder: (context, account) {
-                  final own = account.userId == opened?.selfUserId;
-                  final disabled = account.state == StaffAccountState.disabled;
-                  return KezinTableCell.actions([
-                    if (!own)
-                      KezinButton(
-                        label: l10n.staffRoleChangeAction,
-                        type: KezinButtonType.outlined,
-                        size: KezinButtonSize.small,
-                        expand: false,
-                        semanticLabel: l10n.staffActionSemantics(
-                          l10n.staffRoleChangeTitle,
-                          account.displayName,
-                        ),
-                        onPressed: () => _changeRole(context, account),
-                      ),
-                    if (disabled)
-                      KezinButton(
-                        label: l10n.staffEnableAction,
-                        type: KezinButtonType.outlined,
-                        size: KezinButtonSize.small,
-                        expand: false,
-                        semanticLabel: l10n.staffActionSemantics(
-                          l10n.staffEnableAction,
-                          account.displayName,
-                        ),
-                        onPressed: () => _simple(
-                          context,
-                          account,
-                          StaffAccountActionKind.enable,
-                        ),
-                      )
-                    else if (!own)
-                      KezinButton(
-                        label: l10n.staffDisableAction,
-                        type: KezinButtonType.outlined,
-                        size: KezinButtonSize.small,
-                        expand: false,
-                        semanticLabel: l10n.staffActionSemantics(
-                          l10n.staffDisableAction,
-                          account.displayName,
-                        ),
-                        onPressed: () => _simple(
-                          context,
-                          account,
-                          StaffAccountActionKind.disable,
-                        ),
-                      ),
-                    KezinButton(
-                      label: l10n.staffRevokeAction,
-                      type: KezinButtonType.outlined,
-                      size: KezinButtonSize.small,
-                      expand: false,
-                      semanticLabel: l10n.staffActionSemantics(
-                        l10n.staffRevokeTitle,
-                        account.displayName,
-                      ),
-                      onPressed: () => _simple(
-                        context,
-                        account,
-                        StaffAccountActionKind.revokeSessions,
-                      ),
-                    ),
-                    KezinButton(
-                      label: l10n.staffReissueAction,
-                      type: KezinButtonType.outlined,
-                      size: KezinButtonSize.small,
-                      expand: false,
-                      semanticLabel: l10n.staffActionSemantics(
-                        l10n.staffReissueTitle,
-                        account.displayName,
-                      ),
-                      onPressed: () => _simple(
-                        context,
-                        account,
-                        StaffAccountActionKind.reissueSetupLink,
-                      ),
-                    ),
-                  ]);
-                },
-              ),
-            ],
-            pagination: opened == null || opened.totalPages <= 1
-                ? null
-                : KezinDesktopPagination(
-                    currentIndex: (opened.page - 1).clamp(
-                      0,
-                      opened.totalPages - 1,
-                    ),
-                    pageCount: opened.totalPages,
-                    rangeLabel: l10n.usersPagination(
-                      opened.page,
-                      opened.totalPages,
-                    ),
-                    onChanged: (index) =>
-                        bloc.add(UserListPageChangedEvent(index + 1)),
+                  KezinTableColumn(
+                    label: l10n.staffColumnRole,
+                    width: 190,
+                    flex: 1,
+                    cellBuilder: (context, account) =>
+                        KezinTableCell.text(account.role.label(l10n)),
                   ),
-          ),
+                  KezinTableColumn(
+                    label: l10n.staffColumnState,
+                    width: 150,
+                    cellBuilder: (context, account) => KezinTableCell.status(
+                      KezinStatusLabel(
+                        label: account.state.label(l10n),
+                        tone: account.state.tone,
+                      ),
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.staffColumnLastSignIn,
+                    width: 180,
+                    cellBuilder: (context, account) => KezinTableCell.date(
+                      switch (account.lastSignInAt) {
+                        final at? => format.dateTime(at),
+                        _ => l10n.staffNeverSignedIn,
+                      },
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.staffColumnActions,
+                    width: 110,
+                    cellBuilder: (context, account) {
+                      final own = account.userId == opened?.selfUserId;
+                      final disabled =
+                          account.state == StaffAccountState.disabled;
+                      return KezinTableCell.actions([
+                        KezinTableRowMenu(
+                          semanticLabel: l10n.staffActionSemantics(
+                            l10n.staffColumnActions,
+                            account.displayName,
+                          ),
+                          items: [
+                            if (!own)
+                              KezinMenuItem(
+                                label: l10n.staffRoleChangeTitle,
+                                onSelected: () => _changeRole(context, account),
+                              ),
+                            KezinMenuItem(
+                              label: l10n.staffReissueTitle,
+                              onSelected: () => _simple(
+                                context,
+                                account,
+                                StaffAccountActionKind.reissueSetupLink,
+                              ),
+                            ),
+                            KezinMenuItem(
+                              label: l10n.staffRevokeTitle,
+                              onSelected: () => _simple(
+                                context,
+                                account,
+                                StaffAccountActionKind.revokeSessions,
+                              ),
+                            ),
+                            if (disabled)
+                              KezinMenuItem(
+                                label: l10n.staffEnableAction,
+                                onSelected: () => _simple(
+                                  context,
+                                  account,
+                                  StaffAccountActionKind.enable,
+                                ),
+                              )
+                            else if (!own)
+                              KezinMenuItem(
+                                label: l10n.staffDisableAction,
+                                destructive: true,
+                                separated: true,
+                                onSelected: () => _simple(
+                                  context,
+                                  account,
+                                  StaffAccountActionKind.disable,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ]);
+                    },
+                  ),
+                ],
+                pagination: opened == null || opened.totalPages <= 1
+                    ? null
+                    : KezinDesktopPagination(
+                        currentIndex: (opened.page - 1).clamp(
+                          0,
+                          opened.totalPages - 1,
+                        ),
+                        pageCount: opened.totalPages,
+                        rangeLabel: l10n.usersPagination(
+                          opened.page,
+                          opened.totalPages,
+                        ),
+                        onChanged: (index) =>
+                            bloc.add(UserListPageChangedEvent(index + 1)),
+                      ),
+              ),
+            ),
+          ],
         );
       },
     );

@@ -12,6 +12,7 @@ import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff
 import 'package:admin_users/src/features/staff_accounts/presentation/widgets/staff_accounts_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,6 +22,7 @@ import 'package:shared/admin_navigation.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/pump_users.dart';
+import '../../../helpers/section_access.dart';
 import '../../../helpers/staff_fixtures.dart';
 
 class _MockList extends Mock implements ListStaffAccountsUseCase {}
@@ -94,9 +96,17 @@ void main() {
       tester,
       BlocProvider.value(
         value: bloc,
-        child: StaffAccountsView(onBack: () {}),
+        child: const SectionAccessScope(child: StaffAccountsView()),
       ),
     );
+  }
+
+  /// Opens the row menu of [name] and chooses [action].
+  Future<void> choose(WidgetTester tester, String action, String name) async {
+    await tester.tap(find.bySemanticsLabel('Actions: $name'));
+    await settle(tester);
+    await tester.tap(find.text(action).last);
+    await settle(tester);
   }
 
   Future<void> reasonAndSubmit(
@@ -131,11 +141,34 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    // Four rows: own (revoke, new link), two active others and a disabled one.
-    expect(find.text('Role'), findsNWidgets(4));
-    expect(find.text('Disable'), findsNWidgets(2));
-    expect(find.text('Enable'), findsOneWidget);
-    expect(find.text('Sign out'), findsNWidgets(4));
+    List<String> actionsOf(String name) => [
+      for (final item
+          in tester
+              .widget<KezinTableRowMenu>(
+                find.byWidgetPredicate(
+                  (widget) =>
+                      widget is KezinTableRowMenu &&
+                      widget.semanticLabel == 'Actions: $name',
+                ),
+              )
+              .items)
+        item.label,
+    ];
+    const link = 'Issue a new setup link';
+    const signOut = 'Sign out everywhere';
+    expect(actionsOf('Member self'), [link, signOut]);
+    expect(actionsOf('Member mod'), [
+      'Change the role',
+      link,
+      signOut,
+      'Disable',
+    ]);
+    expect(actionsOf('Member old'), [
+      'Change the role',
+      link,
+      signOut,
+      'Enable',
+    ]);
   });
 
   testWidgets('create shows the one-time link once, with copy', (tester) async {
@@ -243,8 +276,7 @@ void main() {
       (_) async => Right(StaffActionOutcome(account: staffOf('mod'))),
     );
     await pump(tester);
-    await tester.tap(find.bySemanticsLabel('Disable: Member mod'));
-    await settle(tester);
+    await choose(tester, 'Disable', 'Member mod');
     expect(find.textContaining('every session is ended'), findsOneWidget);
     await reasonAndSubmit(tester, 'Disable');
     final sent =
@@ -264,14 +296,11 @@ void main() {
     );
     await pump(tester);
 
-    await tester.tap(find.bySemanticsLabel('Enable: Member old'));
-    await settle(tester);
+    await choose(tester, 'Enable', 'Member old');
     await reasonAndSubmit(tester, 'Enable', reason: 'Returned to work');
-    await tester.tap(find.bySemanticsLabel('Sign out everywhere: Member mod'));
-    await settle(tester);
+    await choose(tester, 'Sign out everywhere', 'Member mod');
     await reasonAndSubmit(tester, 'Sign out', reason: 'Lost laptop');
-    await tester.tap(find.bySemanticsLabel('Change the role: Member mod'));
-    await settle(tester);
+    await choose(tester, 'Change the role', 'Member mod');
     await reasonAndSubmit(tester, 'Change role', reason: 'Promoted');
 
     final kinds = verify(
@@ -290,10 +319,7 @@ void main() {
       (_) async => Right(StaffActionOutcome(setupLink: setupLink)),
     );
     await pump(tester);
-    await tester.tap(
-      find.bySemanticsLabel('Issue a new setup link: Member mod'),
-    );
-    await settle(tester);
+    await choose(tester, 'Issue a new setup link', 'Member mod');
     await reasonAndSubmit(tester, 'Issue link', reason: 'Forgot password');
     expect(
       find.text('https://admin.kezin.kz/setup?token=abc123'),
@@ -314,10 +340,7 @@ void main() {
       (_) async => Left(_failure(409, 'ADMIN_STAFF_LAST_SUPER_ADMIN')),
     );
     await pump(tester);
-    await tester.tap(
-      find.bySemanticsLabel('Change the role: Member emergency'),
-    );
-    await settle(tester);
+    await choose(tester, 'Change the role', 'Member emergency');
     await reasonAndSubmit(tester, 'Change role', reason: 'Reorganisation');
     expect(find.textContaining('last active super admin'), findsOneWidget);
   });

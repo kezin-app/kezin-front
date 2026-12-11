@@ -15,6 +15,9 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get usersTitle => 'Пайдаланушылар';
 
   @override
+  String get usersScreensLabel => 'Пайдаланушылар бөлімінің экрандары';
+
+  @override
   String get usersRefresh => 'Жаңарту';
 
   @override
@@ -692,12 +695,12 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String dsrJobExportStarted(String date) {
-    return 'Экспорт басталды, мерзімі $date. JSON файлы қолданбада жеткізіледі.';
+    return 'Экспорт басталды (мерзімі $date). JSON файлы қолданбада жеткізіледі.';
   }
 
   @override
   String dsrJobDeletionStarted(String date) {
-    return 'Кіру бұғатталды, жою мерзімі $date. Шағымға немесе ұстауға байланысты деректер сақталады.';
+    return 'Кіру бұғатталды (жою мерзімі $date). Шағымға немесе ұстауға байланысты деректер сақталады.';
   }
 
   @override
@@ -1014,19 +1017,10 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   }
 
   @override
-  String get staffRoleChangeAction => 'Рөл';
-
-  @override
   String get staffDisableAction => 'Өшіру';
 
   @override
   String get staffEnableAction => 'Қосу';
-
-  @override
-  String get staffRevokeAction => 'Шығару';
-
-  @override
-  String get staffReissueAction => 'Жаңа сілтеме';
 
   @override
   String get staffCreateTitle => 'Қызметкер аккаунтын жасау';

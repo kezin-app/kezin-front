@@ -226,7 +226,7 @@ void main() {
     await settle(tester);
     verify(() => execute(any())).called(1);
     expect(find.textContaining('Export started, due'), findsOneWidget);
-    expect(find.textContaining('12/15/2026'), findsWidgets);
+    expect(find.textContaining('Dec 15, 2026'), findsWidgets);
   });
 
   testWidgets('a deletion asks first, then shows sign-in blocked', (

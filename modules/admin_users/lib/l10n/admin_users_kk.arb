@@ -1,6 +1,7 @@
 {
   "@@locale": "kk",
   "usersTitle": "Пайдаланушылар",
+  "usersScreensLabel": "Пайдаланушылар бөлімінің экрандары",
   "usersRefresh": "Жаңарту",
   "usersSearchHint": "Телефон, атау, пайдаланушы ID немесе іс-шара ID",
   "usersSearch": "Іздеу",
@@ -250,7 +251,7 @@
   "dsrJobAwaiting": "Код тіркелген нөмірге жіберілді; 30 минут жарамды.",
   "dsrJobVerified": "Орындауға дайын",
   "dsrJobRejected": "Қабылданбады: оны орындау мүмкін емес.",
-  "dsrJobExportStarted": "Экспорт басталды, мерзімі {date}. JSON файлы қолданбада жеткізіледі.",
+  "dsrJobExportStarted": "Экспорт басталды (мерзімі {date}). JSON файлы қолданбада жеткізіледі.",
   "@dsrJobExportStarted": {
     "placeholders": {
       "date": {
@@ -258,7 +259,7 @@
       }
     }
   },
-  "dsrJobDeletionStarted": "Кіру бұғатталды, жою мерзімі {date}. Шағымға немесе ұстауға байланысты деректер сақталады.",
+  "dsrJobDeletionStarted": "Кіру бұғатталды (жою мерзімі {date}). Шағымға немесе ұстауға байланысты деректер сақталады.",
   "@dsrJobDeletionStarted": {
     "placeholders": {
       "date": {
@@ -394,11 +395,8 @@
       }
     }
   },
-  "staffRoleChangeAction": "Рөл",
   "staffDisableAction": "Өшіру",
   "staffEnableAction": "Қосу",
-  "staffRevokeAction": "Шығару",
-  "staffReissueAction": "Жаңа сілтеме",
   "staffCreateTitle": "Қызметкер аккаунтын жасау",
   "staffCreateDescription": "Жаңа қызметкер құпиясөзді орнату үшін бір реттік сілтеме алады. Ол аккаунт жасалған соң бір рет көрсетіледі.",
   "staffCreateSubmit": "Аккаунт жасау",

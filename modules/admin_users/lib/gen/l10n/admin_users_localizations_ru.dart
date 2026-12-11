@@ -15,6 +15,9 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersTitle => 'Пользователи';
 
   @override
+  String get usersScreensLabel => 'Экраны раздела пользователей';
+
+  @override
   String get usersRefresh => 'Обновить';
 
   @override
@@ -694,12 +697,12 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String dsrJobExportStarted(String date) {
-    return 'Выгрузка запущена, срок $date. Файл JSON доставляется в приложении.';
+    return 'Выгрузка запущена (срок $date). Файл JSON доставляется в приложении.';
   }
 
   @override
   String dsrJobDeletionStarted(String date) {
-    return 'Вход заблокирован, удаление до $date. Данные по жалобе или удержанию сохраняются.';
+    return 'Вход заблокирован (удаление до $date). Данные по жалобе или удержанию сохраняются.';
   }
 
   @override
@@ -1016,19 +1019,10 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   }
 
   @override
-  String get staffRoleChangeAction => 'Роль';
-
-  @override
   String get staffDisableAction => 'Отключить';
 
   @override
   String get staffEnableAction => 'Включить';
-
-  @override
-  String get staffRevokeAction => 'Выйти';
-
-  @override
-  String get staffReissueAction => 'Новая ссылка';
 
   @override
   String get staffCreateTitle => 'Создать аккаунт сотрудника';

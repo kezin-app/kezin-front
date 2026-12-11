@@ -71,13 +71,13 @@ void main() {
                 AdminStaffRole.admin,
                 AdminStaffRole.support,
               },
-              finder: () => buttonLabelled(l10n.usersLinkDeletions),
+              finder: () => sectionLink(l10n.usersLinkDeletions),
             ),
             ShownWhen<AdminStaffRole>(
               'the staff accounts link',
               brq: 'BRQ-13 4.2 manage staff; Q-ADMIN-USERS-5: super admin',
               when: {AdminStaffRole.superAdmin},
-              finder: () => buttonLabelled(l10n.usersLinkStaff),
+              finder: () => sectionLink(l10n.usersLinkStaff),
             ),
             ShownWhen<AdminStaffRole>(
               'the access-log note for a phone search',
@@ -94,14 +94,14 @@ void main() {
     testWidgets('the section links open their screens', (tester) async {
       final l10n = usersL10n(const Locale('en'));
       final router = await _open(tester, role: AdminStaffRole.superAdmin);
-      await tapAndSettle(tester, buttonLabelled(l10n.usersLinkDeletions));
+      await tapAndSettle(tester, sectionLink(l10n.usersLinkDeletions));
       expect(router.openedPaths.last, AdminUsersNavigationPaths.deletions);
     });
 
     testWidgets('the staff link opens the staff accounts', (tester) async {
       final l10n = usersL10n(const Locale('en'));
       final router = await _open(tester, role: AdminStaffRole.superAdmin);
-      await tapAndSettle(tester, buttonLabelled(l10n.usersLinkStaff));
+      await tapAndSettle(tester, sectionLink(l10n.usersLinkStaff));
       expect(router.openedPaths.last, AdminUsersNavigationPaths.staff);
     });
 

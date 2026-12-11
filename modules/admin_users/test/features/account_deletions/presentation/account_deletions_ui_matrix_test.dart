@@ -4,6 +4,7 @@ import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
 import 'package:admin_test_support/src/admin_users/features/account_deletions/data/datasources/fake_account_deletion_remote_data_source.dart';
+import 'package:admin_users/src/common/config/constants/admin_users_navigation_paths.dart';
 import 'package:admin_users/src/features/account_deletions/domain/entities/account_deletion.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/extensions/account_deletion_labels_x.dart';
 import 'package:core/core.dart';
@@ -101,10 +102,22 @@ void main() {
       }
     }
 
+    testWidgets('the navigation lists only what support can open', (
+      tester,
+    ) async {
+      final l10n = usersL10n(const Locale('en'));
+      final router = await _open(tester, role: AdminStaffRole.support);
+      expect(sectionLink(l10n.usersLinkDeletions), findsOneWidget);
+      expect(sectionLink(l10n.usersLinkStaff), findsNothing);
+      await tapAndSettle(tester, sectionLink(l10n.usersTitle));
+      expect(router.openedPaths.last, AdminUsersNavigationPaths.search);
+    });
+
     testWidgets('the monitor is read-only for every role (R6)', (tester) async {
       await _open(tester);
-      // Only Refresh and Back: no action on a deletion job.
-      expect(find.byType(KezinButton), findsNWidgets(2));
+      // Only Refresh: no action on a deletion job.
+      expect(find.byType(KezinButton), findsOneWidget);
+      expect(find.byType(KezinTableRowMenu), findsNothing);
     });
   });
 

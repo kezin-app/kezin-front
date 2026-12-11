@@ -15,6 +15,9 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get usersTitle => 'Users';
 
   @override
+  String get usersScreensLabel => 'Users section screens';
+
+  @override
   String get usersRefresh => 'Refresh';
 
   @override
@@ -1018,19 +1021,10 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   }
 
   @override
-  String get staffRoleChangeAction => 'Role';
-
-  @override
   String get staffDisableAction => 'Disable';
 
   @override
   String get staffEnableAction => 'Enable';
-
-  @override
-  String get staffRevokeAction => 'Sign out';
-
-  @override
-  String get staffReissueAction => 'New link';
 
   @override
   String get staffCreateTitle => 'Create a staff account';

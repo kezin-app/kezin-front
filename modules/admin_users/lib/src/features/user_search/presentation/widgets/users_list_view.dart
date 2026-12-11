@@ -1,10 +1,10 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/admin_user_summary.dart';
 import 'package:admin_users/src/features/user_search/presentation/extensions/user_search_labels_x.dart';
 import 'package:core/core.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The users list as a `KezinTable` (BRQ-13 S3 step 1): display name, masked
@@ -43,7 +43,7 @@ class UsersListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final dateFormat = DateFormat.yMd(l10n.localeName).add_Hm();
+    final format = AdminUsersFormatter(l10n);
     final failure = this.failure;
     final offline = failure is NoConnectionFailure;
     final refusal = failure?.searchRefusalText(l10n);
@@ -76,14 +76,14 @@ class UsersListView extends StatelessWidget {
       columns: [
         KezinTableColumn(
           label: l10n.usersColumnName,
-          width: 280,
+          width: 180,
           flex: 2,
           cellBuilder: (context, user) =>
               KezinTableCell.text(user.displayName ?? l10n.usersErasedName),
         ),
         KezinTableColumn(
           label: l10n.usersColumnPhone,
-          width: 160,
+          width: 130,
           flex: 1,
           cellBuilder: (context, user) {
             final last4 = user.phoneLast4;
@@ -94,14 +94,15 @@ class UsersListView extends StatelessWidget {
         ),
         KezinTableColumn(
           label: l10n.usersColumnStatus,
-          width: 200,
+          width: 180,
           cellBuilder: (context, user) =>
               KezinTableCell.status(UserStatusChip(status: user.status)),
         ),
         KezinTableColumn(
           label: l10n.usersColumnRegistered,
+          width: 190,
           cellBuilder: (context, user) => KezinTableCell.date(
-            dateFormat.format(user.createdAt.toLocal()),
+            format.dateTime(user.createdAt),
           ),
         ),
       ],

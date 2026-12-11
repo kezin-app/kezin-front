@@ -1,6 +1,7 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_failure_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/data_requests/domain/entities/data_request.dart';
 import 'package:admin_users/src/features/data_requests/presentation/blocs/data_requests_bloc.dart';
 import 'package:admin_users/src/features/data_requests/presentation/extensions/data_request_labels_x.dart';
@@ -11,7 +12,6 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -75,159 +75,151 @@ class DataRequestsView extends StatelessWidget {
         }
         final bloc = context.read<DataRequestsBloc>();
         final opened = state.data;
-        final loading = state.status.isLoading;
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
         final canManage = opened?.canManage ?? false;
         final page = opened?.page;
-        final format = DateFormat.yMd(l10n.localeName).add_Hm();
-        return Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing12,
-            children: [
-              Expanded(
-                child: KezinTable<DataRequest>(
-                  rows: page?.requests ?? const [],
-                  loading: loading && !state.refreshing,
-                  empty: KezinTableMessage(
-                    title: l10n.dsrEmptyTitle,
-                    description: l10n.dsrEmptyDescription,
-                  ),
-                  error: failure == null || page != null
+        final format = AdminUsersFormatter(l10n);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            KezinAdminPageHeader(
+              title: l10n.dsrTitle,
+              description: l10n.dsrSubtitle,
+              recordCount: page?.totalItems,
+              onBack: onBack,
+              actions: [
+                KezinButton(
+                  label: l10n.usersRefresh,
+                  type: KezinButtonType.text,
+                  loading: loading && state.refreshing,
+                  onPressed: loading && !state.refreshing
                       ? null
-                      : KezinTableMessage(
-                          title: failure is NoConnectionFailure
-                              ? l10n.usersOfflineTitle
-                              : l10n.usersErrorTitle,
-                          description: failure.usersMessage(l10n),
-                          actionLabel: l10n.usersRetry,
-                          onAction: () =>
-                              bloc.add(const UserListRefreshedEvent()),
+                      : () => bloc.add(
+                          const UserListRefreshedEvent(fromButton: true),
                         ),
-                  header: KezinTableHeader(
-                    title: l10n.dsrTitle,
-                    description: l10n.dsrSubtitle,
-                    recordCount: page?.totalItems,
-                    actions: [
-                      KezinButton(
-                        label: l10n.usersRefresh,
-                        type: KezinButtonType.text,
-                        loading: loading && state.refreshing,
-                        onPressed: loading && !state.refreshing
-                            ? null
-                            : () => bloc.add(
-                                const UserListRefreshedEvent(fromButton: true),
+                ),
+                if (canManage)
+                  KezinButton(
+                    label: l10n.dsrCreate,
+                    semanticLabel: l10n.dsrCreateSemantics,
+                    onPressed: () => _create(context),
+                  ),
+              ],
+            ),
+            Flexible(
+              child: KezinTable<DataRequest>(
+                rows: page?.requests ?? const [],
+                loading: loading && !state.refreshing,
+                empty: KezinTableMessage(
+                  title: l10n.dsrEmptyTitle,
+                  description: l10n.dsrEmptyDescription,
+                ),
+                error: failure == null || page != null
+                    ? null
+                    : KezinTableMessage(
+                        title: failure is NoConnectionFailure
+                            ? l10n.usersOfflineTitle
+                            : l10n.usersErrorTitle,
+                        description: failure.usersMessage(l10n),
+                        actionLabel: l10n.usersRetry,
+                        onAction: () =>
+                            bloc.add(const UserListRefreshedEvent()),
+                      ),
+                columns: [
+                  KezinTableColumn(
+                    label: l10n.dsrColumnType,
+                    width: 160,
+                    cellBuilder: (context, request) =>
+                        KezinTableCell.text(request.kind.label(l10n)),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.dsrColumnState,
+                    width: 180,
+                    cellBuilder: (context, request) => KezinTableCell.status(
+                      KezinStatusLabel(
+                        label: request.status.label(l10n),
+                        tone: request.status.tone,
+                      ),
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.dsrColumnReceived,
+                    width: 180,
+                    cellBuilder: (context, request) => KezinTableCell.text(
+                      format.dateTime(request.receivedAt),
+                      secondary: request.channel.label(l10n),
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.dsrColumnDue,
+                    width: 140,
+                    cellBuilder: (context, request) => KezinTableCell.date(
+                      switch (request.dueOn) {
+                        final due? => format.dateText(due),
+                        _ => l10n.dsrNoDueDate,
+                      },
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.dsrColumnJob,
+                    flex: 2,
+                    width: 240,
+                    cellBuilder: (context, request) =>
+                        KezinTableCell.text(request.jobText(l10n)),
+                  ),
+                  if (canManage)
+                    KezinTableColumn(
+                      label: l10n.dsrColumnActions,
+                      width: 200,
+                      cellBuilder: (context, request) =>
+                          KezinTableCell.actions([
+                            if (request.awaitsCode)
+                              KezinButton(
+                                label: l10n.dsrEnterCode,
+                                type: KezinButtonType.outlined,
+                                size: KezinButtonSize.small,
+                                expand: false,
+                                onPressed: () => _verify(context, request),
                               ),
-                      ),
-                      KezinButton(
-                        label: l10n.profileBack,
-                        type: KezinButtonType.outlined,
-                        onPressed: onBack,
-                      ),
-                      if (canManage)
-                        KezinButton(
-                          label: l10n.dsrCreate,
-                          semanticLabel: l10n.dsrCreateSemantics,
-                          onPressed: () => _create(context),
+                            if (request.canExecute)
+                              KezinButton(
+                                label: request.kind == DataRequestKind.export
+                                    ? l10n.dsrExecuteExport
+                                    : l10n.dsrExecuteDeletion,
+                                type: KezinButtonType.outlined,
+                                size: KezinButtonSize.small,
+                                expand: false,
+                                onPressed: () => _execute(context, request),
+                              ),
+                          ]),
+                    ),
+                ],
+                pagination: page == null || page.totalPages <= 1
+                    ? null
+                    : KezinDesktopPagination(
+                        currentIndex: (page.page - 1).clamp(
+                          0,
+                          page.totalPages - 1,
                         ),
-                    ],
-                  ),
-                  columns: [
-                    KezinTableColumn(
-                      label: l10n.dsrColumnType,
-                      width: 180,
-                      cellBuilder: (context, request) =>
-                          KezinTableCell.text(request.kind.label(l10n)),
-                    ),
-                    KezinTableColumn(
-                      label: l10n.dsrColumnState,
-                      width: 220,
-                      cellBuilder: (context, request) => KezinTableCell.status(
-                        KezinStatusLabel(
-                          label: request.status.label(l10n),
-                          tone: request.status.tone,
+                        pageCount: page.totalPages,
+                        rangeLabel: l10n.usersPagination(
+                          page.page,
+                          page.totalPages,
                         ),
+                        onChanged: (index) =>
+                            bloc.add(UserListPageChangedEvent(index + 1)),
                       ),
-                    ),
-                    KezinTableColumn(
-                      label: l10n.dsrColumnReceived,
-                      width: 190,
-                      cellBuilder: (context, request) => KezinTableCell.date(
-                        '${format.format(request.receivedAt.toLocal())} · '
-                        '${request.channel.label(l10n)}',
-                      ),
-                    ),
-                    KezinTableColumn(
-                      label: l10n.dsrColumnDue,
-                      width: 140,
-                      cellBuilder: (context, request) => KezinTableCell.date(
-                        switch (DateTime.tryParse(request.dueOn ?? '')) {
-                          final due? => DateFormat.yMd(
-                            l10n.localeName,
-                          ).format(due),
-                          _ => l10n.dsrNoDueDate,
-                        },
-                      ),
-                    ),
-                    KezinTableColumn(
-                      label: l10n.dsrColumnJob,
-                      flex: 2,
-                      width: 320,
-                      cellBuilder: (context, request) =>
-                          KezinTableCell.text(request.jobText(l10n)),
-                    ),
-                    if (canManage)
-                      KezinTableColumn(
-                        label: l10n.dsrColumnActions,
-                        width: 340,
-                        cellBuilder: (context, request) =>
-                            KezinTableCell.actions([
-                              if (request.awaitsCode)
-                                KezinButton(
-                                  label: l10n.dsrEnterCode,
-                                  type: KezinButtonType.outlined,
-                                  size: KezinButtonSize.small,
-                                  expand: false,
-                                  onPressed: () => _verify(context, request),
-                                ),
-                              if (request.canExecute)
-                                KezinButton(
-                                  label: request.kind == DataRequestKind.export
-                                      ? l10n.dsrExecuteExport
-                                      : l10n.dsrExecuteDeletion,
-                                  type: KezinButtonType.outlined,
-                                  size: KezinButtonSize.small,
-                                  expand: false,
-                                  onPressed: () => _execute(context, request),
-                                ),
-                            ]),
-                      ),
-                  ],
-                  pagination: page == null || page.totalPages <= 1
-                      ? null
-                      : KezinDesktopPagination(
-                          currentIndex: (page.page - 1).clamp(
-                            0,
-                            page.totalPages - 1,
-                          ),
-                          pageCount: page.totalPages,
-                          rangeLabel: l10n.usersPagination(
-                            page.page,
-                            page.totalPages,
-                          ),
-                          onChanged: (index) =>
-                              bloc.add(UserListPageChangedEvent(index + 1)),
-                        ),
-                ),
               ),
-              Text(
-                l10n.dsrKeptNote,
-                style: context.kezinText.bodySmall?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
-                ),
+            ),
+            Text(
+              l10n.dsrKeptNote,
+              style: context.kezinText.bodySmall?.copyWith(
+                color: context.kezinColors.onSurfaceVariant,
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

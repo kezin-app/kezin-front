@@ -1,6 +1,8 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_failure_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
+import 'package:admin_users/src/common/presentation/widgets/users_section_header.dart';
 import 'package:admin_users/src/features/account_deletions/domain/entities/account_deletion.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/blocs/account_deletions_bloc.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/extensions/account_deletion_labels_x.dart';
@@ -8,7 +10,6 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -20,9 +21,7 @@ import 'package:shared/ui_desktop.dart';
 /// Support); a moderator gets "not available". A row opens the profile of
 /// the user when a screen registered it.
 class AccountDeletionsView extends StatelessWidget {
-  const AccountDeletionsView({required this.onBack, super.key});
-
-  final VoidCallback onBack;
+  const AccountDeletionsView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,29 +37,14 @@ class AccountDeletionsView extends StatelessWidget {
         }
         final bloc = context.read<AccountDeletionsBloc>();
         final page = state.data;
-        final loading = state.status.isLoading;
-        return Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
-          child: KezinTable<AccountDeletion>(
-            rows: page?.items ?? const [],
-            loading: loading && !state.refreshing,
-            empty: KezinTableMessage(
-              title: l10n.deletionEmptyTitle,
-              description: l10n.deletionEmptyDescription,
-            ),
-            error: failure == null || page != null
-                ? null
-                : KezinTableMessage(
-                    title: failure is NoConnectionFailure
-                        ? l10n.usersOfflineTitle
-                        : l10n.usersErrorTitle,
-                    description: failure.usersMessage(l10n),
-                    actionLabel: l10n.usersRetry,
-                    onAction: () => bloc.add(const UserListRefreshedEvent()),
-                  ),
-            onRowTap: (job) =>
-                context.openAdminPath(AdminUsersPaths.profileOf(job.userId)),
-            header: KezinTableHeader(
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            UsersSectionHeader(
+              screen: UsersSectionScreen.deletions,
               title: l10n.deletionTitle,
               description: l10n.deletionSubtitle,
               recordCount: page?.totalItems,
@@ -75,99 +59,108 @@ class AccountDeletionsView extends StatelessWidget {
                           const UserListRefreshedEvent(fromButton: true),
                         ),
                 ),
-                KezinButton(
-                  label: l10n.profileBack,
-                  type: KezinButtonType.outlined,
-                  onPressed: onBack,
-                ),
               ],
             ),
-            columns: [
-              KezinTableColumn(
-                label: l10n.deletionColumnUser,
-                width: 160,
-                cellBuilder: (context, job) => KezinTableCell.text(
-                  l10n.deletionUserRef(
-                    job.userId.substring(
-                      job.userId.length < 8 ? 0 : job.userId.length - 8,
-                    ),
-                  ),
+            Expanded(
+              child: KezinTable<AccountDeletion>(
+                rows: page?.items ?? const [],
+                loading: loading && !state.refreshing,
+                empty: KezinTableMessage(
+                  title: l10n.deletionEmptyTitle,
+                  description: l10n.deletionEmptyDescription,
                 ),
-              ),
-              KezinTableColumn(
-                label: l10n.deletionColumnStarted,
-                width: 260,
-                flex: 1,
-                cellBuilder: (context, job) => KezinTableCell.text(
-                  '${job.source.label(l10n)} · ${job.reason.label(l10n)}',
+                error: failure == null || page != null
+                    ? null
+                    : KezinTableMessage(
+                        title: failure is NoConnectionFailure
+                            ? l10n.usersOfflineTitle
+                            : l10n.usersErrorTitle,
+                        description: failure.usersMessage(l10n),
+                        actionLabel: l10n.usersRetry,
+                        onAction: () =>
+                            bloc.add(const UserListRefreshedEvent()),
+                      ),
+                onRowTap: (job) => context.openAdminPath(
+                  AdminUsersPaths.profileOf(job.userId),
                 ),
-              ),
-              KezinTableColumn(
-                label: l10n.deletionColumnStatus,
-                width: 220,
-                cellBuilder: (context, job) => KezinTableCell.status(
-                  KezinStatusLabel(
-                    label: job.status.label(l10n),
-                    tone: job.status.tone,
-                  ),
-                ),
-              ),
-              KezinTableColumn(
-                label: l10n.deletionColumnDue,
-                width: 400,
-                cellBuilder: (context, job) => KezinTableCell.custom(
-                  Row(
-                    spacing: KezinSpacing.spacing8,
-                    children: [
-                      Text(_date(l10n.localeName, job.dueOn)),
-                      if (job.dueSoon &&
-                          job.status != AccountDeletionStatus.completed)
-                        KezinStatusLabel(
-                          label: l10n.deletionDueSoon,
-                          tone: KezinStatusTone.error,
+                columns: [
+                  KezinTableColumn(
+                    label: l10n.deletionColumnUser,
+                    width: 140,
+                    cellBuilder: (context, job) => KezinTableCell.text(
+                      l10n.deletionUserRef(
+                        job.userId.substring(
+                          job.userId.length < 8 ? 0 : job.userId.length - 8,
                         ),
-                    ],
-                  ),
-                ),
-              ),
-              KezinTableColumn(
-                label: l10n.deletionColumnHeld,
-                flex: 2,
-                width: 320,
-                cellBuilder: (context, job) => KezinTableCell.text(
-                  job.heldScopes.isEmpty
-                      ? l10n.deletionNothingHeld
-                      : job.heldScopes
-                            .map((s) => '${s.scope}: ${s.reason}')
-                            .join('; '),
-                ),
-              ),
-            ],
-            pagination: page == null || page.totalPages <= 1
-                ? null
-                : KezinDesktopPagination(
-                    currentIndex: (page.page - 1).clamp(
-                      0,
-                      page.totalPages - 1,
+                      ),
                     ),
-                    pageCount: page.totalPages,
-                    rangeLabel: l10n.usersPagination(
-                      page.page,
-                      page.totalPages,
-                    ),
-                    onChanged: (index) =>
-                        bloc.add(UserListPageChangedEvent(index + 1)),
                   ),
-          ),
+                  KezinTableColumn(
+                    label: l10n.deletionColumnStarted,
+                    width: 220,
+                    flex: 1,
+                    cellBuilder: (context, job) => KezinTableCell.text(
+                      '${job.source.label(l10n)} · ${job.reason.label(l10n)}',
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.deletionColumnStatus,
+                    width: 210,
+                    cellBuilder: (context, job) => KezinTableCell.status(
+                      KezinStatusLabel(
+                        label: job.status.label(l10n),
+                        tone: job.status.tone,
+                      ),
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.deletionColumnDue,
+                    width: 240,
+                    cellBuilder: (context, job) => KezinTableCell.text(
+                      AdminUsersFormatter(l10n).dateText(job.dueOn),
+                      status:
+                          job.dueSoon &&
+                              job.status != AccountDeletionStatus.completed
+                          ? KezinStatusLabel(
+                              label: l10n.deletionDueSoon,
+                              tone: KezinStatusTone.error,
+                            )
+                          : null,
+                    ),
+                  ),
+                  KezinTableColumn(
+                    label: l10n.deletionColumnHeld,
+                    flex: 2,
+                    width: 260,
+                    cellBuilder: (context, job) => KezinTableCell.text(
+                      job.heldScopes.isEmpty
+                          ? l10n.deletionNothingHeld
+                          : job.heldScopes
+                                .map((s) => '${s.scope}: ${s.reason}')
+                                .join('; '),
+                    ),
+                  ),
+                ],
+                pagination: page == null || page.totalPages <= 1
+                    ? null
+                    : KezinDesktopPagination(
+                        currentIndex: (page.page - 1).clamp(
+                          0,
+                          page.totalPages - 1,
+                        ),
+                        pageCount: page.totalPages,
+                        rangeLabel: l10n.usersPagination(
+                          page.page,
+                          page.totalPages,
+                        ),
+                        onChanged: (index) =>
+                            bloc.add(UserListPageChangedEvent(index + 1)),
+                      ),
+              ),
+            ),
+          ],
         );
       },
     );
   }
-
-  static String _date(String locale, String dueOn) => switch (DateTime.tryParse(
-    dueOn,
-  )) {
-    final date? => DateFormat.yMd(locale).format(date),
-    _ => dueOn,
-  };
 }

@@ -1,7 +1,7 @@
 import 'package:admin_users/gen/l10n/admin_users_localizations.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/data_requests/domain/entities/data_request.dart';
 import 'package:design_system/design_system.dart';
-import 'package:intl/intl.dart';
 
 extension DataRequestKindLabelX on DataRequestKind {
   String label(AdminUsersLocalizations l10n) => switch (this) {
@@ -40,8 +40,7 @@ extension DataRequestTextX on DataRequest {
   /// server's (`due_on`), never counted here (BRQ-13 R8).
   String jobText(AdminUsersLocalizations l10n) {
     final raw = dueOn;
-    final due = raw == null ? null : DateTime.tryParse(raw);
-    final date = due == null ? '' : DateFormat.yMd(l10n.localeName).format(due);
+    final date = raw == null ? '' : AdminUsersFormatter(l10n).dateText(raw);
     return switch (status) {
       DataRequestStatus.awaitingVerification => l10n.dsrJobAwaiting,
       DataRequestStatus.verified => l10n.dsrJobVerified,

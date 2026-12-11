@@ -1,6 +1,7 @@
 {
   "@@locale": "ru",
   "usersTitle": "Пользователи",
+  "usersScreensLabel": "Экраны раздела пользователей",
   "usersRefresh": "Обновить",
   "usersSearchHint": "Телефон, имя, ID пользователя или ID события",
   "usersSearch": "Найти",
@@ -250,7 +251,7 @@
   "dsrJobAwaiting": "Код отправлен на номер аккаунта; он действует 30 минут.",
   "dsrJobVerified": "Готов к выполнению",
   "dsrJobRejected": "Отклонён: выполнить его нельзя.",
-  "dsrJobExportStarted": "Выгрузка запущена, срок {date}. Файл JSON доставляется в приложении.",
+  "dsrJobExportStarted": "Выгрузка запущена (срок {date}). Файл JSON доставляется в приложении.",
   "@dsrJobExportStarted": {
     "placeholders": {
       "date": {
@@ -258,7 +259,7 @@
       }
     }
   },
-  "dsrJobDeletionStarted": "Вход заблокирован, удаление до {date}. Данные по жалобе или удержанию сохраняются.",
+  "dsrJobDeletionStarted": "Вход заблокирован (удаление до {date}). Данные по жалобе или удержанию сохраняются.",
   "@dsrJobDeletionStarted": {
     "placeholders": {
       "date": {
@@ -394,11 +395,8 @@
       }
     }
   },
-  "staffRoleChangeAction": "Роль",
   "staffDisableAction": "Отключить",
   "staffEnableAction": "Включить",
-  "staffRevokeAction": "Выйти",
-  "staffReissueAction": "Новая ссылка",
   "staffCreateTitle": "Создать аккаунт сотрудника",
   "staffCreateDescription": "Новый сотрудник получит одноразовую ссылку для установки пароля. Она показывается один раз после создания аккаунта.",
   "staffCreateSubmit": "Создать аккаунт",

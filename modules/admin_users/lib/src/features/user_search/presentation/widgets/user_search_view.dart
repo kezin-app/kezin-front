@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/widgets/users_section_header.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/admin_user_summary.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_status_filter.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
@@ -7,7 +10,6 @@ import 'package:admin_users/src/features/user_search/presentation/widgets/user_s
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_filter_panel.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_search_bar.dart';
-import 'package:admin_users/src/features/user_search/presentation/widgets/users_section_links.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -18,20 +20,11 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The users screen body (BRQ-13 S3 step 1): the table with its search and
-/// the filter panel beside it. A `403` shows "Not available for your role"
+/// the filter panel over the page. A `403` shows "Not available for your role"
 /// and nothing else; a failed reload with rows shown is an error snackbar,
 /// the table's own error state only appears with no rows.
-class UserSearchView extends StatefulWidget {
+class UserSearchView extends StatelessWidget {
   const UserSearchView({super.key});
-
-  @override
-  State<UserSearchView> createState() => _UserSearchViewState();
-}
-
-class _UserSearchViewState extends State<UserSearchView> {
-  static const double _panelWidth = 400;
-
-  bool _filtersOpen = false;
 
   @override
   Widget build(BuildContext context) =>
@@ -54,40 +47,45 @@ class _UserSearchViewState extends State<UserSearchView> {
             if (failure != null && failure.isForbidden) {
               return const Center(child: AdminNotAvailableState());
             }
-            return Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing24),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing24,
-                children: [
-                  Expanded(
-                    child: _UsersTable(
-                      state: state,
-                      onOpen: _open,
-                      onToggleFilters: () =>
-                          setState(() => _filtersOpen = !_filtersOpen),
-                    ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing24,
+              children: [
+                _UsersHeader(state: state),
+                Expanded(
+                  child: _UsersTable(
+                    state: state,
+                    onOpen: (user) => _open(context, user),
+                    onOpenFilters: () => _openFilters(context),
                   ),
-                  if (_filtersOpen)
-                    SizedBox(
-                      width: _panelWidth,
-                      child: UserSearchFilterPanel(
-                        status: state.query.status,
-                        onClose: () => setState(() => _filtersOpen = false),
-                        onApply: (status) => context.read<UserSearchBloc>().add(
-                          UserSearchStatusChangedEvent(status),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
       );
 
+  /// Opens the filters over the page, so the table keeps its width.
+  void _openFilters(BuildContext context) {
+    final bloc = context.read<UserSearchBloc>();
+    unawaited(
+      KezinDesktopFilterPanel.show(
+        context,
+        semanticLabel: context.l10n.usersFilters,
+        builder: (_, close) => UserSearchFilterPanel(
+          status: bloc.state.query.status,
+          onClose: close,
+          onApply: (status) {
+            bloc.add(UserSearchStatusChangedEvent(status));
+            close();
+          },
+        ),
+      ),
+    );
+  }
+
   /// Opens the profile of [user] (BRQ-13 S3 step 2).
-  void _open(AdminUserSummary user) =>
+  void _open(BuildContext context, AdminUserSummary user) =>
       context.openAdminPath(AdminUsersPaths.profileOf(user.userId));
 }
 
@@ -95,18 +93,19 @@ class _UsersTable extends StatelessWidget {
   const _UsersTable({
     required this.state,
     required this.onOpen,
-    required this.onToggleFilters,
+    required this.onOpenFilters,
   });
 
   final UserSearchState state;
   final ValueChanged<AdminUserSummary> onOpen;
-  final VoidCallback onToggleFilters;
+  final VoidCallback onOpenFilters;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final bloc = context.read<UserSearchBloc>();
-    final loading = state.status.isLoading;
+    // Before the first request the list is not known to be empty.
+    final loading = state.status.isInitial || state.status.isLoading;
     final failure = state.users.isEmpty ? state.failure : null;
     final query = state.query;
     final filtered = query.status != UserStatusFilter.all;
@@ -119,48 +118,25 @@ class _UsersTable extends StatelessWidget {
       onUserTap: onOpen,
       header: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
-          UsersSectionLinks(
-            builder: (context, links) => KezinTableHeader(
-              title: l10n.usersTitle,
-              recordCount: failure == null ? state.totalItems : null,
-              actions: [
-                KezinButton(
-                  label: l10n.usersRefresh,
-                  type: KezinButtonType.text,
-                  loading: loading && state.refreshing,
-                  onPressed: loading && !state.refreshing
-                      ? null
-                      : () => bloc.add(
-                          const UserSearchRefreshedEvent(fromButton: true),
-                        ),
-                ),
-                ...links,
-              ],
-              search: UsersSearchBar(
-                initialValue: query.text,
-                activeSearch: query.text,
-                onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
-              ),
-              filtersAction: KezinButton(
-                label: filtered
-                    ? l10n.usersFiltersWithCount(1)
-                    : l10n.usersFilters,
-                type: KezinButtonType.outlined,
-                onPressed: onToggleFilters,
-              ),
+          KezinFilterRow(
+            search: UsersSearchBar(
+              initialValue: query.text,
+              activeSearch: query.text,
+              onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
+            ),
+            action: KezinButton(
+              label: filtered
+                  ? l10n.usersFiltersWithCount(1)
+                  : l10n.usersFilters,
+              type: KezinButtonType.outlined,
+              onPressed: onOpenFilters,
             ),
           ),
           UserSearchByChips(
             selected: query.searchBy,
             onChanged: (by) => bloc.add(UserSearchByChangedEvent(by)),
-          ),
-          Text(
-            l10n.usersSearchHelp,
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
-            ),
           ),
         ],
       ),
@@ -173,6 +149,38 @@ class _UsersTable extends StatelessWidget {
               onChanged: (index) =>
                   bloc.add(UserSearchPageChangedEvent(index + 1)),
             ),
+    );
+  }
+}
+
+class _UsersHeader extends StatelessWidget {
+  const _UsersHeader({required this.state});
+
+  final UserSearchState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    // Before the first request the list is not known to be empty.
+    final loading = state.status.isInitial || state.status.isLoading;
+    final failed = state.users.isEmpty && state.failure != null;
+    return UsersSectionHeader(
+      screen: UsersSectionScreen.users,
+      title: l10n.usersTitle,
+      description: l10n.usersSearchHelp,
+      recordCount: failed ? null : state.totalItems,
+      actions: [
+        KezinButton(
+          label: l10n.usersRefresh,
+          type: KezinButtonType.text,
+          loading: loading && state.refreshing,
+          onPressed: loading && !state.refreshing
+              ? null
+              : () => context.read<UserSearchBloc>().add(
+                  const UserSearchRefreshedEvent(fromButton: true),
+                ),
+        ),
+      ],
     );
   }
 }
