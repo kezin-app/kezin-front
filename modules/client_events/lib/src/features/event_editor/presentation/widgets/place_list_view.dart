@@ -1,26 +1,25 @@
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_list/place_list_bloc.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_category_chips.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_tile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The popular places grouped "Nature" and "Venues", with a name search and
-/// a filter by the event's category (BRQ-04 S7.1). A failed catalog keeps
-/// "Enter address" one tap away (A21).
+/// «Популярные места» (BRQ-04 S7.1): a name search, the category chips and
+/// the places grouped "Nature" and "Venues"; a name search shows what it
+/// found as one list. A catalog that did not load takes the place of the
+/// list with Retry (A21); "Enter address" is the screen's own bottom action.
 class PlaceListView extends StatelessWidget {
-  const PlaceListView({
-    required this.canFilterByCategory,
-    required this.onOpen,
-    required this.onEnterAddress,
-    super.key,
-  });
+  const PlaceListView({required this.onOpen, super.key});
 
-  final bool canFilterByCategory;
   final ValueChanged<PlaceSummary> onOpen;
-  final VoidCallback onEnterAddress;
+
+  static const _inset = EdgeInsets.symmetric(
+    horizontal: KezinSpacing.spacing16,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -28,55 +27,59 @@ class PlaceListView extends StatelessWidget {
     final bloc = context.read<PlaceListBloc>();
     return BlocBuilder<PlaceListBloc, PlaceListState>(
       builder: (context, state) {
-        final nature = state.places.where((place) => place.isNature).toList();
-        final venues = state.places.where((place) => !place.isNature).toList();
+        final failed = state.status.isError;
         return ListView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.only(
+            top: KezinSpacing.spacing16,
+            bottom: KezinSpacing.spacing24,
+          ),
           children: [
-            KezinSearchBar(
-              placeholder: l10n.eventPlaceSearchLabel,
-              onChanged: (value) =>
-                  bloc.add(PlaceListEvent.queryChanged(value)),
+            Padding(
+              padding: _inset,
+              child: KezinSearchBar(
+                placeholder: l10n.eventPlaceSearchLabel,
+                enabled: !failed,
+                onChanged: (value) =>
+                    bloc.add(PlaceListEvent.queryChanged(value)),
+              ),
             ),
-            if (canFilterByCategory)
-              Padding(
-                padding: const EdgeInsets.only(top: KezinSpacing.spacing12),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: KezinFilterChip(
-                    label: l10n.eventPlaceFitsCategory,
-                    selected: state.filterByCategory,
-                    onSelected: (_) =>
-                        bloc.add(const PlaceListEvent.categoryFilterToggled()),
-                  ),
+            if (!failed) ...[
+              const SizedBox(height: KezinSpacing.spacing24),
+              const PlaceCategoryChips(),
+            ],
+            const SizedBox(height: KezinSpacing.spacing24),
+            Padding(
+              padding: _inset,
+              child: switch (state.status) {
+                ErrorStateStatus() => KezinStateView(
+                  type: KezinStateViewType.offline,
+                  title: l10n.eventPlaceCatalogErrorTitle,
+                  description: l10n.eventPlaceCatalogErrorDescription,
+                  actionLabel: l10n.eventPlaceRetry,
+                  onAction: () => bloc.add(const PlaceListEvent.started()),
                 ),
-              ),
-            const SizedBox(height: KezinSpacing.spacing16),
-            switch (state.status) {
-              ErrorStateStatus() => KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
-                title: l10n.eventPlaceErrorTitle,
-                description: l10n.eventPlaceErrorDescription,
-                primaryActionLabel: l10n.eventPlaceTabAddress,
-                onPrimaryAction: onEnterAddress,
-                secondaryActionLabel: l10n.eventPlaceRetry,
-                onSecondaryAction: () =>
-                    bloc.add(const PlaceListEvent.started()),
-              ),
-              SuccessStateStatus() when state.places.isEmpty => KezinAnswerPage(
-                status: KezinAnswerPageStatus.empty,
-                title: l10n.eventPlaceEmptyTitle,
-                description: l10n.eventPlaceEmptyDescription,
-                primaryActionLabel: l10n.eventPlaceTabAddress,
-                onPrimaryAction: onEnterAddress,
-              ),
-              SuccessStateStatus() => PlaceGroups(
-                nature: nature,
-                venues: venues,
-                onOpen: onOpen,
-              ),
-              _ => const KezinSkeleton(type: KezinSkeletonType.card),
-            },
+                SuccessStateStatus() when state.places.isEmpty =>
+                  KezinStateView(
+                    title: l10n.eventPlaceEmptyTitle,
+                    description: state.isSearchResult
+                        ? l10n.eventPlaceEmptyDescription
+                        : l10n.eventPlaceEmptyCategoryDescription,
+                  ),
+                SuccessStateStatus() when state.isSearchResult =>
+                  PlaceSearchResults(
+                    places: state.places,
+                    eventAt: bloc.params.startAt,
+                    onOpen: onOpen,
+                  ),
+                SuccessStateStatus() => PlaceGroups(
+                  places: state.places,
+                  eventAt: bloc.params.startAt,
+                  onOpen: onOpen,
+                ),
+                _ => const KezinSkeleton(type: KezinSkeletonType.card),
+              },
+            ),
           ],
         );
       },
@@ -87,37 +90,78 @@ class PlaceListView extends StatelessWidget {
 /// The two groups of places, each with a heading.
 class PlaceGroups extends StatelessWidget {
   const PlaceGroups({
-    required this.nature,
-    required this.venues,
+    required this.places,
     required this.onOpen,
+    this.eventAt,
     super.key,
   });
 
-  final List<PlaceSummary> nature;
-  final List<PlaceSummary> venues;
+  final List<PlaceSummary> places;
   final ValueChanged<PlaceSummary> onOpen;
+
+  /// The event start the hours are shown for.
+  final DateTime? eventAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final nature = places.where((place) => place.isNature);
+    final venues = places.where((place) => !place.isNature);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing24,
+      children: [
+        if (nature.isNotEmpty)
+          KezinSectionHeader(
+            title: l10n.eventPlaceGroupNature,
+            description: l10n.eventPlaceGroupNatureHint,
+          ),
+        for (final place in nature)
+          PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
+        if (venues.isNotEmpty)
+          KezinSectionHeader(
+            title: l10n.eventPlaceGroupVenues,
+            description: l10n.eventPlaceGroupVenuesHint,
+          ),
+        for (final place in venues)
+          PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
+      ],
+    );
+  }
+}
+
+/// What a name search found, with the way out for a place that is not in
+/// the catalog.
+class PlaceSearchResults extends StatelessWidget {
+  const PlaceSearchResults({
+    required this.places,
+    required this.onOpen,
+    this.eventAt,
+    super.key,
+  });
+
+  final List<PlaceSummary> places;
+  final ValueChanged<PlaceSummary> onOpen;
+
+  /// The event start the hours are shown for.
+  final DateTime? eventAt;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing12,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing24,
       children: [
-        if (nature.isNotEmpty)
-          Text(
-            l10n.eventPlaceGroupNature,
-            style: context.kezinTextEmphasized.titleLarge,
+        KezinSectionHeader(title: l10n.eventPlaceFound(places.length)),
+        for (final place in places)
+          PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
+        Text(
+          l10n.eventPlaceNotInCatalog,
+          style: context.kezinText.bodySmall?.copyWith(
+            color: context.kezinColors.onSurfaceVariant,
           ),
-        for (final place in nature)
-          PlaceTile(place: place, onTap: () => onOpen(place)),
-        if (venues.isNotEmpty)
-          Text(
-            l10n.eventPlaceGroupVenues,
-            style: context.kezinTextEmphasized.titleLarge,
-          ),
-        for (final place in venues)
-          PlaceTile(place: place, onTap: () => onOpen(place)),
+        ),
       ],
     );
   }

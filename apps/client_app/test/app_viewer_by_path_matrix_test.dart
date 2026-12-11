@@ -187,6 +187,12 @@ const List<PathRow> _rows = [
     signedIn: NeedsArguments(),
   ),
   PathRow(
+    '/create-event/address',
+    brq: 'BRQ-01 A27 (a step of the form)',
+    guest: SignIn(pending: _createEventIntent),
+    signedIn: Content([EventAddressSearchRoute.name]),
+  ),
+  PathRow(
     ClientSafetyPaths.block,
     brq: 'BRQ-01 R1; BRQ-11',
     guest: SignIn(),

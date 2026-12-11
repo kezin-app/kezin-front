@@ -437,13 +437,10 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPlaceTitle => 'Кездесу орны';
 
   @override
-  String get eventPlaceTabPlaces => 'Танымал орындар';
+  String get eventPlaceEnterAddress => 'Мекенжайды енгізу';
 
   @override
-  String get eventPlaceTabAddress => 'Мекенжайды енгізу';
-
-  @override
-  String get eventPlaceSearchLabel => 'Атауы бойынша іздеу';
+  String get eventPlaceSearchLabel => 'Орын атауы';
 
   @override
   String get eventPlaceFitsCategory => 'Санатыма сәйкес';
@@ -481,6 +478,55 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get eventPlaceAllCategories => 'Барлығы';
+
+  @override
+  String get eventPlaceGroupNatureHint =>
+      'Таулар, соқпақтар, саябақтар, көлдер';
+
+  @override
+  String get eventPlaceGroupVenuesHint => 'Кафе, антикафе, студиялар, залдар';
+
+  @override
+  String eventPlaceFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count орын табылды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceNotInCatalog =>
+      'Қажетті орынды таппадыңыз ба? «Мекенжайды енгізу» түймесін басыңыз — кездесуде орын карточкасы емес, мекенжай көрсетіледі.';
+
+  @override
+  String get eventPlaceEmptyCategoryDescription =>
+      '«Барлығы» дегенді таңдаңыз немесе мекенжайды енгізіңіз.';
+
+  @override
+  String get eventPlaceCatalogErrorTitle => 'Орындар каталогы жүктелмеді';
+
+  @override
+  String get eventPlaceCatalogErrorDescription =>
+      'Интернетті тексеріп, қайталаңыз. Мекенжайды төмендегі түйме арқылы қолмен енгізуге болады.';
+
+  @override
+  String eventPlaceMeetupsHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Мұнда $count кездесу',
+      zero: 'Кездесулер әзірге жоқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventPlaceAddressTitle => 'Кездесу мекенжайы';
 
   @override
   String eventPlaceHoursOpen(String hours) {

@@ -20,8 +20,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// «Где» (Figma `Editor/Sheet/Where`, BRQ-04 S7, R6): the Event Location,
 /// a catalog place or an address, and the optional Meeting Point as a text.
-/// «Выбрать из популярных мест», «Ввести адрес» and «Изменить место» open
-/// the place picker; «Ввести адрес» works without the catalog (A21).
+/// «Выбрать из популярных мест» and «Изменить место» open the place picker,
+/// «Ввести адрес» the address entry, which works without the catalog (A21).
 class EventEditorWhereSheet extends StatefulWidget {
   const EventEditorWhereSheet({super.key});
 
@@ -53,12 +53,13 @@ class _EventEditorWhereSheetState extends State<EventEditorWhereSheet> {
     final bloc = context.read<EventEditorBloc>();
     final draft = bloc.state.draft;
     final picked = await context.router.push<DraftLocation>(
-      EventPlacePickerRoute(
-        addressFirst: address,
-        categoryId: draft.categoryId,
-        startAt: draft.startAt,
-        endAt: draft.endAt,
-      ),
+      address
+          ? const EventAddressSearchRoute()
+          : EventPlacePickerRoute(
+              categoryId: draft.categoryId,
+              startAt: draft.startAt,
+              endAt: draft.endAt,
+            ),
     );
     if (picked == null) return;
     bloc.add(
@@ -124,9 +125,7 @@ class _EventEditorWhereSheetState extends State<EventEditorWhereSheet> {
                 KezinButton(
                   label: l10n.eventEditorWhereChange,
                   type: KezinButtonType.text,
-                  onPressed: () => unawaited(
-                    _pick(address: location.placeId == null),
-                  ),
+                  onPressed: () => unawaited(_pick(address: false)),
                 ),
               ],
               if (locationError != null)

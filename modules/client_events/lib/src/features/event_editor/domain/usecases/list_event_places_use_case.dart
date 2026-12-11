@@ -17,6 +17,11 @@ class ListEventPlacesParams extends Equatable {
   final DateTime? startAt;
   final DateTime? endAt;
 
+  static const minQueryLength = 2;
+
+  /// The query is long enough to search by name (D-13).
+  bool get isSearch => query.trim().length >= minQueryLength;
+
   @override
   List<Object?> get props => [query, categoryId, startAt, endAt];
 }
@@ -29,18 +34,14 @@ class ListEventPlacesUseCase
     extends UseCase<List<PlaceSummary>, ListEventPlacesParams> {
   ListEventPlacesUseCase(this._repository);
 
-  static const minQueryLength = 2;
-
   final EventPlaceRepository _repository;
 
   @override
-  FutureEither<List<PlaceSummary>> call(ListEventPlacesParams params) {
-    final query = params.query.trim();
-    return _repository.listPlaces(
-      query: query.length >= minQueryLength ? query : null,
-      categoryId: params.categoryId,
-      startAt: params.startAt,
-      endAt: params.endAt,
-    );
-  }
+  FutureEither<List<PlaceSummary>> call(ListEventPlacesParams params) =>
+      _repository.listPlaces(
+        query: params.isSearch ? params.query.trim() : null,
+        categoryId: params.categoryId,
+        startAt: params.startAt,
+        endAt: params.endAt,
+      );
 }

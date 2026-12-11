@@ -6,114 +6,89 @@ import 'package:client_events/src/common/presentation/extensions/client_events_c
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart';
-import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_list/place_list_bloc.dart';
-import 'package:client_events/src/features/event_editor/presentation/widgets/address_search_view.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/place_list_view.dart';
-import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The Event Location picker (BRQ-04 S7): popular places, or an address with
-/// a map point. With [addressFirst] («Ввести адрес») it opens on the address
-/// search. Closes with the chosen [DraftLocation]; closing without a choice
-/// returns null.
+/// The Event Location picker (Figma «Популярные места», BRQ-04 S7): the
+/// catalog of popular places, with «Ввести адрес» always at the bottom
+/// (S7.5, A21). Closes with the chosen [DraftLocation]; closing without a
+/// choice returns null.
 @RoutePage()
-class EventPlacePickerScreen extends StatefulWidget {
+class EventPlacePickerScreen extends StatelessWidget {
   const EventPlacePickerScreen({
-    this.addressFirst = false,
     this.categoryId,
     this.startAt,
     this.endAt,
     super.key,
   });
 
-  final bool addressFirst;
-
-  /// The event's category, for "Fits my category".
+  /// The event's category, selected in the filter from the start.
   final String? categoryId;
 
   /// The event time the places' hours are judged against (A19).
   final DateTime? startAt;
   final DateTime? endAt;
 
-  @override
-  State<EventPlacePickerScreen> createState() => _EventPlacePickerScreenState();
-}
-
-class _EventPlacePickerScreenState extends State<EventPlacePickerScreen> {
-  late final PlaceListBloc _places = context.di<PlaceListBloc>(
-    param1: ListEventPlacesParams(
-      categoryId: widget.categoryId,
-      startAt: widget.startAt,
-      endAt: widget.endAt,
-    ),
-  )..add(const PlaceListEvent.started());
-  late final AddressSearchBloc _addresses = context.di<AddressSearchBloc>();
-  late int _tab = widget.addressFirst ? 1 : 0;
-
-  @override
-  void dispose() {
-    unawaited(_places.close());
-    unawaited(_addresses.close());
-    super.dispose();
-  }
-
-  Future<void> _open(PlaceSummary place) async {
-    final picked = await context.router.push<DraftLocation>(
-      EventPlaceDetailRoute(
-        placeId: place.id,
-        startAt: widget.startAt,
-        endAt: widget.endAt,
-      ),
-    );
-    if (picked != null && mounted) {
+  /// Opens a step of the picker and closes with what was chosen there.
+  Future<void> _pick(
+    BuildContext context,
+    PageRouteInfo<Object?> step,
+  ) async {
+    final picked = await context.router.push<DraftLocation>(step);
+    if (picked != null && context.mounted) {
       unawaited(context.router.maybePop(picked));
     }
   }
 
+  void _open(BuildContext context, PlaceSummary place) => unawaited(
+    _pick(
+      context,
+      EventPlaceDetailRoute(
+        placeId: place.id,
+        startAt: startAt,
+        endAt: endAt,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider.value(value: _places),
-        BlocProvider.value(value: _addresses),
-      ],
+    final languageCode = Localizations.localeOf(context).languageCode;
+    return BlocProvider(
+      create: (context) =>
+          context.di<PlaceListBloc>(
+              param1: ListEventPlacesParams(
+                categoryId: categoryId,
+                startAt: startAt,
+                endAt: endAt,
+              ),
+            )
+            ..add(const PlaceListEvent.started())
+            ..add(
+              PlaceListEvent.categoriesRequested(languageCode),
+            ),
       child: Scaffold(
-        appBar: KezinAppBar(
+        appBar: KezinModalAppBar(
           title: l10n.eventPlaceTitle,
-          onBack: () => unawaited(context.router.maybePop()),
+          cancelLabel: l10n.eventEditorCancel,
+          onCancel: () => unawaited(context.router.maybePop()),
         ),
         body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: KezinSegmentedControl(
-                  segments: [
-                    KezinSegment(label: l10n.eventPlaceTabPlaces),
-                    KezinSegment(label: l10n.eventPlaceTabAddress),
-                  ],
-                  selectedIndex: _tab,
-                  onChanged: (index) => setState(() => _tab = index),
-                ),
-              ),
-              Expanded(
-                child: _tab == 0
-                    ? PlaceListView(
-                        canFilterByCategory: widget.categoryId != null,
-                        onOpen: (place) => unawaited(_open(place)),
-                        onEnterAddress: () => setState(() => _tab = 1),
-                      )
-                    : AddressSearchView(
-                        onPicked: (location) =>
-                            unawaited(context.router.maybePop(location)),
-                      ),
-              ),
-            ],
+          top: false,
+          bottom: false,
+          child: PlaceListView(onOpen: (place) => _open(context, place)),
+        ),
+        bottomNavigationBar: KezinBottomActionBar(
+          primary: KezinBottomAction(
+            label: l10n.eventPlaceEnterAddress,
+            onPressed: () => unawaited(
+              _pick(context, const EventAddressSearchRoute()),
+            ),
           ),
         ),
       ),

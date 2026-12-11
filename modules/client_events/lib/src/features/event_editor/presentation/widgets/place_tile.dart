@@ -11,12 +11,16 @@ import 'package:shared/shared.dart';
 class PlaceTile extends StatelessWidget {
   const PlaceTile({
     required this.place,
+    this.eventAt,
     this.onTap,
     this.selected = false,
     super.key,
   });
 
   final PlaceSummary place;
+
+  /// The event start: the hours are named with its date.
+  final DateTime? eventAt;
 
   /// Opens the place; null for the chosen place of the «Где» sheet.
   final VoidCallback? onTap;
@@ -31,12 +35,13 @@ class PlaceTile extends StatelessWidget {
       place.addressText,
     ].whereType<String>().where((part) => part.isNotEmpty).join(' · ');
     final hours = [
+      placeHoursDateText(context, place, eventAt),
       placeHoursText(context, place),
       placeCheckedText(context, place),
     ].whereType<String>().join(' · ');
     return KezinLocationCard(
       title: place.name,
-      activityLabel: context.l10n.eventPlaceUpcoming(place.upcomingEvents),
+      activityLabel: context.l10n.eventPlaceMeetupsHere(place.upcomingEvents),
       kindLabel: place.kindLabel,
       cover: placeImage(context, place.coverUrl, logicalWidth: 400),
       coverAlt: place.coverAlt ?? place.name,

@@ -1,4 +1,5 @@
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/common/time/almaty_wall_time.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:core/core.dart';
 import 'package:flutter/foundation.dart';
@@ -37,6 +38,21 @@ String placeHoursText(BuildContext context, PlaceSummary place) {
     if (parts.isNotEmpty) return parts.join(' · ');
   }
   return l10n.eventPlaceHoursUnknown;
+}
+
+/// "Sat, Nov 14": the Almaty date of the event the opening hours are for
+/// (BRQ-04 S7.2); null without an event time, or for a place without hours
+/// by date (an access rule).
+String? placeHoursDateText(
+  BuildContext context,
+  PlaceSummary place,
+  DateTime? eventAt,
+) {
+  if (eventAt == null || place.hours == null) return null;
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  return toBeginningOfSentenceCase(
+    DateFormat.MMMEd(locale).format(almatyWallTime(eventAt)),
+  );
 }
 
 /// "As of 12 Nov 2026" for the date the hours were last checked; null
