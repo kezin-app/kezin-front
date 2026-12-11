@@ -4,6 +4,7 @@
 // and the real guest store on in-memory storage, over the fake catalog.
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/src/common/config/constants/client_feed_navigation_paths.dart';
+import 'package:client_feed/src/features/onboarding/domain/usecases/should_show_onboarding_use_case.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
