@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart' show DeepLink;
-import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
@@ -40,7 +39,7 @@ class App extends StatefulWidget {
   State<App> createState() => _AppState();
 }
 
-class _AppState extends State<App> with WidgetsBindingObserver {
+class _AppState extends State<App> {
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter(
@@ -142,13 +141,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
   late final MaintenanceBloc _maintenanceBloc = sl<MaintenanceBloc>();
-  late final LocaleBloc _localeBloc = sl<LocaleBloc>()
-    ..add(
-      LocaleEvent.started(
-        deviceLanguageCode:
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-      ),
-    );
 
   /// Pushes the phone verification; once it ends as verified the refreshed
   /// user is awaited, so the next gate call sees the verified phone.
@@ -179,7 +171,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     registerPendingActions(_pendingActions);
     // The publication of an event runs the checks before a first
     // publication through the same gate as the join (Story 105.4).
@@ -212,35 +203,13 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     _incomingLinks.markReady();
   }
 
-  // The app's language may have been changed in the system settings while
-  // the app was open or in the background: the choice is read again.
-  @override
-  void didChangeLocales(List<Locale>? locales) => _readLanguageAgain();
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _readLanguageAgain();
-  }
-
-  void _readLanguageAgain() {
-    if (_localeBloc.isClosed) return;
-    _localeBloc.add(
-      LocaleEvent.started(
-        deviceLanguageCode:
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-      ),
-    );
-  }
-
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _accountState.dispose();
     _sessionEnd.dispose();
     _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
-    unawaited(_localeBloc.close());
     unawaited(_appUpdateBloc.close());
     unawaited(_maintenanceBloc.close());
     _appRouter.dispose();
@@ -269,89 +238,91 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       providers: [
         BlocProvider.value(value: _navigationBloc),
         BlocProvider.value(value: _userBloc),
-        BlocProvider.value(value: _localeBloc),
       ],
-      child: AppUpdateScope(
-        bloc: _appUpdateBloc,
-        child: MaintenanceScope(
-          bloc: _maintenanceBloc,
-          apiClientFactory: _apiClientFactory,
-          child: AppThemeScope(
-            builder: (context, themeMode, child) =>
-                BlocBuilder<LocaleBloc, LocaleState>(
-                  builder: (context, localeState) => CoreNavigationListener(
-                    onAuthenticated: () =>
-                        unawaited(_sessionStart.onAuthenticated()),
-                    onLoggedOut: _logout,
-                    onRefreshUser: () {
-                      _userBloc.add(const UserEvent.refreshUser());
-                    },
-                    onNavigationError: _handleNavigationError,
-                    router: _appRouter,
-                    child: MaterialApp.router(
-                      builder: (context, child) => DebugOverlay(
-                        navigatorKey: _appRouter.navigatorKey,
-                        bannerColor: context.kezinColors.primary,
-                        environment: Env.flavor,
-                        // Above the navigator, so nothing it shows escapes the
-                        // blocking update state (Story 101.8, D4).
-                        // The maintenance state sits below it: a mandatory
-                        // update wins (Story 101.9).
-                        child: MandatoryUpdateOverlay(
-                          child: MaintenanceOverlay(
-                            // Sends the scans queued offline (Story 108.2).
-                            child: BlocBuilder<UserBloc, UserState>(
-                              buildWhen: (previous, next) =>
-                                  previous.user?.id != next.user?.id,
-                              builder: (context, userState) => PushHost(
-                                signedIn: userState.user != null,
-                                onOpen: _incomingLinks.open,
-                                child: PendingScanSync(
-                                  userId: userState.user?.id,
-                                  // Sends the reports queued offline (Story
-                                  // 111.1); its snackbar shows above pages.
-                                  child: PendingReportsSync(
-                                    signedIn: userState.user != null,
-                                    child: child ?? const SizedBox.shrink(),
+      child: LocaleScope(
+        child: AppUpdateScope(
+          bloc: _appUpdateBloc,
+          child: MaintenanceScope(
+            bloc: _maintenanceBloc,
+            apiClientFactory: _apiClientFactory,
+            child: AppThemeScope(
+              builder: (context, themeMode, child) =>
+                  BlocBuilder<LocaleBloc, LocaleState>(
+                    builder: (context, localeState) => CoreNavigationListener(
+                      onAuthenticated: () =>
+                          unawaited(_sessionStart.onAuthenticated()),
+                      onLoggedOut: _logout,
+                      onRefreshUser: () {
+                        _userBloc.add(const UserEvent.refreshUser());
+                      },
+                      onNavigationError: _handleNavigationError,
+                      router: _appRouter,
+                      child: MaterialApp.router(
+                        builder: (context, child) => DebugOverlay(
+                          navigatorKey: _appRouter.navigatorKey,
+                          bannerColor: context.kezinColors.primary,
+                          environment: Env.flavor,
+                          // Above the navigator, so nothing it shows escapes
+                          // the blocking update state (Story 101.8, D4).
+                          // The maintenance state sits below it: a mandatory
+                          // update wins (Story 101.9).
+                          child: MandatoryUpdateOverlay(
+                            child: MaintenanceOverlay(
+                              // Sends the scans queued offline (Story 108.2).
+                              child: BlocBuilder<UserBloc, UserState>(
+                                buildWhen: (previous, next) =>
+                                    previous.user?.id != next.user?.id,
+                                builder: (context, userState) => PushHost(
+                                  signedIn: userState.user != null,
+                                  onOpen: _incomingLinks.open,
+                                  child: PendingScanSync(
+                                    userId: userState.user?.id,
+                                    // Sends the reports queued offline (Story
+                                    // 111.1); its snackbar shows above pages.
+                                    child: PendingReportsSync(
+                                      signedIn: userState.user != null,
+                                      child: child ?? const SizedBox.shrink(),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
                         ),
+                        debugShowCheckedModeBanner: false,
+                        routerConfig: _appRouter.config(
+                          deepLinkTransformer: (uri) async =>
+                              _incomingLinks.observe(uri),
+                          // A link the router cannot match (every Kezin link:
+                          // `IncomingLinks` opens it) starts the app normally.
+                          deepLinkBuilder: (link) =>
+                              link.isValid ? link : DeepLink.defaultPath,
+                          navigatorObservers: () => [
+                            TalkerRouteObserver(context.di<Talker>()),
+                          ],
+                        ),
+                        theme: KezinTheme.light(),
+                        darkTheme: KezinTheme.dark(),
+                        themeMode: themeMode,
+                        localizationsDelegates:
+                            AppLocalizationConfig.appLocalizationsDelegates,
+                        supportedLocales:
+                            AppLocalizationConfig.supportedLocales,
+                        locale: switch (localeState.languageCode) {
+                          final String languageCode => Locale(languageCode),
+                          null => null,
+                        },
+                        localeResolutionCallback:
+                            (deviceLocale, supportedLocales) =>
+                                resolveSupportedLocale(
+                                  deviceLocale,
+                                  supportedLocales,
+                                  fallback: AppLocalizationConfig.defaultLocale,
+                                ),
                       ),
-                      debugShowCheckedModeBanner: false,
-                      routerConfig: _appRouter.config(
-                        deepLinkTransformer: (uri) async =>
-                            _incomingLinks.observe(uri),
-                        // A link the router cannot match (every Kezin link:
-                        // `IncomingLinks` opens it) starts the app normally.
-                        deepLinkBuilder: (link) =>
-                            link.isValid ? link : DeepLink.defaultPath,
-                        navigatorObservers: () => [
-                          TalkerRouteObserver(context.di<Talker>()),
-                        ],
-                      ),
-                      theme: KezinTheme.light(),
-                      darkTheme: KezinTheme.dark(),
-                      themeMode: themeMode,
-                      localizationsDelegates:
-                          AppLocalizationConfig.appLocalizationsDelegates,
-                      supportedLocales: AppLocalizationConfig.supportedLocales,
-                      locale: switch (localeState.languageCode) {
-                        final String languageCode => Locale(languageCode),
-                        null => null,
-                      },
-                      localeResolutionCallback:
-                          (deviceLocale, supportedLocales) =>
-                              resolveSupportedLocale(
-                                deviceLocale,
-                                supportedLocales,
-                                fallback: AppLocalizationConfig.defaultLocale,
-                              ),
                     ),
                   ),
-                ),
+            ),
           ),
         ),
       ),
