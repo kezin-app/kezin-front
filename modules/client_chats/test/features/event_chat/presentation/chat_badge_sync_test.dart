@@ -142,6 +142,39 @@ void main() {
     expect(tester.state(find.byType(_Probe)), same(state));
   });
 
+  testWidgets('sign-out may rebuild a listener outside the badge subtree', (
+    tester,
+  ) async {
+    final userId = ValueNotifier<String?>('user-1');
+    addTearDown(userId.dispose);
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(
+          children: [
+            ListenableBuilder(
+              listenable: tracker,
+              builder: (context, _) => Text('unread ${tracker.total}'),
+            ),
+            ValueListenableBuilder(
+              valueListenable: userId,
+              builder: (context, id, _) =>
+                  ChatBadgeSync(userId: id, child: const _Probe()),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(find.text('unread 4'), findsOneWidget);
+
+    userId.value = null;
+    await tester.pump();
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('unread 0'), findsOneWidget);
+  });
+
   testWidgets('without the use case nothing happens and nothing throws', (
     tester,
   ) async {

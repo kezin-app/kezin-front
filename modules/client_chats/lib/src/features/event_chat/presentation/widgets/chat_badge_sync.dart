@@ -39,12 +39,17 @@ class _ChatBadgeSyncState extends State<ChatBadgeSync>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.userId == widget.userId) return;
     if (widget.userId == null) {
-      if (sl.isRegistered<ChatUnreadTracker>()) {
-        sl<ChatUnreadTracker>().clear();
-      }
+      // After the frame: the tracker also has listeners outside this subtree,
+      // which must not be marked for a rebuild during this one.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _forget());
     } else {
       _refresh();
     }
+  }
+
+  void _forget() {
+    if (mounted && widget.userId != null) return;
+    if (sl.isRegistered<ChatUnreadTracker>()) sl<ChatUnreadTracker>().clear();
   }
 
   @override

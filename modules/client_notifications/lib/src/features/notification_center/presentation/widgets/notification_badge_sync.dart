@@ -44,12 +44,18 @@ class _NotificationBadgeSyncState extends State<NotificationBadgeSync>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.userId == widget.userId) return;
     if (widget.userId == null) {
-      if (sl.isRegistered<NotificationUnreadTracker>()) {
-        sl<NotificationUnreadTracker>().clear();
-      }
+      // After the frame: the tracker also has listeners outside this subtree,
+      // which must not be marked for a rebuild during this one.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _forget());
     } else {
       _refresh();
     }
+  }
+
+  void _forget() {
+    if (mounted && widget.userId != null) return;
+    if (sl.isRegistered<NotificationUnreadTracker>())
+      sl<NotificationUnreadTracker>().clear();
   }
 
   @override
