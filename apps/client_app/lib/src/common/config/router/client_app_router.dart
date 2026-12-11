@@ -7,7 +7,6 @@ import 'package:client_app/src/common/presentation/screens/notifications_tab_scr
 import 'package:client_app/src/common/presentation/screens/profile_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
-import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';

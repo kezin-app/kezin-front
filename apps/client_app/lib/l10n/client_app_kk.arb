@@ -5,47 +5,6 @@
   "mainNavigationCreate": "Құру",
   "mainNavigationNotifications": "Хабарлар",
   "mainNavigationProfile": "Профиль",
-  "profilePreferencesNotificationsAndSounds": "Хабарландырулар мен дыбыстар",
-  "profilePreferencesAppearance": "Сыртқы көрініс",
-  "profilePreferencesLanguage": "Тіл",
-  "profilePreferencesDevices": "Құрылғылар",
-  "profileSupportFaq": "Жиі қойылатын сұрақтар",
-  "profileSupportSupport": "Қолдау",
-  "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
-  "@appVersionWithBuild": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "appNameValue": "Қолданба: {appName}",
-  "@appNameValue": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      }
-    }
-  },
-  "appPackageNameValue": "Пакет: {packageName}",
-  "@appPackageNameValue": {
-    "placeholders": {
-      "packageName": {
-        "type": "String"
-      }
-    }
-  },
-  "appBuildNumberValue": "Жинақ нөмірі: {buildNumber}",
-  "@appBuildNumberValue": {
-    "placeholders": {
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
   "sessionLoadFailureTitle": "Сессияны жүктеу мүмкін болмады",
   "retry": "Қайталау",
   "sessionExpiredTitle": "Сессия мерзімі аяқталды",

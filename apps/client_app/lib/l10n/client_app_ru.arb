@@ -5,47 +5,6 @@
   "mainNavigationCreate": "Создать",
   "mainNavigationNotifications": "Уведомления",
   "mainNavigationProfile": "Профиль",
-  "profilePreferencesNotificationsAndSounds": "Уведомления и звуки",
-  "profilePreferencesAppearance": "Внешний вид",
-  "profilePreferencesLanguage": "Язык",
-  "profilePreferencesDevices": "Устройства",
-  "profileSupportFaq": "Частые вопросы",
-  "profileSupportSupport": "Поддержка",
-  "appVersionWithBuild": "Версия {version} ({buildNumber})",
-  "@appVersionWithBuild": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "appNameValue": "Приложение: {appName}",
-  "@appNameValue": {
-    "placeholders": {
-      "appName": {
-        "type": "String"
-      }
-    }
-  },
-  "appPackageNameValue": "Пакет: {packageName}",
-  "@appPackageNameValue": {
-    "placeholders": {
-      "packageName": {
-        "type": "String"
-      }
-    }
-  },
-  "appBuildNumberValue": "Номер сборки: {buildNumber}",
-  "@appBuildNumberValue": {
-    "placeholders": {
-      "buildNumber": {
-        "type": "String"
-      }
-    }
-  },
   "sessionLoadFailureTitle": "Не удалось загрузить сессию",
   "retry": "Повторить",
   "sessionExpiredTitle": "Сессия истекла",

@@ -1417,6 +1417,66 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Appeal'**
   String get requestActionAppeal;
+
+  /// No description provided for @profilePreferencesNotificationsAndSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications and sounds'**
+  String get profilePreferencesNotificationsAndSounds;
+
+  /// No description provided for @profilePreferencesAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get profilePreferencesAppearance;
+
+  /// No description provided for @profilePreferencesLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profilePreferencesLanguage;
+
+  /// No description provided for @profilePreferencesDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get profilePreferencesDevices;
+
+  /// No description provided for @profileSupportFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get profileSupportFaq;
+
+  /// No description provided for @profileSupportSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get profileSupportSupport;
+
+  /// No description provided for @appVersionWithBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} ({buildNumber})'**
+  String appVersionWithBuild(String version, String buildNumber);
+
+  /// No description provided for @appNameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'App: {appName}'**
+  String appNameValue(String appName);
+
+  /// No description provided for @appPackageNameValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Package: {packageName}'**
+  String appPackageNameValue(String packageName);
+
+  /// No description provided for @appBuildNumberValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Build number: {buildNumber}'**
+  String appBuildNumberValue(String buildNumber);
 }
 
 class _ClientProfileLocalizationsDelegate

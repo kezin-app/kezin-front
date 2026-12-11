@@ -805,4 +805,42 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get requestActionAppeal => 'Обжаловать';
+
+  @override
+  String get profilePreferencesNotificationsAndSounds => 'Уведомления и звуки';
+
+  @override
+  String get profilePreferencesAppearance => 'Внешний вид';
+
+  @override
+  String get profilePreferencesLanguage => 'Язык';
+
+  @override
+  String get profilePreferencesDevices => 'Устройства';
+
+  @override
+  String get profileSupportFaq => 'Частые вопросы';
+
+  @override
+  String get profileSupportSupport => 'Поддержка';
+
+  @override
+  String appVersionWithBuild(String version, String buildNumber) {
+    return 'Версия $version ($buildNumber)';
+  }
+
+  @override
+  String appNameValue(String appName) {
+    return 'Приложение: $appName';
+  }
+
+  @override
+  String appPackageNameValue(String packageName) {
+    return 'Пакет: $packageName';
+  }
+
+  @override
+  String appBuildNumberValue(String buildNumber) {
+    return 'Номер сборки: $buildNumber';
+  }
 }

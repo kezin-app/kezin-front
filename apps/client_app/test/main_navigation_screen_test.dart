@@ -10,7 +10,6 @@ import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.d
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
-import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
@@ -962,7 +961,7 @@ void main() {
         // The profile shell (and its UserProfileBloc from DI) is never
         // built: building it without DI would throw.
         expect(tester.takeException(), isNull);
-        expect(find.byType(UserProfileScreen), findsNothing);
+        expect(find.byType(ProfileScope), findsNothing);
       });
     }
 

@@ -83,6 +83,10 @@ Create only folders that contain code.
 - Apps compose public barrels; shared packages never depend on business modules.
 - `common` is module-internal shared code, imports no feature, and uses the same
   layers. Code used once stays in its feature.
+- A module may hold one composition folder beside `common` and `features`
+  (`client_profile/lib/src/profile_tab/`: the Profile tab screen, built from
+  the module's features); it may import the module's features, and no feature
+  and no `common` code imports it.
 - Data owns I/O, models, mapping, and implementations; it converts exceptions
   to typed `Failure` objects.
 - Domain owns entities, contracts, use cases, services, and analytics events;

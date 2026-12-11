@@ -309,5 +309,46 @@
   "requestActionDownload": "Скачать",
   "requestActionCancelRequest": "Отменить запрос",
   "requestActionOpenReply": "Открыть ответ",
-  "requestActionAppeal": "Обжаловать"
+  "requestActionAppeal": "Обжаловать",
+  "profilePreferencesNotificationsAndSounds": "Уведомления и звуки",
+  "profilePreferencesAppearance": "Внешний вид",
+  "profilePreferencesLanguage": "Язык",
+  "profilePreferencesDevices": "Устройства",
+  "profileSupportFaq": "Частые вопросы",
+  "profileSupportSupport": "Поддержка",
+  "appVersionWithBuild": "Версия {version} ({buildNumber})",
+  "@appVersionWithBuild": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "appNameValue": "Приложение: {appName}",
+  "@appNameValue": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "appPackageNameValue": "Пакет: {packageName}",
+  "@appPackageNameValue": {
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
+  },
+  "appBuildNumberValue": "Номер сборки: {buildNumber}",
+  "@appBuildNumberValue": {
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  }
 }

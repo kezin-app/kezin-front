@@ -3,6 +3,7 @@
 // confirming hands the sign-out to the shell (BRQ-01 FR-010).
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_profile/src/features/profile/presentation/widgets/profile_sign_out_group.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';

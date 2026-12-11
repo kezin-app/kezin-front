@@ -790,4 +790,43 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get requestActionAppeal => 'Шағымдану';
+
+  @override
+  String get profilePreferencesNotificationsAndSounds =>
+      'Хабарландырулар мен дыбыстар';
+
+  @override
+  String get profilePreferencesAppearance => 'Сыртқы көрініс';
+
+  @override
+  String get profilePreferencesLanguage => 'Тіл';
+
+  @override
+  String get profilePreferencesDevices => 'Құрылғылар';
+
+  @override
+  String get profileSupportFaq => 'Жиі қойылатын сұрақтар';
+
+  @override
+  String get profileSupportSupport => 'Қолдау';
+
+  @override
+  String appVersionWithBuild(String version, String buildNumber) {
+    return 'Нұсқа $version ($buildNumber)';
+  }
+
+  @override
+  String appNameValue(String appName) {
+    return 'Қолданба: $appName';
+  }
+
+  @override
+  String appPackageNameValue(String packageName) {
+    return 'Пакет: $packageName';
+  }
+
+  @override
+  String appBuildNumberValue(String buildNumber) {
+    return 'Жинақ нөмірі: $buildNumber';
+  }
 }
