@@ -19,12 +19,14 @@ class FeedEmptyCity extends StatelessWidget {
     required this.onRetry,
     this.onCreateEvent,
     this.onOpenPlace,
+    this.onOpenAllPlaces,
     super.key,
   });
 
   final VoidCallback onRetry;
   final VoidCallback? onCreateEvent;
   final ValueChanged<String>? onOpenPlace;
+  final VoidCallback? onOpenAllPlaces;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,10 @@ class FeedEmptyCity extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing24,
       children: [
-        FeedDiscovery(onOpenPlace: onOpenPlace),
+        FeedDiscovery(
+          onOpenPlace: onOpenPlace,
+          onOpenAllPlaces: onOpenAllPlaces,
+        ),
         if (onCreateEvent != null)
           Padding(
             padding: const EdgeInsets.symmetric(

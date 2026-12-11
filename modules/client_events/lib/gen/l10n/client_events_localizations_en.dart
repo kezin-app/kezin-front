@@ -531,6 +531,20 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPlaceAddressTitle => 'Event address';
 
   @override
+  String get eventPlacePopularTitle => 'Popular places';
+
+  @override
+  String get eventPlaceBrowseEmptyDescription => 'Try another name.';
+
+  @override
+  String get eventPlaceBrowseEmptyCategoryDescription =>
+      'Choose “All” or another category.';
+
+  @override
+  String get eventPlaceBrowseErrorDescription =>
+      'Check your connection and try again.';
+
+  @override
   String eventPlaceHoursOpen(String hours) {
     return 'Open $hours';
   }

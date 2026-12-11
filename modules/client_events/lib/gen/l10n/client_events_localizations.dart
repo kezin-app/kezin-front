@@ -902,6 +902,30 @@ abstract class ClientEventsLocalizations {
   /// **'Event address'**
   String get eventPlaceAddressTitle;
 
+  /// Title of the page with every popular place, opened from the feed (BRQ-03 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places'**
+  String get eventPlacePopularTitle;
+
+  /// No places match the name, on the page opened from the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name.'**
+  String get eventPlaceBrowseEmptyDescription;
+
+  /// No places in the category, on the page opened from the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “All” or another category.'**
+  String get eventPlaceBrowseEmptyCategoryDescription;
+
+  /// The catalog could not load, on the page opened from the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get eventPlaceBrowseErrorDescription;
+
   /// Opening hours of the event date, for example "Open 10:00–22:00".
   ///
   /// In en, this message translates to:

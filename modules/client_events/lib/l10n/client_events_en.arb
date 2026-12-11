@@ -680,6 +680,22 @@
   "@eventPlaceAddressTitle": {
     "description": "Title of the address entry (BRQ-04 S7.5)."
   },
+  "eventPlacePopularTitle": "Popular places",
+  "@eventPlacePopularTitle": {
+    "description": "Title of the page with every popular place, opened from the feed (BRQ-03 S1)."
+  },
+  "eventPlaceBrowseEmptyDescription": "Try another name.",
+  "@eventPlaceBrowseEmptyDescription": {
+    "description": "No places match the name, on the page opened from the feed."
+  },
+  "eventPlaceBrowseEmptyCategoryDescription": "Choose “All” or another category.",
+  "@eventPlaceBrowseEmptyCategoryDescription": {
+    "description": "No places in the category, on the page opened from the feed."
+  },
+  "eventPlaceBrowseErrorDescription": "Check your connection and try again.",
+  "@eventPlaceBrowseErrorDescription": {
+    "description": "The catalog could not load, on the page opened from the feed."
+  },
   "eventPlaceHoursOpen": "Open {hours}",
   "@eventPlaceHoursOpen": {
     "description": "Opening hours of the event date, for example \"Open 10:00–22:00\".",

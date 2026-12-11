@@ -5,6 +5,7 @@
 // guest and a signed-in user alike (BRQ-03 4.2).
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/popular_places/presentation/widgets/popular_places_section.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -384,6 +385,14 @@ void main() {
             expect(shell.pushedPaths, [
               ClientEventsPaths.placePageOf('p1'),
             ]);
+            await tester.tap(
+              find.descendant(
+                of: find.byType(PopularPlacesSection),
+                matching: find.text(l10n.feedAll),
+              ),
+            );
+            await tester.pump();
+            expect(shell.pushedPaths.last, ClientEventsPaths.popularPlaces);
           },
         );
       }

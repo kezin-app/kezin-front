@@ -35,6 +35,7 @@ class FeedBody extends StatelessWidget {
     required this.createDistrictPicker,
     this.onCreateEvent,
     this.onOpenPlace,
+    this.onOpenAllPlaces,
     super.key,
   });
 
@@ -56,6 +57,7 @@ class FeedBody extends StatelessWidget {
 
   /// Opens the page of a popular place (A12); null leaves its card static.
   final ValueChanged<String>? onOpenPlace;
+  final VoidCallback? onOpenAllPlaces;
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +129,7 @@ class FeedBody extends StatelessWidget {
           createSearch: createSearch,
           onCreateEvent: onCreateEvent,
           onOpenPlace: onOpenPlace,
+          onOpenAllPlaces: onOpenAllPlaces,
           onOpenEvent: onOpenEvent,
           onOpenOrganizer: onOpenOrganizer,
           onWidenFilters: () => unawaited(
