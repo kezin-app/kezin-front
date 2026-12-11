@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get complianceBack => 'Артқа';
-
-  @override
   String get complianceRetry => 'Қайталау';
 
   @override
@@ -175,9 +172,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get actionLogColumnActor => 'Орындаушы';
-
-  @override
-  String get actionLogColumnSession => 'Сессия';
 
   @override
   String get actionLogColumnAction => 'Әрекет';
@@ -1152,9 +1146,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   @override
   String get incidentFieldErrorDiscovered =>
       'Анықталған уақыт болашақта болмауы керек.';
-
-  @override
-  String get incidentFactStatus => 'Мәртебесі';
 
   @override
   String get incidentFactClassification => 'Баға';

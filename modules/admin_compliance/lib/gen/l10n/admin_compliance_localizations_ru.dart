@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get complianceBack => 'Назад';
-
-  @override
   String get complianceRetry => 'Повторить';
 
   @override
@@ -175,9 +172,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get actionLogColumnActor => 'Исполнитель';
-
-  @override
-  String get actionLogColumnSession => 'Сессия';
 
   @override
   String get actionLogColumnAction => 'Действие';
@@ -1153,9 +1147,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   @override
   String get incidentFieldErrorDiscovered =>
       'Время обнаружения не может быть в будущем.';
-
-  @override
-  String get incidentFactStatus => 'Статус';
 
   @override
   String get incidentFactClassification => 'Оценка';

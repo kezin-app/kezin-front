@@ -84,10 +84,12 @@ class _ChecklistLine extends StatelessWidget {
     final l10n = context.l10n;
     final label = item.kind.label(l10n);
     final canAct = !closed && !item.done;
+    // Three columns, so the states line up whatever buttons a step has.
     return Row(
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing16,
       children: [
         Expanded(
+          flex: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -102,35 +104,54 @@ class _ChecklistLine extends StatelessWidget {
             ],
           ),
         ),
-        KezinStatusLabel(
-          label: item.done
-              ? l10n.incidentChecklistDone
-              : l10n.incidentChecklistNotDone,
-          tone: item.done ? KezinStatusTone.success : KezinStatusTone.neutral,
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: KezinStatusLabel(
+              label: item.done
+                  ? l10n.incidentChecklistDone
+                  : l10n.incidentChecklistNotDone,
+              tone: item.done
+                  ? KezinStatusTone.success
+                  : KezinStatusTone.neutral,
+            ),
+          ),
         ),
-        if (item.kind == IncidentStepKind.notifyAuthority && !closed)
-          KezinButton(
-            label: l10n.incidentAuthorityNoticeButton,
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
-            expand: false,
-            onPressed: onAuthorityNotice,
+        Expanded(
+          flex: 2,
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            spacing: KezinSpacing.spacing8,
+            runSpacing: KezinSpacing.spacing8,
+            children: [
+              if (item.kind == IncidentStepKind.notifyAuthority && !closed)
+                KezinButton(
+                  label: l10n.incidentAuthorityNoticeButton,
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  expand: false,
+                  onPressed: onAuthorityNotice,
+                ),
+              if (canAct && item.kind == IncidentStepKind.notifyUsers)
+                KezinButton(
+                  label: l10n.incidentNotifyButton,
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  expand: false,
+                  onPressed: onNotifyUsers,
+                )
+              else if (canAct)
+                KezinButton(
+                  label: l10n.incidentStepRecord,
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  expand: false,
+                  semanticLabel: l10n.incidentStepRecordSemantics(label),
+                  onPressed: () => onRecord(item.kind),
+                ),
+            ],
           ),
-        if (canAct && item.kind == IncidentStepKind.notifyUsers)
-          KezinButton(
-            label: l10n.incidentNotifyButton,
-            size: KezinButtonSize.small,
-            expand: false,
-            onPressed: onNotifyUsers,
-          )
-        else if (canAct)
-          KezinButton(
-            label: l10n.incidentStepRecord,
-            size: KezinButtonSize.small,
-            expand: false,
-            semanticLabel: l10n.incidentStepRecordSemantics(label),
-            onPressed: () => onRecord(item.kind),
-          ),
+        ),
       ],
     );
   }

@@ -17,7 +17,8 @@ AdminComplianceLocalizations textsOf(Locale locale) =>
 /// the real screen at [path] of the compliance section through its real
 /// routes. [pathFor] builds the path from the environment (to seed an
 /// object first). [prepare] runs before the screen is pumped (hold or fail a
-/// call). The environment is disposed when the test ends.
+/// call). Without [settle] the first load is still running. The environment is
+/// disposed when the test ends.
 Future<AdminTestRouter> pumpComplianceScreen(
   WidgetTester tester, {
   required AdminStaffRole role,
@@ -25,6 +26,7 @@ Future<AdminTestRouter> pumpComplianceScreen(
   String Function(AdminFakeEnvironment environment)? pathFor,
   Locale locale = const Locale('en'),
   void Function(AdminFakeEnvironment environment)? prepare,
+  bool settle = true,
 }) async {
   final environment = await AdminFakeEnvironment.create(role: role);
   addTearDown(environment.dispose);
@@ -40,7 +42,7 @@ Future<AdminTestRouter> pumpComplianceScreen(
         Material(color: KezinTheme.light().colorScheme.surface, child: app),
   );
   installSnackbarHost(tester);
-  await settleAdmin(tester);
+  if (settle) await settleAdmin(tester);
   return router;
 }
 

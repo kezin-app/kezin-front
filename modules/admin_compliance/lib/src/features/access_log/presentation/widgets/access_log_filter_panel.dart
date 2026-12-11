@@ -123,6 +123,7 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
           ),
           KezinSelectField<AccessKind>(
             label: l10n.accessLogFilterKind,
+            placeholder: l10n.incidentsFilterAll,
             value: _kind,
             clearable: true,
             options: [

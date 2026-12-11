@@ -75,7 +75,9 @@ void main() {
   ) async {
     await pump(tester);
     expect(find.text('Action log'), findsWidgets);
-    expect(find.text('Aigerim Admin, Admin'), findsOneWidget);
+    // The name over the role.
+    expect(find.text('Aigerim Admin'), findsOneWidget);
+    expect(find.text('Admin'), findsWidgets);
     expect(find.text('reports.moderation_action.applied'), findsOneWidget);
     expect(find.text('users.account.suspended'), findsOneWidget);
     expect(find.text('reports'), findsWidgets);
@@ -84,7 +86,7 @@ void main() {
 
   testWidgets('marks the emergency admin account', (tester) async {
     await pump(tester);
-    expect(find.text('Emergency admin, Admin'), findsOneWidget);
+    expect(find.text('Emergency admin'), findsOneWidget);
     expect(find.byType(KezinStatusLabel), findsOneWidget);
     expect(find.text('Emergency'), findsOneWidget);
   });

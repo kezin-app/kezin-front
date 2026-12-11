@@ -1,6 +1,5 @@
 {
   "@@locale": "kk",
-  "complianceBack": "Артқа",
   "complianceRetry": "Қайталау",
   "complianceRefresh": "Жаңарту",
   "complianceClose": "Жабу",
@@ -49,7 +48,6 @@
   "actionLogEmptyFilteredDescription": "Сүзгілерді өзгертіңіз немесе тазалаңыз.",
   "actionLogColumnTime": "Уақыт",
   "actionLogColumnActor": "Орындаушы",
-  "actionLogColumnSession": "Сессия",
   "actionLogColumnAction": "Әрекет",
   "actionLogColumnModule": "Модуль",
   "actionLogColumnObject": "Нысан",
@@ -358,7 +356,6 @@
   "incidentFieldErrorSubjects": "Бүтін сан енгізіңіз, 0 немесе одан көп.",
   "incidentFieldErrorConsequences": "4000 таңбадан аспайтын мәтін енгізіңіз.",
   "incidentFieldErrorDiscovered": "Анықталған уақыт болашақта болмауы керек.",
-  "incidentFactStatus": "Мәртебесі",
   "incidentFactClassification": "Баға",
   "incidentFactDiscovered": "Анықталған",
   "incidentFactRegistered": "Тіркелген",

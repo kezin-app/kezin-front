@@ -1,9 +1,9 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/blocs/calendar/calendar_bloc.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/blocs/parameters/parameters_bloc.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/widgets/calendar_section.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/widgets/parameters_section.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,35 +31,31 @@ class _ServerConfigViewState extends State<ServerConfigView> {
         (calendar.failure?.isForbidden ?? false)) {
       return const Center(child: AdminNotAvailableState());
     }
-    return Padding(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
-        children: [
-          const ComplianceBackButton(),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: SizedBox(
-              width: 420,
-              child: KezinSegmentedControl(
-                semanticLabel: l10n.serverConfigTitle,
-                segments: [
-                  KezinSegment(label: l10n.serverConfigTabParameters),
-                  KezinSegment(label: l10n.serverConfigTabCalendar),
-                ],
-                selectedIndex: _tab,
-                onChanged: (index) => setState(() => _tab = index),
-              ),
-            ),
-          ),
-          Expanded(
-            child: _tab == 0
-                ? const ParametersSection()
-                : const CalendarSection(),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing24,
+      children: [
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.serverConfigTitle,
+          description: l10n.complianceEntryServerConfigDescription,
+        ),
+        KezinTabs(
+          layout: KezinTabsLayout.scrollable,
+          semanticLabel: l10n.serverConfigTitle,
+          tabs: [
+            KezinTab(label: l10n.serverConfigTabParameters),
+            KezinTab(label: l10n.serverConfigTabCalendar),
+          ],
+          selectedIndex: _tab,
+          onChanged: (index) => setState(() => _tab = index),
+        ),
+        Expanded(
+          child: _tab == 0
+              ? const ParametersSection()
+              : const CalendarSection(),
+        ),
+      ],
     );
   }
 }

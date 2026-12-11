@@ -1,11 +1,13 @@
+import 'dart:async';
+
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/access_log/domain/entities/access_log_entry.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/blocs/access_log/access_log_bloc.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/extensions/access_kind_labels_x.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/widgets/access_log_filter_panel.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -18,17 +20,24 @@ import 'package:shared/ui_desktop.dart';
 /// and deletion with actor, time, object and reason, newest first. The
 /// screen says that entries older than 12 months are removed and that
 /// reading the log is itself logged. There is no edit or delete control.
-class AccessLogView extends StatefulWidget {
+class AccessLogView extends StatelessWidget {
   const AccessLogView({super.key});
 
-  @override
-  State<AccessLogView> createState() => _AccessLogViewState();
-}
-
-class _AccessLogViewState extends State<AccessLogView> {
-  static const _panelWidth = 520.0;
-
-  bool _filtersOpen = false;
+  Future<void> _openFilters(BuildContext context) {
+    final bloc = context.read<AccessLogBloc>();
+    return KezinDesktopFilterPanel.show(
+      context,
+      semanticLabel: context.l10n.complianceFiltersTitle,
+      builder: (context, close) => AccessLogFilterPanel(
+        filter: bloc.state.filter,
+        onClose: close,
+        onApply: (filter) {
+          bloc.add(AccessLogFilterChangedEvent(filter));
+          close();
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) =>
@@ -38,32 +47,9 @@ class _AccessLogViewState extends State<AccessLogView> {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing24,
-              children: [
-                Expanded(
-                  child: _AccessLogTable(
-                    state: state,
-                    onToggleFilters: () =>
-                        setState(() => _filtersOpen = !_filtersOpen),
-                  ),
-                ),
-                if (_filtersOpen)
-                  SizedBox(
-                    width: _panelWidth,
-                    child: AccessLogFilterPanel(
-                      filter: state.filter,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (filter) => context.read<AccessLogBloc>().add(
-                        AccessLogFilterChangedEvent(filter),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+          return _AccessLogTable(
+            state: state,
+            onOpenFilters: () => unawaited(_openFilters(context)),
           );
         },
       );
@@ -72,11 +58,11 @@ class _AccessLogViewState extends State<AccessLogView> {
 class _AccessLogTable extends StatelessWidget {
   const _AccessLogTable({
     required this.state,
-    required this.onToggleFilters,
+    required this.onOpenFilters,
   });
 
   final AccessLogState state;
-  final VoidCallback onToggleFilters;
+  final VoidCallback onOpenFilters;
 
   @override
   Widget build(BuildContext context) {
@@ -85,12 +71,35 @@ class _AccessLogTable extends StatelessWidget {
     final format = ComplianceFormatter(l10n);
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        const ComplianceBackButton(),
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.accessLogTitle,
+          description: l10n.accessLogDescription,
+          recordCount: failure == null ? state.totalItems : null,
+          actions: [
+            KezinButton(
+              label: l10n.complianceRefresh,
+              type: KezinButtonType.text,
+              loading: loading && state.refreshing,
+              onPressed: loading
+                  ? null
+                  : () => bloc.add(const AccessLogRefreshedEvent()),
+            ),
+            KezinButton(
+              label: state.filter.isActive
+                  ? l10n.complianceFiltersActive
+                  : l10n.complianceFiltersTitle,
+              type: KezinButtonType.outlined,
+              expand: false,
+              onPressed: onOpenFilters,
+            ),
+          ],
+        ),
         KezinBanner(
           title: l10n.accessLogNoticeTitle,
           message: l10n.accessLogNoticeMessage,
@@ -123,62 +132,39 @@ class _AccessLogTable extends StatelessWidget {
                       actionLabel: l10n.complianceRetry,
                       onAction: () => bloc.add(const AccessLogRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
-                title: l10n.accessLogTitle,
-                description: l10n.accessLogDescription,
-                recordCount: failure == null ? state.totalItems : null,
-                actions: [
-                  KezinButton(
-                    label: l10n.complianceRefresh,
-                    type: KezinButtonType.text,
-                    loading: loading && state.refreshing,
-                    onPressed: loading
-                        ? null
-                        : () => bloc.add(const AccessLogRefreshedEvent()),
-                  ),
-                  KezinButton(
-                    label: state.filter.isActive
-                        ? l10n.complianceFiltersActive
-                        : l10n.complianceFiltersTitle,
-                    type: KezinButtonType.outlined,
-                    expand: false,
-                    onPressed: onToggleFilters,
-                  ),
-                ],
-              ),
               columns: [
                 KezinTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnTime,
-                  width: 176,
+                  width: 184,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(format.dateTime(row.occurredAt)),
                 ),
                 KezinTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnActor,
-                  width: 232,
+                  width: 176,
                   flex: 1,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.actor.label(l10n)),
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    row.actor.name(l10n),
+                    secondary: row.actor.roleUnderName(l10n),
+                  ),
                 ),
                 KezinTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnKind,
-                  width: 200,
+                  width: 168,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.kind.label(l10n)),
                 ),
                 KezinTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnObject,
-                  width: 296,
-                  flex: 1,
+                  width: 272,
                   cellBuilder: (context, row) => KezinTableCell.text(
-                    row.objectId == null
-                        ? row.objectType
-                        : '${row.objectType} ${row.objectId}',
+                    row.objectType,
+                    secondary: row.objectId,
                   ),
                 ),
                 KezinTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnReason,
-                  width: 296,
+                  width: 168,
                   flex: 1,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.reason ?? l10n.complianceNone),

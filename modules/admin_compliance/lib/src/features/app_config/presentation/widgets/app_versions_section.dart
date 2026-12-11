@@ -6,6 +6,7 @@ import 'package:admin_compliance/src/common/presentation/extensions/compliance_l
 import 'package:admin_compliance/src/features/app_config/domain/entities/app_config.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_versions/app_versions_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/extensions/app_config_labels_x.dart';
+import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_config_section_heading.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_version_edit_dialog.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -40,10 +41,10 @@ class AppVersionsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          Text(l10n.appVersionsTitle, style: context.kezinText.titleLarge),
-          KezinBanner(
-            title: l10n.appVersionsMandatoryTitle,
-            message: l10n.appVersionsMandatoryMessage,
+          AppConfigSectionHeading(
+            title: l10n.appVersionsTitle,
+            ruleTitle: l10n.appVersionsMandatoryTitle,
+            ruleMessage: l10n.appVersionsMandatoryMessage,
           ),
           if (failure != null)
             KezinBanner(
@@ -55,7 +56,8 @@ class AppVersionsSection extends StatelessWidget {
                 const AppVersionsRefreshedEvent(),
               ),
             )
-          else if (state.status.isLoading && versions.items.isEmpty)
+          else if (versions.items.isEmpty &&
+              (state.status.isInitial || state.status.isLoading))
             KezinProgress(semanticLabel: l10n.complianceLoading),
           for (final config in versions.items)
             KezinCaseSection(
@@ -73,6 +75,8 @@ class AppVersionsSection extends StatelessWidget {
                     )
                   : null,
               child: KezinCaseFacts(
+                // Four facts stay in one row from 1024 px.
+                minColumnWidth: 200,
                 facts: [
                   KezinCaseFact(
                     label: l10n.appVersionLatest,

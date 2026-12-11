@@ -33,10 +33,10 @@ class CalendarSection extends StatelessWidget {
     final format = ComplianceFormatter(l10n);
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
         KezinBanner(
           title: l10n.calendarAppliesTitle,
@@ -74,6 +74,7 @@ class CalendarSection extends StatelessWidget {
                   if (state.canWrite)
                     KezinButton(
                       label: l10n.calendarMarkDay,
+                      size: KezinButtonSize.small,
                       expand: false,
                       onPressed: () => unawaited(_mark(context, null)),
                     ),
@@ -88,7 +89,7 @@ class CalendarSection extends StatelessWidget {
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.calendarColumnState,
-                  width: 152,
+                  width: 192,
                   cellBuilder: (context, row) => KezinTableCell.status(
                     KezinStatusLabel(
                       label: row.isWorkingDay
@@ -102,20 +103,20 @@ class CalendarSection extends StatelessWidget {
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.calendarColumnNote,
-                  width: 240,
+                  width: 224,
                   flex: 1,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.note ?? l10n.complianceNone),
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.appConfigUpdated,
-                  width: 152,
+                  width: 184,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(format.dateTime(row.updatedAt)),
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.actionLogColumnActions,
-                  width: 160,
+                  width: 128,
                   cellBuilder: (context, row) => state.canWrite
                       ? KezinTableCell.actions([
                           KezinButton(

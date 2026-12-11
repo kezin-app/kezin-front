@@ -1,10 +1,10 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/extensions/incident_labels_x.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_work_sections.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,52 +30,54 @@ class IncidentView extends StatelessWidget {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
-              children: [
-                const ComplianceBackButton(),
-                Expanded(
-                  child: failure == null
-                      ? Center(
-                          child: KezinProgress(
-                            semanticLabel: l10n.incidentLoading,
-                          ),
-                        )
-                      : KezinStateView(
-                          title: failure is NoConnectionFailure
-                              ? l10n.complianceOfflineTitle
-                              : l10n.complianceErrorTitle,
-                          description: failure.incidentMessage(l10n),
-                          actionLabel: l10n.complianceRetry,
-                          onAction: () => context.read<IncidentBloc>().add(
-                            const IncidentRefreshedEvent(),
-                          ),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing24,
+            children: [
+              KezinAdminPageHeader(
+                onBack: () => context.router.maybePop(),
+                backLabel: l10n.incidentsTitle,
+                title: l10n.incidentsTitle,
+              ),
+              Expanded(
+                child: failure == null
+                    ? Center(
+                        child: KezinProgress(
+                          semanticLabel: l10n.incidentLoading,
                         ),
-                ),
-              ],
-            ),
+                      )
+                    : KezinStateView(
+                        title: failure is NoConnectionFailure
+                            ? l10n.complianceOfflineTitle
+                            : l10n.complianceErrorTitle,
+                        description: failure.incidentMessage(l10n),
+                        actionLabel: l10n.complianceRetry,
+                        onAction: () => context.read<IncidentBloc>().add(
+                          const IncidentRefreshedEvent(),
+                        ),
+                      ),
+              ),
+            ],
           );
         }
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: KezinSpacing.spacing24,
             children: [
-              const ComplianceBackButton(),
-              Semantics(
-                header: true,
-                child: Text(
-                  '${incident.summary.number}: ${incident.summary.title}',
-                  style: context.kezinText.headlineSmall?.copyWith(
-                    color: context.kezinColors.onSurface,
+              KezinAdminPageHeader(
+                onBack: () => context.router.maybePop(),
+                backLabel: l10n.incidentsTitle,
+                title: '${incident.summary.number}: ${incident.summary.title}',
+                labels: [
+                  KezinStatusLabel(
+                    label: incident.summary.status.label(l10n),
+                    tone: incident.summary.status.tone,
                   ),
-                ),
+                ],
               ),
-              IncidentDeadlineBanner(incident: incident),
+              if (IncidentDeadlineBanner.isShownFor(incident))
+                IncidentDeadlineBanner(incident: incident),
               IncidentFacts(incident: incident),
               IncidentWorkSections(incident: incident),
             ],
@@ -90,6 +92,11 @@ class IncidentView extends StatelessWidget {
 /// 75 % reached without the authority notified. Nothing when neither.
 class IncidentDeadlineBanner extends StatelessWidget {
   const IncidentDeadlineBanner({required this.incident, super.key});
+
+  /// Whether there is something to say, so the page leaves no empty gap.
+  static bool isShownFor(Incident incident) =>
+      incident.authorityNotifiedAt == null &&
+      (incident.summary.isAuthorityOverdue || incident.alerted75At != null);
 
   final Incident incident;
 
@@ -135,14 +142,10 @@ class IncidentFacts extends StatelessWidget {
         value == null ? l10n.incidentFactNotYet : format.dateTime(value);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: KezinSpacing.spacing24,
       children: [
         KezinCaseFacts(
           facts: [
-            KezinCaseFact(
-              label: l10n.incidentFactStatus,
-              value: summary.status.label(l10n),
-            ),
             KezinCaseFact(
               label: l10n.incidentFactClassification,
               value: summary.classification.label(l10n),

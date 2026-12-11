@@ -12,9 +12,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   AdminComplianceLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get complianceBack => 'Back';
-
-  @override
   String get complianceRetry => 'Try again';
 
   @override
@@ -171,9 +168,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get actionLogColumnActor => 'Actor';
-
-  @override
-  String get actionLogColumnSession => 'Session';
 
   @override
   String get actionLogColumnAction => 'Action';
@@ -1141,9 +1135,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   @override
   String get incidentFieldErrorDiscovered =>
       'The discovery time cannot be in the future.';
-
-  @override
-  String get incidentFactStatus => 'Status';
 
   @override
   String get incidentFactClassification => 'Assessment';

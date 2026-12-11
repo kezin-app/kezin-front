@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/action_log/domain/entities/action_log_entry.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log/action_log_bloc.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/widgets/action_log_entry_dialog.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/widgets/action_log_filter_panel.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -22,19 +22,26 @@ import 'package:shared/ui_desktop.dart';
 /// the entry's details and chain hash. There is no edit or delete control;
 /// the screen says so. The emergency admin's actions are marked and can be
 /// listed alone.
-class ActionLogView extends StatefulWidget {
+class ActionLogView extends StatelessWidget {
   const ActionLogView({super.key});
 
-  @override
-  State<ActionLogView> createState() => _ActionLogViewState();
-}
+  Future<void> _openFilters(BuildContext context) {
+    final bloc = context.read<ActionLogBloc>();
+    return KezinDesktopFilterPanel.show(
+      context,
+      semanticLabel: context.l10n.complianceFiltersTitle,
+      builder: (context, close) => ActionLogFilterPanel(
+        filter: bloc.state.filter,
+        onClose: close,
+        onApply: (filter) {
+          bloc.add(ActionLogFilterChangedEvent(filter));
+          close();
+        },
+      ),
+    );
+  }
 
-class _ActionLogViewState extends State<ActionLogView> {
-  static const _panelWidth = 520.0;
-
-  bool _filtersOpen = false;
-
-  Future<void> _open(ActionLogEntry entry) async {
+  Future<void> _open(BuildContext context, ActionLogEntry entry) async {
     final bloc = sl<ActionLogEntryBloc>();
     try {
       await ActionLogEntryDialog.show(context, bloc: bloc, entry: entry);
@@ -51,33 +58,10 @@ class _ActionLogViewState extends State<ActionLogView> {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
           }
-          return Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing24,
-              children: [
-                Expanded(
-                  child: _ActionLogTable(
-                    state: state,
-                    onOpen: (entry) => unawaited(_open(entry)),
-                    onToggleFilters: () =>
-                        setState(() => _filtersOpen = !_filtersOpen),
-                  ),
-                ),
-                if (_filtersOpen)
-                  SizedBox(
-                    width: _panelWidth,
-                    child: ActionLogFilterPanel(
-                      filter: state.filter,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (filter) => context.read<ActionLogBloc>().add(
-                        ActionLogFilterChangedEvent(filter),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+          return _ActionLogTable(
+            state: state,
+            onOpen: (entry) => unawaited(_open(context, entry)),
+            onOpenFilters: () => unawaited(_openFilters(context)),
           );
         },
       );
@@ -87,12 +71,12 @@ class _ActionLogTable extends StatelessWidget {
   const _ActionLogTable({
     required this.state,
     required this.onOpen,
-    required this.onToggleFilters,
+    required this.onOpenFilters,
   });
 
   final ActionLogState state;
   final ValueChanged<ActionLogEntry> onOpen;
-  final VoidCallback onToggleFilters;
+  final VoidCallback onOpenFilters;
 
   @override
   Widget build(BuildContext context) {
@@ -101,12 +85,35 @@ class _ActionLogTable extends StatelessWidget {
     final format = ComplianceFormatter(l10n);
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        const ComplianceBackButton(),
+        KezinAdminPageHeader(
+          onBack: () => context.router.maybePop(),
+          title: l10n.actionLogTitle,
+          description: l10n.actionLogDescription,
+          recordCount: failure == null ? state.totalItems : null,
+          actions: [
+            KezinButton(
+              label: l10n.complianceRefresh,
+              type: KezinButtonType.text,
+              loading: loading && state.refreshing,
+              onPressed: loading
+                  ? null
+                  : () => bloc.add(const ActionLogRefreshedEvent()),
+            ),
+            KezinButton(
+              label: state.filter.isActive
+                  ? l10n.complianceFiltersActive
+                  : l10n.complianceFiltersTitle,
+              type: KezinButtonType.outlined,
+              expand: false,
+              onPressed: onOpenFilters,
+            ),
+          ],
+        ),
         KezinBanner(
           title: l10n.actionLogImmutableTitle,
           message: l10n.actionLogImmutableMessage,
@@ -140,77 +147,44 @@ class _ActionLogTable extends StatelessWidget {
                       actionLabel: l10n.complianceRetry,
                       onAction: () => bloc.add(const ActionLogRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
-                title: l10n.actionLogTitle,
-                description: l10n.actionLogDescription,
-                recordCount: failure == null ? state.totalItems : null,
-                actions: [
-                  KezinButton(
-                    label: l10n.complianceRefresh,
-                    type: KezinButtonType.text,
-                    loading: loading && state.refreshing,
-                    onPressed: loading
-                        ? null
-                        : () => bloc.add(const ActionLogRefreshedEvent()),
-                  ),
-                  KezinButton(
-                    label: state.filter.isActive
-                        ? l10n.complianceFiltersActive
-                        : l10n.complianceFiltersTitle,
-                    type: KezinButtonType.outlined,
-                    expand: false,
-                    onPressed: onToggleFilters,
-                  ),
-                ],
-              ),
               columns: [
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnTime,
-                  width: 176,
+                  width: 184,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(format.dateTime(row.occurredAt)),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActor,
-                  width: 256,
+                  width: 232,
                   flex: 1,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.actor.label(l10n)),
-                ),
-                KezinTableColumn<ActionLogEntry>(
-                  label: l10n.actionLogColumnSession,
-                  width: 160,
-                  cellBuilder: (context, row) => row.actor.isEmergency
-                      ? KezinTableCell.status(
-                          KezinStatusLabel(
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    row.actor.name(l10n),
+                    secondary: row.actor.roleUnderName(l10n),
+                    status: row.actor.isEmergency
+                        ? KezinStatusLabel(
                             label: l10n.actionLogSessionEmergency,
                             tone: KezinStatusTone.warning,
-                          ),
-                        )
-                      : const KezinTableCell.text(''),
+                          )
+                        : null,
+                  ),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnAction,
-                  width: 296,
+                  width: 280,
                   flex: 1,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.action),
-                ),
-                KezinTableColumn<ActionLogEntry>(
-                  label: l10n.actionLogColumnModule,
-                  width: 144,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.module),
+                      KezinTableCell.text(row.action, secondary: row.module),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnObject,
-                  width: 144,
+                  width: 168,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.objectType),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActions,
-                  width: 176,
+                  width: 136,
                   cellBuilder: (context, row) => KezinTableCell.actions([
                     KezinButton(
                       label: l10n.actionLogOpen,

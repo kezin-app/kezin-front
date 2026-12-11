@@ -146,6 +146,8 @@ class _MapConfigFormState extends State<MapConfigForm> {
               controller: _attributionUrl,
               availability: availability,
             ),
+            // Two pairs, so the longer labels stay on one line and the fields
+            // of a row line up.
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: KezinSpacing.spacing16,
@@ -166,6 +168,12 @@ class _MapConfigFormState extends State<MapConfigForm> {
                     availability: availability,
                   ),
                 ),
+              ],
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: KezinSpacing.spacing16,
+              children: [
                 Expanded(
                   child: KezinTextField(
                     label: l10n.mapConfigCenterLat,

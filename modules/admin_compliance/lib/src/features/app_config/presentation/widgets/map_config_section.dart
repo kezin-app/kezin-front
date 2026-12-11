@@ -1,6 +1,7 @@
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/map_config/map_config_bloc.dart';
+import 'package:admin_compliance/src/features/app_config/presentation/widgets/app_config_section_heading.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/widgets/map_config_form.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,10 +27,10 @@ class MapConfigSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          Text(l10n.mapConfigTitle, style: context.kezinText.titleLarge),
-          KezinBanner(
-            title: l10n.mapConfigRulesTitle,
-            message: l10n.mapConfigRulesMessage,
+          AppConfigSectionHeading(
+            title: l10n.mapConfigTitle,
+            ruleTitle: l10n.mapConfigRulesTitle,
+            ruleMessage: l10n.mapConfigRulesMessage,
           ),
           if (failure != null)
             KezinBanner(
@@ -44,9 +45,17 @@ class MapConfigSection extends StatelessWidget {
           else if (view == null)
             KezinProgress(semanticLabel: l10n.complianceLoading)
           else
-            MapConfigForm(
-              key: ValueKey(view.config.updatedAt),
-              view: view,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KezinSize.fieldMaxWidth,
+                ),
+                child: MapConfigForm(
+                  key: ValueKey(view.config.updatedAt),
+                  view: view,
+                ),
+              ),
             ),
         ],
       ),

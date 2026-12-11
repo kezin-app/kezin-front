@@ -64,7 +64,6 @@ void main() {
 
         // R6, AC6: no edit or delete control.
         final allowed = {
-          l10n.complianceBack,
           l10n.complianceRefresh,
           l10n.complianceFiltersTitle,
         };

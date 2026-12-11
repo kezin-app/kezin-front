@@ -1,6 +1,5 @@
 {
   "@@locale": "ru",
-  "complianceBack": "Назад",
   "complianceRetry": "Повторить",
   "complianceRefresh": "Обновить",
   "complianceClose": "Закрыть",
@@ -49,7 +48,6 @@
   "actionLogEmptyFilteredDescription": "Измените или сбросьте фильтры.",
   "actionLogColumnTime": "Время",
   "actionLogColumnActor": "Исполнитель",
-  "actionLogColumnSession": "Сессия",
   "actionLogColumnAction": "Действие",
   "actionLogColumnModule": "Модуль",
   "actionLogColumnObject": "Объект",
@@ -358,7 +356,6 @@
   "incidentFieldErrorSubjects": "Введите целое число, 0 или больше.",
   "incidentFieldErrorConsequences": "Введите не более 4000 символов.",
   "incidentFieldErrorDiscovered": "Время обнаружения не может быть в будущем.",
-  "incidentFactStatus": "Статус",
   "incidentFactClassification": "Оценка",
   "incidentFactDiscovered": "Обнаружен",
   "incidentFactRegistered": "Зарегистрирован",

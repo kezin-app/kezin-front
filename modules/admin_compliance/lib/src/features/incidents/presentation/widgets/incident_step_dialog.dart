@@ -140,7 +140,6 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
           description: _isNote
               ? l10n.incidentNoteDialogDescription
               : l10n.incidentStepDialogDescription,
-          length: KezinDialogLength.long,
           primaryAction: KezinOverlayAction<Incident>(
             label: l10n.incidentStepSubmit,
             closes: false,
@@ -156,27 +155,37 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing16,
             children: [
-              KezinDateField(
-                label: l10n.incidentStepDoneDate,
-                value: _date,
-                firstDate: DateTime(_now.year - 2),
-                lastDate: DateUtils.dateOnly(_now),
-                confirmLabel: l10n.incidentStepConfirm,
-                required: true,
-                onChanged: (value) {
-                  if (value != null) setState(() => _date = value);
-                },
-                availability: availability,
-              ),
-              KezinTimeField(
-                label: l10n.incidentStepDoneTime,
-                value: _time,
-                confirmLabel: l10n.incidentStepConfirm,
-                required: true,
-                onChanged: (value) {
-                  if (value != null) setState(() => _time = value);
-                },
-                availability: availability,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing16,
+                children: [
+                  Expanded(
+                    child: KezinDateField(
+                      label: l10n.incidentStepDoneDate,
+                      value: _date,
+                      firstDate: DateTime(_now.year - 2),
+                      lastDate: DateUtils.dateOnly(_now),
+                      confirmLabel: l10n.incidentStepConfirm,
+                      required: true,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _date = value);
+                      },
+                      availability: availability,
+                    ),
+                  ),
+                  Expanded(
+                    child: KezinTimeField(
+                      label: l10n.incidentStepDoneTime,
+                      value: _time,
+                      confirmLabel: l10n.incidentStepConfirm,
+                      required: true,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _time = value);
+                      },
+                      availability: availability,
+                    ),
+                  ),
+                ],
               ),
               if (_isAssess)
                 KezinRadioGroup<IncidentClassification>(

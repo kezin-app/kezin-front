@@ -54,7 +54,7 @@ class IncidentWorkSections extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: KezinSpacing.spacing16,
+    spacing: KezinSpacing.spacing24,
     children: [
       IncidentChecklistSection(
         incident: incident,

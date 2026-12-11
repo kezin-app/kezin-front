@@ -143,7 +143,6 @@ class _IncidentCloseDialogContentState
         return KezinDialog<Incident>(
           title: l10n.incidentCloseTitle,
           description: l10n.incidentCloseDescription,
-          length: KezinDialogLength.long,
           primaryAction: KezinOverlayAction<Incident>(
             label: l10n.incidentCloseSubmit,
             closes: false,

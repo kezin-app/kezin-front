@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/presentation/blocs/submit/submit_bloc.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
-import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
 import 'package:admin_compliance/src/features/legal_documents/domain/entities/legal_document.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version/legal_version_bloc.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_text_save_bloc.dart';
@@ -11,6 +10,7 @@ import 'package:admin_compliance/src/features/legal_documents/presentation/exten
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_announce_dialog.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_publish_dialog.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_text_editor.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,27 +64,28 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
       return const Center(child: AdminNotAvailableState());
     }
     if (document == null) {
-      return Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
-          children: [
-            const ComplianceBackButton(),
-            if (failure != null)
-              KezinBanner(
-                tone: KezinBannerTone.error,
-                title: l10n.complianceErrorTitle,
-                message: failure.legalMessage(l10n),
-                primaryActionLabel: l10n.complianceRetry,
-                onPrimaryAction: () => context.read<LegalVersionBloc>().add(
-                  const LegalVersionRefreshedEvent(),
-                ),
-              )
-            else
-              KezinProgress(semanticLabel: l10n.complianceLoading),
-          ],
-        ),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          KezinAdminPageHeader(
+            onBack: () => context.router.maybePop(),
+            backLabel: l10n.legalTitle,
+            title: l10n.legalTitle,
+          ),
+          if (failure != null)
+            KezinBanner(
+              tone: KezinBannerTone.error,
+              title: l10n.complianceErrorTitle,
+              message: failure.legalMessage(l10n),
+              primaryActionLabel: l10n.complianceRetry,
+              onPrimaryAction: () => context.read<LegalVersionBloc>().add(
+                const LegalVersionRefreshedEvent(),
+              ),
+            )
+          else
+            KezinProgress(semanticLabel: l10n.complianceLoading),
+        ],
       );
     }
     final version = document.version;
@@ -96,39 +97,25 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: _onSaved,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: KezinSpacing.spacing24,
           children: [
-            const ComplianceBackButton(),
-            Row(
-              spacing: KezinSpacing.spacing12,
-              children: [
-                Flexible(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.legalVersionHeading(
-                        version.type.label(l10n),
-                        version.version,
-                      ),
-                      style: context.kezinText.headlineSmall,
-                    ),
-                  ),
-                ),
+            KezinAdminPageHeader(
+              onBack: () => context.router.maybePop(),
+              backLabel: l10n.legalTitle,
+              title: l10n.legalVersionHeading(
+                version.type.label(l10n),
+                version.version,
+              ),
+              labels: [
                 KezinStatusLabel(
                   label: version.status.label(l10n),
                   tone: version.status.tone,
                 ),
               ],
-            ),
-            if (editable)
-              Wrap(
-                spacing: KezinSpacing.spacing12,
-                runSpacing: KezinSpacing.spacing12,
-                alignment: WrapAlignment.end,
-                children: [
+              actions: [
+                if (editable) ...[
                   if (document.canPublishNow)
                     KezinButton(
                       label: l10n.legalPublishAction,
@@ -142,8 +129,10 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                     onPressed: () => unawaited(_announce(version)),
                   ),
                 ],
-              ),
+              ],
+            ),
             KezinCaseFacts(
+              minColumnWidth: 200,
               facts: [
                 KezinCaseFact(
                   label: l10n.legalFactAnnounced,
@@ -184,28 +173,43 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                 title: l10n.legalTextsMissingTitle,
                 message: l10n.legalTextsMissingMessage,
               ),
-            KezinSegmentedControl(
-              semanticLabel: l10n.legalLanguageSwitch,
-              segments: [
-                for (final language in LegalLanguage.values)
-                  KezinSegment(label: language.label(l10n)),
-              ],
-              selectedIndex: LegalLanguage.values.indexOf(_language),
-              onChanged: (index) =>
-                  setState(() => _language = LegalLanguage.values[index]),
-            ),
-            if (editable)
-              LegalTextEditor(
-                key: ValueKey(
-                  '${version.versionId}-${_language.value}-'
-                  '${text?.updatedAt.toIso8601String()}',
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: KezinSize.fieldMaxWidth,
                 ),
-                versionId: version.versionId,
-                language: _language,
-                text: text,
-              )
-            else
-              LegalTextReader(text: text),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: KezinSpacing.spacing16,
+                  children: [
+                    KezinSegmentedControl(
+                      semanticLabel: l10n.legalLanguageSwitch,
+                      segments: [
+                        for (final language in LegalLanguage.values)
+                          KezinSegment(label: language.label(l10n)),
+                      ],
+                      selectedIndex: LegalLanguage.values.indexOf(_language),
+                      onChanged: (index) => setState(
+                        () => _language = LegalLanguage.values[index],
+                      ),
+                    ),
+                    if (editable)
+                      LegalTextEditor(
+                        key: ValueKey(
+                          '${version.versionId}-${_language.value}-'
+                          '${text?.updatedAt.toIso8601String()}',
+                        ),
+                        versionId: version.versionId,
+                        language: _language,
+                        text: text,
+                      )
+                    else
+                      LegalTextReader(text: text),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

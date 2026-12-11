@@ -56,7 +56,6 @@ void main() {
 
         // R6: no edit or delete control, only these actions.
         final allowed = {
-          l10n.complianceBack,
           l10n.complianceRefresh,
           l10n.complianceFiltersTitle,
           l10n.actionLogOpen,
@@ -106,7 +105,6 @@ void main() {
       labels.where(
         (label) =>
             label != l10n.complianceClose &&
-            label != l10n.complianceBack &&
             label != l10n.complianceRefresh &&
             label != l10n.complianceFiltersTitle &&
             label != l10n.actionLogOpen,
