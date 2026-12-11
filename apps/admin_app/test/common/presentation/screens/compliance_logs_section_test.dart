@@ -74,9 +74,9 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
-    expect(find.text('Emergency admin, Admin'), findsWidgets);
-    expect(find.text('Aigerim Admin, Admin'), findsNothing);
-    expect(find.text('Marat Moderator, Moderator'), findsNothing);
+    expect(find.text('Emergency admin'), findsWidgets);
+    expect(find.text('Aigerim Admin'), findsNothing);
+    expect(find.text('Marat Moderator'), findsNothing);
   });
 
   testWidgets('a moderator who opens the access log gets the 403 state', (

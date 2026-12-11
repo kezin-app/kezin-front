@@ -49,7 +49,6 @@ class IncidentAuthorityNoticeDialogContent extends StatelessWidget {
         return KezinDialog<void>(
           title: l10n.incidentAuthorityNoticeTitle,
           description: l10n.incidentAuthorityNoticeDescription,
-          length: KezinDialogLength.long,
           primaryAction: KezinOverlayAction<void>(label: l10n.complianceClose),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
