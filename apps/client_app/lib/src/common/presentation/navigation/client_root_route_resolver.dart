@@ -12,8 +12,10 @@ import 'package:shared/shared.dart';
 /// R18, S11, AC21); with [signInRequested] the auth flow is stacked over
 /// it (AC22), and with [registrationRequested] the registration instead
 /// (BRQ-01 S5), both also while the session loads after the sign-in or
-/// the registration. Otherwise a loading or failed session without a user
-/// keeps the splash.
+/// the registration. Otherwise a failed session without a user keeps the
+/// splash, and so does a loading one, unless the last settled state was a
+/// confirmed guest ([lastSettledWasGuest]): then the shell stays, with its
+/// selected tab, while the session reloads.
 ///
 /// A suspended or banned user sees the restricted state, a user with a
 /// deletion request or a deleted one the deletion state (BRQ-01 A19, Story
@@ -33,9 +35,11 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   bool registrationRequested = false,
   AccountDeletionNotice? deletion,
   bool flowPresentedAbove = false,
+  bool lastSettledWasGuest = false,
 }) {
   final routes = _routesForUserState(
     state,
+    lastSettledWasGuest: lastSettledWasGuest,
     signInRequested: signInRequested,
     registrationRequested: registrationRequested,
     deletion: deletion,
@@ -54,6 +58,7 @@ List<PageRouteInfo<dynamic>> _routesForUserState(
   required bool signInRequested,
   required bool registrationRequested,
   required AccountDeletionNotice? deletion,
+  required bool lastSettledWasGuest,
 }) {
   if (deletion != null && state.user == null) {
     return [
@@ -88,6 +93,10 @@ List<PageRouteInfo<dynamic>> _routesForUserState(
     if (signInRequested) {
       return const [MainNavigationRoute(), AuthWrapperRoute()];
     }
+  }
+
+  if (state.status.isLoading && lastSettledWasGuest) {
+    return const [MainNavigationRoute()];
   }
 
   if (state.status.isInitial ||

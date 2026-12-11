@@ -16,15 +16,6 @@ class SignInRequest {
   /// Removes the auth flow from the stack.
   void clear() => _requested.value = false;
 
-  final ValueNotifier<int> _accountEpoch = ValueNotifier(0);
-
-  /// Changes each time another account signed in over a stale screen (Story
-  /// 101.5): the root stack is rebuilt, so nothing of the previous account
-  /// stays mounted.
-  ValueListenable<int> get accountEpoch => _accountEpoch;
-
-  void resetForNewAccount() => _accountEpoch.value++;
-
   final ValueNotifier<bool> _presentedAbove = ValueNotifier(false);
 
   /// Whether the flow is presented above the pages pushed over the root
@@ -38,6 +29,5 @@ class SignInRequest {
   void dispose() {
     _presentedAbove.dispose();
     _requested.dispose();
-    _accountEpoch.dispose();
   }
 }

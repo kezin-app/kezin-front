@@ -14,6 +14,7 @@ List<String> _names(
   bool registrationRequested = false,
   AccountDeletionNotice? deletion,
   bool flowPresentedAbove = false,
+  bool lastSettledWasGuest = false,
 }) => [
   for (final PageRouteInfo<dynamic> route in clientRoutesForUserState(
     state,
@@ -21,6 +22,7 @@ List<String> _names(
     registrationRequested: registrationRequested,
     deletion: deletion,
     flowPresentedAbove: flowPresentedAbove,
+    lastSettledWasGuest: lastSettledWasGuest,
   ))
     route.routeName,
 ];
@@ -37,6 +39,21 @@ void main() {
       _names(
         const UserState(status: StateStatus.error(failure)),
         signInRequested: true,
+      ),
+      [SplashRoute.name],
+    );
+  });
+
+  test('a reload keeps the shell only after a confirmed guest (D5)', () {
+    const loading = UserState(status: StateStatus.loading());
+    expect(_names(loading, lastSettledWasGuest: true), [
+      MainNavigationRoute.name,
+    ]);
+    expect(_names(loading), [SplashRoute.name]);
+    expect(
+      _names(
+        const UserState(status: StateStatus.error(UnknownFailure(source: 't'))),
+        lastSettledWasGuest: true,
       ),
       [SplashRoute.name],
     );

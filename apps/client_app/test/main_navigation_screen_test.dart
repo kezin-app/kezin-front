@@ -622,6 +622,47 @@ void main() {
 
       expect(find.text('Unable to load your session'), findsNothing);
     });
+
+    testWidgets('a guest whose session reloads keeps the shell and its tab', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+
+      await emit(tester, loading);
+      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expectRouteGone(appRouter, SplashRoute.name);
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+
+      await emit(tester, _guest);
+      expectRouteGone(appRouter, SplashRoute.name);
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+    });
+
+    testWidgets('a retry after an error shows the splash, not the shell', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emit(tester, failed);
+      // The splash animates for ever, so the shell leaves by time.
+      await tester.pump(const Duration(seconds: 1));
+      expectRouteShown(appRouter, SplashRoute.name);
+      expect(find.byType(KezinNavigationItem), findsNothing);
+
+      await emit(tester, loading);
+      await tester.pump(const Duration(seconds: 1));
+      expectRouteShown(appRouter, SplashRoute.name);
+      expect(find.byType(KezinNavigationItem), findsNothing);
+
+      await emit(tester, _guest);
+      expectRouteGone(appRouter, SplashRoute.name);
+    });
   });
 
   group('app update (Story 101.8)', () {
@@ -1208,6 +1249,49 @@ void main() {
       await emitUser(tester, _guest);
       expect(authScreen, findsNothing);
       expect(find.text('Loading events'), findsOneWidget);
+    });
+  });
+
+  group('another account (Story 1-2)', () {
+    UserState other() => UserState(
+      user: User(
+        id: 'user-2',
+        email: 'other@example.com',
+        role: UserRole.user,
+        status: UserStatus.active,
+        isVerified: true,
+        createdAt: DateTime.utc(2026),
+      ),
+      status: const StateStatus.success(),
+    );
+
+    testWidgets('a changed user id lands on the Feed', (tester) async {
+      await pumpApp(tester, state: _signedIn);
+      await tapTab(tester, 'Notifications');
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+
+      await emitUser(tester, other());
+
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isFalse,
+      );
+      expect(find.text('Loading events'), findsOneWidget);
+    });
+
+    testWidgets('the same user id keeps the tab', (tester) async {
+      await pumpApp(tester, state: _signedIn);
+      await tapTab(tester, 'Notifications');
+
+      await emitUser(tester, _signedIn);
+
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
     });
   });
 
