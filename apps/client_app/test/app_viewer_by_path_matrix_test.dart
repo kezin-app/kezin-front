@@ -249,6 +249,12 @@ const List<PathRow> _rows = [
     signedIn: Content([PrivateLinkRoute.name]),
   ),
   PathRow(
+    ClientEventsPaths.popularPlaces,
+    brq: 'BRQ-01 R1; BRQ-03 S1 step 6',
+    guest: SignIn(),
+    signedIn: Content([PopularPlacesRoute.name]),
+  ),
+  PathRow(
     ClientEventsPaths.placePage,
     brq: 'BRQ-01 R1; BRQ-03 A12, AC13',
     guest: SignIn(),

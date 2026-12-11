@@ -9,16 +9,19 @@ import 'package:shared/shared.dart';
 /// a horizontal carousel of place tiles with the kind, the name and the
 /// number of upcoming events ("No events yet" at none). A tap on a card opens
 /// the page of the place ([onOpenPlace]), which holds "Create an event here"
-/// (AC13); null leaves the cards static.
+/// (AC13); null leaves the cards static. "All" opens the whole catalog
+/// ([onOpenAll]); null hides it.
 class PopularPlacesSection extends StatelessWidget {
   const PopularPlacesSection({
     required this.places,
     this.onOpenPlace,
+    this.onOpenAll,
     super.key,
   });
 
   final List<PopularPlace> places;
   final ValueChanged<String>? onOpenPlace;
+  final VoidCallback? onOpenAll;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +37,8 @@ class PopularPlacesSection extends StatelessWidget {
           child: KezinSectionHeader(
             title: l10n.popularPlacesTitle,
             description: l10n.popularPlacesSubtitle,
+            actionLabel: onOpenAll == null ? null : l10n.feedAll,
+            onAction: onOpenAll,
           ),
         ),
         SingleChildScrollView(

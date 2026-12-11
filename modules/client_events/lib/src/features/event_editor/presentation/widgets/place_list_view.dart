@@ -11,11 +11,18 @@ import 'package:material_ui/material_ui.dart';
 /// «Популярные места» (BRQ-04 S7.1): a name search, the category chips and
 /// the places grouped "Nature" and "Venues"; a name search shows what it
 /// found as one list. A catalog that did not load takes the place of the
-/// list with Retry (A21); "Enter address" is the screen's own bottom action.
+/// list with Retry (A21). With [canEnterAddress] the texts point to "Enter
+/// address", the bottom action of the picker screen; without it the list is
+/// only looked through.
 class PlaceListView extends StatelessWidget {
-  const PlaceListView({required this.onOpen, super.key});
+  const PlaceListView({
+    required this.onOpen,
+    this.canEnterAddress = true,
+    super.key,
+  });
 
   final ValueChanged<PlaceSummary> onOpen;
+  final bool canEnterAddress;
 
   static const _inset = EdgeInsets.symmetric(
     horizontal: KezinSpacing.spacing16,
@@ -30,9 +37,10 @@ class PlaceListView extends StatelessWidget {
         final failed = state.status.isError;
         return ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.only(
+          padding: EdgeInsets.only(
             top: KezinSpacing.spacing16,
-            bottom: KezinSpacing.spacing24,
+            bottom:
+                KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
             Padding(
@@ -55,21 +63,31 @@ class PlaceListView extends StatelessWidget {
                 ErrorStateStatus() => KezinStateView(
                   type: KezinStateViewType.offline,
                   title: l10n.eventPlaceCatalogErrorTitle,
-                  description: l10n.eventPlaceCatalogErrorDescription,
+                  description: canEnterAddress
+                      ? l10n.eventPlaceCatalogErrorDescription
+                      : l10n.eventPlaceBrowseErrorDescription,
                   actionLabel: l10n.eventPlaceRetry,
                   onAction: () => bloc.add(const PlaceListEvent.started()),
                 ),
                 SuccessStateStatus() when state.places.isEmpty =>
                   KezinStateView(
                     title: l10n.eventPlaceEmptyTitle,
-                    description: state.isSearchResult
-                        ? l10n.eventPlaceEmptyDescription
-                        : l10n.eventPlaceEmptyCategoryDescription,
+                    description: switch ((
+                      state.isSearchResult,
+                      canEnterAddress,
+                    )) {
+                      (true, true) => l10n.eventPlaceEmptyDescription,
+                      (true, false) => l10n.eventPlaceBrowseEmptyDescription,
+                      (false, true) => l10n.eventPlaceEmptyCategoryDescription,
+                      (false, false) =>
+                        l10n.eventPlaceBrowseEmptyCategoryDescription,
+                    },
                   ),
                 SuccessStateStatus() when state.isSearchResult =>
                   PlaceSearchResults(
                     places: state.places,
                     eventAt: bloc.params.startAt,
+                    canEnterAddress: canEnterAddress,
                     onOpen: onOpen,
                   ),
                 SuccessStateStatus() => PlaceGroups(
@@ -136,12 +154,16 @@ class PlaceSearchResults extends StatelessWidget {
   const PlaceSearchResults({
     required this.places,
     required this.onOpen,
+    required this.canEnterAddress,
     this.eventAt,
     super.key,
   });
 
   final List<PlaceSummary> places;
   final ValueChanged<PlaceSummary> onOpen;
+
+  /// Shows the hint about "Enter address" under the results.
+  final bool canEnterAddress;
 
   /// The event start the hours are shown for.
   final DateTime? eventAt;
@@ -156,12 +178,13 @@ class PlaceSearchResults extends StatelessWidget {
         KezinSectionHeader(title: l10n.eventPlaceFound(places.length)),
         for (final place in places)
           PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
-        Text(
-          l10n.eventPlaceNotInCatalog,
-          style: context.kezinText.bodySmall?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+        if (canEnterAddress)
+          Text(
+            l10n.eventPlaceNotInCatalog,
+            style: context.kezinText.bodySmall?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
           ),
-        ),
       ],
     );
   }

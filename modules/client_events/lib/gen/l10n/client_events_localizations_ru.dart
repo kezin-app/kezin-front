@@ -540,6 +540,20 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPlaceAddressTitle => 'Адрес встречи';
 
   @override
+  String get eventPlacePopularTitle => 'Популярные места';
+
+  @override
+  String get eventPlaceBrowseEmptyDescription => 'Попробуйте другое название.';
+
+  @override
+  String get eventPlaceBrowseEmptyCategoryDescription =>
+      'Выберите «Все» или другую категорию.';
+
+  @override
+  String get eventPlaceBrowseErrorDescription =>
+      'Проверьте интернет и повторите.';
+
+  @override
   String eventPlaceHoursOpen(String hours) {
     return 'Открыто $hours';
   }
