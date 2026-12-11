@@ -97,15 +97,6 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get homeEmptyDescription => 'Choose a section in the sidebar.';
 
   @override
-  String sectionComingSoonTitle(String section) {
-    return '$section is coming soon';
-  }
-
-  @override
-  String get sectionComingSoonDescription =>
-      'This section is not available in this version yet.';
-
-  @override
   String get pageNotFoundTitle => 'Page not found';
 
   @override

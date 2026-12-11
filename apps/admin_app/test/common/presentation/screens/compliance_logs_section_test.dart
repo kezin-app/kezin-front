@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +16,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  final section = AdminAppNavigationPaths.section(AdminSection.compliance);
+  final section = sectionPath(AdminSection.compliance);
 
   Future<void> open(
     WidgetTester tester,
@@ -36,7 +35,6 @@ void main() {
     await open(tester, StaffRole.admin);
     expect(find.text('Action log'), findsOneWidget);
     expect(find.text('Access log'), findsOneWidget);
-    expect(find.text('Section is coming soon'), findsNothing);
     await tester.tap(find.text('Action log'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);

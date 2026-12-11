@@ -27,8 +27,6 @@
   "roleSupport": "Поддержка",
   "homeEmptyTitle": "Добро пожаловать в Kezin Админ",
   "homeEmptyDescription": "Выберите раздел в боковом меню.",
-  "sectionComingSoonTitle": "Раздел «{section}» скоро появится",
-  "sectionComingSoonDescription": "В этой версии раздел пока недоступен.",
   "pageNotFoundTitle": "Страница не найдена",
   "pageNotFoundDescription": "Выберите раздел в боковом меню.",
   "sidebarBadgeLabel": "Новых: {count}",

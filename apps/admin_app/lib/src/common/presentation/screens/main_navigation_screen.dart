@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/extensions/staff_role_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_section_gate.dart';
@@ -82,7 +81,7 @@ class _AdminShellState extends State<_AdminShell> {
         ? const <AdminSection>[]
         : AdminSection.forRole(role);
 
-    // Each built section is a tab with its own router: leaving a section
+    // Each section is a tab with its own router: leaving a section
     // for another keeps the screens opened in it, and the sidebar returns
     // to them (selecting the section shown goes back to its first screen).
     return AutoTabsRouter(
@@ -126,16 +125,11 @@ class _AdminShellState extends State<_AdminShell> {
     );
   }
 
-  /// Shows [section]: its own tab when its module is built (back to its
-  /// first screen when it is the one shown), otherwise the section's page
-  /// of the catch-all tab.
+  /// Shows the tab of [section], or goes back to its first screen when it is
+  /// the one shown.
   void _selectSection(TabsRouter tabs, AdminSection section) {
     final index = AdminAppRouter.tabIndexOf(tabs, section);
-    if (index == null) {
-      unawaited(
-        tabs.navigatePath(AdminAppNavigationPaths.section(section)),
-      );
-    } else if (tabs.activeIndex == index) {
+    if (tabs.activeIndex == index) {
       tabs.stackRouterOfIndex(index)?.popUntilRoot();
     } else {
       tabs.setActiveIndex(index);

@@ -18,11 +18,10 @@ class AdminAnalyticsRouter extends RootStackRouter {
 /// another section.
 const adminAnalyticsShellRoute = EmptyShellRoute('AdminAnalyticsShellRoute');
 
-/// The metrics section, under the path segment of `AdminSection.metrics`:
-/// the section's host route with its screens below it. `apps/admin_app` lists
-/// it among the shell's children and as one of the shell's tabs
-/// (`AdminAppRouter.sectionTabs`) before the `:section` catch-all; the
-/// shell's role gate covers it (Support does not see the section).
+/// The metrics section, under the path segment of `AdminSection.metrics`: the
+/// section's host route with its screens below it. `apps/admin_app` adds it to
+/// `AdminAppRouter.sectionRoutes`, which gives the shell its children and tabs;
+/// the shell's role gate covers it (Support does not see the section).
 final List<AutoRoute> adminAnalyticsRoutes = [
   AutoRoute(
     page: adminAnalyticsShellRoute.page,

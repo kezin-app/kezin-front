@@ -1,4 +1,3 @@
-import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,7 +103,7 @@ void main() {
     await open(
       tester,
       StaffRole.moderator,
-      path: AdminAppNavigationPaths.section(AdminSection.moderation),
+      path: sectionPath(AdminSection.moderation),
     );
     expect(find.text('Alerts'), findsWidgets);
   });

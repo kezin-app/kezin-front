@@ -22,10 +22,9 @@ class AdminUsersRouter extends RootStackRouter {
 const adminUsersShellRoute = EmptyShellRoute('AdminUsersShellRoute');
 
 /// The users section, under the path segment of `AdminSection.users`: the
-/// section's host route with its screens below it. `apps/admin_app` lists it
-/// among the shell's children and as one of the shell's tabs
-/// (`AdminAppRouter.sectionTabs`) before the `:section` catch-all; the
-/// shell's role gate covers it.
+/// section's host route with its screens below it. `apps/admin_app` adds it to
+/// `AdminAppRouter.sectionRoutes`, which gives the shell its children and tabs;
+/// the shell's role gate covers it.
 final List<AutoRoute> adminUsersRoutes = [
   AutoRoute(
     page: adminUsersShellRoute.page,

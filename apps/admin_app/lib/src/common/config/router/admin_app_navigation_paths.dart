@@ -1,5 +1,3 @@
-import 'package:shared/admin_navigation.dart';
-
 abstract final class AdminAppNavigationPaths {
   static const root = '/';
   static const splashSegment = 'splash';
@@ -8,12 +6,9 @@ abstract final class AdminAppNavigationPaths {
   /// The empty home of the shell (`/home`).
   static const adminHomeSegment = '';
 
-  /// A section of the shell: one path segment under `/home`, the segment
-  /// of an `AdminSection`. Routes an owning module registers use the same
-  /// segment and are listed before this catch-all.
-  static const sectionSegment = ':section';
+  /// Any other segment under `/home`. It is listed after the sections, so it
+  /// matches only an address that belongs to none of them.
+  static const notFoundSegment = ':section';
 
   static const home = '/$homeSegment';
-
-  static String section(AdminSection section) => '$home/${section.segment}';
 }

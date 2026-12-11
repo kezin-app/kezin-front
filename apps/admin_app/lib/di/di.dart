@@ -7,8 +7,7 @@ import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_users/admin_users.dart';
-import 'package:core/core.dart'
-    show ApiClientFactory, ApiRequestHeadersProvider, sl;
+import 'package:core/core.dart' show sl;
 import 'package:core/di/injection.module.dart';
 import 'package:injectable/injectable.dart';
 
@@ -27,7 +26,4 @@ import 'package:injectable/injectable.dart';
 )
 Future<void> configureDependencies() async {
   await sl.init();
-  sl<ApiClientFactory>().registerHeadersProvider(
-    sl<ApiRequestHeadersProvider>(),
-  );
 }

@@ -98,15 +98,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get homeEmptyDescription => 'Бүйірлік мәзірден бөлімді таңдаңыз.';
 
   @override
-  String sectionComingSoonTitle(String section) {
-    return '«$section» бөлімі жақында қосылады';
-  }
-
-  @override
-  String get sectionComingSoonDescription =>
-      'Бұл нұсқада бөлім әзірге қолжетімсіз.';
-
-  @override
   String get pageNotFoundTitle => 'Бет табылмады';
 
   @override

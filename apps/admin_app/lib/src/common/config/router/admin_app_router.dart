@@ -1,7 +1,7 @@
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/presentation/screens/admin_home_screen.dart';
-import 'package:admin_app/src/common/presentation/screens/admin_section_screen.dart';
+import 'package:admin_app/src/common/presentation/screens/admin_not_found_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
@@ -12,54 +12,42 @@ import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_app_router.gr.dart';
 
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class AdminAppRouter extends RootStackRouter {
-  /// The sections whose module is built. Each is one tab of the shell with
-  /// its own router, so the screens opened in a section stay open while the
-  /// user is in another one. A module that is built adds its section host
-  /// route here and its routes to [routes].
-  static final List<PageRouteInfo> sectionTabs = [
-    PageRouteInfo(adminModerationShellRoute.name),
-    PageRouteInfo(adminComplianceShellRoute.name),
-    PageRouteInfo(adminAnalyticsShellRoute.name),
-    PageRouteInfo(adminUsersShellRoute.name),
-    PageRouteInfo(adminEventsShellRoute.name),
-    PageRouteInfo(adminPlacesShellRoute.name),
+  /// The routes of the sections, one host route for each [AdminSection]
+  /// under its path segment. This is the only list of them: the shell's
+  /// children and its tabs both come from it, so a new section is added here.
+  static final List<AutoRoute> sectionRoutes = [
+    ...adminModerationRoutes,
+    ...adminComplianceRoutes,
+    ...adminAnalyticsRoutes,
+    ...adminUsersRoutes,
+    ...adminEventsRoutes,
+    ...adminPlacesRoutes,
   ];
 
-  /// The tabs of the shell: the home, the built sections and, last, the
-  /// catch-all for the sections not built yet and for an address that
-  /// matches no section (it is built only once such an address is open).
+  /// The tabs of the shell: the home, the sections and, last, "Page not
+  /// found" (built only once such an address is open). Each section has its
+  /// own router, so the screens opened in it stay open while the user is in
+  /// another one.
   static List<PageRouteInfo> get shellTabs => [
     const AdminHomeRoute(),
-    ...sectionTabs,
-    AdminSectionRoute(section: ''),
+    for (final route in sectionRoutes) PageRouteInfo(route.name),
+    const AdminNotFoundRoute(),
   ];
 
   /// The section a tab of the shell shows, null on the home and for an
   /// address that matches no section.
   static AdminSection? sectionOfTab(RouteData<dynamic> tab) =>
-      AdminSection.fromSegment(
-        tab.name == AdminSectionRoute.name
-            ? tab.params.optString('section')
-            : tab.path,
-      );
+      AdminSection.fromSegment(tab.path);
 
-  /// The index of the tab with the own router of [section], null for a
-  /// section whose module is not built.
-  static int? tabIndexOf(TabsRouter tabs, AdminSection section) {
-    final index = tabs.stack.indexWhere(
-      (page) =>
-          page.routeData.name != AdminSectionRoute.name &&
-          page.routeData.path == section.segment,
-    );
-    return index < 0 ? null : index;
-  }
+  /// The index of the tab of [section].
+  static int tabIndexOf(TabsRouter tabs, AdminSection section) =>
+      tabs.stack.indexWhere((page) => sectionOfTab(page.routeData) == section);
 
   /// Opens the absolute [path] of a screen of the shell (`/home/…`) inside
   /// the shell that is already mounted, so only its content changes and the
@@ -147,18 +135,10 @@ class AdminAppRouter extends RootStackRouter {
               path: AdminAppNavigationPaths.adminHomeSegment,
               initial: true,
             ),
-            // A module that is built registers its routes here, each under
-            // the path segment of its AdminSection, before this catch-all
-            // that shows "coming soon" for the sections not built yet.
-            ...adminModerationRoutes,
-            ...adminComplianceRoutes,
-            ...adminAnalyticsRoutes,
-            ...adminUsersRoutes,
-            ...adminEventsRoutes,
-            ...adminPlacesRoutes,
+            ...sectionRoutes,
             AutoRoute(
-              page: AdminSectionRoute.page,
-              path: AdminAppNavigationPaths.sectionSegment,
+              page: AdminNotFoundRoute.page,
+              path: AdminAppNavigationPaths.notFoundSegment,
             ),
           ],
         ),

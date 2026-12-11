@@ -47,8 +47,6 @@
   "roleSupport": "Support",
   "homeEmptyTitle": "Welcome to Kezin Admin",
   "homeEmptyDescription": "Choose a section in the sidebar.",
-  "sectionComingSoonTitle": "{section} is coming soon",
-  "sectionComingSoonDescription": "This section is not available in this version yet.",
   "pageNotFoundTitle": "Page not found",
   "pageNotFoundDescription": "Choose a section in the sidebar.",
   "sidebarBadgeLabel": "New: {count}",
@@ -89,9 +87,6 @@
   "@homeEmptyDescription": {
     "description": "Description of the admin home state."
   },
-  "@sectionComingSoonDescription": {
-    "description": "Description of a section whose module is not built yet."
-  },
   "@pageNotFoundTitle": {
     "description": "Title of the state for an admin address that matches no section."
   },
@@ -100,14 +95,6 @@
   },
   "@accountMenuSemanticLabel": {
     "description": "Accessible name of the sidebar account row that opens the account menu."
-  },
-  "@sectionComingSoonTitle": {
-    "description": "Title of a section whose module is not built yet.",
-    "placeholders": {
-      "section": {
-        "type": "String"
-      }
-    }
   },
   "@sidebarBadgeLabel": {
     "description": "Accessible label of the count badge on a sidebar item.",
