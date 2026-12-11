@@ -56,7 +56,8 @@ it runs is ignored.
 - Otherwise the user is refreshed and the sequence waits until it settles.
   With a loaded user the flow is removed, a registration selects the Feed
   (`PendingTabSelection`), the sequence waits for the route to leave the
-  navigator, then `PendingIntentCoordinator` resumes the stored intent.
+  navigator, then `PendingIntentCoordinator` (`client_auth`) resumes the stored intent;
+  the app gives it the handlers, a path opener and the two tab callbacks.
 - When the load fails, the flow is removed and the pages above the shell
   close; the failure page with Retry shows and the intent stays stored.
 

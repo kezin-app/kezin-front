@@ -116,6 +116,8 @@ import 'package:client_auth/src/features/auth/presentation/blocs/phone_verificat
     as _i474;
 import 'package:client_auth/src/features/auth/presentation/blocs/phone_verification_phone/phone_verification_phone_bloc.dart'
     as _i964;
+import 'package:client_auth/src/features/pending_intent/data/services/save_pending_intent_writer.dart'
+    as _i303;
 import 'package:client_auth/src/features/pending_intent/data/storage/local_pending_intent_store.dart'
     as _i966;
 import 'package:client_auth/src/features/pending_intent/domain/usecases/clear_pending_intent_use_case.dart'
@@ -250,6 +252,12 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i749.LegalDocumentTextRepository>(
       () => _i928.LegalDocumentTextRepositoryImpl(
         gh<_i699.LegalDocumentTextRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i811.PendingIntentWriter>(
+      () => _i303.SavePendingIntentWriter(
+        gh<_i517.SavePendingIntentUseCase>(),
+        gh<_i494.Talker>(),
       ),
     );
     gh.singleton<_i509.GoogleIdentityProvider>(

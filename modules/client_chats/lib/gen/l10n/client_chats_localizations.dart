@@ -247,6 +247,12 @@ abstract class ClientChatsLocalizations {
   /// In en, this message translates to:
   /// **'Block {name}'**
   String chatMessageBlock(String name);
+
+  /// Name of the open-chat pending action in the sentence "Continue with <action>?" (BRQ-09 AC3).
+  ///
+  /// In en, this message translates to:
+  /// **'opening the chat'**
+  String get pendingActionOpenChat;
 }
 
 class _ClientChatsLocalizationsDelegate

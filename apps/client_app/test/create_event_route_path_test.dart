@@ -1,9 +1,7 @@
-import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 import 'support/path_navigation_harness.dart';
@@ -65,40 +63,21 @@ void main() {
     });
   });
 
-  group('create_event pending action', () {
-    testWidgets('names the action and opens the form path once confirmed', (
-      tester,
-    ) async {
-      final opened = <String>[];
+  group('pending actions of a guest', () {
+    test('every action a guest can start has a handler', () {
       final actions = PendingActionRegistry();
-      registerPendingActions(actions, opened.add);
-      final handler = actions.handlerFor(PendingAction.createEventType);
-      expect(handler, isNotNull);
 
-      late BuildContext context;
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: const [
-            ClientAppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          supportedLocales: ClientAppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (c) {
-              context = c;
-              return const SizedBox.shrink();
-            },
-          ),
-        ),
-      );
+      registerPendingActions(actions);
 
-      expect(handler?.label(context), 'creating an event');
-      await handler?.run(
-        context,
-        const PendingAction(type: PendingAction.createEventType),
-      );
-
-      expect(opened, [ClientEventsPaths.createEvent()]);
+      for (final type in [
+        PendingAction.createEventType,
+        PendingAction.joinEventType,
+        PendingAction.saveEventType,
+        PendingAction.openChatType,
+        PendingAction.joinPrivateLinkType,
+      ]) {
+        expect(actions.hasHandler(type), isTrue, reason: type);
+      }
     });
   });
 }

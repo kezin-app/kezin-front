@@ -248,53 +248,17 @@ abstract class ClientAppLocalizations {
   /// **'OK'**
   String get sessionRevokedOk;
 
-  /// Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with {action}?'**
-  String pendingActionTitle(String action);
-
-  /// Button that runs the offered action after sign-in.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get pendingActionConfirm;
-
-  /// Button that drops the offered action after sign-in.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get pendingActionCancel;
-
-  /// Snackbar shown when the confirmed action failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not complete the action. Try again.'**
-  String get pendingActionFailed;
-
   /// Button of a ready data export in My requests (BRQ-02 S8 step 4).
   ///
   /// In en, this message translates to:
   /// **'Download'**
   String get requestActionDownload;
 
-  /// Name of the create-event pending action in the sentence "Continue with <action>?" (BRQ-01 A27).
-  ///
-  /// In en, this message translates to:
-  /// **'creating an event'**
-  String get pendingActionCreateEvent;
-
   /// Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15).
   ///
   /// In en, this message translates to:
   /// **'Cancel request'**
   String get requestActionCancelRequest;
-
-  /// Name of the open-chat pending action in the sentence "Continue with <action>?" (BRQ-09 AC3).
-  ///
-  /// In en, this message translates to:
-  /// **'opening the chat'**
-  String get pendingActionOpenChat;
 }
 
 class _ClientAppLocalizationsDelegate

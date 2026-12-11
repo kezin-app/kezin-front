@@ -1,6 +1,7 @@
 import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
+import 'package:client_events/client_events.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_config.dart';
 import 'package:client_test_support/src/client_app/client_app_handle.dart';
@@ -241,7 +242,14 @@ void main() {
     await signInThroughTheApp(tester);
 
     expect(
-      find.text(l10n.pendingActionTitle(l10n.pendingActionCreateEvent)),
+      find.text(
+        (await ClientAuthLocalizations.delegate.load(layout.locale))
+            .pendingActionTitle(
+              (await ClientEventsLocalizations.delegate.load(
+                layout.locale,
+              )).pendingActionCreateEvent,
+            ),
+      ),
       findsOneWidget,
     );
     expect(app.shows('MainNavigationRoute'), isTrue);

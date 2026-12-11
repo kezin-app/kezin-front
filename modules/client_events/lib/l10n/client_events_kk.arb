@@ -534,5 +534,6 @@
   "eventEditorCostNotice": "Шығындар кездесу карточкасында көрсетіледі. Төлем Kezin-нен тыс жүреді.",
   "eventEditorRuleText": "Қауымдастық ережелерінің P19 ережесі: жыныстық мақсаттағы және танысуға арналған кездесулерге тыйым салынған. Кездесудің атауы мен сипаттамасы оларға шақырмауы керек.",
   "eventEditorRuleClose": "Түсінікті",
-  "eventEditorCategoriesTitle": "Санат"
+  "eventEditorCategoriesTitle": "Санат",
+  "pendingActionCreateEvent": "кездесу құру"
 }
