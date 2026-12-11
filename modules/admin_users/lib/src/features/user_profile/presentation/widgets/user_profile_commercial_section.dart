@@ -32,6 +32,17 @@ class UserProfileCommercialSection extends StatelessWidget {
         : l10n.profileCommercialSetByUser;
     return KezinCaseSection(
       title: l10n.profileSectionCommercial,
+      trailing: onChange == null
+          ? null
+          : KezinButton(
+              label: profile.isCommercial
+                  ? l10n.profileCommercialClear
+                  : l10n.profileCommercialSet,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: () => onChange(!profile.isCommercial),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: KezinSpacing.spacing8,
@@ -43,16 +54,6 @@ class UserProfileCommercialSection extends StatelessWidget {
               color: context.kezinColors.onSurfaceVariant,
             ),
           ),
-          if (onChange != null)
-            KezinButton(
-              label: profile.isCommercial
-                  ? l10n.profileCommercialClear
-                  : l10n.profileCommercialSet,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              onPressed: () => onChange(!profile.isCommercial),
-            ),
         ],
       ),
     );

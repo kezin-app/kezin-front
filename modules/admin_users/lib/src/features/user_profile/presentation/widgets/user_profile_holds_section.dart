@@ -1,7 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:design_system/design_system.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
@@ -25,10 +25,19 @@ class UserProfileHoldsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = DateFormat.yMd(l10n.localeName).add_Hm();
+    final format = AdminUsersFormatter(l10n);
     final onRelease = this.onRelease;
     return KezinCaseSection(
       title: l10n.profileSectionHolds,
+      trailing: onPlace == null
+          ? null
+          : KezinButton(
+              label: l10n.profileHoldPlace,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: onPlace,
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: KezinSpacing.spacing8,
@@ -37,19 +46,19 @@ class UserProfileHoldsSection extends StatelessWidget {
             Text(l10n.profileNoHolds, style: context.kezinText.bodyMedium),
           for (final hold in holds)
             Row(
-              spacing: KezinSpacing.spacing12,
+              spacing: KezinSpacing.spacing16,
               children: [
                 Expanded(
                   child: Text(
                     [
                       l10n.profileHoldLine(
                         hold.reason,
-                        format.format(hold.placedAt.toLocal()),
+                        format.dateTime(hold.placedAt),
                         hold.placedBy,
                       ),
                       if (hold.releasedAt case final released?)
                         l10n.profileHoldReleased(
-                          format.format(released.toLocal()),
+                          format.dateTime(released),
                         )
                       else
                         l10n.profileHoldActive,
@@ -69,14 +78,6 @@ class UserProfileHoldsSection extends StatelessWidget {
                     onPressed: () => onRelease(hold),
                   ),
               ],
-            ),
-          if (onPlace != null)
-            KezinButton(
-              label: l10n.profileHoldPlace,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              onPressed: onPlace,
             ),
         ],
       ),

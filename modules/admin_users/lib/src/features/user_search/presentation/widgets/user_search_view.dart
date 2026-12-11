@@ -54,33 +54,30 @@ class _UserSearchViewState extends State<UserSearchView> {
             if (failure != null && failure.isForbidden) {
               return const Center(child: AdminNotAvailableState());
             }
-            return Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing24),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing24,
-                children: [
-                  Expanded(
-                    child: _UsersTable(
-                      state: state,
-                      onOpen: _open,
-                      onToggleFilters: () =>
-                          setState(() => _filtersOpen = !_filtersOpen),
-                    ),
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: KezinSpacing.spacing24,
+              children: [
+                Expanded(
+                  child: _UsersTable(
+                    state: state,
+                    onOpen: _open,
+                    onToggleFilters: () =>
+                        setState(() => _filtersOpen = !_filtersOpen),
                   ),
-                  if (_filtersOpen)
-                    SizedBox(
-                      width: _panelWidth,
-                      child: UserSearchFilterPanel(
-                        status: state.query.status,
-                        onClose: () => setState(() => _filtersOpen = false),
-                        onApply: (status) => context.read<UserSearchBloc>().add(
-                          UserSearchStatusChangedEvent(status),
-                        ),
+                ),
+                if (_filtersOpen)
+                  SizedBox(
+                    width: _panelWidth,
+                    child: UserSearchFilterPanel(
+                      status: state.query.status,
+                      onClose: () => setState(() => _filtersOpen = false),
+                      onApply: (status) => context.read<UserSearchBloc>().add(
+                        UserSearchStatusChangedEvent(status),
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             );
           },
         ),
@@ -119,11 +116,12 @@ class _UsersTable extends StatelessWidget {
       onUserTap: onOpen,
       header: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           UsersSectionLinks(
             builder: (context, links) => KezinTableHeader(
               title: l10n.usersTitle,
+              description: l10n.usersSearchHelp,
               recordCount: failure == null ? state.totalItems : null,
               actions: [
                 KezinButton(
@@ -155,12 +153,6 @@ class _UsersTable extends StatelessWidget {
           UserSearchByChips(
             selected: query.searchBy,
             onChanged: (by) => bloc.add(UserSearchByChangedEvent(by)),
-          ),
-          Text(
-            l10n.usersSearchHelp,
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
-            ),
           ),
         ],
       ),

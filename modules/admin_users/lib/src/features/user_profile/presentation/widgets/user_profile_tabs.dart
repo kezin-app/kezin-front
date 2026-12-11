@@ -29,7 +29,7 @@ class _UserProfileTabsState extends State<UserProfileTabs> {
     const groups = UserProfileTabGroup.values;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing16,
       children: [
         KezinTabs(
           semanticLabel: l10n.profileTabsLabel,

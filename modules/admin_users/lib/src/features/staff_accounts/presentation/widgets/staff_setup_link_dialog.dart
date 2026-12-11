@@ -1,9 +1,9 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shows the one-time setup link of a staff account (BRQ-13 4.3, D-10, 72
@@ -38,9 +38,9 @@ class StaffSetupLinkDialogContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final expires = DateFormat.yMd(
-      l10n.localeName,
-    ).add_Hm().format(link.expiresAt.toLocal());
+    final expires = AdminUsersFormatter(
+      l10n,
+    ).dateTime(link.expiresAt);
     return KezinDialog<void>(
       title: l10n.staffLinkTitle,
       description: l10n.staffLinkDescription(memberName, expires),

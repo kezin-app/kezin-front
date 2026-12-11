@@ -225,66 +225,60 @@ class _Profile extends StatelessWidget {
     // the moderator acts on that case instead (BRQ-13 S3 step 2, Q12).
     final canAct = opened.canApplyAction && caseId == null;
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              if (loading && !refreshing)
-                KezinProgress(semanticLabel: l10n.profileLoading),
-              UserProfileHeader(
-                profile: profile,
-                loading: loading,
-                refreshing: refreshing,
-                onRefresh: onRefresh,
-                onBack: onBack,
-                onOpenDataRequests:
-                    reason == UserAccessReason.dataSubjectRequest &&
-                        opened.canOpenDataRequests
-                    ? () => context.openAdminPath(
-                        AdminUsersNavigationPaths.dataRequestsOf(
-                          profile.userId,
-                        ),
-                      )
-                    : null,
-                onApplyAction: canAct
-                    ? () => context.openAdminPath(
-                        AdminModerationPaths.userActionOf(profile.userId),
-                      )
-                    : null,
-              ),
-              Text(
-                profile.level.label(l10n),
-                style: context.kezinText.bodySmall?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
-                ),
-              ),
-              UserProfileDetailsSection(profile: profile),
-              if (profile.level.showsConsents)
-                UserProfileConsentsSection(consents: profile.consents),
-              UserProfileHoldsSection(
-                holds: profile.legalHolds,
-                onPlace: opened.canManageHolds
-                    ? () => _placeHold(context, profile.userId)
-                    : null,
-                onRelease: opened.canManageHolds
-                    ? (hold) => _releaseHold(context, profile.userId, hold)
-                    : null,
-              ),
-              UserProfileCommercialSection(
-                profile: profile,
-                onChange: opened.canSetCommercial
-                    ? (set) => _setCommercial(context, profile.userId, set)
-                    : null,
-              ),
-              UserProfileStatsSection(stats: profile.stats),
-              UserProfileTabs(userId: profile.userId),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          if (loading && !refreshing)
+            KezinProgress(semanticLabel: l10n.profileLoading),
+          UserProfileHeader(
+            profile: profile,
+            loading: loading,
+            refreshing: refreshing,
+            onRefresh: onRefresh,
+            onBack: onBack,
+            onOpenDataRequests:
+                reason == UserAccessReason.dataSubjectRequest &&
+                    opened.canOpenDataRequests
+                ? () => context.openAdminPath(
+                    AdminUsersNavigationPaths.dataRequestsOf(
+                      profile.userId,
+                    ),
+                  )
+                : null,
+            onApplyAction: canAct
+                ? () => context.openAdminPath(
+                    AdminModerationPaths.userActionOf(profile.userId),
+                  )
+                : null,
           ),
-        ),
+          Text(
+            profile.level.label(l10n),
+            style: context.kezinText.bodySmall?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
+          UserProfileDetailsSection(profile: profile),
+          if (profile.level.showsConsents)
+            UserProfileConsentsSection(consents: profile.consents),
+          UserProfileHoldsSection(
+            holds: profile.legalHolds,
+            onPlace: opened.canManageHolds
+                ? () => _placeHold(context, profile.userId)
+                : null,
+            onRelease: opened.canManageHolds
+                ? (hold) => _releaseHold(context, profile.userId, hold)
+                : null,
+          ),
+          UserProfileCommercialSection(
+            profile: profile,
+            onChange: opened.canSetCommercial
+                ? (set) => _setCommercial(context, profile.userId, set)
+                : null,
+          ),
+          UserProfileStatsSection(stats: profile.stats),
+          UserProfileTabs(userId: profile.userId),
+        ],
       ),
     );
   }
