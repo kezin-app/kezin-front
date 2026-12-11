@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/common/presentation/widgets/auth_bottom_action.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
@@ -137,19 +138,11 @@ class _PhoneVerificationPhoneScreenState
           ),
           // The button sits in the bottom bar, so a Snackbar about it floats
           // above it instead of hiding the button the person taps to retry.
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                KezinSpacing.spacing16,
-                0,
-                KezinSpacing.spacing16,
-                KezinSpacing.spacing16,
-              ),
-              child: KezinButton(
-                label: l10n.authGetCode,
-                loading: state.status.isLoading,
-                onPressed: _submit,
-              ),
+          bottomNavigationBar: AuthBottomAction(
+            child: KezinButton(
+              label: l10n.authGetCode,
+              loading: state.status.isLoading,
+              onPressed: _submit,
             ),
           ),
           body: SafeArea(
@@ -184,7 +177,6 @@ class _PhoneVerificationPhoneScreenState
                     errorText: invalid ? l10n.authPhoneInvalid : null,
                     textInputAction: TextInputAction.done,
                     onChanged: (_) => _edited(),
-                    onSubmitted: (_) => _submit(),
                   ),
                 ],
               ),

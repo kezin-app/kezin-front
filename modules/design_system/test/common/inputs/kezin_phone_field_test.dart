@@ -150,6 +150,26 @@ void main() {
       );
     });
 
+    for (final (action, type) in [
+      // The phone pad of iOS has no Done key.
+      (
+        TextInputAction.done,
+        const TextInputType.numberWithOptions(signed: true),
+      ),
+      (TextInputAction.next, TextInputType.phone),
+    ]) {
+      testWidgets('on iOS ${action.name} uses $type', (tester) async {
+        await pumpField(
+          tester,
+          KezinPhoneField(label: 'Phone', textInputAction: action),
+        );
+        expect(
+          tester.widget<TextField>(find.byType(TextField)).keyboardType,
+          type,
+        );
+      }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+    }
+
     testWidgets('wrong length shows the caller error and keeps the value', (
       tester,
     ) async {

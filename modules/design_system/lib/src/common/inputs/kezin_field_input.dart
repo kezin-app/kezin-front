@@ -2,6 +2,8 @@ import 'dart:ui' show SemanticsValidationResult;
 
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,8 +47,13 @@ class KezinFieldInput extends StatelessWidget {
     this.maxLength,
     this.maxLines = 1,
     this.minLines,
+    this.scrollPadding = defaultScrollPadding,
     super.key,
   });
+
+  /// What stays visible around the caret when nothing else is asked for (the
+  /// framework's default).
+  static const defaultScrollPadding = EdgeInsets.all(KezinSpacing.spacing20);
 
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -78,6 +85,25 @@ class KezinFieldInput extends StatelessWidget {
   final int? maxLines;
   final int? minLines;
 
+  /// The space kept visible around the caret when the keyboard opens.
+  final EdgeInsets scrollPadding;
+
+  /// The number pads of iOS have no action key, so a field that ends the
+  /// page ([TextInputAction.done]) could never hide the keyboard. There it
+  /// uses the number keyboard that has the key.
+  TextInputType? get _keyboardType {
+    final type = keyboardType;
+    final pad =
+        type?.index == TextInputType.number.index ||
+        type?.index == TextInputType.phone.index;
+    if (!pad ||
+        textInputAction != TextInputAction.done ||
+        defaultTargetPlatform != TargetPlatform.iOS) {
+      return type;
+    }
+    return const TextInputType.numberWithOptions(signed: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final style = context.kezinText.bodyLarge;
@@ -98,7 +124,7 @@ class KezinFieldInput extends StatelessWidget {
         readOnly: availability.isReadOnly,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
-        keyboardType: keyboardType,
+        keyboardType: _keyboardType,
         textInputAction: textInputAction,
         textCapitalization: textCapitalization,
         textDirection: textDirection,
@@ -113,6 +139,7 @@ class KezinFieldInput extends StatelessWidget {
         maxLengthEnforcement: MaxLengthEnforcement.enforced,
         maxLines: obscureText ? 1 : maxLines,
         minLines: minLines,
+        scrollPadding: scrollPadding,
         style: style?.copyWith(color: inputColor),
         cursorColor: context.kezinColors.primary,
         decoration: InputDecoration(

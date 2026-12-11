@@ -80,24 +80,19 @@ class _DescriptionContentState extends State<_DescriptionContent> {
             ),
           ),
         ),
-        child: Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
+        child: KezinTextField(
+          label: l10n.photoDescriptionLabel,
+          controller: _controller,
+          helperText: l10n.photoDescriptionHelper(
+            DescribePhotoUseCase.maxLength,
           ),
-          child: KezinTextField(
-            label: l10n.photoDescriptionLabel,
-            controller: _controller,
-            helperText: l10n.photoDescriptionHelper(
-              DescribePhotoUseCase.maxLength,
-            ),
-            maxLength: DescribePhotoUseCase.maxLength,
-            showCounter: true,
-            autofocus: true,
-            availability: state.describing
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
-            textInputAction: TextInputAction.done,
-          ),
+          maxLength: DescribePhotoUseCase.maxLength,
+          showCounter: true,
+          autofocus: true,
+          availability: state.describing
+              ? KezinFieldAvailability.disabled
+              : KezinFieldAvailability.enabled,
+          textInputAction: TextInputAction.done,
         ),
       ),
     );
