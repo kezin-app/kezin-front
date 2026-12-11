@@ -1,5 +1,5 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access_cubit.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/blocs/account_deletions_bloc.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/widgets/account_deletions_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -20,11 +20,7 @@ class AdminAccountDeletionsScreen extends StatelessWidget
         create: (context) =>
             sl<AccountDeletionsBloc>()..add(const UserListStartedEvent()),
       ),
-      BlocProvider(
-        create: (context) =>
-            sl<UsersSectionAccessBloc>()
-              ..add(const UsersSectionAccessStarted()),
-      ),
+      BlocProvider(create: (context) => sl<UsersSectionAccessCubit>()),
     ],
     child: this,
   );

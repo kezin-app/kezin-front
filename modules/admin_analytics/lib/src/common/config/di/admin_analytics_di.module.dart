@@ -18,6 +18,8 @@ import 'package:admin_analytics/src/common/domain/services/analytics_access_guar
     as _i559;
 import 'package:admin_analytics/src/common/domain/services/csv_file_saver.dart'
     as _i835;
+import 'package:admin_analytics/src/common/domain/usecases/get_analytics_access_use_case.dart'
+    as _i263;
 import 'package:admin_analytics/src/common/domain/usecases/list_analytics_categories_use_case.dart'
     as _i327;
 import 'package:admin_analytics/src/common/presentation/blocs/categories/analytics_categories_bloc.dart'
@@ -157,11 +159,18 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i327.ListAnalyticsCategoriesUseCase>(),
       ),
     );
-    gh.factory<_i749.FunnelBloc>(
-      () => _i749.FunnelBloc(gh<_i1037.GetFunnelUseCase>()),
+    gh.lazySingleton<_i263.GetAnalyticsAccessUseCase>(
+      () => _i263.GetAnalyticsAccessUseCase(gh<_i559.AnalyticsAccessGuard>()),
     );
     gh.factory<_i368.CountersBloc>(
       () => _i368.CountersBloc(gh<_i73.ListCountersUseCase>()),
+    );
+    gh.factory<_i285.MetricsBloc>(
+      () => _i285.MetricsBloc(
+        gh<_i68.GetMetricsUseCase>(),
+        gh<_i225.ListEventMetricsUseCase>(),
+        gh<_i263.GetAnalyticsAccessUseCase>(),
+      ),
     );
     gh.lazySingleton<_i468.ExportKzUserCountsUseCase>(
       () => _i468.ExportKzUserCountsUseCase(
@@ -187,10 +196,10 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i414.GetKzUserCountSummaryUseCase>(),
       ),
     );
-    gh.factory<_i285.MetricsBloc>(
-      () => _i285.MetricsBloc(
-        gh<_i68.GetMetricsUseCase>(),
-        gh<_i225.ListEventMetricsUseCase>(),
+    gh.factory<_i749.FunnelBloc>(
+      () => _i749.FunnelBloc(
+        gh<_i1037.GetFunnelUseCase>(),
+        gh<_i263.GetAnalyticsAccessUseCase>(),
       ),
     );
     gh.factory<_i945.KzUserCountsExportBloc>(

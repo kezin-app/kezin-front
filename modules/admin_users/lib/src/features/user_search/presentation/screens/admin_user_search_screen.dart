@@ -1,4 +1,4 @@
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access_cubit.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -20,11 +20,7 @@ class AdminUserSearchScreen extends StatelessWidget
         create: (context) =>
             sl<UserSearchBloc>()..add(const UserSearchStartedEvent()),
       ),
-      BlocProvider(
-        create: (context) =>
-            sl<UsersSectionAccessBloc>()
-              ..add(const UsersSectionAccessStarted()),
-      ),
+      BlocProvider(create: (context) => sl<UsersSectionAccessCubit>()),
     ],
     child: this,
   );

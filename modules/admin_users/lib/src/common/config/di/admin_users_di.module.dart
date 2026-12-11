@@ -9,8 +9,8 @@ import 'dart:async' as _i687;
 import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart'
     as _i56;
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart'
-    as _i26;
+import 'package:admin_users/src/common/presentation/blocs/users_section_access_cubit.dart'
+    as _i968;
 import 'package:admin_users/src/features/account_deletions/data/datasources/account_deletion_remote_data_source.dart'
     as _i662;
 import 'package:admin_users/src/features/account_deletions/data/repositories/account_deletion_repository_impl.dart'
@@ -194,10 +194,6 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.factory<_i26.UsersSectionAccessBloc>(
-      () =>
-          _i26.UsersSectionAccessBloc(gh<_i56.GetUsersSectionAccessUseCase>()),
-    );
     gh.lazySingleton<_i610.UserProfileRepository>(
       () => _i564.UserProfileRepositoryImpl(
         gh<_i911.UserProfileRemoteDataSource>(),
@@ -226,6 +222,11 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
       () => _i825.SetCommercialBadgeUseCase(
         gh<_i376.CommercialBadgeRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i968.UsersSectionAccessCubit>(
+      () => _i968.UsersSectionAccessCubit(
+        gh<_i56.GetUsersSectionAccessUseCase>(),
       ),
     );
     gh.lazySingleton<_i1039.ListAccountDeletionsUseCase>(

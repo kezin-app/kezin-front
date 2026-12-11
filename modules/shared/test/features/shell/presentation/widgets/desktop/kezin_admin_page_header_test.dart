@@ -55,7 +55,7 @@ void main() {
     await pumpPage(
       tester,
       KezinAdminPageHeader(
-        title: 'Metrics',
+        title: 'Attendance metrics',
         description: 'Attendance figures of a period.',
         note: 'Recalculated today',
         onBack: () {},
@@ -69,7 +69,7 @@ void main() {
     expect(tester.takeException(), isNull);
     for (final finder in [
       find.byType(KezinPressable),
-      find.text('Metrics').first,
+      find.text('Attendance metrics'),
       find.text('Attendance figures of a period.'),
       find.text('Recalculated today'),
       find.byType(KezinNavigationTab).first,
@@ -84,13 +84,13 @@ void main() {
       },
       {KezinSize.buttonMedium},
     );
-    // Order: back, title, description, note, navigation.
+    // Order: back, navigation, title, description, note.
     final tops = [
       tester.getTopLeft(find.text('Back')).dy,
-      tester.getTopLeft(find.text('Metrics').first).dy,
+      tester.getTopLeft(find.byType(KezinSectionNavigation)).dy,
+      tester.getTopLeft(find.text('Attendance metrics')).dy,
       tester.getTopLeft(find.text('Attendance figures of a period.')).dy,
       tester.getTopLeft(find.text('Recalculated today')).dy,
-      tester.getTopLeft(find.byType(KezinSectionNavigation)).dy,
     ];
     expect(tops, [...tops]..sort());
   });

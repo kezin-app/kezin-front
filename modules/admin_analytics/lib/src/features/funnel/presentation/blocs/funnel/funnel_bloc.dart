@@ -1,5 +1,6 @@
 import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_period.dart';
+import 'package:admin_analytics/src/common/domain/usecases/get_analytics_access_use_case.dart';
 import 'package:admin_analytics/src/features/funnel/domain/entities/funnel.dart';
 import 'package:admin_analytics/src/features/funnel/domain/usecases/get_funnel_use_case.dart';
 import 'package:core/core.dart';
@@ -14,12 +15,16 @@ part 'funnel_state.dart';
 /// total, narrowed by platform, category and event type.
 @injectable
 class FunnelBloc extends Bloc<FunnelEvent, FunnelState> {
-  FunnelBloc(this._getFunnelUseCase, {@ignoreParam DateTime Function()? now})
-    : super(
-        FunnelState(
-          period: AnalyticsPeriod.lastDays((now ?? DateTime.now)(), 28),
-        ),
-      ) {
+  FunnelBloc(
+    this._getFunnelUseCase,
+    GetAnalyticsAccessUseCase getAnalyticsAccess, {
+    @ignoreParam DateTime Function()? now,
+  }) : super(
+         FunnelState(
+           period: AnalyticsPeriod.lastDays((now ?? DateTime.now)(), 28),
+           access: getAnalyticsAccess(),
+         ),
+       ) {
     on<FunnelStartedEvent>((event, emit) => _load(emit));
     on<FunnelRefreshedEvent>((event, emit) => _load(emit));
     on<FunnelPeriodChangedEvent>(

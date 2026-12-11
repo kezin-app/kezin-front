@@ -33,7 +33,7 @@ final class MetricsState extends Equatable {
   /// When the server last recalculated the figures (BRQ-13 S8 step 4).
   final DateTime? lastRecalculatedAt;
 
-  /// What the signed-in role may do; read only until the first load.
+  /// What the signed-in role may do, known before the first load.
   final AnalyticsAccess access;
 
   /// Whether a load has finished once.

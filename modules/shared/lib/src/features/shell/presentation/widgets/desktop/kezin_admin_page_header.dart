@@ -9,12 +9,14 @@ import 'package:shared/src/features/shell/presentation/widgets/desktop/kezin_sec
 /// From top to bottom, all from the page's left edge:
 /// - with [onBack] (a page opened from another one) the back action: a
 ///   chevron and [backLabel], above the title;
+/// - the [navigation] between the screens of the section. It is above the
+///   title, whose height differs from screen to screen, so it stays in place
+///   when the user switches between them;
 /// - the [title] (a heading) with the [recordCount], the status [labels], the
 ///   [description] and a [note] (for example when figures were recalculated);
 /// - on the right of them the [actions], all of the Medium size and
 ///   hugging their labels: Refresh as a text button, then outlined ones,
-///   then at most one filled button, last;
-/// - the [navigation] between the screens of the section.
+///   then at most one filled button, last.
 ///
 /// The title row is the one of `KezinTableHeader`, so a page with a table
 /// and a page without one start at the same place. The page adds no
@@ -103,6 +105,11 @@ class KezinAdminPageHeader extends StatelessWidget {
             ),
           ),
         if (onBack != null) const SizedBox(height: KezinSpacing.spacing4),
+        if (navigation != null && navigation.isVisible)
+          Padding(
+            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+            child: navigation,
+          ),
         KezinTableHeader(
           level: KezinTableHeaderLevel.page,
           title: title,
@@ -119,11 +126,6 @@ class KezinAdminPageHeader extends StatelessWidget {
               note,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          ),
-        if (navigation != null && navigation.isVisible)
-          Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing16),
-            child: navigation,
           ),
       ],
     );

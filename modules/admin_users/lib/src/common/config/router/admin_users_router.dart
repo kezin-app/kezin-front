@@ -30,7 +30,7 @@ final List<AutoRoute> adminUsersRoutes = [
     page: adminUsersShellRoute.page,
     path: AdminSection.users.segment,
     children: [
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminUserSearchRoute.page,
         path: AdminUsersNavigationPaths.searchSegment,
         initial: true,
@@ -39,11 +39,11 @@ final List<AutoRoute> adminUsersRoutes = [
         page: AdminUserProfileRoute.page,
         path: AdminUsersPaths.profileSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminStaffAccountsRoute.page,
         path: AdminUsersNavigationPaths.staffSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminAccountDeletionsRoute.page,
         path: AdminUsersNavigationPaths.deletionsSegment,
       ),

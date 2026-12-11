@@ -33,7 +33,7 @@ final List<AutoRoute> adminModerationRoutes = [
     page: adminModerationShellRoute.page,
     path: AdminSection.moderation.segment,
     children: [
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminQueueRoute.page,
         path: AdminModerationNavigationPaths.queueSegment,
         initial: true,
@@ -54,15 +54,15 @@ final List<AutoRoute> adminModerationRoutes = [
         page: AdminInvitationFileRoute.page,
         path: AdminModerationNavigationPaths.fileSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminAgeReviewsRoute.page,
         path: AdminModerationNavigationPaths.ageReviewsSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminStaffAlertsRoute.page,
         path: AdminModerationNavigationPaths.alertsSegment,
       ),
-      AutoRoute(
+      AdminSectionScreenRoute(
         page: AdminStopWordsRoute.page,
         path: AdminModerationNavigationPaths.stopWordsSegment,
       ),

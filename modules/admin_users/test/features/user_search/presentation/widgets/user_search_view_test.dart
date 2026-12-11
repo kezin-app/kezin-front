@@ -1,7 +1,5 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
-import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart';
-import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_page.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_query.dart';
@@ -22,12 +20,11 @@ import 'package:shared/ui_desktop.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/pump_users.dart';
+import '../../../../helpers/section_access.dart';
 import '../../../../helpers/user_fixtures.dart';
 import '../../../../helpers/users_ui.dart';
 
 class _MockUseCase extends Mock implements SearchUsersUseCase {}
-
-class _MockAccessUseCase extends Mock implements GetUsersSectionAccessUseCase {}
 
 void main() {
   late _MockUseCase useCase;
@@ -52,14 +49,9 @@ void main() {
     addTearDown(bloc.close);
     await pumpUsers(
       tester,
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: bloc),
-          BlocProvider(
-            create: (_) => UsersSectionAccessBloc(_MockAccessUseCase()),
-          ),
-        ],
-        child: const UserSearchView(),
+      BlocProvider.value(
+        value: bloc,
+        child: const SectionAccessScope(child: UserSearchView()),
       ),
       wrap: (app) => RepositoryProvider.value(
         value: AdminPathOpener(openedPaths.add),
@@ -133,14 +125,9 @@ void main() {
     addTearDown(bloc.close);
     await pumpUsers(
       tester,
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: bloc),
-          BlocProvider(
-            create: (_) => UsersSectionAccessBloc(_MockAccessUseCase()),
-          ),
-        ],
-        child: const UserSearchView(),
+      BlocProvider.value(
+        value: bloc,
+        child: const SectionAccessScope(child: UserSearchView()),
       ),
     );
 
