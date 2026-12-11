@@ -28,7 +28,7 @@ class AppConfigView extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing32,
+        spacing: KezinSpacing.spacing24,
         children: [
           KezinAdminPageHeader(
             onBack: () => context.router.maybePop(),

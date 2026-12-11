@@ -45,7 +45,7 @@ class LegalVersionsView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing24,
@@ -157,7 +157,7 @@ class LegalVersionsView extends StatelessWidget {
               columns: [
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnType,
-                  width: 232,
+                  width: 216,
                   flex: 1,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.type.label(l10n)),
@@ -170,7 +170,7 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnState,
-                  width: 144,
+                  width: 160,
                   cellBuilder: (context, row) => KezinTableCell.status(
                     KezinStatusLabel(
                       label: row.status.label(l10n),
@@ -187,7 +187,7 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnConsent,
-                  width: 168,
+                  width: 184,
                   cellBuilder: (context, row) => KezinTableCell.text(
                     row.requiresReconsent
                         ? l10n.legalConsentAsked
@@ -196,7 +196,7 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnLanguages,
-                  width: 136,
+                  width: 120,
                   cellBuilder: (context, row) => KezinTableCell.text(
                     [
                       for (final language in LegalLanguage.values)

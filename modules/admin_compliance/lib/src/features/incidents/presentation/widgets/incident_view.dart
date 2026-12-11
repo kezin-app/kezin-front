@@ -52,7 +52,6 @@ class IncidentView extends StatelessWidget {
                             : l10n.complianceErrorTitle,
                         description: failure.incidentMessage(l10n),
                         actionLabel: l10n.complianceRetry,
-                        expandAction: false,
                         onAction: () => context.read<IncidentBloc>().add(
                           const IncidentRefreshedEvent(),
                         ),

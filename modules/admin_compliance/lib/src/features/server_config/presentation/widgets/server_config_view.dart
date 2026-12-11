@@ -40,20 +40,15 @@ class _ServerConfigViewState extends State<ServerConfigView> {
           title: l10n.serverConfigTitle,
           description: l10n.complianceEntryServerConfigDescription,
         ),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: SizedBox(
-            width: 420,
-            child: KezinSegmentedControl(
-              semanticLabel: l10n.serverConfigTitle,
-              segments: [
-                KezinSegment(label: l10n.serverConfigTabParameters),
-                KezinSegment(label: l10n.serverConfigTabCalendar),
-              ],
-              selectedIndex: _tab,
-              onChanged: (index) => setState(() => _tab = index),
-            ),
-          ),
+        KezinTabs(
+          layout: KezinTabsLayout.scrollable,
+          semanticLabel: l10n.serverConfigTitle,
+          tabs: [
+            KezinTab(label: l10n.serverConfigTabParameters),
+            KezinTab(label: l10n.serverConfigTabCalendar),
+          ],
+          selectedIndex: _tab,
+          onChanged: (index) => setState(() => _tab = index),
         ),
         Expanded(
           child: _tab == 0
