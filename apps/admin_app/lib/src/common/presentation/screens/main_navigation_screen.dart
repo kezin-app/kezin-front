@@ -143,10 +143,6 @@ class _AdminShellState extends State<_AdminShell> {
       ),
     );
     if ((accepted ?? false) && context.mounted) {
-      // This browser stops getting pushes for the member signing out.
-      await sl<StaffWebPushBloc>().unregisterBeforeSignOut();
-      if (!context.mounted) return;
-      context.router.markUrlStateForReplace();
       context.read<CoreNavigationBloc>().add(
         const CoreNavigationEvent.loggedOut(),
       );

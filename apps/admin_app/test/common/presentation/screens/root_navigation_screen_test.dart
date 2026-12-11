@@ -59,7 +59,8 @@ void main() {
     await sl.reset();
   });
 
-  Future<void> open(WidgetTester tester, String link) async {
+  /// The app opened at [link], before the session check answers.
+  Future<void> pumpAt(WidgetTester tester, String link) async {
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -89,10 +90,32 @@ void main() {
       ),
     );
     await tester.pump();
+  }
+
+  Future<void> open(WidgetTester tester, String link) async {
+    await pumpAt(tester, link);
     // The session check finds nobody signed in.
     sessionStates.add(const StaffSessionState(status: StateStatus.success()));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('starts one session check', (tester) async {
+    await open(tester, '/');
+
+    verify(
+      () => sessionBloc.add(const StaffSessionEvent.checkRequested()),
+    ).called(1);
+  });
+
+  testWidgets('shows the state the session already has', (tester) async {
+    sessionStates.add(const StaffSessionState(status: StateStatus.success()));
+    await tester.pump();
+
+    await pumpAt(tester, '/sign-in/password-setup?token=$_token');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Set your password'), findsOneWidget);
+  });
 
   testWidgets('the setup link opens password setup, not sign-in', (
     tester,

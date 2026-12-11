@@ -1,9 +1,7 @@
-import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -14,7 +12,6 @@ class _Browser implements StaffWebPushGateway {
   WebPushPermission permissionNow = WebPushPermission.notAsked;
   bool shown = false;
   int requests = 0;
-  bool tokenDeleted = false;
 
   @override
   FutureEither<WebPushPermission> permission() async => Right(permissionNow);
@@ -29,10 +26,7 @@ class _Browser implements StaffWebPushGateway {
   FutureEither<String?> token() async => const Right('fcm-token');
 
   @override
-  FutureEither<Unit> deleteToken() async {
-    tokenDeleted = true;
-    return const Right(unit);
-  }
+  FutureEither<Unit> deleteToken() async => const Right(unit);
 
   @override
   FutureEither<bool> wasPromptShown() async => Right(shown);
@@ -44,8 +38,9 @@ class _Browser implements StaffWebPushGateway {
   }
 }
 
-/// Story 202.13 in the shell: the explanation after sign-in, the browser
-/// prompt only from its button, and the cleanup on sign-out (BRQ-13 A2).
+/// Story 202.13 in the shell: the explanation after sign-in, and the browser
+/// prompt only from its button (BRQ-13 A2). The cleanup on sign-out belongs
+/// to the app: `app_navigation_test.dart`.
 void main() {
   usePackageAssets();
 
@@ -95,24 +90,5 @@ void main() {
     await harness.signIn(tester, AdminStaffRole.admin);
     await ShellHarness.settle(tester);
     expect(find.text('Get deadline alerts in your browser'), findsNothing);
-  });
-
-  testWidgets('signing out unregisters this browser', (tester) async {
-    browser.permissionNow = WebPushPermission.granted;
-    await harness.pump(tester);
-    await harness.signIn(tester, AdminStaffRole.moderator);
-    await ShellHarness.settle(tester);
-
-    await tester.tap(find.byType(SidebarAccountMenu));
-    await ShellHarness.settle(tester);
-    await tester.tap(find.text('Sign out'));
-    await ShellHarness.settle(tester);
-    await tester.tap(find.text('Sign out').last);
-    await ShellHarness.settle(tester);
-
-    expect(browser.tokenDeleted, isTrue);
-    verify(
-      () => harness.navigation.add(const CoreNavigationEvent.loggedOut()),
-    ).called(1);
   });
 }
