@@ -487,12 +487,13 @@ class _Stub extends StatelessWidget {
         KezinSpacing.spacing10,
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: KezinSpacing.spacing12,
         children: [
           Flexible(
             child: Wrap(
               spacing: KezinSpacing.spacing4,
-              crossAxisAlignment: WrapCrossAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
                   day,
@@ -507,10 +508,7 @@ class _Stub extends StatelessWidget {
             ),
           ),
           Flexible(
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: KezinStatusLabel(label: statusLabel, tone: status.tone),
-            ),
+            child: KezinStatusLabel(label: statusLabel, tone: status.tone),
           ),
         ],
       ),
