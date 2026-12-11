@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
+import 'package:client_app/src/links/incoming_links.dart';
+import 'package:client_app/src/router/client_app_router.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_feed/client_feed.dart';

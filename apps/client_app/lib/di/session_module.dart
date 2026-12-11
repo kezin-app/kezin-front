@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
-import 'package:client_app/src/common/presentation/navigation/link_router.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
-import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
+import 'package:client_app/src/links/incoming_links.dart';
+import 'package:client_app/src/links/link_router.dart';
+import 'package:client_app/src/router/client_app_route_guard.dart';
+import 'package:client_app/src/router/client_app_router.dart';
+import 'package:client_app/src/session/pending_actions.dart';
+import 'package:client_app/src/session/session_end_coordinator.dart';
+import 'package:client_app/src/shell/pending_tab_selection.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
