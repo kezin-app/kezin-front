@@ -17,6 +17,7 @@ import 'package:client_events/src/features/event_editor/domain/rules/event_draft
 import 'package:client_events/src/features/event_editor/domain/usecases/change_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/check_event_editor_connection_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/check_event_save_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_categories_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
@@ -50,6 +51,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     this._checkSave,
     this._updateEvent,
     this._checkConnection,
+    this._listCategories,
   ) : super(const EventEditorState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Continued>(_onContinued);
@@ -67,6 +69,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     on<_SaveConfirmed>(_onSaveConfirmed, transformer: droppable());
     on<_SaveDismissed>(_onSaveDismissed);
     on<_ConnectionRetried>(_onConnectionRetried, transformer: droppable());
+    on<_LanguageChanged>(_onLanguageChanged, transformer: restartable());
   }
 
   /// The signed-in user the Draft belongs to (BRQ-04 R12).
@@ -85,6 +88,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
   final CheckEventSaveUseCase _checkSave;
   final UpdateEventUseCase _updateEvent;
   final CheckEventEditorConnectionUseCase _checkConnection;
+  final ListEventCategoriesUseCase _listCategories;
   int _uploadCounter = 0;
 
   Future<void> _onStarted(
@@ -484,6 +488,20 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
           publishStatus: const StateStatus.initial(),
           saveStatus: const StateStatus.initial(),
         ),
+      ),
+    );
+  }
+
+  /// A failure keeps the names already shown.
+  Future<void> _onLanguageChanged(
+    _LanguageChanged event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final result = await _listCategories(event.languageCode);
+    result.fold(
+      (_) {},
+      (categories) => emit(
+        state.copyWith(categories: categories, categoriesFailed: false),
       ),
     );
   }

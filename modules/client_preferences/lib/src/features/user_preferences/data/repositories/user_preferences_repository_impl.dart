@@ -58,12 +58,14 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   @override
   FutureEither<void> setLanguage(UserLanguage? language) async {
     try {
-      // Null is "system default": nothing is stored (BRQ-02 R11).
-      await _storeLocalLanguage(language);
+      // The system settings first: when they refuse, nothing is stored and
+      // the requests keep asking for the language still on screen.
       if (await _systemAppLanguage.isSupported()) {
         await _systemAppLanguage.write(language?.languageCode);
         await _markSystemAppLanguageLinked();
       }
+      // Null is "system default": nothing is stored (BRQ-02 R11).
+      await _storeLocalLanguage(language);
       unawaited(_pushLanguage(language));
       return const Right(null);
     } on Exception catch (e) {

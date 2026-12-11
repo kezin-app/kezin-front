@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/get_user_language_use_case.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_user_language_use_case.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/locale/locale_bloc.dart';
@@ -74,5 +76,55 @@ void main() {
 
     expect(bloc.state.languageCode, isNull);
     expect(_sent(set), [UserLanguage.en, null]);
+  });
+
+  group('the language changes only once it is stored (BRQ-14 AC2)', () {
+    late Completer<Either<Failure, void>> storing;
+
+    setUp(() {
+      storing = Completer<Either<Failure, void>>();
+      when(() => set(any())).thenAnswer((_) => storing.future);
+    });
+
+    test('a choice is pending until then', () async {
+      bloc.add(const LocaleEvent.changed('ru'));
+      await settle();
+
+      expect(bloc.state.languageCode, isNull);
+      expect(bloc.state.pendingLanguageCode, 'ru');
+      expect(bloc.state.status.isLoading, isTrue);
+
+      storing.complete(const Right(null));
+      await settle();
+
+      expect(bloc.state.languageCode, 'ru');
+      expect(bloc.state.status.isSuccess, isTrue);
+    });
+
+    test('a choice that is not stored leaves the language', () async {
+      bloc.add(const LocaleEvent.changed('ru'));
+      await settle();
+      storing.complete(const Left(UnknownFailure(source: 'test')));
+      await settle();
+
+      expect(bloc.state.languageCode, isNull);
+      expect(bloc.state.status.isError, isTrue);
+    });
+
+    test('a read on resume waits for the choice being stored', () async {
+      when(() => get(any()))
+          .thenAnswer((_) async => const Right(UserLanguage.ru));
+      bloc
+        ..add(const LocaleEvent.changed('ru'))
+        ..add(const LocaleEvent.started(deviceLanguageCode: 'en'));
+      await settle();
+      verifyNever(() => get(any()));
+
+      storing.complete(const Right(null));
+      await settle();
+
+      verify(() => get(any())).called(1);
+      expect(bloc.state.languageCode, 'ru');
+    });
   });
 }

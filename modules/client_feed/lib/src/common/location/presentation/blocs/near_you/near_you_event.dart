@@ -28,6 +28,13 @@ sealed class NearYouEvent with _$NearYouEvent {
   /// The picker was closed without a choice.
   const factory NearYouEvent.pickerDismissed() = _PickerDismissed;
 
+  /// The interface language changed (BRQ-14 AC2): the chosen district of
+  /// [cityId] is named in [languageCode].
+  const factory NearYouEvent.languageChanged({
+    required String cityId,
+    required String languageCode,
+  }) = _LanguageChanged;
+
   /// "Open settings" of the banner.
   const factory NearYouEvent.settingsRequested() = _SettingsRequested;
 }

@@ -16,6 +16,7 @@ import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/f
 import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
 import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/name_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart';
@@ -90,6 +91,8 @@ class _MockAcceptNearYou extends Mock
 class _MockReadDistrict extends Mock implements ReadNearYouDistrictUseCase {}
 
 class _MockSaveDistrict extends Mock implements SaveNearYouDistrictUseCase {}
+
+class _MockNameDistrict extends Mock implements NameNearYouDistrictUseCase {}
 
 class _MockOpenSettings extends Mock implements OpenLocationSettingsUseCase {}
 
@@ -193,6 +196,7 @@ void main() {
       readDistrict,
       _MockSaveDistrict(),
       _MockOpenSettings(),
+      _MockNameDistrict(),
     )..add(const NearYouEvent.started());
     addTearDown(() => unawaited(nearYouBloc.close()));
     final currentUser = _MockCurrentUser();

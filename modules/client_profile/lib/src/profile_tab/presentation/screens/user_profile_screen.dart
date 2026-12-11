@@ -39,7 +39,12 @@ class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
               ..add(const RequestsSummaryEvent.started()),
       ),
     ],
-    child: this,
+    child: InterfaceLanguageListener(
+      onChanged: (context, _) => context.read<OwnProfileBloc>().add(
+        const OwnProfileEvent.languageChanged(),
+      ),
+      child: this,
+    ),
   );
 
   @override

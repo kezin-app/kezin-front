@@ -39,10 +39,15 @@ class FakeCallControl {
   final Map<String, Completer<void>> _holds = {};
   final Map<String, List<DioException>> _failures = {};
 
+  /// Called with each operation the moment it is requested: a test reads
+  /// here what the app would send with it (a header, for example).
+  void Function(String operation)? onCall;
+
   /// Called by a fake at the start of [operation]: counts the call, waits
   /// while the operation is held, then throws the next queued failure.
   Future<void> enter(String operation) async {
     _calls[operation] = calls(operation) + 1;
+    onCall?.call(operation);
     final hold = _holds[operation];
     if (hold != null) await hold.future;
     final queued = _failures[operation];

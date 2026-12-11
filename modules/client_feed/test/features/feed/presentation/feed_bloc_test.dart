@@ -149,4 +149,59 @@ void main() {
 
     verify(() => useCase(any())).called(1);
   });
+
+  group('the interface language changed (BRQ-14 AC2)', () {
+    test('the first page loads again and the list stays meanwhile', () async {
+      answer(1, Right(feedPage([feedCard()])));
+      final bloc = build()..add(const FeedEvent.started());
+      await bloc.stream.firstWhere((s) => s.status.isSuccess);
+
+      final answerInRussian = Completer<Either<Failure, FeedPage>>();
+      when(() => useCase(any())).thenAnswer((_) => answerInRussian.future);
+      bloc.add(const FeedEvent.languageChanged());
+      await pumpEventQueue();
+      expect(bloc.state.events, [feedCard()]);
+
+      answerInRussian.complete(Right(feedPage([feedCard(id: 'ru')])));
+      await pumpEventQueue();
+      expect(bloc.state.events, [feedCard(id: 'ru')]);
+      expect(bloc.state.isRefreshing, isFalse);
+    });
+
+    test('it is not dropped while a load runs, whose answer is', () async {
+      final old = Completer<Either<Failure, FeedPage>>();
+      when(() => useCase(any())).thenAnswer((_) => old.future);
+      final bloc = build()..add(const FeedEvent.started());
+      await pumpEventQueue();
+
+      answer(1, Right(feedPage([feedCard(id: 'ru')])));
+      bloc.add(const FeedEvent.languageChanged());
+      await pumpEventQueue();
+      old.complete(Right(feedPage([feedCard(id: 'en')])));
+      await pumpEventQueue();
+
+      expect(bloc.state.events, [feedCard(id: 'ru')]);
+    });
+
+    test('a next page in the old language is not appended', () async {
+      answer(1, Right(feedPage([feedCard()], hasNext: true)));
+      final bloc = build()..add(const FeedEvent.started());
+      await bloc.stream.firstWhere((s) => s.status.isSuccess);
+      final old = Completer<Either<Failure, FeedPage>>();
+      when(() => useCase(const LoadFeedParams(page: 2)))
+          .thenAnswer((_) => old.future);
+      bloc.add(const FeedEvent.nextPageRequested());
+      await pumpEventQueue();
+
+      answer(1, const Left(NoConnectionFailure(source: 'test')));
+      bloc.add(const FeedEvent.languageChanged());
+      await pumpEventQueue();
+      old.complete(Right(feedPage([feedCard(id: 'en')], page: 2)));
+      await pumpEventQueue();
+
+      expect(bloc.state.events, [feedCard()]);
+      expect(bloc.state.isLoadingMore, isFalse);
+      expect(bloc.state.refreshFailure, isA<NoConnectionFailure>());
+    });
+  });
 }

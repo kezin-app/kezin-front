@@ -338,6 +338,76 @@ String toString() {
 /// @nodoc
 
 
+class _LanguageChanged implements NearYouEvent {
+  const _LanguageChanged({required this.cityId, required this.languageCode});
+  
+
+ final  String cityId;
+ final  String languageCode;
+
+/// Create a copy of NearYouEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LanguageChangedCopyWith<_LanguageChanged> get copyWith => __$LanguageChangedCopyWithImpl<_LanguageChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageChanged&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,cityId,languageCode);
+}
+
+@override
+String toString() {
+    return 'NearYouEvent.languageChanged(cityId: $cityId, languageCode: $languageCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LanguageChangedCopyWith<$Res> implements $NearYouEventCopyWith<$Res> {
+  factory _$LanguageChangedCopyWith(_LanguageChanged value, $Res Function(_LanguageChanged) _then) = __$LanguageChangedCopyWithImpl;
+@useResult
+$Res call({
+ String cityId, String languageCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$LanguageChangedCopyWithImpl<$Res>
+    implements _$LanguageChangedCopyWith<$Res> {
+  __$LanguageChangedCopyWithImpl(this._self, this._then);
+
+  final _LanguageChanged _self;
+  final $Res Function(_LanguageChanged) _then;
+
+/// Create a copy of NearYouEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? cityId = null,Object? languageCode = null,}) {
+  return _then(_LanguageChanged(
+cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class _SettingsRequested implements NearYouEvent {
   const _SettingsRequested();
   

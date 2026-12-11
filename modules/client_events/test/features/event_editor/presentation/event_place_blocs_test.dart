@@ -135,6 +135,32 @@ void main() {
       expect(bloc.state.categories, [sport]);
     });
 
+    test('a new language loads the places and the categories again '
+        '(BRQ-14 AC2)', () async {
+      const sport = CatalogCategory(
+        id: 'c-1',
+        slug: 'sport',
+        name: 'Спорт',
+        position: 0,
+      );
+      when(() => categories('ru'))
+          .thenAnswer((_) async => const Right([sport]));
+      final old = Completer<Either<Failure, List<PlaceSummary>>>();
+      when(() => list(any())).thenAnswer((_) => old.future);
+      final bloc = build()..add(const PlaceListEvent.started());
+      await wait(Duration.zero);
+
+      when(() => list(any())).thenAnswer((_) async => Right([venue()]));
+      bloc.add(const PlaceListEvent.languageChanged('ru'));
+      await wait(Duration.zero);
+      // The answer in the old language comes last and is dropped.
+      old.complete(Right([nature()]));
+      await wait(Duration.zero);
+
+      expect(bloc.state.places, [venue()]);
+      expect(bloc.state.categories, [sport]);
+    });
+
     test('a failure is an error state that Retry reloads', () async {
       when(() => list(any())).thenAnswer(
         (_) async => const Left(UnknownFailure(source: 'test')),

@@ -21,6 +21,7 @@ import 'package:client_events/src/features/event_editor/domain/rules/event_draft
 import 'package:client_events/src/features/event_editor/domain/usecases/change_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/check_event_editor_connection_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/check_event_save_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_categories_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
@@ -53,6 +54,8 @@ class _MockUpdate extends Mock implements UpdateEventUseCase {}
 class _MockConnection extends Mock
     implements CheckEventEditorConnectionUseCase {}
 
+class _MockCategories extends Mock implements ListEventCategoriesUseCase {}
+
 const _file = AppPickedFile(
   bytes: [1, 2, 3],
   filename: 'walk.jpg',
@@ -82,6 +85,7 @@ void main() {
   late _MockCheckSave checkSave;
   late _MockUpdate update;
   late _MockConnection connection;
+  late _MockCategories listCategories;
 
   setUpAll(() {
     registerFallbackValue(
@@ -126,6 +130,7 @@ void main() {
     checkSave = _MockCheckSave();
     update = _MockUpdate();
     connection = _MockConnection();
+    listCategories = _MockCategories();
     // A change answers the Draft it was given, reviewed as "3 left".
     when(() => change(any())).thenAnswer((invocation) async {
       final params =
@@ -155,6 +160,7 @@ void main() {
       checkSave,
       update,
       connection,
+      listCategories,
     );
     addTearDown(bloc.close);
     return bloc;
@@ -200,6 +206,33 @@ void main() {
         verify(() => open(captureAny())).captured.single,
         const OpenEventEditorParams(ownerId: 'user-1', languageCode: 'ru'),
       );
+    });
+
+    test('a new language names the categories again and keeps the Draft '
+        '(BRQ-14 AC2)', () async {
+      const russian = [
+        CatalogCategory(
+          id: 'cat-1',
+          slug: 'hikes',
+          name: 'Походы',
+          position: 1,
+        ),
+      ];
+      when(() => listCategories('ru'))
+          .thenAnswer((_) async => const Right(russian));
+      final bloc = await opened();
+
+      bloc.add(const EventEditorEvent.languageChanged(languageCode: 'ru'));
+      await settle();
+      expect(bloc.state.categories, russian);
+      expect(bloc.state.draft, _fresh);
+
+      when(() => listCategories('kk')).thenAnswer(
+        (_) async => const Left(NoConnectionFailure(source: 'test')),
+      );
+      bloc.add(const EventEditorEvent.languageChanged(languageCode: 'kk'));
+      await settle();
+      expect(bloc.state.categories, russian);
     });
 
     test('a kept Draft is offered first (AC22)', () async {

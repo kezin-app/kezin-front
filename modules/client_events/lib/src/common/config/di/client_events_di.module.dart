@@ -817,6 +817,25 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i374.SendInvitationsUseCase>(),
       ),
     );
+    gh.factoryParam<_i367.EventEditorBloc, String, String?>(
+      (
+        ownerId,
+        editEventId,
+      ) => _i367.EventEditorBloc(
+        ownerId,
+        editEventId,
+        gh<_i9.OpenEventEditorUseCase>(),
+        gh<_i608.ChangeEventDraftUseCase>(),
+        gh<_i40.RestartEventDraftUseCase>(),
+        gh<_i1008.PickEventPhotosUseCase>(),
+        gh<_i475.UploadEventPhotoUseCase>(),
+        gh<_i175.PublishEventUseCase>(),
+        gh<_i468.CheckEventSaveUseCase>(),
+        gh<_i240.UpdateEventUseCase>(),
+        gh<_i595.CheckEventEditorConnectionUseCase>(),
+        gh<_i369.ListEventCategoriesUseCase>(),
+      ),
+    );
     gh.factory<_i1020.AddressSearchBloc>(
       () => _i1020.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()),
     );
@@ -840,24 +859,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i639.PlaceHoursBloc>(
       () => _i639.PlaceHoursBloc(gh<_i1033.GetEventPlaceUseCase>()),
-    );
-    gh.factoryParam<_i367.EventEditorBloc, String, String?>(
-      (
-        ownerId,
-        editEventId,
-      ) => _i367.EventEditorBloc(
-        ownerId,
-        editEventId,
-        gh<_i9.OpenEventEditorUseCase>(),
-        gh<_i608.ChangeEventDraftUseCase>(),
-        gh<_i40.RestartEventDraftUseCase>(),
-        gh<_i1008.PickEventPhotosUseCase>(),
-        gh<_i475.UploadEventPhotoUseCase>(),
-        gh<_i175.PublishEventUseCase>(),
-        gh<_i468.CheckEventSaveUseCase>(),
-        gh<_i240.UpdateEventUseCase>(),
-        gh<_i595.CheckEventEditorConnectionUseCase>(),
-      ),
     );
     gh.factoryParam<_i386.PlaceEventsBloc, String, dynamic>(
       (

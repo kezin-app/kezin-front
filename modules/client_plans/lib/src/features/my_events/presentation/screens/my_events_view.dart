@@ -73,7 +73,12 @@ class _MyEventsViewState extends State<MyEventsView> {
                   create: (context) =>
                       context.di<SavedEventsBloc>()
                         ..add(const SavedEventsEvent.loaded()),
-                  child: SavedEventsList(onFindEvent: widget.onFindEvent),
+                  child: InterfaceLanguageListener(
+                    onChanged: (context, _) => context
+                        .read<SavedEventsBloc>()
+                        .add(const SavedEventsEvent.loaded()),
+                    child: SavedEventsList(onFindEvent: widget.onFindEvent),
+                  ),
                 ),
               ],
             ),
@@ -85,7 +90,7 @@ class _MyEventsViewState extends State<MyEventsView> {
 }
 
 /// One list of My events with its own bloc, kept while another tab is
-/// shown.
+/// shown; it loads again in a new interface language (BRQ-14 AC2).
 class _SectionTab extends StatelessWidget {
   const _SectionTab({
     required this.section,
@@ -109,12 +114,17 @@ class _SectionTab extends StatelessWidget {
         param1: section,
         param2: ownerId,
       )..add(const MyEventsListEvent.loaded()),
-      child: MyEventsSectionList(
-        emptyTitle: emptyTitle,
-        emptyDescription: emptyDescription,
-        onFindEvent: onFindEvent,
-        onCreateEvent: () => unawaited(
-          context.router.pushPath(ClientEventsPaths.createEvent()),
+      child: InterfaceLanguageListener(
+        onChanged: (context, _) => context.read<MyEventsListBloc>().add(
+          const MyEventsListEvent.loaded(),
+        ),
+        child: MyEventsSectionList(
+          emptyTitle: emptyTitle,
+          emptyDescription: emptyDescription,
+          onFindEvent: onFindEvent,
+          onCreateEvent: () => unawaited(
+            context.router.pushPath(ClientEventsPaths.createEvent()),
+          ),
         ),
       ),
     );

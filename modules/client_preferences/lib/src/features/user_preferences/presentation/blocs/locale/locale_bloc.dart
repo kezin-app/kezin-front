@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_preferences/src/common/config/constants/client_preferences_constants.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/get_user_language_use_case.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_user_language_use_case.dart';
@@ -14,13 +15,24 @@ part 'locale_bloc.freezed.dart';
 part 'locale_event.dart';
 part 'locale_state.dart';
 
+/// The interface language (BRQ-14 S1): maps events to states and calls one
+/// use case. A new language is emitted only after it is stored, because the
+/// requests read the stored one; a choice that could not be stored leaves
+/// the language as it was.
 @Injectable()
 class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
   LocaleBloc(this._getUserLanguageUseCase, this._setUserLanguageUseCase)
     : super(const LocaleState()) {
-    on<LocaleStarted>(_onStarted);
-    on<LocaleChanged>(_onLocaleChanged);
-    on<LocaleSystemSelected>(_onSystemSelected);
+    // One queue: the language read again (on resume, or when the system
+    // locales change) never overtakes a choice that is being stored.
+    on<LocaleEvent>(
+      (event, emit) => switch (event) {
+        LocaleStarted() => _onStarted(event, emit),
+        LocaleChanged() => _onLocaleChanged(event, emit),
+        LocaleSystemSelected() => _onSystemSelected(event, emit),
+      },
+      transformer: sequential(),
+    );
   }
   final GetUserLanguageUseCase _getUserLanguageUseCase;
   final SetUserLanguageUseCase _setUserLanguageUseCase;
@@ -35,7 +47,12 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
     LocaleStarted event,
     Emitter<LocaleState> emit,
   ) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    emit(
+      state.copyWith(
+        pendingLanguageCode: state.languageCode,
+        status: const StateStatus.loading(),
+      ),
+    );
 
     final result = await _getUserLanguageUseCase(const NoParams());
 
@@ -61,7 +78,10 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
     Emitter<LocaleState> emit,
   ) async {
     emit(
-      state.copyWith(languageCode: null, status: const StateStatus.loading()),
+      state.copyWith(
+        pendingLanguageCode: null,
+        status: const StateStatus.loading(),
+      ),
     );
     final result = await _setUserLanguageUseCase(
       const SetUserLanguageUseCaseParams(language: null),
@@ -69,7 +89,12 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
     result.fold(
       (Failure failure) =>
           emit(state.copyWith(status: StateStatus.error(failure))),
-      (_) => emit(state.copyWith(status: const StateStatus.success())),
+      (_) => emit(
+        state.copyWith(
+          languageCode: null,
+          status: const StateStatus.success(),
+        ),
+      ),
     );
   }
 
@@ -83,17 +108,17 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
       return;
     }
 
-    emit(
-      state.copyWith(
-        languageCode: event.languageCode,
-        status: const StateStatus.loading(),
-      ),
-    );
-
     final language = UserLanguage.fromLanguageCode(event.languageCode);
     if (language == null) {
       return;
     }
+
+    emit(
+      state.copyWith(
+        pendingLanguageCode: event.languageCode,
+        status: const StateStatus.loading(),
+      ),
+    );
 
     final result = await _setUserLanguageUseCase(
       SetUserLanguageUseCaseParams(language: language),
@@ -104,7 +129,12 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
         emit(state.copyWith(status: StateStatus.error(failure)));
       },
       (_) {
-        emit(state.copyWith(status: const StateStatus.success()));
+        emit(
+          state.copyWith(
+            languageCode: event.languageCode,
+            status: const StateStatus.success(),
+          ),
+        );
       },
     );
   }

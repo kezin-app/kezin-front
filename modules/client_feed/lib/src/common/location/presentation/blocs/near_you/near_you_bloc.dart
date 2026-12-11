@@ -4,6 +4,7 @@ import 'package:client_feed/src/common/location/domain/entities/near_you_distric
 import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
 import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/name_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart';
@@ -29,6 +30,7 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
     this._readDistrict,
     this._saveDistrict,
     this._openSettings,
+    this._nameDistrict,
   ) : super(const NearYouState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Tapped>(_onTapped, transformer: droppable());
@@ -45,6 +47,7 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
     on<_PickerDismissed>(
       (event, emit) => emit(state.copyWith(prompt: NearYouPrompt.none)),
     );
+    on<_LanguageChanged>(_onLanguageChanged, transformer: restartable());
     on<_SettingsRequested>(
       (event, emit) => _openSettings(const NoParams()),
       transformer: droppable(),
@@ -56,6 +59,7 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
   final ReadNearYouDistrictUseCase _readDistrict;
   final SaveNearYouDistrictUseCase _saveDistrict;
   final OpenLocationSettingsUseCase _openSettings;
+  final NameNearYouDistrictUseCase _nameDistrict;
 
   Future<void> _onStarted(_Started event, Emitter<NearYouState> emit) async {
     final district = (await _readDistrict(const NoParams())).getOrElse(
@@ -111,6 +115,27 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
       ),
     );
     await _saveDistrict(event.district);
+  }
+
+  Future<void> _onLanguageChanged(
+    _LanguageChanged event,
+    Emitter<NearYouState> emit,
+  ) async {
+    final district = state.district;
+    if (district == null) return;
+    final result = await _nameDistrict(
+      NameNearYouDistrictParams(
+        district: district,
+        cityId: event.cityId,
+        languageCode: event.languageCode,
+      ),
+    );
+    // Another district was picked meanwhile: it is named already.
+    if (state.district != district) return;
+    result.fold(
+      (_) {},
+      (named) => emit(state.copyWith(district: named)),
+    );
   }
 
   /// Applies [outcome]. A silent check shows no prompt; a position that is
