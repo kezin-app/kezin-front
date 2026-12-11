@@ -154,8 +154,7 @@ void main() {
       expect(await harness.navigate(ClientAuthPaths.signUp), isFalse);
       expect(harness.openRoutes, [AuthWrapperRoute.name]);
 
-      harness.endFrame();
-      await pumpEventQueue();
+      await harness.endFrame();
 
       expect(await harness.navigate(ClientAuthPaths.signUp), isTrue);
       expect(harness.openRoutes, [RegistrationRoute.name]);
