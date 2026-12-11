@@ -126,6 +126,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
               ],
             ),
             KezinCaseFacts(
+              minColumnWidth: 200,
               facts: [
                 KezinCaseFact(
                   label: l10n.legalFactAnnounced,

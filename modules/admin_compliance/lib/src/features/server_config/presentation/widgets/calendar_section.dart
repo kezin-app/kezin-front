@@ -103,20 +103,20 @@ class CalendarSection extends StatelessWidget {
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.calendarColumnNote,
-                  width: 240,
+                  width: 224,
                   flex: 1,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.note ?? l10n.complianceNone),
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.appConfigUpdated,
-                  width: 152,
+                  width: 184,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(format.dateTime(row.updatedAt)),
                 ),
                 KezinTableColumn<CalendarDay>(
                   label: l10n.actionLogColumnActions,
-                  width: 160,
+                  width: 128,
                   cellBuilder: (context, row) => state.canWrite
                       ? KezinTableCell.actions([
                           KezinButton(

@@ -80,13 +80,13 @@ class ParametersSection extends StatelessWidget {
               columns: [
                 KezinTableColumn<ServerParameter>(
                   label: l10n.parametersColumnKey,
-                  width: 232,
+                  width: 264,
                   flex: 1,
                   cellBuilder: (context, row) => KezinTableCell.text(row.key),
                 ),
                 KezinTableColumn<ServerParameter>(
                   label: l10n.parametersColumnDescription,
-                  width: 240,
+                  width: 216,
                   flex: 1,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.description),
@@ -104,13 +104,13 @@ class ParametersSection extends StatelessWidget {
                 ),
                 KezinTableColumn<ServerParameter>(
                   label: l10n.appConfigUpdated,
-                  width: 152,
+                  width: 184,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(format.dateTime(row.updatedAt)),
                 ),
                 KezinTableColumn<ServerParameter>(
                   label: l10n.actionLogColumnActions,
-                  width: 160,
+                  width: 128,
                   cellBuilder: (context, row) => state.canWrite
                       ? KezinTableCell.actions([
                           KezinButton(

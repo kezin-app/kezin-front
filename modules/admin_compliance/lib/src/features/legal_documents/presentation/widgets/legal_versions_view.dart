@@ -164,13 +164,13 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnVersion,
-                  width: 112,
+                  width: 88,
                   cellBuilder: (context, row) =>
                       KezinTableCell.text(row.version),
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnState,
-                  width: 160,
+                  width: 144,
                   cellBuilder: (context, row) => KezinTableCell.status(
                     KezinStatusLabel(
                       label: row.status.label(l10n),
@@ -180,7 +180,7 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnEffective,
-                  width: 168,
+                  width: 184,
                   cellBuilder: (context, row) => KezinTableCell.text(
                     format.dateTimeOr(row.effectiveAt, l10n.complianceNone),
                   ),
@@ -196,7 +196,7 @@ class LegalVersionsView extends StatelessWidget {
                 ),
                 KezinTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnLanguages,
-                  width: 144,
+                  width: 136,
                   cellBuilder: (context, row) => KezinTableCell.text(
                     [
                       for (final language in LegalLanguage.values)
