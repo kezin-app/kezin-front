@@ -1,6 +1,6 @@
-import 'package:admin_app/src/common/data/web_push/browser_push_bridge.dart';
-import 'package:admin_app/src/common/data/web_push/browser_staff_web_push_gateway.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_push_bridge.dart';
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_staff_web_push_gateway.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,8 +1,8 @@
 import 'dart:js_interop';
 
-import 'package:admin_app/src/common/data/web_push/browser_push_bridge.dart';
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_push_bridge.dart';
 
-/// `window.kezinPush` of `web/kezin_push.js`.
+/// `window.kezinPush` of `apps/admin_app/web/kezin_push.js`.
 @JS()
 extension type _KezinPush._(JSObject _) implements JSObject {
   external String permission();

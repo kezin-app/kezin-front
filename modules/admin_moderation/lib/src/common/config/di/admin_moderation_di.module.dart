@@ -181,6 +181,8 @@ import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/st
     as _i523;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/staff_push_token_remote_data_source.dart'
     as _i625;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_staff_web_push_gateway.dart'
+    as _i744;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/data/repositories/staff_push_token_repository_impl.dart'
     as _i896;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/gateways/staff_web_push_gateway.dart'
@@ -226,6 +228,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.lazySingleton<_i953.StaffWebPushGateway>(
+      () => _i744.BrowserStaffWebPushGateway(),
+    );
     gh.lazySingleton<_i727.DismissStaffWebPushPromptUseCase>(
       () => _i727.DismissStaffWebPushPromptUseCase(
         gh<_i953.StaffWebPushGateway>(),

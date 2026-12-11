@@ -57,7 +57,8 @@ class AdminFakeEnvironment {
   final AdminTestStaffSession session = AdminTestStaffSession();
 
   /// Starts the modules in the global container. [role] signs that role in
-  /// at once; [webPush] replaces the "unsupported browser" gateway.
+  /// at once; [webPush] replaces the module's gateway,
+  /// which reports an unsupported browser off the web.
   static Future<AdminFakeEnvironment> create({
     AdminStaffRole? role,
     StaffWebPushGateway? webPush,
@@ -81,10 +82,11 @@ class AdminFakeEnvironment {
     await AdminCompliancePackageModule().init(gh);
     await AdminAnalyticsPackageModule().init(gh);
     await AdminUsersPackageModule().init(gh);
-    // No browser in tests: web push is unsupported unless a test says so.
-    sl.registerSingleton<StaffWebPushGateway>(
-      webPush ?? const UnsupportedStaffWebPushGateway(),
-    );
+    // Off the web the module's own gateway reports an unsupported browser.
+    if (webPush != null) {
+      await sl.unregister<StaffWebPushGateway>();
+      sl.registerSingleton<StaffWebPushGateway>(webPush);
+    }
     await AdminPlacesPackageModule().init(gh);
     // The containers register only real data sources; the seeded fakes
     // replace them before anything resolves one.

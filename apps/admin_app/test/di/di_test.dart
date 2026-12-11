@@ -1,7 +1,9 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_app/di/di.dart';
 import 'package:admin_app/src/common/config/network/admin_accept_language_headers_provider.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -43,6 +45,15 @@ void main() {
         'Accept-Language',
         (await provider.headers())['Accept-Language'],
       ),
+    );
+  });
+
+  test('admin_moderation brings the browser push gateway', () async {
+    final permission = await sl<StaffWebPushGateway>().permission();
+
+    expect(
+      permission,
+      const Right<Failure, WebPushPermission>(WebPushPermission.unsupported),
     );
   });
 }

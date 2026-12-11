@@ -14,8 +14,6 @@ import 'package:admin_analytics/admin_analytics.dart' as _i592;
 import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_app/src/common/config/network/admin_accept_language_headers_provider.dart'
     as _i596;
-import 'package:admin_app/src/common/data/web_push/browser_staff_web_push_gateway.dart'
-    as _i804;
 import 'package:admin_auth/admin_auth.dart' as _i243;
 import 'package:admin_compliance/admin_compliance.dart' as _i948;
 import 'package:admin_events/admin_events.dart' as _i196;
@@ -42,9 +40,6 @@ extension GetItInjectableX on _i174.GetIt {
     await _i1066.AdminModerationPackageModule().init(gh);
     await _i685.AdminPlacesPackageModule().init(gh);
     await _i736.AdminUsersPackageModule().init(gh);
-    gh.lazySingleton<_i1066.StaffWebPushGateway>(
-      () => _i804.BrowserStaffWebPushGateway(),
-    );
     gh.lazySingleton<_i494.ApiRequestHeadersProvider>(
       () => _i596.AdminAcceptLanguageHeadersProvider(),
     );
