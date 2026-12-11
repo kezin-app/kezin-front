@@ -46,6 +46,7 @@ class CaseOverviewSection extends StatelessWidget {
           };
     return KezinCaseSection(
       title: l10n.caseSectionOverview,
+      divider: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: KezinSpacing.spacing16,

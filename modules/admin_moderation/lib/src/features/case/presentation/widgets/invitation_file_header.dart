@@ -4,7 +4,7 @@ import 'package:admin_moderation/src/common/presentation/extensions/admin_modera
 import 'package:admin_moderation/src/features/case/domain/entities/invitation_file.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/invitation_file_labels_x.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_state_row.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_deadlines_row.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,13 +35,13 @@ class InvitationFileHeader extends StatelessWidget {
       children: [
         KezinAdminPageHeader(
           title: l10n.inviteFileHeading(file.sender.displayName),
+          labels: [KezinStatusLabel(label: file.status.label(l10n))],
           onBack: () => unawaited(context.router.maybePop()),
           actions: actions,
         ),
-        CaseStateRow(
-          statusLabel: file.status.label(l10n),
+        CaseDeadlinesRow(
           deadlines: [
-            CaseStateDeadline(
+            CaseNamedDeadline(
               label: l10n.inviteFileFactNearestDue,
               deadline: formatter.deadlineOf(
                 file.nearestDueAt,

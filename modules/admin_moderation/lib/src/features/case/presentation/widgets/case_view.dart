@@ -243,7 +243,6 @@ class CaseView extends StatelessWidget {
         final offline = failure is NoConnectionFailure;
         return Center(
           child: KezinStateView(
-            expandAction: false,
             type: missing
                 ? KezinStateViewType.empty
                 : offline

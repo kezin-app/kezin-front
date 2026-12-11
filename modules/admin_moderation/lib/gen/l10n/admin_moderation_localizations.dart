@@ -3746,6 +3746,12 @@ abstract class AdminModerationLocalizations {
   /// **'Nobody has retried to register with another date of birth.'**
   String get ageReviewsEmptyDescription;
 
+  /// No description provided for @ageReviewsEmptyFilteredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No review has this status.'**
+  String get ageReviewsEmptyFilteredDescription;
+
   /// No description provided for @ageReviewsErrorTitle.
   ///
   /// In en, this message translates to:
@@ -4591,6 +4597,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'No term matches these filters.'**
   String get stopWordsEmptyDescription;
+
+  /// No description provided for @stopWordsEmptyUnfilteredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The list has no terms yet.'**
+  String get stopWordsEmptyUnfilteredDescription;
 
   /// No description provided for @stopWordsErrorTitle.
   ///

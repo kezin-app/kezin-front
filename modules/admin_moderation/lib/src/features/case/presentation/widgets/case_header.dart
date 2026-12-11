@@ -4,7 +4,7 @@ import 'package:admin_moderation/src/common/presentation/extensions/admin_modera
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_state_row.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_deadlines_row.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,27 +41,27 @@ class CaseHeader extends StatelessWidget {
       children: [
         KezinAdminPageHeader(
           title: l10n.caseTitle(detail.caseNumber),
+          labels: [KezinStatusLabel(label: detail.status.label(l10n))],
           onBack: () => unawaited(context.router.maybePop()),
           actions: actions,
         ),
-        CaseStateRow(
-          statusLabel: detail.status.label(l10n),
+        CaseDeadlinesRow(
           deadlines: [
-            CaseStateDeadline(
+            CaseNamedDeadline(
               label: decisionTimes
                   ? l10n.caseAppealFactMaximum
                   : l10n.caseFactLegalDeadline,
               deadline: formatter.legalDeadline(deadlines),
             ),
             if (targetDue != null)
-              CaseStateDeadline(
+              CaseNamedDeadline(
                 label: decisionTimes
                     ? l10n.caseAppealFactTarget
                     : l10n.caseFactTargetDeadline,
                 deadline: formatter.deadlineOf(targetDue),
               ),
             if (triageDue != null)
-              CaseStateDeadline(
+              CaseNamedDeadline(
                 label: l10n.caseFactTriageDeadline,
                 deadline: formatter.deadlineOf(triageDue),
               ),

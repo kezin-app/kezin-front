@@ -73,7 +73,6 @@ class _UserActionViewState extends State<UserActionView> {
         }
         return Center(
           child: KezinStateView(
-            expandAction: false,
             type: failure is NoConnectionFailure
                 ? KezinStateViewType.offline
                 : KezinStateViewType.error,
