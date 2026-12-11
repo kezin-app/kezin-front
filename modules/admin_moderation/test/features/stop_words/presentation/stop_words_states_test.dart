@@ -73,6 +73,7 @@ Future<void> _pump(
   tester,
   role: role,
   path: _path,
+  size: adminWideContentSize,
   beforePump: beforePump,
   settle: settle,
 );
@@ -88,6 +89,7 @@ void main() {
         tester,
         role: AdminStaffRole.admin,
         path: _path,
+        size: adminWideContentSize,
         locale: locale,
       );
       final edits = find.widgetWithText(KezinButton, l10n.stopWordEdit);

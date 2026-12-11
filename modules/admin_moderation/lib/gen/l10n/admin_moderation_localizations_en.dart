@@ -2585,6 +2585,11 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get stopWordsColumnActions => 'Actions';
 
   @override
+  String stopWordActionsSemantics(String term) {
+    return 'Actions for the term $term';
+  }
+
+  @override
   String get stopWordsEmptyTitle => 'No stop words';
 
   @override

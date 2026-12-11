@@ -200,6 +200,12 @@ abstract class AdminPlacesLocalizations {
   /// **'Actions'**
   String get placesColumnActions;
 
+  /// No description provided for @placesActionsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String placesActionsSemantics(String name);
+
   /// No description provided for @placeKindNature.
   ///
   /// In en, this message translates to:

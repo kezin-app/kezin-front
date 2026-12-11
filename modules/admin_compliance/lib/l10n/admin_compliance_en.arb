@@ -521,6 +521,7 @@
   },
   "incidentLogTitle": "Step log",
   "incidentLogDescription": "Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.",
+  "incidentLogDescriptionClosed": "Every entry is kept as recorded.",
   "incidentLogEmpty": "No step has been recorded yet.",
   "incidentLogAddNote": "Add note",
   "incidentLogEntry": "{step}, {time}, by {who}",

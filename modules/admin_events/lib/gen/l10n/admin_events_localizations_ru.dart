@@ -12,18 +12,17 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   AdminEventsLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get eventsTitle => 'События';
+  String get eventsTitle => 'Встречи';
 
   @override
   String get eventsDescription =>
-      'Найдите любое публичное или приватное событие.';
+      'Найдите любую публичную или приватную встречу.';
 
   @override
-  String get eventsTableLabel => 'События';
+  String get eventsTableLabel => 'Встречи';
 
   @override
-  String get eventsSearchLabel =>
-      'Поиск событий по идентификатору или названию';
+  String get eventsSearchLabel => 'Поиск встреч по идентификатору или названию';
 
   @override
   String get eventsSearchPlaceholder => 'Идентификатор или название';
@@ -86,7 +85,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventsColumnStart => 'Начало';
 
   @override
-  String get eventsColumnCreated => 'Создано';
+  String get eventsColumnCreated => 'Создана';
 
   @override
   String get eventsColumnReviewDue => 'Срок проверки';
@@ -101,7 +100,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventsFlagAlwaysReview => 'Всегда с проверкой';
 
   @override
-  String get eventsFlagPostReview => 'Отмечено после публикации';
+  String get eventsFlagPostReview => 'Отмечена после публикации';
 
   @override
   String get eventsEmptyValue => '-';
@@ -110,17 +109,17 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventsDeletedUser => 'Удалённый пользователь';
 
   @override
-  String get eventsEmptyTitle => 'Нет событий';
+  String get eventsEmptyTitle => 'Нет встреч';
 
   @override
-  String get eventsEmptyDescription => 'Событий пока нет.';
+  String get eventsEmptyDescription => 'Встреч пока нет.';
 
   @override
   String get eventsEmptyFilteredDescription =>
-      'Нет событий, подходящих под поиск и фильтры.';
+      'Нет встреч, подходящих под поиск и фильтры.';
 
   @override
-  String get eventsErrorTitle => 'События не загрузились';
+  String get eventsErrorTitle => 'Встречи не загрузились';
 
   @override
   String get eventsErrorDescription => 'Попробуйте ещё раз чуть позже.';
@@ -132,7 +131,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventsOfflineDescription => 'Проверьте соединение и повторите.';
 
   @override
-  String get eventsError => 'Не удалось загрузить события.';
+  String get eventsError => 'Не удалось загрузить встречи.';
 
   @override
   String get eventsErrorInvalid => 'Поиск или фильтры заданы неверно.';
@@ -146,10 +145,10 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   }
 
   @override
-  String get eventKindPublic => 'Публичное';
+  String get eventKindPublic => 'Публичная';
 
   @override
-  String get eventKindPrivate => 'Приватное';
+  String get eventKindPrivate => 'Приватная';
 
   @override
   String get eventStateDraft => 'Черновик';
@@ -158,22 +157,22 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventStateUnderReview => 'На проверке';
 
   @override
-  String get eventStatePublished => 'Опубликовано';
+  String get eventStatePublished => 'Опубликована';
 
   @override
-  String get eventStateHidden => 'Скрыто';
+  String get eventStateHidden => 'Скрыта';
 
   @override
-  String get eventStateCancelled => 'Отменено';
+  String get eventStateCancelled => 'Отменена';
 
   @override
-  String get eventStateCompleted => 'Завершено';
+  String get eventStateCompleted => 'Завершена';
 
   @override
   String get eventReviewReasonPilot => 'Пилотный период';
 
   @override
-  String get eventReviewReasonTwoPerson => 'Событие для двоих';
+  String get eventReviewReasonTwoPerson => 'Встреча для двоих';
 
   @override
   String get eventReviewReasonGenderRestricted => 'Ограничение по полу';
@@ -183,7 +182,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
 
   @override
   String get eventReviewReasonStopWordAutoHidden =>
-      'Стоп-слово, скрыто автоматически';
+      'Стоп-слово, скрыта автоматически';
 
   @override
   String get eventJoinOpen => 'Свободное присоединение';
@@ -234,7 +233,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventNo => 'Нет';
 
   @override
-  String get eventLoading => 'Загрузка события';
+  String get eventLoading => 'Загрузка встречи';
 
   @override
   String get eventRefresh => 'Обновить';
@@ -243,14 +242,14 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventBack => 'Назад';
 
   @override
-  String get eventNotFoundTitle => 'Событие не найдено';
+  String get eventNotFoundTitle => 'Встреча не найдена';
 
   @override
   String get eventNotFoundDescription =>
-      'Возможно, оно удалено или идентификатор неверный.';
+      'Возможно, она удалена или идентификатор неверный.';
 
   @override
-  String get eventSectionOverview => 'Событие';
+  String get eventSectionOverview => 'Встреча';
 
   @override
   String get eventSectionReview => 'Маршрут проверки';
@@ -269,7 +268,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
 
   @override
   String eventIdValue(String id) {
-    return 'Идентификатор события: $id';
+    return 'Идентификатор встречи: $id';
   }
 
   @override
@@ -314,10 +313,10 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventFactRecording => 'Отметка посещения';
 
   @override
-  String get eventFactCreated => 'Создано';
+  String get eventFactCreated => 'Создана';
 
   @override
-  String get eventFactFirstPublished => 'Впервые опубликовано';
+  String get eventFactFirstPublished => 'Впервые опубликована';
 
   @override
   String get eventFactRestriction => 'Ограничение по возрасту и полу';
@@ -371,7 +370,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventReviewMaximum => 'Предельный срок';
 
   @override
-  String get eventReviewPostFlag => 'Отмечено после публикации';
+  String get eventReviewPostFlag => 'Отмечена после публикации';
 
   @override
   String get eventReviewRound => 'Круг проверки';
@@ -386,17 +385,17 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventHiddenReason => 'Причина скрытия';
 
   @override
-  String get eventRemovedAt => 'Удалено';
+  String get eventRemovedAt => 'Удалена';
 
   @override
   String get eventUnpublishedByAccount =>
-      'Снято с публикации из-за статуса аккаунта';
+      'Снята с публикации из-за статуса аккаунта';
 
   @override
   String get eventCancelledBy => 'Отменил';
 
   @override
-  String get eventCancelledAt => 'Отменено';
+  String get eventCancelledAt => 'Отменена';
 
   @override
   String get eventCancelReason => 'Причина отмены';
@@ -413,7 +412,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   }
 
   @override
-  String get eventChangesEmpty => 'После публикации событие не редактировали.';
+  String get eventChangesEmpty => 'После публикации встречу не редактировали.';
 
   @override
   String get eventChangeEdited => 'Изменено';
@@ -428,7 +427,7 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
   String get eventOpenCase => 'Открыть обращение';
 
   @override
-  String get eventTabsLabel => 'Разделы события';
+  String get eventTabsLabel => 'Разделы встречи';
 
   @override
   String get eventTabDetails => 'Сведения';

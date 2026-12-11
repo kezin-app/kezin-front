@@ -214,7 +214,7 @@ void main() {
       child: const EventsView(),
     );
 
-    expect(find.text('События'), findsWidgets);
+    expect(find.text('Встречи'), findsWidgets);
     expect(find.text('На проверке'), findsOneWidget);
   });
 }

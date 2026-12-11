@@ -59,6 +59,7 @@ void main() {
           tester,
           role: role,
           path: _path,
+          size: adminWideContentSize,
           locale: locale,
         );
         expectShownWhen(rules, role);

@@ -1262,6 +1262,10 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
       'Каждая запись хранится как была внесена. Добавьте заметку, чтобы дополнить или исправить прежнюю запись.';
 
   @override
+  String get incidentLogDescriptionClosed =>
+      'Каждая запись хранится как была внесена.';
+
+  @override
   String get incidentLogEmpty => 'Ни один шаг ещё не записан.';
 
   @override

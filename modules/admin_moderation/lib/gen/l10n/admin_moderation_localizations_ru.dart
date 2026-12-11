@@ -1445,28 +1445,28 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get caseEventReviewPostTitle => 'Модерация после публикации';
 
   @override
-  String get caseEventReviewLoading => 'Загружаем данные модерации события';
+  String get caseEventReviewLoading => 'Загружаем данные модерации встречи';
 
   @override
   String get caseEventReviewErrorTitle =>
-      'Не удалось загрузить данные модерации события';
+      'Не удалось загрузить данные модерации встречи';
 
   @override
   String get caseEventReviewErrorDescription =>
-      'Причины и сроки по событию не показаны. Попробуйте ещё раз.';
+      'Причины и сроки по встрече не показаны. Попробуйте ещё раз.';
 
   @override
   String get caseEventReviewForbidden =>
-      'Модерация события недоступна для вашей роли.';
+      'Модерация встречи недоступна для вашей роли.';
 
   @override
-  String get caseEventReviewFactState => 'Состояние события';
+  String get caseEventReviewFactState => 'Состояние встречи';
 
   @override
   String get caseEventReviewFactReasons => 'Причины модерации';
 
   @override
-  String get caseEventReviewFactRequested => 'Отправлено на модерацию';
+  String get caseEventReviewFactRequested => 'Отправлена на модерацию';
 
   @override
   String get caseEventReviewFactTarget => 'Целевое время решения';
@@ -1481,22 +1481,22 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get caseEventStateUnderReview => 'На модерации';
 
   @override
-  String get caseEventStatePublished => 'Опубликовано';
+  String get caseEventStatePublished => 'Опубликована';
 
   @override
-  String get caseEventStateHidden => 'Скрыто';
+  String get caseEventStateHidden => 'Скрыта';
 
   @override
-  String get caseEventStateCancelled => 'Отменено';
+  String get caseEventStateCancelled => 'Отменена';
 
   @override
-  String get caseEventStateCompleted => 'Завершено';
+  String get caseEventStateCompleted => 'Завершена';
 
   @override
-  String get caseEventReasonPilot => 'Пилотная модерация публичного события';
+  String get caseEventReasonPilot => 'Пилотная модерация публичной встречи';
 
   @override
-  String get caseEventReasonTwoPerson => 'Публичное событие на двоих';
+  String get caseEventReasonTwoPerson => 'Публичная встреча на двоих';
 
   @override
   String get caseEventReasonGenderRestricted => 'Ограничение по полу';
@@ -1507,68 +1507,68 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseEventReasonStopWordAutoHidden =>
-      'Скрыто после совпадения со стоп-словом';
+      'Скрыта после совпадения со стоп-словом';
 
   @override
   String get caseEventReviewAlwaysTitle => 'Всегда на модерации';
 
   @override
   String get caseEventReviewAlwaysMessage =>
-      'Публичные события на двоих, события с ограничением по полу и неоднозначные совпадения со стоп-словами остаются на модерации и через 24 часа, в том числе у опытных организаторов.';
+      'Публичные встречи на двоих, встречи с ограничением по полу и неоднозначные совпадения со стоп-словами остаются на модерации и через 24 часа, в том числе у опытных организаторов.';
 
   @override
   String get caseEventReviewFlaggedTitle =>
-      'Одобрено автоматически, отмечено для модерации после публикации';
+      'Одобрена автоматически, отмечена для модерации после публикации';
 
   @override
   String get caseEventReviewFlaggedMessage =>
-      'Решение не принято вовремя, событие опубликовано. Оставьте его опубликованным, чтобы закрыть эту модерацию, или примените меру в разделе «Принятые меры».';
+      'Решение не принято вовремя, встреча опубликована. Оставьте её опубликованной, чтобы закрыть эту модерацию, или примените меру в разделе «Принятые меры».';
 
   @override
-  String get caseEventReviewPublishedTitle => 'Опубликовано за это время';
+  String get caseEventReviewPublishedTitle => 'Опубликована за это время';
 
   @override
   String get caseEventReviewPublishedMessage =>
-      'Событие больше не ждёт решения. Проверьте его после публикации: примените меру в разделе «Принятые меры».';
+      'Встреча больше не ждёт решения. Проверьте её после публикации: примените меру в разделе «Принятые меры».';
 
   @override
-  String get caseEventReviewApprove => 'Одобрить событие';
+  String get caseEventReviewApprove => 'Одобрить встречу';
 
   @override
-  String get caseEventReviewDecline => 'Отклонить событие';
+  String get caseEventReviewDecline => 'Отклонить встречу';
 
   @override
-  String get caseEventReviewKeep => 'Оставить опубликованным';
+  String get caseEventReviewKeep => 'Оставить опубликованной';
 
   @override
-  String get caseEventReviewApproveTitle => 'Одобрить событие';
+  String get caseEventReviewApproveTitle => 'Одобрить встречу';
 
   @override
   String get caseEventReviewApproveDescription =>
-      'Событие будет опубликовано, организатор получит уведомление. Правило и причина необязательны.';
+      'Встреча будет опубликована, организатор получит уведомление. Правило и причина необязательны.';
 
   @override
-  String get caseEventReviewApproveSubmit => 'Одобрить событие';
+  String get caseEventReviewApproveSubmit => 'Одобрить встречу';
 
   @override
-  String get caseEventReviewDeclineTitle => 'Отклонить событие';
+  String get caseEventReviewDeclineTitle => 'Отклонить встречу';
 
   @override
   String get caseEventReviewDeclineDescription =>
-      'Событие вернётся в черновики, организатор получит уведомление. Правило и причина обязательны.';
+      'Встреча вернётся в черновики, организатор получит уведомление. Правило и причина обязательны.';
 
   @override
-  String get caseEventReviewDeclineSubmit => 'Отклонить событие';
+  String get caseEventReviewDeclineSubmit => 'Отклонить встречу';
 
   @override
   String get caseEventReviewKeepTitle => 'Закрыть модерацию после публикации';
 
   @override
   String get caseEventReviewKeepDescription =>
-      'Событие остаётся опубликованным, меры не применяются. Правило и причина необязательны.';
+      'Встреча остаётся опубликованной, меры не применяются. Правило и причина необязательны.';
 
   @override
-  String get caseEventReviewKeepSubmit => 'Оставить опубликованным';
+  String get caseEventReviewKeepSubmit => 'Оставить опубликованной';
 
   @override
   String get caseAppealTitle => 'Апелляция';
@@ -1729,7 +1729,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get caseAutomatedTypeInvitationCooldown => 'Пауза в приглашениях';
 
   @override
-  String get caseAutomatedTypeEventAutoHide => 'Событие скрыто автоматически';
+  String get caseAutomatedTypeEventAutoHide => 'Встреча скрыта автоматически';
 
   @override
   String caseAutomatedLine(String type, String status) {
@@ -2298,7 +2298,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get registerCaseTargetIdHelper =>
-      'Идентификатор события, профиля, фото, сообщения или приглашения.';
+      'Идентификатор встречи, профиля, фото, сообщения или приглашения.';
 
   @override
   String get registerCaseErrorTargetId => 'Введите ID объекта (UUID).';
@@ -2593,11 +2593,11 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get stopWordsTableLabel =>
-      'Стоп-слова: термины, по которым события отбираются до публикации';
+      'Стоп-слова: термины, по которым встречи отбираются до публикации';
 
   @override
   String get stopWordsDescription =>
-      'Термины на казахском, русском и английском, по которым события отбираются до публикации. Явное совпадение отклоняет публикацию со ссылкой на правило P19, неоднозначное отправляет событие на рассмотрение.';
+      'Термины на казахском, русском и английском, по которым встречи отбираются до публикации. Явное совпадение отклоняет публикацию со ссылкой на правило P19, неоднозначное отправляет встречу на рассмотрение.';
 
   @override
   String get stopWordsFilterAll => 'Все';
@@ -2622,6 +2622,11 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get stopWordsColumnActions => 'Действия';
+
+  @override
+  String stopWordActionsSemantics(String term) {
+    return 'Действия с термином $term';
+  }
 
   @override
   String get stopWordsEmptyTitle => 'Стоп-слов нет';
@@ -2660,7 +2665,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get stopWordSeverityAmbiguousHint =>
-      'Совпадение отправляет событие на рассмотрение.';
+      'Совпадение отправляет встречу на рассмотрение.';
 
   @override
   String stopWordDateBy(String date, String name) {
@@ -2687,7 +2692,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get stopWordAddDescription =>
-      'Явное совпадение отклоняет публикацию со ссылкой на правило P19. Неоднозначное отправляет событие на рассмотрение. Изменение сохраняется с вашим именем.';
+      'Явное совпадение отклоняет публикацию со ссылкой на правило P19. Неоднозначное отправляет встречу на рассмотрение. Изменение сохраняется с вашим именем.';
 
   @override
   String get stopWordAddSubmit => 'Добавить';

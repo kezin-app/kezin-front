@@ -16,6 +16,14 @@
   "placesColumnConfirmed": "Info confirmed",
   "placesColumnUpdated": "Last change",
   "placesColumnActions": "Actions",
+  "placesActionsSemantics": "Actions for {name}",
+  "@placesActionsSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "placeKindNature": "Nature",
   "placeKindVenue": "Venue",
   "placeSubtypeMountain": "Mountain",

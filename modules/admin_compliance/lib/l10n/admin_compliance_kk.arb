@@ -418,6 +418,7 @@
   },
   "incidentLogTitle": "Қадамдар журналы",
   "incidentLogDescription": "Әр жазба енгізілгендей сақталады. Бұрынғы жазбаны толықтыру немесе түзету үшін ескертпе қосыңыз.",
+  "incidentLogDescriptionClosed": "Әр жазба енгізілгендей сақталады.",
   "incidentLogEmpty": "Әзірге ешқандай қадам жазылмаған.",
   "incidentLogAddNote": "Ескертпе қосу",
   "incidentLogEntry": "{step}, {time}, {who}",

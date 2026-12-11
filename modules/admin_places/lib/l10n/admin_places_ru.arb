@@ -16,6 +16,7 @@
   "placesColumnConfirmed": "Данные подтверждены",
   "placesColumnUpdated": "Последнее изменение",
   "placesColumnActions": "Действия",
+  "placesActionsSemantics": "Действия: {name}",
   "placeKindNature": "Природа",
   "placeKindVenue": "Заведение",
   "placeSubtypeMountain": "Гора",

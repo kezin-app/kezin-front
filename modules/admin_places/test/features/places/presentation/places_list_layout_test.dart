@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:admin_test_support/admin_test_support.dart';
+import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,45 @@ void main() {
       for (final state in tester.stateList<ScrollableState>(scrollables)) {
         expect(state.position.maxScrollExtent, 0);
       }
+    });
+
+    testWidgets('the table fits 1280 with a row menu in $language', (
+      tester,
+    ) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      await pumpPlaceList(tester, locale: locale);
+      expect(find.byType(KezinTableRowMenu), findsNothing);
+      // The content area of the 1280 page with the sidebar open.
+      tester.view.physicalSize = const Size(952, 900);
+      await tester.pump();
+
+      final table = find.byWidgetPredicate((widget) => widget is KezinTable);
+      for (final state in tester.stateList<ScrollableState>(
+        find.descendant(
+          of: table,
+          matching: find.byWidgetPredicate(
+            (widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.right,
+          ),
+        ),
+      )) {
+        expect(state.position.maxScrollExtent, 0);
+      }
+      await tester.tap(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is KezinIconButton &&
+              widget.semanticLabel ==
+                  l10n.placesActionsSemantics(SeededPlaces.lake),
+        ),
+      );
+      await settleAdmin(tester);
+      expect(find.text(l10n.placesEdit), findsOneWidget);
+      await tester.tap(find.text(l10n.placesArchive));
+      await settleAdmin(tester);
+
+      expect(dialogButton(l10n.placesArchive), findsOneWidget);
     });
 
     testWidgets('the list of Support lays out in $language', (tester) async {

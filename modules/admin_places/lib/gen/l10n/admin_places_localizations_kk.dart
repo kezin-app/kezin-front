@@ -62,6 +62,11 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placesColumnActions => 'Әрекеттер';
 
   @override
+  String placesActionsSemantics(String name) {
+    return 'Әрекеттер: $name';
+  }
+
+  @override
   String get placeKindNature => 'Табиғат';
 
   @override

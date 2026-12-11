@@ -41,6 +41,12 @@ const List<Locale> adminTestLocales = [
 /// must lay out here without overflow in every interface language.
 const Size adminContentSize = Size(1280 - KezinSize.sidebarExpandedWidth, 900);
 
+/// The content area of a 1440 page, where the tables show all row buttons.
+const Size adminWideContentSize = Size(
+  1440 - KezinSize.sidebarExpandedWidth,
+  900,
+);
+
 /// Pumps the real screen at [path] (an absolute admin path, `/home/…`) of
 /// [routes] (a module's route list) on [size] (the shell's content area by
 /// default), in [locale], with

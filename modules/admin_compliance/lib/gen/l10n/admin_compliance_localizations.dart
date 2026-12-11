@@ -2342,6 +2342,12 @@ abstract class AdminComplianceLocalizations {
   /// **'Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.'**
   String get incidentLogDescription;
 
+  /// No description provided for @incidentLogDescriptionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry is kept as recorded.'**
+  String get incidentLogDescriptionClosed;
+
   /// No description provided for @incidentLogEmpty.
   ///
   /// In en, this message translates to:

@@ -208,6 +208,9 @@ void main() {
       );
       expect(button('Record step'), findsNothing);
       expect(button('Add note'), findsNothing);
+      // The log does not suggest a note that cannot be added any more.
+      expect(find.text('Every entry is kept as recorded.'), findsOneWidget);
+      expect(find.textContaining('Add a note'), findsNothing);
       expect(button('Notify users'), findsNothing);
       expect(button('Authority notice'), findsNothing);
     });

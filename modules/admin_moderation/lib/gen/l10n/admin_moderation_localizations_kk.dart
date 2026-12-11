@@ -2586,6 +2586,11 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get stopWordsColumnActions => 'Әрекеттер';
 
   @override
+  String stopWordActionsSemantics(String term) {
+    return '$term терминіне қатысты әрекеттер';
+  }
+
+  @override
   String get stopWordsEmptyTitle => 'Тыйым сөздер жоқ';
 
   @override

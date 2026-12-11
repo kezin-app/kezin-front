@@ -48,13 +48,13 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get analyticsFilterPlatform => 'Платформа';
 
   @override
-  String get analyticsFilterEventType => 'Тип события';
+  String get analyticsFilterEventType => 'Тип встречи';
 
   @override
-  String get analyticsEventTypePublic => 'Публичное';
+  String get analyticsEventTypePublic => 'Публичная';
 
   @override
-  String get analyticsEventTypePrivate => 'Приватное';
+  String get analyticsEventTypePrivate => 'Приватная';
 
   @override
   String get analyticsPlatformIos => 'iOS';
@@ -120,7 +120,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsDescription =>
-      'Показатели посещаемости событий за период. Это агрегаты: без имён, номеров телефонов и ссылок на профили.';
+      'Показатели посещаемости встреч за период. Это агрегаты: без имён, номеров телефонов и ссылок на профили.';
 
   @override
   String metricsLastRecalculated(String time) {
@@ -132,7 +132,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
       'Выберите другой период или другие фильтры.';
 
   @override
-  String get metricsFilterType => 'Тип события';
+  String get metricsFilterType => 'Тип встречи';
 
   @override
   String get metricsFilterRecording => 'Статус отметки';
@@ -155,14 +155,14 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsExportEventsSemantics =>
-      'Выгрузить показатели каждого события в CSV';
+      'Выгрузить показатели каждой встречи в CSV';
 
   @override
   String get metricsWeeklyTitle => 'Weekly Attended Participations';
 
   @override
   String get metricsWeeklyDescription =>
-      'Записи участников событий каждой недели (с понедельника по воскресенье, время Алматы) плюс автоматическая запись организатора каждого отмеченного события.';
+      'Записи участников встреч каждой недели (с понедельника по воскресенье, время Алматы) плюс автоматическая запись организатора каждой отмеченной встречи.';
 
   @override
   String get metricsWeeklyTableLabel =>
@@ -178,30 +178,30 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get metricsColumnAttended => 'Посещённые участия';
 
   @override
-  String get metricsAttendanceTitle => 'Attendance Rate по событиям';
+  String get metricsAttendanceTitle => 'Attendance Rate по встречам';
 
   @override
   String get metricsAttendanceDescription =>
       'Записи участников, делённые на подтверждения посещения. Автоматическая запись организатора не учитывается; без подтверждений показатель — н/д.';
 
   @override
-  String get metricsAttendanceTableLabel => 'Attendance Rate по событиям';
+  String get metricsAttendanceTableLabel => 'Attendance Rate по встречам';
 
   @override
-  String get metricsFillTitle => 'Fill Rate по событиям';
+  String get metricsFillTitle => 'Fill Rate по встречам';
 
   @override
   String get metricsFillDescription =>
       'Участники на старте, делённые на вместимость, в которую входит организатор.';
 
   @override
-  String get metricsFillTableLabel => 'Fill Rate по событиям';
+  String get metricsFillTableLabel => 'Fill Rate по встречам';
 
   @override
-  String get metricsEventsEmptyTitle => 'В этом периоде нет событий';
+  String get metricsEventsEmptyTitle => 'В этом периоде нет встреч';
 
   @override
-  String get metricsColumnEvent => 'ID события, тип, категория';
+  String get metricsColumnEvent => 'ID встречи, тип, категория';
 
   @override
   String metricsEventDetails(String type, String category) {
@@ -237,7 +237,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get funnelDescription =>
-      'Суточные счётчики, сложенные за период: просмотры событий, присоединения, подтверждения и посещения.';
+      'Суточные счётчики, сложенные за период: просмотры встреч, присоединения, подтверждения и посещения.';
 
   @override
   String get funnelNoteTitle => 'Счётчики, а не люди';
@@ -250,7 +250,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get funnelTotalsTitle => 'Итого за период';
 
   @override
-  String get funnelStepView => 'Просмотры событий';
+  String get funnelStepView => 'Просмотры встреч';
 
   @override
   String get funnelStepJoin => 'Присоединения';
@@ -290,7 +290,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get countersFilterName => 'Счётчик';
 
   @override
-  String get countersColumnName => 'Название события';
+  String get countersColumnName => 'Счётчик';
 
   @override
   String get countersColumnPlatform => 'Платформа';
@@ -305,7 +305,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get countersColumnCategory => 'Категория';
 
   @override
-  String get countersColumnEventType => 'Тип события';
+  String get countersColumnEventType => 'Тип встречи';
 
   @override
   String get countersColumnCount => 'Количество';
@@ -314,7 +314,7 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get counterScreenView => 'Просмотр экрана';
 
   @override
-  String get counterEventView => 'Просмотр события';
+  String get counterEventView => 'Просмотр встречи';
 
   @override
   String get counterJoin => 'Присоединение';
@@ -326,16 +326,16 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get counterAttend => 'Посещение';
 
   @override
-  String get counterCreate => 'Событие создано';
+  String get counterCreate => 'Встреча создана';
 
   @override
-  String get counterPublish => 'Событие опубликовано';
+  String get counterPublish => 'Встреча опубликована';
 
   @override
   String get counterReport => 'Жалоба отправлена';
 
   @override
-  String get counterShareOpened => 'Открыта ссылка события';
+  String get counterShareOpened => 'Открыта ссылка встречи';
 
   @override
   String get userCountsTitle => 'Пользователи из Казахстана';

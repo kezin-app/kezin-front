@@ -77,7 +77,7 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get sectionMetrics => 'Метрики';
 
   @override
-  String get sectionCompliance => 'Соответствие требованиям';
+  String get sectionCompliance => 'Комплаенс';
 
   @override
   String get roleSuperAdmin => 'Суперадминистратор';
