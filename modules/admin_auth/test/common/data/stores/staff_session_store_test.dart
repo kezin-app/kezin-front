@@ -2,6 +2,7 @@ import 'package:admin_api/admin_api.dart' show StaffAccessTokenStore;
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_auth/src/common/data/stores/staff_session_store.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../helpers/staff_fixtures.dart';
 
@@ -66,7 +67,7 @@ void main() {
         userId: 'staff-admin',
         email: 'admin@kezin.test',
         displayName: 'Admin',
-        role: StaffRole.admin,
+        role: AdminStaffRole.admin,
         isEmergency: false,
       ),
     );

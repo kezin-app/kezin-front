@@ -1,6 +1,6 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -67,7 +67,7 @@ void main() {
             size: window,
             locale: locale,
           );
-          await harness.signIn(tester, StaffRole.superAdmin);
+          await harness.signIn(tester, AdminStaffRole.superAdmin);
           await tester.pump(const Duration(seconds: 1));
           await ShellHarness.settle(tester);
 

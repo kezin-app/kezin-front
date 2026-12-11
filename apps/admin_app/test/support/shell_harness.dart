@@ -43,14 +43,14 @@ class HarnessStaffSession implements AdminStaffSessionContract {
 }
 
 /// The ids of the staff the fake reports data sources know, by role.
-String fakeStaffId(StaffRole role) => switch (role) {
-  StaffRole.superAdmin => 'fake-staff-super_admin',
-  StaffRole.admin => 'fake-staff-admin',
-  StaffRole.moderator => 'fake-staff-moderator',
-  StaffRole.support => 'fake-staff-support',
+String fakeStaffId(AdminStaffRole role) => switch (role) {
+  AdminStaffRole.superAdmin => 'fake-staff-super_admin',
+  AdminStaffRole.admin => 'fake-staff-admin',
+  AdminStaffRole.moderator => 'fake-staff-moderator',
+  AdminStaffRole.support => 'fake-staff-support',
 };
 
-StaffMember staffOf(StaffRole role, {String? id}) => StaffMember(
+StaffMember staffOf(AdminStaffRole role, {String? id}) => StaffMember(
   userId: id ?? 'staff-${role.name}',
   email: '${role.name}@kezin.test',
   displayName: 'Staff ${role.name}',
@@ -181,20 +181,10 @@ class ShellHarness {
     await settle(tester);
   }
 
-  Future<void> signIn(WidgetTester tester, StaffRole role) {
+  Future<void> signIn(WidgetTester tester, AdminStaffRole role) {
     final staff = staffOf(role);
     // The modules read the contract, whose ids match the fake data sources.
-    session.staff = AdminCurrentStaff(
-      userId: fakeStaffId(role),
-      email: staff.email,
-      displayName: staff.displayName,
-      role: switch (role) {
-        StaffRole.superAdmin => AdminStaffRole.superAdmin,
-        StaffRole.admin => AdminStaffRole.admin,
-        StaffRole.moderator => AdminStaffRole.moderator,
-        StaffRole.support => AdminStaffRole.support,
-      },
-    );
+    session.staff = staffOf(role, id: fakeStaffId(role)).toCurrentStaff();
     return emit(
       tester,
       StaffSessionState(staff: staff, status: const StateStatus.success()),

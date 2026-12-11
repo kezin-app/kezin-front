@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -20,7 +19,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester,
-    StaffRole role, {
+    AdminStaffRole role, {
     String? path,
   }) async {
     await harness.pump(tester, initialPath: path ?? section);
@@ -32,7 +31,7 @@ void main() {
   testWidgets('an admin sees both logs and opens the action log', (
     tester,
   ) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
     expect(find.text('Action log'), findsOneWidget);
     expect(find.text('Access log'), findsOneWidget);
     await tester.tap(find.text('Action log'));
@@ -45,13 +44,13 @@ void main() {
   testWidgets('a moderator sees the action log but not the access log', (
     tester,
   ) async {
-    await open(tester, StaffRole.moderator);
+    await open(tester, AdminStaffRole.moderator);
     expect(find.text('Action log'), findsOneWidget);
     expect(find.text('Access log'), findsNothing);
   });
 
   testWidgets('support sees no log', (tester) async {
-    await open(tester, StaffRole.support);
+    await open(tester, AdminStaffRole.support);
     expect(find.text('Action log'), findsNothing);
     expect(find.text('Access log'), findsNothing);
     expect(find.text('Legal documents'), findsOneWidget);
@@ -62,7 +61,7 @@ void main() {
   ) async {
     await open(
       tester,
-      StaffRole.superAdmin,
+      AdminStaffRole.superAdmin,
       path: '/home/compliance/action-log',
     );
     await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
@@ -85,7 +84,7 @@ void main() {
   ) async {
     await open(
       tester,
-      StaffRole.moderator,
+      AdminStaffRole.moderator,
       path: '/home/compliance/access-log',
     );
     expect(find.byType(KezinStateView), findsOneWidget);
@@ -93,7 +92,11 @@ void main() {
   });
 
   testWidgets('an admin reads the access log with its notice', (tester) async {
-    await open(tester, StaffRole.admin, path: '/home/compliance/access-log');
+    await open(
+      tester,
+      AdminStaffRole.admin,
+      path: '/home/compliance/access-log',
+    );
     expect(find.text('Entries are removed after 12 months'), findsOneWidget);
     expect(find.text('Full profile view'), findsWidgets);
   });

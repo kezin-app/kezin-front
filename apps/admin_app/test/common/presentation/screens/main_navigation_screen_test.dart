@@ -1,6 +1,5 @@
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
-import 'package:admin_auth/admin_auth.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -35,7 +34,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester,
-    StaffRole role, {
+    AdminStaffRole role, {
     String? path,
   }) async {
     await harness.pump(tester, initialPath: path);
@@ -43,7 +42,7 @@ void main() {
   }
 
   group('role filtering', () {
-    for (final role in [StaffRole.superAdmin, StaffRole.admin]) {
+    for (final role in [AdminStaffRole.superAdmin, AdminStaffRole.admin]) {
       testWidgets('${role.name} sees every section', (tester) async {
         await open(tester, role);
 
@@ -59,7 +58,7 @@ void main() {
     }
 
     testWidgets('a moderator does not see metrics', (tester) async {
-      await open(tester, StaffRole.moderator);
+      await open(tester, AdminStaffRole.moderator);
 
       expect(sidebarLabels(tester), [
         'Moderation',
@@ -72,7 +71,7 @@ void main() {
     });
 
     testWidgets('support does not see metrics', (tester) async {
-      await open(tester, StaffRole.support);
+      await open(tester, AdminStaffRole.support);
 
       expect(sidebarLabels(tester), [
         'Moderation',
@@ -86,7 +85,7 @@ void main() {
     testWidgets('the home is an empty state with no template items', (
       tester,
     ) async {
-      await open(tester, StaffRole.admin);
+      await open(tester, AdminStaffRole.admin);
 
       expect(find.text('Welcome to Kezin Admin'), findsOneWidget);
       expect(find.text('Dashboard'), findsNothing);
@@ -96,7 +95,7 @@ void main() {
 
   group('sections', () {
     testWidgets('every section has its own tab in the shell', (tester) async {
-      await open(tester, StaffRole.superAdmin);
+      await open(tester, AdminStaffRole.superAdmin);
       final labels = sidebarLabels(tester);
       expect(labels, hasLength(AdminSection.values.length));
 
@@ -117,7 +116,7 @@ void main() {
     testWidgets('the sidebar has no separate incidents section', (
       tester,
     ) async {
-      await open(tester, StaffRole.admin, path: '/home/incidents');
+      await open(tester, AdminStaffRole.admin, path: '/home/incidents');
 
       expect(find.text('Page not found'), findsOneWidget);
       expect(sidebarLabels(tester), isNot(contains('Incidents')));
@@ -126,7 +125,7 @@ void main() {
     testWidgets('an address that matches no section says not found', (
       tester,
     ) async {
-      await open(tester, StaffRole.admin, path: '/home/nothing-here');
+      await open(tester, AdminStaffRole.admin, path: '/home/nothing-here');
 
       expect(find.text('Page not found'), findsOneWidget);
     });
@@ -142,7 +141,7 @@ void main() {
     );
 
     testWidgets('a deep link to a hidden section shows it', (tester) async {
-      await open(tester, StaffRole.support, path: '/home/metrics');
+      await open(tester, AdminStaffRole.support, path: '/home/metrics');
 
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
       expect(find.text('Not available for your role'), findsOneWidget);
@@ -154,7 +153,7 @@ void main() {
     testWidgets('a role that may use the section gets its screen', (
       tester,
     ) async {
-      await open(tester, StaffRole.moderator, path: '/home/metrics');
+      await open(tester, AdminStaffRole.moderator, path: '/home/metrics');
 
       expect(metricsScreen, findsOneWidget);
     });
@@ -162,7 +161,7 @@ void main() {
     testWidgets('the sidebar leads away from it to an allowed section', (
       tester,
     ) async {
-      await open(tester, StaffRole.support, path: '/home/metrics');
+      await open(tester, AdminStaffRole.support, path: '/home/metrics');
 
       await tester.tap(find.text('Places'));
       await ShellHarness.settle(tester);
@@ -180,7 +179,7 @@ void main() {
 
   group('badge slot', () {
     testWidgets('shows a count only while one is provided', (tester) async {
-      await open(tester, StaffRole.moderator);
+      await open(tester, AdminStaffRole.moderator);
       // Only the moderation item has a count: the unread staff alerts
       // (Story 202.11).
       expect(find.byType(KezinBadge), findsOneWidget);
@@ -197,7 +196,7 @@ void main() {
 
   group('accessibility', () {
     testWidgets('the shell meets the WCAG 2.2 AA guidelines', (tester) async {
-      await open(tester, StaffRole.superAdmin);
+      await open(tester, AdminStaffRole.superAdmin);
 
       await expectMeetsWcagAa(tester);
     });
@@ -205,7 +204,7 @@ void main() {
     testWidgets('Tab goes skip link, navigation, then the page', (
       tester,
     ) async {
-      await open(tester, StaffRole.superAdmin);
+      await open(tester, AdminStaffRole.superAdmin);
 
       Future<void> tab() async {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -239,7 +238,7 @@ void main() {
     });
 
     testWidgets('the open account popover meets them too', (tester) async {
-      await open(tester, StaffRole.superAdmin);
+      await open(tester, AdminStaffRole.superAdmin);
       await tester.tap(find.byType(SidebarAccountMenu));
       await ShellHarness.settle(tester);
 
@@ -256,7 +255,7 @@ void main() {
     testWidgets('shows the name, e-mail and role with Sign out', (
       tester,
     ) async {
-      await open(tester, StaffRole.moderator);
+      await open(tester, AdminStaffRole.moderator);
 
       await openMenu(tester);
 
@@ -271,7 +270,7 @@ void main() {
     testWidgets('Sign out asks for confirmation and cancel keeps the session', (
       tester,
     ) async {
-      await open(tester, StaffRole.admin);
+      await open(tester, AdminStaffRole.admin);
       await openMenu(tester);
 
       await tester.tap(find.text('Sign out'));
@@ -287,7 +286,7 @@ void main() {
     });
 
     testWidgets('confirming Sign out sends the logout command', (tester) async {
-      await open(tester, StaffRole.admin);
+      await open(tester, AdminStaffRole.admin);
       await openMenu(tester);
 
       await tester.tap(find.text('Sign out'));
@@ -306,7 +305,7 @@ void main() {
       tester,
     ) async {
       final handle = tester.ensureSemantics();
-      await open(tester, StaffRole.admin);
+      await open(tester, AdminStaffRole.admin);
 
       expect(find.bySemanticsLabel('Skip to main content'), findsOneWidget);
       expect(find.bySemanticsLabel('Admin sections'), findsOneWidget);
@@ -315,7 +314,7 @@ void main() {
 
     testWidgets('every sidebar item has a label', (tester) async {
       final handle = tester.ensureSemantics();
-      await open(tester, StaffRole.support);
+      await open(tester, AdminStaffRole.support);
 
       for (final label in sidebarLabels(tester)) {
         // An item with a count adds it to its label ("Moderation, New: 2").

@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
@@ -32,7 +31,7 @@ void main() {
   Future<void> openCase(
     WidgetTester tester,
     String number,
-    StaffRole role,
+    AdminStaffRole role,
   ) async {
     await harness.pump(
       tester,
@@ -50,7 +49,7 @@ void main() {
   }
 
   testWidgets('a pilot review is approved with no rule', (tester) async {
-    await openCase(tester, '0445', StaffRole.moderator);
+    await openCase(tester, '0445', AdminStaffRole.moderator);
 
     expect(find.text('Pre-publication review'), findsOneWidget);
     expect(find.text('Pilot review of a Public Event'), findsOneWidget);
@@ -70,7 +69,7 @@ void main() {
   testWidgets('an event published meanwhile offers the post review', (
     tester,
   ) async {
-    await openCase(tester, '0449', StaffRole.admin);
+    await openCase(tester, '0449', AdminStaffRole.admin);
     expect(find.text('Pre-publication review'), findsOneWidget);
 
     await tapVisible(tester, _pageButton('Approve event'));
@@ -94,7 +93,7 @@ void main() {
   testWidgets('an always-reviewed event is marked, and Support only reads', (
     tester,
   ) async {
-    await openCase(tester, '0446', StaffRole.support);
+    await openCase(tester, '0446', AdminStaffRole.support);
 
     expect(find.text('Always reviewed'), findsOneWidget);
     expect(find.text('Two-person Public Event'), findsOneWidget);

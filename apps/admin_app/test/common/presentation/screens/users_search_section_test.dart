@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -20,7 +19,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  Future<void> openUsers(WidgetTester tester, StaffRole role) async {
+  Future<void> openUsers(WidgetTester tester, AdminStaffRole role) async {
     await harness.pump(
       tester,
       initialPath: sectionPath(AdminSection.users),
@@ -30,7 +29,7 @@ void main() {
     await _wait(tester);
   }
 
-  for (final role in StaffRole.values) {
+  for (final role in AdminStaffRole.values) {
     testWidgets('$role finds the users with masked phones', (tester) async {
       await openUsers(tester, role);
 
@@ -41,7 +40,7 @@ void main() {
   }
 
   testWidgets('a search by phone lists one account', (tester) async {
-    await openUsers(tester, StaffRole.support);
+    await openUsers(tester, AdminStaffRole.support);
 
     await tester.tap(find.text('Phone').first);
     await ShellHarness.settle(tester);
@@ -58,7 +57,7 @@ void main() {
   testWidgets('an event ID lists the Organizer and the participants', (
     tester,
   ) async {
-    await openUsers(tester, StaffRole.moderator);
+    await openUsers(tester, AdminStaffRole.moderator);
 
     await tester.enterText(
       find.byType(EditableText),
@@ -77,7 +76,7 @@ void main() {
   testWidgets('a section switch returns to the list as it was left', (
     tester,
   ) async {
-    await openUsers(tester, StaffRole.superAdmin);
+    await openUsers(tester, AdminStaffRole.superAdmin);
     await tester.tap(find.text('Phone').first);
     await ShellHarness.settle(tester);
     await tester.enterText(find.byType(EditableText), '+77010000002');

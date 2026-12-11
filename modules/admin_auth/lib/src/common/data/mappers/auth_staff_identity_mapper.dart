@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart' as api;
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
-import 'package:admin_auth/src/common/domain/entities/staff_role.dart';
+import 'package:shared/admin_navigation.dart';
 
 extension AuthStaffIdentityMapper on api.AuthStaffIdentity {
   StaffMember toEntity() => StaffMember(
@@ -8,10 +8,10 @@ extension AuthStaffIdentityMapper on api.AuthStaffIdentity {
     email: email,
     displayName: displayName,
     role: switch (role) {
-      api.StaffRole.superAdmin => StaffRole.superAdmin,
-      api.StaffRole.admin => StaffRole.admin,
-      api.StaffRole.moderator => StaffRole.moderator,
-      api.StaffRole.support => StaffRole.support,
+      api.StaffRole.superAdmin => AdminStaffRole.superAdmin,
+      api.StaffRole.admin => AdminStaffRole.admin,
+      api.StaffRole.moderator => AdminStaffRole.moderator,
+      api.StaffRole.support => AdminStaffRole.support,
     },
     isEmergency: isEmergency,
   );

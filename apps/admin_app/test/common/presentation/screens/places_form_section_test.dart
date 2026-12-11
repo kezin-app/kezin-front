@@ -30,7 +30,7 @@ void main() {
       tester,
       initialPath: sectionPath(AdminSection.places),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
@@ -50,7 +50,7 @@ void main() {
     tester,
   ) async {
     await harness.pump(tester, initialPath: '/home/places/place-4');
-    await harness.signIn(tester, StaffRole.support);
+    await harness.signIn(tester, AdminStaffRole.support);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
@@ -64,7 +64,7 @@ void main() {
     tester,
   ) async {
     await harness.pump(tester, initialPath: '/home/places/new');
-    await harness.signIn(tester, StaffRole.admin);
+    await harness.signIn(tester, AdminStaffRole.admin);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
@@ -83,7 +83,7 @@ void main() {
     await harness.emit(
       tester,
       StaffSessionState(
-        staff: staffOf(StaffRole.admin),
+        staff: staffOf(AdminStaffRole.admin),
         status: const StateStatus.success(),
       ),
     );

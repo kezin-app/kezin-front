@@ -1,4 +1,3 @@
-import 'package:admin_auth/admin_auth.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,7 +18,7 @@ void main() {
 
   Future<void> open(
     WidgetTester tester,
-    StaffRole role, {
+    AdminStaffRole role, {
     String path = '/home/compliance/legal-documents',
   }) async {
     await harness.pump(tester, initialPath: path);
@@ -31,7 +30,7 @@ void main() {
   testWidgets('the section start links to the legal documents', (tester) async {
     await open(
       tester,
-      StaffRole.support,
+      AdminStaffRole.support,
       path: sectionPath(AdminSection.compliance),
     );
     await tester.tap(find.text('Legal documents'));
@@ -43,12 +42,12 @@ void main() {
   testWidgets('an admin lists the versions and may create a draft', (
     tester,
   ) async {
-    await open(tester, StaffRole.admin);
+    await open(tester, AdminStaffRole.admin);
     expect(find.text('Privacy policy'), findsWidgets);
     expect(find.widgetWithText(KezinButton, 'New version'), findsOneWidget);
   });
 
-  for (final role in [StaffRole.moderator, StaffRole.support]) {
+  for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
     testWidgets('${role.name} reads the versions and cannot create one', (
       tester,
     ) async {
@@ -63,7 +62,7 @@ void main() {
   ) async {
     await open(
       tester,
-      StaffRole.admin,
+      AdminStaffRole.admin,
       path:
           '/home/compliance/legal-documents/'
           '70000000-0000-4000-8000-000000000003',
@@ -92,7 +91,7 @@ void main() {
   testWidgets('a draft with no text cannot be announced', (tester) async {
     await open(
       tester,
-      StaffRole.admin,
+      AdminStaffRole.admin,
       path:
           '/home/compliance/legal-documents/'
           '70000000-0000-4000-8000-000000000006',
@@ -122,7 +121,7 @@ void main() {
   ) async {
     await open(
       tester,
-      StaffRole.superAdmin,
+      AdminStaffRole.superAdmin,
       path:
           '/home/compliance/legal-documents/'
           '70000000-0000-4000-8000-000000000005',

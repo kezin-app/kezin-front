@@ -1,6 +1,4 @@
 import 'package:admin_auth/src/common/data/stores/staff_session_store.dart';
-import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
-import 'package:admin_auth/src/common/domain/entities/staff_role.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -12,23 +10,9 @@ class AdminStaffSessionReader implements AdminStaffSessionContract {
   final StaffSessionStore _sessionStore;
 
   @override
-  AdminCurrentStaff? get currentStaff => _sessionStore.staff?.toContract();
+  AdminCurrentStaff? get currentStaff => _sessionStore.staff?.toCurrentStaff();
 
   @override
   Stream<AdminCurrentStaff?> get currentStaffChanges =>
-      _sessionStore.changes.map((staff) => staff?.toContract());
-}
-
-extension on StaffMember {
-  AdminCurrentStaff toContract() => AdminCurrentStaff(
-    userId: userId,
-    email: email,
-    displayName: displayName,
-    role: switch (role) {
-      StaffRole.superAdmin => AdminStaffRole.superAdmin,
-      StaffRole.admin => AdminStaffRole.admin,
-      StaffRole.moderator => AdminStaffRole.moderator,
-      StaffRole.support => AdminStaffRole.support,
-    },
-  );
+      _sessionStore.changes.map((staff) => staff?.toCurrentStaff());
 }

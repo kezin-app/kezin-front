@@ -1,6 +1,5 @@
 import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
-import 'package:admin_auth/admin_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -23,7 +22,7 @@ void main() {
   setUp(() async => harness = await ShellHarness.create());
   tearDown(() => harness.dispose());
 
-  Future<void> openQueue(WidgetTester tester, StaffRole role) async {
+  Future<void> openQueue(WidgetTester tester, AdminStaffRole role) async {
     await harness.pump(
       tester,
       initialPath: sectionPath(AdminSection.moderation),
@@ -36,7 +35,7 @@ void main() {
   testWidgets('a queue row opens its case and Back returns to the queue', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.moderator);
+    await openQueue(tester, AdminStaffRole.moderator);
 
     await tester.tap(find.text('C-2026-0412'));
     await _wait(tester);
@@ -56,7 +55,7 @@ void main() {
   testWidgets('opening a case keeps the one shell and its sidebar', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.moderator);
+    await openQueue(tester, AdminStaffRole.moderator);
     expect(
       find.byType(MainNavigationScreen, skipOffstage: false),
       findsOneWidget,
@@ -77,7 +76,7 @@ void main() {
   testWidgets('a case stays open while another section is shown', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.admin);
+    await openQueue(tester, AdminStaffRole.admin);
     await tester.tap(find.text('C-2026-0412'));
     await _wait(tester);
     expect(find.text('Case C-2026-0412'), findsOneWidget);
@@ -114,7 +113,7 @@ void main() {
       tester,
       initialPath: AdminModerationPaths.caseOf('case-C-2026-0412'),
     );
-    await harness.signIn(tester, StaffRole.admin);
+    await harness.signIn(tester, AdminStaffRole.admin);
     await _wait(tester);
 
     expect(find.text('Case C-2026-0412'), findsOneWidget);
@@ -125,7 +124,7 @@ void main() {
   testWidgets('a case group row opens the list of its member cases', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.moderator);
+    await openQueue(tester, AdminStaffRole.moderator);
 
     await tester.tap(find.text('Rooftop picnic'));
     await _wait(tester);
@@ -148,7 +147,7 @@ void main() {
   testWidgets('an invitation file row opens the file with its reports', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.admin);
+    await openQueue(tester, AdminStaffRole.admin);
 
     // The file is due later than the event reviews of the seed, so it is
     // on the second page.
@@ -173,7 +172,7 @@ void main() {
       initialPath: AdminModerationPaths.caseOf('case-C-2026-0431'),
       size: const Size(1280, 3200),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await _wait(tester);
     expect(find.text('Case C-2026-0431'), findsOneWidget);
     expect(find.text('Earlier cases of the reporter'), findsOneWidget);
@@ -199,7 +198,7 @@ void main() {
       tester,
       initialPath: AdminModerationPaths.caseOf('case-C-2026-0412'),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await _wait(tester);
     expect(find.text('Unassigned'), findsOneWidget);
 
@@ -212,7 +211,7 @@ void main() {
     expect(find.text('Unassign'), findsOneWidget);
   });
 
-  for (final role in [StaffRole.moderator, StaffRole.admin]) {
+  for (final role in [AdminStaffRole.moderator, AdminStaffRole.admin]) {
     testWidgets('${role.name} sees the assignment controls', (tester) async {
       await harness.pump(
         tester,
@@ -233,7 +232,7 @@ void main() {
       tester,
       initialPath: AdminModerationPaths.caseOf('case-C-2026-0431'),
     );
-    await harness.signIn(tester, StaffRole.support);
+    await harness.signIn(tester, AdminStaffRole.support);
     await _wait(tester);
 
     expect(find.text('Case C-2026-0431'), findsOneWidget);
@@ -246,7 +245,7 @@ void main() {
       tester,
       initialPath: AdminModerationPaths.caseOf('nope'),
     );
-    await harness.signIn(tester, StaffRole.moderator);
+    await harness.signIn(tester, AdminStaffRole.moderator);
     await _wait(tester);
 
     expect(find.text('Case not found'), findsOneWidget);
