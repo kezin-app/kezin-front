@@ -1393,6 +1393,30 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Your requests are visible only to you after you sign in. Registration takes a couple of minutes.'**
   String get requestWallDescription;
+
+  /// Button of a ready data export in My requests (BRQ-02 S8 step 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get requestActionDownload;
+
+  /// Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get requestActionCancelRequest;
+
+  /// Button of an answered report in My requests: opens the reasoned reply (BRQ-11).
+  ///
+  /// In en, this message translates to:
+  /// **'Open reply'**
+  String get requestActionOpenReply;
+
+  /// Button of a report reply or a moderation decision in My requests: opens the appeal form (BRQ-11).
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get requestActionAppeal;
 }
 
 class _ClientProfileLocalizationsDelegate

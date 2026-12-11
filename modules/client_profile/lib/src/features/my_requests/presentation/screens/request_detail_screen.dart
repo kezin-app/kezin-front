@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_kind.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/failures/request_not_found_failure.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/request_action/request_action_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/request_detail/request_detail_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/helpers/request_labels.dart';
 import 'package:core/core.dart';
@@ -16,10 +19,10 @@ import 'package:shared/shared.dart';
 
 /// One request (BRQ-02 S8 step 4, A18, R13): a status timeline with dates,
 /// the reply or reason, and the actions its state allows. The actions come
-/// from the server; each runs the handler its module registered in the
-/// [RequestActionRegistry] (this story ships "Download" for a ready export),
-/// and an action without a handler is not shown. A request that no longer
-/// exists opens the list.
+/// from the server and the buttons are the ones this client knows: Cancel
+/// request and Download send something ([RequestActionBloc]); Open reply and
+/// Appeal open a page. An action kind the client does not know is not shown.
+/// A request that no longer exists opens the list.
 @RoutePage()
 class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
   const RequestDetailScreen({@PathParam() required this.requestId, super.key});
@@ -27,51 +30,73 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
   final String requestId;
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        context.di<RequestDetailBloc>(param1: requestId)
-          ..add(const RequestDetailEvent.started()),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            context.di<RequestDetailBloc>(param1: requestId)
+              ..add(const RequestDetailEvent.started()),
+      ),
+      BlocProvider(create: (context) => context.di<RequestActionBloc>()),
+    ],
     child: this,
   );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return BlocConsumer<RequestDetailBloc, RequestDetailState>(
+    return BlocListener<RequestActionBloc, RequestActionState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         final status = state.status;
-        if (status is ErrorStateStatus &&
-            status.failure is RequestNotFoundFailure) {
+        if (status is ErrorStateStatus) {
           KezinSnackbar.show(
             context,
-            message: l10n.requestDetailNotFound,
+            message: l10n.requestDetailActionFailed,
             tone: KezinSnackbarTone.error,
           );
-          // The request is gone: the list opens in its place.
-          final router = context.router;
-          unawaited(router.maybePop());
-          unawaited(router.pushPath(ClientProfilePaths.myRequests));
+        } else if (status is SuccessStateStatus && state.requestChanged) {
+          context.read<RequestDetailBloc>().add(
+            const RequestDetailEvent.started(),
+          );
         }
       },
-      builder: (context, state) {
-        final detail = state.detail;
-        return Scaffold(
-          appBar: KezinAppBar(title: l10n.requestDetailTitle),
-          body: SafeArea(
-            child: detail == null
-                ? _LoadState(
-                    failure: switch (state.status) {
-                      ErrorStateStatus(:final failure) => failure,
-                      LoadingStateStatus() => state.failure,
-                      _ => null,
-                    },
-                    retrying: state.status.isLoading,
-                  )
-                : _Detail(detail: detail),
-          ),
-        );
-      },
+      child: BlocConsumer<RequestDetailBloc, RequestDetailState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final status = state.status;
+          if (status is ErrorStateStatus &&
+              status.failure is RequestNotFoundFailure) {
+            KezinSnackbar.show(
+              context,
+              message: l10n.requestDetailNotFound,
+              tone: KezinSnackbarTone.error,
+            );
+            // The request is gone: the list opens in its place.
+            final router = context.router;
+            unawaited(router.maybePop());
+            unawaited(router.pushPath(ClientProfilePaths.myRequests));
+          }
+        },
+        builder: (context, state) {
+          final detail = state.detail;
+          return Scaffold(
+            appBar: KezinAppBar(title: l10n.requestDetailTitle),
+            body: SafeArea(
+              child: detail == null
+                  ? _LoadState(
+                      failure: switch (state.status) {
+                        ErrorStateStatus(:final failure) => failure,
+                        LoadingStateStatus() => state.failure,
+                        _ => null,
+                      },
+                      retrying: state.status.isLoading,
+                    )
+                  : _Detail(detail: detail),
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -130,7 +155,6 @@ class _Detail extends StatelessWidget {
       'no_violation_found' => l10n.requestDetailReplyNoViolation,
       _ => null,
     };
-    final registry = RepositoryProvider.of<RequestActionRegistry>(context);
     final deadline = detail.deadlineAt;
     return ListView(
       padding: const EdgeInsets.all(KezinSpacing.spacing16),
@@ -209,12 +233,11 @@ class _Detail extends StatelessWidget {
         ],
         for (final action in detail.actions)
           if (action.known case final kind?)
-            if (registry.handlerFor(kind) case final handler?)
-              _ActionButton(
-                handler: handler,
-                refs: detail.refs,
-                availableUntil: action.availableUntil,
-              ),
+            _ActionButton(
+              kind: kind,
+              refs: detail.refs,
+              availableUntil: action.availableUntil,
+            ),
       ],
     );
   }
@@ -222,12 +245,12 @@ class _Detail extends StatelessWidget {
 
 class _ActionButton extends StatefulWidget {
   const _ActionButton({
-    required this.handler,
+    required this.kind,
     required this.refs,
     this.availableUntil,
   });
 
-  final RequestActionHandler handler;
+  final RequestActionKind kind;
   final RequestActionRefs refs;
   final DateTime? availableUntil;
 
@@ -236,28 +259,57 @@ class _ActionButton extends StatefulWidget {
 }
 
 class _ActionButtonState extends State<_ActionButton> {
-  /// The handler runs: its button shows the loading state and a second tap
-  /// is ignored.
-  bool _running = false;
+  /// The appeal page is open: a second tap on Appeal is ignored.
+  bool _appealOpen = false;
 
-  Future<void> _run(BuildContext context) async {
-    final bloc = context.read<RequestDetailBloc>();
-    setState(() => _running = true);
-    var changed = false;
-    try {
-      changed = await widget.handler.run(context, widget.refs);
-    } on Object {
-      if (context.mounted) {
-        KezinSnackbar.show(
-          context,
-          message: context.l10n.requestDetailActionFailed,
-          tone: KezinSnackbarTone.error,
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _running = false);
+  /// Cancel request and Download go to the bloc; Open reply and Appeal open a
+  /// page. An action whose id the request does not hold does nothing.
+  void _onPressed(BuildContext context) {
+    final refs = widget.refs;
+    final actions = context.read<RequestActionBloc>();
+    switch (widget.kind) {
+      case RequestActionKind.cancelJoinRequest:
+        if (refs.eventId case final eventId?) {
+          actions.add(RequestActionEvent.cancelRequested(eventId));
+        }
+      case RequestActionKind.downloadExport:
+        if (refs.exportId case final exportId?) {
+          actions.add(RequestActionEvent.downloadRequested(exportId));
+        }
+      case RequestActionKind.openReply:
+        if (refs.caseId case final caseId?) {
+          unawaited(
+            context.router.pushPath(ClientSafetyPaths.reportCaseOf(caseId)),
+          );
+        }
+      case RequestActionKind.appeal:
+        unawaited(_appeal(context));
     }
-    if (changed) bloc.add(const RequestDetailEvent.started());
+  }
+
+  /// A report row appeals the reply of its case, a decision row (no case id)
+  /// appeals the decision. The request reloads when the page returns true.
+  Future<void> _appeal(BuildContext context) async {
+    final refs = widget.refs;
+    final caseId = refs.caseId;
+    final decisionId = refs.decisionId;
+    final path = caseId != null
+        ? ClientSafetyPaths.appealOf(
+            caseId,
+            subject: AppealSubject.caseReply.name,
+          )
+        : decisionId != null
+        ? ClientSafetyPaths.appealOf(decisionId)
+        : null;
+    if (path == null || _appealOpen) return;
+    final detail = context.read<RequestDetailBloc>();
+    final router = context.router;
+    _appealOpen = true;
+    final filed = await router.pushPath<bool>(path);
+    _appealOpen = false;
+    if ((filed ?? false) && !detail.isClosed) {
+      detail.add(const RequestDetailEvent.started());
+    }
   }
 
   @override
@@ -265,6 +317,9 @@ class _ActionButtonState extends State<_ActionButton> {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final until = widget.availableUntil;
+    final running = context.select(
+      (RequestActionBloc bloc) => bloc.state.running == widget.kind,
+    );
     return Padding(
       padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
       child: Column(
@@ -272,9 +327,9 @@ class _ActionButtonState extends State<_ActionButton> {
         spacing: KezinSpacing.spacing8,
         children: [
           KezinButton(
-            label: widget.handler.label(context),
-            loading: _running,
-            onPressed: _running ? null : () => unawaited(_run(context)),
+            label: l10n.requestActionLabel(widget.kind),
+            loading: running,
+            onPressed: running ? null : () => _onPressed(context),
           ),
           if (until != null)
             Text(

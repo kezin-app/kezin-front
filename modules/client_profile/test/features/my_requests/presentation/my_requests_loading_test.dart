@@ -13,13 +13,13 @@ import 'package:shared/shared.dart';
 
 const _fail = (statusCode: 500, errorCode: 'INTERNAL_ERROR');
 
-/// What the handler of a request action waits for (the module that owns the
-/// action calls its own service there).
-const _actionOp = 'request_action.run';
+/// What Cancel request waits for: the join request of the events module.
+const _actionOp = FakeParticipationRemoteDataSource.cancelJoinRequestOp;
 
 FakeRequest _request({
   List<({String kind, DateTime? availableUntil})> actions = const [],
 }) => FakeRequest(
+  eventId: 'e-1',
   id: 'r-1',
   type: 'join_request',
   status: 'under_review',
@@ -88,26 +88,21 @@ void main() {
           actions: [(kind: 'cancel_join_request', availableUntil: null)],
         ),
       ]);
+      sl<FakeEventWorld>().seedEvent(relation: FakeEventRelation.pending);
       final shell = await pumpClientRoutes(
         tester,
         routes: clientProfilePublicRoutes,
         path: ClientProfilePaths.myRequests,
       );
-      shell.requestActions.register(
-        RequestActionKind.cancelJoinRequest,
-        RequestActionHandler(
-          label: (_) => 'cancel it',
-          run: (context, refs) async {
-            await FakeCallControl.instance.enter(_actionOp);
-            return false;
-          },
-        ),
-      );
       unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf('r-1')));
       await settleClient(tester);
+      final l10n = await loadProfileL10n(const Locale('en'));
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, 'cancel it'),
+        button: find.widgetWithText(
+          KezinButton,
+          l10n.requestActionCancelRequest,
+        ),
         operation: _actionOp,
         failWith: failWith,
       );

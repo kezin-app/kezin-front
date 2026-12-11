@@ -62,8 +62,8 @@ const List<LocalizationsDelegate<Object?>> clientTestLocalizationsDelegates = [
 /// - the real `UserBloc` (loaded: the viewer of the `ClientFakeEnvironment`
 ///   as the app sees it), `LocaleBloc`, `ThemeBloc` and `CoreNavigationBloc`;
 /// - `CurrentUserReader`, `PendingIntentWriter` (recording),
-///   `AccountDeletionHandler` (recording), `PendingActionRegistry` and
-///   `RequestActionRegistry` (empty), `MainTabReselection`;
+///   `AccountDeletionHandler` (recording), `PendingActionRegistry` (empty) and
+///   `MainTabReselection`;
 /// - the real `PhoneVerificationGate` and `BeforeFirstJoinGate` over the
 ///   fakes: they read the viewer's phone and risk acknowledgment, and ask
 ///   the shell (recorded) when a prompt is due; the answers are set on the
@@ -127,7 +127,6 @@ Future<ClientTestRouter> pumpClientRoutes(
         value: shell.accountDeletion,
       ),
       RepositoryProvider.value(value: shell.pendingActions),
-      RepositoryProvider.value(value: shell.requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: shell.phoneVerificationGate,
       ),

@@ -1,6 +1,7 @@
 import 'package:client_profile/src/features/my_requests/data/api/kezin_requests_api.dart'
     as api;
 import 'package:client_profile/src/features/my_requests/data/datasources/requests_remote_data_source.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_item.dart';
@@ -9,7 +10,6 @@ import 'package:client_profile/src/features/my_requests/domain/repositories/requ
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 
 @Singleton(as: RequestsRepository)
 class RequestsRepositoryImpl implements RequestsRepository {

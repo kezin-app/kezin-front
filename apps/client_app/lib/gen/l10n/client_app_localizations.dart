@@ -247,18 +247,6 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get sessionRevokedOk;
-
-  /// Button of a ready data export in My requests (BRQ-02 S8 step 4).
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get requestActionDownload;
-
-  /// Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15).
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel request'**
-  String get requestActionCancelRequest;
 }
 
 class _ClientAppLocalizationsDelegate

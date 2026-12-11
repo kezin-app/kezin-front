@@ -149,11 +149,6 @@ class ClientTestRouter {
   /// in `registerPendingActions`). Register one to test a resume.
   final PendingActionRegistry pendingActions = PendingActionRegistry();
 
-  /// The handlers of the actions a request offers; empty (the real app
-  /// registers them in `buildRequestActionRegistry`). Register one to test a
-  /// request screen's action.
-  final RequestActionRegistry requestActions = RequestActionRegistry();
-
   /// Scroll-to-top signal of the main tabs; `reselect()` simulates a tap on
   /// the active tab.
   final MainTabReselection tabReselection = MainTabReselection();

@@ -778,4 +778,16 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   @override
   String get requestWallDescription =>
       'Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады.';
+
+  @override
+  String get requestActionDownload => 'Жүктеу';
+
+  @override
+  String get requestActionCancelRequest => 'Сұранысты болдырмау';
+
+  @override
+  String get requestActionOpenReply => 'Жауапты ашу';
+
+  @override
+  String get requestActionAppeal => 'Шағымдану';
 }

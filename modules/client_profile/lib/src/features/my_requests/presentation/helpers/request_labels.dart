@@ -1,4 +1,5 @@
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_kind.dart';
 
 /// The localized names of request types and statuses (BRQ-02 S8). A key the
 /// client does not know reads generically, so new types and states reach the
@@ -34,5 +35,13 @@ extension RequestLabels on ClientProfileLocalizations {
     'appealed' => requestStatusAppealed,
     'lifted' => requestStatusLifted,
     _ => requestStatusOther,
+  };
+
+  /// The button text of an action a request offers.
+  String requestActionLabel(RequestActionKind kind) => switch (kind) {
+    RequestActionKind.cancelJoinRequest => requestActionCancelRequest,
+    RequestActionKind.downloadExport => requestActionDownload,
+    RequestActionKind.openReply => requestActionOpenReply,
+    RequestActionKind.appeal => requestActionAppeal,
   };
 }

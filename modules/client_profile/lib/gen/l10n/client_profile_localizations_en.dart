@@ -779,4 +779,16 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   @override
   String get requestWallDescription =>
       'Your requests are visible only to you after you sign in. Registration takes a couple of minutes.';
+
+  @override
+  String get requestActionDownload => 'Download';
+
+  @override
+  String get requestActionCancelRequest => 'Cancel request';
+
+  @override
+  String get requestActionOpenReply => 'Open reply';
+
+  @override
+  String get requestActionAppeal => 'Appeal';
 }

@@ -305,5 +305,9 @@
   "otherProfileWallBenefitJoin": "Кездесулерге жазылу және күту тізімі",
   "otherProfileWallBenefitChats": "Кездесу чаттары мен еске салулар",
   "requestWallTitle": "Сұранысты ашу үшін тіркеліңіз",
-  "requestWallDescription": "Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады."
+  "requestWallDescription": "Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады.",
+  "requestActionDownload": "Жүктеу",
+  "requestActionCancelRequest": "Сұранысты болдырмау",
+  "requestActionOpenReply": "Жауапты ашу",
+  "requestActionAppeal": "Шағымдану"
 }

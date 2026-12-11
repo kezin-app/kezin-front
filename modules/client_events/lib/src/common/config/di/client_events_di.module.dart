@@ -214,6 +214,8 @@ import 'package:client_events/src/features/event_page/domain/services/use_case_a
     as _i92;
 import 'package:client_events/src/features/event_page/domain/services/use_case_event_saver.dart'
     as _i693;
+import 'package:client_events/src/features/event_page/domain/services/use_case_join_request_canceller.dart'
+    as _i985;
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_use_case.dart'
     as _i232;
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart'
@@ -514,6 +516,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
           gh<_i683.InvitationRepository>(),
           gh<_i221.SystemShare>(),
         ));
+    gh.lazySingleton<_i811.JoinRequestCanceller>(() =>
+        _i985.UseCaseJoinRequestCanceller(
+            gh<_i653.CancelJoinRequestUseCase>()));
     gh.lazySingleton<_i434.DeclineInvitationUseCase>(
         () => _i434.DeclineInvitationUseCase(gh<_i683.InvitationRepository>()));
     gh.lazySingleton<_i347.GetReceivedInvitationUseCase>(() =>
