@@ -1,13 +1,13 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
+import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_page.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_query.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_status_filter.dart';
-import 'package:admin_users/src/features/user_search/domain/usecases/get_users_section_access_use_case.dart';
 import 'package:admin_users/src/features/user_search/domain/usecases/search_users_use_case.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
-import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:core/core.dart';

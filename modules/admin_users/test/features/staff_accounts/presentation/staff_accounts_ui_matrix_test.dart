@@ -86,11 +86,25 @@ Future<AdminTestRouter> _open(
   return router;
 }
 
-Finder _rowButton(
+Finder _rowAction(
   AdminUsersLocalizations l10n,
   String action,
   String name,
-) => buttonNamed(l10n.staffActionSemantics(action, name));
+) => rowMenuWith(
+  l10n.staffActionSemantics(l10n.staffColumnActions, name),
+  action,
+);
+
+/// Opens the menu of the row [name] and chooses [action].
+Future<void> _choose(
+  WidgetTester tester,
+  AdminUsersLocalizations l10n,
+  String action,
+  String name,
+) async {
+  await tapAndSettle(tester, _rowAction(l10n, action, name));
+  await tapAndSettle(tester, find.text(action).last);
+}
 
 void main() {
   group('role matrix (BRQ-13 4.2, R11, A17, Q-ADMIN-USERS-4)', () {
@@ -127,10 +141,10 @@ void main() {
                 finder: () => find.byType(AdminNotAvailableState),
               ),
               ShownWhen<AdminStaffRole>(
-                'a role-change button',
+                'the row actions',
                 brq: 'BRQ-13 4.3, A17',
                 when: {AdminStaffRole.superAdmin},
-                finder: () => buttonLabelled(l10n.staffRoleChangeAction),
+                finder: () => find.byType(KezinTableRowMenu),
               ),
             ];
             expectShownWhen(rules, role);
@@ -165,7 +179,7 @@ void main() {
                 for (final r in _rows)
                   if (!r.own) r,
               },
-              finder: () => _rowButton(
+              finder: () => _rowAction(
                 l10n,
                 l10n.staffRoleChangeTitle,
                 row.name,
@@ -178,7 +192,7 @@ void main() {
                 for (final r in _rows)
                   if (!r.own && r.state != StaffAccountState.disabled) r,
               },
-              finder: () => _rowButton(l10n, l10n.staffDisableAction, row.name),
+              finder: () => _rowAction(l10n, l10n.staffDisableAction, row.name),
             ),
             ShownWhen<_Row>(
               'enable of ${row.name}',
@@ -187,19 +201,19 @@ void main() {
                 for (final r in _rows)
                   if (r.state == StaffAccountState.disabled) r,
               },
-              finder: () => _rowButton(l10n, l10n.staffEnableAction, row.name),
+              finder: () => _rowAction(l10n, l10n.staffEnableAction, row.name),
             ),
             ShownWhen<_Row>(
               'sign out of ${row.name}',
               brq: 'BRQ-13 R11',
               when: {..._rows},
-              finder: () => _rowButton(l10n, l10n.staffRevokeTitle, row.name),
+              finder: () => _rowAction(l10n, l10n.staffRevokeTitle, row.name),
             ),
             ShownWhen<_Row>(
               'new link of ${row.name}',
               brq: 'D-33',
               when: {..._rows},
-              finder: () => _rowButton(l10n, l10n.staffReissueTitle, row.name),
+              finder: () => _rowAction(l10n, l10n.staffReissueTitle, row.name),
             ),
           ];
           expectShownWhen(shown, row);
@@ -334,10 +348,7 @@ void main() {
     testWidgets('cancel changes nothing and sends nothing', (tester) async {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester);
-      await tapAndSettle(
-        tester,
-        _rowButton(l10n, l10n.staffDisableAction, 'Admin A.'),
-      );
+      await _choose(tester, l10n, l10n.staffDisableAction, 'Admin A.');
       await enterReason(tester);
       await tapAndSettle(tester, dialogButton(l10n.dialogCancel));
       expect(openDialog, findsNothing);
@@ -348,7 +359,7 @@ void main() {
         0,
       );
       expect(
-        _rowButton(l10n, l10n.staffDisableAction, 'Admin A.'),
+        _rowAction(l10n, l10n.staffDisableAction, 'Admin A.'),
         findsOneWidget,
         reason: 'the account is still active',
       );
@@ -359,10 +370,7 @@ void main() {
     ) async {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester);
-      await tapAndSettle(
-        tester,
-        _rowButton(l10n, l10n.staffRevokeTitle, 'Admin A.'),
-      );
+      await _choose(tester, l10n, l10n.staffRevokeTitle, 'Admin A.');
       await enterReason(tester, 'no');
       await tapAndSettle(tester, dialogButton(l10n.staffRevokeSubmit));
       expect(
@@ -381,19 +389,16 @@ void main() {
     ) async {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester);
-      await tapAndSettle(
-        tester,
-        _rowButton(l10n, l10n.staffDisableAction, 'Admin A.'),
-      );
+      await _choose(tester, l10n, l10n.staffDisableAction, 'Admin A.');
       await enterReason(tester);
       await tapAndSettle(tester, dialogButton(l10n.staffDisableSubmit));
       expect(find.text(l10n.staffDisabled), findsOneWidget);
       expect(
-        _rowButton(l10n, l10n.staffEnableAction, 'Admin A.'),
+        _rowAction(l10n, l10n.staffEnableAction, 'Admin A.'),
         findsOneWidget,
       );
       expect(
-        _rowButton(l10n, l10n.staffDisableAction, 'Admin A.'),
+        _rowAction(l10n, l10n.staffDisableAction, 'Admin A.'),
         findsNothing,
       );
     });
@@ -401,10 +406,7 @@ void main() {
     testWidgets('a new link opens the one-time link dialog', (tester) async {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester);
-      await tapAndSettle(
-        tester,
-        _rowButton(l10n, l10n.staffReissueTitle, 'Moderator M.'),
-      );
+      await _choose(tester, l10n, l10n.staffReissueTitle, 'Moderator M.');
       await enterReason(tester);
       await tapAndSettle(tester, dialogButton(l10n.staffReissueSubmit));
       expect(dialogButton(l10n.staffLinkCopy), findsOneWidget);
@@ -467,12 +469,8 @@ void main() {
           (tester) async {
             final l10n = usersL10n(const Locale('en'));
             await _open(tester);
-            // The row's own button label for the dialog's title.
             final openLabel = action.open(l10n);
-            final opener = action.name == 'enable'
-                ? _rowButton(l10n, l10n.staffEnableAction, action.row)
-                : _rowButton(l10n, openLabel, action.row);
-            await tapAndSettle(tester, opener);
+            await _choose(tester, l10n, openLabel, action.row);
             await enterReason(tester);
             await expectActionLoadsOnItsButton(
               tester,

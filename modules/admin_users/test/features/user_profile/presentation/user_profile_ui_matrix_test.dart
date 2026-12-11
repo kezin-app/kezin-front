@@ -568,6 +568,19 @@ void main() {
       expect(find.text(l10n.profileSectionHolds), findsOneWidget);
     });
 
+    testWidgets('the reason step has a way back and reads no profile', (
+      tester,
+    ) async {
+      final l10n = usersL10n(const Locale('en'));
+      await startUsersEnvironment(AdminStaffRole.admin);
+      await pumpUsersRoutes(tester, path: _pathOf(1));
+      await settleAdmin(tester);
+      expect(find.text(l10n.profileReasonTitle), findsOneWidget);
+      await tapAndSettle(tester, find.text(l10n.profileBack));
+      expect(find.text(l10n.profileReasonTitle), findsNothing);
+      expect(FakeCallControl.instance.calls(_Get.getOp), 0);
+    });
+
     testWidgets('an unknown user is the not-found state with Back', (
       tester,
     ) async {

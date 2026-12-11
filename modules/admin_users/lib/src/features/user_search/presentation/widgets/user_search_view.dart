@@ -1,4 +1,5 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/widgets/users_section_header.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/admin_user_summary.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_status_filter.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
@@ -7,7 +8,6 @@ import 'package:admin_users/src/features/user_search/presentation/widgets/user_s
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_filter_panel.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_search_bar.dart';
-import 'package:admin_users/src/features/user_search/presentation/widgets/users_section_links.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -54,29 +54,39 @@ class _UserSearchViewState extends State<UserSearchView> {
             if (failure != null && failure.isForbidden) {
               return const Center(child: AdminNotAvailableState());
             }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: KezinSpacing.spacing24,
               children: [
+                _UsersHeader(state: state),
                 Expanded(
-                  child: _UsersTable(
-                    state: state,
-                    onOpen: _open,
-                    onToggleFilters: () =>
-                        setState(() => _filtersOpen = !_filtersOpen),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: KezinSpacing.spacing24,
+                    children: [
+                      Expanded(
+                        child: _UsersTable(
+                          state: state,
+                          onOpen: _open,
+                          onToggleFilters: () =>
+                              setState(() => _filtersOpen = !_filtersOpen),
+                        ),
+                      ),
+                      if (_filtersOpen)
+                        SizedBox(
+                          width: _panelWidth,
+                          child: UserSearchFilterPanel(
+                            status: state.query.status,
+                            onClose: () => setState(() => _filtersOpen = false),
+                            onApply: (status) =>
+                                context.read<UserSearchBloc>().add(
+                                  UserSearchStatusChangedEvent(status),
+                                ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                if (_filtersOpen)
-                  SizedBox(
-                    width: _panelWidth,
-                    child: UserSearchFilterPanel(
-                      status: state.query.status,
-                      onClose: () => setState(() => _filtersOpen = false),
-                      onApply: (status) => context.read<UserSearchBloc>().add(
-                        UserSearchStatusChangedEvent(status),
-                      ),
-                    ),
-                  ),
               ],
             );
           },
@@ -118,36 +128,18 @@ class _UsersTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          UsersSectionLinks(
-            builder: (context, links) => KezinTableHeader(
-              title: l10n.usersTitle,
-              description: l10n.usersSearchHelp,
-              recordCount: failure == null ? state.totalItems : null,
-              actions: [
-                KezinButton(
-                  label: l10n.usersRefresh,
-                  type: KezinButtonType.text,
-                  loading: loading && state.refreshing,
-                  onPressed: loading && !state.refreshing
-                      ? null
-                      : () => bloc.add(
-                          const UserSearchRefreshedEvent(fromButton: true),
-                        ),
-                ),
-                ...links,
-              ],
-              search: UsersSearchBar(
-                initialValue: query.text,
-                activeSearch: query.text,
-                onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
-              ),
-              filtersAction: KezinButton(
-                label: filtered
-                    ? l10n.usersFiltersWithCount(1)
-                    : l10n.usersFilters,
-                type: KezinButtonType.outlined,
-                onPressed: onToggleFilters,
-              ),
+          KezinFilterRow(
+            search: UsersSearchBar(
+              initialValue: query.text,
+              activeSearch: query.text,
+              onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
+            ),
+            action: KezinButton(
+              label: filtered
+                  ? l10n.usersFiltersWithCount(1)
+                  : l10n.usersFilters,
+              type: KezinButtonType.outlined,
+              onPressed: onToggleFilters,
             ),
           ),
           UserSearchByChips(
@@ -165,6 +157,37 @@ class _UsersTable extends StatelessWidget {
               onChanged: (index) =>
                   bloc.add(UserSearchPageChangedEvent(index + 1)),
             ),
+    );
+  }
+}
+
+class _UsersHeader extends StatelessWidget {
+  const _UsersHeader({required this.state});
+
+  final UserSearchState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final loading = state.status.isLoading;
+    final failed = state.users.isEmpty && state.failure != null;
+    return UsersSectionHeader(
+      screen: UsersSectionScreen.users,
+      title: l10n.usersTitle,
+      description: l10n.usersSearchHelp,
+      recordCount: failed ? null : state.totalItems,
+      actions: [
+        KezinButton(
+          label: l10n.usersRefresh,
+          type: KezinButtonType.text,
+          loading: loading && state.refreshing,
+          onPressed: loading && !state.refreshing
+              ? null
+              : () => context.read<UserSearchBloc>().add(
+                  const UserSearchRefreshedEvent(fromButton: true),
+                ),
+        ),
+      ],
     );
   }
 }

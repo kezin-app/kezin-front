@@ -81,8 +81,32 @@ class DataRequestsView extends StatelessWidget {
         final format = AdminUsersFormatter(l10n);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: KezinSpacing.spacing24,
           children: [
+            KezinAdminPageHeader(
+              title: l10n.dsrTitle,
+              description: l10n.dsrSubtitle,
+              recordCount: page?.totalItems,
+              onBack: onBack,
+              actions: [
+                KezinButton(
+                  label: l10n.usersRefresh,
+                  type: KezinButtonType.text,
+                  loading: loading && state.refreshing,
+                  onPressed: loading && !state.refreshing
+                      ? null
+                      : () => bloc.add(
+                          const UserListRefreshedEvent(fromButton: true),
+                        ),
+                ),
+                if (canManage)
+                  KezinButton(
+                    label: l10n.dsrCreate,
+                    semanticLabel: l10n.dsrCreateSemantics,
+                    onPressed: () => _create(context),
+                  ),
+              ],
+            ),
             Flexible(
               child: KezinTable<DataRequest>(
                 rows: page?.requests ?? const [],
@@ -102,34 +126,6 @@ class DataRequestsView extends StatelessWidget {
                         onAction: () =>
                             bloc.add(const UserListRefreshedEvent()),
                       ),
-                header: KezinTableHeader(
-                  title: l10n.dsrTitle,
-                  description: l10n.dsrSubtitle,
-                  recordCount: page?.totalItems,
-                  actions: [
-                    KezinButton(
-                      label: l10n.usersRefresh,
-                      type: KezinButtonType.text,
-                      loading: loading && state.refreshing,
-                      onPressed: loading && !state.refreshing
-                          ? null
-                          : () => bloc.add(
-                              const UserListRefreshedEvent(fromButton: true),
-                            ),
-                    ),
-                    KezinButton(
-                      label: l10n.profileBack,
-                      type: KezinButtonType.outlined,
-                      onPressed: onBack,
-                    ),
-                    if (canManage)
-                      KezinButton(
-                        label: l10n.dsrCreate,
-                        semanticLabel: l10n.dsrCreateSemantics,
-                        onPressed: () => _create(context),
-                      ),
-                  ],
-                ),
                 columns: [
                   KezinTableColumn(
                     label: l10n.dsrColumnType,

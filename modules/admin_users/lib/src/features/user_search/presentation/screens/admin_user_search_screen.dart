@@ -1,5 +1,5 @@
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
-import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_view.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';

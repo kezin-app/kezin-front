@@ -1,4 +1,4 @@
-import 'package:admin_users/src/features/user_search/domain/entities/users_section_access.dart';
+import 'package:admin_users/src/common/domain/entities/users_section_access.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';

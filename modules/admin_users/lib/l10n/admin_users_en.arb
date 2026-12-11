@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "usersTitle": "Users",
+  "usersScreensLabel": "Users section screens",
   "usersRefresh": "Refresh",
   "usersSearchHint": "Phone, display name, user ID or event ID",
   "usersSearch": "Search",
@@ -441,11 +442,8 @@
       }
     }
   },
-  "staffRoleChangeAction": "Role",
   "staffDisableAction": "Disable",
   "staffEnableAction": "Enable",
-  "staffRevokeAction": "Sign out",
-  "staffReissueAction": "New link",
   "staffCreateTitle": "Create a staff account",
   "staffCreateDescription": "The new member gets a one-time link to set a password. It is shown once, after you create the account.",
   "staffCreateSubmit": "Create account",

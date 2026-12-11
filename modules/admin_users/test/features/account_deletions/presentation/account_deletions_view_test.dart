@@ -12,6 +12,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/pump_users.dart';
+import '../../../helpers/section_access.dart';
 import '../../../helpers/user_fixtures.dart';
 
 class _MockList extends Mock implements ListAccountDeletionsUseCase {}
@@ -46,7 +47,7 @@ void main() {
       tester,
       BlocProvider.value(
         value: bloc,
-        child: AccountDeletionsView(onBack: () {}),
+        child: const SectionAccessScope(child: AccountDeletionsView()),
       ),
     );
   }

@@ -10,6 +10,7 @@ abstract final class AdminUsersNavigationPaths {
   static const String dataRequestsSegment = 'profile/:userId/data-requests';
 
   /// The absolute paths below `/home`.
+  static const String search = '/home/users';
   static const String staff = '/home/users/$staffSegment';
   static const String deletions = '/home/users/$deletionsSegment';
   static const String dataRequestsPage = '/home/users/$dataRequestsSegment';

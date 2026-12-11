@@ -1,6 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_user_status_labels_x.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
+import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +26,7 @@ class UserProfileDetailsSection extends StatelessWidget {
     final due = profile.deletionDueOn;
     return KezinCaseSection(
       title: l10n.profileSectionDetails,
+      trailing: UserStatusChip(status: profile.status),
       child: KezinCaseFacts(
         facts: [
           KezinCaseFact(

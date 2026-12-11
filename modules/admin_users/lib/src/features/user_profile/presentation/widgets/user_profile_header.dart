@@ -1,12 +1,14 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
-import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
+import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
-/// The head of a profile: the name, the status, and the Refresh, Back and
-/// "Apply action" buttons. [onApplyAction] is null when the role has no
-/// action or the profile is opened from a case.
+/// The head of a profile: the way back, the name, what the role sees of it,
+/// and the Refresh, "Data requests" and "Apply action" buttons.
+/// [onApplyAction] is null when the role has no action or the profile is
+/// opened from a case.
 class UserProfileHeader extends StatelessWidget {
   const UserProfileHeader({
     required this.profile,
@@ -33,47 +35,26 @@ class UserProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Wrap(
-      spacing: KezinSpacing.spacing12,
-      runSpacing: KezinSpacing.spacing12,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            profile.displayName ?? l10n.usersErasedName,
-            style: context.kezinTextEmphasized.headlineMedium,
-          ),
-        ),
-        UserStatusChip(status: profile.status),
+    return KezinAdminPageHeader(
+      title: profile.displayName ?? l10n.usersErasedName,
+      description: profile.level.label(l10n),
+      onBack: onBack,
+      actions: [
         KezinButton(
           label: l10n.profileRefresh,
           type: KezinButtonType.text,
-          size: KezinButtonSize.small,
-          expand: false,
           loading: loading && refreshing,
           onPressed: loading && !refreshing ? null : onRefresh,
-        ),
-        KezinButton(
-          label: l10n.profileBack,
-          type: KezinButtonType.outlined,
-          size: KezinButtonSize.small,
-          expand: false,
-          onPressed: onBack,
         ),
         if (onOpenDataRequests != null)
           KezinButton(
             label: l10n.profileDataRequests,
             type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
-            expand: false,
             onPressed: onOpenDataRequests,
           ),
         if (onApplyAction != null)
           KezinButton(
             label: l10n.profileApplyAction,
-            size: KezinButtonSize.small,
-            expand: false,
             semanticLabel: l10n.profileApplyActionSemantics,
             onPressed: onApplyAction,
           ),

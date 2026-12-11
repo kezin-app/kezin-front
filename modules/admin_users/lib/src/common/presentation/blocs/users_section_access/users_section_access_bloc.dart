@@ -1,5 +1,5 @@
-import 'package:admin_users/src/features/user_search/domain/entities/users_section_access.dart';
-import 'package:admin_users/src/features/user_search/domain/usecases/get_users_section_access_use_case.dart';
+import 'package:admin_users/src/common/domain/entities/users_section_access.dart';
+import 'package:admin_users/src/common/domain/usecases/get_users_section_access_use_case.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';

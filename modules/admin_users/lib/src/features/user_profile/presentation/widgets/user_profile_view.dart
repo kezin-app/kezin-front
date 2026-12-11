@@ -47,6 +47,7 @@ class UserProfileView extends StatelessWidget {
           final opened = state.opened;
           if (state.needsReason) {
             return UserAccessReasonStep(
+              onBack: onBack,
               onChosen: (reason) =>
                   bloc.add(UserProfileReasonChosenEvent(reason)),
             );
@@ -78,6 +79,7 @@ class UserProfileView extends StatelessWidget {
           final offline = failure is NoConnectionFailure;
           return Center(
             child: KezinStateView(
+              expandAction: false,
               type: missing || linkInvalid
                   ? KezinStateViewType.empty
                   : offline
@@ -251,12 +253,6 @@ class _Profile extends StatelessWidget {
                     AdminModerationPaths.userActionOf(profile.userId),
                   )
                 : null,
-          ),
-          Text(
-            profile.level.label(l10n),
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
-            ),
           ),
           UserProfileDetailsSection(profile: profile),
           if (profile.level.showsConsents)

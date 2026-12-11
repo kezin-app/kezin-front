@@ -3,15 +3,23 @@ import 'package:admin_users/src/features/user_profile/domain/entities/user_acces
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The step before a profile is read when it is not opened from a case:
 /// staff choose why they open it, and only then is the profile requested
 /// with that `access_reason` (BRQ-13 R7). "Open profile" stays off until a
 /// reason is chosen.
 class UserAccessReasonStep extends StatefulWidget {
-  const UserAccessReasonStep({required this.onChosen, super.key});
+  const UserAccessReasonStep({
+    required this.onChosen,
+    required this.onBack,
+    super.key,
+  });
 
   final ValueChanged<UserAccessReason> onChosen;
+
+  /// Leaves the step without opening the profile.
+  final VoidCallback onBack;
 
   @override
   State<UserAccessReasonStep> createState() => _UserAccessReasonStepState();
@@ -24,51 +32,38 @@ class _UserAccessReasonStepState extends State<UserAccessReasonStep> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final reason = _reason;
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 640),
-        child: Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing24),
-          child: Semantics(
-            container: true,
-            label: l10n.profileReasonTitle,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: l10n.profileReasonTitle,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            KezinAdminPageHeader(
+              title: l10n.profileReasonTitle,
+              description: l10n.profileReasonDescription,
+              onBack: widget.onBack,
+            ),
+            Wrap(
+              spacing: KezinSpacing.spacing8,
+              runSpacing: KezinSpacing.spacing8,
               children: [
-                Text(
-                  l10n.profileReasonTitle,
-                  style: context.kezinTextEmphasized.headlineSmall,
-                ),
-                Text(
-                  l10n.profileReasonDescription,
-                  style: context.kezinText.bodyMedium?.copyWith(
-                    color: context.kezinColors.onSurfaceVariant,
+                for (final reason in UserAccessReason.values)
+                  KezinChoiceChip(
+                    label: reason.label(l10n),
+                    selected: reason == _reason,
+                    onSelected: () => setState(() => _reason = reason),
                   ),
-                ),
-                Wrap(
-                  spacing: KezinSpacing.spacing8,
-                  runSpacing: KezinSpacing.spacing8,
-                  children: [
-                    for (final reason in UserAccessReason.values)
-                      KezinChoiceChip(
-                        label: reason.label(l10n),
-                        selected: reason == _reason,
-                        onSelected: () => setState(() => _reason = reason),
-                      ),
-                  ],
-                ),
-                KezinButton(
-                  label: l10n.profileReasonOpen,
-                  expand: false,
-                  onPressed: reason == null
-                      ? null
-                      : () => widget.onChosen(reason),
-                ),
               ],
             ),
-          ),
+            KezinButton(
+              label: l10n.profileReasonOpen,
+              expand: false,
+              onPressed: reason == null ? null : () => widget.onChosen(reason),
+            ),
+          ],
         ),
       ),
     );

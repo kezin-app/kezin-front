@@ -110,6 +110,12 @@ abstract class AdminUsersLocalizations {
   /// **'Users'**
   String get usersTitle;
 
+  /// No description provided for @usersScreensLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Users section screens'**
+  String get usersScreensLabel;
+
   /// No description provided for @usersRefresh.
   ///
   /// In en, this message translates to:
@@ -1970,12 +1976,6 @@ abstract class AdminUsersLocalizations {
   /// **'{action}: {name}'**
   String staffActionSemantics(String action, String name);
 
-  /// No description provided for @staffRoleChangeAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Role'**
-  String get staffRoleChangeAction;
-
   /// No description provided for @staffDisableAction.
   ///
   /// In en, this message translates to:
@@ -1987,18 +1987,6 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Enable'**
   String get staffEnableAction;
-
-  /// No description provided for @staffRevokeAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out'**
-  String get staffRevokeAction;
-
-  /// No description provided for @staffReissueAction.
-  ///
-  /// In en, this message translates to:
-  /// **'New link'**
-  String get staffReissueAction;
 
   /// No description provided for @staffCreateTitle.
   ///

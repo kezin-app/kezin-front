@@ -1,4 +1,5 @@
 import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
+import 'package:admin_users/src/common/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/blocs/account_deletions_bloc.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/widgets/account_deletions_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -13,13 +14,21 @@ class AdminAccountDeletionsScreen extends StatelessWidget
   const AdminAccountDeletionsScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        sl<AccountDeletionsBloc>()..add(const UserListStartedEvent()),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            sl<AccountDeletionsBloc>()..add(const UserListStartedEvent()),
+      ),
+      BlocProvider(
+        create: (context) =>
+            sl<UsersSectionAccessBloc>()
+              ..add(const UsersSectionAccessStarted()),
+      ),
+    ],
     child: this,
   );
 
   @override
-  Widget build(BuildContext context) =>
-      AccountDeletionsView(onBack: () => context.router.maybePop());
+  Widget build(BuildContext context) => const AccountDeletionsView();
 }

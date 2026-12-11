@@ -1,10 +1,12 @@
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The localizations of the module for [locale], as the screen resolves them.
 AdminUsersLocalizations usersL10n(Locale locale) =>
@@ -32,6 +34,23 @@ Finder buttonNamed(String semanticLabel) => find.byWidgetPredicate(
   (widget) => widget is KezinButton && widget.semanticLabel == semanticLabel,
   description: 'KezinButton named "$semanticLabel"',
 );
+
+/// A link of the section navigation by its label.
+Finder sectionLink(String label) => find.descendant(
+  of: find.byType(KezinSectionNavigation),
+  matching: find.text(label),
+);
+
+/// The row menu named [semanticLabel] while it offers [action]: the items
+/// are read from the widget, so the menu need not be open.
+Finder rowMenuWith(String semanticLabel, String action) =>
+    find.byWidgetPredicate(
+      (widget) =>
+          widget is KezinTableRowMenu &&
+          widget.semanticLabel == semanticLabel &&
+          widget.items.any((item) => item.label == action),
+      description: 'KezinTableRowMenu "$semanticLabel" with "$action"',
+    );
 
 /// The dialog that is open, whatever its result type.
 Finder get openDialog => find.byWidgetPredicate(
