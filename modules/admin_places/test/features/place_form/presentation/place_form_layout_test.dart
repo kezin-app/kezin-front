@@ -91,11 +91,18 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(choice, findsWidgets, reason: 'the picker opened');
-      expect(
-        find.descendant(of: scroll, matching: choice),
-        findsNothing,
-        reason: 'the choices are drawn in an overlay, not in the form',
-      );
+      final form = tester.renderObject(scroll);
+      for (final element in choice.evaluate()) {
+        var parent = element.renderObject?.parent;
+        while (parent != null) {
+          expect(
+            parent,
+            isNot(same(form)),
+            reason: 'the choices are drawn in an overlay, not in the form',
+          );
+          parent = parent.parent;
+        }
+      }
       expect(tester.getTopLeft(anchor), before, reason: 'content stays put');
       expect(tester.getSize(scroll), heightBefore);
     }

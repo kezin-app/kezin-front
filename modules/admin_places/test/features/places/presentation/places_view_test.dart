@@ -38,6 +38,12 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
   details: FailureDetails(statusCode: status),
 );
 
+/// A cell that shows a short text and is read as one starting with [text].
+Finder _readAs(String text) => find.byWidgetPredicate(
+  (widget) =>
+      widget is Text && (widget.semanticsLabel?.startsWith(text) ?? false),
+);
+
 void main() {
   late _MockList list;
   late _MockChange change;
@@ -155,8 +161,8 @@ void main() {
     expect(find.text('Places'), findsWidgets);
     expect(find.text('Big Almaty Lake'), findsOneWidget);
     // Two places were confirmed on the same day.
-    expect(find.text('Info confirmed on Nov 20, 2026'), findsNWidgets(2));
-    expect(find.text('Info confirmed on Jul 1, 2026'), findsOneWidget);
+    expect(_readAs('Info confirmed on Nov 20, 2026'), findsNWidgets(2));
+    expect(_readAs('Info confirmed on Jul 1, 2026'), findsOneWidget);
     expect(find.text('Info never confirmed'), findsOneWidget);
     // Three places are flagged by the server, one is not.
     expect(find.text('Not confirmed for 90 days'), findsNWidgets(3));
@@ -176,7 +182,7 @@ void main() {
   ) async {
     await pump(tester, locale: const Locale('ru'));
 
-    expect(find.textContaining('Данные подтверждены'), findsNWidgets(3));
+    expect(_readAs('Данные подтверждены '), findsNWidgets(3));
     expect(find.text('Данные ещё не подтверждались'), findsOneWidget);
     expect(find.text('Не подтверждались 90 дней'), findsNWidgets(3));
   });
@@ -193,13 +199,13 @@ void main() {
   ) async {
     await pump(tester);
 
-    await tester.tap(find.text('Information'));
+    await tester.tap(find.text('Info confirmed'));
     await _settle(tester);
     var last = queries().last;
     expect(last.sortKey, PlaceSortKey.checkedAt);
     expect(last.ascending, isTrue);
 
-    await tester.tap(find.text('Information'));
+    await tester.tap(find.text('Info confirmed'));
     await _settle(tester);
     last = queries().last;
     expect(last.sortKey, PlaceSortKey.checkedAt);

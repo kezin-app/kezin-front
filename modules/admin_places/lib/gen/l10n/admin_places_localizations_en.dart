@@ -50,16 +50,10 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placesColumnKind => 'Kind';
 
   @override
-  String get placesColumnSubtype => 'Subtype';
-
-  @override
-  String get placesColumnDistrict => 'District';
-
-  @override
   String get placesColumnState => 'State';
 
   @override
-  String get placesColumnConfirmed => 'Information';
+  String get placesColumnConfirmed => 'Info confirmed';
 
   @override
   String get placesColumnUpdated => 'Last change';
@@ -284,9 +278,6 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placeFormSectionAccess => 'Access rules';
 
   @override
-  String get placeFormSectionCategories => 'Event categories';
-
-  @override
   String get placeFormSubtype => 'Subtype';
 
   @override
@@ -374,6 +365,9 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placeFormPickerConfirm => 'Done';
 
   @override
+  String get placeFormPickerEmptyValue => 'Choose';
+
+  @override
   String get placeFormHoursTitle => 'Weekly hours';
 
   @override
@@ -392,14 +386,10 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   }
 
   @override
-  String placeFormOpens(String day) {
-    return 'Opens, $day';
-  }
+  String get placeFormOpens => 'Opens';
 
   @override
-  String placeFormCloses(String day) {
-    return 'Closes, $day';
-  }
+  String get placeFormCloses => 'Closes';
 
   @override
   String placeFormRemoveInterval(String day) {
@@ -450,9 +440,6 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placeFormRemoveException => 'Remove the exception';
 
   @override
-  String get placeFormAccessTitle => 'Access';
-
-  @override
   String get placeFormSeasonText => 'Season';
 
   @override
@@ -493,7 +480,7 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
 
   @override
   String get placeFormIssuesSummary =>
-      'Some fields need your attention. They are marked below.';
+      'Some fields need your attention. They are marked in the form.';
 
   @override
   String get placeFormIssueRequired => 'This field is required.';

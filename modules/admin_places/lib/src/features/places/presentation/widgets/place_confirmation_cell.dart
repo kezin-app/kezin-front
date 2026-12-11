@@ -15,26 +15,25 @@ class PlaceConfirmationCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final format = PlaceFormatter(l10n);
     final text = context.kezinText;
     final scheme = context.kezinColors;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: KezinSpacing.spacing8),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing4,
-        children: [
-          Text(
-            PlaceFormatter(l10n).confirmation(place),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurface),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: KezinSpacing.spacing4,
+      children: [
+        Text(
+          format.confirmationShort(place),
+          semanticsLabel: format.confirmation(place),
+          style: text.bodyMedium?.copyWith(color: scheme.onSurface),
+        ),
+        if (place.notChecked90Days)
+          KezinStatusLabel(
+            label: l10n.placeNotConfirmed90Days,
+            tone: KezinStatusTone.warning,
           ),
-          if (place.notChecked90Days)
-            KezinStatusLabel(
-              label: l10n.placeNotConfirmed90Days,
-              tone: KezinStatusTone.warning,
-            ),
-        ],
-      ),
+      ],
     );
   }
 }

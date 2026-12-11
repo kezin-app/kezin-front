@@ -12,10 +12,8 @@
   "placesFilterNotConfirmed": "Not confirmed for 90 days only",
   "placesColumnName": "Name",
   "placesColumnKind": "Kind",
-  "placesColumnSubtype": "Subtype",
-  "placesColumnDistrict": "District",
   "placesColumnState": "State",
-  "placesColumnConfirmed": "Information",
+  "placesColumnConfirmed": "Info confirmed",
   "placesColumnUpdated": "Last change",
   "placesColumnActions": "Actions",
   "placeKindNature": "Nature",
@@ -128,7 +126,6 @@
   "placeFormSectionLocation": "Address and map point",
   "placeFormSectionHours": "Opening hours",
   "placeFormSectionAccess": "Access rules",
-  "placeFormSectionCategories": "Event categories",
   "placeFormSubtype": "Subtype",
   "placeFormCity": "City",
   "placeFormDistrict": "District",
@@ -176,6 +173,7 @@
   "placeFormPickerErrorTitle": "The search failed",
   "placeFormPickerErrorMessage": "Try again in a moment.",
   "placeFormPickerConfirm": "Done",
+  "placeFormPickerEmptyValue": "Choose",
   "placeFormHoursTitle": "Weekly hours",
   "placeFormHoursHelper": "Add the intervals a day is open. A day with no interval is closed. A closing time before the opening time means after midnight.",
   "placeFormDayClosed": "Closed",
@@ -188,22 +186,8 @@
       }
     }
   },
-  "placeFormOpens": "Opens, {day}",
-  "@placeFormOpens": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "placeFormCloses": "Closes, {day}",
-  "@placeFormCloses": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
+  "placeFormOpens": "Opens",
+  "placeFormCloses": "Closes",
   "placeFormRemoveInterval": "Remove the interval on {day}",
   "@placeFormRemoveInterval": {
     "placeholders": {
@@ -226,7 +210,6 @@
   "placeFormExceptionClosed": "Closed that day",
   "placeFormExceptionNote": "Note",
   "placeFormRemoveException": "Remove the exception",
-  "placeFormAccessTitle": "Access",
   "placeFormSeasonText": "Season",
   "placeFormSeasonStart": "Season starts",
   "placeFormSeasonEnd": "Season ends",
@@ -240,7 +223,7 @@
   "placeFormConfirmed": "The confirmation date is now today",
   "placeFormSaveErrorTitle": "The place was not saved",
   "placeFormConfirmErrorTitle": "The date was not confirmed",
-  "placeFormIssuesSummary": "Some fields need your attention. They are marked below.",
+  "placeFormIssuesSummary": "Some fields need your attention. They are marked in the form.",
   "placeFormIssueRequired": "This field is required.",
   "placeFormIssueTooLong": "The text is too long.",
   "placeFormIssueRussianMissing": "Write the Russian text first.",

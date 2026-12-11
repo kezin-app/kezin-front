@@ -7,10 +7,21 @@ import 'package:material_ui/material_ui.dart';
 /// The title of the place form and, for a place that exists, the date its
 /// information was last confirmed with the 90-day flag (BRQ-13 S6 step 2).
 class PlaceFormHeader extends StatelessWidget {
-  const PlaceFormHeader({required this.onBack, super.key, this.place});
+  const PlaceFormHeader({
+    required this.onBack,
+    super.key,
+    this.place,
+    this.onConfirm,
+    this.confirming = false,
+  });
 
   final PlaceDetails? place;
   final VoidCallback onBack;
+
+  /// Sets the confirmation date to today without another change; null hides
+  /// the action (a new, archived or read-only place).
+  final VoidCallback? onConfirm;
+  final bool confirming;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +64,15 @@ class PlaceFormHeader extends StatelessWidget {
                 KezinStatusLabel(
                   label: l10n.placeNotConfirmed90Days,
                   tone: KezinStatusTone.warning,
+                ),
+              if (onConfirm != null)
+                KezinButton(
+                  label: l10n.placeFormConfirm,
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  expand: false,
+                  loading: confirming,
+                  onPressed: onConfirm,
                 ),
             ],
           ),

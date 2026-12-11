@@ -201,8 +201,8 @@ void main() {
     await pump(tester);
 
     expect(find.text('Add a place'), findsOneWidget);
-    expect(find.text('Name'), findsOneWidget);
-    expect(find.text('Short description'), findsOneWidget);
+    expect(find.text('Name · RU'), findsOneWidget);
+    expect(find.text('Short description · RU'), findsOneWidget);
     expect(find.text('Access rules'), findsOneWidget);
     expect(find.text('Opening hours'), findsNothing);
     expect(find.text('Save'), findsOneWidget);
@@ -232,7 +232,9 @@ void main() {
 
     verifyNever(() => repository.create(any()));
     expect(
-      find.text('Some fields need your attention. They are marked below.'),
+      find.text(
+        'Some fields need your attention. They are marked in the form.',
+      ),
       findsOneWidget,
     );
     expect(find.text('This field is required.'), findsWidgets);

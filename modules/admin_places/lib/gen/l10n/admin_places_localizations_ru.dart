@@ -50,16 +50,10 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placesColumnKind => 'Вид';
 
   @override
-  String get placesColumnSubtype => 'Подтип';
-
-  @override
-  String get placesColumnDistrict => 'Район';
-
-  @override
   String get placesColumnState => 'Состояние';
 
   @override
-  String get placesColumnConfirmed => 'Данные';
+  String get placesColumnConfirmed => 'Данные подтверждены';
 
   @override
   String get placesColumnUpdated => 'Последнее изменение';
@@ -284,9 +278,6 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placeFormSectionAccess => 'Правила доступа';
 
   @override
-  String get placeFormSectionCategories => 'Категории встреч';
-
-  @override
   String get placeFormSubtype => 'Подтип';
 
   @override
@@ -374,6 +365,9 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placeFormPickerConfirm => 'Готово';
 
   @override
+  String get placeFormPickerEmptyValue => 'Выбрать';
+
+  @override
   String get placeFormHoursTitle => 'Часы по дням недели';
 
   @override
@@ -392,14 +386,10 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   }
 
   @override
-  String placeFormOpens(String day) {
-    return 'Открывается, $day';
-  }
+  String get placeFormOpens => 'Открывается';
 
   @override
-  String placeFormCloses(String day) {
-    return 'Закрывается, $day';
-  }
+  String get placeFormCloses => 'Закрывается';
 
   @override
   String placeFormRemoveInterval(String day) {
@@ -450,9 +440,6 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placeFormRemoveException => 'Удалить исключение';
 
   @override
-  String get placeFormAccessTitle => 'Доступ';
-
-  @override
   String get placeFormSeasonText => 'Сезон';
 
   @override
@@ -493,7 +480,7 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
 
   @override
   String get placeFormIssuesSummary =>
-      'В некоторых полях нужны исправления. Они отмечены ниже.';
+      'В некоторых полях нужны исправления. Они отмечены в форме.';
 
   @override
   String get placeFormIssueRequired => 'Это поле обязательно.';
