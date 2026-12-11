@@ -9,7 +9,6 @@ import 'package:client_app/src/common/presentation/navigation/app_account_deleti
 import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';

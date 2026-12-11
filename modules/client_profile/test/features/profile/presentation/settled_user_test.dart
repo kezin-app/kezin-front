@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';

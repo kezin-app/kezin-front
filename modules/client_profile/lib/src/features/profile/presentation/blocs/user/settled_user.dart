@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:client_profile/client_profile.dart';
+import 'package:client_profile/src/features/profile/presentation/blocs/user/user_bloc.dart';
 import 'package:core/core.dart';
 import 'package:shared/shared.dart';
 
