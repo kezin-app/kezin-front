@@ -262,6 +262,8 @@ class _DateUseCase extends StatelessWidget {
     final validation = InputKnobs.validation(context);
     // Widgetbook knob name. hardcoded-ui-text: allow
     final withYear = !InputKnobs.flag(context, 'Without year');
+    // Widgetbook knob name. hardcoded-ui-text: allow
+    final opensLater = InputKnobs.flag(context, 'Empty opens on March 2027');
     return SelectionValueHost<DateTime?>(
       initialValue: filled ? SelectionFieldUseCases.day : null,
       builder: (context, value, onChanged) => KezinDateField(
@@ -284,6 +286,7 @@ class _DateUseCase extends StatelessWidget {
               ),
         firstDate: SelectionFieldUseCases.first,
         lastDate: SelectionFieldUseCases.last,
+        pickerInitialDisplayDate: opensLater ? DateTime(2027, 3) : null,
         confirmLabel: SelectionFieldUseCases.done,
         helperText: SelectionFieldUseCases.helper(context),
         errorText: InputKnobs.errorOf(validation),
