@@ -4,6 +4,7 @@ import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/app/localization/app_localization_config.dart';
 import 'package:admin_app/src/desktop_gate/admin_desktop_gate.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
+import 'package:admin_app/src/session/session_ended_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
@@ -69,7 +70,12 @@ class _AppState extends State<App> {
           bannerColor: context.kezinColors.primary,
           talkerEnabled: Env.logging.enabled,
           inspectorEnabled: false,
-          child: AdminDesktopGate(child: child ?? const SizedBox.shrink()),
+          child: AdminDesktopGate(
+            child: SessionEndedGate(
+              navigatorKey: _appRouter.navigatorKey,
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
         ),
         debugShowCheckedModeBanner: false,
         onGenerateTitle: (context) => context.l10n.adminAppTitle,
