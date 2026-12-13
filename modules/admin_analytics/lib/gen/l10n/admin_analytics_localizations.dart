@@ -749,7 +749,7 @@ abstract class AdminAnalyticsLocalizations {
   /// No description provided for @userCountsAverageMonthly.
   ///
   /// In en, this message translates to:
-  /// **'Average monthly users, last {months} months'**
+  /// **'{months, plural, =0{Average monthly users} =1{Average monthly users, last month} other{Average monthly users, last {months} months}}'**
   String userCountsAverageMonthly(int months);
 
   /// No description provided for @userCountsLatest.

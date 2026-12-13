@@ -155,7 +155,7 @@
       }
     }
   },
-  "userCountsAverageMonthly": "Average monthly users, last {months} months",
+  "userCountsAverageMonthly": "{months, plural, =0{Average monthly users} =1{Average monthly users, last month} other{Average monthly users, last {months} months}}",
   "@userCountsAverageMonthly": {
     "placeholders": {
       "months": {

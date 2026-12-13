@@ -363,7 +363,16 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String userCountsAverageMonthly(int months) {
-    return 'Среднее число пользователей в месяц, последние месяцев: $months';
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Среднее число пользователей в месяц, последние $months месяца',
+      many: 'Среднее число пользователей в месяц, последние $months месяцев',
+      few: 'Среднее число пользователей в месяц, последние $months месяца',
+      one: 'Среднее число пользователей в месяц, последний $months месяц',
+      zero: 'Среднее число пользователей в месяц',
+    );
+    return '$_temp0';
   }
 
   @override

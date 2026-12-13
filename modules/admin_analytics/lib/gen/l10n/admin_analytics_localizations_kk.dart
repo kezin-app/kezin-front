@@ -364,7 +364,13 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String userCountsAverageMonthly(int months) {
-    return 'Айына орташа пайдаланушы саны, соңғы айлар: $months';
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Айына орташа пайдаланушы саны, соңғы $months ай',
+      zero: 'Айына орташа пайдаланушы саны',
+    );
+    return '$_temp0';
   }
 
   @override
