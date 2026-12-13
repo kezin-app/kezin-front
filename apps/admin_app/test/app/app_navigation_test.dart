@@ -197,4 +197,51 @@ void main() {
     verifyNever(browser.deleteToken);
     verifyNever(() => harness.sessionBloc.add(signOut));
   });
+
+  testWidgets('browser Back and Forward move inside the mounted shell', (
+    tester,
+  ) async {
+    Future<void> wait() async {
+      await tester.pump(const Duration(seconds: 1));
+      await ShellHarness.settle(tester);
+    }
+
+    // The browser reports the address of the history entry it moved to.
+    Future<void> browserGoesTo(String address) async {
+      await tester.binding.handlePushRoute(address);
+      await wait();
+    }
+
+    await pumpApp(tester);
+    await tester.tap(find.text('Users'));
+    await wait();
+    await tester.tap(find.text('Phone').first);
+    await wait();
+    await tester.enterText(find.byType(EditableText), '+77010000002');
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await wait();
+    final list = tester.state(find.byType(EditableText));
+    await tester.tap(find.text('Daniyar K.'));
+    await wait();
+    final profile = tester
+        .widget<CoreNavigationListener>(find.byType(CoreNavigationListener))
+        .router
+        .currentUrl;
+
+    await browserGoesTo('/home/users');
+
+    // The same list, with its search, and no second session check.
+    expect(tester.state(find.byType(EditableText)), same(list));
+    expect(find.text('+77010000002'), findsOneWidget);
+    expect(find.text('Daniyar K.'), findsOneWidget);
+    verifyNever(() => harness.sessionBloc.add(check));
+
+    await browserGoesTo(profile);
+    expect(find.byType(EditableText), findsNothing);
+    await browserGoesTo('/home/moderation');
+    await browserGoesTo('/home/users');
+    expect(find.text('+77010000002'), findsOneWidget);
+    verifyNever(() => harness.sessionBloc.add(check));
+  });
 }
