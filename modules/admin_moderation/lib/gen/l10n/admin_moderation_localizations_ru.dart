@@ -2886,4 +2886,11 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String caseReplyTextNumberHelper(String placeholder) {
     return 'Вместо $placeholder каждый заявитель получит номер своего обращения.';
   }
+
+  @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Опубликована автоматически, нужен просмотр';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Совпадение со стоп-словом';
 }

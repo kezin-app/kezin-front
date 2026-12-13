@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
@@ -43,6 +44,9 @@ extension QueueItemMapper on AdminReportQueueItem {
         AdminReportTargetType.photo => ReportTargetType.photo,
       },
       categoryCode: category?.value,
+      reviewReasons: [
+        for (final reason in reviewReasons) reason._toEntity(),
+      ],
       severity: severity?.toEntity(),
       status: status.toEntity(),
       reportsCount: reportsCount,
@@ -63,6 +67,22 @@ extension QueueItemMapper on AdminReportQueueItem {
             ),
     );
   }
+}
+
+extension on AdminReportReviewReason {
+  EventReviewReason _toEntity() => switch (this) {
+    AdminReportReviewReason.pilot => EventReviewReason.pilot,
+    AdminReportReviewReason.twoPerson => EventReviewReason.twoPerson,
+    AdminReportReviewReason.genderRestricted =>
+      EventReviewReason.genderRestricted,
+    AdminReportReviewReason.stopWordAmbiguous =>
+      EventReviewReason.stopWordAmbiguous,
+    AdminReportReviewReason.stopWordAutoHidden =>
+      EventReviewReason.stopWordAutoHidden,
+    AdminReportReviewReason.postReviewFlagged =>
+      EventReviewReason.postReviewFlagged,
+    AdminReportReviewReason.stopWordMatch => EventReviewReason.stopWordMatch,
+  };
 }
 
 extension on AdminReportCaseKind {

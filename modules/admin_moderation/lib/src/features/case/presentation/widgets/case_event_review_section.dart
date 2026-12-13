@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/event_review_reason_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/event_review/event_review_bloc.dart';

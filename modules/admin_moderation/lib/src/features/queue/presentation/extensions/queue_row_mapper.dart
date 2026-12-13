@@ -1,5 +1,7 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/event_review_reason_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
@@ -33,10 +35,10 @@ class QueueRowMapper {
       caseKindLabel: item.caseKind.label(l10n),
       targetTypeLabel: item.targetType.label(l10n),
       title: item.title,
-      // An event under review carries no category: its reasons are on the
-      // case page (BRQ-13 R1).
+      // An event under review carries no category: why it is in review
+      // takes that line (BRQ-13 R1, R3).
       categoryLabel: item.caseKind == ReportCaseKind.eventReview
-          ? null
+          ? _reasonsLabel(item.reviewReasons)
           : category == null
           ? l10n.queueNoCategory
           : reportCategoryLabel(l10n, category),
@@ -58,6 +60,10 @@ class QueueRowMapper {
       targetDeadline: nearTerm == null ? null : deadline(nearTerm),
     );
   }
+
+  String? _reasonsLabel(List<EventReviewReason> reasons) => reasons.isEmpty
+      ? null
+      : reasons.map((reason) => reason.label(l10n)).join(', ');
 
   KezinQueueDeadline deadline(
     DateTime dueAt, {
