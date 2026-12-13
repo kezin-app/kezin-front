@@ -191,5 +191,13 @@
   "attendanceRemovedSnackbar": "Белгі жойылды.",
   "attendanceFromCaseTitle": "Дау өтінішінен ашылды",
   "attendanceFromCaseMessage": "Түзетулер өтінішке байланады. Шағым авторына мерзімінде жауап беру үшін оған оралыңыз.",
-  "attendanceReturnToCase": "Өтінішке оралу"
+  "attendanceReturnToCase": "Өтінішке оралу",
+  "eventCancelCodeWeatherOrForceMajeure": "Ауа райы немесе форс-мажор",
+  "eventCancelCodeNotEnoughParticipants": "Қатысушылар жеткіліксіз",
+  "eventCancelCodeOrganizerCannotAttend": "Ұйымдастырушы келе алмайды",
+  "eventCancelCodeVenueUnavailable": "Өтетін орын қолжетімсіз",
+  "eventCancelCodeOther": "Басқа",
+  "eventCancelCodeAccountDeleted": "Аккаунт жойылды",
+  "eventCancelCodeModeratorDecision": "Модератордың шешімі",
+  "eventCancelReasonText": "Бас тарту туралы түсініктеме"
 }

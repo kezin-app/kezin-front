@@ -137,3 +137,18 @@ extension EventAgeGenderRestrictionLabelX on EventAgeGenderRestriction {
     return parts.isEmpty ? l10n.eventsEmptyValue : parts.join('; ');
   }
 }
+
+/// The server's cancellation reason codes (BRQ-04); a code this app does not
+/// know yet is shown as it is.
+extension EventCancelCodeLabelX on AdminEventsLocalizations {
+  String cancelReasonName(String code) => switch (code) {
+    'weather_or_force_majeure' => eventCancelCodeWeatherOrForceMajeure,
+    'not_enough_participants' => eventCancelCodeNotEnoughParticipants,
+    'organizer_cannot_attend' => eventCancelCodeOrganizerCannotAttend,
+    'venue_unavailable' => eventCancelCodeVenueUnavailable,
+    'other' => eventCancelCodeOther,
+    'account_deleted' => eventCancelCodeAccountDeleted,
+    'moderator_decision' => eventCancelCodeModeratorDecision,
+    _ => code,
+  };
+}

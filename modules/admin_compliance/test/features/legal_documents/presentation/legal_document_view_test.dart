@@ -155,6 +155,30 @@ void main() {
     verify(() => get('version-1')).called(2);
   });
 
+  testWidgets('typed text stays with its language across the tabs', (
+    tester,
+  ) async {
+    await pump(tester);
+    final title = find.widgetWithText(KezinTextField, 'Title');
+    String typed() => tester
+        .widget<EditableText>(
+          find.descendant(of: title, matching: find.byType(EditableText)),
+        )
+        .controller
+        .text;
+    await tester.enterText(title, 'Қазақша атауы');
+    await tester.tap(find.text('English (EN)'));
+    await settle(tester);
+    await tester.enterText(title, 'English title');
+    await tester.tap(find.text('Kazakh (KK)'));
+    await settle(tester);
+    expect(typed(), 'Қазақша атауы');
+    await tester.tap(find.text('English (EN)'));
+    await settle(tester);
+    expect(typed(), 'English title');
+    verifyNever(() => save(any()));
+  });
+
   testWidgets('an empty field is marked and not sent', (tester) async {
     await pump(tester);
     await tester.tap(find.text('English (EN)'));

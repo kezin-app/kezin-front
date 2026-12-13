@@ -1,3 +1,4 @@
+import 'package:admin_compliance/src/common/presentation/extensions/log_code_labels_x.dart';
 import 'package:admin_compliance/src/features/action_log/domain/entities/action_log_entry.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_compliance/features/action_log/data/datasources/fake_action_log_remote_data_source.dart';
@@ -92,7 +93,7 @@ void main() {
         )
         .rows
         .first;
-    await tester.tap(find.text(first.action).first);
+    await tester.tap(find.text(l10n.logActionName(first.action)).first);
     await settleAdmin(tester);
 
     expect(FakeCallControl.instance.calls(_get), 1);
@@ -107,7 +108,9 @@ void main() {
             label != l10n.complianceClose &&
             label != l10n.complianceRefresh &&
             label != l10n.complianceFiltersTitle &&
-            label != l10n.actionLogOpen,
+            label != l10n.actionLogOpen &&
+            label != l10n.logOpenObject &&
+            label != l10n.logOpenCase,
       ),
       isEmpty,
       reason: 'the entry has no edit or delete action (R6, AC6)',

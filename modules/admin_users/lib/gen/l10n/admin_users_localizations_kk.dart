@@ -1036,6 +1036,13 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get staffEmailLabel => 'Эл. пошта';
 
   @override
+  String get staffEmailInvalid =>
+      'Email мекенжайын енгізіңіз, мысалы name@example.com';
+
+  @override
+  String get staffNameInvalid => '2-ден 40-қа дейін таңба енгізіңіз';
+
+  @override
   String get staffNameLabel => 'Көрсетілетін аты';
 
   @override

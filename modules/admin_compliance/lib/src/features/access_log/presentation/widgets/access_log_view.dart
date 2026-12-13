@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/log_code_labels_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/log_object_path.dart';
 import 'package:admin_compliance/src/features/access_log/domain/entities/access_log_entry.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/blocs/access_log/access_log_bloc.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/extensions/access_kind_labels_x.dart';
@@ -112,6 +114,18 @@ class _AccessLogTable extends StatelessWidget {
             child: KezinTable<AccessLogEntry>(
               rows: state.items,
               loading: loading && !state.refreshing,
+              // A row opens what was looked at, else its case, where the
+              // admin has a page for it.
+              onRowTap: (entry) {
+                final path =
+                    logObjectPath(
+                      entry.objectType,
+                      entry.objectId,
+                      caseId: entry.caseId,
+                    ) ??
+                    logCasePath(entry.objectType, entry.caseId);
+                if (path != null) context.openAdminPath(path);
+              },
               empty: KezinTableMessage(
                 title: state.filter.isActive
                     ? l10n.accessLogEmptyFilteredTitle
@@ -158,7 +172,7 @@ class _AccessLogTable extends StatelessWidget {
                   label: l10n.accessLogColumnObject,
                   width: 272,
                   cellBuilder: (context, row) => KezinTableCell.text(
-                    row.objectType,
+                    l10n.logObjectName(row.objectType),
                     secondary: row.objectId,
                   ),
                 ),

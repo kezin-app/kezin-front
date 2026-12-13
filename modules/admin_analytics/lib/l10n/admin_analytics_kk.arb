@@ -107,7 +107,7 @@
   "userCountsWarningMessage": "Күніне орташа пайдаланушы саны {threshold} мәнінен жоғары. Заңды өкіл міндетіне дайындалыңыз.",
   "userCountsSummaryTitle": "Қорытынды",
   "userCountsAverageDaily": "Күніне орташа пайдаланушы саны, {month}",
-  "userCountsAverageMonthly": "Айына орташа пайдаланушы саны, соңғы айлар: {months}",
+  "userCountsAverageMonthly": "{months, plural, =0{Айына орташа пайдаланушы саны} other{Айына орташа пайдаланушы саны, соңғы {months} ай}}",
   "userCountsLatest": "Соңғы күндік көрсеткіш, {day}",
   "userCountsLatestNone": "Соңғы күндік көрсеткіш",
   "userCountsGuests": "Өткен айдағы қонақтар, күніне (құрылғы бойынша бағалау)",

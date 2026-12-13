@@ -80,6 +80,11 @@ class DataRequestsView extends StatelessWidget {
         final canManage = opened?.canManage ?? false;
         final page = opened?.page;
         final format = AdminUsersFormatter(l10n);
+        // An unknown or malformed id in the address: repeating cannot help.
+        final missing = switch (failure?.usersErrorCode) {
+          'USER_NOT_FOUND' || 'VALIDATION_FAILED' => true,
+          _ => false,
+        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: KezinSpacing.spacing24,
@@ -118,6 +123,13 @@ class DataRequestsView extends StatelessWidget {
                 ),
                 error: failure == null || page != null
                     ? null
+                    : missing
+                    ? KezinTableMessage(
+                        title: l10n.profileNotFoundTitle,
+                        description: l10n.profileNotFoundDescription,
+                        actionLabel: l10n.profileBack,
+                        onAction: onBack,
+                      )
                     : KezinTableMessage(
                         title: failure is NoConnectionFailure
                             ? l10n.usersOfflineTitle

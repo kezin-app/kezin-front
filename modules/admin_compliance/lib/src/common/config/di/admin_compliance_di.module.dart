@@ -139,192 +139,257 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
 class AdminCompliancePackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.lazySingleton<_i786.ServerConfigRemoteDataSource>(
-        () => _i786.ServerConfigRemoteDataSourceImpl(gh<_i35.AdminApi>()));
+      () => _i786.ServerConfigRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
-        () => _i932.AccessLogRemoteDataSourceImpl(gh<_i35.AdminApi>()));
+      () => _i932.AccessLogRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i67.LegalDocumentRemoteDataSource>(
-        () => _i67.LegalDocumentRemoteDataSourceImpl(gh<_i35.AdminApi>()));
+      () => _i67.LegalDocumentRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i1023.ActionLogRemoteDataSource>(
-        () => _i1023.ActionLogRemoteDataSourceImpl(gh<_i35.AdminApi>()));
+      () => _i1023.ActionLogRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i873.IncidentRemoteDataSource>(
-        () => _i873.IncidentRemoteDataSourceImpl(gh<_i35.AdminApi>()));
+      () => _i873.IncidentRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
     gh.lazySingleton<_i938.AppConfigRemoteDataSource>(
-        () => _i938.AppConfigRemoteDataSourceImpl(gh<_i35.AdminApi>()));
-    gh.lazySingleton<_i470.IncidentRepository>(() =>
-        _i182.IncidentRepositoryImpl(gh<_i873.IncidentRemoteDataSource>()));
-    gh.lazySingleton<_i245.AppConfigRepository>(() =>
-        _i680.AppConfigRepositoryImpl(gh<_i938.AppConfigRemoteDataSource>()));
-    gh.lazySingleton<_i1042.ServerConfigRepository>(() =>
-        _i133.ServerConfigRepositoryImpl(
-            gh<_i786.ServerConfigRemoteDataSource>()));
-    gh.lazySingleton<_i451.GetComplianceEntriesUseCase>(() =>
-        _i451.GetComplianceEntriesUseCase(
-            gh<_i191.AdminStaffSessionContract>()));
-    gh.lazySingleton<_i905.AccessLogRepository>(() =>
-        _i855.AccessLogRepositoryImpl(gh<_i932.AccessLogRemoteDataSource>()));
+      () => _i938.AppConfigRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
+    gh.lazySingleton<_i470.IncidentRepository>(
+      () => _i182.IncidentRepositoryImpl(gh<_i873.IncidentRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i245.AppConfigRepository>(
+      () =>
+          _i680.AppConfigRepositoryImpl(gh<_i938.AppConfigRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i1042.ServerConfigRepository>(
+      () => _i133.ServerConfigRepositoryImpl(
+        gh<_i786.ServerConfigRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i451.GetComplianceEntriesUseCase>(
+      () => _i451.GetComplianceEntriesUseCase(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i905.AccessLogRepository>(
+      () =>
+          _i855.AccessLogRepositoryImpl(gh<_i932.AccessLogRemoteDataSource>()),
+    );
     gh.lazySingleton<_i285.ListAppVersionsUseCase>(
-        () => _i285.ListAppVersionsUseCase(
-              gh<_i245.AppConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i285.ListAppVersionsUseCase(
+        gh<_i245.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i851.UpdateAppVersionUseCase>(
-        () => _i851.UpdateAppVersionUseCase(
-              gh<_i245.AppConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
-    gh.lazySingleton<_i626.LegalDocumentRepository>(() =>
-        _i36.LegalDocumentRepositoryImpl(
-            gh<_i67.LegalDocumentRemoteDataSource>()));
+      () => _i851.UpdateAppVersionUseCase(
+        gh<_i245.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i626.LegalDocumentRepository>(
+      () => _i36.LegalDocumentRepositoryImpl(
+        gh<_i67.LegalDocumentRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i756.ListCalendarDaysUseCase>(
-        () => _i756.ListCalendarDaysUseCase(
-              gh<_i1042.ServerConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i756.ListCalendarDaysUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i276.ListParametersUseCase>(
-        () => _i276.ListParametersUseCase(
-              gh<_i1042.ServerConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i276.ListParametersUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i101.UpdateCalendarDayUseCase>(
-        () => _i101.UpdateCalendarDayUseCase(
-              gh<_i1042.ServerConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i101.UpdateCalendarDayUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i1013.UpdateParameterUseCase>(
-        () => _i1013.UpdateParameterUseCase(
-              gh<_i1042.ServerConfigRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
-    gh.factory<_i589.ComplianceHomeBloc>(() =>
-        _i589.ComplianceHomeBloc(gh<_i451.GetComplianceEntriesUseCase>()));
+      () => _i1013.UpdateParameterUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i589.ComplianceHomeBloc>(
+      () => _i589.ComplianceHomeBloc(gh<_i451.GetComplianceEntriesUseCase>()),
+    );
     gh.lazySingleton<_i132.CloseIncidentUseCase>(
-        () => _i132.CloseIncidentUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i132.CloseIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i820.GetAuthorityNoticeUseCase>(
-        () => _i820.GetAuthorityNoticeUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
-    gh.lazySingleton<_i369.GetIncidentUseCase>(() => _i369.GetIncidentUseCase(
-          gh<_i470.IncidentRepository>(),
-          gh<_i191.AdminStaffSessionContract>(),
-        ));
+      () => _i820.GetAuthorityNoticeUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i369.GetIncidentUseCase>(
+      () => _i369.GetIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i514.ListIncidentsUseCase>(
-        () => _i514.ListIncidentsUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i514.ListIncidentsUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i783.NotifyIncidentUsersUseCase>(
-        () => _i783.NotifyIncidentUsersUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i783.NotifyIncidentUsersUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i660.RecordIncidentStepUseCase>(
-        () => _i660.RecordIncidentStepUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i660.RecordIncidentStepUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i845.RegisterIncidentUseCase>(
-        () => _i845.RegisterIncidentUseCase(
-              gh<_i470.IncidentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i845.RegisterIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i868.CalendarDaySaveBloc>(
-        () => _i868.CalendarDaySaveBloc(gh<_i101.UpdateCalendarDayUseCase>()));
-    gh.lazySingleton<_i432.ActionLogRepository>(() =>
-        _i463.ActionLogRepositoryImpl(gh<_i1023.ActionLogRemoteDataSource>()));
+      () => _i868.CalendarDaySaveBloc(gh<_i101.UpdateCalendarDayUseCase>()),
+    );
+    gh.lazySingleton<_i432.ActionLogRepository>(
+      () =>
+          _i463.ActionLogRepositoryImpl(gh<_i1023.ActionLogRemoteDataSource>()),
+    );
     gh.lazySingleton<_i281.AnnounceLegalVersionUseCase>(
-        () => _i281.AnnounceLegalVersionUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i281.AnnounceLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i821.CreateLegalVersionUseCase>(
-        () => _i821.CreateLegalVersionUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i821.CreateLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i903.GetLegalVersionUseCase>(
-        () => _i903.GetLegalVersionUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i903.GetLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i246.ListLegalVersionsUseCase>(
-        () => _i246.ListLegalVersionsUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i246.ListLegalVersionsUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i306.PublishLegalVersionUseCase>(
-        () => _i306.PublishLegalVersionUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i306.PublishLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i305.UpdateLegalTextUseCase>(
-        () => _i305.UpdateLegalTextUseCase(
-              gh<_i626.LegalDocumentRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i305.UpdateLegalTextUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i1041.IncidentBloc>(
-        () => _i1041.IncidentBloc(gh<_i369.GetIncidentUseCase>()));
+      () => _i1041.IncidentBloc(gh<_i369.GetIncidentUseCase>()),
+    );
     gh.factory<_i832.CalendarBloc>(
-        () => _i832.CalendarBloc(gh<_i756.ListCalendarDaysUseCase>()));
+      () => _i832.CalendarBloc(gh<_i756.ListCalendarDaysUseCase>()),
+    );
     gh.factory<_i759.AuthorityNoticeBloc>(
-        () => _i759.AuthorityNoticeBloc(gh<_i820.GetAuthorityNoticeUseCase>()));
+      () => _i759.AuthorityNoticeBloc(gh<_i820.GetAuthorityNoticeUseCase>()),
+    );
     gh.factory<_i465.LegalVersionsBloc>(
-        () => _i465.LegalVersionsBloc(gh<_i246.ListLegalVersionsUseCase>()));
+      () => _i465.LegalVersionsBloc(gh<_i246.ListLegalVersionsUseCase>()),
+    );
     gh.factory<_i473.ParametersBloc>(
-        () => _i473.ParametersBloc(gh<_i276.ListParametersUseCase>()));
+      () => _i473.ParametersBloc(gh<_i276.ListParametersUseCase>()),
+    );
     gh.factory<_i986.RecordStepBloc>(
-        () => _i986.RecordStepBloc(gh<_i660.RecordIncidentStepUseCase>()));
+      () => _i986.RecordStepBloc(gh<_i660.RecordIncidentStepUseCase>()),
+    );
     gh.factory<_i1026.LegalTextSaveBloc>(
-        () => _i1026.LegalTextSaveBloc(gh<_i305.UpdateLegalTextUseCase>()));
+      () => _i1026.LegalTextSaveBloc(gh<_i305.UpdateLegalTextUseCase>()),
+    );
     gh.factory<_i942.AppVersionSaveBloc>(
-        () => _i942.AppVersionSaveBloc(gh<_i851.UpdateAppVersionUseCase>()));
+      () => _i942.AppVersionSaveBloc(gh<_i851.UpdateAppVersionUseCase>()),
+    );
     gh.factory<_i999.LegalAnnounceBloc>(
-        () => _i999.LegalAnnounceBloc(gh<_i281.AnnounceLegalVersionUseCase>()));
+      () => _i999.LegalAnnounceBloc(gh<_i281.AnnounceLegalVersionUseCase>()),
+    );
     gh.lazySingleton<_i343.ListAccessLogUseCase>(
-        () => _i343.ListAccessLogUseCase(
-              gh<_i905.AccessLogRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i343.ListAccessLogUseCase(
+        gh<_i905.AccessLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i165.NotifyUsersBloc>(
-        () => _i165.NotifyUsersBloc(gh<_i783.NotifyIncidentUsersUseCase>()));
+      () => _i165.NotifyUsersBloc(gh<_i783.NotifyIncidentUsersUseCase>()),
+    );
     gh.factory<_i577.AppVersionsBloc>(
-        () => _i577.AppVersionsBloc(gh<_i285.ListAppVersionsUseCase>()));
+      () => _i577.AppVersionsBloc(gh<_i285.ListAppVersionsUseCase>()),
+    );
     gh.factory<_i395.LegalVersionBloc>(
-        () => _i395.LegalVersionBloc(gh<_i903.GetLegalVersionUseCase>()));
+      () => _i395.LegalVersionBloc(gh<_i903.GetLegalVersionUseCase>()),
+    );
     gh.factory<_i1024.ParameterSaveBloc>(
-        () => _i1024.ParameterSaveBloc(gh<_i1013.UpdateParameterUseCase>()));
+      () => _i1024.ParameterSaveBloc(gh<_i1013.UpdateParameterUseCase>()),
+    );
     gh.factory<_i159.IncidentListBloc>(
-        () => _i159.IncidentListBloc(gh<_i514.ListIncidentsUseCase>()));
+      () => _i159.IncidentListBloc(gh<_i514.ListIncidentsUseCase>()),
+    );
     gh.factory<_i652.AccessLogBloc>(
-        () => _i652.AccessLogBloc(gh<_i343.ListAccessLogUseCase>()));
+      () => _i652.AccessLogBloc(gh<_i343.ListAccessLogUseCase>()),
+    );
     gh.factory<_i508.CloseIncidentBloc>(
-        () => _i508.CloseIncidentBloc(gh<_i132.CloseIncidentUseCase>()));
+      () => _i508.CloseIncidentBloc(gh<_i132.CloseIncidentUseCase>()),
+    );
     gh.factory<_i234.RegisterIncidentBloc>(
-        () => _i234.RegisterIncidentBloc(gh<_i845.RegisterIncidentUseCase>()));
+      () => _i234.RegisterIncidentBloc(gh<_i845.RegisterIncidentUseCase>()),
+    );
     gh.lazySingleton<_i109.GetActionLogEntryUseCase>(
-        () => _i109.GetActionLogEntryUseCase(
-              gh<_i432.ActionLogRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i109.GetActionLogEntryUseCase(
+        gh<_i432.ActionLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i874.ListActionLogUseCase>(
-        () => _i874.ListActionLogUseCase(
-              gh<_i432.ActionLogRepository>(),
-              gh<_i191.AdminStaffSessionContract>(),
-            ));
+      () => _i874.ListActionLogUseCase(
+        gh<_i432.ActionLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i255.LegalPublishBloc>(
-        () => _i255.LegalPublishBloc(gh<_i306.PublishLegalVersionUseCase>()));
+      () => _i255.LegalPublishBloc(gh<_i306.PublishLegalVersionUseCase>()),
+    );
     gh.factory<_i742.ActionLogEntryBloc>(
-        () => _i742.ActionLogEntryBloc(gh<_i109.GetActionLogEntryUseCase>()));
-    gh.factory<_i247.LegalVersionCreateBloc>(() =>
-        _i247.LegalVersionCreateBloc(gh<_i821.CreateLegalVersionUseCase>()));
+      () => _i742.ActionLogEntryBloc(gh<_i109.GetActionLogEntryUseCase>()),
+    );
+    gh.factory<_i247.LegalVersionCreateBloc>(
+      () => _i247.LegalVersionCreateBloc(gh<_i821.CreateLegalVersionUseCase>()),
+    );
     gh.factory<_i752.ActionLogBloc>(
-        () => _i752.ActionLogBloc(gh<_i874.ListActionLogUseCase>()));
+      () => _i752.ActionLogBloc(gh<_i874.ListActionLogUseCase>()),
+    );
   }
 }

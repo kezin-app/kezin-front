@@ -3,6 +3,7 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:admin_users/src/common/presentation/extensions/admin_users_failure_x.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/create_staff_account_params.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account.dart';
+import 'package:admin_users/src/features/staff_accounts/domain/failures/staff_account_input_failure.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_account_create_bloc.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/extensions/staff_account_labels_x.dart';
 import 'package:core/core.dart';
@@ -76,6 +77,7 @@ class _StaffAccountCreateDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
+        final input = failure is StaffAccountInputFailure ? failure : null;
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
@@ -105,6 +107,9 @@ class _StaffAccountCreateDialogContentState
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
                 maxLength: 254,
+                errorText: (input?.invalidEmail ?? false)
+                    ? l10n.staffEmailInvalid
+                    : null,
                 availability: availability,
               ),
               KezinTextField(
@@ -112,7 +117,9 @@ class _StaffAccountCreateDialogContentState
                 controller: _name,
                 required: true,
                 helperText: l10n.staffNameHelper,
-                maxLength: 40,
+                errorText: (input?.invalidName ?? false)
+                    ? l10n.staffNameInvalid
+                    : null,
                 availability: availability,
               ),
               KezinSelectField<AdminStaffRole>(
@@ -146,7 +153,7 @@ class _StaffAccountCreateDialogContentState
                     : KezinFieldAvailability.enabled,
                 onChanged: (value) => setState(() => _emergency = value),
               ),
-              if (failure != null)
+              if (failure != null && input == null)
                 KezinBanner(
                   tone: KezinBannerTone.error,
                   title: l10n.failTitle,

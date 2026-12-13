@@ -24,7 +24,7 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   String get complianceLoading => 'Загрузка';
 
   @override
-  String get complianceNone => 'Нет';
+  String get complianceNone => '—';
 
   @override
   String get complianceOfflineTitle => 'Нет соединения';
@@ -1523,4 +1523,334 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorDateTimeRequired => 'Укажите дату и время.';
+
+  @override
+  String get logActionAppConfigsCalendarDayUpdated => 'Изменён день календаря';
+
+  @override
+  String get logActionAppConfigsMaintenanceWindowUpdated =>
+      'Изменено окно техработ';
+
+  @override
+  String get logActionAppConfigsParameterUpdated => 'Изменён параметр сервера';
+
+  @override
+  String get logActionAppConfigsVersionUpdated =>
+      'Изменено правило версии приложения';
+
+  @override
+  String get logActionAttendancesRecordAdded => 'Добавлена запись о посещении';
+
+  @override
+  String get logActionAttendancesRecordRemoved => 'Удалена запись о посещении';
+
+  @override
+  String get logActionAuthStaffSignedIn => 'Вход сотрудника';
+
+  @override
+  String get logActionAuthStaffLocked =>
+      'Учётная запись сотрудника заблокирована';
+
+  @override
+  String get logActionIncidentsIncidentCreate => 'Инцидент зарегистрирован';
+
+  @override
+  String get logActionIncidentsIncidentRecordStep => 'Записан шаг по инциденту';
+
+  @override
+  String get logActionIncidentsIncidentNotifyUsers =>
+      'Пользователи уведомлены об инциденте';
+
+  @override
+  String get logActionIncidentsIncidentClose => 'Инцидент закрыт';
+
+  @override
+  String get logActionLegalDocumentsVersionCreated =>
+      'Создана версия документа';
+
+  @override
+  String get logActionLegalDocumentsVersionTextUpdated =>
+      'Сохранён текст документа';
+
+  @override
+  String get logActionLegalDocumentsVersionAnnounced =>
+      'Объявлена версия документа';
+
+  @override
+  String get logActionLegalDocumentsVersionPublished =>
+      'Опубликована версия документа';
+
+  @override
+  String get logActionMediaPlacePhotoReserved => 'Начата загрузка фото места';
+
+  @override
+  String get logActionMediaPlacePhotoCompleted => 'Фото места загружено';
+
+  @override
+  String get logActionNotificationsStaffAlertMarkRead =>
+      'Оповещение отмечено прочитанным';
+
+  @override
+  String get logActionNotificationsStaffPushTokenRegister =>
+      'Включены уведомления в браузере';
+
+  @override
+  String get logActionNotificationsStaffPushTokenDelete =>
+      'Выключены уведомления в браузере';
+
+  @override
+  String get logActionPlacesPlaceCreate => 'Место добавлено';
+
+  @override
+  String get logActionPlacesPlaceUpdate => 'Место изменено';
+
+  @override
+  String get logActionPlacesPlaceArchive => 'Место перемещено в архив';
+
+  @override
+  String get logActionPlacesPlaceRestore => 'Место восстановлено';
+
+  @override
+  String get logActionReportsCaseRegister => 'Обращение зарегистрировано';
+
+  @override
+  String get logActionReportsCaseTriage => 'Определена серьёзность обращения';
+
+  @override
+  String get logActionReportsCaseAssign => 'Обращению назначен исполнитель';
+
+  @override
+  String get logActionReportsCaseReply => 'Отправлен ответ по обращению';
+
+  @override
+  String get logActionReportsCaseAppealDecision =>
+      'Принято решение по апелляции';
+
+  @override
+  String get logActionReportsCaseRecordPoliceReport =>
+      'Записано сообщение в полицию';
+
+  @override
+  String get logActionReportsAgeCheckResolve => 'Проверка возраста завершена';
+
+  @override
+  String get logActionReportsInvitationFileResolve =>
+      'Принято решение по досье приглашений';
+
+  @override
+  String get logActionReportsStopWordCreate => 'Добавлено стоп-слово';
+
+  @override
+  String get logActionReportsStopWordUpdate => 'Изменено стоп-слово';
+
+  @override
+  String get logActionReportsStopWordArchive => 'Стоп-слово перемещено в архив';
+
+  @override
+  String get logActionReportsModerationActionApplied =>
+      'Автоматическое действие модерации';
+
+  @override
+  String get logActionReportsActionApproveEvent => 'Событие одобрено';
+
+  @override
+  String get logActionReportsActionDeclineEvent => 'Событие отклонено';
+
+  @override
+  String get logActionReportsActionHideContent => 'Материал скрыт';
+
+  @override
+  String get logActionReportsActionRemoveContent => 'Материал удалён';
+
+  @override
+  String get logActionReportsActionHideProfilePhoto => 'Фото профиля скрыто';
+
+  @override
+  String get logActionReportsActionUnpublishEvent =>
+      'Событие снято с публикации';
+
+  @override
+  String get logActionReportsActionCancelEvent => 'Событие отменено';
+
+  @override
+  String get logActionReportsActionWarn => 'Вынесено предупреждение';
+
+  @override
+  String get logActionReportsActionRestrict =>
+      'Возможности аккаунта ограничены';
+
+  @override
+  String get logActionReportsActionSuspend => 'Аккаунт временно заблокирован';
+
+  @override
+  String get logActionReportsActionBan => 'Аккаунт заблокирован навсегда';
+
+  @override
+  String get logActionReportsActionRestore => 'Восстановлено';
+
+  @override
+  String get logActionReportsActionLiftAutomatedDecision =>
+      'Отменено автоматическое решение';
+
+  @override
+  String get logActionUsersAgeReviewDecided => 'Принято решение о возрасте';
+
+  @override
+  String get logActionUsersCommercialBadgeSet => 'Изменён коммерческий значок';
+
+  @override
+  String get logActionUsersDataSubjectRequestCreated =>
+      'Запрос о данных зарегистрирован';
+
+  @override
+  String get logActionUsersDataSubjectRequestVerified =>
+      'Личность по запросу подтверждена';
+
+  @override
+  String get logActionUsersDataSubjectRequestExecuted =>
+      'Запрос о данных исполнен';
+
+  @override
+  String get logActionUsersLegalHoldPlaced => 'Установлено удержание данных';
+
+  @override
+  String get logActionUsersLegalHoldReleased => 'Удержание данных снято';
+
+  @override
+  String get logActionUsersStaffAccountCreated =>
+      'Создана учётная запись сотрудника';
+
+  @override
+  String get logActionUsersStaffAccountDisabled =>
+      'Учётная запись сотрудника отключена';
+
+  @override
+  String get logActionUsersStaffAccountEnabled =>
+      'Учётная запись сотрудника включена';
+
+  @override
+  String get logActionUsersStaffAccountRoleChanged =>
+      'Изменена роль сотрудника';
+
+  @override
+  String get logActionUsersStaffAccountSessionsRevoked =>
+      'Сеансы сотрудника завершены';
+
+  @override
+  String get logActionUsersStaffAccountSetupLinkReissued =>
+      'Выдана новая ссылка настройки';
+
+  @override
+  String get logModuleAnalytics => 'Метрики';
+
+  @override
+  String get logModuleAppConfigs => 'Настройки приложения';
+
+  @override
+  String get logModuleAttendances => 'Посещения';
+
+  @override
+  String get logModuleAudits => 'Журналы';
+
+  @override
+  String get logModuleAuth => 'Вход';
+
+  @override
+  String get logModuleIncidents => 'Инциденты';
+
+  @override
+  String get logModuleLegalDocuments => 'Юридические документы';
+
+  @override
+  String get logModuleMedia => 'Файлы';
+
+  @override
+  String get logModuleNotifications => 'Уведомления';
+
+  @override
+  String get logModulePlaces => 'Места';
+
+  @override
+  String get logModuleReports => 'Модерация';
+
+  @override
+  String get logModuleUsers => 'Пользователи';
+
+  @override
+  String get logObjectAgeReview => 'Проверка возраста';
+
+  @override
+  String get logObjectAnalyticsKzUserCounts => 'Число пользователей';
+
+  @override
+  String get logObjectAnalyticsMetrics => 'Метрики';
+
+  @override
+  String get logObjectAppParameter => 'Параметр сервера';
+
+  @override
+  String get logObjectAppVersion => 'Версия приложения';
+
+  @override
+  String get logObjectAttendanceRecord => 'Запись о посещении';
+
+  @override
+  String get logObjectAuditAccessLog => 'Журнал доступа';
+
+  @override
+  String get logObjectAuditEntry => 'Запись журнала';
+
+  @override
+  String get logObjectCalendarDay => 'День календаря';
+
+  @override
+  String get logObjectEvent => 'Событие';
+
+  @override
+  String get logObjectIncident => 'Инцидент';
+
+  @override
+  String get logObjectLegalDocumentVersion => 'Версия документа';
+
+  @override
+  String get logObjectMaintenanceWindow => 'Окно техработ';
+
+  @override
+  String get logObjectMedia => 'Файл';
+
+  @override
+  String get logObjectModerationAction => 'Действие модерации';
+
+  @override
+  String get logObjectPlace => 'Место';
+
+  @override
+  String get logObjectReportCase => 'Обращение';
+
+  @override
+  String get logObjectReportCaseGroup => 'Группа обращений';
+
+  @override
+  String get logObjectStaffAccount => 'Учётная запись сотрудника';
+
+  @override
+  String get logObjectStaffAlert => 'Оповещение сотрудника';
+
+  @override
+  String get logObjectStaffPushToken => 'Уведомления в браузере';
+
+  @override
+  String get logObjectStaffSession => 'Сеанс сотрудника';
+
+  @override
+  String get logObjectStopWord => 'Стоп-слово';
+
+  @override
+  String get logObjectUser => 'Пользователь';
+
+  @override
+  String get logOpenObject => 'Открыть объект';
+
+  @override
+  String get logOpenCase => 'Открыть обращение';
 }

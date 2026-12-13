@@ -54,6 +54,7 @@ StaffEvent staffEvent({
   String? returnReason,
   List<EventTransition>? transitions,
   List<EventChange> changes = const [],
+  EventRecordingStatus recordingStatus = EventRecordingStatus.pending,
   String description = 'Come and join us. Bring a friend.',
 }) => StaffEvent(
   eventId: id,
@@ -94,7 +95,7 @@ StaffEvent staffEvent({
   hiddenReason: hiddenReason,
   removedAt: null,
   cancellation: cancellation,
-  recordingStatus: EventRecordingStatus.pending,
+  recordingStatus: recordingStatus,
   firstPublishedAt: fixtureNow.subtract(const Duration(days: 2)),
   reviewRound: 1,
   unpublishedByAccountStatus: false,

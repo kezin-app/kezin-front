@@ -24,7 +24,7 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get complianceLoading => 'Жүктелуде';
 
   @override
-  String get complianceNone => 'Жоқ';
+  String get complianceNone => '—';
 
   @override
   String get complianceOfflineTitle => 'Байланыс жоқ';
@@ -1528,4 +1528,337 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorDateTimeRequired => 'Күні мен уақытын көрсетіңіз.';
+
+  @override
+  String get logActionAppConfigsCalendarDayUpdated =>
+      'Күнтізбе күні өзгертілді';
+
+  @override
+  String get logActionAppConfigsMaintenanceWindowUpdated =>
+      'Техникалық жұмыстар уақыты өзгертілді';
+
+  @override
+  String get logActionAppConfigsParameterUpdated =>
+      'Сервер параметрі өзгертілді';
+
+  @override
+  String get logActionAppConfigsVersionUpdated =>
+      'Қолданба нұсқасының ережесі өзгертілді';
+
+  @override
+  String get logActionAttendancesRecordAdded => 'Қатысу жазбасы қосылды';
+
+  @override
+  String get logActionAttendancesRecordRemoved => 'Қатысу жазбасы жойылды';
+
+  @override
+  String get logActionAuthStaffSignedIn => 'Қызметкердің кіруі';
+
+  @override
+  String get logActionAuthStaffLocked => 'Қызметкердің тіркелгісі бұғатталды';
+
+  @override
+  String get logActionIncidentsIncidentCreate => 'Инцидент тіркелді';
+
+  @override
+  String get logActionIncidentsIncidentRecordStep =>
+      'Инцидент бойынша қадам жазылды';
+
+  @override
+  String get logActionIncidentsIncidentNotifyUsers =>
+      'Пайдаланушыларға инцидент туралы хабарланды';
+
+  @override
+  String get logActionIncidentsIncidentClose => 'Инцидент жабылды';
+
+  @override
+  String get logActionLegalDocumentsVersionCreated => 'Құжат нұсқасы жасалды';
+
+  @override
+  String get logActionLegalDocumentsVersionTextUpdated =>
+      'Құжат мәтіні сақталды';
+
+  @override
+  String get logActionLegalDocumentsVersionAnnounced =>
+      'Құжат нұсқасы жарияланатыны хабарланды';
+
+  @override
+  String get logActionLegalDocumentsVersionPublished =>
+      'Құжат нұсқасы жарияланды';
+
+  @override
+  String get logActionMediaPlacePhotoReserved => 'Орын фотосын жүктеу басталды';
+
+  @override
+  String get logActionMediaPlacePhotoCompleted => 'Орын фотосы жүктелді';
+
+  @override
+  String get logActionNotificationsStaffAlertMarkRead =>
+      'Ескерту оқылды деп белгіленді';
+
+  @override
+  String get logActionNotificationsStaffPushTokenRegister =>
+      'Браузер хабарламалары қосылды';
+
+  @override
+  String get logActionNotificationsStaffPushTokenDelete =>
+      'Браузер хабарламалары өшірілді';
+
+  @override
+  String get logActionPlacesPlaceCreate => 'Орын қосылды';
+
+  @override
+  String get logActionPlacesPlaceUpdate => 'Орын өзгертілді';
+
+  @override
+  String get logActionPlacesPlaceArchive => 'Орын мұрағатқа жіберілді';
+
+  @override
+  String get logActionPlacesPlaceRestore => 'Орын қалпына келтірілді';
+
+  @override
+  String get logActionReportsCaseRegister => 'Өтініш тіркелді';
+
+  @override
+  String get logActionReportsCaseTriage => 'Өтініштің маңыздылығы белгіленді';
+
+  @override
+  String get logActionReportsCaseAssign => 'Өтінішке орындаушы тағайындалды';
+
+  @override
+  String get logActionReportsCaseReply => 'Өтініш бойынша жауап жіберілді';
+
+  @override
+  String get logActionReportsCaseAppealDecision =>
+      'Апелляция бойынша шешім қабылданды';
+
+  @override
+  String get logActionReportsCaseRecordPoliceReport =>
+      'Полицияға хабарлау тіркелді';
+
+  @override
+  String get logActionReportsAgeCheckResolve => 'Жасты тексеру аяқталды';
+
+  @override
+  String get logActionReportsInvitationFileResolve =>
+      'Шақырулар бойынша іс шешілді';
+
+  @override
+  String get logActionReportsStopWordCreate => 'Тыйым салынған сөз қосылды';
+
+  @override
+  String get logActionReportsStopWordUpdate => 'Тыйым салынған сөз өзгертілді';
+
+  @override
+  String get logActionReportsStopWordArchive =>
+      'Тыйым салынған сөз мұрағатқа жіберілді';
+
+  @override
+  String get logActionReportsModerationActionApplied =>
+      'Автоматты модерация әрекеті';
+
+  @override
+  String get logActionReportsActionApproveEvent => 'Іс-шара мақұлданды';
+
+  @override
+  String get logActionReportsActionDeclineEvent => 'Іс-шара қабылданбады';
+
+  @override
+  String get logActionReportsActionHideContent => 'Мазмұн жасырылды';
+
+  @override
+  String get logActionReportsActionRemoveContent => 'Мазмұн жойылды';
+
+  @override
+  String get logActionReportsActionHideProfilePhoto =>
+      'Профиль фотосы жасырылды';
+
+  @override
+  String get logActionReportsActionUnpublishEvent =>
+      'Іс-шара жарияланымнан алынды';
+
+  @override
+  String get logActionReportsActionCancelEvent => 'Іс-шара тоқтатылды';
+
+  @override
+  String get logActionReportsActionWarn => 'Ескерту берілді';
+
+  @override
+  String get logActionReportsActionRestrict => 'Аккаунт мүмкіндіктері шектелді';
+
+  @override
+  String get logActionReportsActionSuspend => 'Аккаунт уақытша бұғатталды';
+
+  @override
+  String get logActionReportsActionBan => 'Аккаунт біржола бұғатталды';
+
+  @override
+  String get logActionReportsActionRestore => 'Қалпына келтірілді';
+
+  @override
+  String get logActionReportsActionLiftAutomatedDecision =>
+      'Автоматты шешім алынып тасталды';
+
+  @override
+  String get logActionUsersAgeReviewDecided => 'Жас бойынша шешім қабылданды';
+
+  @override
+  String get logActionUsersCommercialBadgeSet =>
+      'Коммерциялық белгі өзгертілді';
+
+  @override
+  String get logActionUsersDataSubjectRequestCreated =>
+      'Деректер туралы сұрау тіркелді';
+
+  @override
+  String get logActionUsersDataSubjectRequestVerified =>
+      'Сұрау бойынша жеке басы расталды';
+
+  @override
+  String get logActionUsersDataSubjectRequestExecuted =>
+      'Деректер туралы сұрау орындалды';
+
+  @override
+  String get logActionUsersLegalHoldPlaced => 'Деректерді ұстап тұру орнатылды';
+
+  @override
+  String get logActionUsersLegalHoldReleased => 'Деректерді ұстап тұру алынды';
+
+  @override
+  String get logActionUsersStaffAccountCreated =>
+      'Қызметкердің тіркелгісі жасалды';
+
+  @override
+  String get logActionUsersStaffAccountDisabled =>
+      'Қызметкердің тіркелгісі өшірілді';
+
+  @override
+  String get logActionUsersStaffAccountEnabled =>
+      'Қызметкердің тіркелгісі қосылды';
+
+  @override
+  String get logActionUsersStaffAccountRoleChanged =>
+      'Қызметкердің рөлі өзгертілді';
+
+  @override
+  String get logActionUsersStaffAccountSessionsRevoked =>
+      'Қызметкердің сеанстары аяқталды';
+
+  @override
+  String get logActionUsersStaffAccountSetupLinkReissued =>
+      'Жаңа баптау сілтемесі берілді';
+
+  @override
+  String get logModuleAnalytics => 'Метрикалар';
+
+  @override
+  String get logModuleAppConfigs => 'Қолданба баптаулары';
+
+  @override
+  String get logModuleAttendances => 'Қатысу';
+
+  @override
+  String get logModuleAudits => 'Журналдар';
+
+  @override
+  String get logModuleAuth => 'Кіру';
+
+  @override
+  String get logModuleIncidents => 'Инциденттер';
+
+  @override
+  String get logModuleLegalDocuments => 'Заңды құжаттар';
+
+  @override
+  String get logModuleMedia => 'Файлдар';
+
+  @override
+  String get logModuleNotifications => 'Хабарламалар';
+
+  @override
+  String get logModulePlaces => 'Орындар';
+
+  @override
+  String get logModuleReports => 'Модерация';
+
+  @override
+  String get logModuleUsers => 'Пайдаланушылар';
+
+  @override
+  String get logObjectAgeReview => 'Жасты қарау';
+
+  @override
+  String get logObjectAnalyticsKzUserCounts => 'Пайдаланушылар саны';
+
+  @override
+  String get logObjectAnalyticsMetrics => 'Метрикалар';
+
+  @override
+  String get logObjectAppParameter => 'Сервер параметрі';
+
+  @override
+  String get logObjectAppVersion => 'Қолданба нұсқасы';
+
+  @override
+  String get logObjectAttendanceRecord => 'Қатысу жазбасы';
+
+  @override
+  String get logObjectAuditAccessLog => 'Қол жеткізу журналы';
+
+  @override
+  String get logObjectAuditEntry => 'Журнал жазбасы';
+
+  @override
+  String get logObjectCalendarDay => 'Күнтізбе күні';
+
+  @override
+  String get logObjectEvent => 'Іс-шара';
+
+  @override
+  String get logObjectIncident => 'Инцидент';
+
+  @override
+  String get logObjectLegalDocumentVersion => 'Құжат нұсқасы';
+
+  @override
+  String get logObjectMaintenanceWindow => 'Техникалық жұмыстар уақыты';
+
+  @override
+  String get logObjectMedia => 'Файл';
+
+  @override
+  String get logObjectModerationAction => 'Модерация әрекеті';
+
+  @override
+  String get logObjectPlace => 'Орын';
+
+  @override
+  String get logObjectReportCase => 'Өтініш';
+
+  @override
+  String get logObjectReportCaseGroup => 'Өтініштер тобы';
+
+  @override
+  String get logObjectStaffAccount => 'Қызметкердің тіркелгісі';
+
+  @override
+  String get logObjectStaffAlert => 'Қызметкерге ескерту';
+
+  @override
+  String get logObjectStaffPushToken => 'Браузер хабарламалары';
+
+  @override
+  String get logObjectStaffSession => 'Қызметкердің сеансы';
+
+  @override
+  String get logObjectStopWord => 'Тыйым салынған сөз';
+
+  @override
+  String get logObjectUser => 'Пайдаланушы';
+
+  @override
+  String get logOpenObject => 'Нысанды ашу';
+
+  @override
+  String get logOpenCase => 'Өтінішті ашу';
 }

@@ -401,6 +401,8 @@
   "staffCreateDescription": "Жаңа қызметкер құпиясөзді орнату үшін бір реттік сілтеме алады. Ол аккаунт жасалған соң бір рет көрсетіледі.",
   "staffCreateSubmit": "Аккаунт жасау",
   "staffEmailLabel": "Эл. пошта",
+  "staffEmailInvalid": "Email мекенжайын енгізіңіз, мысалы name@example.com",
+  "staffNameInvalid": "2-ден 40-қа дейін таңба енгізіңіз",
   "staffNameLabel": "Көрсетілетін аты",
   "staffNameHelper": "2-ден 40 таңбаға дейін",
   "staffRoleLabel": "Рөлі",

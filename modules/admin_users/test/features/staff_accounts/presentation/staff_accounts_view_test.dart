@@ -3,6 +3,7 @@ import 'package:admin_users/src/common/presentation/blocs/user_list_bloc.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/create_staff_account_params.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account_action_params.dart';
+import 'package:admin_users/src/features/staff_accounts/domain/failures/staff_account_input_failure.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/usecases/apply_staff_account_action_use_case.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/usecases/create_staff_account_use_case.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/usecases/list_staff_accounts_use_case.dart';
@@ -213,6 +214,16 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Shown once'), findsOneWidget);
+    // The link is readable by assistive technology, not only copyable.
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.value ==
+                'https://admin.kezin.kz/setup?token=abc123',
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Copy link'));
     await settle(tester);
@@ -224,6 +235,37 @@ void main() {
       find.text('https://admin.kezin.kz/setup?token=abc123'),
       findsNothing,
     );
+  });
+
+  testWidgets('refused fields are marked and a long name is kept', (
+    tester,
+  ) async {
+    when(() => create(any())).thenAnswer(
+      (_) async => const Left(
+        StaffAccountInputFailure(
+          source: 'test',
+          invalidEmail: true,
+          invalidName: true,
+        ),
+      ),
+    );
+    await pump(tester);
+    await tester.tap(find.text('Create account'));
+    await settle(tester);
+    await tester.enterText(find.byType(EditableText).at(1), 'x' * 300);
+    await tester.tap(find.text('Create account').last);
+    await settle(tester);
+
+    expect(
+      find.text('Enter an email address, for example name@example.com'),
+      findsOneWidget,
+    );
+    expect(find.text('Enter 2 to 40 characters'), findsOneWidget);
+    // The name is not cut at 40 characters without notice.
+    final sent =
+        verify(() => create(captureAny())).captured.single
+            as CreateStaffAccountParams;
+    expect(sent.displayName, 'x' * 300);
   });
 
   testWidgets('an e-mail already taken shows its message in the dialog', (

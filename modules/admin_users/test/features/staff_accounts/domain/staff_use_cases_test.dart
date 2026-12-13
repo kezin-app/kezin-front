@@ -2,6 +2,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/src/features/staff_accounts/domain/entities/create_staff_account_params.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/entities/staff_account_action_params.dart';
+import 'package:admin_users/src/features/staff_accounts/domain/failures/staff_account_input_failure.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/repositories/staff_account_repository.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/usecases/apply_staff_account_action_use_case.dart';
 import 'package:admin_users/src/features/staff_accounts/domain/usecases/create_staff_account_use_case.dart';
@@ -108,11 +109,12 @@ void main() {
 
     test('a bad e-mail or name is refused before any request', () async {
       final useCase = CreateStaffAccountUseCase(repository, session);
-      for (final (email, name) in [
-        ('nope', 'Name'),
-        ('a@b', 'Name'),
-        ('a@b.kz', 'N'),
-        ('a@b.kz', 'x' * 41),
+      for (final (email, name, badEmail, badName) in [
+        ('nope', 'Name', true, false),
+        ('a@b', 'Name', true, false),
+        ('a@b.kz', 'N', false, true),
+        ('a@b.kz', 'x' * 41, false, true),
+        ('', '', true, true),
       ]) {
         final result = await useCase(
           CreateStaffAccountParams(
@@ -121,7 +123,14 @@ void main() {
             role: AdminStaffRole.admin,
           ),
         );
-        expect(_code(result), 'VALIDATION_ERROR');
+        final failure = result.fold((f) => f, (_) => null);
+        expect(
+          failure,
+          isA<StaffAccountInputFailure>()
+              .having((f) => f.invalidEmail, 'invalidEmail', badEmail)
+              .having((f) => f.invalidName, 'invalidName', badName),
+          reason: '$email / $name',
+        );
       }
       verifyNever(() => repository.create(any()));
     });

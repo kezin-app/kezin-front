@@ -120,11 +120,33 @@ void main() {
         status: StateStatus.error(locked),
         failure: locked,
         lockedUntil: blockedUntil,
+        lockedEmail: 'admin@kezin.test',
       ),
     ],
     verify: (bloc) {
-      expect(bloc.state.isEditable, isFalse);
+      expect(bloc.state.isLocked, isTrue);
       expect(bloc.state.canSubmit, isFalse);
+    },
+  );
+
+  blocTest<SignInBloc, SignInState>(
+    'a lock holds for its own e-mail only, whatever its case',
+    build: build,
+    seed: () => filled.copyWith(
+      status: StateStatus.error(locked),
+      failure: locked,
+      lockedUntil: blockedUntil,
+      lockedEmail: 'admin@kezin.test',
+    ),
+    act: (bloc) => bloc
+      ..add(const SignInEvent.emailChanged('support@kezin.test'))
+      ..add(const SignInEvent.emailChanged(' Admin@Kezin.test ')),
+    verify: (bloc) {
+      expect(bloc.state.isLocked, isTrue);
+      final other = bloc.state.copyWith(email: 'support@kezin.test');
+      expect(other.isLocked, isFalse);
+      expect(other.canSubmit, isTrue);
+      expect(other.visibleFailure, isNull);
     },
   );
 
@@ -168,6 +190,7 @@ void main() {
       status: StateStatus.error(locked),
       failure: locked,
       lockedUntil: blockedUntil,
+      lockedEmail: 'admin@kezin.test',
     ),
     act: (bloc) => bloc.add(const SignInEvent.lockExpired()),
     expect: () => [filled],
@@ -186,7 +209,10 @@ void main() {
     ('the password is empty', const SignInState(email: 'a@kezin.test')),
     (
       'the form is locked',
-      filled.copyWith(lockedUntil: _now.add(const Duration(minutes: 1))),
+      filled.copyWith(
+        lockedUntil: _now.add(const Duration(minutes: 1)),
+        lockedEmail: 'admin@kezin.test',
+      ),
     ),
     (
       'a request is running',

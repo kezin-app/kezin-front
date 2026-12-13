@@ -1255,6 +1255,54 @@ abstract class AdminEventsLocalizations {
   /// In en, this message translates to:
   /// **'Return to the case'**
   String get attendanceReturnToCase;
+
+  /// No description provided for @eventCancelCodeWeatherOrForceMajeure.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather or force majeure'**
+  String get eventCancelCodeWeatherOrForceMajeure;
+
+  /// No description provided for @eventCancelCodeNotEnoughParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough participants'**
+  String get eventCancelCodeNotEnoughParticipants;
+
+  /// No description provided for @eventCancelCodeOrganizerCannotAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer cannot attend'**
+  String get eventCancelCodeOrganizerCannotAttend;
+
+  /// No description provided for @eventCancelCodeVenueUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The venue is unavailable'**
+  String get eventCancelCodeVenueUnavailable;
+
+  /// No description provided for @eventCancelCodeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eventCancelCodeOther;
+
+  /// No description provided for @eventCancelCodeAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The account was deleted'**
+  String get eventCancelCodeAccountDeleted;
+
+  /// No description provided for @eventCancelCodeModeratorDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator decision'**
+  String get eventCancelCodeModeratorDecision;
+
+  /// No description provided for @eventCancelReasonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation comment'**
+  String get eventCancelReasonText;
 }
 
 class _AdminEventsLocalizationsDelegate

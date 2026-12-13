@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/log_code_labels_x.dart';
 import 'package:admin_compliance/src/features/action_log/domain/entities/action_log_entry.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log/action_log_bloc.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart';
@@ -44,7 +45,12 @@ class ActionLogView extends StatelessWidget {
   Future<void> _open(BuildContext context, ActionLogEntry entry) async {
     final bloc = sl<ActionLogEntryBloc>();
     try {
-      await ActionLogEntryDialog.show(context, bloc: bloc, entry: entry);
+      final path = await ActionLogEntryDialog.show(
+        context,
+        bloc: bloc,
+        entry: entry,
+      );
+      if (path != null && context.mounted) context.openAdminPath(path);
     } finally {
       unawaited(bloc.close());
     }
@@ -173,14 +179,16 @@ class _ActionLogTable extends StatelessWidget {
                   label: l10n.actionLogColumnAction,
                   width: 280,
                   flex: 1,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.action, secondary: row.module),
+                  cellBuilder: (context, row) => KezinTableCell.text(
+                    l10n.logActionName(row.action),
+                    secondary: l10n.logModuleName(row.module),
+                  ),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnObject,
                   width: 168,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.objectType),
+                      KezinTableCell.text(l10n.logObjectName(row.objectType)),
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActions,
@@ -191,7 +199,9 @@ class _ActionLogTable extends StatelessWidget {
                       type: KezinButtonType.text,
                       size: KezinButtonSize.small,
                       expand: false,
-                      semanticLabel: l10n.actionLogOpenSemantics(row.action),
+                      semanticLabel: l10n.actionLogOpenSemantics(
+                        l10n.logActionName(row.action),
+                      ),
                       onPressed: () => onOpen(row),
                     ),
                   ]),

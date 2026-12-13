@@ -2012,6 +2012,18 @@ abstract class AdminUsersLocalizations {
   /// **'E-mail'**
   String get staffEmailLabel;
 
+  /// No description provided for @staffEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address, for example name@example.com'**
+  String get staffEmailInvalid;
+
+  /// No description provided for @staffNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 2 to 40 characters'**
+  String get staffNameInvalid;
+
   /// No description provided for @staffNameLabel.
   ///
   /// In en, this message translates to:

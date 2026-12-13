@@ -1,7 +1,9 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_events/src/features/events/domain/entities/event_summary.dart';
 import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
+import 'package:admin_events/src/features/events/domain/usecases/get_event_attendance_use_case.dart';
 import 'package:admin_events/src/features/events/domain/usecases/get_event_use_case.dart';
+import 'package:admin_events/src/features/events/presentation/blocs/attendance/attendance_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/blocs/event/event_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/event_view.dart';
 import 'package:core/core.dart';
@@ -21,6 +23,8 @@ import '../../../helpers/events_harness.dart';
 
 class _MockGet extends Mock implements GetEventUseCase {}
 
+class _MockAttendance extends Mock implements GetEventAttendanceUseCase {}
+
 AdminApiFailure _failure(int status, String code) => AdminApiFailure(
   source: 'test',
   statusCode: status,
@@ -31,10 +35,13 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
 void main() {
   late _MockGet get;
   late List<String> opened;
+  late _MockAttendance attendance;
+  late AttendanceBloc tab;
 
   setUp(() {
     get = _MockGet();
     opened = [];
+    attendance = _MockAttendance();
     when(() => get(any())).thenAnswer((_) async => Right(staffEvent()));
   });
 
@@ -42,11 +49,16 @@ void main() {
     final bloc = EventBloc(get, now: () => fixtureNow)
       ..add(const EventStartedEvent('event-1'));
     addTearDown(bloc.close);
+    tab = AttendanceBloc(attendance);
+    addTearDown(tab.close);
     await pumpEventsScreen(
       tester,
       opener: AdminPathOpener(opened.add),
       locale: locale ?? const Locale('en'),
-      providers: [BlocProvider<EventBloc>.value(value: bloc)],
+      providers: [
+        BlocProvider<EventBloc>.value(value: bloc),
+        BlocProvider<AttendanceBloc>.value(value: tab),
+      ],
       child: const EventView(),
     );
   }
@@ -144,7 +156,7 @@ void main() {
         staffEvent(
           state: EventLifecycle.cancelled,
           cancellation: EventCancellationInfo(
-            reasonCode: 'organizer_unavailable',
+            reasonCode: 'organizer_cannot_attend',
             reasonText: 'I am ill, sorry.',
             cancelledBy: EventCancelledBy.organizer,
             countedInReputation: true,
@@ -157,6 +169,7 @@ void main() {
 
     expect(find.text('Return, hiding and cancellation'), findsOneWidget);
     expect(find.text('Cancelled by'), findsOneWidget);
+    expect(find.text('The organizer cannot attend'), findsOneWidget);
     expect(find.text('I am ill, sorry.'), findsOneWidget);
     expect(find.text('Counted in reputation'), findsOneWidget);
   });
@@ -275,7 +288,42 @@ void main() {
     expect(find.text('Event not found'), findsOneWidget);
   });
 
-  testWidgets('a 403 shows "Not available for your role"', (tester) async {
+  testWidgets('a malformed id offers the way back, not a retry', (
+    tester,
+  ) async {
+    when(() => get(any())).thenAnswer(
+      (_) async => Left(_failure(422, 'VALIDATION_FAILED')),
+    );
+    await pump(tester);
+
+    expect(find.text('Event not found'), findsOneWidget);
+    expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+  });
+
+  testWidgets('a recording status changed by a correction reads the card '
+      'again', (tester) async {
+    when(() => get(any())).thenAnswer(
+      (_) async => Right(
+        staffEvent(recordingStatus: EventRecordingStatus.recorded),
+      ),
+    );
+    when(() => attendance(any())).thenAnswer(
+      (_) async => Right(
+        eventAttendance(),
+      ),
+    );
+    await pump(tester);
+    verify(() => get('event-1')).called(1);
+
+    tab.add(const AttendanceStartedEvent('event-1'));
+    await settle(tester);
+
+    verify(() => get('event-1')).called(1);
+  });
+
+  testWidgets('a 403 shows "Not available for your role"', (
+    tester,
+  ) async {
     when(() => get(any())).thenAnswer(
       (_) async => Left(_failure(403, 'FORBIDDEN')),
     );

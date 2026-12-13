@@ -59,11 +59,17 @@ class StaffSetupLinkDialogContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing12,
         children: [
+          // The link is the node's value: a selectable text alone leaves the
+          // field empty for assistive technology.
           Semantics(
+            container: true,
             label: l10n.staffLinkSemantics,
-            child: SelectableText(
-              link.url,
-              style: context.kezinText.bodyMedium,
+            value: link.url,
+            child: ExcludeSemantics(
+              child: SelectableText(
+                link.url,
+                style: context.kezinText.bodyMedium,
+              ),
             ),
           ),
           KezinBanner(

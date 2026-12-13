@@ -155,12 +155,25 @@ void main() {
 
   test('a phone without a country code is refused without a request', () async {
     final result = await run(
-      const UserSearchQuery(text: '87010000001', searchBy: UserSearchBy.phone),
+      const UserSearchQuery(text: '7010000001', searchBy: UserSearchBy.phone),
     );
 
     expect(codeOf(result), 'SEARCH_QUERY_INVALID');
     expect(result.fold((f) => f.details?.statusCode, (_) => null), 422);
     verifyNothingSent();
+  });
+
+  test('a local 8 number is sent as +7, by phone and automatically', () async {
+    await run(
+      const UserSearchQuery(
+        text: '8 (700) 555-00-01',
+        searchBy: UserSearchBy.phone,
+      ),
+    );
+    verifySent(text: '+77005550001', searchBy: UserSearchBy.phone);
+
+    await run(const UserSearchQuery(text: '8 (700) 555-00-01'));
+    verifySent(text: '+77005550001');
   });
 
   test('a user or event ID must be a UUID', () async {

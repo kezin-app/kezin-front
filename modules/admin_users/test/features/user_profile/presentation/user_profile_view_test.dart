@@ -223,6 +223,15 @@ void main() {
       expect(backs, 1);
     });
 
+    testWidgets('a malformed id offers the way back, not a retry', (
+      tester,
+    ) async {
+      answer(Left(_failure(422, 'VALIDATION_FAILED')));
+      await pump(tester, caseId: 'c');
+      expect(find.text('User not found'), findsOneWidget);
+      expect(find.text('Try again'), findsNothing);
+    });
+
     testWidgets('a failure is retried', (tester) async {
       answer(Left(_failure(500, 'INTERNAL')));
       await pump(tester, caseId: 'c');

@@ -364,7 +364,14 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
 
   @override
   String userCountsAverageMonthly(int months) {
-    return 'Average monthly users, last $months months';
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Average monthly users, last $months months',
+      one: 'Average monthly users, last month',
+      zero: 'Average monthly users',
+    );
+    return '$_temp0';
   }
 
   @override
