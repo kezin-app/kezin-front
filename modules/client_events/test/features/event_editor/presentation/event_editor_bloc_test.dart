@@ -69,6 +69,7 @@ const List<CatalogCategory> _categories = [
   CatalogCategory(id: 'cat-1', slug: 'hikes', name: 'Hikes', position: 1),
 ];
 const _author = EventOrganizerInfo(
+  userId: 'u-1',
   name: 'Bakha E.',
   isCommercial: false,
   eventsCreated: 24,

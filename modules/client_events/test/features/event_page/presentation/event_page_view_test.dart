@@ -158,20 +158,43 @@ void main() {
       expect(text('Commercial'), findsNothing);
     });
 
-    testWidgets('no participant names or avatars, no organizer profile link', (
-      tester,
-    ) async {
+    testWidgets('no participant names or avatars; the organizer is one '
+        'action (BRQ-02 AC13, BRQ-03 A6)', (tester) async {
       answer(Right(eventDetail()));
       await pump(tester);
 
       expect(find.byType(KezinParticipantRow), findsNothing);
       expect(find.byType(KezinAvatarStack), findsNothing);
-      // One avatar only: the organizer's, and it is not tappable.
+      // One avatar only: the organizer's, inside the one organizer action.
       expect(find.byType(KezinAvatar), findsOneWidget);
       expect(
         find.ancestor(
           of: find.byType(KezinAvatar),
-          matching: find.byType(InkWell),
+          matching: find.byType(KezinPressable),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.ancestor(
+          of: text('Aida Nur · event author'),
+          matching: find.byType(KezinPressable),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a deleted organizer is not an action', (tester) async {
+      answer(
+        Right(
+          eventDetail(organizer: const EventOrganizerInfoFixture().deleted),
+        ),
+      );
+      await pump(tester);
+
+      expect(
+        find.ancestor(
+          of: find.byType(KezinAvatar),
+          matching: find.byType(KezinPressable),
         ),
         findsNothing,
       );
