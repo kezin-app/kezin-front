@@ -1,5 +1,7 @@
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/router/admin_screen_origins.dart';
+import 'package:admin_app/src/router/duplicate_screen_guard.dart';
 import 'package:admin_app/src/session/root_navigation_screen.dart';
 import 'package:admin_app/src/session/splash_screen.dart';
 import 'package:admin_app/src/shell/admin_home_screen.dart';
@@ -12,12 +14,30 @@ import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_app_router.gr.dart';
 
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class AdminAppRouter extends RootStackRouter {
+  AdminAppRouter() {
+    screenOrigins.onReturn = _showSection;
+  }
+
+  /// The sections screens were opened from, for Back. Every navigator of the
+  /// router needs one of its observers (see [navigatorObservers]).
+  final AdminScreenOrigins screenOrigins = AdminScreenOrigins();
+
+  @override
+  late final List<AutoRouteGuard> guards = [const DuplicateScreenGuard()];
+
+  /// The observers each navigator of this router is configured with.
+  List<NavigatorObserver> navigatorObservers() => [
+    screenOrigins.toObserver(),
+  ];
+
   /// The routes of the sections, one host route for each [AdminSection]
   /// under its path segment. This is the only list of them: the shell's
   /// children and its tabs both come from it, so a new section is added here.
@@ -49,52 +69,111 @@ class AdminAppRouter extends RootStackRouter {
   static int tabIndexOf(TabsRouter tabs, AdminSection section) =>
       tabs.stack.indexWhere((page) => sectionOfTab(page.routeData) == section);
 
+  /// The address the router reads for [uri]: an address no route has, at
+  /// any depth, becomes the "Page not found" of the shell. Without this the
+  /// router cannot resolve it and a fresh load stays blank.
+  Future<Uri> knownAddress(Uri uri) {
+    final asked = uri.path.isEmpty ? uri.replace(path: '/') : uri;
+    final known = matcher.matchUri(asked, includePrefixMatches: true) != null;
+    return SynchronousFuture(
+      known ? uri : Uri(path: AdminAppNavigationPaths.unknownAddress),
+    );
+  }
+
   /// Opens the absolute [path] of a screen of the shell (`/home/…`) inside
   /// the shell that is already mounted, so only its content changes and the
-  /// sidebar stays. The screens are pushed on the stack of their section, so
-  /// Back returns to the queue or to the case the user came from, and the
-  /// section's tab is shown.
+  /// sidebar stays. The screen is pushed on the stack of its section, which
+  /// is shown; a section not opened yet gets the screens above it first (the
+  /// list under a profile). Back returns to the queue or to the case the user
+  /// came from, also when that is in another section.
   ///
   /// Pushing the path on this router would push a whole new root page, a
   /// second shell with its own sidebar over the first; navigating it would
   /// replace a screen of the same kind (a case by another case) and keep its
-  /// state. Without a mounted shell, or a section that has not been opened
-  /// yet (it has no router), the path is navigated.
-  Future<void> openInShell(String path) => _showInShell(
-    path,
-    (stack, screens) => stack.pushAll(screens),
-  );
+  /// state. Without a mounted shell the path is navigated.
+  Future<void> openInShell(String path) {
+    final target = _shellTargetOf(path);
+    if (target == null) return _navigateInShell(path);
+    final (:tabs, :index, :section, :stack, :screens, :screen) = target;
+
+    // A screen that is already on top stays; its Back still leads here.
+    final shown = stack != null && DuplicateScreenGuard.isOnTop(stack, screen);
+    final depth = switch (stack) {
+      null => screens.length - 1,
+      _ => stack.stack.length - (shown ? 1 : 0),
+    };
+    final origin = tabs.current.name;
+    if (origin != section.name) {
+      screenOrigins.record(section: section.name, depth: depth, origin: origin);
+    }
+
+    if (stack == null) return _navigateInShell(path);
+    tabs.setActiveIndex(index);
+    return shown ? Future.value() : stack.pushAll([screens.last]);
+  }
 
   /// Shows the absolute [path] of a screen of a section's navigation: when
   /// the section already has that screen, the screens over it close and it
   /// comes back as it was left; otherwise it opens on top.
-  Future<void> switchInShell(String path) => _showInShell(
-    path,
-    (stack, screens) => stack.navigate(screens.last),
-  );
+  Future<void> switchInShell(String path) {
+    final target = _shellTargetOf(path);
+    final stack = target?.stack;
+    if (target == null || stack == null) return _navigateInShell(path);
+    target.tabs.setActiveIndex(target.index);
+    return stack.navigate(target.screens.last);
+  }
 
-  Future<void> _showInShell(
-    String path,
-    Future<void> Function(StackRouter stack, List<PageRouteInfo> screens) show,
-  ) {
-    final tabs = innerRouterOf<StackRouter>(
-      RootNavigationRoute.name,
-    )?.innerRouterOf<TabsRouter>(MainNavigationRoute.name);
-    final section = _sectionMatch(matcher.match(path));
-    final index = tabs == null || section == null
-        ? -1
-        : tabs.stack.indexWhere(
-            (page) =>
-                page.routeData.name == section.name &&
-                page.routeData.path == section.path,
-          );
-    final stack = index < 0 ? null : tabs?.stackRouterOfIndex(index);
-    final screens = section?.children;
-    if (tabs == null || stack == null || screens == null || screens.isEmpty) {
-      return navigatePath(path);
-    }
-    tabs.setActiveIndex(index);
-    return show(stack, [...screens.map(PageRouteInfo.fromMatch)]);
+  /// Shows [section] again: a screen opened from it was closed with Back.
+  void _showSection(String section) {
+    final tabs = _shellTabs;
+    final index =
+        tabs?.stack.indexWhere((page) => page.routeData.name == section) ?? -1;
+    if (index >= 0) tabs?.setActiveIndex(index);
+  }
+
+  /// Navigates the absolute [path] from this router. `navigatePath` asks the
+  /// deepest router first, and the shell's catch-all there would take any
+  /// absolute path as an unknown address of its own.
+  Future<void> _navigateInShell(String path) =>
+      navigateAll(matcher.match(path, includePrefixMatches: true) ?? const []);
+
+  TabsRouter? get _shellTabs => innerRouterOf<StackRouter>(
+    RootNavigationRoute.name,
+  )?.innerRouterOf<TabsRouter>(MainNavigationRoute.name);
+
+  /// Where [path] opens in the mounted shell: its section's tab, that tab's
+  /// stack (null until the section is opened) and the screens of the path,
+  /// from the section's first one. Null outside the shell.
+  ({
+    TabsRouter tabs,
+    int index,
+    RouteMatch<dynamic> section,
+    StackRouter? stack,
+    List<PageRouteInfo> screens,
+    RouteMatch<dynamic> screen,
+  })?
+  _shellTargetOf(String path) {
+    final tabs = _shellTabs;
+    final section = _sectionMatch(
+      matcher.match(path, includePrefixMatches: true),
+    );
+    if (tabs == null || section == null) return null;
+    final screens = section.children;
+    final index = tabs.stack.indexWhere(
+      (page) =>
+          page.routeData.name == section.name &&
+          page.routeData.path == section.path,
+    );
+    final screen = screens?.lastOrNull;
+    if (index < 0 || screens == null || screen == null) return null;
+    return (
+      tabs: tabs,
+      index: index,
+      section: section,
+      stack: tabs.stackRouterOfIndex(index),
+      screens: [...screens.map(PageRouteInfo.fromMatch)],
+      screen: screen,
+    );
   }
 
   /// The match of the section in [matches] (those of an address), the one
@@ -104,7 +183,8 @@ class AdminAppRouter extends RootStackRouter {
     while (level != null && level.isNotEmpty) {
       for (final match in level) {
         if (match.name == MainNavigationRoute.name) {
-          return match.children?.firstOrNull;
+          // With the prefix matches the home comes before the section.
+          return match.children?.lastOrNull;
         }
       }
       level = level

@@ -75,9 +75,13 @@ class _AppState extends State<App> {
         onGenerateTitle: (context) => context.l10n.adminAppTitle,
         routerConfig: _appRouter.config(
           includePrefixMatches: true,
-          rebuildStackOnDeepLink: true,
+          deepLinkTransformer: _appRouter.knownAddress,
+          // Browser Back, Forward and an edited address move inside the
+          // mounted screens (no `rebuildStackOnDeepLink`), so the session
+          // is not checked again and the lists keep their state.
           navigatorObservers: () => [
             TalkerRouteObserver(context.di<Talker>()),
+            ..._appRouter.navigatorObservers(),
           ],
         ),
         theme: KezinTheme.light(),
