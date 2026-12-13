@@ -146,8 +146,8 @@ class ShellHarness {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    if (fromAddressBar) {
-      tester.platformDispatcher.defaultRouteNameTestValue = initialPath!;
+    if (fromAddressBar && initialPath != null) {
+      tester.platformDispatcher.defaultRouteNameTestValue = initialPath;
       addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
     }
     router = AdminAppRouter();
