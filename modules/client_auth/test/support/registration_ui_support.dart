@@ -152,6 +152,25 @@ Future<void> goToProfile(
   DateTime? dateOfBirth,
   bool viaCalendar = true,
 }) async {
+  await fillBirthDate(
+    tester,
+    l10n,
+    dateOfBirth: dateOfBirth,
+    viaCalendar: viaCalendar,
+  );
+  await tapAndSettle(tester, registrationContinue(l10n));
+  expect(find.text(l10n.registrationProfileHeadline), findsOneWidget);
+}
+
+/// Reaches the date of birth and fills it ([dateOfBirth], 30 years ago by
+/// default), picked in the calendar or set on the bloc: "Continue" is
+/// enabled and not tapped.
+Future<void> fillBirthDate(
+  WidgetTester tester,
+  ClientAuthLocalizations l10n, {
+  DateTime? dateOfBirth,
+  bool viaCalendar = true,
+}) async {
   final today = almatyToday();
   await goToBirthDate(tester, l10n);
   final date = dateOfBirth ?? DateTime(today.year - 30, today.month);
@@ -164,6 +183,4 @@ Future<void> goToProfile(
         .add(RegistrationEvent.dateOfBirthChanged(date));
     await settleClient(tester);
   }
-  await tapAndSettle(tester, registrationContinue(l10n));
-  expect(find.text(l10n.registrationProfileHeadline), findsOneWidget);
 }
