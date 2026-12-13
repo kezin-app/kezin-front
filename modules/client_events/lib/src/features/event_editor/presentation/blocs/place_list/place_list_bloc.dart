@@ -25,6 +25,11 @@ class PlaceListBloc extends Bloc<PlaceListEvent, PlaceListState> {
   ) : super(PlaceListState(categoryId: params.categoryId)) {
     on<_Started>(_onRequest, transformer: restartable());
     on<_CategoriesRequested>(_onCategories, transformer: restartable());
+    on<_LanguageChanged>((event, emit) {
+      _generation++;
+      add(PlaceListEvent.categoriesRequested(event.languageCode));
+      return _load(emit);
+    }, transformer: restartable());
     on<_QueryChanged>(_onQueryChanged, transformer: restartable());
     on<_CategorySelected>(_onCategorySelected, transformer: restartable());
   }
@@ -37,12 +42,16 @@ class PlaceListBloc extends Bloc<PlaceListEvent, PlaceListState> {
 
   static const debounce = Duration(milliseconds: 300);
 
+  /// Counts the language changes: each makes a running load stale.
+  int _generation = 0;
+
   /// Loads the places of the current query and category. An answer to a
-  /// query or a category that has changed since is dropped.
+  /// query, a category or a language that has changed since is dropped.
   Future<void> _load(Emitter<PlaceListState> emit) async {
     emit(state.copyWith(status: const StateStatus.loading()));
     final query = state.query;
     final categoryId = state.categoryId;
+    final generation = _generation;
     final request = ListEventPlacesParams(
       query: query,
       categoryId: categoryId,
@@ -50,7 +59,11 @@ class PlaceListBloc extends Bloc<PlaceListEvent, PlaceListState> {
       endAt: params.endAt,
     );
     final result = await _listPlaces(request);
-    if (state.query != query || state.categoryId != categoryId) return;
+    if (generation != _generation ||
+        state.query != query ||
+        state.categoryId != categoryId) {
+      return;
+    }
     result.fold(
       (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
       (places) => emit(

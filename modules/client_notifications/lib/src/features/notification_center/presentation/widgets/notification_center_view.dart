@@ -17,7 +17,8 @@ import 'package:shared/shared.dart';
 /// newest first, grouped Today / Earlier, unread highlighted. A tap marks the
 /// item read and opens its target through the route contracts. [banner]
 /// (the push explanation or denied banner, Story 110.2) sits above the
-/// list, and a push received while the center is open reloads it.
+/// list. A push received while the center is open reloads it, and so does a
+/// new interface language: the server writes the texts (BRQ-14 AC2).
 class NotificationCenterView extends StatelessWidget {
   const NotificationCenterView({required this.userId, this.banner, super.key});
 
@@ -30,7 +31,12 @@ class NotificationCenterView extends StatelessWidget {
     create: (context) =>
         context.di<NotificationCenterBloc>(param1: userId)
           ..add(const NotificationCenterStarted()),
-    child: _ReloadOnPush(child: _CenterBody(banner: banner)),
+    child: InterfaceLanguageListener(
+      onChanged: (context, _) => context.read<NotificationCenterBloc>().add(
+        const NotificationCenterStarted(),
+      ),
+      child: _ReloadOnPush(child: _CenterBody(banner: banner)),
+    ),
   );
 }
 

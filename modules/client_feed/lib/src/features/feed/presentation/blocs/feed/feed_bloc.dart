@@ -15,8 +15,9 @@ part 'feed_state.dart';
 /// 1 loads on start, retry and pull to refresh; the next page appends. One
 /// request runs at a time: a request that arrives meanwhile is dropped. A
 /// change of the "near you" selection (S6) is kept for every later page and
-/// loads the first page again; it is never dropped, and a load that started
-/// with an older selection is discarded.
+/// loads the first page again. A change of the interface language (BRQ-14
+/// AC2) loads it again too and keeps the list until the answer. Neither is
+/// ever dropped, and a load that started before the change is discarded.
 @injectable
 class FeedBloc extends Bloc<FeedEvent, FeedState> {
   FeedBloc(this._loadFeed) : super(const FeedState()) {
@@ -25,7 +26,10 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
     on<FeedEvent>(
       _onEvent,
       transformer: (events, mapper) => droppable<FeedEvent>().call(
-        events.where((event) => event is! FeedNearYouChanged),
+        events.where(
+          (event) =>
+              event is! FeedNearYouChanged && event is! FeedLanguageChanged,
+        ),
         mapper,
       ),
     );
@@ -33,9 +37,16 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
       (event, emit) => _onNearYouChanged(event.near, emit),
       transformer: restartable(),
     );
+    on<FeedLanguageChanged>(
+      (event, emit) => _onLanguageChanged(emit),
+      transformer: restartable(),
+    );
   }
 
   NearYouSelection _near = const NearYouNothing();
+
+  /// Counts the changes that make a running load stale.
+  int _generation = 0;
 
   final LoadFeedUseCase _loadFeed;
 
@@ -44,7 +55,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
         FeedStarted() || FeedRetried() => _onFirstPage(emit),
         FeedRefreshed() => _onRefreshed(emit),
         FeedNextPageRequested() => _onNextPage(emit),
-        FeedNearYouChanged() => Future.value(),
+        FeedNearYouChanged() || FeedLanguageChanged() => Future.value(),
       };
 
   Future<void> _onNearYouChanged(
@@ -53,7 +64,13 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   ) {
     if (near == _near) return Future.value();
     _near = near;
+    _generation++;
     return _onFirstPage(emit);
+  }
+
+  Future<void> _onLanguageChanged(Emitter<FeedState> emit) {
+    _generation++;
+    return state.status.isSuccess ? _onRefreshed(emit) : _onFirstPage(emit);
   }
 
   Future<void> _onFirstPage(Emitter<FeedState> emit) async {
@@ -62,10 +79,10 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
           ? state.copyWith(isRetrying: true)
           : const FeedState(status: StateStatus.loading()),
     );
-    final near = _near;
-    final result = await _loadFeed(LoadFeedParams(near: near));
-    // The selection changed meanwhile: its own load answers.
-    if (near != _near) return;
+    final generation = _generation;
+    final result = await _loadFeed(LoadFeedParams(near: _near));
+    // The selection or the language changed meanwhile: its own load answers.
+    if (generation != _generation) return;
     result.fold(
       (failure) => emit(FeedState(status: StateStatus.error(failure))),
       (page) => emit(
@@ -83,10 +100,16 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   /// Pull to refresh keeps the list on screen until the answer arrives; a
   /// failure keeps it too and says so.
   Future<void> _onRefreshed(Emitter<FeedState> emit) async {
-    emit(state.copyWith(isRefreshing: true, refreshFailure: null));
-    final near = _near;
-    final result = await _loadFeed(LoadFeedParams(near: near));
-    if (near != _near) return;
+    emit(
+      state.copyWith(
+        isRefreshing: true,
+        isLoadingMore: false,
+        refreshFailure: null,
+      ),
+    );
+    final generation = _generation;
+    final result = await _loadFeed(LoadFeedParams(near: _near));
+    if (generation != _generation) return;
     result.fold(
       (failure) => emit(
         state.events.isEmpty
@@ -108,11 +131,11 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   Future<void> _onNextPage(Emitter<FeedState> emit) async {
     if (!state.hasNext || state.isRefreshing || !state.status.isSuccess) return;
     emit(state.copyWith(isLoadingMore: true, loadMoreFailure: null));
-    final near = _near;
+    final generation = _generation;
     final result = await _loadFeed(
-      LoadFeedParams(page: state.page + 1, near: near),
+      LoadFeedParams(page: state.page + 1, near: _near),
     );
-    if (near != _near) return;
+    if (generation != _generation) return;
     result.fold(
       (failure) => emit(
         state.copyWith(isLoadingMore: false, loadMoreFailure: failure),

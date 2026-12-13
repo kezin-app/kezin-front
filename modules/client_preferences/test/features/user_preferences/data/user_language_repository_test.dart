@@ -115,6 +115,22 @@ void main() {
       ).called(1);
     });
 
+    test('a language the system settings refuse is not stored', () async {
+      when(() => system.write(any())).thenThrow(Exception('refused'));
+
+      final result = await repository.setLanguage(UserLanguage.en);
+
+      expect(result.isLeft(), isTrue);
+      // The requests keep asking for the language still on screen.
+      verifyNever(
+        () => local.setUserPreference(
+          key: 'language_code',
+          value: any(named: 'value'),
+        ),
+      );
+      verifyNever(() => sync.push(any()));
+    });
+
     test(
       '"system default" clears the language in the system settings',
       () async {

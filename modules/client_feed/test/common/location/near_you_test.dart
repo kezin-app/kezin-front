@@ -10,8 +10,10 @@ import 'package:client_feed/src/common/location/domain/entities/near_you_distric
 import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
 import 'package:client_feed/src/common/location/domain/repositories/device_location_repository.dart';
+import 'package:client_feed/src/common/location/domain/repositories/districts_repository.dart';
 import 'package:client_feed/src/common/location/domain/repositories/near_you_preferences_repository.dart';
 import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/name_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart';
@@ -36,6 +38,8 @@ const _d2 = NearYouDistrict(id: 'd2', name: 'Alatau');
 class _MockLocation extends Mock implements DeviceLocationRepository {}
 
 class _MockPreferences extends Mock implements NearYouPreferencesRepository {}
+
+class _MockDistricts extends Mock implements DistrictsRepository {}
 
 class _MockPlatform extends Mock implements LocationPlatform {}
 
@@ -305,6 +309,7 @@ void main() {
   group('NearYouBloc', () {
     late _MockLocation location;
     late _MockPreferences preferences;
+    late _MockDistricts districts;
     late NearYouBloc bloc;
     var permission = DeviceLocationPermission.askable;
     var explained = false;
@@ -313,6 +318,7 @@ void main() {
     setUp(() {
       location = _MockLocation();
       preferences = _MockPreferences();
+      districts = _MockDistricts();
       permission = DeviceLocationPermission.askable;
       explained = false;
       requestResult = DeviceLocationPermission.granted;
@@ -337,12 +343,58 @@ void main() {
         ReadNearYouDistrictUseCase(preferences),
         SaveNearYouDistrictUseCase(preferences),
         OpenLocationSettingsUseCase(location),
+        NameNearYouDistrictUseCase(districts, preferences),
       );
       addTearDown(() => unawaited(bloc.close()));
     });
 
     Future<void> settle() =>
         Future<void>.delayed(const Duration(milliseconds: 20));
+
+    group('the interface language changed (BRQ-14 AC2)', () {
+      const russian = NearYouDistrict(id: 'd1', name: 'Медеу');
+      const change = NearYouEvent.languageChanged(
+        cityId: 'city-1',
+        languageCode: 'ru',
+      );
+
+      void answer(Either<Failure, List<NearYouDistrict>> result) => when(
+        () => districts.list(cityId: 'city-1', languageCode: 'ru'),
+      ).thenAnswer((_) async => result);
+
+      test('the chosen district is named and kept in it', () async {
+        answer(const Right([_d2, russian]));
+        bloc.add(const NearYouEvent.districtPicked(_d1));
+        await settle();
+
+        bloc.add(change);
+        await settle();
+
+        expect(bloc.state.district, russian);
+        verify(() => preferences.saveDistrict(russian)).called(1);
+      });
+
+      test('a district not listed, or no answer, keeps its name', () async {
+        bloc.add(const NearYouEvent.districtPicked(_d1));
+        await settle();
+        for (final result in <Either<Failure, List<NearYouDistrict>>>[
+          const Right([_d2]),
+          const Left(NoConnectionFailure(source: 'test')),
+        ]) {
+          answer(result);
+          bloc.add(change);
+          await settle();
+          expect(bloc.state.district, _d1);
+        }
+      });
+
+      test('without a district nothing is asked', () async {
+        bloc.add(change);
+        await settle();
+
+        verifyZeroInteractions(districts);
+      });
+    });
 
     test('start with a never-asked permission changes nothing', () async {
       bloc.add(const NearYouEvent.started());
@@ -474,11 +526,13 @@ void main() {
   group('widgets', () {
     late _MockLocation location;
     late _MockPreferences preferences;
+    late _MockDistricts districts;
     late NearYouBloc bloc;
 
     setUp(() {
       location = _MockLocation();
       preferences = _MockPreferences();
+      districts = _MockDistricts();
       when(
         location.permission,
       ).thenAnswer(
@@ -494,6 +548,7 @@ void main() {
         ReadNearYouDistrictUseCase(preferences),
         SaveNearYouDistrictUseCase(preferences),
         OpenLocationSettingsUseCase(location),
+        NameNearYouDistrictUseCase(districts, preferences),
       );
       addTearDown(() => unawaited(bloc.close()));
     });

@@ -7,13 +7,15 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// «Популярные места» (BRQ-04 S7.1): a name search, the category chips and
 /// the places grouped "Nature" and "Venues"; a name search shows what it
 /// found as one list. A catalog that did not load takes the place of the
 /// list with Retry (A21). With [canEnterAddress] the texts point to "Enter
 /// address", the bottom action of the picker screen; without it the list is
-/// only looked through.
+/// only looked through. Everything loads again in a new interface language
+/// (BRQ-14 AC2).
 class PlaceListView extends StatelessWidget {
   const PlaceListView({
     required this.onOpen,
@@ -32,75 +34,80 @@ class PlaceListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final bloc = context.read<PlaceListBloc>();
-    return BlocBuilder<PlaceListBloc, PlaceListState>(
-      builder: (context, state) {
-        final failed = state.status.isError;
-        return ListView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.only(
-            top: KezinSpacing.spacing16,
-            bottom:
-                KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
-          ),
-          children: [
-            Padding(
-              padding: _inset,
-              child: KezinSearchBar(
-                placeholder: l10n.eventPlaceSearchLabel,
-                enabled: !failed,
-                onChanged: (value) =>
-                    bloc.add(PlaceListEvent.queryChanged(value)),
-              ),
+    return InterfaceLanguageListener(
+      onChanged: (_, languageCode) =>
+          bloc.add(PlaceListEvent.languageChanged(languageCode)),
+      child: BlocBuilder<PlaceListBloc, PlaceListState>(
+        builder: (context, state) {
+          final failed = state.status.isError;
+          return ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.only(
+              top: KezinSpacing.spacing16,
+              bottom:
+                  KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
             ),
-            if (!failed) ...[
-              const SizedBox(height: KezinSpacing.spacing24),
-              const PlaceCategoryChips(),
-            ],
-            const SizedBox(height: KezinSpacing.spacing24),
-            Padding(
-              padding: _inset,
-              child: switch (state.status) {
-                ErrorStateStatus() => KezinStateView(
-                  type: KezinStateViewType.offline,
-                  title: l10n.eventPlaceCatalogErrorTitle,
-                  description: canEnterAddress
-                      ? l10n.eventPlaceCatalogErrorDescription
-                      : l10n.eventPlaceBrowseErrorDescription,
-                  actionLabel: l10n.eventPlaceRetry,
-                  onAction: () => bloc.add(const PlaceListEvent.started()),
+            children: [
+              Padding(
+                padding: _inset,
+                child: KezinSearchBar(
+                  placeholder: l10n.eventPlaceSearchLabel,
+                  enabled: !failed,
+                  onChanged: (value) =>
+                      bloc.add(PlaceListEvent.queryChanged(value)),
                 ),
-                SuccessStateStatus() when state.places.isEmpty =>
-                  KezinStateView(
-                    title: l10n.eventPlaceEmptyTitle,
-                    description: switch ((
-                      state.isSearchResult,
-                      canEnterAddress,
-                    )) {
-                      (true, true) => l10n.eventPlaceEmptyDescription,
-                      (true, false) => l10n.eventPlaceBrowseEmptyDescription,
-                      (false, true) => l10n.eventPlaceEmptyCategoryDescription,
-                      (false, false) =>
-                        l10n.eventPlaceBrowseEmptyCategoryDescription,
-                    },
+              ),
+              if (!failed) ...[
+                const SizedBox(height: KezinSpacing.spacing24),
+                const PlaceCategoryChips(),
+              ],
+              const SizedBox(height: KezinSpacing.spacing24),
+              Padding(
+                padding: _inset,
+                child: switch (state.status) {
+                  ErrorStateStatus() => KezinStateView(
+                    type: KezinStateViewType.offline,
+                    title: l10n.eventPlaceCatalogErrorTitle,
+                    description: canEnterAddress
+                        ? l10n.eventPlaceCatalogErrorDescription
+                        : l10n.eventPlaceBrowseErrorDescription,
+                    actionLabel: l10n.eventPlaceRetry,
+                    onAction: () => bloc.add(const PlaceListEvent.started()),
                   ),
-                SuccessStateStatus() when state.isSearchResult =>
-                  PlaceSearchResults(
+                  SuccessStateStatus() when state.places.isEmpty =>
+                    KezinStateView(
+                      title: l10n.eventPlaceEmptyTitle,
+                      description: switch ((
+                        state.isSearchResult,
+                        canEnterAddress,
+                      )) {
+                        (true, true) => l10n.eventPlaceEmptyDescription,
+                        (true, false) => l10n.eventPlaceBrowseEmptyDescription,
+                        (false, true) =>
+                          l10n.eventPlaceEmptyCategoryDescription,
+                        (false, false) =>
+                          l10n.eventPlaceBrowseEmptyCategoryDescription,
+                      },
+                    ),
+                  SuccessStateStatus() when state.isSearchResult =>
+                    PlaceSearchResults(
+                      places: state.places,
+                      eventAt: bloc.params.startAt,
+                      canEnterAddress: canEnterAddress,
+                      onOpen: onOpen,
+                    ),
+                  SuccessStateStatus() => PlaceGroups(
                     places: state.places,
                     eventAt: bloc.params.startAt,
-                    canEnterAddress: canEnterAddress,
                     onOpen: onOpen,
                   ),
-                SuccessStateStatus() => PlaceGroups(
-                  places: state.places,
-                  eventAt: bloc.params.startAt,
-                  onOpen: onOpen,
-                ),
-                _ => const KezinSkeleton(type: KezinSkeletonType.card),
-              },
-            ),
-          ],
-        );
-      },
+                  _ => const KezinSkeleton(type: KezinSkeletonType.card),
+                },
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

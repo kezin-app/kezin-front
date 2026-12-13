@@ -867,6 +867,74 @@ String toString() {
 /// @nodoc
 
 
+class _LanguageChanged implements EventEditorEvent {
+  const _LanguageChanged({required this.languageCode});
+  
+
+ final  String languageCode;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LanguageChangedCopyWith<_LanguageChanged> get copyWith => __$LanguageChangedCopyWithImpl<_LanguageChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageChanged&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,languageCode);
+}
+
+@override
+String toString() {
+    return 'EventEditorEvent.languageChanged(languageCode: $languageCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LanguageChangedCopyWith<$Res> implements $EventEditorEventCopyWith<$Res> {
+  factory _$LanguageChangedCopyWith(_LanguageChanged value, $Res Function(_LanguageChanged) _then) = __$LanguageChangedCopyWithImpl;
+@useResult
+$Res call({
+ String languageCode
+});
+
+
+
+
+}
+/// @nodoc
+class __$LanguageChangedCopyWithImpl<$Res>
+    implements _$LanguageChangedCopyWith<$Res> {
+  __$LanguageChangedCopyWithImpl(this._self, this._then);
+
+  final _LanguageChanged _self;
+  final $Res Function(_LanguageChanged) _then;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,}) {
+  return _then(_LanguageChanged(
+languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class _ConnectionRetried implements EventEditorEvent {
   const _ConnectionRetried({required this.languageCode});
   

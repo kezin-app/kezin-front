@@ -66,6 +66,12 @@ sealed class EventEditorEvent with _$EventEditorEvent {
   /// The Organizer closed a confirmation without saving.
   const factory EventEditorEvent.saveDismissed() = _SaveDismissed;
 
+  /// The interface language changed (BRQ-14 AC2): the categories load again,
+  /// named in [languageCode]; the Draft stays as it is.
+  const factory EventEditorEvent.languageChanged({
+    required String languageCode,
+  }) = _LanguageChanged;
+
   /// "Retry" on the offline banner.
   const factory EventEditorEvent.connectionRetried({
     required String languageCode,

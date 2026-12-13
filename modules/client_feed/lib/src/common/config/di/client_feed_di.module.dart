@@ -74,6 +74,8 @@ import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_
     as _i962;
 import 'package:client_feed/src/common/location/domain/usecases/list_near_you_districts_use_case.dart'
     as _i816;
+import 'package:client_feed/src/common/location/domain/usecases/name_near_you_district_use_case.dart'
+    as _i390;
 import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart'
     as _i516;
 import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart'
@@ -323,15 +325,6 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i70.FinishOnboardingUseCase>(),
       ),
     );
-    gh.factory<_i927.NearYouBloc>(
-      () => _i927.NearYouBloc(
-        gh<_i764.ResolveNearYouUseCase>(),
-        gh<_i962.AcceptNearYouExplanationUseCase>(),
-        gh<_i647.ReadNearYouDistrictUseCase>(),
-        gh<_i855.SaveNearYouDistrictUseCase>(),
-        gh<_i516.OpenLocationSettingsUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i928.SetFeedModeUseCase>(
       () => _i928.SetFeedModeUseCase(
         gh<_i51.FeedModeRepository>(),
@@ -391,6 +384,12 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i720.SessionStatusRepository>(),
       ),
     );
+    gh.lazySingleton<_i390.NameNearYouDistrictUseCase>(
+      () => _i390.NameNearYouDistrictUseCase(
+        gh<_i216.DistrictsRepository>(),
+        gh<_i821.NearYouPreferencesRepository>(),
+      ),
+    );
     gh.lazySingleton<_i816.ListNearYouDistrictsUseCase>(
       () => _i816.ListNearYouDistrictsUseCase(gh<_i216.DistrictsRepository>()),
     );
@@ -417,6 +416,16 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i310.DistrictPickerBloc>(
       () => _i310.DistrictPickerBloc(gh<_i816.ListNearYouDistrictsUseCase>()),
+    );
+    gh.factory<_i927.NearYouBloc>(
+      () => _i927.NearYouBloc(
+        gh<_i764.ResolveNearYouUseCase>(),
+        gh<_i962.AcceptNearYouExplanationUseCase>(),
+        gh<_i647.ReadNearYouDistrictUseCase>(),
+        gh<_i855.SaveNearYouDistrictUseCase>(),
+        gh<_i516.OpenLocationSettingsUseCase>(),
+        gh<_i390.NameNearYouDistrictUseCase>(),
+      ),
     );
     gh.factory<_i178.PopularPlacesBloc>(
       () => _i178.PopularPlacesBloc(gh<_i905.LoadPopularPlacesUseCase>()),

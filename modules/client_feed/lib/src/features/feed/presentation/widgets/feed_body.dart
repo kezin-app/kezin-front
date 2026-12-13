@@ -9,6 +9,7 @@ import 'package:client_feed/src/common/filters/presentation/widgets/feed_filter_
 import 'package:client_feed/src/common/location/presentation/blocs/district_picker/district_picker_bloc.dart';
 import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart';
 import 'package:client_feed/src/common/location/presentation/widgets/near_you_prompt_listener.dart';
+import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
@@ -23,9 +24,10 @@ import 'package:shared/shared.dart';
 /// search and the chips, all in one scroll view. Needs a [FeedBloc] above
 /// it. A card opens the event page, the organizer the profile route; both
 /// are asked of the app through the callbacks. It reloads the feed when a
-/// filter (S3), the feed mode (S2) or the "near you" selection (S6) changes;
-/// it needs a `FeedModeBloc`, a `FeedFiltersBloc`, a `FilterOptionsBloc`, a
-/// `PopularPlacesBloc` and a `NearYouBloc` above it too.
+/// filter (S3), the feed mode (S2) or the "near you" selection (S6) changes,
+/// and everything the server names when the interface language does (BRQ-14
+/// AC2). It needs a `FeedModeBloc`, a `FeedFiltersBloc`, a
+/// `FilterOptionsBloc`, a `PopularPlacesBloc` and a `NearYouBloc` above it too.
 class FeedBody extends StatelessWidget {
   const FeedBody({
     required this.onOpenEvent,
@@ -124,16 +126,33 @@ class FeedBody extends StatelessWidget {
             ),
           ),
         ],
-        child: FeedScrollView(
-          createFilterPanel: createFilterPanel,
-          createSearch: createSearch,
-          onCreateEvent: onCreateEvent,
-          onOpenPlace: onOpenPlace,
-          onOpenAllPlaces: onOpenAllPlaces,
-          onOpenEvent: onOpenEvent,
-          onOpenOrganizer: onOpenOrganizer,
-          onWidenFilters: () => unawaited(
-            FeedFilterSheet.openAndApply(context, create: createFilterPanel),
+        child: InterfaceLanguageListener(
+          onChanged: (context, languageCode) {
+            context.read<FeedBloc>().add(const FeedEvent.languageChanged());
+            context.read<FilterOptionsBloc>().add(
+              FilterOptionsEvent.started(languageCode: languageCode),
+            );
+            context.read<PopularPlacesBloc>().add(
+              const PopularPlacesEvent.started(),
+            );
+            context.read<NearYouBloc>().add(
+              NearYouEvent.languageChanged(
+                cityId: cityId,
+                languageCode: languageCode,
+              ),
+            );
+          },
+          child: FeedScrollView(
+            createFilterPanel: createFilterPanel,
+            createSearch: createSearch,
+            onCreateEvent: onCreateEvent,
+            onOpenPlace: onOpenPlace,
+            onOpenAllPlaces: onOpenAllPlaces,
+            onOpenEvent: onOpenEvent,
+            onOpenOrganizer: onOpenOrganizer,
+            onWidenFilters: () => unawaited(
+              FeedFilterSheet.openAndApply(context, create: createFilterPanel),
+            ),
           ),
         ),
       ),

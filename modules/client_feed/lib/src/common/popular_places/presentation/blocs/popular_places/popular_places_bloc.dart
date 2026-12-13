@@ -11,12 +11,13 @@ part 'popular_places_event.dart';
 part 'popular_places_state.dart';
 
 /// The popular places of a city without events (BRQ-03 A12): maps events to
-/// states and calls one use case; a request that arrives while one runs is
-/// dropped.
+/// states and calls one use case. A newer request (another language, BRQ-14
+/// AC2) replaces one that still runs; the places shown stay until it answers,
+/// and when it fails.
 @injectable
 class PopularPlacesBloc extends Bloc<PopularPlacesEvent, PopularPlacesState> {
   PopularPlacesBloc(this._load) : super(const PopularPlacesState()) {
-    on<_Started>(_onStarted, transformer: droppable());
+    on<_Started>(_onStarted, transformer: restartable());
   }
 
   final LoadPopularPlacesUseCase _load;
@@ -25,10 +26,10 @@ class PopularPlacesBloc extends Bloc<PopularPlacesEvent, PopularPlacesState> {
     _Started event,
     Emitter<PopularPlacesState> emit,
   ) async {
-    emit(const PopularPlacesState(status: StateStatus.loading()));
+    emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _load(const NoParams());
     result.fold(
-      (failure) => emit(PopularPlacesState(status: StateStatus.error(failure))),
+      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
       (places) => emit(
         PopularPlacesState(
           status: const StateStatus.success(),

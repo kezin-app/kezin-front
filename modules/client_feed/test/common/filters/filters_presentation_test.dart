@@ -133,6 +133,29 @@ void main() {
       await bloc.stream.firstWhere((s) => s.status.isError);
       expect(bloc.state.options, _options);
     });
+
+    test('a new language replaces a load that runs (BRQ-14 AC2)', () async {
+      final english = Completer<Either<Failure, FeedFilterOptions>>();
+      when(() => loadOptions('en')).thenAnswer((_) => english.future);
+      const russian = FeedFilterOptions(
+        cities: [],
+        categories: [],
+        baseCityId: 'ru',
+      );
+      when(() => loadOptions('ru'))
+          .thenAnswer((_) async => const Right(russian));
+      final bloc = FilterOptionsBloc(loadOptions);
+      addTearDown(bloc.close);
+      bloc.add(const FilterOptionsEvent.started(languageCode: 'en'));
+      await pumpEventQueue();
+
+      bloc.add(const FilterOptionsEvent.started(languageCode: 'ru'));
+      await pumpEventQueue();
+      english.complete(const Right(_options));
+      await pumpEventQueue();
+
+      expect(bloc.state.options, russian);
+    });
   });
 
   group('FilterPanelBloc', () {

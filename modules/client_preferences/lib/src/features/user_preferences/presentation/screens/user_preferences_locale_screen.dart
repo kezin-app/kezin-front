@@ -34,9 +34,8 @@ class UserPreferencesLocaleScreen extends StatelessWidget
             // The selected row and every row while a change runs take no
             // taps, so a request is never repeated or raced.
             builder: (context, state) {
-              final loadingCode = state.status.isLoading
-                  ? state.languageCode
-                  : null;
+              final loading = state.status.isLoading;
+              final pendingCode = state.pendingLanguageCode;
               return ListView(
                 children: [
                   KezinListView(
@@ -47,12 +46,8 @@ class UserPreferencesLocaleScreen extends StatelessWidget
                             title: context.l10n.languageSystemDefault,
                             accessory: KezinSettingsAccessory.check,
                             selected: selectedLanguageCode == null,
-                            loading:
-                                state.status.isLoading &&
-                                selectedLanguageCode == null,
-                            onTap:
-                                selectedLanguageCode == null ||
-                                    state.status.isLoading
+                            loading: loading && pendingCode == null,
+                            onTap: selectedLanguageCode == null || loading
                                 ? null
                                 : () => context.read<LocaleBloc>().add(
                                     const LocaleEvent.systemSelected(),
@@ -80,10 +75,8 @@ class UserPreferencesLocaleScreen extends StatelessWidget
                               description: description,
                               accessory: KezinSettingsAccessory.check,
                               selected: selectedLanguageCode == code,
-                              loading: loadingCode == code,
-                              onTap:
-                                  selectedLanguageCode == code ||
-                                      state.status.isLoading
+                              loading: loading && pendingCode == code,
+                              onTap: selectedLanguageCode == code || loading
                                   ? null
                                   : () => context.read<LocaleBloc>().setLocale(
                                       code,

@@ -68,7 +68,12 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
       BlocProvider(create: (context) => context.di<PlaceHoursBloc>()),
     ],
-    child: this,
+    child: InterfaceLanguageListener(
+      onChanged: (context, languageCode) => context.read<EventEditorBloc>().add(
+        EventEditorEvent.languageChanged(languageCode: languageCode),
+      ),
+      child: this,
+    ),
   );
 
   static String _language(BuildContext context) =>

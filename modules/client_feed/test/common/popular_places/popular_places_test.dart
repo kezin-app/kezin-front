@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart';
 import 'package:client_feed/src/common/popular_places/data/datasources/popular_places_remote_data_source.dart';
 import 'package:client_feed/src/common/popular_places/data/mappers/popular_places_mapper.dart';
@@ -197,7 +199,7 @@ void main() {
       );
     });
 
-    test('the bloc loads the places, or the error', () async {
+    test('the bloc loads the places; a failed reload keeps them', () async {
       final load = _MockLoad();
       when(
         () => load(any()),
@@ -214,7 +216,26 @@ void main() {
       );
       bloc.add(const PopularPlacesEvent.started());
       await bloc.stream.firstWhere((s) => s.status.isError);
-      expect(bloc.state.places, isEmpty);
+      expect(bloc.state.places, [_place]);
+    });
+
+    test('a newer request replaces one that runs (BRQ-14 AC2)', () async {
+      const russian = PopularPlace(id: 'p-1', name: 'Центральный парк');
+      final old = Completer<Either<Failure, List<PopularPlace>>>();
+      final load = _MockLoad();
+      when(() => load(any())).thenAnswer((_) => old.future);
+      final bloc = PopularPlacesBloc(load);
+      addTearDown(bloc.close);
+      bloc.add(const PopularPlacesEvent.started());
+      await pumpEventQueue();
+
+      when(() => load(any())).thenAnswer((_) async => const Right([russian]));
+      bloc.add(const PopularPlacesEvent.started());
+      await pumpEventQueue();
+      old.complete(const Right([_place]));
+      await pumpEventQueue();
+
+      expect(bloc.state.places, [russian]);
     });
   });
 }

@@ -9,6 +9,11 @@ sealed class PlaceListEvent with _$PlaceListEvent {
   const factory PlaceListEvent.categoriesRequested(String languageCode) =
       _CategoriesRequested;
 
+  /// The interface language changed (BRQ-14 AC2): the places and the
+  /// category chips load again in it.
+  const factory PlaceListEvent.languageChanged(String languageCode) =
+      _LanguageChanged;
+
   const factory PlaceListEvent.queryChanged(String query) = _QueryChanged;
 
   /// Narrows the list to a category; null is "All".

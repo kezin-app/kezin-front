@@ -18,4 +18,8 @@ sealed class FeedEvent with _$FeedEvent {
   /// with it.
   const factory FeedEvent.nearYouChanged(NearYouSelection near) =
       FeedNearYouChanged;
+
+  /// The interface language changed (BRQ-14 AC2): the texts of the cards load
+  /// again in it.
+  const factory FeedEvent.languageChanged() = FeedLanguageChanged;
 }
