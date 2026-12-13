@@ -19,6 +19,11 @@ class DuplicateScreenGuard extends AutoRouteGuard {
   }
 
   @override
-  void onNavigation(NavigationResolver resolver, StackRouter router) =>
-      resolver.next(!isOnTop(router, resolver.route));
+  void onNavigation(NavigationResolver resolver, StackRouter router) {
+    final onTop = isOnTop(router, resolver.route);
+    resolver.next(!onTop);
+    // A replace takes the old screen off without a redraw and leaves that to
+    // the push, so a rejected push must still redraw the stack.
+    if (onTop) router.notifyAll(forceUrlRebuild: true);
+  }
 }

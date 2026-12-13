@@ -1,4 +1,6 @@
 import 'package:admin_app/src/shell/sidebar.dart';
+import 'package:admin_auth/admin_auth.dart';
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -206,5 +208,30 @@ void main() {
     await _wait(tester);
 
     expect(find.text('Page not found'), findsOneWidget);
+  });
+
+  testWidgets('setting a password replaces the link with sign in', (
+    tester,
+  ) async {
+    // The first demo token of the fake setup data source.
+    const token = 'kezin-setup-demo-0000000000000000000001';
+    await harness.pump(
+      tester,
+      initialPath: '/sign-in/password-setup?token=$token',
+      fromAddressBar: true,
+    );
+    await harness.emit(
+      tester,
+      const StaffSessionState(status: StateStatus.success()),
+    );
+    await _wait(tester);
+
+    final fields = find.byType(EditableText);
+    await tester.enterText(fields.first, 'a-long-passphrase-9');
+    await tester.enterText(fields.last, 'a-long-passphrase-9');
+    await tap(tester, 'Set password');
+
+    expect(url(), '/sign-in');
+    expect(find.text('Set password'), findsNothing);
   });
 }
