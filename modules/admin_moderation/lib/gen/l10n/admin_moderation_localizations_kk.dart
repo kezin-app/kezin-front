@@ -2853,4 +2853,11 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String caseReplyTextNumberHelper(String placeholder) {
     return '$placeholder орнына әр өтініш беруші өз өтінішінің нөмірін алады.';
   }
+
+  @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Автоматты түрде жарияланды, қарап шығу керек';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Тыйым салынған сөзге сәйкестік';
 }

@@ -38,6 +38,7 @@ void main() {
   });
 
   AdminReportQueueItem dto({bool overdue = false}) => AdminReportQueueItem(
+    reviewReasons: const [],
     itemKind: AdminReportQueueItemKind.caseGroup,
     caseId: null,
     caseGroupId: 'g-1',

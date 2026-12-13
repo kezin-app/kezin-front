@@ -242,6 +242,7 @@ export 'admin_reports/models/admin_report_reply_template.dart';
 export 'admin_reports/models/admin_report_reply_template_outcome.dart';
 export 'admin_reports/models/admin_report_reply_template_page_response.dart';
 export 'admin_reports/models/admin_report_restriction_kind.dart';
+export 'admin_reports/models/admin_report_review_reason.dart';
 export 'admin_reports/models/admin_report_rule_code.dart';
 export 'admin_reports/models/admin_report_sender_history.dart';
 export 'admin_reports/models/admin_report_severity.dart';

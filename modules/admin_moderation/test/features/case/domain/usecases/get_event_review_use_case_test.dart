@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 import 'package:admin_moderation/src/features/case/domain/repositories/event_review_repository.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_event_review_use_case.dart';

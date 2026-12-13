@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/event_review_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/event_review_remote_response.dart';
 import 'package:admin_moderation/src/features/case/data/repositories/event_review_repository_impl.dart';

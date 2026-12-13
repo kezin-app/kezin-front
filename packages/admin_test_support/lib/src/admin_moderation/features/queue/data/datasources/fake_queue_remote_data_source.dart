@@ -149,6 +149,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     if (!assigned && triage == null) return item;
     final deadlines = item.deadlines;
     return AdminReportQueueItem(
+      reviewReasons: item.reviewReasons,
       itemKind: item.itemKind,
       caseId: item.caseId,
       caseGroupId: item.caseGroupId,
