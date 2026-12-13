@@ -42,6 +42,19 @@ class DebugOverlay extends StatefulWidget {
 class _DebugOverlayState extends State<DebugOverlay> {
   bool _talkerOpen = false;
 
+  /// False until the first frame is laid out. A browser can give the view
+  /// focus before that, and a focus search over a button without a size
+  /// throws.
+  bool _laidOut = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _laidOut = true);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDevelopment =
@@ -64,11 +77,14 @@ class _DebugOverlayState extends State<DebugOverlay> {
           PositionedDirectional(
             bottom: KezinSpacing.spacing20,
             end: KezinSpacing.spacing20,
-            child: KezinButton(
-              label: context.l10n.debugTalkerOpen,
-              onPressed: _openTalker,
-              size: KezinButtonSize.small,
-              expand: false,
+            child: ExcludeFocus(
+              excluding: !_laidOut,
+              child: KezinButton(
+                label: context.l10n.debugTalkerOpen,
+                onPressed: _openTalker,
+                size: KezinButtonSize.small,
+                expand: false,
+              ),
             ),
           ),
         Align(
