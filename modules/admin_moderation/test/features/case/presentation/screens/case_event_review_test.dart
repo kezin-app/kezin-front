@@ -280,6 +280,19 @@ void main() {
       expect(find.textContaining('Overdue: '), findsWidgets);
     });
 
+    testWidgets('a decided review counts nothing down', (tester) async {
+      await pump(
+        tester,
+        openedCase(
+          _reviewCase(status: ReportCaseStatus.decided, overdue: true),
+        ),
+      );
+
+      expect(find.text('Maximum decision time'), findsOneWidget);
+      expect(find.textContaining('Overdue: '), findsNothing);
+      expect(find.textContaining('overdue'), findsNothing);
+    });
+
     testWidgets('a two-person event is marked "Always reviewed"', (
       tester,
     ) async {
