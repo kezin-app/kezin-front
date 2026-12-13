@@ -190,7 +190,7 @@ class AdminNotificationsClient {
     /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
     String? acceptLanguage,
 
-    /// `true` on a request the Web Admin sends on its own (a poll, not an action of the staff member). It is authorized like any other request and does not count as activity for the 30-minute idle expiry (Decision D-37, DECISIONS.md). Trace BRQ-13 A16, R11.
+    /// `true` on a request the Web Admin sends on its own (a poll, not an action of the staff member). It is authorized like any other request and does not count as activity for the 30-minute idle expiry (Decision D-38, DECISIONS.md). Trace BRQ-13 A16, R11.
     bool? xBackgroundRequest,
     int? pageNumber,
     int? limit,
