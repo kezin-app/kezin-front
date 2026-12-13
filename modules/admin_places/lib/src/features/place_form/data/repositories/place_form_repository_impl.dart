@@ -17,13 +17,29 @@ class PlaceFormRepositoryImpl implements PlaceFormRepository {
   final PlaceFormRemoteDataSource _remote;
   final PlaceReferenceRemoteDataSource _reference;
 
+  /// Reading one place takes nothing but its id, so a `422` means the id in
+  /// the address is malformed: no such place exists.
+  static Failure _missingWhenMalformed(Failure failure) {
+    if (failure is! AdminApiFailure || failure.statusCode != 422) {
+      return failure;
+    }
+    return AdminApiFailure(
+      source: failure.source,
+      statusCode: 404,
+      errorCode: 'PLACE_NOT_FOUND',
+      details: const FailureDetails(statusCode: 404),
+    );
+  }
+
   @override
   FutureEither<PlaceDetails> get(String placeId) async {
     final source = '$runtimeType.get';
     try {
       return Right((await _remote.get(placeId)).toEntity());
     } on Object catch (error) {
-      return Left(error.toAdminApiFailure(source: source));
+      return Left(
+        _missingWhenMalformed(error.toAdminApiFailure(source: source)),
+      );
     }
   }
 

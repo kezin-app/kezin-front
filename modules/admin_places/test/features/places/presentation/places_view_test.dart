@@ -1,9 +1,11 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_places/src/common/domain/entities/place_enums.dart';
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/places/domain/entities/place.dart';
 import 'package:admin_places/src/features/places/domain/usecases/change_place_state_use_case.dart';
 import 'package:admin_places/src/features/places/domain/usecases/list_places_use_case.dart';
+import 'package:admin_places/src/features/places/domain/usecases/watch_place_changes_use_case.dart';
 import 'package:admin_places/src/features/places/presentation/blocs/place_state_change/place_state_change_bloc.dart';
 import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart';
 import 'package:admin_places/src/features/places/presentation/widgets/places_view.dart';
@@ -102,7 +104,10 @@ void main() {
     tester.view.physicalSize = const Size(2200, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final places = PlacesBloc(list)..add(const PlacesStartedEvent());
+    final places = PlacesBloc(
+      list,
+      WatchPlaceChangesUseCase(PlaceCatalogChanges()),
+    )..add(const PlacesStartedEvent());
     addTearDown(places.close);
     final changes = PlaceStateChangeBloc(change);
     addTearDown(changes.close);

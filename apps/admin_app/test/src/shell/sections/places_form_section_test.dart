@@ -4,6 +4,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';
@@ -22,6 +23,35 @@ void main() {
     ),
     matching: find.byType(EditableText),
   );
+
+  /// Fills the new-place form with a nature place and saves it.
+  Future<void> addPlace(WidgetTester tester) async {
+    Finder field(String label) => find.descendant(
+      of: find.byWidgetPredicate(
+        (widget) =>
+            (widget is KezinTextField && widget.label == label) ||
+            (widget is KezinTextArea && widget.label == label),
+      ),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(field('Name · RU'), 'Аааа новое место');
+    await tester.enterText(field('Name · KK'), 'Аааа жаңа орын');
+    await tester.enterText(field('Name · EN'), 'Aaaa new place');
+    await tester.enterText(field('Entry · RU'), 'Вход свободный');
+    await tester.ensureVisible(find.text('Choose on the map'));
+    await tester.pump();
+    await tester.tap(find.text('Choose on the map'));
+    await ShellHarness.settle(tester);
+    await tester.enterText(field('Name or address'), 'ko');
+    await ShellHarness.settle(tester);
+    await tester.tap(find.byType(KezinLocationCard).first);
+    await ShellHarness.settle(tester);
+    await tester.tap(find.widgetWithText(KezinButton, 'Choose this place'));
+    await ShellHarness.settle(tester);
+    await tester.tap(find.widgetWithText(KezinButton, 'Save'));
+    await tester.pump(const Duration(seconds: 1));
+    await ShellHarness.settle(tester);
+  }
 
   testWidgets('Add place opens the form and Back returns to the list', (
     tester,
@@ -44,6 +74,37 @@ void main() {
     expect(find.text('Add a place'), findsNothing);
     expect(find.text('Big Almaty Lake'), findsNothing);
     expect(find.text('Большое Алматинское озеро'), findsOneWidget);
+  });
+
+  testWidgets('a place added from the list shows up without a Refresh', (
+    tester,
+  ) async {
+    await harness.pump(tester, initialPath: sectionPath(AdminSection.places));
+    await harness.signIn(tester, AdminStaffRole.moderator);
+    await tester.pump(const Duration(seconds: 1));
+    await ShellHarness.settle(tester);
+    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await tester.pump(const Duration(seconds: 1));
+    await ShellHarness.settle(tester);
+
+    await addPlace(tester);
+
+    expect(find.text('Add a place'), findsNothing);
+    expect(find.text('Аааа новое место'), findsOneWidget);
+  });
+
+  testWidgets('a place added from the form address shows up in the list', (
+    tester,
+  ) async {
+    await harness.pump(tester, initialPath: '/home/places/new');
+    await harness.signIn(tester, AdminStaffRole.admin);
+    await tester.pump(const Duration(seconds: 1));
+    await ShellHarness.settle(tester);
+
+    await addPlace(tester);
+
+    expect(find.text('Add a place'), findsNothing);
+    expect(find.text('Аааа новое место'), findsOneWidget);
   });
 
   testWidgets('a place opens by its address and Support only reads it', (
