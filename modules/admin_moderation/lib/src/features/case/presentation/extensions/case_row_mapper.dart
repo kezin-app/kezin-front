@@ -44,6 +44,11 @@ class CaseRowMapper {
         ReportCaseStatus.closed => time.pastDeadline(item.dueAt),
         ReportCaseStatus.appealed when item.kind != ReportCaseKind.appeal =>
           time.pastDeadline(item.dueAt),
+        // No reply follows a review or staff case once it is decided.
+        ReportCaseStatus.decided
+            when item.kind == ReportCaseKind.eventReview ||
+                item.kind == ReportCaseKind.staffReport =>
+          time.pastDeadline(item.dueAt),
         _ => time.deadline(item.dueAt),
       },
     );

@@ -352,12 +352,14 @@ final class CaseDetail extends Equatable {
       status != ReportCaseStatus.closed;
 
   /// Whether the case is over: its reply or decision was sent, so no
-  /// deadline runs any more. An `appeal` case in status `appealed` still
-  /// waits for its decision.
+  /// deadline runs any more. A review or staff case has no reply, so
+  /// `decided` ends it (actions are still possible). An `appeal` case in
+  /// status `appealed` still waits for its decision.
   bool get isFinished =>
       status == ReportCaseStatus.answered ||
       status == ReportCaseStatus.closed ||
-      (status == ReportCaseStatus.appealed && !isAppeal);
+      (status == ReportCaseStatus.appealed && !isAppeal) ||
+      (status == ReportCaseStatus.decided && !hasReporter);
 
   /// Whether somebody reported the case. A pre-publication review is opened
   /// by the system and a staff case by staff, so neither has a reporter.

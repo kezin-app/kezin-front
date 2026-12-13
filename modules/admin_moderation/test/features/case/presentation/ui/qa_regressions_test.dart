@@ -163,4 +163,15 @@ void main() {
 
     expect(FakeCallControl.instance.calls(_queueList), before + 1);
   });
+
+  testWidgets('a review row in the queue shows no category', (tester) async {
+    await startAs(AdminStaffRole.moderator);
+    await _openQueue(tester);
+
+    final table = tester.widget<KezinQueueTable>(find.byType(KezinQueueTable));
+    final review = table.rows.firstWhere(
+      (row) => row.caseNumberLabel == 'C-2026-0445',
+    );
+    expect(review.categoryLabel, isNull);
+  });
 }
