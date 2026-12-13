@@ -66,6 +66,13 @@ extension LegalFailureTextX on Failure {
     };
   }
 
+  /// The address names no version: an unknown id, or a malformed one, which
+  /// the server refuses as invalid. There is nothing to retry.
+  bool get isLegalVersionMissing => const {
+    'LEGAL_DOCUMENT_NOT_FOUND',
+    'VALIDATION_FAILED',
+  }.contains(complianceErrorCode);
+
   /// The version changed or is gone while the form was open, so the page
   /// shows what the server has now.
   bool get isLegalStale => const {

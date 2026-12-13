@@ -47,7 +47,12 @@ class _UserActionViewState extends State<UserActionView> {
       // Cancelled: back to the profile the action was started from.
       // Read before leaving: this screen is gone afterwards.
       final opener = context.read<AdminPathOpener>();
-      context.backToQueue();
+      // Only this step closes: a case left open under it stays as it was.
+      if (context.router.stack.length > 1) {
+        context.router.pop();
+      } else {
+        context.backToQueue();
+      }
       opener.switchTo(AdminUsersPaths.profileOf(widget.userId));
       return;
     }

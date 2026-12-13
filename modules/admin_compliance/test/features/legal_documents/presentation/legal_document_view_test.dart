@@ -311,16 +311,26 @@ void main() {
     expect(find.text('Announced'), findsWidgets);
   });
 
-  testWidgets('a missing version shows its message and a retry', (
-    tester,
-  ) async {
-    when(() => get(any())).thenAnswer(
-      (_) async => Left(_failure(404, 'LEGAL_DOCUMENT_NOT_FOUND')),
-    );
-    await pump(tester);
-    expect(find.text('This version no longer exists.'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
-  });
+  // A malformed id is refused as invalid, an unknown one as missing.
+  for (final (status, code) in [
+    (404, 'LEGAL_DOCUMENT_NOT_FOUND'),
+    (422, 'VALIDATION_FAILED'),
+  ]) {
+    testWidgets('$code offers the way back to the documents, no retry', (
+      tester,
+    ) async {
+      when(() => get(any())).thenAnswer(
+        (_) async => Left(_failure(status, code)),
+      );
+      await pump(tester);
+      expect(find.text('Version not found'), findsOneWidget);
+      expect(
+        find.widgetWithText(KezinButton, 'Back to documents'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+    });
+  }
 
   testWidgets('a draft with a missing authoritative text says so', (
     tester,

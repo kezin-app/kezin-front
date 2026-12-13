@@ -503,6 +503,16 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   String get legalErrorNotFound => 'This version no longer exists.';
 
   @override
+  String get legalNotFoundTitle => 'Version not found';
+
+  @override
+  String get legalNotFoundDescription =>
+      'The address names no version of a legal document.';
+
+  @override
+  String get legalNotFoundBack => 'Back to documents';
+
+  @override
   String get legalErrorValidation =>
       'Some fields are not valid. Correct them and try again.';
 
@@ -979,6 +989,15 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorNotFound => 'This incident no longer exists.';
+
+  @override
+  String get incidentNotFoundTitle => 'Incident not found';
+
+  @override
+  String get incidentNotFoundDescription => 'The address names no incident.';
+
+  @override
+  String get incidentNotFoundBack => 'Back to incidents';
 
   @override
   String get incidentErrorValidation =>

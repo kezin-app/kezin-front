@@ -66,6 +66,13 @@ extension IncidentNoticeChannelLabelX on IncidentNoticeChannel {
 
 /// What the server's stable codes of the incident operations say to staff.
 extension IncidentFailureX on Failure {
+  /// The address names no incident: an unknown id, or a malformed one, which
+  /// the server refuses as invalid. There is nothing to retry.
+  bool get isIncidentMissing => const {
+    'INCIDENT_NOT_FOUND',
+    'VALIDATION_FAILED',
+  }.contains(complianceErrorCode);
+
   String incidentMessage(AdminComplianceLocalizations l10n) {
     if (details?.statusCode == 403) return l10n.complianceErrorForbidden;
     if (this is NoConnectionFailure) return l10n.complianceOfflineTitle;

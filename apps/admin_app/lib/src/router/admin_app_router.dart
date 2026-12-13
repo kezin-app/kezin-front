@@ -33,6 +33,13 @@ class AdminAppRouter extends RootStackRouter {
   @override
   late final List<AutoRouteGuard> guards = [const DuplicateScreenGuard()];
 
+  /// Told that the next address takes over the current history entry; the
+  /// app points it at its `AdminRouteInformationProvider`.
+  VoidCallback onReplaceAddress = () {};
+
+  /// The next address the browser gets replaces the current one.
+  void replaceNextAddress() => onReplaceAddress();
+
   /// The observers each navigator of this router is configured with.
   List<NavigatorObserver> navigatorObservers() => [
     screenOrigins.toObserver(),
@@ -79,6 +86,22 @@ class AdminAppRouter extends RootStackRouter {
       known ? uri : Uri(path: AdminAppNavigationPaths.unknownAddress),
     );
   }
+
+  /// The address the router reads for [uri] while nobody is signed in: the
+  /// browser keeps the sections visited before a sign-out in its history, so
+  /// an address of the shell becomes sign-in and takes over that entry.
+  Uri signedOutAddress(Uri uri) =>
+      uri.pathSegments.firstOrNull == AdminAppNavigationPaths.homeSegment
+      ? Uri(path: AdminAppNavigationPaths.signIn)
+      : uri;
+
+  /// Whether [location] is not a page of its own: the root and the splash,
+  /// shown until the session is checked. They are not reported to the
+  /// browser, so they make no history entry and a reload meanwhile keeps the
+  /// address the app was opened with.
+  static bool isTransientAddress(String? location) =>
+      location == AdminAppNavigationPaths.root ||
+      location == '/${AdminAppNavigationPaths.splashSegment}';
 
   /// Opens the absolute [path] of a screen of the shell (`/home/…`) inside
   /// the shell that is already mounted, so only its content changes and the

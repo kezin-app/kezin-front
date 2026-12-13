@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:admin_compliance/src/common/config/router/admin_compliance_router.dart';
 import 'package:admin_compliance/src/common/presentation/blocs/submit/submit_bloc.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/back_to_list_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/features/legal_documents/domain/entities/legal_document.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version/legal_version_bloc.dart';
@@ -82,6 +84,20 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
     final failure = document == null ? state.failure : null;
     if (failure != null && failure.isForbidden) {
       return const Center(child: AdminNotAvailableState());
+    }
+    if (failure != null && failure.isLegalVersionMissing) {
+      return Center(
+        child: KezinStateView(
+          title: l10n.legalNotFoundTitle,
+          description: l10n.legalNotFoundDescription,
+          actionLabel: l10n.legalNotFoundBack,
+          expandAction: false,
+          onAction: () => context.backTo(
+            AdminLegalDocumentsRoute.name,
+            const AdminLegalDocumentsRoute(),
+          ),
+        ),
+      );
     }
     if (document == null) {
       return Column(

@@ -99,27 +99,15 @@ void main() {
     final removal = Completer<Either<Failure, Unit>>();
     when(browser.deleteToken).thenAnswer((_) => removal.future);
     final navigation = await pumpApp(tester);
-    final history = tester
-        .widget<CoreNavigationListener>(find.byType(CoreNavigationListener))
-        .router
-        .navigationHistory;
-
     navigation.add(const CoreNavigationEvent.loggedOut());
     await ShellHarness.settle(tester);
     verify(browser.deleteToken).called(1);
     verifyNever(() => harness.sessionBloc.add(signOut));
-    expect(history.isUrlStateMarkedForReplace, isFalse);
 
-    // The address is marked before the session can change it.
-    bool? markedBefore;
-    when(() => harness.sessionBloc.add(signOut)).thenAnswer(
-      (_) => markedBefore = history.isUrlStateMarkedForReplace,
-    );
     removal.complete(const Right(unit));
     await ShellHarness.settle(tester);
 
     verify(() => harness.sessionBloc.add(signOut)).called(1);
-    expect(markedBefore, isTrue);
   });
 
   testWidgets('a slow token removal holds the sign-out 3 seconds at most', (

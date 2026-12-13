@@ -1010,6 +1010,24 @@ abstract class AdminComplianceLocalizations {
   /// **'This version no longer exists.'**
   String get legalErrorNotFound;
 
+  /// No description provided for @legalNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version not found'**
+  String get legalNotFoundTitle;
+
+  /// No description provided for @legalNotFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The address names no version of a legal document.'**
+  String get legalNotFoundDescription;
+
+  /// No description provided for @legalNotFoundBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to documents'**
+  String get legalNotFoundBack;
+
   /// No description provided for @legalErrorValidation.
   ///
   /// In en, this message translates to:
@@ -1855,6 +1873,24 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'This incident no longer exists.'**
   String get incidentErrorNotFound;
+
+  /// No description provided for @incidentNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident not found'**
+  String get incidentNotFoundTitle;
+
+  /// No description provided for @incidentNotFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The address names no incident.'**
+  String get incidentNotFoundDescription;
+
+  /// No description provided for @incidentNotFoundBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to incidents'**
+  String get incidentNotFoundBack;
 
   /// No description provided for @incidentErrorValidation.
   ///
