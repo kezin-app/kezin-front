@@ -1,8 +1,8 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
+import 'package:admin_moderation/src/common/domain/entities/case_registration.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/case_registration.dart';
-import 'package:admin_moderation/src/features/queue/domain/repositories/case_registration_repository.dart';
-import 'package:admin_moderation/src/features/queue/domain/usecases/register_case_use_case.dart';
+import 'package:admin_moderation/src/common/domain/repositories/case_registration_repository.dart';
+import 'package:admin_moderation/src/common/domain/usecases/register_case_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';

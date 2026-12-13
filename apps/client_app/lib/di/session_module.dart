@@ -15,12 +15,12 @@ import 'package:shared/shared.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// The objects of the session that outlive a widget or that several scopes
-/// need (BRQ-01 R6, S2, S8, A18): the root router with its guard, the
-/// incoming links, the two gates, the pending actions with their five
-/// handlers and the tab a resumed action asks for. All are lazy singletons
-/// over the one `UserBloc`, so the gate of the container, the gate of the
-/// widget tree and the screens always read the same user. Nothing is
-/// registered from a widget.
+/// need (BRQ-01 R6, S2, S8, A18): the root router with its guard, the gate
+/// that holds input while a route enters, the incoming links, the two gates,
+/// the pending actions with their five handlers and the tab a resumed action
+/// asks for. All are lazy singletons over the one `UserBloc`, so the gate of
+/// the container, the gate of the widget tree and the screens always read the
+/// same user. Nothing is registered from a widget.
 ///
 /// The router and the tab selection close with the container, after the
 /// scopes that use them are gone.
@@ -54,6 +54,8 @@ void registerSessionObjects(GetIt sl) {
       ),
       dispose: (router) => router.dispose(),
     )
+    // Holds pointers while a route enters, for every navigator of the app.
+    ..registerLazySingleton<RouteEntryInputGate>(RouteEntryInputGate.new)
     ..registerLazySingleton<IncomingLinks>(
       () => IncomingLinks(
         router: LinkRouter.kezin(),

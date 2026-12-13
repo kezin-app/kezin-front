@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_catalog.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/repositories/place_form_repository.dart';
@@ -128,7 +129,11 @@ void main() {
 
   group('SavePlaceUseCase', () {
     test('adds a new place and changes an existing one', () async {
-      final useCase = SavePlaceUseCase(repository, session);
+      final useCase = SavePlaceUseCase(
+        repository,
+        session,
+        PlaceCatalogChanges(),
+      );
       expect(
         (await useCase(SavePlaceParams(draft: natureDraft()))).isRight(),
         isTrue,
@@ -144,9 +149,10 @@ void main() {
     });
 
     test('refuses a broken form before any request, with its issues', () async {
-      final result = await SavePlaceUseCase(repository, session)(
-        SavePlaceParams(draft: natureDraft(nameRu: '')),
-      );
+      final result =
+          await SavePlaceUseCase(repository, session, PlaceCatalogChanges())(
+            SavePlaceParams(draft: natureDraft(nameRu: '')),
+          );
       final failure = result.swap().getOrElse(() => throw StateError('ok'));
       expect(failure, isA<PlaceFormInvalidFailure>());
       expect((failure as PlaceFormInvalidFailure).issues, isNotEmpty);
@@ -156,18 +162,20 @@ void main() {
     test('Support is forbidden without a request', () async {
       when(() => session.currentStaff)
           .thenReturn(_staff(AdminStaffRole.support));
-      final result = await SavePlaceUseCase(repository, session)(
-        SavePlaceParams(draft: natureDraft()),
-      );
+      final result =
+          await SavePlaceUseCase(repository, session, PlaceCatalogChanges())(
+            SavePlaceParams(draft: natureDraft()),
+          );
       expect(_code(result), 'FORBIDDEN');
       verifyNever(() => repository.create(any()));
     });
 
     test('nobody signed in is unauthorized without a request', () async {
       when(() => session.currentStaff).thenReturn(null);
-      final result = await SavePlaceUseCase(repository, session)(
-        SavePlaceParams(draft: natureDraft()),
-      );
+      final result =
+          await SavePlaceUseCase(repository, session, PlaceCatalogChanges())(
+            SavePlaceParams(draft: natureDraft()),
+          );
       expect(result.isLeft(), isTrue);
       verifyNever(() => repository.create(any()));
     });
@@ -183,9 +191,10 @@ void main() {
           ),
         ),
       );
-      final result = await SavePlaceUseCase(repository, session)(
-        SavePlaceParams(placeId: 'place-1', draft: natureDraft()),
-      );
+      final result =
+          await SavePlaceUseCase(repository, session, PlaceCatalogChanges())(
+            SavePlaceParams(placeId: 'place-1', draft: natureDraft()),
+          );
       expect(_code(result), 'PLACE_ARCHIVED');
     });
   });
@@ -195,7 +204,11 @@ void main() {
       'saves the place as the server holds it with confirm_checked',
       () async {
         final result =
-            await ConfirmPlaceInformationUseCase(repository, session)(
+            await ConfirmPlaceInformationUseCase(
+              repository,
+              session,
+              PlaceCatalogChanges(),
+            )(
               'place-1',
             );
         expect(result.isRight(), isTrue);
@@ -212,9 +225,14 @@ void main() {
     test('Support is forbidden without a request', () async {
       when(() => session.currentStaff)
           .thenReturn(_staff(AdminStaffRole.support));
-      final result = await ConfirmPlaceInformationUseCase(repository, session)(
-        'place-1',
-      );
+      final result =
+          await ConfirmPlaceInformationUseCase(
+            repository,
+            session,
+            PlaceCatalogChanges(),
+          )(
+            'place-1',
+          );
       expect(_code(result), 'FORBIDDEN');
       verifyNever(() => repository.get(any()));
     });
@@ -222,11 +240,52 @@ void main() {
     test('a place that cannot be read is not changed', () async {
       when(() => repository.get(any()))
           .thenAnswer((_) async => const Left(_notFound));
-      final result = await ConfirmPlaceInformationUseCase(repository, session)(
-        'nope',
-      );
+      final result =
+          await ConfirmPlaceInformationUseCase(
+            repository,
+            session,
+            PlaceCatalogChanges(),
+          )(
+            'nope',
+          );
       expect(_code(result), 'PLACE_NOT_FOUND');
       verifyNever(() => repository.update(any(), any()));
+    });
+  });
+
+  group('PlaceCatalogChanges', () {
+    test('a saved or confirmed place is announced', () async {
+      final changes = PlaceCatalogChanges();
+      var announced = 0;
+      final subscription = changes.stream.listen((_) => announced++);
+      addTearDown(subscription.cancel);
+
+      await SavePlaceUseCase(repository, session, changes)(
+        SavePlaceParams(draft: natureDraft()),
+      );
+      await ConfirmPlaceInformationUseCase(repository, session, changes)(
+        'place-1',
+      );
+      await pumpEventQueue();
+
+      expect(announced, 2);
+    });
+
+    test('a refused save is not', () async {
+      final changes = PlaceCatalogChanges();
+      var announced = 0;
+      final subscription = changes.stream.listen((_) => announced++);
+      addTearDown(subscription.cancel);
+      when(
+        () => repository.create(any()),
+      ).thenAnswer((_) async => const Left(_notFound));
+
+      await SavePlaceUseCase(repository, session, changes)(
+        SavePlaceParams(draft: natureDraft()),
+      );
+      await pumpEventQueue();
+
+      expect(announced, 0);
     });
   });
 

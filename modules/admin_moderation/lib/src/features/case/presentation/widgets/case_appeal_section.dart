@@ -2,10 +2,14 @@ import 'dart:async';
 
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/appealed_action/appealed_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/appeal_labels_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_appeal_dialog.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_appealed_action.dart';
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -38,6 +42,7 @@ class CaseAppealSection extends StatelessWidget {
     final description = detail.description;
     final outcome = detail.appealOutcome;
     final originalCaseId = subject?.caseId;
+    final actionId = subject?.moderationActionId;
     final decidedBy = subject?.decidedBy;
     return KezinCaseSection(
       title: l10n.caseAppealTitle,
@@ -72,6 +77,18 @@ class CaseAppealSection extends StatelessWidget {
                 ),
             ],
           ),
+          if (actionId != null)
+            BlocProvider(
+              key: ValueKey(actionId),
+              create: (context) =>
+                  sl<AppealedActionBloc>()
+                    ..add(AppealedActionRequestedEvent(actionId)),
+              child: CaseAppealedAction(
+                actionId: actionId,
+                formatter: formatter,
+                linksCase: originalCaseId == null,
+              ),
+            ),
           if (originalCaseId != null ||
               (opened.canAct && detail.canDecideAppeal))
             Wrap(

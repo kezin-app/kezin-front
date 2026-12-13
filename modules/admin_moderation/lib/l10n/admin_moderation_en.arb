@@ -1401,10 +1401,31 @@
   "webPushOffDismissed": "Turn them on to get an alert when a case reaches 80 % of its deadline while this tab is in the background.",
   "webPushOffFailed": "Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.",
   "webPushTryAgain": "Try again",
-  "userActionLoading": "Opening a case on this user",
   "userActionCaseDescription": "Opened by staff from the user profile to apply a moderation action.",
   "moderationErrorDateTimeRequired": "Enter the date and time.",
   "@moderationErrorDateTimeRequired": {
     "description": "Error of the case registration and police report dialogs when the date or the time field is empty or cannot be read."
-  }
+  },
+  "caseDeadlineWasDue": "Was due",
+  "caseReporterNone": "No reporter",
+  "caseReporterStaff": "Staff",
+  "caseSectionStaffReport": "Found by staff",
+  "caseFactRegisteredBy": "Registered by",
+  "inviteFilePreviewCaseNumber": "[reporter's case number]",
+  "moderationBackToQueue": "Back to the queue",
+  "queueCaseSearchHint": "Case number, for example KZ-2026-000002",
+  "queueCaseSearchSubmit": "Open case",
+  "queueCaseNotFound": "No case has this number.",
+  "caseAppealFactAction": "Appealed action",
+  "caseAppealFactRule": "Rule",
+  "caseAppealFactReason": "Reason",
+  "caseAppealFactActionDate": "Applied",
+  "caseAppealActionError": "The appealed decision could not be loaded",
+  "caseAppealActionLoading": "Loading the appealed decision",
+  "userActionNotApplied": "The case was registered, but the action was not applied. {reason}",
+  "@userActionNotApplied": {"placeholders": {"reason": {"type": "String"}}},
+  "caseReplyTextNumberHelper": "{placeholder} is replaced with each reporter’s own case number.",
+  "@caseReplyTextNumberHelper": {"placeholders": {"placeholder": {"type": "String"}}},
+  "caseEventReasonPostReviewFlagged": "Published automatically, flagged for review",
+  "caseEventReasonStopWordMatch": "Stop-word match"
 }

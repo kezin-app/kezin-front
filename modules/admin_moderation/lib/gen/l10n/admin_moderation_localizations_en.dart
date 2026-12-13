@@ -2785,12 +2785,75 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get webPushTryAgain => 'Try again';
 
   @override
-  String get userActionLoading => 'Opening a case on this user';
-
-  @override
   String get userActionCaseDescription =>
       'Opened by staff from the user profile to apply a moderation action.';
 
   @override
   String get moderationErrorDateTimeRequired => 'Enter the date and time.';
+
+  @override
+  String get caseDeadlineWasDue => 'Was due';
+
+  @override
+  String get caseReporterNone => 'No reporter';
+
+  @override
+  String get caseReporterStaff => 'Staff';
+
+  @override
+  String get caseSectionStaffReport => 'Found by staff';
+
+  @override
+  String get caseFactRegisteredBy => 'Registered by';
+
+  @override
+  String get inviteFilePreviewCaseNumber => '[reporter\'s case number]';
+
+  @override
+  String get moderationBackToQueue => 'Back to the queue';
+
+  @override
+  String get queueCaseSearchHint => 'Case number, for example KZ-2026-000002';
+
+  @override
+  String get queueCaseSearchSubmit => 'Open case';
+
+  @override
+  String get queueCaseNotFound => 'No case has this number.';
+
+  @override
+  String get caseAppealFactAction => 'Appealed action';
+
+  @override
+  String get caseAppealFactRule => 'Rule';
+
+  @override
+  String get caseAppealFactReason => 'Reason';
+
+  @override
+  String get caseAppealFactActionDate => 'Applied';
+
+  @override
+  String get caseAppealActionError =>
+      'The appealed decision could not be loaded';
+
+  @override
+  String get caseAppealActionLoading => 'Loading the appealed decision';
+
+  @override
+  String userActionNotApplied(String reason) {
+    return 'The case was registered, but the action was not applied. $reason';
+  }
+
+  @override
+  String caseReplyTextNumberHelper(String placeholder) {
+    return '$placeholder is replaced with each reporter’s own case number.';
+  }
+
+  @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Published automatically, flagged for review';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Stop-word match';
 }

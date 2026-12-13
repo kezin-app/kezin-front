@@ -2823,12 +2823,74 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get webPushTryAgain => 'Повторить';
 
   @override
-  String get userActionLoading => 'Открываем обращение по этому пользователю';
-
-  @override
   String get userActionCaseDescription =>
       'Открыто сотрудником из профиля пользователя для применения меры модерации.';
 
   @override
   String get moderationErrorDateTimeRequired => 'Укажите дату и время.';
+
+  @override
+  String get caseDeadlineWasDue => 'Срок был';
+
+  @override
+  String get caseReporterNone => 'Без заявителя';
+
+  @override
+  String get caseReporterStaff => 'Сотрудник';
+
+  @override
+  String get caseSectionStaffReport => 'Обнаружено сотрудником';
+
+  @override
+  String get caseFactRegisteredBy => 'Зарегистрировал';
+
+  @override
+  String get inviteFilePreviewCaseNumber => '[номер обращения заявителя]';
+
+  @override
+  String get moderationBackToQueue => 'Вернуться к очереди';
+
+  @override
+  String get queueCaseSearchHint => 'Номер обращения, например KZ-2026-000002';
+
+  @override
+  String get queueCaseSearchSubmit => 'Открыть обращение';
+
+  @override
+  String get queueCaseNotFound => 'Обращения с таким номером нет.';
+
+  @override
+  String get caseAppealFactAction => 'Обжалуемая мера';
+
+  @override
+  String get caseAppealFactRule => 'Правило';
+
+  @override
+  String get caseAppealFactReason => 'Причина';
+
+  @override
+  String get caseAppealFactActionDate => 'Применена';
+
+  @override
+  String get caseAppealActionError => 'Не удалось загрузить обжалуемое решение';
+
+  @override
+  String get caseAppealActionLoading => 'Загрузка обжалуемого решения';
+
+  @override
+  String userActionNotApplied(String reason) {
+    return 'Обращение зарегистрировано, но мера не применена. $reason';
+  }
+
+  @override
+  String caseReplyTextNumberHelper(String placeholder) {
+    return 'Вместо $placeholder каждый заявитель получит номер своего обращения.';
+  }
+
+  @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Опубликована автоматически, нужен просмотр';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Совпадение со стоп-словом';
 }

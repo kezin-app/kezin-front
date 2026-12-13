@@ -1,5 +1,5 @@
-import 'package:admin_moderation/src/features/queue/domain/entities/case_registration.dart';
-import 'package:admin_moderation/src/features/queue/domain/usecases/register_case_use_case.dart';
+import 'package:admin_moderation/src/common/domain/entities/case_registration.dart';
+import 'package:admin_moderation/src/common/domain/usecases/register_case_use_case.dart';
 import 'package:core/core.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

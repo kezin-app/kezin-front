@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 
 import 'queue_fixtures.dart';

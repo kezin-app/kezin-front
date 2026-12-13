@@ -2789,12 +2789,75 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get webPushTryAgain => 'Қайталау';
 
   @override
-  String get userActionLoading => 'Осы пайдаланушы бойынша өтініш ашылуда';
-
-  @override
   String get userActionCaseDescription =>
       'Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты.';
 
   @override
   String get moderationErrorDateTimeRequired => 'Күні мен уақытын көрсетіңіз.';
+
+  @override
+  String get caseDeadlineWasDue => 'Мерзімі болған';
+
+  @override
+  String get caseReporterNone => 'Шағымданушы жоқ';
+
+  @override
+  String get caseReporterStaff => 'Қызметкер';
+
+  @override
+  String get caseSectionStaffReport => 'Қызметкер анықтаған';
+
+  @override
+  String get caseFactRegisteredBy => 'Тіркеген';
+
+  @override
+  String get inviteFilePreviewCaseNumber => '[шағымданушының өтініш нөмірі]';
+
+  @override
+  String get moderationBackToQueue => 'Кезекке оралу';
+
+  @override
+  String get queueCaseSearchHint => 'Өтініш нөмірі, мысалы KZ-2026-000002';
+
+  @override
+  String get queueCaseSearchSubmit => 'Өтінішті ашу';
+
+  @override
+  String get queueCaseNotFound => 'Мұндай нөмірлі өтініш жоқ.';
+
+  @override
+  String get caseAppealFactAction => 'Шағымданған шара';
+
+  @override
+  String get caseAppealFactRule => 'Ереже';
+
+  @override
+  String get caseAppealFactReason => 'Себебі';
+
+  @override
+  String get caseAppealFactActionDate => 'Қолданылған';
+
+  @override
+  String get caseAppealActionError =>
+      'Шағымданған шешімді жүктеу мүмкін болмады';
+
+  @override
+  String get caseAppealActionLoading => 'Шағымданған шешім жүктелуде';
+
+  @override
+  String userActionNotApplied(String reason) {
+    return 'Өтініш тіркелді, бірақ шара қолданылмады. $reason';
+  }
+
+  @override
+  String caseReplyTextNumberHelper(String placeholder) {
+    return '$placeholder орнына әр өтініш беруші өз өтінішінің нөмірін алады.';
+  }
+
+  @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Автоматты түрде жарияланды, қарап шығу керек';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Тыйым салынған сөзге сәйкестік';
 }

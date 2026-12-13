@@ -75,6 +75,22 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
   static const changedEventTargetId = 'fake-target-group-1';
 
   static const createOp = 'moderation_action.create';
+  static const getOp = 'moderation_action.get';
+
+  @override
+  Future<AdminReportActionResponse> getAction(String actionId) async {
+    await FakeCallControl.instance.enter(getOp);
+    // Reading the case below takes the fake server's answer time.
+    // A seeded action is named after its case.
+    final caseId =
+        _actions.caseIdOf(actionId) ??
+        actionId.replaceFirst('fake-action-', '');
+    final found = await _cases.getCase(caseId);
+    for (final action in found.actions) {
+      if (action.moderationActionId == actionId) return action;
+    }
+    throw _error(404, 'REPORT_DECISION_NOT_FOUND');
+  }
 
   @override
   Future<AdminReportActionResponse> createAction(

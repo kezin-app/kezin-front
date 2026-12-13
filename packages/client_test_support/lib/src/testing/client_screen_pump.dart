@@ -57,6 +57,8 @@ const List<LocalizationsDelegate<Object?>> clientTestLocalizationsDelegates = [
 /// delegate and what `apps/client_app/lib/app/app.dart` provides above the
 /// router:
 ///
+/// - the `RouteEntryInputBlocker` with its gate on every navigator: a tap
+///   while a route is entering is absorbed;
 /// - the real `UserBloc` (loaded: the viewer of the `ClientFakeEnvironment`
 ///   as the app sees it), `LocaleBloc`, `ThemeBloc` and `CoreNavigationBloc`;
 /// - `CurrentUserReader`, `PendingIntentWriter` (recording),
@@ -112,6 +114,7 @@ Future<ClientTestRouter> pumpClientRoutes(
   addTearDown(shell.dispose);
   addTearDown(shell.tabReselection.dispose);
   _wireGates(shell);
+  final routeEntryGate = RouteEntryInputGate();
 
   final app = MultiRepositoryProvider(
     providers: [
@@ -142,6 +145,11 @@ Future<ClientTestRouter> pumpClientRoutes(
       child: MainTabReselectionScope(
         reselection: shell.tabReselection,
         child: MaterialApp.router(
+          // As the app: input waits while a route enters.
+          builder: (context, navigator) => RouteEntryInputBlocker(
+            gate: routeEntryGate,
+            child: navigator ?? const SizedBox.shrink(),
+          ),
           debugShowCheckedModeBanner: false,
           theme: KezinTheme.light(),
           locale: locale,
@@ -150,6 +158,7 @@ Future<ClientTestRouter> pumpClientRoutes(
           routerConfig: shell.root.config(
             includePrefixMatches: true,
             deepLinkBuilder: (_) => DeepLink.path(path),
+            navigatorObservers: () => [RouteEntryObserver(routeEntryGate)],
           ),
         ),
       ),

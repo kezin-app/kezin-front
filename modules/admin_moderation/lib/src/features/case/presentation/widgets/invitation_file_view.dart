@@ -1,9 +1,9 @@
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_error_state.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/invitation_file/invitation_file_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/invitation_file_decision/invitation_file_decision_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/invitation_file_page.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,30 +86,27 @@ class InvitationFileView extends StatelessWidget {
             }
             final missing = failure.isFileNotFound;
             final offline = failure is NoConnectionFailure;
-            return Center(
-              child: KezinStateView(
-                type: missing
-                    ? KezinStateViewType.empty
-                    : offline
-                    ? KezinStateViewType.offline
-                    : KezinStateViewType.error,
-                title: missing
-                    ? l10n.inviteFileNotFoundTitle
-                    : offline
-                    ? l10n.caseOfflineTitle
-                    : l10n.caseErrorTitle,
-                description: missing
-                    ? l10n.inviteFileNotFoundDescription
-                    : offline
-                    ? l10n.caseOfflineDescription
-                    : l10n.caseErrorDescription,
-                actionLabel: missing ? l10n.caseBack : l10n.caseRetry,
-                onAction: missing
-                    ? () => context.router.maybePop()
-                    : () => context.read<InvitationFileBloc>().add(
-                        const InvitationFileRefreshedEvent(),
-                      ),
-              ),
+            return ModerationErrorState(
+              type: missing
+                  ? KezinStateViewType.empty
+                  : offline
+                  ? KezinStateViewType.offline
+                  : KezinStateViewType.error,
+              title: missing
+                  ? l10n.inviteFileNotFoundTitle
+                  : offline
+                  ? l10n.caseOfflineTitle
+                  : l10n.caseErrorTitle,
+              description: missing
+                  ? l10n.inviteFileNotFoundDescription
+                  : offline
+                  ? l10n.caseOfflineDescription
+                  : l10n.caseErrorDescription,
+              onRetry: missing
+                  ? null
+                  : () => context.read<InvitationFileBloc>().add(
+                      const InvitationFileRefreshedEvent(),
+                    ),
             );
           },
         ),

@@ -142,29 +142,22 @@ void main() {
       expect(routes.update(signedIn).single, const MainNavigationRoute());
     });
 
-    test('is kept while the shell waits under sign-in', () {
+    test('is kept while the session has ended', () {
       final routes = AdminRootRoutes([sectionAddress])..update(signedIn);
 
       for (final state in [ended, signingInAgain, ended]) {
         final shown = routes.update(state);
-        expect(names(shown), [
-          MainNavigationRoute.name,
-          AdminAuthWrapperRoute.name,
-        ]);
-        expect(shown.first, same(sectionAddress));
+        expect(shown.single, same(sectionAddress));
       }
       expect(routes.update(signedIn).single, same(sectionAddress));
     });
   });
 
-  test('keeps the shell under sign-in after the server ended it', () {
+  test('keeps the shell after the server ended the session', () {
     final routes = AdminRootRoutes()..update(signedIn);
 
     for (final state in [ended, signingInAgain]) {
-      expect(names(routes.update(state)), [
-        MainNavigationRoute.name,
-        AdminAuthWrapperRoute.name,
-      ]);
+      expect(names(routes.update(state)), [MainNavigationRoute.name]);
     }
   });
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/src/common/domain/analytics/place_events.dart';
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_details.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/repositories/place_form_repository.dart';
@@ -34,10 +35,11 @@ class SavePlaceParams extends Equatable {
 /// with the actor and the time.
 @lazySingleton
 class SavePlaceUseCase extends UseCase<PlaceDetails, SavePlaceParams> {
-  SavePlaceUseCase(this._repository, this._session);
+  SavePlaceUseCase(this._repository, this._session, this._changes);
 
   final PlaceFormRepository _repository;
   final AdminStaffSessionContract _session;
+  final PlaceCatalogChanges _changes;
 
   @override
   FutureEither<PlaceDetails> call(SavePlaceParams params) async {
@@ -79,6 +81,7 @@ class SavePlaceUseCase extends UseCase<PlaceDetails, SavePlaceParams> {
         ),
       ),
     );
+    if (result.isRight()) _changes.announce();
     return result;
   }
 }

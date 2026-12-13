@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -19,6 +20,7 @@ import 'package:admin_moderation/src/features/case/presentation/widgets/case_par
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_police_report_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_report_section.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_staff_report_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_target_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_timeline_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_triage_section.dart';
@@ -86,19 +88,31 @@ class CasePage extends StatelessWidget {
                   : null,
             ),
           CaseOverviewSection(opened: opened, formatter: formatter),
-          if (opened.canTriage && detail.isTriageOpen)
+          if (opened.canTriage && detail.needsTriage)
             CaseTriageSection(
               detail: detail,
               isMainStep: mainStep == CaseMainStep.triage,
             ),
           if (detail.isAppeal)
             CaseAppealSection(opened: opened, formatter: formatter),
-          CaseReportSection(
-            detail: detail,
-            showDescription: !detail.isAppeal,
-          ),
+          // Each kind shows what it has: why an event is in review, what
+          // staff found, or what the reporter sent.
+          if (eventReview case final review?)
+            CaseEventReviewSection(
+              opened: opened,
+              formatter: formatter,
+              state: review,
+            )
+          else if (detail.kind == ReportCaseKind.staffReport)
+            CaseStaffReportSection(detail: detail)
+          else if (detail.kind != ReportCaseKind.eventReview)
+            CaseReportSection(
+              detail: detail,
+              formatter: formatter,
+              showDescription: !detail.isAppeal,
+            ),
           CaseTargetSection(detail: detail, formatter: formatter),
-          if (reporter != null)
+          if (reporter != null && detail.hasReporter)
             CasePartyCasesSection(
               title: l10n.caseSectionReporterCases,
               tableLabel: l10n.caseListTableLabelReporter,
@@ -118,12 +132,6 @@ class CasePage extends StatelessWidget {
             CaseAutomatedDecisionsSection(
               opened: opened,
               formatter: formatter,
-            ),
-          if (eventReview case final review?)
-            CaseEventReviewSection(
-              opened: opened,
-              formatter: formatter,
-              state: review,
             ),
           CaseActionsSection(
             opened: opened,

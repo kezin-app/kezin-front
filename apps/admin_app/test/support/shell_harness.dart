@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/app/localization/app_localization_config.dart';
 import 'package:admin_app/src/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
+import 'package:admin_app/src/session/session_ended_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
@@ -134,16 +135,22 @@ class ShellHarness {
   }
 
   /// Opens the app at [initialPath] on a 1280 x 900 desktop window, in
-  /// [locale].
+  /// [locale]. With [fromAddressBar] the path is what the browser reports,
+  /// as on a fresh load of that address.
   Future<void> pump(
     WidgetTester tester, {
     String? initialPath,
     Size size = const Size(1280, 900),
     Locale locale = const Locale('en'),
+    bool fromAddressBar = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    if (fromAddressBar && initialPath != null) {
+      tester.platformDispatcher.defaultRouteNameTestValue = initialPath;
+      addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
+    }
     router = AdminAppRouter();
     addTearDown(router.dispose);
     pathOpener = AdminPathOpener(
@@ -159,6 +166,10 @@ class ShellHarness {
           RepositoryProvider.value(value: badges),
         ],
         child: MaterialApp.router(
+          builder: (context, child) => SessionEndedGate(
+            navigatorKey: router.navigatorKey,
+            child: child ?? const SizedBox.shrink(),
+          ),
           theme: KezinTheme.light(),
           locale: locale,
           localizationsDelegates:
@@ -166,9 +177,13 @@ class ShellHarness {
           supportedLocales: AppLocalizationConfig.supportedLocales,
           routerConfig: router.config(
             includePrefixMatches: true,
-            deepLinkBuilder: (_) => initialPath == null
-                ? DeepLink.defaultPath
-                : DeepLink.path(initialPath),
+            navigatorObservers: router.navigatorObservers,
+            deepLinkTransformer: router.knownAddress,
+            deepLinkBuilder: fromAddressBar
+                ? null
+                : (_) => initialPath == null
+                      ? DeepLink.defaultPath
+                      : DeepLink.path(initialPath),
           ),
         ),
       ),

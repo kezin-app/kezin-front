@@ -37,6 +37,7 @@ void main() {
         page: any(named: 'page'),
         limit: any(named: 'limit'),
         unreadOnly: any(named: 'unreadOnly'),
+        background: any(named: 'background'),
       ),
     ).thenAnswer(
       (_) async => Right(
@@ -228,7 +229,12 @@ void main() {
       )(const NoParams())).getOrElse(() => -1);
       expect(count, 3);
       verify(
-        () => repository.list(page: 1, limit: 1, unreadOnly: true),
+        () => repository.list(
+          page: 1,
+          limit: 1,
+          unreadOnly: true,
+          background: true,
+        ),
       ).called(1);
     });
 

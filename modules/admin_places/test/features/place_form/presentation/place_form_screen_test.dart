@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_places/src/common/domain/entities/place_enums.dart';
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_catalog.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_hours.dart';
@@ -121,9 +122,15 @@ void main() {
     addTearDown(tester.view.reset);
     final form = PlaceFormBloc(LoadPlaceFormUseCase(repository, session))
       ..add(PlaceFormStartedEvent(placeId: placeId));
-    final save = PlaceSaveBloc(SavePlaceUseCase(repository, session));
+    final save = PlaceSaveBloc(
+      SavePlaceUseCase(repository, session, PlaceCatalogChanges()),
+    );
     final confirm = PlaceConfirmBloc(
-      ConfirmPlaceInformationUseCase(repository, session),
+      ConfirmPlaceInformationUseCase(
+        repository,
+        session,
+        PlaceCatalogChanges(),
+      ),
     );
     final search = PlaceLocationSearchBloc(
       SearchPlaceLocationsUseCase(repository),

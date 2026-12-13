@@ -5,6 +5,7 @@ import 'admin_report_case_status.dart';
 import 'admin_report_category_code.dart';
 import 'admin_report_deadlines.dart';
 import 'admin_report_queue_item_kind.dart';
+import 'admin_report_review_reason.dart';
 import 'admin_report_severity.dart';
 import 'admin_report_staff_ref.dart';
 import 'admin_report_target_type.dart';
@@ -30,6 +31,8 @@ class AdminReportQueueItem {
 
     /// Trace BRQ-13 4.7 case.targetType; BRQ-11 4.7.
     required this.targetType,
+
+    /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
     required this.category,
     required this.severity,
 
@@ -42,6 +45,9 @@ class AdminReportQueueItem {
     /// Trace BRQ-13 S1 step 1, R1, A2, AC1, AC2.
     required this.deadlines,
     required this.assignee,
+
+    /// Why the event is in review, taken from the case snapshot; empty for every other case kind. Trace BRQ-13 R1, R3.
+    required this.reviewReasons,
   });
 
   factory AdminReportQueueItem.fromJson(Map<String, Object?> json) {
@@ -90,6 +96,9 @@ class AdminReportQueueItem {
           : AdminReportStaffRef.fromJson(
               json["assignee"] as Map<String, Object?>,
             ),
+      reviewReasons: (json["review_reasons"] as List<Object?>)
+          .map((item) => AdminReportReviewReason.fromJson(item))
+          .toList(),
     );
   }
 
@@ -113,6 +122,7 @@ class AdminReportQueueItem {
   /// Trace BRQ-13 4.7 case.targetType; BRQ-11 4.7.
   final AdminReportTargetType targetType;
 
+  /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
   final AdminReportCategoryCode? category;
 
   final AdminReportSeverity? severity;
@@ -128,6 +138,9 @@ class AdminReportQueueItem {
 
   final AdminReportStaffRef? assignee;
 
+  /// Why the event is in review, taken from the case snapshot; empty for every other case kind. Trace BRQ-13 R1, R3.
+  final List<AdminReportReviewReason> reviewReasons;
+
   static const _knownKeys = <String>{
     "item_kind",
     "case_id",
@@ -142,6 +155,7 @@ class AdminReportQueueItem {
     "reports_count",
     "deadlines",
     "assignee",
+    "review_reasons",
   };
 
   Map<String, Object?> toJson() => {
@@ -158,6 +172,7 @@ class AdminReportQueueItem {
     "reports_count": this.reportsCount,
     "deadlines": this.deadlines.toJson(),
     "assignee": this.assignee?.toJson(),
+    "review_reasons": this.reviewReasons.map((item) => item.toJson()).toList(),
   };
 }
 

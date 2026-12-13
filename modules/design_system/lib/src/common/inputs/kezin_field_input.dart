@@ -108,6 +108,10 @@ class KezinFieldInput extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = context.kezinText.bodyLarge;
     final singleLine = maxLines == 1;
+    final placeholder = this.placeholder;
+    // A placeholder that only repeats the name is drawn, not read, so a
+    // screen reader does not say the name twice.
+    final repeatsLabel = placeholder == label;
 
     return Semantics(
       label: label,
@@ -154,7 +158,17 @@ class KezinFieldInput extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
           counterText: '',
-          hintText: placeholder,
+          hintText: repeatsLabel ? null : placeholder,
+          hint: repeatsLabel
+              ? ExcludeSemantics(
+                  child: Text(
+                    label,
+                    maxLines: singleLine ? 1 : null,
+                    overflow: singleLine ? TextOverflow.ellipsis : null,
+                    style: style?.copyWith(color: placeholderColor),
+                  ),
+                )
+              : null,
           hintMaxLines: singleLine ? 1 : null,
           hintStyle: style?.copyWith(color: placeholderColor),
         ),

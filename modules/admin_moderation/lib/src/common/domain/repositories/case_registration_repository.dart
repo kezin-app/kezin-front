@@ -1,4 +1,4 @@
-import 'package:admin_moderation/src/features/queue/domain/entities/case_registration.dart';
+import 'package:admin_moderation/src/common/domain/entities/case_registration.dart';
 import 'package:core/core.dart';
 
 abstract class CaseRegistrationRepository {

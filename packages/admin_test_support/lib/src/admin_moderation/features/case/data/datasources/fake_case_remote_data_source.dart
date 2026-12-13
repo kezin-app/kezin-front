@@ -286,6 +286,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     if (reporter != null && item.reporter?.userId != reporter) return false;
     final owner = r.targetOwnerUserId;
     if (owner != null && item.targetOwner?.userId != owner) return false;
+    final number = r.caseNumber;
+    if (number != null && item.caseNumber != number) return false;
     return true;
   }
 

@@ -9,7 +9,9 @@ import 'package:shared/admin_navigation.dart';
 
 /// The number of unread alerts of the signed-in staff member, for the badge
 /// of the sidebar (BRQ-13 A2). It asks for the unread alerts only and reads
-/// the count the server returns, so it fetches one item at most.
+/// the count the server returns, so it fetches one item at most. The shell
+/// asks on a timer, so the request is a background one: it must not keep an
+/// unattended tab signed in (BRQ-13 A16, R11).
 @lazySingleton
 class GetUnreadStaffAlertCountUseCase extends UseCase<int, NoParams> {
   GetUnreadStaffAlertCountUseCase(this._repository, this._session);
@@ -23,7 +25,12 @@ class GetUnreadStaffAlertCountUseCase extends UseCase<int, NoParams> {
     if (_session.currentStaff == null) {
       return Left(UnauthorizedFailure(source: source));
     }
-    final result = await _repository.list(page: 1, limit: 1, unreadOnly: true);
+    final result = await _repository.list(
+      page: 1,
+      limit: 1,
+      unreadOnly: true,
+      background: true,
+    );
     unawaited(
       Analytics.track(
         result.fold(

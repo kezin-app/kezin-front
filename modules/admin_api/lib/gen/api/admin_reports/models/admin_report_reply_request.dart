@@ -8,7 +8,8 @@ class AdminReportReplyRequest {
     required this.outcome,
     required this.templateId,
 
-    /// The template text as completed by the moderator, in the reporter's language.
+    /// The template text as completed by the moderator, in the reporter's language. The literal
+    /// `{case_number}` is replaced by the server with each case's own number.
     required this.replyText,
     required this.applyToGroup,
     required this.isBadFaith,
@@ -32,7 +33,8 @@ class AdminReportReplyRequest {
 
   final String templateId;
 
-  /// The template text as completed by the moderator, in the reporter's language.
+  /// The template text as completed by the moderator, in the reporter's language. The literal
+  /// `{case_number}` is replaced by the server with each case's own number.
   final String replyText;
 
   final bool applyToGroup;

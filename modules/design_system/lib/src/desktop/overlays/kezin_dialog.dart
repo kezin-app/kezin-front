@@ -1,6 +1,7 @@
 import 'package:design_system/src/common/actions/kezin_button.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_dialog_frame.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_action_button.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_focus_keeper.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_header.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_icon_badge.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_inherit.dart';
@@ -134,10 +135,12 @@ class KezinDialog<T> extends StatelessWidget {
         opener: opener,
         child: PopScope(
           canPop: dismissible,
-          child: KezinDialogFrame(
-            minWidth: KezinSize.dialogMinWidth,
-            maxWidth: maxWidth,
-            child: Builder(builder: builder),
+          child: KezinOverlayFocusKeeper(
+            child: KezinDialogFrame(
+              minWidth: KezinSize.dialogMinWidth,
+              maxWidth: maxWidth,
+              child: Builder(builder: builder),
+            ),
           ),
         ),
       ),

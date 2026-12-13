@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/admin_places.dart';
 import 'package:admin_places/src/common/domain/entities/place_enums.dart';
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_photo_file.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_text.dart';
@@ -155,9 +156,11 @@ void main() {
     addTearDown(tester.view.reset);
     final formBloc = PlaceFormBloc(LoadPlaceFormUseCase(form, session))
       ..add(PlaceFormStartedEvent(placeId: placeId));
-    final save = PlaceSaveBloc(SavePlaceUseCase(form, session));
+    final save = PlaceSaveBloc(
+      SavePlaceUseCase(form, session, PlaceCatalogChanges()),
+    );
     final confirm = PlaceConfirmBloc(
-      ConfirmPlaceInformationUseCase(form, session),
+      ConfirmPlaceInformationUseCase(form, session, PlaceCatalogChanges()),
     );
     final search = PlaceLocationSearchBloc(SearchPlaceLocationsUseCase(form));
     final upload = PlacePhotoUploadBloc(

@@ -137,7 +137,8 @@ class AdminAuthClient {
   /// `kezin_staff_refresh` (no request body) and the rotated one is set in the same cookie
   /// (`Set-Cookie`); the body carries only the new access token (Decision D-8, DECISIONS.md).
   /// Refused when the session has been idle for 30 minutes (any authenticated staff request
-  /// counts as activity) (BRQ-13 A16). A missing cookie is REFRESH_TOKEN_INVALID.
+  /// counts as activity, except one marked `X-Background-Request: true`; a refresh does not
+  /// count either) (BRQ-13 A16; Decision D-38, DECISIONS.md). A missing cookie is REFRESH_TOKEN_INVALID.
   /// Roles: super_admin, admin, moderator, support.
   /// Errors: REFRESH_TOKEN_INVALID (401), SESSION_IDLE_EXPIRED (401), SESSION_REVOKED (401),
   /// ACCOUNT_SUSPENDED (403).

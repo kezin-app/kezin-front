@@ -25,4 +25,15 @@ class ActionRepositoryImpl implements ActionRepository {
       return Left(error.toAdminApiFailure(source: source));
     }
   }
+
+  @override
+  FutureEither<CaseAction> getAction(String actionId) async {
+    final source = '$runtimeType.getAction';
+    try {
+      final response = await _remoteDataSource.getAction(actionId);
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/reply_template.dart';
@@ -30,6 +31,7 @@ void main() {
   late _MockTemplates templates;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(_params);
     registerFallbackValue(const NoParams());
   });
@@ -84,9 +86,9 @@ void main() {
     ),
     build: () => ReplyTemplatesBloc(templates),
     act: (bloc) async {
-      bloc.add(const ReplyTemplatesRequestedEvent());
+      bloc.add(const ReplyTemplatesRequestedEvent(ReportCaseKind.report));
       await Future<void>.delayed(Duration.zero);
-      bloc.add(const ReplyTemplatesRequestedEvent());
+      bloc.add(const ReplyTemplatesRequestedEvent(ReportCaseKind.report));
     },
     expect: () => [
       isA<ReplyTemplatesState>().having(
@@ -118,9 +120,9 @@ void main() {
     },
     build: () => ReplyTemplatesBloc(templates),
     act: (bloc) async {
-      bloc.add(const ReplyTemplatesRequestedEvent());
+      bloc.add(const ReplyTemplatesRequestedEvent(ReportCaseKind.report));
       await Future<void>.delayed(Duration.zero);
-      bloc.add(const ReplyTemplatesRequestedEvent());
+      bloc.add(const ReplyTemplatesRequestedEvent(ReportCaseKind.report));
     },
     expect: () => [
       isA<ReplyTemplatesState>(),

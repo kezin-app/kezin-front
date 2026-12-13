@@ -21,7 +21,9 @@ enum CaseMainStep {
         review.isUnderReview) {
       return reviewEvent;
     }
-    if (opened.canTriage && detail.status == ReportCaseStatus.received) {
+    if (opened.canTriage &&
+        detail.needsTriage &&
+        detail.status == ReportCaseStatus.received) {
       return triage;
     }
     if (detail.canReply && detail.actions.isNotEmpty) return reply;

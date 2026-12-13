@@ -301,4 +301,17 @@ void main() {
     expect(tappable, isEmpty);
     handle.dispose();
   });
+
+  testWidgets('a screen reader hears the placeholder once', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpField(tester, const KezinSearchBar(placeholder: _placeholder));
+
+    final data = tester
+        .getSemantics(find.byType(EditableText))
+        .getSemanticsData();
+    expect(data.label, _placeholder);
+    // Still drawn.
+    expect(find.text(_placeholder), findsOneWidget);
+    semantics.dispose();
+  });
 }

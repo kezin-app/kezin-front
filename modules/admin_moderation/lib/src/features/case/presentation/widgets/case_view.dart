@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/widgets/moderation_error_state.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_age_check/case_age_check_bloc.dart';
@@ -10,10 +11,8 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_action_dialog.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_content.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_dialog.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,28 +27,11 @@ import 'package:shared/ui_desktop.dart';
 /// An assignment's or a triage's result is a snackbar and replaces the case
 /// on screen; an S1 triage then opens the interim measure dialog.
 class CaseView extends StatelessWidget {
-  const CaseView({this.applyActionOnOpen = false, super.key});
-
-  /// Open the action dialog once the case has loaded and the staff member
-  /// may act on it.
-  final bool applyActionOnOpen;
+  const CaseView({super.key});
 
   @override
   Widget build(BuildContext context) => MultiBlocListener(
     listeners: [
-      if (applyActionOnOpen)
-        BlocListener<CaseBloc, CaseState>(
-          listenWhen: (previous, current) =>
-              previous.opened == null && current.opened != null,
-          listener: (context, state) {
-            final opened = state.opened;
-            if (opened != null && opened.canAct) {
-              unawaited(
-                CaseActionDialog.show(context, detail: opened.detail),
-              );
-            }
-          },
-        ),
       BlocListener<CaseTriageBloc, CaseTriageState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {
@@ -241,30 +223,25 @@ class CaseView extends StatelessWidget {
         }
         final missing = failure.isCaseNotFound;
         final offline = failure is NoConnectionFailure;
-        return Center(
-          child: KezinStateView(
-            type: missing
-                ? KezinStateViewType.empty
-                : offline
-                ? KezinStateViewType.offline
-                : KezinStateViewType.error,
-            title: missing
-                ? l10n.caseNotFoundTitle
-                : offline
-                ? l10n.caseOfflineTitle
-                : l10n.caseErrorTitle,
-            description: missing
-                ? l10n.caseNotFoundDescription
-                : offline
-                ? l10n.caseOfflineDescription
-                : l10n.caseErrorDescription,
-            actionLabel: missing ? l10n.caseBack : l10n.caseRetry,
-            onAction: missing
-                ? () => context.router.maybePop()
-                : () => context.read<CaseBloc>().add(
-                    const CaseRefreshedEvent(),
-                  ),
-          ),
+        return ModerationErrorState(
+          type: missing
+              ? KezinStateViewType.empty
+              : offline
+              ? KezinStateViewType.offline
+              : KezinStateViewType.error,
+          title: missing
+              ? l10n.caseNotFoundTitle
+              : offline
+              ? l10n.caseOfflineTitle
+              : l10n.caseErrorTitle,
+          description: missing
+              ? l10n.caseNotFoundDescription
+              : offline
+              ? l10n.caseOfflineDescription
+              : l10n.caseErrorDescription,
+          onRetry: missing
+              ? null
+              : () => context.read<CaseBloc>().add(const CaseRefreshedEvent()),
         );
       },
     ),

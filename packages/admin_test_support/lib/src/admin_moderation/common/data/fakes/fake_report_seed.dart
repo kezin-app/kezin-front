@@ -77,9 +77,11 @@ abstract final class FakeReportSeed {
     DateTime? legalDueAt,
     Duration? targetIn,
     Duration? triageIn,
+    List<AdminReportReviewReason> reviewReasons = const [],
   }) {
     final createdAt = now.subtract(age);
     return AdminReportQueueItem(
+      reviewReasons: reviewReasons,
       itemKind: AdminReportQueueItemKind.case2,
       caseId: 'case-$number',
       caseGroupId: null,
@@ -151,6 +153,7 @@ abstract final class FakeReportSeed {
         category: 'r16',
       ),
       AdminReportQueueItem(
+        reviewReasons: const [],
         itemKind: AdminReportQueueItemKind.case2,
         caseId: 'case-C-2026-0441',
         caseGroupId: null,
@@ -173,6 +176,7 @@ abstract final class FakeReportSeed {
       _case(
         now,
         number: 'C-2026-0445',
+        reviewReasons: const [AdminReportReviewReason.pilot],
         kind: AdminReportCaseKind.eventReview,
         title: 'Board games night',
         target: AdminReportTargetType.event,
@@ -193,6 +197,7 @@ abstract final class FakeReportSeed {
         assignee: admin,
       ),
       AdminReportQueueItem(
+        reviewReasons: const [],
         itemKind: AdminReportQueueItemKind.caseGroup,
         caseId: null,
         caseGroupId: 'group-1',
@@ -213,6 +218,7 @@ abstract final class FakeReportSeed {
         assignee: moderator,
       ),
       AdminReportQueueItem(
+        reviewReasons: const [],
         itemKind: AdminReportQueueItemKind.invitationFile,
         caseId: null,
         caseGroupId: 'file-1',
@@ -252,6 +258,7 @@ abstract final class FakeReportSeed {
       _case(
         now,
         number: 'C-2026-0446',
+        reviewReasons: const [AdminReportReviewReason.twoPerson],
         kind: AdminReportCaseKind.eventReview,
         title: 'Coffee for two',
         target: AdminReportTargetType.event,
@@ -262,6 +269,7 @@ abstract final class FakeReportSeed {
       _case(
         now,
         number: 'C-2026-0447',
+        reviewReasons: const [AdminReportReviewReason.pilot],
         kind: AdminReportCaseKind.eventReview,
         title: 'Sunday hike',
         target: AdminReportTargetType.event,
@@ -271,6 +279,10 @@ abstract final class FakeReportSeed {
       _case(
         now,
         number: 'C-2026-0448',
+        reviewReasons: const [
+          AdminReportReviewReason.genderRestricted,
+          AdminReportReviewReason.stopWordAmbiguous,
+        ],
         kind: AdminReportCaseKind.eventReview,
         title: 'Women-only yoga',
         target: AdminReportTargetType.event,
@@ -281,6 +293,7 @@ abstract final class FakeReportSeed {
       _case(
         now,
         number: 'C-2026-0449',
+        reviewReasons: const [AdminReportReviewReason.pilot],
         kind: AdminReportCaseKind.eventReview,
         title: 'Quiet reading club',
         target: AdminReportTargetType.event,
@@ -331,6 +344,7 @@ abstract final class FakeReportSeed {
       // The invitation file of Story 202.8 whose third report within 30 days
       // already applied the automatic cooldown (A25).
       AdminReportQueueItem(
+        reviewReasons: const [],
         itemKind: AdminReportQueueItemKind.invitationFile,
         caseId: null,
         caseGroupId: 'file-2',
