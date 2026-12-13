@@ -63,14 +63,14 @@ void main() {
 
   tearDown(sl.reset);
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {String language = 'en'}) async {
     tester.view.physicalSize = const Size(1500, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         theme: KezinTheme.light(),
-        locale: const Locale('en'),
+        locale: Locale(language),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           AdminModerationLocalizations.delegate,
@@ -106,7 +106,7 @@ void main() {
     matching: find.widgetWithText(KezinButton, label),
   );
 
-  Future<void> chooseCategory(WidgetTester tester, String option) async {
+  Future<void> openCategories(WidgetTester tester) async {
     await tester.tap(
       find
           .descendant(
@@ -116,6 +116,10 @@ void main() {
           .last,
     );
     await _settle(tester);
+  }
+
+  Future<void> chooseCategory(WidgetTester tester, String option) async {
+    await openCategories(tester);
     await tester.ensureVisible(find.textContaining(option).last);
     await _settle(tester);
     await tester.tap(find.textContaining(option).last);
@@ -264,4 +268,20 @@ void main() {
       findsOneWidget,
     );
   });
+
+  for (final (language, other) in const [
+    ('en', 'R16 · Other'),
+    ('ru', 'R16 · Другое'),
+    ('kk', 'R16 · Басқа'),
+  ]) {
+    testWidgets('each category shows its code once in $language', (
+      tester,
+    ) async {
+      await open(tester, language: language);
+      await openCategories(tester);
+
+      expect(find.text(other), findsOneWidget);
+      expect(find.textContaining(RegExp(r'R\d+ · R\d+')), findsNothing);
+    });
+  }
 }

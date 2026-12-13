@@ -305,7 +305,7 @@ class _CaseRegistrationDialogContentState
                   for (var i = 1; i <= 17; i++)
                     KezinSelectOption(
                       value: 'R$i',
-                      label: 'R$i · ${reportCategoryLabel(l10n, 'r$i')}',
+                      label: reportCategoryLabel(l10n, 'r$i'),
                     ),
                 ],
                 value: _category,
