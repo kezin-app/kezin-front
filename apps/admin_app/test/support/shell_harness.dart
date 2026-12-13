@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/app/localization/app_localization_config.dart';
 import 'package:admin_app/src/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
+import 'package:admin_app/src/session/session_ended_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
@@ -159,6 +160,10 @@ class ShellHarness {
           RepositoryProvider.value(value: badges),
         ],
         child: MaterialApp.router(
+          builder: (context, child) => SessionEndedGate(
+            navigatorKey: router.navigatorKey,
+            child: child ?? const SizedBox.shrink(),
+          ),
           theme: KezinTheme.light(),
           locale: locale,
           localizationsDelegates:

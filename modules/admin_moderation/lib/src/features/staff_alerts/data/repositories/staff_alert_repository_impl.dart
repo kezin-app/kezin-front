@@ -18,6 +18,7 @@ class StaffAlertRepositoryImpl implements StaffAlertRepository {
     required int page,
     int limit = StaffAlertRules.pageSize,
     bool unreadOnly = false,
+    bool background = false,
   }) async {
     final source = '$runtimeType.list';
     try {
@@ -25,6 +26,7 @@ class StaffAlertRepositoryImpl implements StaffAlertRepository {
         pageNumber: page,
         limit: limit,
         unreadOnly: unreadOnly,
+        background: background,
       );
       return Right(response.toEntity());
     } on Object catch (error) {
