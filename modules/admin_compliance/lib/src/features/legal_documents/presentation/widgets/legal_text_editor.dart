@@ -3,6 +3,7 @@ import 'package:admin_compliance/src/common/presentation/extensions/admin_compli
 import 'package:admin_compliance/src/features/legal_documents/domain/entities/legal_document.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_text_save_bloc.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/extensions/legal_labels_x.dart';
+import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_text_draft.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,33 +17,26 @@ class LegalTextEditor extends StatefulWidget {
   const LegalTextEditor({
     required this.versionId,
     required this.language,
-    required this.text,
+    required this.draft,
     super.key,
   });
 
   final String versionId;
   final LegalLanguage language;
 
-  /// What the server has for this language, or null when there is no text.
-  final LegalDocumentText? text;
+  /// The fields of this language, owned by the page.
+  final LegalTextDraft draft;
 
   @override
   State<LegalTextEditor> createState() => _LegalTextEditorState();
 }
 
 class _LegalTextEditorState extends State<LegalTextEditor> {
-  late final _title = TextEditingController(text: widget.text?.title);
-  late final _summary = TextEditingController(text: widget.text?.summary);
-  late final _body = TextEditingController(text: widget.text?.body);
   bool _invalid = false;
 
-  @override
-  void dispose() {
-    _title.dispose();
-    _summary.dispose();
-    _body.dispose();
-    super.dispose();
-  }
+  TextEditingController get _title => widget.draft.title;
+  TextEditingController get _summary => widget.draft.summary;
+  TextEditingController get _body => widget.draft.body;
 
   bool _tooLong(TextEditingController controller, int max) =>
       controller.text.trim().length > max;

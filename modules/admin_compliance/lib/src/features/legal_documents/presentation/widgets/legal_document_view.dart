@@ -9,6 +9,7 @@ import 'package:admin_compliance/src/features/legal_documents/presentation/blocs
 import 'package:admin_compliance/src/features/legal_documents/presentation/extensions/legal_labels_x.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_announce_dialog.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_publish_dialog.dart';
+import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_text_draft.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/widgets/legal_text_editor.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
@@ -31,6 +32,25 @@ class LegalDocumentView extends StatefulWidget {
 
 class _LegalDocumentViewState extends State<LegalDocumentView> {
   LegalLanguage _language = LegalLanguage.kk;
+  final Map<(String, LegalLanguage), LegalTextDraft> _drafts = {};
+
+  @override
+  void dispose() {
+    for (final draft in _drafts.values) {
+      draft.dispose();
+    }
+    super.dispose();
+  }
+
+  LegalTextDraft _draftOf(String versionId, LegalDocumentText? text) {
+    final key = (versionId, _language);
+    final draft = _drafts[key];
+    if (draft != null && draft.basedOn == text?.updatedAt) return draft;
+    if (draft != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => draft.dispose());
+    }
+    return _drafts[key] = LegalTextDraft(text);
+  }
 
   Future<void> _announce(LegalDocumentVersion version) async {
     final bloc = context.read<LegalVersionBloc>();
@@ -202,7 +222,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                         ),
                         versionId: version.versionId,
                         language: _language,
-                        text: text,
+                        draft: _draftOf(version.versionId, text),
                       )
                     else
                       LegalTextReader(text: text),
