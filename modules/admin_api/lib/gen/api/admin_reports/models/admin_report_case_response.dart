@@ -34,6 +34,8 @@ class AdminReportCaseResponse {
     required this.status,
     required this.outcome,
     required this.appealOutcome,
+
+    /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
     required this.category,
     required this.severity,
 
@@ -228,6 +230,7 @@ class AdminReportCaseResponse {
 
   final AdminReportAppealOutcome? appealOutcome;
 
+  /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
   final AdminReportCategory? category;
 
   final AdminReportSeverity? severity;
