@@ -53,10 +53,11 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     Emitter<SignInState> emit,
   ) async {
     if (!state.canSubmit) return;
+    final email = state.email;
     emit(state.copyWith(status: const StateStatus.loading(), failure: null));
 
     final result = await _signInUseCase(
-      SignInParams(email: state.email, password: state.password),
+      SignInParams(email: email, password: state.password),
     );
     result.fold((failure) {
       final blockedUntil = switch (failure) {
@@ -69,19 +70,24 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
         state.copyWith(
           status: StateStatus.error(failure),
           failure: failure,
-          lockedUntil: blockedUntil,
+          lockedUntil: blockedUntil ?? state.lockedUntil,
+          lockedEmail: blockedUntil == null
+              ? state.lockedEmail
+              : SignInState.accountOf(email),
         ),
       );
     }, (_) => emit(state.copyWith(status: const StateStatus.success())));
   }
 
   void _onLockExpired(SignInLockExpiredEvent event, Emitter<SignInState> emit) {
-    if (!state.isLocked) return;
+    if (state.lockedUntil == null) return;
+    final showsLock = state.failure is StaffAccountLockedFailure;
     emit(
       state.copyWith(
-        status: const StateStatus.initial(),
-        failure: null,
+        status: showsLock ? const StateStatus.initial() : null,
+        failure: showsLock ? null : state.failure,
         lockedUntil: null,
+        lockedEmail: null,
       ),
     );
   }

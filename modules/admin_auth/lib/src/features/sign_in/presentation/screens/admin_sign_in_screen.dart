@@ -12,8 +12,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Staff sign-in with e-mail and password (BRQ-13 R11, A16; D-32): no code
-/// step. A failure shows above the fields; a lockout disables the form until
-/// its end. After the server ended the session, the reason shows first.
+/// step. A failure shows above the fields; a lockout disables the button for
+/// the locked e-mail until its end. After the server ended the session, the
+/// reason shows first.
 @RoutePage()
 class AdminSignInScreen extends StatefulWidget {
   const AdminSignInScreen({super.key});
@@ -58,7 +59,7 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
       final availability = state.isEditable
           ? KezinFieldAvailability.enabled
           : KezinFieldAvailability.disabled;
-      final failure = state.failure;
+      final failure = state.visibleFailure;
       return Scaffold(
         body: SafeArea(
           child: Center(

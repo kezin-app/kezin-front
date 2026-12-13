@@ -187,13 +187,9 @@ void main() {
     expect(find.text('Wrong email or password.'), findsOneWidget);
     expect(find.byType(KezinBanner), findsOneWidget);
     expect(button(tester).onPressed, isNotNull);
-    expect(
-      tester.widget<KezinTextField>(find.byType(KezinTextField)).availability,
-      KezinFieldAvailability.enabled,
-    );
   });
 
-  testWidgets('a lockout disables the form, shows the time, then ends', (
+  testWidgets('a lockout disables the button for that e-mail only, then ends', (
     tester,
   ) async {
     final blockedUntil = DateTime.now().toUtc().add(
@@ -212,16 +208,18 @@ void main() {
       findsOneWidget,
     );
     expect(button(tester).onPressed, isNull);
-    expect(
-      tester.widget<KezinTextField>(find.byType(KezinTextField)).availability,
-      KezinFieldAvailability.disabled,
-    );
-    expect(
-      tester
-          .widget<KezinPasswordField>(find.byType(KezinPasswordField))
-          .availability,
-      KezinFieldAvailability.disabled,
-    );
+    final email = tester
+        .widget<EditableText>(find.byType(EditableText).first)
+        .controller
+        .text;
+    await tester.enterText(find.byType(KezinTextField), 'other@kezin.test');
+    await _settleBloc(tester);
+    expect(find.byType(KezinBanner), findsNothing);
+    expect(button(tester).onPressed, isNotNull);
+
+    await tester.enterText(find.byType(KezinTextField), email);
+    await _settleBloc(tester);
+    expect(button(tester).onPressed, isNull);
 
     await tester.pump(const Duration(minutes: 15, seconds: 1));
     await _settleBloc(tester);

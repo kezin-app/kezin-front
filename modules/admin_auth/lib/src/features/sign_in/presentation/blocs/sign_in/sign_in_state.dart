@@ -9,6 +9,7 @@ final class SignInState extends Equatable {
     this.status = const StateStatus.initial(),
     this.failure,
     this.lockedUntil,
+    this.lockedEmail,
     this.sessionEndReason,
   });
 
@@ -20,30 +21,44 @@ final class SignInState extends Equatable {
   /// submit (or until the lockout ends).
   final Failure? failure;
 
-  /// End of a lockout (`details.blocked_until`); the form is disabled
-  /// until then.
+  /// End of a lockout (`details.blocked_until`).
   final DateTime? lockedUntil;
+
+  /// The account the lockout belongs to, as [accountOf] writes it: the lock
+  /// is per account, so other accounts can still sign in.
+  final String? lockedEmail;
 
   /// Why the server ended the last session (idle or revoked), shown above
   /// the form (BRQ-13 A16).
   final StaffSessionEndReason? sessionEndReason;
 
-  bool get isLocked => lockedUntil != null;
+  /// The e-mail in the form is the locked one.
+  bool get isLocked => lockedUntil != null && accountOf(email) == lockedEmail;
 
-  /// The fields and the button are enabled.
-  bool get isEditable => !status.isLoading && !isLocked;
+  /// The fields are enabled.
+  bool get isEditable => !status.isLoading;
 
   bool get canSubmit =>
-      isEditable && email.trim().isNotEmpty && password.isNotEmpty;
+      isEditable && !isLocked && email.trim().isNotEmpty && password.isNotEmpty;
 
-  /// Copies the state; pass `null` to [failure] or [lockedUntil] to clear
-  /// them.
+  /// The failure to show: a lockout message only beside the locked e-mail.
+  Failure? get visibleFailure =>
+      failure is StaffAccountLockedFailure && lockedUntil != null && !isLocked
+      ? null
+      : failure;
+
+  /// The server ignores case and surrounding spaces in the e-mail.
+  static String accountOf(String email) => email.trim().toLowerCase();
+
+  /// Copies the state; pass `null` to [failure], [lockedUntil] or
+  /// [lockedEmail] to clear them.
   SignInState copyWith({
     String? email,
     String? password,
     StateStatus? status,
     Object? failure = _unchanged,
     Object? lockedUntil = _unchanged,
+    Object? lockedEmail = _unchanged,
     Object? sessionEndReason = _unchanged,
   }) => SignInState(
     email: email ?? this.email,
@@ -55,6 +70,9 @@ final class SignInState extends Equatable {
     lockedUntil: identical(lockedUntil, _unchanged)
         ? this.lockedUntil
         : lockedUntil as DateTime?,
+    lockedEmail: identical(lockedEmail, _unchanged)
+        ? this.lockedEmail
+        : lockedEmail as String?,
     sessionEndReason: identical(sessionEndReason, _unchanged)
         ? this.sessionEndReason
         : sessionEndReason as StaffSessionEndReason?,
@@ -69,6 +87,7 @@ final class SignInState extends Equatable {
     status,
     failure,
     lockedUntil,
+    lockedEmail,
     sessionEndReason,
   ];
 
@@ -76,5 +95,6 @@ final class SignInState extends Equatable {
   String toString() =>
       'SignInState(email: $email, password: ***, status: $status, '
       'failure: $failure, lockedUntil: $lockedUntil, '
+      'lockedEmail: $lockedEmail, '
       'sessionEndReason: $sessionEndReason)';
 }
