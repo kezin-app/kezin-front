@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
+import 'package:admin_app/src/router/admin_screen_origins.dart';
 import 'package:admin_app/src/shell/admin_section_gate.dart';
 import 'package:admin_app/src/shell/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
@@ -47,6 +48,16 @@ class _AdminShellState extends State<_AdminShell> {
   /// (not persisted); null follows the window width. Choosing the layout
   /// the width would give returns to automatic.
   bool? _collapsed;
+
+  @override
+  void initState() {
+    super.initState();
+    // A fresh shell has no screens to return from.
+    _origins.forget();
+  }
+
+  AdminScreenOrigins get _origins =>
+      (context.router.root as AdminAppRouter).screenOrigins;
 
   void _setCollapsed(bool collapsed) {
     final automatic = KezinSidebar.isCompact(context);
@@ -121,6 +132,8 @@ class _AdminShellState extends State<_AdminShell> {
   void _selectSection(TabsRouter tabs, AdminSection section) {
     final index = AdminAppRouter.tabIndexOf(tabs, section);
     if (tabs.activeIndex == index) {
+      // Closing them all is not Back: stay in this section.
+      _origins.forget(tabs.current.name);
       tabs.stackRouterOfIndex(index)?.popUntilRoot();
     } else {
       tabs.setActiveIndex(index);

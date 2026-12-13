@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/services.dart';
@@ -28,6 +30,37 @@ void main() {
       .color;
 
   group('KezinDialog', () {
+    testWidgets('Escape still closes after the browser dropped the focus', (
+      tester,
+    ) async {
+      await pumpOverlayHost(tester, (context) async {
+        await KezinDialog.show<bool>(
+          context,
+          builder: (_) => KezinDialog<bool>(
+            title: _title,
+            primaryAction: _confirm(),
+            child: const TextField(autofocus: true),
+          ),
+        );
+      }, width: 1280);
+      await openOverlay(tester);
+
+      // The input goes away under the browser focus: Flutter is told the
+      // view lost it and parks the focus above the dialog.
+      tester.binding.handleViewFocusChanged(
+        ViewFocusEvent(
+          viewId: tester.view.viewId,
+          state: ViewFocusState.unfocused,
+          direction: ViewFocusDirection.undefined,
+        ),
+      );
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(KezinDialog<bool>), findsNothing);
+    });
+
     testWidgets('Standard: header with close, actions side by side, '
         'secondary at the start; Escape closes', (tester) async {
       bool? result = true;

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +32,49 @@ void main() {
     expect(_talkerButton, findsOneWidget);
     expect(find.byType(Inspector), findsOneWidget);
     expect(_flavorBanner, findsOneWidget);
+  });
+
+  testWidgets('a view focused before the first layout does not throw', (
+    tester,
+  ) async {
+    // As on a fresh load: the app has no navigator yet, only the overlay.
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: SharedLocalizations.supportedLocales,
+        builder: (context, child) => DebugOverlay(
+          navigatorKey: GlobalKey<NavigatorState>(),
+          bannerColor: Colors.blue,
+          environment: 'development',
+          inspectorEnabled: false,
+          // What a page has besides: one more node to order the button by.
+          child: const Focus(child: SizedBox()),
+        ),
+      ),
+      phase: EnginePhase.build,
+    );
+
+    for (final direction in [
+      ViewFocusDirection.forward,
+      ViewFocusDirection.backward,
+    ]) {
+      tester.binding.handleViewFocusChanged(
+        ViewFocusEvent(
+          viewId: tester.view.viewId,
+          state: ViewFocusState.focused,
+          direction: direction,
+        ),
+      );
+    }
+
+    expect(tester.takeException(), isNull);
+    await tester.pump();
+    expect(_talkerButton, findsOneWidget);
   });
 
   testWidgets('a production release build shows only the app', (tester) async {
