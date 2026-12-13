@@ -5065,6 +5065,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Stop-word match'**
   String get caseEventReasonStopWordMatch;
+
+  /// No description provided for @caseDeadlineClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get caseDeadlineClosed;
 }
 
 class _AdminModerationLocalizationsDelegate

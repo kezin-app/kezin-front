@@ -74,6 +74,8 @@ class CaseEventReviewSection extends StatelessWidget {
     final requestedAt = review.requestedAt;
     final targetDueAt = review.targetDueAt;
     final dueAt = review.dueAt;
+    // A finished case keeps the dates, with no countdown and no marker.
+    final overdue = !detail.isFinished && detail.deadlines.isOverdue;
     final open =
         opened.canAct &&
         (detail.status == ReportCaseStatus.received ||
@@ -108,11 +110,11 @@ class CaseEventReviewSection extends StatelessWidget {
               ),
               KezinCaseFact(
                 label: l10n.caseEventReviewFactReasons,
-                value: review.reasons
-                    .map((reason) => reason.label(l10n))
-                    .join(
-                      ', ',
-                    ),
+                value: review.reasons.isEmpty
+                    ? l10n.caseNone
+                    : review.reasons
+                          .map((reason) => reason.label(l10n))
+                          .join(', '),
               ),
               if (requestedAt != null)
                 KezinCaseFact(
@@ -123,16 +125,17 @@ class CaseEventReviewSection extends StatelessWidget {
                   targetDueAt != detail.deadlines.targetDueAt)
                 KezinCaseFact(
                   label: l10n.caseEventReviewFactTarget,
-                  value: formatter.deadline(targetDueAt),
+                  value: detail.isFinished
+                      ? formatter.dateTime(targetDueAt)
+                      : formatter.deadline(targetDueAt),
                 ),
               if (dueAt != null && dueAt != detail.deadlines.legalDueAt)
                 KezinCaseFact(
                   label: l10n.caseEventReviewFactMaximum,
-                  value: formatter.deadline(
-                    dueAt,
-                    overdue: detail.deadlines.isOverdue,
-                  ),
-                  isAlert: detail.deadlines.isOverdue,
+                  value: detail.isFinished
+                      ? formatter.dateTime(dueAt)
+                      : formatter.deadline(dueAt, overdue: overdue),
+                  isAlert: overdue,
                 ),
             ],
           ),

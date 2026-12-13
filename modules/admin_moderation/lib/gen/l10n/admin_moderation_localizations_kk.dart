@@ -2860,4 +2860,7 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseEventReasonStopWordMatch => 'Тыйым салынған сөзге сәйкестік';
+
+  @override
+  String get caseDeadlineClosed => 'Мерзімі';
 }

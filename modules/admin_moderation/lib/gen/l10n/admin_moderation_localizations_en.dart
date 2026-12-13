@@ -2856,4 +2856,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseEventReasonStopWordMatch => 'Stop-word match';
+
+  @override
+  String get caseDeadlineClosed => 'Deadline';
 }

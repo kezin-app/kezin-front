@@ -264,10 +264,34 @@ void main() {
       expect(pageButton('Keep published'), findsNothing);
     });
 
+    testWidgets('a review with no reasons shows a dash', (tester) async {
+      when(
+        () => getReview(any()),
+      ).thenAnswer((_) async => Right(eventReview(reasons: const [])));
+
+      await pump(tester, openedCase(_reviewCase()));
+
+      expect(find.text('Review reasons'), findsOneWidget);
+      expect(find.text('-'), findsOneWidget);
+    });
+
     testWidgets('an overdue maximum is marked in words', (tester) async {
       await pump(tester, openedCase(_reviewCase(overdue: true)));
 
       expect(find.textContaining('Overdue: '), findsWidgets);
+    });
+
+    testWidgets('a decided review counts nothing down', (tester) async {
+      await pump(
+        tester,
+        openedCase(
+          _reviewCase(status: ReportCaseStatus.decided, overdue: true),
+        ),
+      );
+
+      expect(find.text('Maximum decision time'), findsOneWidget);
+      expect(find.textContaining('Overdue: '), findsNothing);
+      expect(find.textContaining('overdue'), findsNothing);
     });
 
     testWidgets('a two-person event is marked "Always reviewed"', (

@@ -1327,5 +1327,6 @@
   "userActionNotApplied": "Обращение зарегистрировано, но мера не применена. {reason}",
   "caseReplyTextNumberHelper": "Вместо {placeholder} каждый заявитель получит номер своего обращения.",
   "caseEventReasonPostReviewFlagged": "Опубликована автоматически, нужен просмотр",
-  "caseEventReasonStopWordMatch": "Совпадение со стоп-словом"
+  "caseEventReasonStopWordMatch": "Совпадение со стоп-словом",
+  "caseDeadlineClosed": "Срок"
 }
