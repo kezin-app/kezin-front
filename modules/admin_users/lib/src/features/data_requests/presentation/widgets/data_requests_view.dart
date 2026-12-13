@@ -82,7 +82,7 @@ class DataRequestsView extends StatelessWidget {
         final format = AdminUsersFormatter(l10n);
         // An unknown or malformed id in the address: repeating cannot help.
         final missing = switch (failure?.usersErrorCode) {
-          'USER_NOT_FOUND' || 'VALIDATION_ERROR' => true,
+          'USER_NOT_FOUND' || 'VALIDATION_FAILED' => true,
           _ => false,
         };
         return Column(

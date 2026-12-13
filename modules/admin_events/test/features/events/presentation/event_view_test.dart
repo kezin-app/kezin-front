@@ -292,7 +292,7 @@ void main() {
     tester,
   ) async {
     when(() => get(any())).thenAnswer(
-      (_) async => Left(_failure(422, 'VALIDATION_ERROR')),
+      (_) async => Left(_failure(422, 'VALIDATION_FAILED')),
     );
     await pump(tester);
 

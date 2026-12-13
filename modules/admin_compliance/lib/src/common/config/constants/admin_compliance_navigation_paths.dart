@@ -20,6 +20,9 @@ abstract final class AdminComplianceNavigationPaths {
   static const String serverConfig = '/home/compliance/$serverConfigSegment';
   static const String incidents = '/home/compliance/$incidentsSegment';
 
+  /// The form of a place in the places section.
+  static String placeOf(String placeId) => '/home/places/$placeId';
+
   static String legalDocumentOf(String versionId) =>
       '$legalDocuments/${Uri.encodeComponent(versionId)}';
 }

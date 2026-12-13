@@ -77,7 +77,7 @@ class UserProfileView extends StatelessWidget {
           // A malformed id in the address names no user either.
           final missing =
               failure.isUserNotFound ||
-              failure.profileErrorCode == 'VALIDATION_ERROR';
+              failure.profileErrorCode == 'VALIDATION_FAILED';
           final linkInvalid = failure.isCaseLinkInvalid;
           final offline = failure is NoConnectionFailure;
           return Center(

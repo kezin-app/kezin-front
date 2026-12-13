@@ -127,6 +127,16 @@ void main() {
     expect(backs, before + 1);
   });
 
+  testWidgets('a malformed id says the user was not found', (tester) async {
+    when(
+      () => list(any()),
+    ).thenAnswer((_) async => Left(_failure(422, 'VALIDATION_FAILED')));
+    await pump(tester);
+
+    expect(find.text('User not found'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
+
   testWidgets('registers a request and shows it waiting for the code', (
     tester,
   ) async {

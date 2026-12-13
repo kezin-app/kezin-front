@@ -11,6 +11,7 @@ String? logObjectPath(String objectType, String? objectId, {String? caseId}) {
     'event' => AdminEventsPaths.eventOf(objectId, caseId: caseId),
     'report_case' => AdminModerationPaths.caseOf(objectId),
     'incident' => AdminCompliancePaths.incidentOf(objectId),
+    'place' => AdminComplianceNavigationPaths.placeOf(objectId),
     'legal_document_version' => AdminComplianceNavigationPaths.legalDocumentOf(
       objectId,
     ),

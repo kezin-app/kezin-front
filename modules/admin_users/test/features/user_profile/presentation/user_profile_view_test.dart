@@ -226,7 +226,7 @@ void main() {
     testWidgets('a malformed id offers the way back, not a retry', (
       tester,
     ) async {
-      answer(Left(_failure(422, 'VALIDATION_ERROR')));
+      answer(Left(_failure(422, 'VALIDATION_FAILED')));
       await pump(tester, caseId: 'c');
       expect(find.text('User not found'), findsOneWidget);
       expect(find.text('Try again'), findsNothing);

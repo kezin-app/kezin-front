@@ -58,7 +58,7 @@ class EventView extends StatelessWidget {
       // A malformed id is refused as invalid: there is nothing to retry.
       final missing =
           failure.isEventNotFound ||
-          failure.eventErrorCode == 'VALIDATION_ERROR';
+          failure.eventErrorCode == 'VALIDATION_FAILED';
       final offline = failure is NoConnectionFailure;
       return Center(
         child: KezinStateView(

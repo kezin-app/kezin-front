@@ -23,6 +23,7 @@ void main() {
       logObjectPath('legal_document_version', 'v-1'),
       AdminComplianceNavigationPaths.legalDocumentOf('v-1'),
     );
+    expect(logObjectPath('place', 'p-1'), '/home/places/p-1');
     expect(logObjectPath('app_config', 'x'), isNull);
     expect(logObjectPath('user', null), isNull);
   });
