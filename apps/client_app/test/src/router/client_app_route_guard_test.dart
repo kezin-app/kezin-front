@@ -17,6 +17,19 @@ class _FakeRoute extends Fake implements RouteData<dynamic> {
 
   @override
   final String name;
+
+  // A route the test opened by name only: never the same page as a match.
+  @override
+  String get match => '';
+
+  @override
+  Parameters get params => const Parameters({});
+
+  @override
+  Parameters get queryParams => const Parameters({});
+
+  @override
+  Object? get args => null;
 }
 
 class _FakePage extends Fake implements AutoRoutePage<dynamic> {

@@ -47,6 +47,10 @@ import 'package:shared/shared.dart';
 /// - The phone verification (`ClientAuthPaths.phoneVerification`) opens only
 ///   for a signed-in user whose phone is not verified yet (BRQ-01 R6, A12): a
 ///   guest and a verified user are refused.
+/// - A page is never stacked on itself: a navigation to the route already on
+///   top of its stack (same name, path, query and arguments), or to one whose
+///   push the guard approved in the same frame, is refused. A double tap on a
+///   card opens one page, and one Back leaves it.
 class ClientAppRouteGuard extends AutoRouteGuard {
   ClientAppRouteGuard({
     required this.isSignedIn,
@@ -80,6 +84,11 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   /// at the stack; this closes that gap, also for the two different flows.
   final Set<String> _pushing = {};
 
+  /// The routes whose navigation the guard approved and that the stack may
+  /// not show yet: a second navigation to the same route in that frame is a
+  /// duplicate as well.
+  final List<RouteMatch<dynamic>> _approved = [];
+
   static Future<void> _waitForFrame() async {
     final binding = WidgetsBinding.instance;
     final done = binding.endOfFrame;
@@ -94,10 +103,11 @@ class ClientAppRouteGuard extends AutoRouteGuard {
       _onAuthFlow(resolver, router, route);
       return;
     }
-    if (_stateReplacesApp(route)) {
+    if (_stateReplacesApp(route) || _repeats(resolver, router, route)) {
       resolver.next(false);
       return;
     }
+    _approve(route);
     final query = route.queryParams;
     final params = route.params;
     switch (route.path) {
@@ -199,6 +209,61 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         unawaited(_guestWall(router, route));
     }
   }
+
+  /// Whether [route] is already on top of [router]'s stack, or its push is
+  /// still running. A re-evaluation of the stack is never a duplicate.
+  bool _repeats(
+    NavigationResolver resolver,
+    StackRouter router,
+    RouteMatch<dynamic> route,
+  ) {
+    if (resolver.isReevaluating) return false;
+    final top = router.stack.lastOrNull?.routeData;
+    if (top != null &&
+        _isSameRoute(
+          route,
+          name: top.name,
+          stringMatch: top.match,
+          params: top.params,
+          queryParams: top.queryParams,
+          args: top.args,
+        )) {
+      return true;
+    }
+    return _approved.any(
+      (approved) => _isSameRoute(
+        route,
+        name: approved.name,
+        stringMatch: approved.stringMatch,
+        params: approved.params,
+        queryParams: approved.queryParams,
+        args: approved.args,
+      ),
+    );
+  }
+
+  /// Remembers [route] until the next frame, when the stack shows it (or the
+  /// navigation was refused further on).
+  void _approve(RouteMatch<dynamic> route) {
+    _approved.add(route);
+    unawaited(_nextFrame().whenComplete(() => _approved.remove(route)));
+  }
+
+  /// The same page with the same content: name, resolved path, query and
+  /// arguments (generated route arguments compare by value).
+  static bool _isSameRoute(
+    RouteMatch<dynamic> route, {
+    required String name,
+    required String stringMatch,
+    required Parameters params,
+    required Parameters queryParams,
+    required Object? args,
+  }) =>
+      route.name == name &&
+      route.stringMatch == stringMatch &&
+      route.params == params &&
+      route.queryParams == queryParams &&
+      route.args == args;
 
   /// What a guest may open without signing in (BRQ-01 R1): the event page, a
   /// private invitation (restricted view, BRQ-07), the guest complaint

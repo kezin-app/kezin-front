@@ -14,14 +14,31 @@ class MockPendingIntentWriter extends Mock implements PendingIntentWriter {}
 class MockRouteData extends Mock implements RouteData<dynamic> {}
 
 class FakeRouteData extends Fake implements RouteData<dynamic> {
-  FakeRouteData(this.name);
+  FakeRouteData(this.name, [RouteMatch<dynamic>? route])
+    : match = route?.stringMatch ?? '',
+      params = route?.params ?? const Parameters({}),
+      queryParams = route?.queryParams ?? const Parameters({}),
+      args = route?.args;
 
   @override
   final String name;
+
+  @override
+  final String match;
+
+  @override
+  final Parameters params;
+
+  @override
+  final Parameters queryParams;
+
+  @override
+  final Object? args;
 }
 
 class FakeAutoRoutePage extends Fake implements AutoRoutePage<dynamic> {
-  FakeAutoRoutePage(String name) : routeData = FakeRouteData(name);
+  FakeAutoRoutePage(String name, [RouteMatch<dynamic>? route])
+    : routeData = FakeRouteData(name, route);
 
   @override
   final RouteData<dynamic> routeData;
@@ -42,7 +59,10 @@ class PathNavigationHarness {
       signInPushedAtWrite.add(signInPushed);
     });
     when(() => stack.stack).thenAnswer(
-      (_) => [for (final name in openRoutes) FakeAutoRoutePage(name)],
+      (_) => [
+        for (final name in openRoutes)
+          FakeAutoRoutePage(name, _navigatedMatches[name]),
+      ],
     );
     when(() => stack.pushPath<Object?>(any())).thenAnswer((invocation) async {
       pushedPaths.add(invocation.positionalArguments.single as String);
@@ -90,6 +110,10 @@ class PathNavigationHarness {
   /// The names of the routes on the mock root stack, bottom first.
   final List<String> openRoutes = [];
 
+  /// The last match [navigate] put on the stack under each name: its path,
+  /// query and arguments, which the guard compares with a new navigation.
+  final Map<String, RouteMatch<dynamic>> _navigatedMatches = {};
+
   /// The frames the guard waits for; [endFrame] completes them.
   final List<Completer<void>> frames = [];
 
@@ -123,7 +147,10 @@ class PathNavigationHarness {
     guard.onNavigation(resolver, stack);
     final result = await completer.future;
     await pumpEventQueue();
-    if (result.continueNavigation) openRoutes.add(route.name);
+    if (result.continueNavigation) {
+      openRoutes.add(route.name);
+      _navigatedMatches[route.name] = route;
+    }
     return result.continueNavigation;
   }
 
