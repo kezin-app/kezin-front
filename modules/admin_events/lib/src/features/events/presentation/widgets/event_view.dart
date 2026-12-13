@@ -55,7 +55,10 @@ class EventView extends StatelessWidget {
       if (failure.isForbidden) {
         return const Center(child: AdminNotAvailableState());
       }
-      final missing = failure.isEventNotFound;
+      // A malformed id is refused as invalid: there is nothing to retry.
+      final missing =
+          failure.isEventNotFound ||
+          failure.eventErrorCode == 'VALIDATION_ERROR';
       final offline = failure is NoConnectionFailure;
       return Center(
         child: KezinStateView(

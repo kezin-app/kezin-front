@@ -1,5 +1,6 @@
 import 'package:admin_events/src/common/presentation/extensions/admin_events_context_x.dart';
 import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
+import 'package:admin_events/src/features/events/presentation/blocs/attendance/attendance_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/blocs/event/event_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/extensions/event_formatter.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/attendance_tab.dart';
@@ -53,50 +54,63 @@ class _EventPageState extends State<EventPage> {
     final refreshing = widget.refreshing;
     // A cancelled event has no Attendance tab (BRQ-13 A20).
     final showAttendance = event.hasAttendanceTab && _tab == _attendance;
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
-        children: [
-          EventHeader(
-            event: event,
-            refreshing: refreshing,
-            onRefresh: () => context.read<EventBloc>().add(
-              const EventRefreshedEvent(),
+    return BlocListener<AttendanceBloc, AttendanceState>(
+      // A correction changes the recording status the card shows: read the
+      // card again (BRQ-13 S7 step 4).
+      listenWhen: (previous, current) =>
+          current.attendance != null &&
+          previous.attendance?.recordingStatus !=
+              current.attendance?.recordingStatus,
+      listener: (context, state) {
+        if (state.attendance?.recordingStatus != widget.event.recordingStatus) {
+          context.read<EventBloc>().add(const EventRefreshedEvent());
+        }
+      },
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing24,
+          children: [
+            EventHeader(
+              event: event,
+              refreshing: refreshing,
+              onRefresh: () => context.read<EventBloc>().add(
+                const EventRefreshedEvent(),
+              ),
+              onBack: () => context.router.maybePop(),
             ),
-            onBack: () => context.router.maybePop(),
-          ),
-          if (event.hasAttendanceTab)
-            KezinTabs(
-              layout: KezinTabsLayout.scrollable,
-              semanticLabel: l10n.eventTabsLabel,
-              selectedIndex: showAttendance ? _attendance : _details,
-              onChanged: (index) => setState(() => _tab = index),
-              tabs: [
-                KezinTab(label: l10n.eventTabDetails),
-                KezinTab(label: l10n.eventTabAttendance),
-              ],
-            ),
-          if (showAttendance)
-            AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
-          else ...[
-            // Why the event is not shown comes before the facts.
-            if (EventStatusSection.hasContent(event))
-              EventStatusSection(
+            if (event.hasAttendanceTab)
+              KezinTabs(
+                layout: KezinTabsLayout.scrollable,
+                semanticLabel: l10n.eventTabsLabel,
+                selectedIndex: showAttendance ? _attendance : _details,
+                onChanged: (index) => setState(() => _tab = index),
+                tabs: [
+                  KezinTab(label: l10n.eventTabDetails),
+                  KezinTab(label: l10n.eventTabAttendance),
+                ],
+              ),
+            if (showAttendance)
+              AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
+            else ...[
+              // Why the event is not shown comes before the facts.
+              if (EventStatusSection.hasContent(event))
+                EventStatusSection(
+                  event: event,
+                  formatter: formatter,
+                  divider: false,
+                ),
+              EventOverviewSection(
                 event: event,
                 formatter: formatter,
-                divider: false,
+                divider: EventStatusSection.hasContent(event),
               ),
-            EventOverviewSection(
-              event: event,
-              formatter: formatter,
-              divider: EventStatusSection.hasContent(event),
-            ),
-            EventReviewSection(event: event, formatter: formatter),
-            EventContentSection(event: event),
-            EventHistorySection(event: event, formatter: formatter),
+              EventReviewSection(event: event, formatter: formatter),
+              EventContentSection(event: event),
+              EventHistorySection(event: event, formatter: formatter),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -68,8 +68,10 @@ class EventStatusSection extends StatelessWidget {
             ),
             KezinCaseFact(
               label: l10n.eventCancelReason,
-              value: cancellation.reasonText ?? cancellation.reasonCode,
+              value: l10n.cancelReasonName(cancellation.reasonCode),
             ),
+            if (cancellation.reasonText case final text?)
+              KezinCaseFact(label: l10n.eventCancelReasonText, value: text),
             KezinCaseFact(
               label: l10n.eventCancelCounted,
               value: cancellation.countedInReputation

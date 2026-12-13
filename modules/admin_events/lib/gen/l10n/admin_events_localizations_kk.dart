@@ -646,4 +646,30 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
 
   @override
   String get attendanceReturnToCase => 'Өтінішке оралу';
+
+  @override
+  String get eventCancelCodeWeatherOrForceMajeure =>
+      'Ауа райы немесе форс-мажор';
+
+  @override
+  String get eventCancelCodeNotEnoughParticipants => 'Қатысушылар жеткіліксіз';
+
+  @override
+  String get eventCancelCodeOrganizerCannotAttend =>
+      'Ұйымдастырушы келе алмайды';
+
+  @override
+  String get eventCancelCodeVenueUnavailable => 'Өтетін орын қолжетімсіз';
+
+  @override
+  String get eventCancelCodeOther => 'Басқа';
+
+  @override
+  String get eventCancelCodeAccountDeleted => 'Аккаунт жойылды';
+
+  @override
+  String get eventCancelCodeModeratorDecision => 'Модератордың шешімі';
+
+  @override
+  String get eventCancelReasonText => 'Бас тарту туралы түсініктеме';
 }

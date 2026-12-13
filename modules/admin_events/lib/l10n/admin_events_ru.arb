@@ -191,5 +191,13 @@
   "attendanceRemovedSnackbar": "Отметка удалена.",
   "attendanceFromCaseTitle": "Открыто из спорного обращения",
   "attendanceFromCaseMessage": "Исправления привязываются к обращению. Вернитесь к нему, чтобы ответить автору жалобы в срок.",
-  "attendanceReturnToCase": "Вернуться к обращению"
+  "attendanceReturnToCase": "Вернуться к обращению",
+  "eventCancelCodeWeatherOrForceMajeure": "Погода или форс-мажор",
+  "eventCancelCodeNotEnoughParticipants": "Недостаточно участников",
+  "eventCancelCodeOrganizerCannotAttend": "Организатор не может прийти",
+  "eventCancelCodeVenueUnavailable": "Площадка недоступна",
+  "eventCancelCodeOther": "Другое",
+  "eventCancelCodeAccountDeleted": "Аккаунт удалён",
+  "eventCancelCodeModeratorDecision": "Решение модератора",
+  "eventCancelReasonText": "Комментарий к отмене"
 }

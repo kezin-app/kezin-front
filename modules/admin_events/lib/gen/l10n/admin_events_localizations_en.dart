@@ -642,4 +642,29 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get attendanceReturnToCase => 'Return to the case';
+
+  @override
+  String get eventCancelCodeWeatherOrForceMajeure => 'Weather or force majeure';
+
+  @override
+  String get eventCancelCodeNotEnoughParticipants => 'Not enough participants';
+
+  @override
+  String get eventCancelCodeOrganizerCannotAttend =>
+      'The organizer cannot attend';
+
+  @override
+  String get eventCancelCodeVenueUnavailable => 'The venue is unavailable';
+
+  @override
+  String get eventCancelCodeOther => 'Other';
+
+  @override
+  String get eventCancelCodeAccountDeleted => 'The account was deleted';
+
+  @override
+  String get eventCancelCodeModeratorDecision => 'Moderator decision';
+
+  @override
+  String get eventCancelReasonText => 'Cancellation comment';
 }

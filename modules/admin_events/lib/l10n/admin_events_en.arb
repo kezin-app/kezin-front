@@ -341,5 +341,13 @@
   "attendanceRemovedSnackbar": "Record removed.",
   "attendanceFromCaseTitle": "Opened from a dispute case",
   "attendanceFromCaseMessage": "Corrections are linked to the case. Return to it to reply to the reporter within its deadline.",
-  "attendanceReturnToCase": "Return to the case"
+  "attendanceReturnToCase": "Return to the case",
+  "eventCancelCodeWeatherOrForceMajeure": "Weather or force majeure",
+  "eventCancelCodeNotEnoughParticipants": "Not enough participants",
+  "eventCancelCodeOrganizerCannotAttend": "The organizer cannot attend",
+  "eventCancelCodeVenueUnavailable": "The venue is unavailable",
+  "eventCancelCodeOther": "Other",
+  "eventCancelCodeAccountDeleted": "The account was deleted",
+  "eventCancelCodeModeratorDecision": "Moderator decision",
+  "eventCancelReasonText": "Cancellation comment"
 }
