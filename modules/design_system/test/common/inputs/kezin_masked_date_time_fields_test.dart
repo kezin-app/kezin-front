@@ -302,6 +302,52 @@ void main() {
     }
   });
 
+  group('DateField picker years', () {
+    Widget field(List<DateTime?> changes, {DateTime? displayDate}) =>
+        SelectionHost<DateTime?>(
+          initial: null,
+          changes: changes,
+          builder: (value, onChanged) => KezinDateField(
+            label: 'Date',
+            value: value,
+            onChanged: onChanged,
+            firstDate: DateTime(2000),
+            lastDate: DateTime(2030, 12, 31),
+            currentDate: pickerToday,
+            pickerInitialDisplayDate: displayDate,
+            confirmLabel: 'Done',
+          ),
+        );
+
+    testWidgets('a day, then a year: Done saves the day in that year', (
+      tester,
+    ) async {
+      final changes = <DateTime?>[];
+      await _pump(tester, field(changes));
+      await tester.tap(find.byType(KezinIconButton));
+      await tester.pumpAndSettle();
+      await tester.tap(dayCell(9));
+      await tester.pump();
+      await tester.tap(find.text('Октябрь 2026'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2020'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(changes, [DateTime(2020, 10, 9)]);
+      expect(_text(tester), '09.10.2020');
+    });
+
+    testWidgets('an empty field opens the picker on its display month', (
+      tester,
+    ) async {
+      await _pump(tester, field([], displayDate: DateTime(2008, 12)));
+      await tester.tap(find.byType(KezinIconButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Декабрь 2008'), findsOneWidget);
+    });
+  });
+
   group('DateRangeField', () {
     Widget range(
       List<DateTimeRange?> changes, {
