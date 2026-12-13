@@ -89,12 +89,14 @@ extension on api.EventCostOutside {
 
 extension on api.EventOrganizer {
   EventOrganizerInfo toEntity() => EventOrganizerInfo(
+    userId: person.userId,
     name: person.displayName,
     avatar: person.avatar?.toEntity(),
     isCommercial: isCommercial ?? false,
     eventsCreated: eventsCreated ?? 0,
     eventsAttended: eventsAttended ?? 0,
     attendanceRatePercent: attendanceRatePercent,
+    isDeleted: person.isDeleted ?? false,
   );
 }
 
