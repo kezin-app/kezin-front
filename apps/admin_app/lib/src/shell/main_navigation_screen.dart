@@ -54,6 +54,11 @@ class _AdminShellState extends State<_AdminShell> {
     super.initState();
     // A fresh shell has no screens to return from.
     _origins.forget();
+    // A shell made for another staff member starts at the home, which the
+    // router does not report by itself: the address would stay on the screen
+    // of the one before. The old shell is gone after this frame.
+    final history = context.router.root.navigationHistory;
+    WidgetsBinding.instance.addPostFrameCallback((_) => history.rebuildUrl());
   }
 
   AdminScreenOrigins get _origins =>

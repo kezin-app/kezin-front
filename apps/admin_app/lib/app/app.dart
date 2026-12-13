@@ -4,9 +4,11 @@ import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/app/localization/app_localization_config.dart';
 import 'package:admin_app/src/desktop_gate/admin_desktop_gate.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
+import 'package:admin_app/src/router/admin_route_information_provider.dart';
 import 'package:admin_app/src/session/session_ended_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,6 +41,7 @@ class _AppState extends State<App> {
   // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
   bool _signingOut = false;
+  late final RouterConfig<UrlState> _routerConfig = _createRouterConfig();
 
   @override
   void dispose() {
@@ -79,17 +82,7 @@ class _AppState extends State<App> {
         ),
         debugShowCheckedModeBanner: false,
         onGenerateTitle: (context) => context.l10n.adminAppTitle,
-        routerConfig: _appRouter.config(
-          includePrefixMatches: true,
-          deepLinkTransformer: _appRouter.knownAddress,
-          // Browser Back, Forward and an edited address move inside the
-          // mounted screens (no `rebuildStackOnDeepLink`), so the session
-          // is not checked again and the lists keep their state.
-          navigatorObservers: () => [
-            TalkerRouteObserver(context.di<Talker>()),
-            ..._appRouter.navigatorObservers(),
-          ],
-        ),
+        routerConfig: _routerConfig,
         theme: KezinTheme.light(),
         darkTheme: KezinTheme.dark(),
         // Theme and language follow the system (themeMode and locale default).
@@ -104,6 +97,44 @@ class _AppState extends State<App> {
       ),
     ),
   );
+
+  RouterConfig<UrlState> _createRouterConfig() {
+    final config = _appRouter.config(
+      includePrefixMatches: true,
+      deepLinkTransformer: _readAddress,
+      // Browser Back, Forward and an edited address move inside the
+      // mounted screens (no `rebuildStackOnDeepLink`), so the session
+      // is not checked again and the lists keep their state.
+      navigatorObservers: () => [
+        TalkerRouteObserver(context.di<Talker>()),
+        ..._appRouter.navigatorObservers(),
+      ],
+    );
+    final inner = config.routeInformationProvider;
+    final addresses = AdminRouteInformationProvider(
+      inner ?? (throw StateError('The router has no address provider')),
+      isTransient: AdminAppRouter.isTransientAddress,
+    );
+    _appRouter.onReplaceAddress = addresses.replaceNextEntry;
+    return RouterConfig(
+      routeInformationProvider: addresses,
+      routeInformationParser: config.routeInformationParser,
+      routerDelegate: config.routerDelegate,
+      backButtonDispatcher: config.backButtonDispatcher,
+    );
+  }
+
+  Future<Uri> _readAddress(Uri uri) {
+    final session = _sessionBloc.state;
+    final signedOut =
+        session.status.isSuccess &&
+        session.staff == null &&
+        !session.keepsShell;
+    final read = signedOut ? _appRouter.signedOutAddress(uri) : uri;
+    // Sign-in takes over the entry of the screen Back led to.
+    if (read != uri) _appRouter.replaceNextAddress();
+    return _appRouter.knownAddress(read);
+  }
 
   void _checkSession() =>
       _sessionBloc.add(const StaffSessionEvent.checkRequested());
@@ -124,7 +155,6 @@ class _AppState extends State<App> {
       _signingOut = false;
     }
     if (!mounted) return;
-    _appRouter.markUrlStateForReplace();
     _sessionBloc.add(const StaffSessionEvent.signOutRequested());
   }
 

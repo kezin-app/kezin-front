@@ -505,6 +505,16 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get legalErrorNotFound => 'Бұл нұсқа енді жоқ.';
 
   @override
+  String get legalNotFoundTitle => 'Нұсқа табылмады';
+
+  @override
+  String get legalNotFoundDescription =>
+      'Бұл мекенжайда құқықтық құжаттың нұсқасы жоқ.';
+
+  @override
+  String get legalNotFoundBack => 'Құжаттарға';
+
+  @override
   String get legalErrorValidation =>
       'Кейбір өрістер дұрыс емес. Түзетіп, қайталап көріңіз.';
 
@@ -987,6 +997,15 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorNotFound => 'Бұл инцидент енді жоқ.';
+
+  @override
+  String get incidentNotFoundTitle => 'Инцидент табылмады';
+
+  @override
+  String get incidentNotFoundDescription => 'Бұл мекенжайда инцидент жоқ.';
+
+  @override
+  String get incidentNotFoundBack => 'Инциденттерге';
 
   @override
   String get incidentErrorValidation =>

@@ -147,6 +147,21 @@ void main() {
     });
   }
 
+  testWidgets('the status filter offers only what the queue can hold', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await _openFilters(tester);
+    Finder chip(String label) => find.descendant(
+      of: find.byType(KezinDesktopFilterPanel),
+      matching: find.text(label),
+    );
+    expect(chip(_l10n.queueStatusReceived), findsOneWidget);
+    expect(chip(_l10n.queueStatusTriaged), findsOneWidget);
+    // A decided case has left the queue (BRQ-13 S1 step 6).
+    expect(chip(_l10n.queueStatusDecided), findsNothing);
+  });
+
   testWidgets('first load shows the loading table, then the items', (
     tester,
   ) async {
@@ -253,7 +268,7 @@ void main() {
       await _chooseAndApply(tester, _l10n.queueItemInvitationFile);
       // Apply closed the panel; the next choice is added to the first.
       await _openFilters(tester, label: _l10n.queueFiltersWithCount(1));
-      await _chooseAndApply(tester, _l10n.queueStatusDecided);
+      await _chooseAndApply(tester, 'S1');
       expect(find.text(_l10n.queueEmptyTitle), findsOneWidget);
       expect(find.text(_l10n.queueEmptyFilteredDescription), findsOneWidget);
     });

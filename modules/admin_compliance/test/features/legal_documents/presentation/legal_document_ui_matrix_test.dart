@@ -340,7 +340,7 @@ void main() {
     );
   });
 
-  testWidgets('an unknown version shows the error with a retry', (
+  testWidgets('an unknown version says so and offers the way back', (
     tester,
   ) async {
     await pumpComplianceScreen(
@@ -350,9 +350,16 @@ void main() {
     );
     final l10n = textsOf(const Locale('en'));
 
-    expect(find.text(l10n.complianceErrorTitle), findsOneWidget);
-    expect(pageButton(l10n.complianceRetry), findsOneWidget);
+    expect(find.text(l10n.legalNotFoundTitle), findsOneWidget);
+    expect(pageButton(l10n.legalNotFoundBack), findsOneWidget);
+    expect(pageButton(l10n.complianceRetry), findsNothing);
     expect(find.byType(LegalTextEditor), findsNothing);
+
+    await tester.tap(pageButton(l10n.legalNotFoundBack));
+    await settleAdmin(tester);
+
+    // Nothing was opened before it: the list takes its place.
+    expect(find.text(l10n.legalDescription), findsOneWidget);
   });
 
   testWidgets('first load shows progress, then the version', (tester) async {

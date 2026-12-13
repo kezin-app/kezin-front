@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:admin_moderation/src/common/config/router/admin_moderation_router.dart';
+import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_screen.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_action_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_moderation/features/queue/data/datasources/fake_case_registration_remote_data_source.dart';
@@ -9,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 
 import '../../../../helpers/queue_ui_harness.dart';
+import '../../support/case_ui_support.dart';
 
 const _register = FakeCaseRegistrationRemoteDataSource.registerOp;
 const _apply = FakeActionRemoteDataSource.createOp;
@@ -16,6 +21,13 @@ const _userId = '22222222-2222-2222-2222-222222222222';
 final _path = AdminModerationPaths.userActionOf(_userId);
 
 final _l10n = moderationL10n(const Locale('en'));
+
+/// The users module owns the profile; a stand-in is enough here.
+final _profileStandIn = NamedRouteDef(
+  name: 'ProfileStandIn',
+  path: 'users/profile/:userId',
+  builder: (context, data) => const SizedBox.shrink(),
+);
 
 Finder _dialog() => find.byType(KezinDialog<bool>);
 
@@ -122,14 +134,7 @@ void main() {
       tester,
       role: AdminStaffRole.moderator,
       path: _path,
-      // The users module owns the profile; a stand-in is enough here.
-      extraRoutes: [
-        NamedRouteDef(
-          name: 'ProfileStandIn',
-          path: 'users/profile/:userId',
-          builder: (context, data) => const SizedBox.shrink(),
-        ),
-      ],
+      extraRoutes: [_profileStandIn],
     );
     await _press(tester, _l10n.caseActionCancel);
 
@@ -139,6 +144,31 @@ void main() {
     expect(router.openedPaths, [AdminUsersPaths.profileOf(_userId)]);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'cancelling closes only the step, not a case left open under it',
+    (
+      tester,
+    ) async {
+      await pumpModerationScreen(
+        tester,
+        role: AdminStaffRole.moderator,
+        path: AdminModerationPaths.caseOf(SeededCase.report),
+        extraRoutes: [_profileStandIn],
+      );
+      final section = tester.element(find.byType(AdminCaseScreen)).router;
+      unawaited(section.push(AdminUserActionRoute(userId: _userId)));
+      await settleAdmin(tester);
+
+      await _press(tester, _l10n.caseActionCancel);
+
+      expect(_dialog(), findsNothing);
+      expect(section.stack.map((page) => page.routeData.name), [
+        AdminQueueRoute.name,
+        AdminCaseRoute.name,
+      ]);
+    },
+  );
 
   testWidgets('a failed registration keeps the dialog, and confirming again '
       'sends it again', (tester) async {

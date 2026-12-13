@@ -1,4 +1,6 @@
+import 'package:admin_compliance/src/common/config/router/admin_compliance_router.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/back_to_list_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
@@ -29,6 +31,20 @@ class IncidentView extends StatelessWidget {
         if (incident == null) {
           if (failure != null && failure.isForbidden) {
             return const Center(child: AdminNotAvailableState());
+          }
+          if (failure != null && failure.isIncidentMissing) {
+            return Center(
+              child: KezinStateView(
+                title: l10n.incidentNotFoundTitle,
+                description: l10n.incidentNotFoundDescription,
+                actionLabel: l10n.incidentNotFoundBack,
+                expandAction: false,
+                onAction: () => context.backTo(
+                  AdminIncidentsRoute.name,
+                  const AdminIncidentsRoute(),
+                ),
+              ),
+            );
           }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

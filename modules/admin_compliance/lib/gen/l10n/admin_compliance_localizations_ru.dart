@@ -508,6 +508,16 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   String get legalErrorNotFound => 'Эта версия больше не существует.';
 
   @override
+  String get legalNotFoundTitle => 'Версия не найдена';
+
+  @override
+  String get legalNotFoundDescription =>
+      'По этому адресу нет версии правового документа.';
+
+  @override
+  String get legalNotFoundBack => 'К документам';
+
+  @override
   String get legalErrorValidation =>
       'Некоторые поля заполнены неверно. Исправьте их и повторите попытку.';
 
@@ -990,6 +1000,15 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorNotFound => 'Этого инцидента больше нет.';
+
+  @override
+  String get incidentNotFoundTitle => 'Инцидент не найден';
+
+  @override
+  String get incidentNotFoundDescription => 'По этому адресу нет инцидента.';
+
+  @override
+  String get incidentNotFoundBack => 'К инцидентам';
 
   @override
   String get incidentErrorValidation =>

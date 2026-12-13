@@ -15,4 +15,7 @@ abstract final class AdminAppNavigationPaths {
   static const unknownAddress = '/$homeSegment/page-not-found';
 
   static const home = '/$homeSegment';
+
+  /// Where browser Back leads while nobody is signed in.
+  static const signIn = '/sign-in';
 }

@@ -1,7 +1,9 @@
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_incident_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_view.dart';
+import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,6 +32,42 @@ void main() {
     );
     bloc.add(IncidentStartedEvent(value.incidentId));
     await settle(tester);
+  }
+
+  // A malformed id is refused as invalid, an unknown one as missing.
+  for (final (status, code) in [
+    (404, 'INCIDENT_NOT_FOUND'),
+    (422, 'VALIDATION_FAILED'),
+  ]) {
+    testWidgets('$code offers the way back to the incidents, no retry', (
+      tester,
+    ) async {
+      when(() => get(any())).thenAnswer(
+        (_) async => Left(
+          AdminApiFailure(
+            source: 'test',
+            statusCode: status,
+            errorCode: code,
+            details: FailureDetails(statusCode: status),
+          ),
+        ),
+      );
+      final bloc = IncidentBloc(get);
+      addTearDown(bloc.close);
+      await pumpCompliance(
+        tester,
+        BlocProvider.value(value: bloc, child: const IncidentView()),
+      );
+      bloc.add(const IncidentStartedEvent('not-an-id'));
+      await settle(tester);
+
+      expect(find.text('Incident not found'), findsOneWidget);
+      expect(
+        find.widgetWithText(KezinButton, 'Back to incidents'),
+        findsOneWidget,
+      );
+      expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+    });
   }
 
   testWidgets('shows the facts and the server deadline', (tester) async {
