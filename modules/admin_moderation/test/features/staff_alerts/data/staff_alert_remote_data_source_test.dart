@@ -19,11 +19,15 @@ class _Adapter implements HttpClientAdapter {
     return ResponseBody.fromString(
       jsonEncode({
         'items': <Object?>[],
-        'total_items': 0,
-        'page_number': 1,
-        'limit': 1,
-        'total_pages': 0,
         'unread_count': 0,
+        'pagination': {
+          'page': 1,
+          'limit': 1,
+          'total_items': 0,
+          'total_pages': 0,
+          'has_next': false,
+          'has_previous': false,
+        },
       }),
       200,
       headers: {
