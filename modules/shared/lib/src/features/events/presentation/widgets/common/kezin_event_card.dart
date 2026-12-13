@@ -39,8 +39,10 @@ enum KezinEventCardStatus {
 /// "ticket" (BRQ-03 S1.4).
 ///
 /// No stroke, `Surface Container Lowest`, Corner/Large. Main row (padding
-/// 8 · 4 · 8 · 8, gap 8): the 96 × 140 media (Corner/Medium; [cover] or the
-/// mountain art, with the `Scrim` readability gradient), the body (padding
+/// 8 · 4 · 8 · 8, gap 8): the media, 96 wide and as tall as the row but
+/// never under 140, so a tall body never runs below it (Corner/Medium;
+/// [cover] or the mountain art, with the `Scrim` readability gradient), the
+/// body (padding
 /// 4 vertical, gap 4) — [dateTime] (`title/small`), [title] (`title/
 /// medium`, up to 2 lines), the [categoryLabel] and [restrictionLabel]
 /// Neutral status labels, `MapPin` + [location], `Person` + [participants]
@@ -210,31 +212,56 @@ class _MainRow extends StatelessWidget {
         KezinSpacing.spacing4,
         KezinSpacing.spacing8,
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing8,
+      // The body and Save set the height (at least the media's 140); the
+      // media is pinned to the start edge and fills that height, so the
+      // texts never run below a short media. A Stack, not IntrinsicHeight:
+      // parts of the body lay out with LayoutBuilder.
+      child: Stack(
         children: [
-          _Media(
-            cover: card.cover,
-            alt: card.coverAlt,
-            dimmed: card.status == KezinEventCardStatus.cancelled,
-          ),
-          Expanded(child: _Body(card: card)),
-          if (onSaveChanged != null)
-            KezinToggleIconButton(
-              selected: card.saved,
-              unselectedIcon: KezinIcons.bookmark,
-              selectedIcon: KezinIcons.bookmarkFilled,
-              semanticLabel: context.l10n.eventSave,
-              onChanged: onSaveChanged,
+          PositionedDirectional(
+            start: 0,
+            top: 0,
+            bottom: 0,
+            width: KezinSize.eventCardMedia.width,
+            child: _Media(
+              cover: card.cover,
+              alt: card.coverAlt,
+              dimmed: card.status == KezinEventCardStatus.cancelled,
             ),
+          ),
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              start: KezinSize.eventCardMedia.width + KezinSpacing.spacing8,
+            ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: KezinSize.eventCardMedia.height,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing8,
+                children: [
+                  Expanded(child: _Body(card: card)),
+                  if (onSaveChanged != null)
+                    KezinToggleIconButton(
+                      selected: card.saved,
+                      unselectedIcon: KezinIcons.bookmark,
+                      selectedIcon: KezinIcons.bookmarkFilled,
+                      semanticLabel: context.l10n.eventSave,
+                      onChanged: onSaveChanged,
+                    ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// The 96 × 140 cover with the readability gradient.
+/// The cover with the readability gradient: 96 wide, the height of the main
+/// row and at least 140.
 class _Media extends StatelessWidget {
   const _Media({required this.cover, required this.alt, required this.dimmed});
 
@@ -249,8 +276,7 @@ class _Media extends StatelessWidget {
     final scrim = context.kezinColors.scrim;
     final media = ClipRRect(
       borderRadius: KezinShape.radiusMedium,
-      child: SizedBox.fromSize(
-        size: KezinSize.eventCardMedia,
+      child: SizedBox.expand(
         child: Stack(
           fit: StackFit.expand,
           children: [
