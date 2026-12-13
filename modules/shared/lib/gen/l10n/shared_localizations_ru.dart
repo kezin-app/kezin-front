@@ -185,4 +185,7 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get registrationWallSignIn => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get registrationWallDocuments => 'Документы и правила';
 }

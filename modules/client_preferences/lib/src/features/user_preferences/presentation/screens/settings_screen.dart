@@ -92,6 +92,9 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
             onDevices: () => unawaited(
               context.router.pushPath(ClientProfilePaths.devices),
             ),
+            onDocuments: () => unawaited(
+              context.router.pushPath(ClientPreferencesPaths.legalDocuments),
+            ),
             onSignOut: () => unawaited(confirmSignOut(context)),
             onDownloadData: () => unawaited(
               context.router.pushPath(ClientProfilePaths.dataExport),

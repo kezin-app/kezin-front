@@ -209,5 +209,9 @@
   "registrationWallSignIn": "Already have an account? Sign in",
   "@registrationWallSignIn": {
     "description": "Text button of the guest wall: opens sign-in for an existing account."
+  },
+  "registrationWallDocuments": "Documents and rules",
+  "@registrationWallDocuments": {
+    "description": "Link of the guest wall that opens the legal documents without sign-in (BRQ-14 S2.4, AC5)."
   }
 }

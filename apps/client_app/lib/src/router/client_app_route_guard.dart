@@ -38,11 +38,12 @@ import 'package:shared/shared.dart';
 ///   sends no request. The guest meets the sign-in flow instead, with the
 ///   Profile tab as the pending destination for the account pages (BRQ-01 R1,
 ///   S2, S11). Only the paths in [_guestPaths] stay open: the event page, the
-///   private invitation, the complaint channel, the onboarding and the walls.
+///   private invitation, the complaint channel, the legal documents, the
+///   onboarding and the walls.
 /// - A suspended, banned, deletion-pending or deleted account has the
 ///   full-screen state instead of the app (BRQ-01 A19): every path is
-///   refused, except the appeal chain of a suspended or banned account
-///   (`x-allow-restricted-session`).
+///   refused, except the appeal chain and the legal documents of a suspended
+///   or banned account (`x-allow-restricted-session`).
 /// - The phone verification (`ClientAuthPaths.phoneVerification`) opens only
 ///   for a signed-in user whose phone is not verified yet (BRQ-01 R6, A12): a
 ///   guest and a verified user are refused.
@@ -201,11 +202,14 @@ class ClientAppRouteGuard extends AutoRouteGuard {
 
   /// What a guest may open without signing in (BRQ-01 R1): the event page, a
   /// private invitation (restricted view, BRQ-07), the guest complaint
-  /// channel, the onboarding and the walls (handled in [onNavigation]).
+  /// channel, the legal documents (BRQ-14 AC5), the onboarding and the walls
+  /// (handled in [onNavigation]).
   static final Set<String> _guestPaths = {
     ClientEventsPaths.eventPage,
     ClientEventsPaths.privateInvite,
     ClientSafetyPaths.guestComplaint,
+    ClientPreferencesPaths.legalDocuments,
+    ClientPreferencesPaths.legalDocument,
   };
 
   /// The account pages a guest reaches by a link: after sign-in the user
@@ -227,12 +231,15 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     EventAddressSearchRoute.name,
   };
 
-  /// Decisions and appeals stay open for a suspended or banned account.
+  /// Decisions, appeals and the legal documents stay open for a suspended or
+  /// banned account.
   static final Set<String> _restrictedAllowed = {
     ClientSafetyPaths.appeal,
     ClientSafetyPaths.decision,
     ClientSafetyPaths.automatedDecision,
     ClientSafetyPaths.reportCase,
+    ClientPreferencesPaths.legalDocuments,
+    ClientPreferencesPaths.legalDocument,
   };
 
   /// A page opened over the whole app by its path. The steps inside a flow

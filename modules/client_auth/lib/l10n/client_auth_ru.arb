@@ -160,5 +160,6 @@
   "pendingActionFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
-  }
+  },
+  "authDocuments": "Документы и правила"
 }

@@ -156,4 +156,75 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsDevices => 'Құрылғылар';
+
+  @override
+  String get legalDocumentsTitle => 'Құжаттар';
+
+  @override
+  String get legalDocumentTitle => 'Құжат';
+
+  @override
+  String get settingsDocuments => 'Құжаттар мен ережелер';
+
+  @override
+  String legalRowVersion(String version, String date) {
+    return '$version нұсқасы · күшіне енуі: $date';
+  }
+
+  @override
+  String legalDocumentVersion(String version, String date) {
+    return '$version нұсқасы · күшіне енуі: $date';
+  }
+
+  @override
+  String get legalSummaryOverline => 'Қысқаша';
+
+  @override
+  String get legalSummaryTitle => 'Нені білу маңызды';
+
+  @override
+  String get legalKazakhPrevails =>
+      'Қазақ және орыс мәтіндерінде айырмашылық болса, қазақ мәтіні қолданылады.';
+
+  @override
+  String get legalOfflineTitle => 'Желі жоқ';
+
+  @override
+  String get legalListSaved => 'Сақталған тізім көрсетілді.';
+
+  @override
+  String legalDocumentSaved(String version) {
+    return 'Сақталған $version нұсқасы көрсетілді.';
+  }
+
+  @override
+  String legalUpcomingTitle(String title) {
+    return 'Жаңа нұсқа: $title';
+  }
+
+  @override
+  String legalUpcomingMessage(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Күшіне енуі: $date, $days күннен кейін.',
+      zero: 'Күшіне енуі: $date, бүгін.',
+    );
+    return '$_temp0 Не өзгеретінін қараңыз.';
+  }
+
+  @override
+  String get legalUpcomingOpen => 'Қарау';
+
+  @override
+  String get legalLoadingTitle => 'Құжаттар жүктелуде';
+
+  @override
+  String get legalErrorTitle => 'Құжаттарды жүктеу мүмкін болмады';
+
+  @override
+  String get legalEmptyTitle => 'Әзірге құжаттар жоқ';
+
+  @override
+  String get legalEmptyDescription => 'Кейінірек қарап көріңіз.';
 }

@@ -18,10 +18,10 @@ UserDocumentVersion _$UserDocumentVersionFromJson(Map<String, dynamic> json) {
     documentType: UserDocumentVersion._read_documentType(json['document_type']),
     version: json['version'] as String,
     additionalProperties:
-        UserDocumentVersion._extras(json, 'additionalProperties') == null
+        UserDocumentVersion._extras(json, 'additional_properties') == null
         ? const {}
         : UserDocumentVersion._readExtras(
-            UserDocumentVersion._extras(json, 'additionalProperties'),
+            UserDocumentVersion._extras(json, 'additional_properties'),
           ),
   );
 }

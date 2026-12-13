@@ -31,10 +31,10 @@ UserSettingsResponse _$UserSettingsResponseFromJson(Map<String, dynamic> json) {
     ),
     feedMode: UserSettingsResponse._read_feedMode(json['feed_mode']),
     additionalProperties:
-        UserSettingsResponse._extras(json, 'additionalProperties') == null
+        UserSettingsResponse._extras(json, 'additional_properties') == null
         ? const {}
         : UserSettingsResponse._readExtras(
-            UserSettingsResponse._extras(json, 'additionalProperties'),
+            UserSettingsResponse._extras(json, 'additional_properties'),
           ),
   );
 }

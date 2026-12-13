@@ -35,10 +35,10 @@ UserPendingConsent _$UserPendingConsentFromJson(Map<String, dynamic> json) {
     effectiveAt: UserPendingConsent._read_effectiveAt(json['effective_at']),
     documentId: json['document_id'] as String,
     additionalProperties:
-        UserPendingConsent._extras(json, 'additionalProperties') == null
+        UserPendingConsent._extras(json, 'additional_properties') == null
         ? const {}
         : UserPendingConsent._readExtras(
-            UserPendingConsent._extras(json, 'additionalProperties'),
+            UserPendingConsent._extras(json, 'additional_properties'),
           ),
   );
 }

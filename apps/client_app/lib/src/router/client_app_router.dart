@@ -56,6 +56,9 @@ class ClientAppRouter extends RootStackRouter {
     // 108.1): the Organizer's QR code.
     ...clientAttendanceRoutes,
     ...clientEventsSharingRoutes,
+    // Over the whole app, opened by path (`ClientPreferencesPaths`): the legal
+    // documents, for guests and users (BRQ-14 S2.4).
+    ...clientPreferencesLegalRoutes,
     // The sign-in flow and the registration (`ClientAuthPaths.signIn`,
     // `signUp`): real root routes above whatever the person sees.
     ...clientAuthFlowRoutes,

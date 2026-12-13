@@ -185,4 +185,7 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get registrationWallSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get registrationWallDocuments => 'Documents and rules';
 }

@@ -871,6 +871,12 @@ abstract class ClientAuthLocalizations {
   /// In en, this message translates to:
   /// **'Could not complete the action. Try again.'**
   String get pendingActionFailed;
+
+  /// Link of the sign-in screen that opens the legal documents without sign-in (BRQ-14 S2.4, AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and rules'**
+  String get authDocuments;
 }
 
 class _ClientAuthLocalizationsDelegate

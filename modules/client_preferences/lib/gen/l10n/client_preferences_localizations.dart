@@ -379,6 +379,114 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Devices'**
   String get settingsDevices;
+
+  /// App bar title of the list of legal documents (BRQ-14 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get legalDocumentsTitle;
+
+  /// App bar title of one legal document.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get legalDocumentTitle;
+
+  /// Settings row that opens the legal documents (BRQ-14 S2.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and rules'**
+  String get settingsDocuments;
+
+  /// Version and effective date under the title of a document in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · from {date}'**
+  String legalRowVersion(String version, String date);
+
+  /// Version and effective date on the document page.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · effective from {date}'**
+  String legalDocumentVersion(String version, String date);
+
+  /// Overline of the short summary of a document (BRQ-14 S2.2).
+  ///
+  /// In en, this message translates to:
+  /// **'In short'**
+  String get legalSummaryOverline;
+
+  /// Title of the short summary of a document.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need to know'**
+  String get legalSummaryTitle;
+
+  /// Note under the full text (BRQ-14 R4).
+  ///
+  /// In en, this message translates to:
+  /// **'If the texts in different languages differ, the Kazakh text prevails.'**
+  String get legalKazakhPrevails;
+
+  /// Banner title when saved documents are shown (BRQ-14 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'No network'**
+  String get legalOfflineTitle;
+
+  /// Banner message on the saved list of documents.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved list is shown.'**
+  String get legalListSaved;
+
+  /// Banner message on a saved document (BRQ-14 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved version {version} is shown.'**
+  String legalDocumentSaved(String version);
+
+  /// Title of the notice of an announced version (BRQ-14 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'New version: {title}'**
+  String legalUpcomingTitle(String title);
+
+  /// When the announced version takes effect (BRQ-14 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Effective from {date}, today.} =1{Effective from {date}, in 1 day.} other{Effective from {date}, in {days} days.}} See what changes.'**
+  String legalUpcomingMessage(int days, String date);
+
+  /// Opens the announced version.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get legalUpcomingOpen;
+
+  /// Title while legal documents load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading documents'**
+  String get legalLoadingTitle;
+
+  /// Title when legal documents cannot be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the documents'**
+  String get legalErrorTitle;
+
+  /// Title when the server has no published documents.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet'**
+  String get legalEmptyTitle;
+
+  /// Description when the server has no published documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Check back later.'**
+  String get legalEmptyDescription;
 }
 
 class _ClientPreferencesLocalizationsDelegate

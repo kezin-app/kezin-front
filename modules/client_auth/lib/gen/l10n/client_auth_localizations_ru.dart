@@ -536,4 +536,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   @override
   String get pendingActionFailed =>
       'Не удалось выполнить действие. Попробуйте ещё раз.';
+
+  @override
+  String get authDocuments => 'Документы и правила';
 }

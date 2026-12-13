@@ -156,4 +156,76 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsDevices => 'Devices';
+
+  @override
+  String get legalDocumentsTitle => 'Documents';
+
+  @override
+  String get legalDocumentTitle => 'Document';
+
+  @override
+  String get settingsDocuments => 'Documents and rules';
+
+  @override
+  String legalRowVersion(String version, String date) {
+    return 'Version $version · from $date';
+  }
+
+  @override
+  String legalDocumentVersion(String version, String date) {
+    return 'Version $version · effective from $date';
+  }
+
+  @override
+  String get legalSummaryOverline => 'In short';
+
+  @override
+  String get legalSummaryTitle => 'What you need to know';
+
+  @override
+  String get legalKazakhPrevails =>
+      'If the texts in different languages differ, the Kazakh text prevails.';
+
+  @override
+  String get legalOfflineTitle => 'No network';
+
+  @override
+  String get legalListSaved => 'The saved list is shown.';
+
+  @override
+  String legalDocumentSaved(String version) {
+    return 'Saved version $version is shown.';
+  }
+
+  @override
+  String legalUpcomingTitle(String title) {
+    return 'New version: $title';
+  }
+
+  @override
+  String legalUpcomingMessage(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Effective from $date, in $days days.',
+      one: 'Effective from $date, in 1 day.',
+      zero: 'Effective from $date, today.',
+    );
+    return '$_temp0 See what changes.';
+  }
+
+  @override
+  String get legalUpcomingOpen => 'View';
+
+  @override
+  String get legalLoadingTitle => 'Loading documents';
+
+  @override
+  String get legalErrorTitle => 'Could not load the documents';
+
+  @override
+  String get legalEmptyTitle => 'No documents yet';
+
+  @override
+  String get legalEmptyDescription => 'Check back later.';
 }

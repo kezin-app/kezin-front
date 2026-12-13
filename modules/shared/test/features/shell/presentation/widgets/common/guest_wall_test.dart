@@ -15,6 +15,7 @@ class MockPendingIntentWriter extends Mock implements PendingIntentWriter {}
 const _destination = PendingDestination.tab(ClientMainTab.myEvents);
 const _register = 'Register';
 const _signIn = 'Already have an account? Sign in';
+const _documents = 'Documents and rules';
 
 /// The floating main navigation the shell draws over the page.
 const _barHeight = 80.0;
@@ -134,6 +135,20 @@ void main() {
     ]);
   });
 
+  testWidgets('Documents opens the legal documents without sign-in', (
+    tester,
+  ) async {
+    await pumpWall(tester, size: const Size(390, 1000));
+
+    await tester.tap(find.text(_documents));
+    await tester.pump();
+
+    verify(
+      () => router.pushPath<Object?>(ClientPreferencesPaths.legalDocuments),
+    ).called(1);
+    verifyNever(() => writer.write(any()));
+  });
+
   testWidgets('shows the copy and no app bar by default', (tester) async {
     await pumpWall(tester);
 
@@ -164,9 +179,9 @@ void main() {
     await tester.pump();
 
     expect(
-      tester.getRect(find.text(_signIn)).bottom,
+      tester.getRect(find.text(_documents)).bottom,
       lessThanOrEqualTo(screen.height - _barHeight),
-      reason: 'the last button scrolls above the bar',
+      reason: 'the last link scrolls above the bar',
     );
   });
 

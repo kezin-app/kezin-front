@@ -21,10 +21,10 @@ UserSettingsUpdateRequest _$UserSettingsUpdateRequestFromJson(
     ),
     feedMode: UserSettingsUpdateRequest._read_feedMode(json['feed_mode']),
     additionalProperties:
-        UserSettingsUpdateRequest._extras(json, 'additionalProperties') == null
+        UserSettingsUpdateRequest._extras(json, 'additional_properties') == null
         ? const {}
         : UserSettingsUpdateRequest._readExtras(
-            UserSettingsUpdateRequest._extras(json, 'additionalProperties'),
+            UserSettingsUpdateRequest._extras(json, 'additional_properties'),
           ),
   );
 }

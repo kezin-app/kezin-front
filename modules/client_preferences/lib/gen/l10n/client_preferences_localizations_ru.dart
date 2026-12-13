@@ -158,4 +158,78 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsDevices => 'Устройства';
+
+  @override
+  String get legalDocumentsTitle => 'Документы';
+
+  @override
+  String get legalDocumentTitle => 'Документ';
+
+  @override
+  String get settingsDocuments => 'Документы и правила';
+
+  @override
+  String legalRowVersion(String version, String date) {
+    return 'Версия $version · с $date';
+  }
+
+  @override
+  String legalDocumentVersion(String version, String date) {
+    return 'Версия $version · действует с $date';
+  }
+
+  @override
+  String get legalSummaryOverline => 'Коротко';
+
+  @override
+  String get legalSummaryTitle => 'Что важно знать';
+
+  @override
+  String get legalKazakhPrevails =>
+      'При расхождении казахского и русского текста действует казахский.';
+
+  @override
+  String get legalOfflineTitle => 'Нет сети';
+
+  @override
+  String get legalListSaved => 'Показан сохранённый список.';
+
+  @override
+  String legalDocumentSaved(String version) {
+    return 'Показана сохранённая версия $version.';
+  }
+
+  @override
+  String legalUpcomingTitle(String title) {
+    return 'Новая версия: $title';
+  }
+
+  @override
+  String legalUpcomingMessage(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Действует с $date, через $days дня.',
+      many: 'Действует с $date, через $days дней.',
+      few: 'Действует с $date, через $days дня.',
+      one: 'Действует с $date, через $days день.',
+      zero: 'Действует с $date, уже сегодня.',
+    );
+    return '$_temp0 Посмотрите, что меняется.';
+  }
+
+  @override
+  String get legalUpcomingOpen => 'Посмотреть';
+
+  @override
+  String get legalLoadingTitle => 'Загружаем документы';
+
+  @override
+  String get legalErrorTitle => 'Не удалось загрузить документы';
+
+  @override
+  String get legalEmptyTitle => 'Документов пока нет';
+
+  @override
+  String get legalEmptyDescription => 'Загляните позже.';
 }

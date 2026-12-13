@@ -568,5 +568,9 @@
   "pendingActionFailed": "Could not complete the action. Try again.",
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
+  },
+  "authDocuments": "Documents and rules",
+  "@authDocuments": {
+    "description": "Link of the sign-in screen that opens the legal documents without sign-in (BRQ-14 S2.4, AC5)."
   }
 }
