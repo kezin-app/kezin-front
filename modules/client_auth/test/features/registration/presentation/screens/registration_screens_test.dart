@@ -285,6 +285,33 @@ void main() {
       expect(enabled(tester, continueButton), isFalse);
     });
 
+    testWidgets('an empty field opens the calendar 18 years back', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+      await tester.tap(c1);
+      await tester.pump();
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinDateField),
+          matching: find.byType(KezinIconButton),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final today = RegistrationAge.almatyDate(DateTime.now());
+      final picker = tester.widget<KezinDatePicker>(
+        find.byType(KezinDatePicker),
+      );
+      expect(picker.initialDate, isNull);
+      expect(
+        picker.initialDisplayDate,
+        DateTime(today.year - RegistrationAge.minimum, today.month),
+      );
+    });
+
     testWidgets('an adult continues to the profile', (tester) async {
       await harness.pump(tester);
       await toProfile(tester);

@@ -50,6 +50,12 @@ class RegistrationBirthDateScreen extends StatelessWidget {
             KezinDateField(
               label: l10n.registrationBirthDateLabel,
               pickerTitle: l10n.registrationBirthDateLabel,
+              // An empty field opens the calendar on the month of the
+              // youngest allowed age, not on the current month.
+              pickerInitialDisplayDate: DateTime(
+                today.year - RegistrationAge.minimum,
+                today.month,
+              ),
               confirmLabel: l10n.registrationBirthDateConfirm,
               firstDate: firstDate,
               lastDate: today,
