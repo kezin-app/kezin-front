@@ -90,6 +90,7 @@ EventPageDetail eventDetail({
   ),
   EventCatalogPlace? place,
   EventOrganizerInfo? organizer = const EventOrganizerInfo(
+    userId: 'u-9',
     name: 'Aida Nur',
     isCommercial: true,
     eventsCreated: 6,
@@ -152,10 +153,21 @@ class EventOrganizerInfoFixture {
 
   /// Fewer than 3 recorded events: no attendance rate, not Commercial.
   EventOrganizerInfo get withoutRate => const EventOrganizerInfo(
+    userId: 'u-9',
     name: 'Aida Nur',
     isCommercial: false,
     eventsCreated: 1,
     eventsAttended: 0,
+  );
+
+  /// The organizer deleted the account: no profile to open.
+  EventOrganizerInfo get deleted => const EventOrganizerInfo(
+    userId: 'u-9',
+    name: 'Deleted account',
+    isCommercial: false,
+    eventsCreated: 1,
+    eventsAttended: 0,
+    isDeleted: true,
   );
 }
 

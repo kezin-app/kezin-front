@@ -27,7 +27,10 @@ import 'package:material_ui/material_ui.dart';
 /// [selectableDayPredicate] are Disabled; [currentDate] (today by default)
 /// has the Today dot. Selection and confirmation are separate: a tap (or
 /// Enter / Space on the focused day) selects; Confirm, enabled once a day
-/// is selected, reports it to [onConfirm]. The grid is one tab stop: the
+/// is selected, reports it to [onConfirm]. A year chosen in the years
+/// moves the selected day to that year (same day and month, the day
+/// clamped to the month's length, then to the bounds). The grid is one
+/// tab stop: the
 /// arrow keys move a day or a week, Page Up / Page Down a month, Home / End
 /// to the ends of the week; a swipe changes the month.
 ///
@@ -42,6 +45,7 @@ class KezinDatePicker extends StatefulWidget {
     required this.lastDate,
     this.title,
     this.initialDate,
+    this.initialDisplayDate,
     this.currentDate,
     this.selectableDayPredicate,
     this.onChanged,
@@ -65,6 +69,10 @@ class KezinDatePicker extends StatefulWidget {
 
   /// Selected when the picker opens, if it is enabled.
   final DateTime? initialDate;
+
+  /// The month the picker opens on when no day is selected (a date of
+  /// birth opens years back); null opens on [currentDate]'s month.
+  final DateTime? initialDisplayDate;
   final DateTime firstDate;
   final DateTime lastDate;
 
@@ -99,6 +107,7 @@ class KezinDatePicker extends StatefulWidget {
     required DateTime lastDate,
     String? title,
     DateTime? initialDate,
+    DateTime? initialDisplayDate,
     DateTime? currentDate,
     SelectableDayPredicate? selectableDayPredicate,
     KezinPopoverPlacement placement = KezinPopoverPlacement.bottom,
@@ -114,6 +123,7 @@ class KezinDatePicker extends StatefulWidget {
         firstDate: firstDate,
         lastDate: lastDate,
         initialDate: initialDate,
+        initialDisplayDate: initialDisplayDate,
         currentDate: currentDate,
         selectableDayPredicate: selectableDayPredicate,
         framed: false,
@@ -173,7 +183,7 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
       firstDate: widget.firstDate,
       lastDate: widget.lastDate,
       selectableDayPredicate: widget.selectableDayPredicate,
-      initialFocus: candidate ?? _today,
+      initialFocus: candidate ?? widget.initialDisplayDate ?? _today,
     );
     _selected = candidate != null && _navigator.isEnabled(candidate)
         ? KezinCalendarDates.day(candidate)
@@ -199,10 +209,24 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
     _focusedYear = _navigator.month.year;
   });
 
-  void _showYear(int year) => setState(() {
-    _navigator.showYear(year);
-    _choosingYear = false;
-  });
+  /// Shows [year]; a selected day moves along to it, so Confirm never
+  /// reports a day of a year the person left.
+  void _showYear(int year) {
+    final before = _selected;
+    setState(() {
+      if (before != null) _navigator.focus(before);
+      _navigator.showYear(year);
+      _choosingYear = false;
+      if (before != null) {
+        final moved = _navigator.focused;
+        _selected = _navigator.isEnabled(moved) ? moved : null;
+      }
+    });
+    final after = _selected;
+    if (after != null && !KezinCalendarDates.sameDay(before, after)) {
+      widget.onChanged?.call(after);
+    }
+  }
 
   void _onActivate() {
     if (_choosingYear) {

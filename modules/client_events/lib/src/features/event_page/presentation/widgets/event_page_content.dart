@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
 import 'package:client_events/src/common/event_view/presentation/widgets/event_page_header.dart';
 import 'package:client_events/src/common/event_view/presentation/widgets/event_page_organizer.dart';
@@ -9,6 +12,7 @@ import 'package:client_events/src/features/event_page/presentation/widgets/event
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_reportable_photos.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The loaded event page (BRQ-01 AC2, FR-012, FR-054): photos, title and
 /// labels, facts, organizer, description and "Where". It is read-only; the
@@ -55,7 +59,19 @@ class EventPageContent extends StatelessWidget {
           ),
           EventPageFacts(event: event),
           ?memberActions,
-          if (organizer != null) EventPageOrganizer(organizer: organizer),
+          if (organizer != null)
+            EventPageOrganizer(
+              organizer: organizer,
+              // A guest is sent to the registration wall by the route
+              // guard (BRQ-02 AC13).
+              onTap: organizer.isDeleted
+                  ? null
+                  : () => unawaited(
+                      context.router.pushPath(
+                        ClientProfilePaths.publicProfileOf(organizer.userId),
+                      ),
+                    ),
+            ),
           if (description != null && description.isNotEmpty)
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

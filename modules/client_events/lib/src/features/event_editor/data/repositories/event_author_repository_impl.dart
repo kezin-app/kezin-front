@@ -19,6 +19,7 @@ class EventAuthorRepositoryImpl implements EventAuthorRepository {
       final avatar = profile.avatar;
       return Right(
         EventOrganizerInfo(
+          userId: userId,
           name: profile.displayName,
           avatar: avatar == null
               ? null

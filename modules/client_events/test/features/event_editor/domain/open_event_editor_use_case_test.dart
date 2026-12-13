@@ -36,6 +36,7 @@ const _category = CatalogCategory(
 );
 
 const _author = EventOrganizerInfo(
+  userId: 'u-1',
   name: 'Aigerim',
   isCommercial: false,
   eventsCreated: 4,
