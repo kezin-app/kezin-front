@@ -131,7 +131,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @complianceNone.
   ///
   /// In en, this message translates to:
-  /// **'None'**
+  /// **'—'**
   String get complianceNone;
 
   /// No description provided for @complianceOfflineTitle.
@@ -2561,7 +2561,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @incidentNotifyConfirmAudienceListed.
   ///
   /// In en, this message translates to:
-  /// **'{count} listed users'**
+  /// **'{count, plural, =1{1 listed user} other{{count} listed users}}'**
   String incidentNotifyConfirmAudienceListed(int count);
 
   /// No description provided for @incidentNotifyConfirmAudienceAll.
@@ -2609,7 +2609,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @incidentNoticeLine.
   ///
   /// In en, this message translates to:
-  /// **'{time}: {audience}, {count} recipients, {channels}, by {who}'**
+  /// **'{time}: {audience}, {count, plural, =1{1 recipient} other{{count} recipients}}, {channels}, by {who}'**
   String incidentNoticeLine(
     String time,
     String audience,
@@ -2791,6 +2791,612 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Enter the date and time.'**
   String get incidentErrorDateTimeRequired;
+
+  /// No description provided for @logActionAppConfigsCalendarDayUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar day changed'**
+  String get logActionAppConfigsCalendarDayUpdated;
+
+  /// No description provided for @logActionAppConfigsMaintenanceWindowUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance window changed'**
+  String get logActionAppConfigsMaintenanceWindowUpdated;
+
+  /// No description provided for @logActionAppConfigsParameterUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Server parameter changed'**
+  String get logActionAppConfigsParameterUpdated;
+
+  /// No description provided for @logActionAppConfigsVersionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'App version rule changed'**
+  String get logActionAppConfigsVersionUpdated;
+
+  /// No description provided for @logActionAttendancesRecordAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance record added'**
+  String get logActionAttendancesRecordAdded;
+
+  /// No description provided for @logActionAttendancesRecordRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance record removed'**
+  String get logActionAttendancesRecordRemoved;
+
+  /// No description provided for @logActionAuthStaffSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff sign-in'**
+  String get logActionAuthStaffSignedIn;
+
+  /// No description provided for @logActionAuthStaffLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account locked'**
+  String get logActionAuthStaffLocked;
+
+  /// No description provided for @logActionIncidentsIncidentCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident registered'**
+  String get logActionIncidentsIncidentCreate;
+
+  /// No description provided for @logActionIncidentsIncidentRecordStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident step recorded'**
+  String get logActionIncidentsIncidentRecordStep;
+
+  /// No description provided for @logActionIncidentsIncidentNotifyUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users notified of an incident'**
+  String get logActionIncidentsIncidentNotifyUsers;
+
+  /// No description provided for @logActionIncidentsIncidentClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident closed'**
+  String get logActionIncidentsIncidentClose;
+
+  /// No description provided for @logActionLegalDocumentsVersionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal document version created'**
+  String get logActionLegalDocumentsVersionCreated;
+
+  /// No description provided for @logActionLegalDocumentsVersionTextUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal document text saved'**
+  String get logActionLegalDocumentsVersionTextUpdated;
+
+  /// No description provided for @logActionLegalDocumentsVersionAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal document version announced'**
+  String get logActionLegalDocumentsVersionAnnounced;
+
+  /// No description provided for @logActionLegalDocumentsVersionPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal document version published'**
+  String get logActionLegalDocumentsVersionPublished;
+
+  /// No description provided for @logActionMediaPlacePhotoReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Place photo upload started'**
+  String get logActionMediaPlacePhotoReserved;
+
+  /// No description provided for @logActionMediaPlacePhotoCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Place photo uploaded'**
+  String get logActionMediaPlacePhotoCompleted;
+
+  /// No description provided for @logActionNotificationsStaffAlertMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff alert marked as read'**
+  String get logActionNotificationsStaffAlertMarkRead;
+
+  /// No description provided for @logActionNotificationsStaffPushTokenRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser push turned on'**
+  String get logActionNotificationsStaffPushTokenRegister;
+
+  /// No description provided for @logActionNotificationsStaffPushTokenDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser push turned off'**
+  String get logActionNotificationsStaffPushTokenDelete;
+
+  /// No description provided for @logActionPlacesPlaceCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Place added'**
+  String get logActionPlacesPlaceCreate;
+
+  /// No description provided for @logActionPlacesPlaceUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Place changed'**
+  String get logActionPlacesPlaceUpdate;
+
+  /// No description provided for @logActionPlacesPlaceArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Place archived'**
+  String get logActionPlacesPlaceArchive;
+
+  /// No description provided for @logActionPlacesPlaceRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Place restored'**
+  String get logActionPlacesPlaceRestore;
+
+  /// No description provided for @logActionReportsCaseRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Case registered'**
+  String get logActionReportsCaseRegister;
+
+  /// No description provided for @logActionReportsCaseTriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Case triaged'**
+  String get logActionReportsCaseTriage;
+
+  /// No description provided for @logActionReportsCaseAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Case assigned'**
+  String get logActionReportsCaseAssign;
+
+  /// No description provided for @logActionReportsCaseReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent on a case'**
+  String get logActionReportsCaseReply;
+
+  /// No description provided for @logActionReportsCaseAppealDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal decided'**
+  String get logActionReportsCaseAppealDecision;
+
+  /// No description provided for @logActionReportsCaseRecordPoliceReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Police report recorded'**
+  String get logActionReportsCaseRecordPoliceReport;
+
+  /// No description provided for @logActionReportsAgeCheckResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check resolved'**
+  String get logActionReportsAgeCheckResolve;
+
+  /// No description provided for @logActionReportsInvitationFileResolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation file decided'**
+  String get logActionReportsInvitationFileResolve;
+
+  /// No description provided for @logActionReportsStopWordCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word added'**
+  String get logActionReportsStopWordCreate;
+
+  /// No description provided for @logActionReportsStopWordUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word changed'**
+  String get logActionReportsStopWordUpdate;
+
+  /// No description provided for @logActionReportsStopWordArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word archived'**
+  String get logActionReportsStopWordArchive;
+
+  /// No description provided for @logActionReportsModerationActionApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic moderation action'**
+  String get logActionReportsModerationActionApplied;
+
+  /// No description provided for @logActionReportsActionApproveEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event approved'**
+  String get logActionReportsActionApproveEvent;
+
+  /// No description provided for @logActionReportsActionDeclineEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event declined'**
+  String get logActionReportsActionDeclineEvent;
+
+  /// No description provided for @logActionReportsActionHideContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content hidden'**
+  String get logActionReportsActionHideContent;
+
+  /// No description provided for @logActionReportsActionRemoveContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content removed'**
+  String get logActionReportsActionRemoveContent;
+
+  /// No description provided for @logActionReportsActionHideProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo hidden'**
+  String get logActionReportsActionHideProfilePhoto;
+
+  /// No description provided for @logActionReportsActionUnpublishEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event unpublished'**
+  String get logActionReportsActionUnpublishEvent;
+
+  /// No description provided for @logActionReportsActionCancelEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get logActionReportsActionCancelEvent;
+
+  /// No description provided for @logActionReportsActionWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning issued'**
+  String get logActionReportsActionWarn;
+
+  /// No description provided for @logActionReportsActionRestrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Account restricted'**
+  String get logActionReportsActionRestrict;
+
+  /// No description provided for @logActionReportsActionSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get logActionReportsActionSuspend;
+
+  /// No description provided for @logActionReportsActionBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Account banned'**
+  String get logActionReportsActionBan;
+
+  /// No description provided for @logActionReportsActionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get logActionReportsActionRestore;
+
+  /// No description provided for @logActionReportsActionLiftAutomatedDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decision lifted'**
+  String get logActionReportsActionLiftAutomatedDecision;
+
+  /// No description provided for @logActionUsersAgeReviewDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Age review decided'**
+  String get logActionUsersAgeReviewDecided;
+
+  /// No description provided for @logActionUsersCommercialBadgeSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial badge changed'**
+  String get logActionUsersCommercialBadgeSet;
+
+  /// No description provided for @logActionUsersDataSubjectRequestCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Data request registered'**
+  String get logActionUsersDataSubjectRequestCreated;
+
+  /// No description provided for @logActionUsersDataSubjectRequestVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Data request verified'**
+  String get logActionUsersDataSubjectRequestVerified;
+
+  /// No description provided for @logActionUsersDataSubjectRequestExecuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Data request executed'**
+  String get logActionUsersDataSubjectRequestExecuted;
+
+  /// No description provided for @logActionUsersLegalHoldPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal hold placed'**
+  String get logActionUsersLegalHoldPlaced;
+
+  /// No description provided for @logActionUsersLegalHoldReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal hold released'**
+  String get logActionUsersLegalHoldReleased;
+
+  /// No description provided for @logActionUsersStaffAccountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account created'**
+  String get logActionUsersStaffAccountCreated;
+
+  /// No description provided for @logActionUsersStaffAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account disabled'**
+  String get logActionUsersStaffAccountDisabled;
+
+  /// No description provided for @logActionUsersStaffAccountEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account enabled'**
+  String get logActionUsersStaffAccountEnabled;
+
+  /// No description provided for @logActionUsersStaffAccountRoleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff role changed'**
+  String get logActionUsersStaffAccountRoleChanged;
+
+  /// No description provided for @logActionUsersStaffAccountSessionsRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff signed out everywhere'**
+  String get logActionUsersStaffAccountSessionsRevoked;
+
+  /// No description provided for @logActionUsersStaffAccountSetupLinkReissued.
+  ///
+  /// In en, this message translates to:
+  /// **'New setup link issued'**
+  String get logActionUsersStaffAccountSetupLinkReissued;
+
+  /// No description provided for @logModuleAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get logModuleAnalytics;
+
+  /// No description provided for @logModuleAppConfigs.
+  ///
+  /// In en, this message translates to:
+  /// **'App configuration'**
+  String get logModuleAppConfigs;
+
+  /// No description provided for @logModuleAttendances.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get logModuleAttendances;
+
+  /// No description provided for @logModuleAudits.
+  ///
+  /// In en, this message translates to:
+  /// **'Logs'**
+  String get logModuleAudits;
+
+  /// No description provided for @logModuleAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in'**
+  String get logModuleAuth;
+
+  /// No description provided for @logModuleIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents'**
+  String get logModuleIncidents;
+
+  /// No description provided for @logModuleLegalDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal documents'**
+  String get logModuleLegalDocuments;
+
+  /// No description provided for @logModuleMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get logModuleMedia;
+
+  /// No description provided for @logModuleNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get logModuleNotifications;
+
+  /// No description provided for @logModulePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get logModulePlaces;
+
+  /// No description provided for @logModuleReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation'**
+  String get logModuleReports;
+
+  /// No description provided for @logModuleUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get logModuleUsers;
+
+  /// No description provided for @logObjectAgeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Age review'**
+  String get logObjectAgeReview;
+
+  /// No description provided for @logObjectAnalyticsKzUserCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'User counts'**
+  String get logObjectAnalyticsKzUserCounts;
+
+  /// No description provided for @logObjectAnalyticsMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get logObjectAnalyticsMetrics;
+
+  /// No description provided for @logObjectAppParameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Server parameter'**
+  String get logObjectAppParameter;
+
+  /// No description provided for @logObjectAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get logObjectAppVersion;
+
+  /// No description provided for @logObjectAttendanceRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance record'**
+  String get logObjectAttendanceRecord;
+
+  /// No description provided for @logObjectAuditAccessLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Access log'**
+  String get logObjectAuditAccessLog;
+
+  /// No description provided for @logObjectAuditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Log entry'**
+  String get logObjectAuditEntry;
+
+  /// No description provided for @logObjectCalendarDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar day'**
+  String get logObjectCalendarDay;
+
+  /// No description provided for @logObjectEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get logObjectEvent;
+
+  /// No description provided for @logObjectIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident'**
+  String get logObjectIncident;
+
+  /// No description provided for @logObjectLegalDocumentVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal document version'**
+  String get logObjectLegalDocumentVersion;
+
+  /// No description provided for @logObjectMaintenanceWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance window'**
+  String get logObjectMaintenanceWindow;
+
+  /// No description provided for @logObjectMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get logObjectMedia;
+
+  /// No description provided for @logObjectModerationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation action'**
+  String get logObjectModerationAction;
+
+  /// No description provided for @logObjectPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get logObjectPlace;
+
+  /// No description provided for @logObjectReportCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Case'**
+  String get logObjectReportCase;
+
+  /// No description provided for @logObjectReportCaseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Case group'**
+  String get logObjectReportCaseGroup;
+
+  /// No description provided for @logObjectStaffAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account'**
+  String get logObjectStaffAccount;
+
+  /// No description provided for @logObjectStaffAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff alert'**
+  String get logObjectStaffAlert;
+
+  /// No description provided for @logObjectStaffPushToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser push'**
+  String get logObjectStaffPushToken;
+
+  /// No description provided for @logObjectStaffSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff session'**
+  String get logObjectStaffSession;
+
+  /// No description provided for @logObjectStopWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word'**
+  String get logObjectStopWord;
+
+  /// No description provided for @logObjectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get logObjectUser;
+
+  /// No description provided for @logOpenObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Open object'**
+  String get logOpenObject;
+
+  /// No description provided for @logOpenCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Open case'**
+  String get logOpenCase;
 }
 
 class _AdminComplianceLocalizationsDelegate

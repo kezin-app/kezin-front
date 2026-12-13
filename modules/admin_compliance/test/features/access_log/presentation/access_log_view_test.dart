@@ -74,7 +74,7 @@ void main() {
       findsWidgets,
     );
     // An entry with no reason says so.
-    expect(find.text('None'), findsOneWidget);
+    expect(find.text('—'), findsOneWidget);
   });
 
   testWidgets('states the 12-month removal and that reading is logged', (

@@ -24,7 +24,7 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   String get complianceLoading => 'Loading';
 
   @override
-  String get complianceNone => 'None';
+  String get complianceNone => '—';
 
   @override
   String get complianceOfflineTitle => 'No connection';
@@ -1377,7 +1377,13 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String incidentNotifyConfirmAudienceListed(int count) {
-    return '$count listed users';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count listed users',
+      one: '1 listed user',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1409,7 +1415,13 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
     String channels,
     String who,
   ) {
-    return '$time: $audience, $count recipients, $channels, by $who';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recipients',
+      one: '1 recipient',
+    );
+    return '$time: $audience, $_temp0, $channels, by $who';
   }
 
   @override
@@ -1508,4 +1520,323 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentErrorDateTimeRequired => 'Enter the date and time.';
+
+  @override
+  String get logActionAppConfigsCalendarDayUpdated => 'Calendar day changed';
+
+  @override
+  String get logActionAppConfigsMaintenanceWindowUpdated =>
+      'Maintenance window changed';
+
+  @override
+  String get logActionAppConfigsParameterUpdated => 'Server parameter changed';
+
+  @override
+  String get logActionAppConfigsVersionUpdated => 'App version rule changed';
+
+  @override
+  String get logActionAttendancesRecordAdded => 'Attendance record added';
+
+  @override
+  String get logActionAttendancesRecordRemoved => 'Attendance record removed';
+
+  @override
+  String get logActionAuthStaffSignedIn => 'Staff sign-in';
+
+  @override
+  String get logActionAuthStaffLocked => 'Staff account locked';
+
+  @override
+  String get logActionIncidentsIncidentCreate => 'Incident registered';
+
+  @override
+  String get logActionIncidentsIncidentRecordStep => 'Incident step recorded';
+
+  @override
+  String get logActionIncidentsIncidentNotifyUsers =>
+      'Users notified of an incident';
+
+  @override
+  String get logActionIncidentsIncidentClose => 'Incident closed';
+
+  @override
+  String get logActionLegalDocumentsVersionCreated =>
+      'Legal document version created';
+
+  @override
+  String get logActionLegalDocumentsVersionTextUpdated =>
+      'Legal document text saved';
+
+  @override
+  String get logActionLegalDocumentsVersionAnnounced =>
+      'Legal document version announced';
+
+  @override
+  String get logActionLegalDocumentsVersionPublished =>
+      'Legal document version published';
+
+  @override
+  String get logActionMediaPlacePhotoReserved => 'Place photo upload started';
+
+  @override
+  String get logActionMediaPlacePhotoCompleted => 'Place photo uploaded';
+
+  @override
+  String get logActionNotificationsStaffAlertMarkRead =>
+      'Staff alert marked as read';
+
+  @override
+  String get logActionNotificationsStaffPushTokenRegister =>
+      'Browser push turned on';
+
+  @override
+  String get logActionNotificationsStaffPushTokenDelete =>
+      'Browser push turned off';
+
+  @override
+  String get logActionPlacesPlaceCreate => 'Place added';
+
+  @override
+  String get logActionPlacesPlaceUpdate => 'Place changed';
+
+  @override
+  String get logActionPlacesPlaceArchive => 'Place archived';
+
+  @override
+  String get logActionPlacesPlaceRestore => 'Place restored';
+
+  @override
+  String get logActionReportsCaseRegister => 'Case registered';
+
+  @override
+  String get logActionReportsCaseTriage => 'Case triaged';
+
+  @override
+  String get logActionReportsCaseAssign => 'Case assigned';
+
+  @override
+  String get logActionReportsCaseReply => 'Reply sent on a case';
+
+  @override
+  String get logActionReportsCaseAppealDecision => 'Appeal decided';
+
+  @override
+  String get logActionReportsCaseRecordPoliceReport => 'Police report recorded';
+
+  @override
+  String get logActionReportsAgeCheckResolve => 'Age check resolved';
+
+  @override
+  String get logActionReportsInvitationFileResolve => 'Invitation file decided';
+
+  @override
+  String get logActionReportsStopWordCreate => 'Stop word added';
+
+  @override
+  String get logActionReportsStopWordUpdate => 'Stop word changed';
+
+  @override
+  String get logActionReportsStopWordArchive => 'Stop word archived';
+
+  @override
+  String get logActionReportsModerationActionApplied =>
+      'Automatic moderation action';
+
+  @override
+  String get logActionReportsActionApproveEvent => 'Event approved';
+
+  @override
+  String get logActionReportsActionDeclineEvent => 'Event declined';
+
+  @override
+  String get logActionReportsActionHideContent => 'Content hidden';
+
+  @override
+  String get logActionReportsActionRemoveContent => 'Content removed';
+
+  @override
+  String get logActionReportsActionHideProfilePhoto => 'Profile photo hidden';
+
+  @override
+  String get logActionReportsActionUnpublishEvent => 'Event unpublished';
+
+  @override
+  String get logActionReportsActionCancelEvent => 'Event cancelled';
+
+  @override
+  String get logActionReportsActionWarn => 'Warning issued';
+
+  @override
+  String get logActionReportsActionRestrict => 'Account restricted';
+
+  @override
+  String get logActionReportsActionSuspend => 'Account suspended';
+
+  @override
+  String get logActionReportsActionBan => 'Account banned';
+
+  @override
+  String get logActionReportsActionRestore => 'Restored';
+
+  @override
+  String get logActionReportsActionLiftAutomatedDecision =>
+      'Automated decision lifted';
+
+  @override
+  String get logActionUsersAgeReviewDecided => 'Age review decided';
+
+  @override
+  String get logActionUsersCommercialBadgeSet => 'Commercial badge changed';
+
+  @override
+  String get logActionUsersDataSubjectRequestCreated =>
+      'Data request registered';
+
+  @override
+  String get logActionUsersDataSubjectRequestVerified =>
+      'Data request verified';
+
+  @override
+  String get logActionUsersDataSubjectRequestExecuted =>
+      'Data request executed';
+
+  @override
+  String get logActionUsersLegalHoldPlaced => 'Legal hold placed';
+
+  @override
+  String get logActionUsersLegalHoldReleased => 'Legal hold released';
+
+  @override
+  String get logActionUsersStaffAccountCreated => 'Staff account created';
+
+  @override
+  String get logActionUsersStaffAccountDisabled => 'Staff account disabled';
+
+  @override
+  String get logActionUsersStaffAccountEnabled => 'Staff account enabled';
+
+  @override
+  String get logActionUsersStaffAccountRoleChanged => 'Staff role changed';
+
+  @override
+  String get logActionUsersStaffAccountSessionsRevoked =>
+      'Staff signed out everywhere';
+
+  @override
+  String get logActionUsersStaffAccountSetupLinkReissued =>
+      'New setup link issued';
+
+  @override
+  String get logModuleAnalytics => 'Metrics';
+
+  @override
+  String get logModuleAppConfigs => 'App configuration';
+
+  @override
+  String get logModuleAttendances => 'Attendance';
+
+  @override
+  String get logModuleAudits => 'Logs';
+
+  @override
+  String get logModuleAuth => 'Sign-in';
+
+  @override
+  String get logModuleIncidents => 'Incidents';
+
+  @override
+  String get logModuleLegalDocuments => 'Legal documents';
+
+  @override
+  String get logModuleMedia => 'Files';
+
+  @override
+  String get logModuleNotifications => 'Notifications';
+
+  @override
+  String get logModulePlaces => 'Places';
+
+  @override
+  String get logModuleReports => 'Moderation';
+
+  @override
+  String get logModuleUsers => 'Users';
+
+  @override
+  String get logObjectAgeReview => 'Age review';
+
+  @override
+  String get logObjectAnalyticsKzUserCounts => 'User counts';
+
+  @override
+  String get logObjectAnalyticsMetrics => 'Metrics';
+
+  @override
+  String get logObjectAppParameter => 'Server parameter';
+
+  @override
+  String get logObjectAppVersion => 'App version';
+
+  @override
+  String get logObjectAttendanceRecord => 'Attendance record';
+
+  @override
+  String get logObjectAuditAccessLog => 'Access log';
+
+  @override
+  String get logObjectAuditEntry => 'Log entry';
+
+  @override
+  String get logObjectCalendarDay => 'Calendar day';
+
+  @override
+  String get logObjectEvent => 'Event';
+
+  @override
+  String get logObjectIncident => 'Incident';
+
+  @override
+  String get logObjectLegalDocumentVersion => 'Legal document version';
+
+  @override
+  String get logObjectMaintenanceWindow => 'Maintenance window';
+
+  @override
+  String get logObjectMedia => 'File';
+
+  @override
+  String get logObjectModerationAction => 'Moderation action';
+
+  @override
+  String get logObjectPlace => 'Place';
+
+  @override
+  String get logObjectReportCase => 'Case';
+
+  @override
+  String get logObjectReportCaseGroup => 'Case group';
+
+  @override
+  String get logObjectStaffAccount => 'Staff account';
+
+  @override
+  String get logObjectStaffAlert => 'Staff alert';
+
+  @override
+  String get logObjectStaffPushToken => 'Browser push';
+
+  @override
+  String get logObjectStaffSession => 'Staff session';
+
+  @override
+  String get logObjectStopWord => 'Stop word';
+
+  @override
+  String get logObjectUser => 'User';
+
+  @override
+  String get logOpenObject => 'Open object';
+
+  @override
+  String get logOpenCase => 'Open case';
 }

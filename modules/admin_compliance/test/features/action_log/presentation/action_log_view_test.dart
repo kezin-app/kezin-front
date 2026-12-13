@@ -78,10 +78,11 @@ void main() {
     // The name over the role.
     expect(find.text('Aigerim Admin'), findsOneWidget);
     expect(find.text('Admin'), findsWidgets);
-    expect(find.text('reports.moderation_action.applied'), findsOneWidget);
+    // Known codes by name, an unknown one as the server wrote it.
+    expect(find.text('Automatic moderation action'), findsOneWidget);
     expect(find.text('users.account.suspended'), findsOneWidget);
-    expect(find.text('reports'), findsWidgets);
-    expect(find.text('report_case'), findsWidgets);
+    expect(find.text('Moderation'), findsWidgets);
+    expect(find.text('Case'), findsWidgets);
   });
 
   testWidgets('marks the emergency admin account', (tester) async {

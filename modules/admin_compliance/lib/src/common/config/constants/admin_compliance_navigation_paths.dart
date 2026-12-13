@@ -19,4 +19,7 @@ abstract final class AdminComplianceNavigationPaths {
   static const String appConfig = '/home/compliance/$appConfigSegment';
   static const String serverConfig = '/home/compliance/$serverConfigSegment';
   static const String incidents = '/home/compliance/$incidentsSegment';
+
+  static String legalDocumentOf(String versionId) =>
+      '$legalDocuments/${Uri.encodeComponent(versionId)}';
 }

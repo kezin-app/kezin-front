@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/compliance_labels_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/log_code_labels_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/log_object_path.dart';
 import 'package:admin_compliance/src/features/action_log/domain/entities/action_log_entry.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart';
 import 'package:design_system/design_system.dart';
@@ -15,13 +17,14 @@ import 'package:shared/ui_desktop.dart';
 /// D-28). The dialog only reads: it has no edit or delete action, and a
 /// close button is its only action.
 abstract final class ActionLogEntryDialog {
-  static Future<void> show(
+  /// Completes with the path of the page the reader chose to open, if any.
+  static Future<String?> show(
     BuildContext context, {
     required ActionLogEntryBloc bloc,
     required ActionLogEntry entry,
   }) {
     bloc.add(ActionLogEntryOpenedEvent(entry.entryId));
-    return KezinDialog.show<void>(
+    return KezinDialog.show<String>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -44,10 +47,12 @@ class ActionLogEntryDialogContent extends StatelessWidget {
       builder: (context, state) {
         final entry = state.entry;
         final failure = state.failure;
-        return KezinDialog<void>(
+        return KezinDialog<String>(
           title: l10n.actionLogEntryTitle,
           description: l10n.actionLogEntryDescription,
-          primaryAction: KezinOverlayAction<void>(label: l10n.complianceClose),
+          primaryAction: KezinOverlayAction<String>(
+            label: l10n.complianceClose,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing16,
@@ -66,6 +71,48 @@ class ActionLogEntryDialogContent extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// The server's code stays beside the name: the log is filtered by it.
+String _withCode(String name, String code) =>
+    name == code ? code : '$name ($code)';
+
+/// Buttons to the object and the case of the entry, where a page exists.
+class _LogEntryLinks extends StatelessWidget {
+  const _LogEntryLinks({required this.entry});
+
+  final ActionLogEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final object = logObjectPath(
+      entry.objectType,
+      entry.objectId,
+      caseId: entry.caseId,
+    );
+    final casePath = logCasePath(entry.objectType, entry.caseId);
+    if (object == null && casePath == null) return const SizedBox.shrink();
+    return Wrap(
+      spacing: KezinSpacing.spacing8,
+      children: [
+        if (object != null)
+          KezinButton(
+            label: l10n.logOpenObject,
+            type: KezinButtonType.outlined,
+            expand: false,
+            onPressed: () => Navigator.of(context).pop(object),
+          ),
+        if (casePath != null)
+          KezinButton(
+            label: l10n.logOpenCase,
+            type: KezinButtonType.outlined,
+            expand: false,
+            onPressed: () => Navigator.of(context).pop(casePath),
+          ),
+      ],
     );
   }
 }
@@ -100,15 +147,15 @@ class ActionLogEntryDetails extends StatelessWidget {
             ),
             KezinCaseFact(
               label: l10n.actionLogColumnAction,
-              value: entry.action,
+              value: _withCode(l10n.logActionName(entry.action), entry.action),
             ),
             KezinCaseFact(
               label: l10n.actionLogColumnModule,
-              value: entry.module,
+              value: l10n.logModuleName(entry.module),
             ),
             KezinCaseFact(
               label: l10n.actionLogColumnObject,
-              value: entry.objectType,
+              value: l10n.logObjectName(entry.objectType),
             ),
             KezinCaseFact(
               label: l10n.actionLogFactObjectId,
@@ -140,6 +187,7 @@ class ActionLogEntryDetails extends StatelessWidget {
             ),
           ],
         ),
+        _LogEntryLinks(entry: entry),
         KezinCaseSection(
           title: l10n.actionLogDetailsTitle,
           child: SelectableText(
