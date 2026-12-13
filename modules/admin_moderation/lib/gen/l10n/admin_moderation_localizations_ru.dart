@@ -2888,5 +2888,12 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   }
 
   @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Опубликована автоматически, нужен просмотр';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Совпадение со стоп-словом';
+
+  @override
   String get caseDeadlineClosed => 'Срок';
 }

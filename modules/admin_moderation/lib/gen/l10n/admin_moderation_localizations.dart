@@ -5054,6 +5054,18 @@ abstract class AdminModerationLocalizations {
   /// **'{placeholder} is replaced with each reporter’s own case number.'**
   String caseReplyTextNumberHelper(String placeholder);
 
+  /// No description provided for @caseEventReasonPostReviewFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Published automatically, flagged for review'**
+  String get caseEventReasonPostReviewFlagged;
+
+  /// No description provided for @caseEventReasonStopWordMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop-word match'**
+  String get caseEventReasonStopWordMatch;
+
   /// No description provided for @caseDeadlineClosed.
   ///
   /// In en, this message translates to:

@@ -83,6 +83,7 @@ class FakeCaseRegistrationRemoteDataSource
     _registered.add(
       FakeRegisteredCase(
         item: AdminReportQueueItem(
+          reviewReasons: const [],
           itemKind: AdminReportQueueItemKind.case2,
           caseId: caseId,
           caseGroupId: null,

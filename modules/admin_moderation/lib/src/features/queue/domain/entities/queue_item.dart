@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
@@ -23,6 +24,7 @@ final class QueueItem extends Equatable {
     this.categoryCode,
     this.severity,
     this.assignee,
+    this.reviewReasons = const [],
   });
 
   final QueueItemKind itemKind;
@@ -53,6 +55,10 @@ final class QueueItem extends Equatable {
   /// Tells the item apart in a list: the case id or the group id.
   String get id => caseId ?? caseGroupId ?? title;
 
+  /// Why the event is in review; empty for every other kind (BRQ-13 R1,
+  /// R3).
+  final List<EventReviewReason> reviewReasons;
+
   @override
   List<Object?> get props => [
     itemKind,
@@ -68,5 +74,6 @@ final class QueueItem extends Equatable {
     reportsCount,
     deadlines,
     assignee,
+    reviewReasons,
   ];
 }

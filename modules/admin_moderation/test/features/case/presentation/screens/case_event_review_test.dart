@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';

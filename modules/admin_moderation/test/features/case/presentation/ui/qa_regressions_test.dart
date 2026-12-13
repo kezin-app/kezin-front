@@ -164,14 +164,20 @@ void main() {
     expect(FakeCallControl.instance.calls(_queueList), before + 1);
   });
 
-  testWidgets('a review row in the queue shows no category', (tester) async {
+  testWidgets('a review row in the queue shows why the event is in review', (
+    tester,
+  ) async {
     await startAs(AdminStaffRole.moderator);
     await _openQueue(tester);
 
     final table = tester.widget<KezinQueueTable>(find.byType(KezinQueueTable));
     final review = table.rows.firstWhere(
-      (row) => row.caseNumberLabel == 'C-2026-0445',
+      (row) => row.caseNumberLabel == 'C-2026-0448',
     );
-    expect(review.categoryLabel, isNull);
+    expect(
+      review.categoryLabel,
+      '${_l10n.caseEventReasonGenderRestricted}, '
+      '${_l10n.caseEventReasonStopWordAmbiguous}',
+    );
   });
 }

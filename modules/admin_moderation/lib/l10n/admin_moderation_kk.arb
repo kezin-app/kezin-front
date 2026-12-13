@@ -1326,5 +1326,7 @@
   "caseAppealActionLoading": "Шағымданған шешім жүктелуде",
   "userActionNotApplied": "Өтініш тіркелді, бірақ шара қолданылмады. {reason}",
   "caseReplyTextNumberHelper": "{placeholder} орнына әр өтініш беруші өз өтінішінің нөмірін алады.",
+  "caseEventReasonPostReviewFlagged": "Автоматты түрде жарияланды, қарап шығу керек",
+  "caseEventReasonStopWordMatch": "Тыйым салынған сөзге сәйкестік",
   "caseDeadlineClosed": "Мерзімі"
 }

@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/event_review_reason.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:equatable/equatable.dart';
 
@@ -15,16 +16,6 @@ enum ReviewedEventState {
   /// The contract's value, also what an action sends as the state the
   /// moderator saw (`expected_target_state`).
   final String value;
-}
-
-/// Why an event is in review (`AdminEventReview.reasons`; BRQ-04 S4, S5.3,
-/// S5.4; BRQ-13 R3).
-enum EventReviewReason {
-  pilot,
-  twoPerson,
-  genderRestricted,
-  stopWordAmbiguous,
-  stopWordAutoHidden,
 }
 
 /// The review routing of the event of an `event_review` case, as the server

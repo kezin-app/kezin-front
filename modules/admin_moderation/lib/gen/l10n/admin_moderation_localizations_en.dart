@@ -2851,5 +2851,12 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   }
 
   @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Published automatically, flagged for review';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Stop-word match';
+
+  @override
   String get caseDeadlineClosed => 'Deadline';
 }

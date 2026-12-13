@@ -2855,5 +2855,12 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   }
 
   @override
+  String get caseEventReasonPostReviewFlagged =>
+      'Автоматты түрде жарияланды, қарап шығу керек';
+
+  @override
+  String get caseEventReasonStopWordMatch => 'Тыйым салынған сөзге сәйкестік';
+
+  @override
   String get caseDeadlineClosed => 'Мерзімі';
 }

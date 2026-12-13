@@ -1426,5 +1426,7 @@
   "@userActionNotApplied": {"placeholders": {"reason": {"type": "String"}}},
   "caseReplyTextNumberHelper": "{placeholder} is replaced with each reporter’s own case number.",
   "@caseReplyTextNumberHelper": {"placeholders": {"placeholder": {"type": "String"}}},
+  "caseEventReasonPostReviewFlagged": "Published automatically, flagged for review",
+  "caseEventReasonStopWordMatch": "Stop-word match",
   "caseDeadlineClosed": "Deadline"
 }

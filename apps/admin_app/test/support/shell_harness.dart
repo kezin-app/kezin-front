@@ -135,16 +135,22 @@ class ShellHarness {
   }
 
   /// Opens the app at [initialPath] on a 1280 x 900 desktop window, in
-  /// [locale].
+  /// [locale]. With [fromAddressBar] the path is what the browser reports,
+  /// as on a fresh load of that address.
   Future<void> pump(
     WidgetTester tester, {
     String? initialPath,
     Size size = const Size(1280, 900),
     Locale locale = const Locale('en'),
+    bool fromAddressBar = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    if (fromAddressBar && initialPath != null) {
+      tester.platformDispatcher.defaultRouteNameTestValue = initialPath;
+      addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
+    }
     router = AdminAppRouter();
     addTearDown(router.dispose);
     pathOpener = AdminPathOpener(
@@ -171,9 +177,13 @@ class ShellHarness {
           supportedLocales: AppLocalizationConfig.supportedLocales,
           routerConfig: router.config(
             includePrefixMatches: true,
-            deepLinkBuilder: (_) => initialPath == null
-                ? DeepLink.defaultPath
-                : DeepLink.path(initialPath),
+            navigatorObservers: router.navigatorObservers,
+            deepLinkTransformer: router.knownAddress,
+            deepLinkBuilder: fromAddressBar
+                ? null
+                : (_) => initialPath == null
+                      ? DeepLink.defaultPath
+                      : DeepLink.path(initialPath),
           ),
         ),
       ),
