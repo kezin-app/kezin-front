@@ -46,6 +46,7 @@ class CaseRepositoryImpl implements CaseRepository {
           caseGroupId: query.caseGroupId,
           reporterUserId: query.reporterUserId,
           targetOwnerUserId: query.targetOwnerUserId,
+          caseNumber: query.caseNumber,
         ),
       );
       return Right(response.toEntity());

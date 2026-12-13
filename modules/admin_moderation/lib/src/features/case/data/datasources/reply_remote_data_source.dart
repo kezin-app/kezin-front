@@ -5,10 +5,12 @@ import 'package:injectable/injectable.dart';
 /// answers with the response or throws what the generated client throws (a
 /// `DioException`).
 abstract class ReplyRemoteDataSource {
-  /// The templates of [purpose], in the server's order.
+  /// The templates of [purpose], in the server's order; with [caseKind]
+  /// only those a case of that kind accepts.
   Future<AdminReportReplyTemplatePageResponse> listTemplates(
-    AdminReportTemplatePurpose purpose,
-  );
+    AdminReportTemplatePurpose purpose, {
+    AdminReportCaseKind? caseKind,
+  });
 
   Future<AdminReportCaseResponse> replyToCase({
     required String caseId,
@@ -28,10 +30,12 @@ class ReplyRemoteDataSourceImpl implements ReplyRemoteDataSource {
 
   @override
   Future<AdminReportReplyTemplatePageResponse> listTemplates(
-    AdminReportTemplatePurpose purpose,
-  ) => _api.adminReports.adminReportsListReplyTemplates(
+    AdminReportTemplatePurpose purpose, {
+    AdminReportCaseKind? caseKind,
+  }) => _api.adminReports.adminReportsListReplyTemplates(
     limit: templateLimit,
     purpose: purpose,
+    caseKind: caseKind,
   );
 
   @override

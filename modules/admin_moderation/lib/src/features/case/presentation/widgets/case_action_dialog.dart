@@ -8,9 +8,12 @@ import 'package:admin_moderation/src/features/case/domain/entities/action_rules.
 import 'package:admin_moderation/src/features/case/domain/entities/automated_decision.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/moderation_rule.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/apply_user_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/action_labels_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
@@ -37,10 +40,14 @@ abstract final class CaseActionDialog {
   /// published) is the only action the dialog offers and carries the review
   /// round. [lifts] is an automated decision of the user: the dialog then
   /// offers only "Lift automated decision" for it, with a rule and a reason.
+  /// Without a [detail] the action is on the user [userId] and has no case
+  /// yet: confirming it registers one with [caseDescription] first.
   /// Completes with true when an action was applied.
   static Future<bool> show(
     BuildContext context, {
-    required CaseDetail detail,
+    CaseDetail? detail,
+    String? userId,
+    String? caseDescription,
     bool interim = false,
     CaseAction? restores,
     EventReview? review,
@@ -55,6 +62,8 @@ abstract final class CaseActionDialog {
         value: bloc,
         child: CaseActionDialogContent(
           detail: detail,
+          userId: userId,
+          caseDescription: caseDescription,
           interim: interim,
           restores: restores,
           review: review,
@@ -69,16 +78,23 @@ abstract final class CaseActionDialog {
 
 class CaseActionDialogContent extends StatefulWidget {
   const CaseActionDialogContent({
-    required this.detail,
+    this.detail,
+    this.userId,
+    this.caseDescription,
     this.interim = false,
     this.restores,
     this.review,
     this.decision,
     this.lifts,
     super.key,
-  });
+  }) : assert(
+         detail != null || (userId != null && caseDescription != null),
+         'An action needs its case, or the user it is for',
+       );
 
-  final CaseDetail detail;
+  final CaseDetail? detail;
+  final String? userId;
+  final String? caseDescription;
   final bool interim;
   final CaseAction? restores;
   final EventReview? review;
@@ -109,6 +125,19 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
   bool _daysRejected = false;
   String? _failureMessage;
 
+  /// What the action is for: the case's target, or the user of an action
+  /// that has no case yet.
+  CaseTarget get _target {
+    final detail = widget.detail;
+    if (detail != null) return detail.target;
+    final userId = widget.userId ?? '';
+    return CaseTarget(
+      type: ReportTargetType.user,
+      id: userId,
+      owner: CasePerson(userId: userId, displayName: '', isDeleted: false),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -128,7 +157,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
         ActionChoice(
           type: decision.actionType,
           targetType: ReportTargetType.event,
-          targetId: widget.detail.target.id ?? widget.review?.eventId ?? '',
+          targetId: _target.id ?? widget.review?.eventId ?? '',
         ),
       ];
     } else if (restores != null) {
@@ -141,7 +170,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
       ];
     } else {
       _choices = ActionOptions.forTarget(
-        widget.detail.target,
+        _target,
         interim: widget.interim,
       );
     }
@@ -163,21 +192,21 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
   bool get _offersFollowUp =>
       _type == CaseActionType.removeContent &&
       _rule == ActionRules.p19 &&
-      widget.detail.target.type == ReportTargetType.event &&
-      widget.detail.target.owner != null;
+      _target.type == ReportTargetType.event &&
+      _target.owner != null;
 
   ActionRequest? _request() {
     final choice = _choice;
     if (choice == null) return null;
     final detail = widget.detail;
     return ActionRequest(
-      caseId: detail.caseId,
+      caseId: detail?.caseId,
       type: choice.type,
       targetType: choice.targetType,
       targetId: choice.targetId,
       ruleCode: _rule,
       reason: _reason.text,
-      severity: detail.severity,
+      severity: detail?.severity,
       restrictionKind: _restriction,
       durationDays: int.tryParse(_days.text.trim()),
       isInterim: widget.interim,
@@ -191,8 +220,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
           ? _authority.text
           : null,
       expectedTargetState: choice.targetType == ReportTargetType.event
-          ? widget.review?.state.value ??
-                detail.target.snapshot?.details.eventState
+          ? widget.review?.state.value ?? _target.snapshot?.details.eventState
           : null,
       reviewRound: widget.decision == null ? null : widget.review?.reviewRound,
       isSuspectedMinor:
@@ -201,7 +229,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
   }
 
   ActionRequest? _followUpRequest(ActionRequest first) {
-    final owner = widget.detail.target.owner;
+    final owner = _target.owner;
     if (!_followUp || !_offersFollowUp || owner == null) return null;
     return ActionRequest(
       caseId: first.caseId,
@@ -241,10 +269,20 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
       _daysRejected = false;
       _failureMessage = null;
     });
+    final userId = widget.userId ?? '';
+    final caseDescription = widget.caseDescription ?? '';
     context.read<CaseActionBloc>().add(
-      CaseActionSubmittedEvent(
-        ApplyActionParams(request: request, followUp: followUp),
-      ),
+      widget.detail == null
+          ? CaseActionUserSubmittedEvent(
+              ApplyUserActionParams(
+                userId: userId,
+                request: request,
+                caseDescription: caseDescription,
+              ),
+            )
+          : CaseActionSubmittedEvent(
+              ApplyActionParams(request: request, followUp: followUp),
+            ),
     );
   }
 
@@ -306,7 +344,9 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
     final restores = widget.restores;
     final type = _type;
     final needsRule = type == null || ActionRules.needsRuleAndReason(type);
-    final range = type == null ? null : ActionRules.durationOf(type);
+    final range = type == null
+        ? null
+        : ActionRules.durationOf(type, suspectedMinor: _suspectedMinor);
     return BlocConsumer<CaseActionBloc, CaseActionState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: _onResult,
@@ -437,6 +477,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                 ? null
                 : KezinActionTextInput(
                     label: l10n.caseActionDurationLabel,
+                    required: true,
                     controller: _days,
                     helperText: l10n.caseActionDurationHelper(
                       range.min,
@@ -476,6 +517,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                     onChanged: (value) => setState(() => _followUp = value),
                     duration: KezinActionTextInput(
                       label: l10n.caseActionFollowUpDurationLabel,
+                      required: true,
                       controller: _followDays,
                       helperText: l10n.caseActionDurationHelper(
                         ActionRules.p19SuspendDuration.min,
@@ -496,8 +538,12 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                     label: l10n.caseActionSuspectedMinorLabel,
                     helperText: l10n.caseActionSuspectedMinorHelper,
                     value: _suspectedMinor,
-                    onChanged: (value) =>
-                        setState(() => _suspectedMinor = value),
+                    onChanged: (value) => setState(() {
+                      _suspectedMinor = value;
+                      _errors = {..._errors}
+                        ..remove(ActionFieldError.durationInvalid);
+                      _daysRejected = false;
+                    }),
                   )
                 : null,
             noticeTitle: switch (type) {
@@ -507,7 +553,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             },
             notice: switch (type) {
               CaseActionType.ban =>
-                widget.detail.severity == ReportSeverity.s1
+                widget.detail?.severity == ReportSeverity.s1
                     ? l10n.caseActionNoticeBanImmediate
                     : l10n.caseActionNoticeBanCooling,
               CaseActionType.suspend => l10n.caseActionNoticeSuspend,

@@ -1,5 +1,6 @@
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_images.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,11 +12,13 @@ import 'package:shared/ui_desktop.dart';
 class CaseReportSection extends StatelessWidget {
   const CaseReportSection({
     required this.detail,
+    required this.formatter,
     this.showDescription = true,
     super.key,
   });
 
   final CaseDetail detail;
+  final CaseFormatter formatter;
 
   /// False for an appeal, whose text its own section shows.
   final bool showDescription;
@@ -61,7 +64,7 @@ class CaseReportSection extends StatelessWidget {
               if (offlineDate != null)
                 KezinCaseFact(
                   label: l10n.caseFactOfflineDate,
-                  value: offlineDate,
+                  value: formatter.day(offlineDate),
                 ),
               KezinCaseFact(
                 label: l10n.caseFactContactAllowed,

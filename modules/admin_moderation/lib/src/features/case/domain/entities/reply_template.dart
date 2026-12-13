@@ -17,7 +17,8 @@ final class ReplyTemplate extends Equatable {
     this.appealOutcome,
   });
 
-  /// The placeholder the client fills in.
+  /// The placeholder for the case number. The server replaces it in a sent
+  /// reply with the number of the case each reply goes to.
   static const caseNumberPlaceholder = '{case_number}';
 
   final String id;

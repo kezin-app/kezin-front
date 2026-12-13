@@ -4934,12 +4934,6 @@ abstract class AdminModerationLocalizations {
   /// **'Try again'**
   String get webPushTryAgain;
 
-  /// No description provided for @userActionLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening a case on this user'**
-  String get userActionLoading;
-
   /// No description provided for @userActionCaseDescription.
   ///
   /// In en, this message translates to:
@@ -4951,6 +4945,114 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Enter the date and time.'**
   String get moderationErrorDateTimeRequired;
+
+  /// No description provided for @caseDeadlineWasDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due'**
+  String get caseDeadlineWasDue;
+
+  /// No description provided for @caseReporterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reporter'**
+  String get caseReporterNone;
+
+  /// No description provided for @caseReporterStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get caseReporterStaff;
+
+  /// No description provided for @caseSectionStaffReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Found by staff'**
+  String get caseSectionStaffReport;
+
+  /// No description provided for @caseFactRegisteredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered by'**
+  String get caseFactRegisteredBy;
+
+  /// No description provided for @inviteFilePreviewCaseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'[reporter\'s case number]'**
+  String get inviteFilePreviewCaseNumber;
+
+  /// No description provided for @moderationBackToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the queue'**
+  String get moderationBackToQueue;
+
+  /// No description provided for @queueCaseSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Case number, for example KZ-2026-000002'**
+  String get queueCaseSearchHint;
+
+  /// No description provided for @queueCaseSearchSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Open case'**
+  String get queueCaseSearchSubmit;
+
+  /// No description provided for @queueCaseNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No case has this number.'**
+  String get queueCaseNotFound;
+
+  /// No description provided for @caseAppealFactAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Appealed action'**
+  String get caseAppealFactAction;
+
+  /// No description provided for @caseAppealFactRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get caseAppealFactRule;
+
+  /// No description provided for @caseAppealFactReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get caseAppealFactReason;
+
+  /// No description provided for @caseAppealFactActionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get caseAppealFactActionDate;
+
+  /// No description provided for @caseAppealActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The appealed decision could not be loaded'**
+  String get caseAppealActionError;
+
+  /// No description provided for @caseAppealActionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the appealed decision'**
+  String get caseAppealActionLoading;
+
+  /// No description provided for @userActionNotApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'The case was registered, but the action was not applied. {reason}'**
+  String userActionNotApplied(String reason);
+
+  /// No description provided for @caseReplyTextNumberHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{placeholder} is replaced with each reporter’s own case number.'**
+  String caseReplyTextNumberHelper(String placeholder);
 }
 
 class _AdminModerationLocalizationsDelegate

@@ -126,7 +126,13 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
               title: l10n.queueFilterStatus,
               options: [
                 all,
-                for (final status in ReportCaseStatus.values)
+                // The queue lists open cases only; an answered or closed
+                // one is found by its number.
+                for (final status in const [
+                  ReportCaseStatus.received,
+                  ReportCaseStatus.triaged,
+                  ReportCaseStatus.decided,
+                ])
                   KezinFilterOption(id: status.name, label: status.label(l10n)),
               ],
               selectedId: _draft.status?.name ?? _all,

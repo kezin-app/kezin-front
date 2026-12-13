@@ -85,18 +85,12 @@ class AdminCaseGroupRouteArgs {
 class AdminCaseRoute extends PageRouteInfo<AdminCaseRouteArgs> {
   AdminCaseRoute({
     required String caseId,
-    bool applyAction = false,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          AdminCaseRoute.name,
-         args: AdminCaseRouteArgs(
-           caseId: caseId,
-           applyAction: applyAction,
-           key: key,
-         ),
+         args: AdminCaseRouteArgs(caseId: caseId, key: key),
          rawPathParams: {'caseId': caseId},
-         rawQueryParams: {'applyAction': applyAction},
          initialChildren: children,
        );
 
@@ -106,53 +100,38 @@ class AdminCaseRoute extends PageRouteInfo<AdminCaseRouteArgs> {
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
-      final queryParams = data.queryParams;
       final args = data.argsAs<AdminCaseRouteArgs>(
-        orElse: () => AdminCaseRouteArgs(
-          caseId: pathParams.getString('caseId'),
-          applyAction: queryParams.getBool('applyAction', false),
-        ),
+        orElse: () =>
+            AdminCaseRouteArgs(caseId: pathParams.getString('caseId')),
       );
       return WrappedRoute(
-        child: AdminCaseScreen(
-          caseId: args.caseId,
-          applyAction: args.applyAction,
-          key: args.key,
-        ),
+        child: AdminCaseScreen(caseId: args.caseId, key: args.key),
       );
     },
   );
 }
 
 class AdminCaseRouteArgs {
-  const AdminCaseRouteArgs({
-    required this.caseId,
-    this.applyAction = false,
-    this.key,
-  });
+  const AdminCaseRouteArgs({required this.caseId, this.key});
 
   final String caseId;
-
-  final bool applyAction;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'AdminCaseRouteArgs{caseId: $caseId, applyAction: $applyAction, key: $key}';
+    return 'AdminCaseRouteArgs{caseId: $caseId, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! AdminCaseRouteArgs) return false;
-    return caseId == other.caseId &&
-        applyAction == other.applyAction &&
-        key == other.key;
+    return caseId == other.caseId && key == other.key;
   }
 
   @override
-  int get hashCode => caseId.hashCode ^ applyAction.hashCode ^ key.hashCode;
+  int get hashCode => caseId.hashCode ^ key.hashCode;
 }
 
 /// generated route for

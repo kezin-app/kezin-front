@@ -5,7 +5,9 @@ import 'package:admin_moderation/src/features/queue/domain/entities/queue_assign
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_page.dart';
+import 'package:admin_moderation/src/features/queue/domain/usecases/find_case_by_number_use_case.dart';
 import 'package:admin_moderation/src/features/queue/domain/usecases/get_queue_use_case.dart';
+import 'package:admin_moderation/src/features/queue/presentation/blocs/case_search/case_search_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_view.dart';
 import 'package:core/core.dart';
@@ -23,6 +25,8 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
 class _MockUseCase extends Mock implements GetQueueUseCase {}
+
+class _MockFind extends Mock implements FindCaseByNumberUseCase {}
 
 void main() {
   late _MockUseCase useCase;
@@ -47,6 +51,8 @@ void main() {
     final bloc = QueueBloc(useCase, now: () => fixtureNow)
       ..add(const QueueStartedEvent());
     addTearDown(bloc.close);
+    final search = CaseSearchBloc(_MockFind());
+    addTearDown(search.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
         value: AdminPathOpener(opened.add),
@@ -61,7 +67,13 @@ void main() {
           ],
           supportedLocales: AdminModerationLocalizations.supportedLocales,
           home: Scaffold(
-            body: BlocProvider.value(value: bloc, child: const QueueView()),
+            body: MultiBlocProvider(
+              providers: [
+                BlocProvider.value(value: bloc),
+                BlocProvider.value(value: search),
+              ],
+              child: const QueueView(),
+            ),
           ),
         ),
       ),

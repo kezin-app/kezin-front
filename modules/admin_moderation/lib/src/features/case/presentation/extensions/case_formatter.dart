@@ -18,6 +18,13 @@ class CaseFormatter {
   /// A local date and time, for example "Dec 1, 2026, 10:00".
   String dateTime(DateTime value) => _time.dateTime(value);
 
+  /// The calendar date the server sent as `yyyy-MM-dd`; text that is not a
+  /// date is shown as it is.
+  String day(String value) {
+    final date = DateTime.tryParse(value);
+    return date == null ? value : _time.date(date);
+  }
+
   /// "in 3 days" or "2 hours overdue", counted from [now].
   String relativeOf(DateTime dueAt) => _time.relative(dueAt);
 

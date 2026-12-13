@@ -161,6 +161,17 @@ void main() {
       );
     });
 
+    testWidgets('the case column holds a whole case number', (tester) async {
+      await _pump(tester, [_row('1')], width: 1144);
+      await tester.pumpAndSettle();
+
+      // "KZ-2026-000002" must not break in the middle (BRQ-13 S1 step 2).
+      final table = tester.widget<KezinTable<KezinQueueRow>>(
+        find.byType(KezinTable<KezinQueueRow>),
+      );
+      expect(table.columns.first.width, greaterThanOrEqualTo(168));
+    });
+
     testWidgets('a missing target deadline shows the dash', (tester) async {
       await _pump(tester, [_row('1', withTarget: false)]);
       expect(find.text('-'), findsOneWidget);

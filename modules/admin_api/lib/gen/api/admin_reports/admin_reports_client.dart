@@ -220,7 +220,10 @@ class AdminReportsClient {
   /// `reports.moderation_action.applied` in the same transaction; the subject gets N11 with
   /// the rule, the facts and the appeal path, never the reporter (S2 step 3, BRQ-11 R4);
   /// an immutable entry is written (S2 step 4). S1 interim measures set `is_interim`
-  /// (S1 step 4). Suspension unpublishes future events, notifies participants and freezes
+  /// (S1 step 4). A non-interim action on an `event_review` or `staff_report` case is its
+  /// decision: the case moves from `received` or `triaged` to `decided`, leaves the queue,
+  /// still accepts later actions (such as `restore`), and closes 14 days later (S1 steps 5–6,
+  /// 4.6). Suspension unpublishes future events, notifies participants and freezes
   /// chats (A6, AC7); P19 first case: `remove_content` + `suspend` 7–30 days (AC5).
   /// Actions on an event carry `expected_target_state` (the state shown in the case view) and,
   /// for approve / decline, the case's `review_round`; events applies the action only when both
@@ -786,6 +789,7 @@ class AdminReportsClient {
   /// moderation decision, `lift_automated_decision` for an automated decision (effective at
   /// once, BRQ-11 AC9); for an appeal of a case reply the reviewer then acts on the original
   /// case. `rejected` keeps it. The reply is sent and the appeal closes (`replied_final`).
+  /// The server replaces `{case_number}` in `reply_text` with the appeal's number.
   /// An appeal of the caller's own decision is refused for 24 hours after the appeal was
   /// filed when that decision was S1, so it is reviewed in a separate sitting (A4);
   /// `details.retry_at` gives the time (Decision D-21, DECISIONS.md).
@@ -994,7 +998,9 @@ class AdminReportsClient {
   /// action on the case. Sets `reply_text`, `replied_at`, `appeal_until` (+14 days) and
   /// emits `reports.case.status_changed` (N10 to the reporter; guest complaints by e-mail).
   /// When the case is in a group (A3), `apply_to_group = true` sends the same reply to every
-  /// open member case, each logged separately. The reported user hears of an applied
+  /// open member case, each logged separately. The server replaces `{case_number}` in
+  /// `reply_text` with each case's own number, and does the same with the number of the case
+  /// in the path, so no reporter receives another's number (R15). The reported user hears of an applied
   /// measure only through N11 of the action. `is_bad_faith` marks an unfounded report made
   /// in bad faith (BRQ-11 R4).
   /// Roles: super_admin, admin, moderator.
@@ -1265,7 +1271,8 @@ class AdminReportsClient {
 
   /// The moderation queue, nearest legal deadline first.
   ///
-  /// One item per open case, except that cases grouped on one target (A3) show as one
+  /// One item per open case (a `decided` `event_review` or `staff_report` case has nothing left
+  /// to do and is not listed), except that cases grouped on one target (A3) show as one
   /// `case_group` item and one-tap invitation reports show as one `invitation_file` item per
   /// sender with the number of reports and the nearest legal deadline among them (S9 step 1,
   /// AC20). Items cover reports, appeals, objections to automated decisions, guest
@@ -1372,6 +1379,9 @@ class AdminReportsClient {
   /// Localized template texts the moderator picks for the reasoned reply (S1 step 5, S9
   /// step 3). Invitation-file replies say only "Action taken" or "No violation found"
   /// (BRQ-11 A8, S9 step 4). Templates are versioned server resources (Decision D-21, DECISIONS.md).
+  /// With `case_kind`, only the templates a case of that kind accepts are returned: `report`
+  /// and `guest_complaint` their own reporter templates, `appeal` the appeal templates,
+  /// `event_review` and `staff_report` none. A case view passes it.
   /// Sort keys: `position` (default).
   /// Roles: super_admin, admin, moderator, support (read-only).
   /// Errors: INVALID_SORT_KEY (422), FORBIDDEN (403).
@@ -1412,6 +1422,9 @@ class AdminReportsClient {
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).
     String? sortKey,
     models.AdminReportTemplatePurpose? purpose,
+
+    /// Only the templates a case of this kind can be answered with.
+    models.AdminReportCaseKind? caseKind,
   }) async {
     final _options = (options ?? Options()).copyWith(
       method: "GET",
@@ -1433,6 +1446,7 @@ class AdminReportsClient {
         if (sortingMethod != null) "sorting_method": sortingMethod.toJson(),
         if (sortKey != null) "sort_key": sortKey,
         if (purpose != null) "purpose": purpose.toJson(),
+        if (caseKind != null) "case_kind": caseKind.toJson(),
       },
       cancelToken: cancelToken,
     );

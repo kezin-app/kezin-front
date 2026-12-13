@@ -42,6 +42,7 @@ class CaseRemoteDataSourceImpl implements CaseRemoteDataSource {
     caseGroupId: request.caseGroupId,
     reporterUserId: request.reporterUserId,
     targetOwnerUserId: request.targetOwnerUserId,
+    caseNumber: request.caseNumber,
   );
 
   @override

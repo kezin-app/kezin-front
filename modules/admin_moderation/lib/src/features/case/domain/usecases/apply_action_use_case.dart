@@ -132,7 +132,12 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
       restrictionKind: request.type == CaseActionType.restrict
           ? request.restrictionKind
           : null,
-      durationDays: ActionRules.durationOf(request.type) == null
+      durationDays:
+          ActionRules.durationOf(
+                request.type,
+                suspectedMinor: request.isSuspectedMinor,
+              ) ==
+              null
           ? null
           : request.durationDays,
       isInterim: request.isInterim,
@@ -155,6 +160,10 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
           request.type == CaseActionType.suspend && request.isSuspectedMinor,
     );
   }
+
+  /// Why [request] would be refused before any request, or null.
+  AdminApiFailure? refusalOf(ActionRequest request, String source) =>
+      _refusal(_prepared(request), source);
 
   AdminApiFailure? _refusal(
     ActionRequest request,
