@@ -47,6 +47,7 @@ void main() {
     expect(
       result.getOrElse(() => throw StateError('failed')),
       const EventOrganizerInfo(
+        userId: 'u-1',
         name: 'Aigerim',
         avatar: EventImage(url: 'https://x/a.jpg', altText: 'Aigerim'),
         isCommercial: true,
