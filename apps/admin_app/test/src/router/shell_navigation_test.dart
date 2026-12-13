@@ -108,21 +108,66 @@ void main() {
     });
   }
 
-  testWidgets('Back returns along the whole chain across sections', (
-    tester,
-  ) async {
+  /// Opens a profile from the users list, with the access reason asked when
+  /// it is not opened from a case, and starts an action on it.
+  Future<String> startAction(WidgetTester tester) async {
     await open(tester, sectionPath(AdminSection.users));
     await tap(tester, 'Aigerim S.');
-    // The profile asks for the reason when it is not opened from a case.
     await tap(tester, 'User support');
     await tap(tester, 'Open profile');
     final profileUrl = url();
 
     await tap(tester, 'Apply action');
-    expect(url(), startsWith('/home/moderation/cases/'));
-    final caseUrl = url();
-    // The action dialog opens on the registered case.
+    expect(url(), startsWith('/home/moderation/user-action/'));
+    return profileUrl;
+  }
+
+  /// Picks [option] in the select field of the action dialog called [label].
+  Future<void> choose(WidgetTester tester, String label, String option) async {
+    final field = find.byWidgetPredicate(
+      (widget) => widget is KezinSelectField && widget.label == label,
+    );
+    await tester.tap(
+      find.descendant(of: field, matching: find.byType(Text)).last,
+    );
+    await _wait(tester);
+    await tester.ensureVisible(find.text(option).last);
+    await tester.pump();
+    await tester.tap(find.text(option).last);
+    await _wait(tester);
+  }
+
+  testWidgets('cancelling an action returns to the profile it started on', (
+    tester,
+  ) async {
+    final profileUrl = await startAction(tester);
+
     await tap(tester, 'Cancel');
+    expect(url(), profileUrl);
+    await back(tester);
+    expect(url(), '/home/users');
+  });
+
+  testWidgets('Back returns along the whole chain across sections', (
+    tester,
+  ) async {
+    final profileUrl = await startAction(tester);
+
+    // Confirming registers the case, which replaces the action step.
+    await choose(tester, 'Action', 'Warn the user');
+    await choose(tester, 'Rule', 'P15 · Spam');
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(KezinTextArea),
+        matching: find.byType(EditableText),
+      ),
+      'Spam in messages',
+    );
+    await tap(tester, 'Apply');
+    await _wait(tester);
+    final caseUrl = url();
+    expect(caseUrl, startsWith('/home/moderation/cases/'));
+
     await tap(tester, profileButton);
     expect(url(), startsWith('/home/users/profile/'));
 
