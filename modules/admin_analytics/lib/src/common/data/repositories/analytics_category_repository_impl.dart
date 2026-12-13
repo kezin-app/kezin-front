@@ -12,8 +12,15 @@ class AnalyticsCategoryRepositoryImpl implements AnalyticsCategoryRepository {
 
   final AnalyticsCategoryRemoteDataSource _remoteDataSource;
 
+  FutureEither<List<AnalyticsCategory>>? _pending;
+
+  /// Callers that ask while a read is running share it: the funnel opens on
+  /// top of the metrics page, and both load the filter at once.
   @override
-  FutureEither<List<AnalyticsCategory>> list() async {
+  FutureEither<List<AnalyticsCategory>> list() =>
+      _pending ??= _read().whenComplete(() => _pending = null);
+
+  FutureEither<List<AnalyticsCategory>> _read() async {
     final source = '$runtimeType.list';
     try {
       return Right(await _remoteDataSource.list());
