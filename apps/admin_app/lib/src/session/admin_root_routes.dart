@@ -37,10 +37,10 @@ class AdminRootRoutes {
     final checked = state.status.isSuccess;
     if (!checked && _authAddressShown) _authAddress = null;
 
-    // The server ended the session (idle or revoked): the shell stays under
-    // the sign-in screen, so signing in again returns to the same screen with
-    // its unsaved input (BRQ-13 A16, NFR-08).
-    if (state.keepsShell) return [_shell, const AdminAuthWrapperRoute()];
+    // The server ended the session (idle or revoked): the shell stays as it
+    // is, and `SessionEndedGate` draws sign-in over it, so signing in again
+    // returns to the same screen with its unsaved input (BRQ-13 A16, NFR-08).
+    if (state.keepsShell) return [_shell];
 
     // Nobody is known to be signed out yet, so sign-in is not offered.
     if (!checked) return const [SplashRoute()];

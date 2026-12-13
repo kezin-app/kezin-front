@@ -195,6 +195,7 @@ extension CaseReplyMapper on api.AdminReportReply {
 extension CaseActionMapper on api.AdminReportActionResponse {
   CaseAction toEntity() => CaseAction(
     id: moderationActionId,
+    caseId: caseId,
     type: switch (actionType) {
       api.AdminReportActionType.approveEvent => CaseActionType.approveEvent,
       api.AdminReportActionType.declineEvent => CaseActionType.declineEvent,

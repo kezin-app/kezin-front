@@ -24,6 +24,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     final router = sl<ClientAppRouter>();
     final incomingLinks = sl<IncomingLinks>();
+    final routeEntryGate = sl<RouteEntryInputGate>();
     return SessionScope(
       child: LocaleScope(
         child: AppUpdateScope(
@@ -36,7 +37,12 @@ class App extends StatelessWidget {
                       builder: (context, navigator) => AppOverlays(
                         router: router,
                         incomingLinks: incomingLinks,
-                        child: navigator ?? const SizedBox.shrink(),
+                        // The second tap of a double tap never reaches the
+                        // page, sheet or dialog the first one opened.
+                        child: RouteEntryInputBlocker(
+                          gate: routeEntryGate,
+                          child: navigator ?? const SizedBox.shrink(),
+                        ),
                       ),
                       debugShowCheckedModeBanner: false,
                       routerConfig: router.config(
@@ -46,8 +52,11 @@ class App extends StatelessWidget {
                         // `IncomingLinks` opens it) starts the app normally.
                         deepLinkBuilder: (link) =>
                             link.isValid ? link : DeepLink.defaultPath,
+                        // Nested navigators inherit these: each asks for its
+                        // own observers.
                         navigatorObservers: () => [
                           TalkerRouteObserver(context.di<Talker>()),
+                          RouteEntryObserver(routeEntryGate),
                         ],
                       ),
                       theme: KezinTheme.light(),

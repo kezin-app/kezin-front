@@ -229,13 +229,14 @@ void main() {
       expect(_inTable(find.text('S4')), findsNothing);
     });
 
-    testWidgets('by status: only appealed rows stay', (tester) async {
+    // The queue lists open cases only, so it offers no status that always
+    // came back empty (BRQ-13 S1 step 2).
+    testWidgets('by status: only triaged rows stay', (tester) async {
       await _pump(tester);
       await _openFilters(tester);
-      await _chooseAndApply(tester, _l10n.queueStatusAppealed);
-      expect(_inTable(find.text(_l10n.queueStatusAppealed)), findsWidgets);
+      await _chooseAndApply(tester, _l10n.queueStatusTriaged);
+      expect(_inTable(find.text(_l10n.queueStatusTriaged)), findsWidgets);
       expect(_inTable(find.text(_l10n.queueStatusReceived)), findsNothing);
-      expect(_inTable(find.text(_l10n.queueStatusTriaged)), findsNothing);
     });
 
     testWidgets('by item type: only invitation files stay', (tester) async {
@@ -252,7 +253,7 @@ void main() {
       await _chooseAndApply(tester, _l10n.queueItemInvitationFile);
       // Apply closed the panel; the next choice is added to the first.
       await _openFilters(tester, label: _l10n.queueFiltersWithCount(1));
-      await _chooseAndApply(tester, _l10n.queueStatusClosed);
+      await _chooseAndApply(tester, _l10n.queueStatusDecided);
       expect(find.text(_l10n.queueEmptyTitle), findsOneWidget);
       expect(find.text(_l10n.queueEmptyFilteredDescription), findsOneWidget);
     });

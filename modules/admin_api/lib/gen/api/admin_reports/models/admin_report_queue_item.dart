@@ -30,6 +30,8 @@ class AdminReportQueueItem {
 
     /// Trace BRQ-13 4.7 case.targetType; BRQ-11 4.7.
     required this.targetType,
+
+    /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
     required this.category,
     required this.severity,
 
@@ -113,6 +115,7 @@ class AdminReportQueueItem {
   /// Trace BRQ-13 4.7 case.targetType; BRQ-11 4.7.
   final AdminReportTargetType targetType;
 
+  /// Null for `event_review` cases, which carry no category (BRQ-13 R1; the event review holds the reasons).
   final AdminReportCategoryCode? category;
 
   final AdminReportSeverity? severity;

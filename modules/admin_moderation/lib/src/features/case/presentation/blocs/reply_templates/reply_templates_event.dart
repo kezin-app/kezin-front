@@ -7,7 +7,12 @@ sealed class ReplyTemplatesEvent extends Equatable {
   List<Object?> get props => const [];
 }
 
-/// Load the templates unless they are loaded.
+/// Load the templates for a case of [caseKind] unless they are loaded.
 final class ReplyTemplatesRequestedEvent extends ReplyTemplatesEvent {
-  const ReplyTemplatesRequestedEvent();
+  const ReplyTemplatesRequestedEvent(this.caseKind);
+
+  final ReportCaseKind caseKind;
+
+  @override
+  List<Object?> get props => [caseKind];
 }

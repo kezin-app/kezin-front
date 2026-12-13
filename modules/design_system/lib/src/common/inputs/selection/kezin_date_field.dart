@@ -40,6 +40,7 @@ class KezinDateField extends StatefulWidget {
     this.onDayMonthChanged,
     this.onCompleted,
     this.pickerTitle,
+    this.pickerInitialDisplayDate,
     this.currentDate,
     this.selectableDayPredicate,
     this.helperText,
@@ -75,6 +76,10 @@ class KezinDateField extends StatefulWidget {
 
   /// Title of the picker; null hides it.
   final String? pickerTitle;
+
+  /// The month the picker opens on while the field holds no day (a date
+  /// of birth opens years back); null opens on [currentDate]'s month.
+  final DateTime? pickerInitialDisplayDate;
   final DateTime? currentDate;
   final SelectableDayPredicate? selectableDayPredicate;
 
@@ -121,6 +126,7 @@ class _KezinDateFieldState extends State<KezinDateField> {
       lastDate: widget.lastDate,
       title: widget.pickerTitle,
       initialDate: initial != null && _allowed(initial) ? initial : null,
+      initialDisplayDate: widget.pickerInitialDisplayDate,
       currentDate: widget.currentDate,
       selectableDayPredicate: widget.selectableDayPredicate,
       useRootNavigator: widget.useRootNavigator,

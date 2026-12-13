@@ -6,6 +6,7 @@ class CaseListRemoteRequest {
     this.caseGroupId,
     this.reporterUserId,
     this.targetOwnerUserId,
+    this.caseNumber,
   });
 
   final int pageNumber;
@@ -13,4 +14,5 @@ class CaseListRemoteRequest {
   final String? caseGroupId;
   final String? reporterUserId;
   final String? targetOwnerUserId;
+  final String? caseNumber;
 }

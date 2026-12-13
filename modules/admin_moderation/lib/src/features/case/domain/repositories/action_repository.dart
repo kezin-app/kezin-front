@@ -9,4 +9,8 @@ abstract class ActionRepository {
   /// `details.error_code` says why (rule required, duration invalid, target
   /// state conflict, not revertible, already reverted, case closed).
   FutureEither<CaseAction> createAction(ActionRequest request);
+
+  /// `admin_reports_get_action`: one action, for example the decision an
+  /// appeal contests (BRQ-13 A4).
+  FutureEither<CaseAction> getAction(String actionId);
 }

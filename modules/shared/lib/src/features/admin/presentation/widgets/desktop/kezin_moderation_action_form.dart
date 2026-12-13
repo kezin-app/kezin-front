@@ -13,6 +13,7 @@ class KezinActionTextInput {
     this.errorText,
     this.maxLength,
     this.digitsOnly = false,
+    this.required = false,
   });
 
   final String label;
@@ -23,6 +24,9 @@ class KezinActionTextInput {
 
   /// Only digits can be typed (a number of days).
   final bool digitsOnly;
+
+  /// The field has to be filled: its label carries the asterisk.
+  final bool required;
 }
 
 /// The "also suspend" step of the form (the P19 flow, BRQ-13 AC5): a
@@ -278,6 +282,7 @@ class _TextInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) => KezinTextField(
     label: input.label,
+    required: input.required,
     controller: input.controller,
     helperText: input.helperText,
     errorText: input.errorText,

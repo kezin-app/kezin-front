@@ -156,7 +156,8 @@ class AdminNotificationsClient {
 
   /// Alerts addressed to the signed-in staff member.
   ///
-  /// Newest first; `unread_only` for the badge in the sidebar.
+  /// Newest first; `unread_only` for the badge in the sidebar. The badge poll sends
+  /// `X-Background-Request: true`, so an unattended tab still ends by idleness (A16).
   /// Sort keys: `created_at` (default).
   /// Roles: super_admin, admin, moderator, support (each sees alerts addressed to their role
   /// or to them).
@@ -188,6 +189,9 @@ class AdminNotificationsClient {
 
     /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
     String? acceptLanguage,
+
+    /// `true` on a request the Web Admin sends on its own (a poll, not an action of the staff member). It is authorized like any other request and does not count as activity for the 30-minute idle expiry (Decision D-38, DECISIONS.md). Trace BRQ-13 A16, R11.
+    bool? xBackgroundRequest,
     int? pageNumber,
     int? limit,
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
@@ -205,6 +209,8 @@ class AdminNotificationsClient {
         ...?options?.headers,
         'Accept': "application/json",
         if (acceptLanguage != null) "Accept-Language": acceptLanguage,
+        if (xBackgroundRequest != null)
+          "X-Background-Request": xBackgroundRequest,
       },
       validateStatus: (status) => status != null && (status == 200),
     );

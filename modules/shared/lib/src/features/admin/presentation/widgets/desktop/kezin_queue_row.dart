@@ -42,11 +42,11 @@ class KezinQueueRow {
     required this.caseKindLabel,
     required this.targetTypeLabel,
     required this.title,
-    required this.categoryLabel,
     required this.severityLabel,
     required this.statusLabel,
     required this.assigneeLabel,
     required this.legalDeadline,
+    this.categoryLabel,
     this.reportsLabel,
     this.targetDeadline,
     this.isOverdue = false,
@@ -64,7 +64,7 @@ class KezinQueueRow {
   final String caseKindLabel;
   final String targetTypeLabel;
   final String title;
-  final String categoryLabel;
+  final String? categoryLabel;
   final String severityLabel;
 
   /// What a screen reader says instead of [severityLabel] (`S1` is read

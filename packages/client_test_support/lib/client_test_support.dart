@@ -23,6 +23,7 @@ export 'src/testing/client_layout.dart';
 export 'src/testing/client_screen_pump.dart';
 export 'src/testing/client_test_router.dart';
 export 'src/testing/client_viewer.dart';
+export 'src/testing/double_tap.dart';
 export 'src/testing/fake_aware_get_it_helper.dart';
 export 'src/testing/fake_call_control.dart';
 export 'src/testing/layout_expectations.dart';

@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
@@ -78,6 +82,62 @@ void main() {
 
     expect(find.text(_placesDescription), findsOneWidget);
     expect(collapsed(tester), isTrue);
+  });
+
+  Future<void> openDialogWithText(WidgetTester tester) async {
+    unawaited(
+      KezinDialog.show<void>(
+        tester.element(find.text(_placesDescription)),
+        builder: (_) => const KezinDialog<void>(
+          title: 'Draft',
+          child: KezinTextField(label: 'Reason'),
+        ),
+      ),
+    );
+    await ShellHarness.settle(tester);
+    await tester.enterText(find.byType(EditableText), 'Half written');
+    await ShellHarness.settle(tester);
+  }
+
+  testWidgets('sign-in covers an open dialog, which keeps its text', (
+    tester,
+  ) async {
+    await openPlacesCollapsed(tester);
+    await openDialogWithText(tester);
+
+    await harness.emit(
+      tester,
+      const StaffSessionState(
+        status: StateStatus.success(),
+        endReason: StaffSessionEndReason.idle,
+        shellOwnerId: 'staff-admin',
+      ),
+    );
+
+    expect(find.text('Half written'), findsNothing);
+    // The sign-in fields take the input.
+    await tester.enterText(
+      find.byType(EditableText).first,
+      'admin@kezin.test',
+    );
+    await harness.emit(
+      tester,
+      StaffSessionState(staff: admin, status: const StateStatus.success()),
+    );
+
+    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.text('Half written'), findsOneWidget);
+  });
+
+  testWidgets('another staff member does not get the open dialog', (
+    tester,
+  ) async {
+    await openPlacesCollapsed(tester);
+    await openDialogWithText(tester);
+
+    await endSessionAndSignIn(tester, moderator);
+
+    expect(find.byType(KezinDialog), findsNothing);
   });
 
   testWidgets('another staff member signing in gets a fresh shell', (

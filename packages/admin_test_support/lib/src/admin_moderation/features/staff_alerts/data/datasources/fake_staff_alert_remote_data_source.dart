@@ -51,6 +51,7 @@ class FakeStaffAlertRemoteDataSource implements StaffAlertRemoteDataSource {
     required int pageNumber,
     required int limit,
     required bool unreadOnly,
+    bool background = false,
   }) async {
     await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);

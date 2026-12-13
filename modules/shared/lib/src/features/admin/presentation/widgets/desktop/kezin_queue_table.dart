@@ -89,7 +89,8 @@ class KezinQueueTable extends StatelessWidget {
       columns: [
         KezinTableColumn(
           label: labels.caseColumn,
-          width: 128,
+          // A whole case number, "KZ-2026-000002", on one line.
+          width: 168,
           cellBuilder: (context, row) => KezinTableCell.text(
             row.caseNumberLabel,
             secondary: row.itemKindLabel,
@@ -142,7 +143,7 @@ class KezinQueueTable extends StatelessWidget {
         ),
         KezinTableColumn(
           label: labels.severityColumn,
-          width: 144,
+          width: 112,
           cellBuilder: (context, row) => KezinTableCell.text(
             row.severityLabel,
             semanticLabel: row.severitySemanticLabel,

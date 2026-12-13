@@ -220,7 +220,11 @@ void main() {
       await harness.signIn(tester, role);
       await _wait(tester);
 
-      expect(find.text('Assign to me'), findsOneWidget);
+      // The seeded case is the moderator's own already.
+      expect(
+        find.text('Assign to me'),
+        role == AdminStaffRole.moderator ? findsNothing : findsOneWidget,
+      );
       await tester.tap(find.text('Change assignee'));
       await _wait(tester);
       expect(find.text('Unassign'), findsOneWidget);

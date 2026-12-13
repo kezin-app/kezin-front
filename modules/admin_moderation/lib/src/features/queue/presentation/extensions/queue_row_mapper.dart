@@ -1,4 +1,5 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
@@ -32,7 +33,11 @@ class QueueRowMapper {
       caseKindLabel: item.caseKind.label(l10n),
       targetTypeLabel: item.targetType.label(l10n),
       title: item.title,
-      categoryLabel: category == null
+      // An event under review carries no category: its reasons are on the
+      // case page (BRQ-13 R1).
+      categoryLabel: item.caseKind == ReportCaseKind.eventReview
+          ? null
+          : category == null
           ? l10n.queueNoCategory
           : reportCategoryLabel(l10n, category),
       severityLabel: severity == null

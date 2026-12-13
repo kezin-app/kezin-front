@@ -11,6 +11,7 @@ import 'picker_harness.dart';
 KezinDatePicker _picker({
   ValueChanged<DateTime>? onConfirm,
   DateTime? initialDate,
+  DateTime? initialDisplayDate,
   DateTime? firstDate,
   DateTime? lastDate,
   SelectableDayPredicate? predicate,
@@ -22,6 +23,7 @@ KezinDatePicker _picker({
   confirmLabel: 'Готово',
   onConfirm: onConfirm ?? (_) {},
   initialDate: initialDate,
+  initialDisplayDate: initialDisplayDate,
   firstDate: firstDate ?? pickerFirst,
   lastDate: lastDate ?? pickerLast,
   currentDate: pickerToday,
@@ -189,6 +191,90 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Готово'));
       expect(confirmed, [DateTime(2020, 10, 15)]);
+    });
+
+    testWidgets('a year moves the selected day; Confirm reports the new '
+        'year', (tester) async {
+      final confirmed = <DateTime>[];
+      final changed = <DateTime>[];
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          onConfirm: confirmed.add,
+          onChanged: changed.add,
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(dayCell(9));
+      await tester.pump();
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2020'));
+      await tester.pumpAndSettle();
+      expect(find.text('October 2020'), findsOneWidget);
+      expect(dayWidget(tester, 9).selected, isTrue);
+      expect(find.text('October 9, 2020'), findsOneWidget);
+      expect(changed, [DateTime(2026, 10, 9), DateTime(2020, 10, 9)]);
+      await tester.tap(find.text('Готово'));
+      expect(confirmed, [DateTime(2020, 10, 9)]);
+    });
+
+    testWidgets('29 February moved to a common year becomes 28 February', (
+      tester,
+    ) async {
+      final confirmed = <DateTime>[];
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          onConfirm: confirmed.add,
+          initialDate: DateTime(2024, 2, 29),
+          firstDate: DateTime(2020),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('February 2024'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2023'));
+      await tester.pumpAndSettle();
+      expect(find.text('February 28, 2023'), findsOneWidget);
+      await tester.tap(find.text('Готово'));
+      expect(confirmed, [DateTime(2023, 2, 28)]);
+    });
+
+    testWidgets('a year past a bound clamps the selected day to it', (
+      tester,
+    ) async {
+      final confirmed = <DateTime>[];
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          onConfirm: confirmed.add,
+          initialDate: DateTime(2026, 10, 20),
+          firstDate: DateTime(2022, 11, 5),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2022'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Готово'));
+      expect(confirmed, [DateTime(2022, 11, 5)]);
+    });
+
+    testWidgets('initialDisplayDate opens its month with nothing selected', (
+      tester,
+    ) async {
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          initialDisplayDate: DateTime(2008, 12),
+          firstDate: DateTime(1900),
+        ),
+      );
+      expect(find.text('December 2008'), findsOneWidget);
+      expect(buttonLabelled(tester, 'Готово').onPressed, isNull);
     });
 
     testWidgets('the years scroll to far years and keep the keyboard focus '

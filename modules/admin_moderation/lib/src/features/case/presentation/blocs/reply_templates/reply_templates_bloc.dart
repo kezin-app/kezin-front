@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/reply_template.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_templates_use_case.dart';
 import 'package:core/core.dart';
@@ -25,7 +26,7 @@ class ReplyTemplatesBloc
     // Loaded once per case page; "Try again" asks again after a failure.
     if (state.status.isLoading || state.status is SuccessStateStatus) return;
     emit(const ReplyTemplatesState(status: StateStatus.loading()));
-    final result = await _listReplyTemplatesUseCase(const NoParams());
+    final result = await _listReplyTemplatesUseCase(event.caseKind);
     if (emit.isDone) return;
     result.fold(
       (failure) =>

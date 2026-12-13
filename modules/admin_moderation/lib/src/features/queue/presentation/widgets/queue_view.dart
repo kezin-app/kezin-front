@@ -9,6 +9,7 @@ import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_k
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_row_mapper.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/case_registration_dialog.dart';
+import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_case_search.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_filter_panel.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -87,6 +88,7 @@ class _QueueViewState extends State<QueueView> {
               filtersButton: _filtersButton,
               onOpenFilters: () => unawaited(_openFilters()),
             ),
+            const QueueCaseSearch(),
             Expanded(
               child: _QueueTable(
                 state: state,

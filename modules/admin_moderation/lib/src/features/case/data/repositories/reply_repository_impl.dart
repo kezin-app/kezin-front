@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/reply_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/case_mapper.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/reply_mapper.dart';
@@ -19,6 +20,7 @@ class ReplyRepositoryImpl implements ReplyRepository {
   @override
   FutureEither<List<ReplyTemplate>> listTemplates({
     ReplyTemplatePurpose purpose = ReplyTemplatePurpose.reporterReply,
+    ReportCaseKind? caseKind,
   }) async {
     final source = '$runtimeType.listTemplates';
     try {
@@ -30,6 +32,14 @@ class ReplyRepositoryImpl implements ReplyRepository {
             AdminReportTemplatePurpose.appealReply,
           ReplyTemplatePurpose.invitationFileReply =>
             AdminReportTemplatePurpose.invitationFileReply,
+        },
+        caseKind: switch (caseKind) {
+          null => null,
+          ReportCaseKind.report => AdminReportCaseKind.report,
+          ReportCaseKind.guestComplaint => AdminReportCaseKind.guestComplaint,
+          ReportCaseKind.appeal => AdminReportCaseKind.appeal,
+          ReportCaseKind.eventReview => AdminReportCaseKind.eventReview,
+          ReportCaseKind.staffReport => AdminReportCaseKind.staffReport,
         },
       );
       return Right([for (final item in response.items) item.toEntity()]);

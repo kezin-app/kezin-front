@@ -57,16 +57,17 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
         spacing: KezinSpacing.spacing8,
         runSpacing: KezinSpacing.spacing8,
         children: [
-          KezinButton(
-            label: l10n.caseAssignToMe,
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
-            expand: false,
-            loading: busy && _requested == _meKey,
-            onPressed: busy || closed
-                ? null
-                : () => assign(const CaseAssigneeMe(), _meKey),
-          ),
+          if (!opened.isAssignedToMe)
+            KezinButton(
+              label: l10n.caseAssignToMe,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              loading: busy && _requested == _meKey,
+              onPressed: busy || closed
+                  ? null
+                  : () => assign(const CaseAssigneeMe(), _meKey),
+            ),
           if (opened.assignableStaff.isNotEmpty || detail.assignee != null)
             // The menu opens under its own button.
             Builder(

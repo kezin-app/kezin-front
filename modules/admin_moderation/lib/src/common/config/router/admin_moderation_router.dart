@@ -3,8 +3,8 @@ import 'package:admin_moderation/src/features/age_reviews/presentation/screens/a
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_group_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_invitation_file_screen.dart';
+import 'package:admin_moderation/src/features/case/presentation/screens/admin_user_action_screen.dart';
 import 'package:admin_moderation/src/features/queue/presentation/screens/admin_queue_screen.dart';
-import 'package:admin_moderation/src/features/queue/presentation/screens/admin_user_action_screen.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/screens/admin_staff_alerts_screen.dart';
 import 'package:admin_moderation/src/features/stop_words/presentation/screens/admin_stop_words_screen.dart';
 import 'package:auto_route/auto_route.dart';

@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/action_request.dart';
@@ -13,6 +14,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/reply_templat
 import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/decide_appeal_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/get_appealed_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_appeal_templates_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_automated_decisions_use_case.dart';
@@ -22,9 +24,9 @@ import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_decision/appeal_decision_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_templates/appeal_templates_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/appealed_action/appealed_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/automated_decisions/automated_decisions_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
@@ -43,8 +45,11 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart' hide AppealSubject;
 
 import '../../../../helpers/age_check_fixtures.dart';
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
+
+class _MockAppealed extends Mock implements GetAppealedActionUseCase {}
 
 class _MockGet extends Mock implements GetCaseUseCase {}
 
@@ -117,13 +122,16 @@ AutomatedDecision _decision(
 void main() {
   late _MockGet getCase;
   late _MockApply apply;
+  late _MockAppealed appealed;
   late _MockDecide decide;
   late _MockAutomated automated;
   late _MockAppealTemplates appealTemplates;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
+    registerFallbackValue(const GetAppealedActionParams('x'));
     registerFallbackValue(const ListAutomatedDecisionsParams('x'));
     registerFallbackValue(
       const ListCasesParams(query: CaseListQuery.group('x')),
@@ -168,8 +176,17 @@ void main() {
     when(() => appealTemplates(any())).thenAnswer(
       (_) async => const Right(_templates),
     );
+    appealed = _MockAppealed();
+    when(() => appealed(any())).thenAnswer(
+      (_) async => Right(
+        caseAction(ruleCode: 'R6', reason: 'Harassment in the chat'),
+      ),
+    );
     await sl.reset();
     sl
+      ..registerFactory<AppealedActionBloc>(
+        () => AppealedActionBloc(appealed),
+      )
       ..registerFactory<CaseListBloc>(
         () => CaseListBloc(list, now: () => fixtureNow),
       )
@@ -196,7 +213,7 @@ void main() {
     addTearDown(assignment.close);
     final triageBloc = CaseTriageBloc(_MockTriage());
     addTearDown(triageBloc.close);
-    final actionBloc = CaseActionBloc(apply);
+    final actionBloc = caseActionBloc(apply);
     addTearDown(actionBloc.close);
     final replyBloc = CaseReplyBloc(_MockReply());
     addTearDown(replyBloc.close);

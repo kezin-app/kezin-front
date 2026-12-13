@@ -64,7 +64,7 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
     _toGroup = _inTargetGroup;
     _text.addListener(_onTextChanged);
     context.read<ReplyTemplatesBloc>().add(
-      const ReplyTemplatesRequestedEvent(),
+      ReplyTemplatesRequestedEvent(_detail.kind),
     );
   }
 
@@ -105,7 +105,11 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
     setState(() {
       _templateId = template.id;
       _outcome = template.outcome ?? _outcome;
-      _text.text = template.textFor(_detail.caseNumber);
+      // A group's reply keeps the placeholder: the server writes each
+      // reporter's own case number into it (BRQ-13 A3; BRQ-11 R15).
+      _text.text = _inTargetGroup
+          ? template.body
+          : template.textFor(_detail.caseNumber);
       _failureMessage = null;
     });
   }
@@ -220,7 +224,7 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
               title: l10n.caseReplyTemplatesError,
               primaryActionLabel: l10n.caseReplyTemplatesRetry,
               onPrimaryAction: () => context.read<ReplyTemplatesBloc>().add(
-                const ReplyTemplatesRequestedEvent(),
+                ReplyTemplatesRequestedEvent(_detail.kind),
               ),
             )
           else
@@ -242,7 +246,11 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
             label: l10n.caseReplyTextLabel,
             controller: _text,
             required: true,
-            helperText: l10n.caseReplyTextHelper,
+            helperText: _text.text.contains(ReplyTemplate.caseNumberPlaceholder)
+                ? l10n.caseReplyTextNumberHelper(
+                    ReplyTemplate.caseNumberPlaceholder,
+                  )
+                : l10n.caseReplyTextHelper,
             errorText: errors.contains(ReplyFieldError.placeholderLeft)
                 ? l10n.caseReplyErrorPlaceholder
                 : errors.contains(ReplyFieldError.textTooLong)

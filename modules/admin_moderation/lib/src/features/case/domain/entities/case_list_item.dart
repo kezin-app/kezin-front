@@ -87,25 +87,40 @@ final class CaseListPage extends Equatable {
   List<Object?> get props => [items, page, totalPages, totalItems];
 }
 
-/// What a list of cases is about: the members of a case group, or the
-/// cases of one party (BRQ-13 S1 step 3, A3, S9 step 2). Exactly one is set.
+/// What a list of cases is about: the members of a case group, the cases of
+/// one party (BRQ-13 S1 step 3, A3, S9 step 2) or the case with one number
+/// (S1 step 2). Exactly one is set.
 final class CaseListQuery extends Equatable {
   const CaseListQuery.group(String this.caseGroupId)
     : reporterUserId = null,
-      targetOwnerUserId = null;
+      targetOwnerUserId = null,
+      caseNumber = null;
 
   const CaseListQuery.reporter(String this.reporterUserId)
     : caseGroupId = null,
-      targetOwnerUserId = null;
+      targetOwnerUserId = null,
+      caseNumber = null;
 
   const CaseListQuery.targetOwner(String this.targetOwnerUserId)
     : caseGroupId = null,
-      reporterUserId = null;
+      reporterUserId = null,
+      caseNumber = null;
+
+  const CaseListQuery.number(String this.caseNumber)
+    : caseGroupId = null,
+      reporterUserId = null,
+      targetOwnerUserId = null;
 
   final String? caseGroupId;
   final String? reporterUserId;
   final String? targetOwnerUserId;
+  final String? caseNumber;
 
   @override
-  List<Object?> get props => [caseGroupId, reporterUserId, targetOwnerUserId];
+  List<Object?> get props => [
+    caseGroupId,
+    reporterUserId,
+    targetOwnerUserId,
+    caseNumber,
+  ];
 }

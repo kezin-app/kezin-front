@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
@@ -17,7 +18,6 @@ import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_te
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
@@ -36,6 +36,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../helpers/age_check_fixtures.dart';
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
@@ -85,6 +86,7 @@ void main() {
   late _MockTriage triage;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
     registerFallbackValue(
@@ -135,7 +137,7 @@ void main() {
     addTearDown(assignment.close);
     final triageBloc = CaseTriageBloc(triage);
     addTearDown(triageBloc.close);
-    final actionBloc = CaseActionBloc(apply);
+    final actionBloc = caseActionBloc(apply);
     addTearDown(actionBloc.close);
     final replyBloc = CaseReplyBloc(_MockReply());
     addTearDown(replyBloc.close);
@@ -395,17 +397,26 @@ void main() {
       await pump(tester, openedCase(_eventCase()));
       await openDialog(tester);
       await choose(tester, typeField(), 'Suspend the account');
+      expect(
+        find.widgetWithText(KezinTextField, 'Duration, days'),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Suspected minor'));
       await _settle(tester);
+      // The age check decides how long it lasts (BRQ-13 A7).
+      expect(
+        find.widgetWithText(KezinTextField, 'Duration, days'),
+        findsNothing,
+      );
       await choose(tester, ruleField(), 'P15 · Spam');
       await tester.enterText(reasonField(), 'Looks under 18');
-      await tester.enterText(input('Duration, days'), '7');
       await tester.tap(dialogButton('Apply'));
       await _settle(tester);
 
       final request = sent().request;
       expect(request.type, CaseActionType.suspend);
       expect(request.isSuspectedMinor, isTrue);
+      expect(request.durationDays, isNull);
     });
 
     testWidgets('a suspension without the flag is not a suspected minor', (

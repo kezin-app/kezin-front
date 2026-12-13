@@ -1,5 +1,6 @@
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_test_support/admin_test_support.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,6 +35,7 @@ Future<AdminTestRouter> pumpModerationScreen(
   StaffWebPushGateway? webPush,
   void Function()? beforePump,
   bool settle = true,
+  List<AutoRoute> extraRoutes = const [],
 }) async {
   final environment = await tester.runAsync(
     () => AdminFakeEnvironment.create(role: role, webPush: webPush),
@@ -45,7 +47,7 @@ Future<AdminTestRouter> pumpModerationScreen(
   beforePump?.call();
   final router = await pumpAdminRoutes(
     tester,
-    routes: adminModerationRoutes,
+    routes: [...adminModerationRoutes, ...extraRoutes],
     path: path,
     locale: locale,
     size: size,
