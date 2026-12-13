@@ -7,6 +7,8 @@
 import 'dart:async' as _i687;
 
 import 'package:admin_api/admin_api.dart' as _i35;
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart'
+    as _i54;
 import 'package:admin_places/src/features/place_form/data/datasources/place_form_remote_data_source.dart'
     as _i919;
 import 'package:admin_places/src/features/place_form/data/datasources/place_media_remote_data_source.dart'
@@ -59,6 +61,8 @@ import 'package:admin_places/src/features/places/domain/usecases/change_place_st
     as _i477;
 import 'package:admin_places/src/features/places/domain/usecases/list_places_use_case.dart'
     as _i237;
+import 'package:admin_places/src/features/places/domain/usecases/watch_place_changes_use_case.dart'
+    as _i47;
 import 'package:admin_places/src/features/places/presentation/blocs/place_state_change/place_state_change_bloc.dart'
     as _i699;
 import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart'
@@ -71,19 +75,26 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.lazySingleton<_i54.PlaceCatalogChanges>(
+      () => _i54.PlaceCatalogChanges(),
+    );
     gh.lazySingleton<_i959.PlacePhotoPicker>(
       () => const _i648.AppFilePlacePhotoPicker(),
     );
     gh.lazySingleton<_i1065.PlacePhotoDropSource>(
       () => const _i394.UnsupportedPlacePhotoDropSource(),
     );
-    gh.lazySingleton<_i919.PlaceFormRemoteDataSource>(
-      () => _i919.PlaceFormRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-    );
     gh.lazySingleton<_i329.PlaceReferenceRemoteDataSource>(
       () => _i329.PlaceReferenceRemoteDataSourceImpl(
         gh<_i361.Dio>(instanceName: 'adminApiDio'),
+        gh<_i35.AdminApi>(),
       ),
+    );
+    gh.lazySingleton<_i919.PlaceFormRemoteDataSource>(
+      () => _i919.PlaceFormRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
+    gh.lazySingleton<_i47.WatchPlaceChangesUseCase>(
+      () => _i47.WatchPlaceChangesUseCase(gh<_i54.PlaceCatalogChanges>()),
     );
     gh.lazySingleton<_i899.PlaceFormRepository>(
       () => _i765.PlaceFormRepositoryImpl(
@@ -97,22 +108,24 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i23.PlaceRemoteDataSource>(
       () => _i23.PlaceRemoteDataSourceImpl(gh<_i35.AdminApi>()),
     );
-    gh.lazySingleton<_i337.ConfirmPlaceInformationUseCase>(
-      () => _i337.ConfirmPlaceInformationUseCase(
-        gh<_i899.PlaceFormRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
     gh.lazySingleton<_i609.LoadPlaceFormUseCase>(
       () => _i609.LoadPlaceFormUseCase(
         gh<_i899.PlaceFormRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i337.ConfirmPlaceInformationUseCase>(
+      () => _i337.ConfirmPlaceInformationUseCase(
+        gh<_i899.PlaceFormRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+        gh<_i54.PlaceCatalogChanges>(),
+      ),
+    );
     gh.lazySingleton<_i708.SavePlaceUseCase>(
       () => _i708.SavePlaceUseCase(
         gh<_i899.PlaceFormRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
+        gh<_i54.PlaceCatalogChanges>(),
       ),
     );
     gh.factory<_i655.PlaceConfirmBloc>(
@@ -163,7 +176,10 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
       () => _i629.PlacePhotoUploadBloc(gh<_i164.UploadPlacePhotoUseCase>()),
     );
     gh.factory<_i417.PlacesBloc>(
-      () => _i417.PlacesBloc(gh<_i237.ListPlacesUseCase>()),
+      () => _i417.PlacesBloc(
+        gh<_i237.ListPlacesUseCase>(),
+        gh<_i47.WatchPlaceChangesUseCase>(),
+      ),
     );
     gh.factory<_i699.PlaceStateChangeBloc>(
       () => _i699.PlaceStateChangeBloc(gh<_i477.ChangePlaceStateUseCase>()),

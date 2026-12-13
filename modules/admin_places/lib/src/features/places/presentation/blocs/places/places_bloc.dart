@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:admin_places/src/common/domain/entities/place_enums.dart';
 import 'package:admin_places/src/features/places/domain/entities/place.dart';
 import 'package:admin_places/src/features/places/domain/usecases/list_places_use_case.dart';
+import 'package:admin_places/src/features/places/domain/usecases/watch_place_changes_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -13,7 +17,11 @@ part 'places_state.dart';
 /// sorted by name, confirmation date or last change and narrowed by state.
 @injectable
 class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
-  PlacesBloc(this._listPlacesUseCase) : super(const PlacesState()) {
+  PlacesBloc(this._listPlacesUseCase, this._watchPlaceChangesUseCase)
+    : super(const PlacesState()) {
+    _changes = _watchPlaceChangesUseCase
+        .connect(const NoParams())
+        .listen((_) => add(const PlacesRefreshedEvent()));
     on<PlacesStartedEvent>((event, emit) => _load(emit, state.query));
     on<PlacesRefreshedEvent>(
       (event, emit) => _load(emit, state.query, refreshing: event.requested),
@@ -41,6 +49,15 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
   }
 
   final ListPlacesUseCase _listPlacesUseCase;
+  final WatchPlaceChangesUseCase _watchPlaceChangesUseCase;
+  late final StreamSubscription<Either<Failure, Unit>> _changes;
+
+  @override
+  Future<void> close() async {
+    await _changes.cancel();
+    await _watchPlaceChangesUseCase.disconnect();
+    return super.close();
+  }
 
   /// Tells the newest request from an older one still in flight.
   int _request = 0;
