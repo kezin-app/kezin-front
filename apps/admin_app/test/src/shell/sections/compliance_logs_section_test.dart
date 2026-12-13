@@ -37,7 +37,7 @@ void main() {
     await tester.tap(find.text('Action log'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
-    expect(find.text('reports.moderation_action.applied'), findsWidgets);
+    expect(find.text('Automatic moderation action'), findsWidgets);
     expect(find.text('Entries cannot be edited or deleted'), findsOneWidget);
   });
 
