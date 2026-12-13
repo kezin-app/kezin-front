@@ -89,8 +89,13 @@ void main() {
   ) async {
     await pumpProduct(tester, _card(onSave: (_) {}), width: 358);
     expect(tester.getSize(card).width, 358);
-    final media = tester.getSize(find.byType(KezinCoverArt));
-    expect(media, KezinSize.eventCardMedia);
+    // The full body is taller than 140: the media grows with it, so the
+    // texts never run below the media.
+    final media = tester.getRect(find.byType(KezinCoverArt));
+    expect(media.width, KezinSize.eventCardMedia.width);
+    expect(media.height, greaterThan(KezinSize.eventCardMedia.height));
+    final organizer = tester.getRect(find.byType(KezinAvatar));
+    expect(media.bottom, greaterThanOrEqualTo(organizer.bottom));
     final title = tester.widget<Text>(find.text(_title));
     expect(title.maxLines, 2);
     expect(title.style?.fontSize, theme.textTheme.titleMedium?.fontSize);
@@ -174,6 +179,11 @@ void main() {
     expect(find.byType(KezinToggleIconButton), findsNothing);
     expect(find.byType(KezinAvatar), findsNothing);
     expect(find.byType(KezinStatusLabel), findsOneWidget);
+    // A short body keeps the media at its minimum size.
+    expect(
+      tester.getSize(find.byType(KezinCoverArt)),
+      KezinSize.eventCardMedia,
+    );
   });
 
   testWidgets('Save toggles; card and organizer tap; guest organizer inert', (

@@ -606,7 +606,8 @@ abstract final class KezinSize {
   /// Figma frame size of the default cover art (`Mountains`).
   static const Size coverArt = Size(440, 200);
 
-  /// Media block of `Product/Shared/EventCard` (Corner/Medium).
+  /// Media block of `Product/Shared/EventCard` (Corner/Medium): the width
+  /// and the minimum height; it grows with a taller body.
   static const Size eventCardMedia = Size(96, 140);
 
   /// Height of the perforation row of `Product/Shared/EventCard` and the
