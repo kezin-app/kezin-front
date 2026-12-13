@@ -92,6 +92,8 @@ void main() {
         ),
       );
 
+  var backs = 0;
+
   Future<void> pump(WidgetTester tester) async {
     final bloc = DataRequestsBloc(list)
       ..add(const UserListStartedEvent(scope: 'user-1'));
@@ -100,7 +102,7 @@ void main() {
       tester,
       BlocProvider.value(
         value: bloc,
-        child: DataRequestsView(userId: 'user-1', onBack: () {}),
+        child: DataRequestsView(userId: 'user-1', onBack: () => backs++),
       ),
     );
   }
@@ -110,6 +112,19 @@ void main() {
     await pump(tester);
 
     await expectMeetsWcagAa(tester);
+  });
+
+  testWidgets('an unknown user says so and leads back', (tester) async {
+    when(
+      () => list(any()),
+    ).thenAnswer((_) async => Left(_failure(404, 'USER_NOT_FOUND')));
+    await pump(tester);
+
+    expect(find.text('User not found'), findsOneWidget);
+    expect(find.text('The users could not be loaded'), findsNothing);
+    final before = backs;
+    await tester.tap(find.text('Back').last);
+    expect(backs, before + 1);
   });
 
   testWidgets('registers a request and shows it waiting for the code', (

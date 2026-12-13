@@ -401,6 +401,8 @@
   "staffCreateDescription": "Новый сотрудник получит одноразовую ссылку для установки пароля. Она показывается один раз после создания аккаунта.",
   "staffCreateSubmit": "Создать аккаунт",
   "staffEmailLabel": "Эл. почта",
+  "staffEmailInvalid": "Введите email, например name@example.com",
+  "staffNameInvalid": "Введите от 2 до 40 символов",
   "staffNameLabel": "Отображаемое имя",
   "staffNameHelper": "От 2 до 40 символов",
   "staffRoleLabel": "Роль",

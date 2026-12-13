@@ -448,6 +448,8 @@
   "staffCreateDescription": "The new member gets a one-time link to set a password. It is shown once, after you create the account.",
   "staffCreateSubmit": "Create account",
   "staffEmailLabel": "E-mail",
+  "staffEmailInvalid": "Enter an email address, for example name@example.com",
+  "staffNameInvalid": "Enter 2 to 40 characters",
   "staffNameLabel": "Display name",
   "staffNameHelper": "2 to 40 characters",
   "staffRoleLabel": "Role",

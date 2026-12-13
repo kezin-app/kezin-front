@@ -1038,6 +1038,12 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get staffEmailLabel => 'Эл. почта';
 
   @override
+  String get staffEmailInvalid => 'Введите email, например name@example.com';
+
+  @override
+  String get staffNameInvalid => 'Введите от 2 до 40 символов';
+
+  @override
   String get staffNameLabel => 'Отображаемое имя';
 
   @override

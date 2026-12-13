@@ -303,7 +303,7 @@ void main() {
   });
 
   group('dialogs and forms', () {
-    testWidgets('create: invalid input sends nothing and shows the banner', (
+    testWidgets('create: invalid input sends nothing and marks the fields', (
       tester,
     ) async {
       final l10n = usersL10n(const Locale('en'));
@@ -316,9 +316,11 @@ void main() {
         ),
         0,
       );
+      expect(find.text(l10n.staffEmailInvalid), findsOneWidget);
+      expect(find.text(l10n.staffNameInvalid), findsOneWidget);
       expect(
         find.descendant(of: openDialog, matching: find.byType(KezinBanner)),
-        findsOneWidget,
+        findsNothing,
       );
     });
 

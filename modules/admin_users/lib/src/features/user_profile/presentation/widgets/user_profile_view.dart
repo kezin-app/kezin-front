@@ -74,7 +74,10 @@ class UserProfileView extends StatelessWidget {
             );
           }
           if (failure.isForbidden) return const AdminNotAvailableState();
-          final missing = failure.isUserNotFound;
+          // A malformed id in the address names no user either.
+          final missing =
+              failure.isUserNotFound ||
+              failure.profileErrorCode == 'VALIDATION_ERROR';
           final linkInvalid = failure.isCaseLinkInvalid;
           final offline = failure is NoConnectionFailure;
           return Center(

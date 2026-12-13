@@ -394,7 +394,7 @@ void main() {
       expect(find.byType(KezinTable<DataRequest>), findsNothing);
     });
 
-    testWidgets('an unknown user shows the error state', (tester) async {
+    testWidgets('an unknown user shows "User not found"', (tester) async {
       final l10n = usersL10n(const Locale('en'));
       await startUsersEnvironment(AdminStaffRole.admin);
       await pumpUsersRoutes(
@@ -402,7 +402,8 @@ void main() {
         path: '/home/users/profile/00000000-0000-4000-8000-0000000000ff/data-requests',
       );
       await settleAdmin(tester);
-      expect(find.text(l10n.usersErrorTitle), findsOneWidget);
+      expect(find.text(l10n.profileNotFoundTitle), findsOneWidget);
+      expect(find.text(l10n.usersErrorTitle), findsNothing);
     });
   });
 

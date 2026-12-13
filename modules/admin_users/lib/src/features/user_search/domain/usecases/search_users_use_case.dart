@@ -30,7 +30,8 @@ class SearchUsersParams extends Equatable {
 ///
 /// The text is checked before any request, the way the server will:
 /// 1 to 100 characters, a phone as E.164 (spaces, dashes and brackets are
-/// dropped), a user or event ID as a UUID; a refusal is
+/// dropped, the local `8XXXXXXXXXX` form becomes `+7XXXXXXXXXX`), a user or
+/// event ID as a UUID; a refusal is
 /// `SEARCH_QUERY_INVALID` (422). A phone search is access-logged by the
 /// server with the masked number; nothing here logs or tracks the text. The
 /// server stays the authority: a `403` comes back as a failure.
@@ -42,6 +43,7 @@ class SearchUsersUseCase extends UseCase<UserSearchPage, SearchUsersParams> {
   static const invalidCode = 'SEARCH_QUERY_INVALID';
 
   static final _e164 = RegExp(r'^\+[1-9]\d{7,14}$');
+  static final _localPhone = RegExp(r'^8\d{10}$');
   static final _phoneChars = RegExp(r'^\+?[\d\s\-()]+$');
   static final _uuid = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
@@ -102,7 +104,10 @@ class SearchUsersUseCase extends UseCase<UserSearchPage, SearchUsersParams> {
     final text = query.text.trim();
     if (text.isEmpty) return null;
     if (text.length > maxTextLength) return _invalid;
-    final phone = text.replaceAll(RegExp(r'[\s\-()]'), '');
+    final digits = text.replaceAll(RegExp(r'[\s\-()]'), '');
+    final phone = _localPhone.hasMatch(digits)
+        ? '+7${digits.substring(1)}'
+        : digits;
     switch (query.searchBy) {
       case UserSearchBy.phone:
         return _e164.hasMatch(phone) ? phone : _invalid;

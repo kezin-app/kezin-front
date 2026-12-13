@@ -1040,6 +1040,13 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get staffEmailLabel => 'E-mail';
 
   @override
+  String get staffEmailInvalid =>
+      'Enter an email address, for example name@example.com';
+
+  @override
+  String get staffNameInvalid => 'Enter 2 to 40 characters';
+
+  @override
   String get staffNameLabel => 'Display name';
 
   @override
