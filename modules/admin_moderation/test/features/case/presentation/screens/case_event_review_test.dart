@@ -19,7 +19,6 @@ import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_te
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
@@ -39,6 +38,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../helpers/age_check_fixtures.dart';
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/event_review_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
@@ -92,6 +92,7 @@ void main() {
   late _MockReview getReview;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
     registerFallbackValue(const GetEventReviewParams('x'));
@@ -141,7 +142,7 @@ void main() {
     addTearDown(assignment.close);
     final triageBloc = CaseTriageBloc(_MockTriage());
     addTearDown(triageBloc.close);
-    final actionBloc = CaseActionBloc(apply);
+    final actionBloc = caseActionBloc(apply);
     addTearDown(actionBloc.close);
     final replyBloc = CaseReplyBloc(_MockReply());
     addTearDown(replyBloc.close);

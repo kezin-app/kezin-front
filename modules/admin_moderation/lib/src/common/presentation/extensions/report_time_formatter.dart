@@ -17,6 +17,17 @@ class ReportTimeFormatter {
   String dateTime(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).add_Hm().format(value.toLocal());
 
+  /// A date without a time, for example "Dec 1, 2026".
+  String date(DateTime value) =>
+      DateFormat.yMMMd(l10n.localeName).format(value);
+
+  /// The deadline of a case that is over: what it was, with no countdown and
+  /// no marker.
+  KezinQueueDeadline pastDeadline(DateTime dueAt) => KezinQueueDeadline(
+    relativeLabel: l10n.caseDeadlineWasDue,
+    absoluteLabel: dateTime(dueAt),
+  );
+
   /// One deadline as the texts of a `KezinDeadlineBadge`: [overdue] and
   /// [alerted] are the server's flags and pick the marker.
   KezinQueueDeadline deadline(

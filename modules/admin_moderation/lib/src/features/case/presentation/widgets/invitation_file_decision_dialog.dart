@@ -332,7 +332,8 @@ class _InvitationFileDecisionDialogContentState
               if (chosen != null)
                 KezinBanner(
                   title: l10n.inviteFileTemplatePreview,
-                  message: chosen.body,
+                  // Every reporter gets their own case number here.
+                  message: chosen.textFor(l10n.inviteFilePreviewCaseNumber),
                 ),
             ],
           ),

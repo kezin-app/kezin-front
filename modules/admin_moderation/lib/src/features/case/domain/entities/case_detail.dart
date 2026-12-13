@@ -120,7 +120,11 @@ final class CaseAction extends Equatable {
     this.isSuspectedMinor = false,
     this.ageCheckDueAt,
     this.ageCheckOutcome,
+    this.caseId,
   });
+
+  /// The case the action was applied on; null for one without a case.
+  final String? caseId;
 
   final String id;
   final CaseActionType type;
@@ -220,6 +224,7 @@ final class CaseAction extends Equatable {
     isSuspectedMinor,
     ageCheckDueAt,
     ageCheckOutcome,
+    caseId,
   ];
 }
 
@@ -346,6 +351,23 @@ final class CaseDetail extends Equatable {
       status != ReportCaseStatus.answered &&
       status != ReportCaseStatus.closed;
 
+  /// Whether the case is over: its reply or decision was sent, so no
+  /// deadline runs any more. An `appeal` case in status `appealed` still
+  /// waits for its decision.
+  bool get isFinished =>
+      status == ReportCaseStatus.answered ||
+      status == ReportCaseStatus.closed ||
+      (status == ReportCaseStatus.appealed && !isAppeal);
+
+  /// Whether somebody reported the case. A pre-publication review is opened
+  /// by the system and a staff case by staff, so neither has a reporter.
+  bool get hasReporter =>
+      kind != ReportCaseKind.eventReview && kind != ReportCaseKind.staffReport;
+
+  /// Whether triage applies and is still open: an event under review is
+  /// approved or declined, it gets no severity (BRQ-13 4.6).
+  bool get needsTriage => isTriageOpen && kind != ReportCaseKind.eventReview;
+
   /// Whether the severity can still be set at triage: the case is received
   /// or triaged (BRQ-13 S1 step 4).
   bool get isTriageOpen =>
@@ -421,6 +443,7 @@ final class OpenedCase extends Equatable {
     this.canTriage = false,
     this.canAct = false,
     this.assignableStaff = const [],
+    this.staffId,
   });
 
   final CaseDetail detail;
@@ -440,16 +463,24 @@ final class OpenedCase extends Equatable {
   /// Staff the case can be assigned to besides the signed-in member.
   final List<ReportStaffRef> assignableStaff;
 
+  /// The signed-in staff member.
+  final String? staffId;
+
+  bool get isAssignedToMe =>
+      staffId != null && detail.assignee?.userId == staffId;
+
   OpenedCase withDetail(CaseDetail next) => OpenedCase(
     detail: next,
     canAssign: canAssign,
     canTriage: canTriage,
     canAct: canAct,
     assignableStaff: assignableStaff,
+    staffId: staffId,
   );
 
   @override
   List<Object?> get props => [
+    staffId,
     detail,
     canAssign,
     canTriage,

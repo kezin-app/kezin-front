@@ -20,7 +20,6 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_dec
 import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_templates/appeal_templates_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/automated_decisions/automated_decisions_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
@@ -38,6 +37,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../helpers/age_check_fixtures.dart';
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
@@ -110,6 +110,7 @@ void main() {
   late _MockTemplates templates;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
     registerFallbackValue(const ListAutomatedDecisionsParams('x'));
@@ -156,7 +157,7 @@ void main() {
     addTearDown(assignment.close);
     final triage = CaseTriageBloc(_MockTriage());
     addTearDown(triage.close);
-    final action = CaseActionBloc(_MockApply());
+    final action = caseActionBloc(_MockApply());
     addTearDown(action.close);
     final replyBloc = CaseReplyBloc(reply);
     addTearDown(replyBloc.close);
@@ -490,6 +491,50 @@ void main() {
       find.text('Reply sent to every reporter of this target.'),
       findsOneWidget,
     );
+  });
+
+  // BRQ-13 A3, BRQ-11 R15: no reporter gets another one's case number, so
+  // the server, not the form, writes it into a group's reply.
+  testWidgets(
+    'a group reply keeps the case number placeholder for the server',
+    (
+      tester,
+    ) async {
+      when(() => reply(any())).thenAnswer(
+        (_) async => Right(
+          caseDetail(status: ReportCaseStatus.answered, reply: _reply()),
+        ),
+      );
+      await pump(
+        tester,
+        openedCase(
+          caseDetail(status: ReportCaseStatus.decided, group: _group()),
+        ),
+      );
+      await tapVisible(tester, outcome('No violation found'));
+      await chooseTemplate(tester, 'No violation found');
+      expect(
+        find.text(
+          '{case_number} is replaced with each reporter’s own case number.',
+        ),
+        findsOneWidget,
+      );
+      await tapVisible(tester, send());
+
+      expect(sent().text, contains('{case_number}'));
+    },
+  );
+
+  testWidgets('the templates are asked for the kind of the case', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      openedCase(caseDetail(status: ReportCaseStatus.decided)),
+    );
+
+    verify(() => templates(ReportCaseKind.report)).called(1);
+    expect(find.textContaining('{case_number}'), findsNothing);
   });
 
   testWidgets('unticking the group box answers only this case', (tester) async {

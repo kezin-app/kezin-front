@@ -1,5 +1,6 @@
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/reply_template.dart';
 
 /// What is wrong with a reply form.
 enum ReplyFieldError {
@@ -8,7 +9,8 @@ enum ReplyFieldError {
   textMissing,
   textTooLong,
 
-  /// A placeholder such as `{name}` is still in the text.
+  /// A placeholder such as `{name}` is still in the text. The server fills
+  /// in `{case_number}` itself, so that one may stay.
   placeholderLeft,
 }
 
@@ -31,7 +33,10 @@ abstract final class ReplyRules {
       if (templateId == null) ReplyFieldError.templateMissing,
       if (trimmed.isEmpty) ReplyFieldError.textMissing,
       if (trimmed.length > textMaxLength) ReplyFieldError.textTooLong,
-      if (_placeholder.hasMatch(trimmed)) ReplyFieldError.placeholderLeft,
+      if (_placeholder.hasMatch(
+        trimmed.replaceAll(ReplyTemplate.caseNumberPlaceholder, ''),
+      ))
+        ReplyFieldError.placeholderLeft,
     };
   }
 

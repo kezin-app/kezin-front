@@ -70,6 +70,28 @@ final class ActionRequest extends Equatable {
   /// (BRQ-13 A7). Only for `suspend`.
   final bool isSuspectedMinor;
 
+  /// The same action on the case [caseId].
+  ActionRequest forCase(String caseId) => ActionRequest(
+    caseId: caseId,
+    type: type,
+    targetType: targetType,
+    targetId: targetId,
+    ruleCode: ruleCode,
+    reason: reason,
+    severity: severity,
+    restrictionKind: restrictionKind,
+    durationDays: durationDays,
+    isInterim: isInterim,
+    revertsActionId: revertsActionId,
+    automatedDecisionId: automatedDecisionId,
+    evidenceRef: evidenceRef,
+    authorityOrderRef: authorityOrderRef,
+    expectedTargetState: expectedTargetState,
+    liftReason: liftReason,
+    reviewRound: reviewRound,
+    isSuspectedMinor: isSuspectedMinor,
+  );
+
   @override
   List<Object?> get props => [
     caseId,

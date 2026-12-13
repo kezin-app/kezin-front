@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/police_report.dart';
@@ -13,7 +14,6 @@ import 'package:admin_moderation/src/features/case/domain/usecases/record_police
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_age_check/case_age_check_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
@@ -34,6 +34,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../helpers/age_check_fixtures.dart';
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
@@ -84,6 +85,7 @@ void main() {
   late _MockRecord record;
 
   setUpAll(() {
+    registerFallbackValue(ReportCaseKind.report);
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
     registerFallbackValue(
@@ -126,7 +128,7 @@ void main() {
     addTearDown(assignment.close);
     final triage = CaseTriageBloc(_MockTriage());
     addTearDown(triage.close);
-    final action = CaseActionBloc(_MockApply());
+    final action = caseActionBloc(_MockApply());
     addTearDown(action.close);
     final reply = CaseReplyBloc(_MockReply());
     addTearDown(reply.close);

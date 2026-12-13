@@ -69,6 +69,7 @@ class GetCaseUseCase extends UseCase<OpenedCase, GetCaseParams> {
       canTriage: canAssign,
       canAct: canAssign,
       assignableStaff: assignable,
+      staffId: staff?.userId,
     );
   }
 

@@ -161,8 +161,9 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
 
   @override
   Future<AdminReportReplyTemplatePageResponse> listTemplates(
-    AdminReportTemplatePurpose purpose,
-  ) async {
+    AdminReportTemplatePurpose purpose, {
+    AdminReportCaseKind? caseKind,
+  }) async {
     await FakeCallControl.instance.enter(
       purpose == AdminReportTemplatePurpose.reporterReply
           ? templatesOp
@@ -174,7 +175,13 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
     final items = switch (purpose) {
       AdminReportTemplatePurpose.appealReply => appealTemplates,
       AdminReportTemplatePurpose.invitationFileReply => invitationFileTemplates,
-      AdminReportTemplatePurpose.reporterReply => _templates,
+      // Only cases with a reporter are answered with these.
+      AdminReportTemplatePurpose.reporterReply =>
+        caseKind == null ||
+                caseKind == AdminReportCaseKind.report ||
+                caseKind == AdminReportCaseKind.guestComplaint
+            ? _templates
+            : const <AdminReportReplyTemplate>[],
     };
     return AdminReportReplyTemplatePageResponse(
       items: items,

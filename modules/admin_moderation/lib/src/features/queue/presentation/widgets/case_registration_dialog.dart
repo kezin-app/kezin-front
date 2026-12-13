@@ -1,7 +1,7 @@
+import 'package:admin_moderation/src/common/domain/entities/case_registration.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/case_registration.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/case_registration/case_registration_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/extensions/registration_failure_text_x.dart';
 import 'package:core/core.dart';

@@ -53,10 +53,15 @@ abstract final class ActionRules {
       type == CaseActionType.approveEvent ||
       type == CaseActionType.declineEvent;
 
-  /// The days a [type] takes, or null when it takes none.
-  static ActionDurationRange? durationOf(CaseActionType type) => switch (type) {
+  /// The days a [type] takes, or null when it takes none. A suspension of a
+  /// [suspectedMinor] has no duration: it lasts until the 7-day age check is
+  /// decided (BRQ-13 A7).
+  static ActionDurationRange? durationOf(
+    CaseActionType type, {
+    bool suspectedMinor = false,
+  }) => switch (type) {
     CaseActionType.restrict => restrictDuration,
-    CaseActionType.suspend => suspendDuration,
+    CaseActionType.suspend => suspectedMinor ? null : suspendDuration,
     _ => null,
   };
 
@@ -82,7 +87,9 @@ abstract final class ActionRules {
     if (isEventDecision(request.type) && request.reviewRound == null) {
       errors.add(ActionFieldError.reviewRoundMissing);
     }
-    final range = durationOverride ?? durationOf(request.type);
+    final range =
+        durationOverride ??
+        durationOf(request.type, suspectedMinor: request.isSuspectedMinor);
     if (range != null) {
       final days = request.durationDays;
       if (days == null || !range.contains(days)) {

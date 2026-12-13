@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
@@ -31,7 +32,11 @@ class CaseHeader extends StatelessWidget {
     final l10n = context.l10n;
     final deadlines = detail.deadlines;
     final targetDue = deadlines.targetDueAt;
-    final triageDue = deadlines.triageDueAt;
+    // The triage deadline is met once the case is triaged.
+    final triageDue =
+        detail.needsTriage && detail.status == ReportCaseStatus.received
+        ? deadlines.triageDueAt
+        : null;
     // An appeal names its two deadlines as the target and the maximum time
     // of the decision (BRQ-13 A10).
     final decisionTimes = detail.isAppeal;
@@ -45,28 +50,31 @@ class CaseHeader extends StatelessWidget {
           onBack: () => unawaited(context.router.maybePop()),
           actions: actions,
         ),
-        CaseDeadlinesRow(
-          deadlines: [
-            CaseNamedDeadline(
-              label: decisionTimes
-                  ? l10n.caseAppealFactMaximum
-                  : l10n.caseFactLegalDeadline,
-              deadline: formatter.legalDeadline(deadlines),
-            ),
-            if (targetDue != null)
+        // A case that is over counts nothing down; its overview names the
+        // legal deadline it had.
+        if (!detail.isFinished)
+          CaseDeadlinesRow(
+            deadlines: [
               CaseNamedDeadline(
                 label: decisionTimes
-                    ? l10n.caseAppealFactTarget
-                    : l10n.caseFactTargetDeadline,
-                deadline: formatter.deadlineOf(targetDue),
+                    ? l10n.caseAppealFactMaximum
+                    : l10n.caseFactLegalDeadline,
+                deadline: formatter.legalDeadline(deadlines),
               ),
-            if (triageDue != null)
-              CaseNamedDeadline(
-                label: l10n.caseFactTriageDeadline,
-                deadline: formatter.deadlineOf(triageDue),
-              ),
-          ],
-        ),
+              if (targetDue != null)
+                CaseNamedDeadline(
+                  label: decisionTimes
+                      ? l10n.caseAppealFactTarget
+                      : l10n.caseFactTargetDeadline,
+                  deadline: formatter.deadlineOf(targetDue),
+                ),
+              if (triageDue != null)
+                CaseNamedDeadline(
+                  label: l10n.caseFactTriageDeadline,
+                  deadline: formatter.deadlineOf(triageDue),
+                ),
+            ],
+          ),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
@@ -34,6 +35,8 @@ class CaseOverviewSection extends StatelessWidget {
     final suggested = detail.severityGuidance.suggestedSeverity;
     final review = detail.reviewDueAt;
     final outcome = detail.outcome;
+    // An event review has no severity or category of its own.
+    final isReview = detail.kind == ReportCaseKind.eventReview;
     final group = detail.group;
     final groupPath = group == null
         ? null
@@ -61,23 +64,25 @@ class CaseOverviewSection extends StatelessWidget {
                 label: l10n.caseFactSource,
                 value: detail.source.label(l10n),
               ),
-              KezinCaseFact(
-                label: l10n.caseFactSeverity,
-                value: severity == null
-                    ? l10n.queueNoSeverity
-                    : severity.name.toUpperCase(),
-              ),
-              if (suggested != null && suggested != severity)
+              if (!isReview) ...[
                 KezinCaseFact(
-                  label: l10n.caseFactSuggestedSeverity,
-                  value: suggested.name.toUpperCase(),
+                  label: l10n.caseFactSeverity,
+                  value: severity == null
+                      ? l10n.queueNoSeverity
+                      : severity.name.toUpperCase(),
                 ),
-              KezinCaseFact(
-                label: l10n.caseFactCategory,
-                value: category == null
-                    ? l10n.queueNoCategory
-                    : reportCategoryLabel(l10n, category.code),
-              ),
+                if (suggested != null && suggested != severity)
+                  KezinCaseFact(
+                    label: l10n.caseFactSuggestedSeverity,
+                    value: suggested.name.toUpperCase(),
+                  ),
+                KezinCaseFact(
+                  label: l10n.caseFactCategory,
+                  value: category == null
+                      ? l10n.queueNoCategory
+                      : reportCategoryLabel(l10n, category.code),
+                ),
+              ],
               KezinCaseFact(
                 label: l10n.caseFactAssignee,
                 value: detail.assignee?.displayName ?? l10n.queueUnassigned,
@@ -86,7 +91,16 @@ class CaseOverviewSection extends StatelessWidget {
                 label: l10n.caseFactReceived,
                 value: formatter.dateTime(deadlines.createdAt),
               ),
-              if (review != null && review != deadlines.legalDueAt)
+              if (detail.isFinished)
+                KezinCaseFact(
+                  label: detail.isAppeal
+                      ? l10n.caseAppealFactMaximum
+                      : l10n.caseFactLegalDeadline,
+                  value: formatter.dateTime(deadlines.legalDueAt),
+                ),
+              if (!detail.isFinished &&
+                  review != null &&
+                  review != deadlines.legalDueAt)
                 KezinCaseFact(
                   label: l10n.caseFactReviewDue,
                   value: formatter.deadline(review),

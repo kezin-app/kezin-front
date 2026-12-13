@@ -1,88 +1,80 @@
-import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'dart:async';
+
+import 'package:admin_moderation/src/common/config/router/admin_moderation_router.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/case_registration.dart';
-import 'package:admin_moderation/src/features/queue/presentation/blocs/case_registration/case_registration_bloc.dart';
-import 'package:admin_moderation/src/features/queue/presentation/extensions/registration_failure_text_x.dart';
-import 'package:core/core.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/back_to_queue_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_action_dialog.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
-/// Registers the `staff_report` case on [userId] as soon as it is shown
-/// (category R16, a fixed description; no form) and calls [onOpened] with
-/// the case id. A failure is shown with a retry and no action is sent
-/// (BRQ-13 S3 step 2, Q12). Needs the `CaseRegistrationBloc` above it.
+/// Opens the action dialog for [userId]. Nothing is registered until the
+/// moderator confirms an action (BRQ-13 4.3): then the staff case exists and
+/// the screen is replaced by it. Cancelling returns to the profile. Support
+/// is refused. Needs the `CaseActionBloc` above it.
 class UserActionView extends StatefulWidget {
-  const UserActionView({
-    required this.userId,
-    required this.onOpened,
-    super.key,
-  });
+  const UserActionView({required this.userId, super.key});
 
   final String userId;
-  final ValueChanged<String> onOpened;
 
   @override
   State<UserActionView> createState() => _UserActionViewState();
 }
 
 class _UserActionViewState extends State<UserActionView> {
-  bool _started = false;
-
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_started) {
-      _started = true;
-      _register();
-    }
+  void initState() {
+    super.initState();
+    context.read<CaseActionBloc>().add(const CaseActionUserStartedEvent());
   }
 
-  void _register() => context.read<CaseRegistrationBloc>().add(
-    CaseRegistrationSubmittedEvent(
-      CaseRegistration(
-        kind: CaseRegistrationKind.staffReport,
-        targetType: ReportTargetType.user,
-        targetId: widget.userId,
-        categoryCode: 'R16',
-        description: context.l10n.userActionCaseDescription,
-      ),
-    ),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return BlocConsumer<CaseRegistrationBloc, CaseRegistrationState>(
-      listenWhen: (previous, current) => previous.status != current.status,
-      listener: (context, state) {
-        final registered = state.registered;
-        if (registered != null && state.status is SuccessStateStatus) {
-          widget.onOpened(registered.caseId);
-        }
-      },
-      builder: (context, state) {
-        final failure = state.failure;
-        if (failure == null) {
-          return Center(
-            child: KezinProgress(
-              type: KezinProgressType.circular,
-              semanticLabel: l10n.userActionLoading,
-            ),
-          );
-        }
-        return Center(
-          child: KezinStateView(
-            type: failure is NoConnectionFailure
-                ? KezinStateViewType.offline
-                : KezinStateViewType.error,
-            title: l10n.registerCaseErrorTitle,
-            description: failure.registrationMessage(l10n),
-            actionLabel: l10n.caseRetry,
-            onAction: _register,
-          ),
-        );
-      },
+  Future<void> _act() async {
+    await CaseActionDialog.show(
+      context,
+      userId: widget.userId,
+      caseDescription: context.l10n.userActionCaseDescription,
     );
+    if (!mounted) return;
+    final state = context.read<CaseActionBloc>().state;
+    final caseId = state.registeredCaseId;
+    if (caseId == null) {
+      // Cancelled: back to the profile the action was started from.
+      // Read before leaving: this screen is gone afterwards.
+      final opener = context.read<AdminPathOpener>();
+      context.backToQueue();
+      opener.switchTo(AdminUsersPaths.profileOf(widget.userId));
+      return;
+    }
+    final l10n = context.l10n;
+    final applied = state.applied;
+    final failure = state.failure;
+    KezinSnackbar.show(
+      context,
+      message: applied == null
+          ? l10n.userActionNotApplied(failure?.actionMessage(l10n) ?? '')
+          : l10n.caseActionApplied(applied.action.type.label(l10n)),
+      tone: applied == null
+          ? KezinSnackbarTone.error
+          : KezinSnackbarTone.success,
+    );
+    unawaited(context.router.replace(AdminCaseRoute(caseId: caseId)));
   }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocConsumer<CaseActionBloc, CaseActionState>(
+        listenWhen: (previous, current) =>
+            previous.canApply != current.canApply &&
+            (current.canApply ?? false),
+        listener: (context, state) => unawaited(_act()),
+        builder: (context, state) => (state.canApply ?? true)
+            ? const SizedBox.expand()
+            : const Center(child: AdminNotAvailableState()),
+      );
 }

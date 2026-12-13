@@ -17,15 +17,10 @@ import 'package:material_ui/material_ui.dart';
 class AdminCaseScreen extends StatelessWidget implements AutoRouteWrapper {
   const AdminCaseScreen({
     @PathParam('caseId') required this.caseId,
-    @QueryParam('applyAction') this.applyAction = false,
     super.key,
   });
 
   final String caseId;
-
-  /// Open the action dialog once the case is loaded (the one-step action
-  /// from a user's profile, BRQ-13 S3 step 2).
-  final bool applyAction;
 
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
@@ -44,6 +39,5 @@ class AdminCaseScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   @override
-  Widget build(BuildContext context) =>
-      CaseView(applyActionOnOpen: applyAction);
+  Widget build(BuildContext context) => const CaseView();
 }

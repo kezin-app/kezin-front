@@ -1,4 +1,6 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -32,8 +34,18 @@ class CaseRowMapper {
       severityLabel: severity == null ? l10n.queueNoSeverity : severity.code,
       severitySemanticLabel: severity?.spoken(l10n),
       targetLabel: '${item.targetType.label(l10n)}: ${item.targetTitle}',
-      reporterLabel: reporter?.displayName ?? l10n.caseReporterGuest,
-      deadline: time.deadline(item.dueAt),
+      reporterLabel: switch (item.kind) {
+        ReportCaseKind.eventReview => l10n.caseReporterNone,
+        ReportCaseKind.staffReport => l10n.caseReporterStaff,
+        _ => reporter?.displayName ?? l10n.caseReporterGuest,
+      },
+      deadline: switch (item.status) {
+        ReportCaseStatus.answered ||
+        ReportCaseStatus.closed => time.pastDeadline(item.dueAt),
+        ReportCaseStatus.appealed when item.kind != ReportCaseKind.appeal =>
+          time.pastDeadline(item.dueAt),
+        _ => time.deadline(item.dueAt),
+      },
     );
   }
 }

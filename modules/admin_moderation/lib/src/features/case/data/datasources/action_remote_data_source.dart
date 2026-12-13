@@ -7,6 +7,9 @@ abstract class ActionRemoteDataSource {
   Future<AdminReportActionResponse> createAction(
     AdminReportActionCreateRequest request,
   );
+
+  /// `admin_reports_get_action`.
+  Future<AdminReportActionResponse> getAction(String actionId);
 }
 
 /// The data source on the generated `/v1/admin` client.
@@ -20,4 +23,8 @@ class ActionRemoteDataSourceImpl implements ActionRemoteDataSource {
   Future<AdminReportActionResponse> createAction(
     AdminReportActionCreateRequest request,
   ) => _api.adminReports.adminReportsCreateAction(body: request);
+
+  @override
+  Future<AdminReportActionResponse> getAction(String actionId) =>
+      _api.adminReports.adminReportsGetAction(moderationActionId: actionId);
 }

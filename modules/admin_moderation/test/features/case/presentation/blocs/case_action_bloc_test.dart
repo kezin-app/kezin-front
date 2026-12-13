@@ -10,6 +10,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../../helpers/case_action_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 
 class _MockApply extends Mock implements ApplyActionUseCase {}
@@ -36,7 +37,7 @@ void main() {
     setUp: () => when(() => useCase(any())).thenAnswer(
       (_) async => Right(AppliedAction(action: caseAction())),
     ),
-    build: () => CaseActionBloc(useCase),
+    build: () => caseActionBloc(useCase),
     act: (bloc) => bloc.add(const CaseActionSubmittedEvent(_params)),
     expect: () => [
       isA<CaseActionState>().having(
@@ -55,7 +56,7 @@ void main() {
     setUp: () => when(() => useCase(any())).thenAnswer(
       (_) async => const Left(UnauthorizedFailure(source: 'test')),
     ),
-    build: () => CaseActionBloc(useCase),
+    build: () => caseActionBloc(useCase),
     act: (bloc) => bloc.add(const CaseActionSubmittedEvent(_params)),
     expect: () => [
       isA<CaseActionState>().having(
@@ -73,7 +74,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 20));
       return Right(AppliedAction(action: caseAction()));
     }),
-    build: () => CaseActionBloc(useCase),
+    build: () => caseActionBloc(useCase),
     act: (bloc) => bloc
       ..add(const CaseActionSubmittedEvent(_params))
       ..add(const CaseActionSubmittedEvent(_params)),
@@ -86,7 +87,7 @@ void main() {
     setUp: () => when(() => useCase(any())).thenAnswer(
       (_) async => Right(AppliedAction(action: caseAction())),
     ),
-    build: () => CaseActionBloc(useCase),
+    build: () => caseActionBloc(useCase),
     act: (bloc) async {
       bloc.add(const CaseActionSubmittedEvent(_params));
       await Future<void>.delayed(const Duration(milliseconds: 10));
