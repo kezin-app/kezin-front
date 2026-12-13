@@ -263,6 +263,17 @@ void main() {
       expect(pageButton('Keep published'), findsNothing);
     });
 
+    testWidgets('a review with no reasons shows a dash', (tester) async {
+      when(
+        () => getReview(any()),
+      ).thenAnswer((_) async => Right(eventReview(reasons: const [])));
+
+      await pump(tester, openedCase(_reviewCase()));
+
+      expect(find.text('Review reasons'), findsOneWidget);
+      expect(find.text('-'), findsOneWidget);
+    });
+
     testWidgets('an overdue maximum is marked in words', (tester) async {
       await pump(tester, openedCase(_reviewCase(overdue: true)));
 

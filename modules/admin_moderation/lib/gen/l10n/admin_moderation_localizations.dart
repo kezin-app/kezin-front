@@ -5053,6 +5053,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'{placeholder} is replaced with each reporter’s own case number.'**
   String caseReplyTextNumberHelper(String placeholder);
+
+  /// No description provided for @caseDeadlineClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get caseDeadlineClosed;
 }
 
 class _AdminModerationLocalizationsDelegate

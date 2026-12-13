@@ -1325,5 +1325,6 @@
   "caseAppealActionError": "Не удалось загрузить обжалуемое решение",
   "caseAppealActionLoading": "Загрузка обжалуемого решения",
   "userActionNotApplied": "Обращение зарегистрировано, но мера не применена. {reason}",
-  "caseReplyTextNumberHelper": "Вместо {placeholder} каждый заявитель получит номер своего обращения."
+  "caseReplyTextNumberHelper": "Вместо {placeholder} каждый заявитель получит номер своего обращения.",
+  "caseDeadlineClosed": "Срок"
 }

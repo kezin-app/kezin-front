@@ -107,11 +107,11 @@ class CaseEventReviewSection extends StatelessWidget {
               ),
               KezinCaseFact(
                 label: l10n.caseEventReviewFactReasons,
-                value: review.reasons
-                    .map((reason) => reason.label(l10n))
-                    .join(
-                      ', ',
-                    ),
+                value: review.reasons.isEmpty
+                    ? l10n.caseNone
+                    : review.reasons
+                          .map((reason) => reason.label(l10n))
+                          .join(', '),
               ),
               if (requestedAt != null)
                 KezinCaseFact(

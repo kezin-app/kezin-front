@@ -1425,5 +1425,6 @@
   "userActionNotApplied": "The case was registered, but the action was not applied. {reason}",
   "@userActionNotApplied": {"placeholders": {"reason": {"type": "String"}}},
   "caseReplyTextNumberHelper": "{placeholder} is replaced with each reporter’s own case number.",
-  "@caseReplyTextNumberHelper": {"placeholders": {"placeholder": {"type": "String"}}}
+  "@caseReplyTextNumberHelper": {"placeholders": {"placeholder": {"type": "String"}}},
+  "caseDeadlineClosed": "Deadline"
 }

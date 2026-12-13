@@ -2849,4 +2849,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String caseReplyTextNumberHelper(String placeholder) {
     return '$placeholder is replaced with each reporter’s own case number.';
   }
+
+  @override
+  String get caseDeadlineClosed => 'Deadline';
 }

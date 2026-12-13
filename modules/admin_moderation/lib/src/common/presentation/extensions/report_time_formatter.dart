@@ -21,10 +21,12 @@ class ReportTimeFormatter {
   String date(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).format(value);
 
-  /// The deadline of a case that is over: what it was, with no countdown and
-  /// no marker.
+  /// The deadline of a case that is over: its date, with no countdown and no
+  /// marker. "Was due" only once the date has passed.
   KezinQueueDeadline pastDeadline(DateTime dueAt) => KezinQueueDeadline(
-    relativeLabel: l10n.caseDeadlineWasDue,
+    relativeLabel: dueAt.isAfter(now)
+        ? l10n.caseDeadlineClosed
+        : l10n.caseDeadlineWasDue,
     absoluteLabel: dateTime(dueAt),
   );
 
