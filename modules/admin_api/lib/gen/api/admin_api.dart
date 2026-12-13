@@ -12,6 +12,7 @@ import 'exports.dart'
         AdminAuthClient,
         AdminBlocksClient,
         AdminEventsClient,
+        AdminGeoClient,
         AdminIncidentsClient,
         AdminLegalDocumentsClient,
         AdminMediaClient,
@@ -54,6 +55,7 @@ final class AdminApi {
   late final clients.AdminEventsClient adminEvents = clients.AdminEventsClient(
     _client,
   );
+  late final clients.AdminGeoClient adminGeo = clients.AdminGeoClient(_client);
   late final clients.AdminIncidentsClient adminIncidents =
       clients.AdminIncidentsClient(_client);
   late final clients.AdminLegalDocumentsClient adminLegalDocuments =

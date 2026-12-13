@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/src/common/domain/analytics/place_events.dart';
+import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_details.dart';
 import 'package:admin_places/src/features/place_form/domain/repositories/place_form_repository.dart';
 import 'package:core/core.dart';
@@ -17,10 +18,15 @@ import 'package:shared/admin_navigation.dart';
 /// request and fails as forbidden.
 @lazySingleton
 class ConfirmPlaceInformationUseCase extends UseCase<PlaceDetails, String> {
-  ConfirmPlaceInformationUseCase(this._repository, this._session);
+  ConfirmPlaceInformationUseCase(
+    this._repository,
+    this._session,
+    this._changes,
+  );
 
   final PlaceFormRepository _repository;
   final AdminStaffSessionContract _session;
+  final PlaceCatalogChanges _changes;
 
   @override
   FutureEither<PlaceDetails> call(String params) async {
@@ -59,6 +65,7 @@ class ConfirmPlaceInformationUseCase extends UseCase<PlaceDetails, String> {
         ),
       ),
     );
+    if (result.isRight()) _changes.announce();
     return result;
   }
 }
