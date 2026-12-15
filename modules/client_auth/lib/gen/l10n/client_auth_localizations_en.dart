@@ -320,53 +320,41 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Sign-in with $_temp0 was cancelled. You can sign in with your phone number.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Could not sign in with $_temp0. Try again or sign in with your phone number.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Sign-in with $_temp0 is unavailable right now. Sign in with your phone number.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple account',
-        'google': 'Google account',
-        'other': 'account',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple account',
+      'google': 'Google account',
+      'other': 'account',
+    });
     return 'Could not confirm your $_temp0. Try again or sign in with your phone number.';
   }
 
@@ -431,7 +419,7 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get riskAckOrganizerBody =>
-      'Kezin does not review events before or after they are published. As the Organizer you are responsible for your event and you accept the Organizer Terms.';
+      'Kezin does not organize events. Kezin may review a public event before it appears in the feed, and always does for an event for two people or with a gender restriction; it may also hide or remove an event that breaks the rules. A review gives no guarantee about the event, the venue or the people who come. As the Organizer you are responsible for your event and you accept the Organizer Terms.';
 
   @override
   String get riskAckCommunityRulesLink => 'Community Rules';

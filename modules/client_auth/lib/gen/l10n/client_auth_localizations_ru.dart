@@ -337,53 +337,41 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'этот сервис',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'этот сервис',
+    });
     return 'Вход через $_temp0 отменён. Можно войти по номеру телефона.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'этот сервис',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'этот сервис',
+    });
     return 'Не удалось войти через $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'этот сервис',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'этот сервис',
+    });
     return 'Вход через $_temp0 сейчас недоступен. Войдите по номеру телефона.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'аккаунт Apple',
-        'google': 'аккаунт Google',
-        'other': 'аккаунт',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'аккаунт Apple',
+      'google': 'аккаунт Google',
+      'other': 'аккаунт',
+    });
     return 'Не удалось подтвердить $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
   }
 
@@ -445,7 +433,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get riskAckOrganizerBody =>
-      'Kezin не оценивает события ни до, ни после публикации. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.';
+      'Kezin не организует события. Kezin может рассмотреть публичное событие до его появления в ленте, а событие на двоих или с ограничением по полу рассматривает всегда; Kezin также может скрыть или удалить событие, нарушающее правила. Рассмотрение не даёт никаких гарантий относительно события, места и людей, которые придут. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.';
 
   @override
   String get riskAckCommunityRulesLink => 'Правила сообщества';
