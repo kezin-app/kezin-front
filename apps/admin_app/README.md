@@ -5,14 +5,14 @@ sidebar with nested URL navigation.
 
 ## Run against a backend
 
-`config/config.<flavor>.json` is git-ignored; copy `config/config.example.json`
+`config/env/admin/config.<flavor>.json` is git-ignored; copy `config/env/admin/config.example.json`
 and set `API_URL` (the API host, no path: the client adds `/v1/admin`):
 
 ```sh
-cp config/config.example.json config/config.development.json
+cp config/env/admin/config.example.json config/env/admin/config.development.json
 # local stack of a kezin-back checkout: API_URL is http://localhost:<api port>
 # from `make stack-info` there (the default stack uses 8000).
-flutter run -d chrome --web-port 5173 --dart-define-from-file=config/config.development.json
+flutter run -d chrome --web-port 5173 --dart-define-from-file=config/env/admin/config.development.json
 ```
 
 - Use `--web-port 5173`: the backend allows the origin `http://localhost:5173`
@@ -39,7 +39,7 @@ singleton breaks the web app at start-up.
 Build the production website:
 
 ```sh
-flutter build web --dart-define-from-file=config/config.production.json
+flutter build web --dart-define-from-file=config/env/admin/config.production.json
 ```
 
 ## Web icons

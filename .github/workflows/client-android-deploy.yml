@@ -83,7 +83,7 @@ jobs:
             for key in "${config_keys[@]}"; do
               local name="${prefix}_${key}"
               if [ -z "${!name}" ]; then
-                echo "::error::For flavor ${flavor}, secret ${name} is required (build config; see config/config.example.json)."
+                echo "::error::For flavor ${flavor}, secret ${name} is required (build config; see config/env/client/config.example.json)."
                 rc=1
               fi
             done
@@ -157,7 +157,7 @@ jobs:
             production|development) ;;
             *) echo "::error::Invalid flavor '${FLAVOR}'."; exit 1 ;;
           esac
-          IDENTITY="apps/client_app/app_identity/${FLAVOR}/app_identity.xcconfig"
+          IDENTITY="config/brand/client/${FLAVOR}/app_identity.xcconfig"
           PKG=$(sed -nE 's/^PRODUCT_BUNDLE_IDENTIFIER[[:space:]]*=[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p' "${IDENTITY}")
           if [ -z "${PKG}" ]; then echo "::error::PRODUCT_BUNDLE_IDENTIFIER is missing in ${IDENTITY}."; exit 1; fi
           echo "package_name=${PKG}" >> "${GITHUB_OUTPUT}"

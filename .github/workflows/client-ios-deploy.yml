@@ -73,7 +73,7 @@ jobs:
             for key in "${config_keys[@]}"; do
               local name="${prefix}_${key}"
               if [ -z "${!name}" ]; then
-                echo "::error::For flavor ${flavor}, secret ${name} is required (build config; see config/config.example.json)."
+                echo "::error::For flavor ${flavor}, secret ${name} is required (build config; see config/env/client/config.example.json)."
                 rc=1
               fi
             done

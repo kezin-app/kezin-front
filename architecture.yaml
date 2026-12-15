@@ -10,6 +10,9 @@ groups:
   shared:
     - shared
 
+  brand:
+    - brand
+
   admin_api:
     - admin_api
 
@@ -33,6 +36,11 @@ groups:
     - client_safety
 
 modules:
+  brand:
+    path: config/brand
+    allow:
+      groups: []
+
   core:
     path: modules/core
     allow:
@@ -49,6 +57,7 @@ modules:
       groups:
         - core
         - ui
+        - brand
 
   admin_api:
     path: modules/admin_api
@@ -64,6 +73,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_users:
     path: modules/admin_users
@@ -73,6 +83,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_analytics:
     path: modules/admin_analytics
@@ -82,6 +93,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_events:
     path: modules/admin_events
@@ -91,6 +103,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_moderation:
     path: modules/admin_moderation
@@ -100,6 +113,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_compliance:
     path: modules/admin_compliance
@@ -109,6 +123,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   admin_places:
     path: modules/admin_places
@@ -118,6 +133,7 @@ modules:
         - ui
         - shared
         - admin_api
+        - brand
 
   client_auth:
     path: modules/client_auth
@@ -126,6 +142,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_chats:
     path: modules/client_chats
@@ -134,6 +151,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_attendance:
     path: modules/client_attendance
@@ -142,6 +160,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_events:
     path: modules/client_events
@@ -150,6 +169,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_safety:
     path: modules/client_safety
@@ -158,6 +178,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_feed:
     path: modules/client_feed
@@ -166,6 +187,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_notifications:
     path: modules/client_notifications
@@ -174,6 +196,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_plans:
     path: modules/client_plans
@@ -182,6 +205,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_preferences:
     path: modules/client_preferences
@@ -190,6 +214,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
   client_profile:
     path: modules/client_profile
@@ -198,6 +223,7 @@ modules:
         - core
         - ui
         - shared
+        - brand
 
 rules:
   dependencies:

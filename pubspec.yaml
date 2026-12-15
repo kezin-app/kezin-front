@@ -9,6 +9,7 @@ workspace:
   - apps/client_app
   - apps/admin_app
   - apps/widgetbook
+  - config/brand
   - modules/core
   - modules/design_system
   - modules/shared

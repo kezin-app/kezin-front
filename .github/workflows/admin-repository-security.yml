@@ -193,18 +193,18 @@ jobs:
       - name: Validate Admin configuration policy
         run: |
           set -euo pipefail
-          python3 -m json.tool apps/admin_app/config/config.example.json \
+          python3 -m json.tool config/env/admin/config.example.json \
             >/dev/null
           python3 -m json.tool apps/admin_app/web/manifest.json \
             >/dev/null
 
           git check-ignore --quiet \
-            apps/admin_app/config/config.development.json
+            config/env/admin/config.development.json
           git check-ignore --quiet \
-            apps/admin_app/config/config.production.json
+            config/env/admin/config.production.json
 
           if git check-ignore --quiet \
-            apps/admin_app/config/config.example.json; then
+            config/env/admin/config.example.json; then
             echo "::error::Admin config.example.json must remain trackable."
             exit 1
           fi
@@ -238,8 +238,8 @@ jobs:
           terraform -chdir=infra/terraform/admin_web/bootstrap validate
 
           unexpected_configs="$(git ls-files \
-            'apps/admin_app/config/config.*.json' \
-            ':!apps/admin_app/config/config.example.json')"
+            'config/env/admin/config.*.json' \
+            ':!config/env/admin/config.example.json')"
           if [[ -n "${unexpected_configs}" ]]; then
             echo "::error::Environment-specific Admin config is tracked:"
             printf '%s\n' "${unexpected_configs}"

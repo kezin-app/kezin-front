@@ -5,7 +5,7 @@ Client App mobile client application.
 ## App identity
 
 The app name, bundle id, launcher icon and splash screen of each flavor live
-in `app_identity/`. See `app_identity/README.md`.
+in `config/brand/client/<flavor>/`. See `config/brand/README.md`.
 
 ## Getting Started
 

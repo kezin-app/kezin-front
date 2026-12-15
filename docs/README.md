@@ -2,11 +2,10 @@
 
 ## Start a project from this template
 
-Set the project identity in `project.yaml`, then run
-`tool/generation/bootstrap_project.dart`. Start with `--dry-run`, review the
-platform identifiers and file move, then run it again without `--dry-run`.
-Edit the same configuration and rerun the tool when the identity changes. See
-[Repository tools](../tool/README.md) for the complete command and behavior.
+The per-flavor app identity (name, bundle id, icons, splash) lives in
+`config/brand/client/<flavor>/`; see [`config/brand/README.md`](../config/brand/README.md).
+Per-app build settings live in `config/env/<app>/`. Both are plain files that
+are read directly; there is no bootstrap tool.
 
 ## Agent Guidelines
 

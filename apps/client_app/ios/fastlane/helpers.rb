@@ -1,10 +1,10 @@
 require "fileutils"
 require "shellwords"
 
-# App name and bundle id live in app_identity/<flavor>/app_identity.xcconfig
+# App name and bundle id live in config/brand/client/<flavor>/app_identity.xcconfig
 # (plain `KEY = value` lines, shared with the iOS and Android builds).
 def app_identity(flavor)
-  path = File.join(PROJECT_ROOT, "app_identity", flavor, "app_identity.xcconfig")
+  path = File.join(PROJECT_ROOT, "..", "..", "config", "brand", "client", flavor, "app_identity.xcconfig")
   File.readlines(path, encoding: "UTF-8").each_with_object({}) do |line, values|
     key, value = line.split("=", 2).map(&:strip)
     values[key] = value unless key.to_s.empty? || value.nil?
@@ -18,12 +18,12 @@ end
 FLAVORS = {
   "development" => {
     bundle_id:        app_identity_bundle_id("development"),
-    dart_define_file: "config/config.development.json",
+    dart_define_file: "../../config/env/client/config.development.json",
     env_suffix:       "DEVELOPMENT",
   },
   "production" => {
     bundle_id:        app_identity_bundle_id("production"),
-    dart_define_file: "config/config.production.json",
+    dart_define_file: "../../config/env/client/config.production.json",
     env_suffix:       "PRODUCTION",
   },
 }.freeze
@@ -49,7 +49,7 @@ def flutter_dart_define_args(flavor)
       val = ENV[env_name].to_s
       if val.empty?
         UI.user_error!(
-          "Set repository secret #{env_name} for CI (same value as \"#{key}\" in #{cfg[:dart_define_file]}; see config/config.example.json). " \
+          "Set repository secret #{env_name} for CI (same value as \"#{key}\" in #{cfg[:dart_define_file]}; see config/env/client/config.example.json). " \
           "Locally, unset CI and use --dart-define-from-file instead.",
         )
       end

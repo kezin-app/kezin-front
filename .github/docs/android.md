@@ -8,7 +8,7 @@ The same upload keystore is used both locally and in CI. Set up local first; CI 
 
 Use this path when you build a release AAB on your machine and either drag-drop it into Play Console yourself, or push it via your own CLI. This is also the fallback when CI is broken.
 
-> **Where to run the commands:** Steps **A1–A4** are written for **repo root** (paths are relative to the project: `apps/client_app/android/...`, `apps/client_app/config/...`, `build/...`).
+> **Where to run the commands:** Steps **A1–A4** are written for **repo root** (paths are relative to the project: `apps/client_app/android/...`, `config/env/client/...`, `build/...`).
 
 ## Step A1 — Generate the upload keystore (one per flavor)
 
@@ -101,7 +101,7 @@ Bump `apps/client_app/pubspec.yaml` first (`version: <name>+<buildNumber>`). The
 cd apps/client_app
 flutter clean && cd ../.. && flutter pub get && cd apps/client_app
 flutter build appbundle --release --flavor production \
-  --dart-define-from-file=config/config.production.json
+  --dart-define-from-file=../../config/env/client/config.production.json
 # Output: apps/client_app/build/app/outputs/bundle/productionRelease/app-production-release.aab
 ```
 
@@ -111,7 +111,7 @@ flutter build appbundle --release --flavor production \
 cd apps/client_app
 flutter clean && cd ../.. && flutter pub get && cd apps/client_app
 flutter build appbundle --release --flavor development \
-  --dart-define-from-file=config/config.development.json
+  --dart-define-from-file=../../config/env/client/config.development.json
 # Output: apps/client_app/build/app/outputs/bundle/developmentRelease/app-development-release.aab
 ```
 
@@ -302,7 +302,7 @@ If the alias prints, the secret value will work in CI.
 
 ### B3.3 Build config (flavor-scoped — same as iOS)
 
-Same JSON keys as `config/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION`. Local builds still read `config/config.<flavor>.json`; CI passes `--dart-define` from these secrets.
+Same JSON keys as `config/env/client/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION`. Local builds still read `config/config.<flavor>.json`; CI passes `--dart-define` from these secrets.
 
 
 | Secret                                  | JSON field in that flavor's `config.*.json` |
@@ -341,8 +341,8 @@ For a given workflow run, the workflow `inputs.flavor` must have its keystore qu
 
 | Flutter flavor | applicationId / Play `packageName`    | Config JSON (local / `dart-define-from-file`) |
 | -------------- | ------------------------------------- | --------------------------------------------- |
-| `development`  | `app.kezin.mobile.development` | `config/config.development.json`          |
-| `production`   | `app.kezin.mobile`             | `config/config.production.json`           |
+| `development`  | `app.kezin.mobile.development` | `config/env/client/config.development.json`          |
+| `production`   | `app.kezin.mobile`             | `config/env/client/config.production.json`           |
 
 
 
