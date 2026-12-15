@@ -1,12 +1,12 @@
-# Client app identity
+# Brand configuration: client app identity
 
 Everything that identifies the client app on a device lives here, one folder
-per flavor: the app name, the bundle id / application id, the launcher icon
-and the splash screen. The files are committed and are the only source of
+per flavor under `config/brand/client/`: the app name, the bundle id /
+application id, the launcher icon and the splash screen. The files are committed and are the only source of
 these values for local builds, Xcode and CI. They hold no secrets.
 
 ```text
-app_identity/
+config/brand/client/
 ├── development/
 │   ├── app_identity.xcconfig        # app name, bundle id, icon set, launch screen
 │   ├── flutter_launcher_icons.yaml  # flutter_launcher_icons config
@@ -60,7 +60,7 @@ The same file carries two iOS-only keys (Story 101.4):
 | `GOOGLE_REVERSED_CLIENT_ID` | The reversed iOS OAuth client id of the flavor (`com.googleusercontent.apps.…`), registered as a URL scheme in `ios/Runner/Info.plist` for the Google sign-in callback. It defaults to the placeholder `app.kezin.google.unconfigured`, because an empty URL scheme fails App Store validation. |
 
 The client ids themselves are the optional `GOOGLE_IOS_CLIENT_ID` and
-`GOOGLE_SERVER_CLIENT_ID` of `config/config.<flavor>.json`. Without the id a
+`GOOGLE_SERVER_CLIENT_ID` of `config/env/client/config.<flavor>.json`. Without the id a
 platform needs (iOS: the iOS client id, Android: the server client id), the
 "Continue with Google" button is hidden and SMS sign-in stays.
 
@@ -77,9 +77,9 @@ The reversed id and the iOS client id are two forms of one value: set
 2. Google Cloud Console, one project, OAuth consent screen configured, then
    create these OAuth clients:
    - **iOS** per flavor (bundle ids above). Its client id goes to
-     `GOOGLE_IOS_CLIENT_ID` of `config/config.<flavor>.json`; its reversed
+     `GOOGLE_IOS_CLIENT_ID` of `config/env/client/config.<flavor>.json`; its reversed
      form (`com.googleusercontent.apps.<id>`) goes to
-     `GOOGLE_REVERSED_CLIENT_ID` of `app_identity/<flavor>/app_identity.xcconfig`.
+     `GOOGLE_REVERSED_CLIENT_ID` of `config/brand/client/<flavor>/app_identity.xcconfig`.
    - **Android** per flavor: package name from the app identity and the
      SHA-1 fingerprint of the signing key (debug keystore for local runs,
      the upload and Play app-signing keys for releases, once per flavor).
@@ -173,7 +173,7 @@ Run from the `app/` folder:
 | --- | --- |
 | `make client-identity` | `client-icons` and `client-splash` |
 | `make client-icons` | Runs `flutter_launcher_icons` through fvm for every flavor. The package only finds configs named `flutter_launcher_icons-<flavor>.yaml` in the app folder, so they are copied there for the run and removed afterwards. The package also rewrites `ios/Runner.xcodeproj/project.pbxproj`; the icon set name already comes from `app_identity.xcconfig`, so the target restores the project file after the run. |
-| `make client-splash` | Runs, through fvm, `flutter_native_splash:create --path=app_identity/<flavor>/flutter_native_splash.yaml --flavor=<flavor>` for every flavor. |
+| `make client-splash` | Runs, through fvm, `flutter_native_splash:create --path=../../config/brand/client/<flavor>/flutter_native_splash.yaml --flavor=<flavor>` for every flavor. |
 | `make client-xcode-dev`, `make client-xcode-prod` | `flutter build ios --config-only` for the flavor, so a build started from Xcode gets the matching Dart defines. Run it again after switching the flavor in Xcode. |
 
 Changing the name or bundle id needs no command: build again. Changing an icon

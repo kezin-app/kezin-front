@@ -7,6 +7,11 @@ workspace/
 │   ├── admin_app/
 │   └── widgetbook/
 │
+├── config/
+│   ├── brand/
+│   ├── env/
+│   └── design/
+│
 ├── modules/
 │   ├── core/
 │   ├── design_system/
@@ -46,6 +51,16 @@ In `client_app` each area with startup or cleanup has a scope: a widget that cre
 Tests mirror `lib/`. Tests that open module screens inside the admin shell are in `test/src/shell/sections/`.
 
 `apps/widgetbook` (package `kezin_widgetbook`) is the web-only Widgetbook catalogue of the design system. It depends on `design_system` only, has no localization, and shows the palette, type scale, spacing, shape and elevation tokens and the icon set in the light and the dark theme; the size, state and motion tokens have no page yet. The spacing page is tested against the design system's own list (`KezinSpacing.values`) and the Icons page is built from `KezinIcons.values`; the other pages are hand-maintained lists. Each component story registers its use case in `apps/widgetbook/lib/src/kezin_widgetbook.dart`.
+
+## config/
+
+Configuration of the apps, kept outside the packages.
+
+- `config/brand/`: who the app is. Per-flavor identity of the client app in `config/brand/client/<flavor>/` (`app_identity.xcconfig`, launcher icon and splash configs, `images/`); iOS, Gradle and Fastlane read the xcconfig from there. Committed, holds no secrets. A file with keys (Firebase, Google) is never committed.
+- `config/env/<app>/`: where a build points. `config.example.json` is tracked; `config.development.json` and `config.production.json` are gitignored and hold keys. Passed with `--dart-define-from-file=../../config/env/<app>/config.<flavor>.json` from the app folder.
+- `config/design/`: the Figma token exports (`Light.tokens.json`, `Dark.tokens.json`).
+
+`config/brand/` is also a small Dart package named `brand` and is listed in the root `pubspec.yaml` workspace. This is the one exception to "packages live in `modules/` and `packages/`". It is readable from `shared`, the feature modules and the apps, and not from `core` or `design_system` (the `brand` group in `architecture.yaml`, enforced by the `invalid_module_dependency` lint and by `test/tool/validation/brand_scope_test.dart`).
 
 ## modules/
 

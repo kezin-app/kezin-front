@@ -87,7 +87,7 @@ base64 -i apps/client_app/ios/keys/profiles/clientappproductionprofile.mobilepro
 
 If your filenames differ, only change the path after `-i` (match `IOS_BUILD_PROVISION_PROFILE_PATH_DEVELOPMENT` etc.). On Linux, use `base64 -w0 file | xclip -selection clipboard` (or `wl-copy`) instead of `tr … | pbcopy`.
 
-**Build config (flavor-scoped, not iOS-only):** same JSON keys as `config/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION` (matches Fastlane `env_suffix`). The secret **value** is the same string as in the matching `config/config.<flavor>.json` for that key. Local builds still use those files; CI passes `--dart-define` from these secrets.
+**Build config (flavor-scoped, not iOS-only):** same JSON keys as `config/env/client/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION` (matches Fastlane `env_suffix`). The secret **value** is the same string as in the matching `config/config.<flavor>.json` for that key. Local builds still use those files; CI passes `--dart-define` from these secrets.
 
 
 | Secret                                  | JSON field in that flavor’s `config.*.json` |
@@ -118,8 +118,8 @@ For a given workflow run, the workflow `inputs.flavor` must have its profile pai
 
 | Flutter flavor | Bundle ID                             | Config JSON (local / `dart-define-from-file`) |
 | -------------- | ------------------------------------- | --------------------------------------------- |
-| `development`  | `app.kezin.mobile.development` | `config/config.development.json`          |
-| `production`   | `app.kezin.mobile`             | `config/config.production.json`           |
+| `development`  | `app.kezin.mobile.development` | `config/env/client/config.development.json`          |
+| `production`   | `app.kezin.mobile`             | `config/env/client/config.production.json`           |
 
 
 

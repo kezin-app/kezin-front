@@ -58,17 +58,17 @@ fun resolveKeyStoreFile(propsFile: String, raw: String): File {
     )
 }
 
-// App name and application id come from app_identity/<flavor>/app_identity.xcconfig,
+// App name and application id come from config/brand/client/<flavor>/app_identity.xcconfig,
 // the same plain `KEY = value` file the iOS build includes. Read as UTF-8.
 fun appIdentity(flavor: String): Properties {
-    val f = rootProject.file("../app_identity/$flavor/app_identity.xcconfig")
+    val f = rootProject.file("../../../config/brand/client/$flavor/app_identity.xcconfig")
     if (!f.isFile) throw GradleException("Missing ${f.absolutePath}")
     return Properties().apply { f.reader(Charsets.UTF_8).use { load(it) } }
 }
 
 fun Properties.requireValue(key: String, flavor: String): String =
     getProperty(key)?.trim()?.takeIf { it.isNotEmpty() }
-        ?: throw GradleException("app_identity/$flavor/app_identity.xcconfig: $key is missing")
+        ?: throw GradleException("config/brand/client/$flavor/app_identity.xcconfig: $key is missing")
 
 // The app name goes into android:label through a manifest placeholder.
 fun xmlAttribute(value: String): String =

@@ -1,0 +1,9 @@
+name: brand
+description: Brand identity of the apps. Holds no code yet; BrandConfig is added later.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"

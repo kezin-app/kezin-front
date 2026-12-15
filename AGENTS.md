@@ -13,9 +13,20 @@ component registers its use case there.
 - `shared`: reusable presentation and integration code combining core and UI.
 - `admin_*` / `client_*`: self-contained business feature packages.
 - `apps/*`: bootstrap, root DI/navigation, providers, localization, and theme.
+- `config/`: every app config, outside the packages. `config/brand/` holds the
+  brand identity (per-flavor app name, bundle id, icons, splash) and is also a
+  small Dart package, `brand`, listed in the root `pubspec.yaml` workspace: the
+  one accepted exception to "packages live in `modules/` and `packages/`".
+  `config/env/<app>/` holds the build config passed with
+  `--dart-define-from-file` (`config.example.json` is tracked,
+  `config.<flavor>.json` is gitignored). `config/design/` holds the Figma
+  token exports.
 
 Dependency direction is `app -> features -> shared -> core/design_system`;
-features may also use `core` and `design_system`. Keep `core` and
+features may also use `core` and `design_system`. `brand` (`config/brand`) may
+be used by `shared`, the features and the apps, never by `core` or
+`design_system` (the `brand` group in `architecture.yaml`; anything those two
+need from the brand is passed in as a parameter). Keep `core` and
 `design_system` independent, and never make foundational packages depend on an
 app or feature. Do not add feature-to-feature dependencies without an existing
 approved public contract; import another package only through its public barrel,
@@ -103,7 +114,8 @@ validation paths required to complete the request.
 ## Build, Test, and Development Commands
 
 - `flutter pub get`: resolve the workspace from the repository root.
-- `make client-dev` / `make admin-dev`: run an app with development config.
+- `make client-dev` / `make admin-dev`: run an app with development config
+  (`config/env/<app>/config.development.json`).
 - `make widgetbook`: run the design system catalogue in Chrome.
 - `dart analyze`: run workspace static analysis.
 - `dart format .`: format Dart sources using the standard formatter.
@@ -275,4 +287,4 @@ Use Conventional Commit prefixes such as `feat:`, `fix:`, `refactor:`, `test:`,
 or `docs:` with a concise imperative summary. Pull requests should explain
 behavior and architecture changes, list verification, link issues, and include
 screenshots for UI changes. Never commit secrets; derive local configuration
-from each app's `config/config.example.json`.
+from each app's `config/env/<app>/config.example.json`.

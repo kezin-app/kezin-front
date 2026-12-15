@@ -14,10 +14,10 @@ ADMIN_APP := apps/admin_app
 CLIENT_FLAVORS := development production
 WIDGETBOOK_APP := apps/widgetbook
 
-CLIENT_CONFIG_DEVELOPMENT := config/config.development.json
-CLIENT_CONFIG_PRODUCTION := config/config.production.json
-ADMIN_CONFIG_DEVELOPMENT := config/config.development.json
-ADMIN_CONFIG_PRODUCTION := config/config.production.json
+CLIENT_CONFIG_DEVELOPMENT := ../../config/env/client/config.development.json
+CLIENT_CONFIG_PRODUCTION := ../../config/env/client/config.production.json
+ADMIN_CONFIG_DEVELOPMENT := ../../config/env/admin/config.development.json
+ADMIN_CONFIG_PRODUCTION := ../../config/env/admin/config.production.json
 
 help:
 	@echo "Flutter project template commands"
@@ -36,7 +36,7 @@ help:
 	@echo "  make client-ios-prod  Build iOS simulator app with production config"
 	@echo "  make client-xcode-dev   Prepare Xcode to build the development flavor"
 	@echo "  make client-xcode-prod  Prepare Xcode to build the production flavor"
-	@echo "  make client-identity  Regenerate icons and splash from app_identity/"
+	@echo "  make client-identity  Regenerate icons and splash from config/brand/client/"
 	@echo "  make client-icons     Generate Android and iOS icons for both flavors"
 	@echo "  make client-splash    Generate Android and iOS splash screens for both flavors"
 	@echo "  make client-android-deploy-dev|prod   Upload AAB with Fastlane"
@@ -77,9 +77,9 @@ client-identity: client-icons client-splash
 
 # flutter_launcher_icons only finds flavor configs named
 # flutter_launcher_icons-<flavor>.yaml in the app folder, so the configs from
-# app_identity/<flavor>/ are copied there for the run and always removed.
+# config/brand/client/<flavor>/ are copied there for the run and always removed.
 # The package also rewrites ASSETCATALOG_COMPILER_APPICON_NAME in the Xcode
-# project, which the app_identity xcconfig already sets, so the project file
+# project, which the identity xcconfig already sets, so the project file
 # is restored after every run, also when the run fails.
 CLIENT_PBXPROJ := ios/Runner.xcodeproj/project.pbxproj
 
@@ -87,12 +87,12 @@ client-icons:
 	cd $(CLIENT_APP) && \
 	cp $(CLIENT_PBXPROJ) $(CLIENT_PBXPROJ).icons-backup && \
 	trap 'mv -f $(CLIENT_PBXPROJ).icons-backup $(CLIENT_PBXPROJ); rm -f $(addprefix flutter_launcher_icons-,$(addsuffix .yaml,$(CLIENT_FLAVORS)))' EXIT && \
-	$(foreach flavor,$(CLIENT_FLAVORS),cp app_identity/$(flavor)/flutter_launcher_icons.yaml flutter_launcher_icons-$(flavor).yaml && ) \
+	$(foreach flavor,$(CLIENT_FLAVORS),cp ../../config/brand/client/$(flavor)/flutter_launcher_icons.yaml flutter_launcher_icons-$(flavor).yaml && ) \
 	fvm dart run flutter_launcher_icons
 
 client-splash:
 	cd $(CLIENT_APP) && \
-	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=app_identity/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
+	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=../../config/brand/client/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
 	true
 
 client-android-deploy-dev: check-l10n
