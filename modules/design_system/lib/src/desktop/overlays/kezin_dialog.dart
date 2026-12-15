@@ -59,6 +59,7 @@ class KezinDialog<T> extends StatelessWidget {
     this.length = KezinDialogLength.short,
     this.showIcon = true,
     this.showClose,
+    this.onClose,
     this.scrollable = true,
     this.primaryAction,
     this.secondaryAction,
@@ -98,6 +99,10 @@ class KezinDialog<T> extends StatelessWidget {
 
   /// Figma `Show Close`; null shows it on Standard dialogs only.
   final bool? showClose;
+
+  /// What the close control does instead of closing the dialog, for a form
+  /// that asks before it is left.
+  final VoidCallback? onClose;
 
   /// False (Long Standard only) gives [child] the remaining height instead of a
   /// scroll view, for content that scrolls itself (a list, a form).
@@ -200,7 +205,7 @@ class KezinDialog<T> extends StatelessWidget {
             style: text.headlineSmall?.copyWith(color: scheme.onSurface),
             gap: KezinSpacing.spacing16,
             onClose: closable
-                ? () => KezinOverlayRoute.closeRoute<T>(owned)
+                ? onClose ?? () => KezinOverlayRoute.closeRoute<T>(owned)
                 : null,
           );
 
