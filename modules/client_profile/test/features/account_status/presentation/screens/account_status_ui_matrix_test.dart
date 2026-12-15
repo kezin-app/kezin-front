@@ -247,11 +247,18 @@ void main() {
       expect(primary.label, _en.accountRestrictedSignOut);
     });
 
-    testWidgets('Appeal opens the appeal of its case', (tester) async {
+    testWidgets('Appeal opens the appeal of the moderation decision', (
+      tester,
+    ) async {
       final shell = await _pump(tester, _suspendedWithAppeal);
       await tester.tap(_button(_en.accountRestrictedAppeal));
       await tester.pump();
-      expect(shell.pushedPaths, [ClientSafetyPaths.appealOf('case-9')]);
+      expect(shell.pushedPaths, [
+        ClientSafetyPaths.appealOf(
+          'case-9',
+          subject: AppealSubject.moderationDecision.name,
+        ),
+      ]);
       expect(shell.signOutRequested, isFalse);
     });
 

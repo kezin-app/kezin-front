@@ -344,5 +344,13 @@
     }
   },
   "profileSettings": "Настройки",
-  "commercialScreenTitle": "Коммерческая деятельность"
+  "commercialScreenTitle": "Коммерческая деятельность",
+  "requestTargetEvent": "Мероприятие",
+  "requestTargetUser": "Пользователь",
+  "requestTargetAvatar": "Фото профиля",
+  "requestTargetCoverPhoto": "Обложка мероприятия",
+  "requestTargetMessage": "Сообщение",
+  "requestTargetInvitation": "Приглашение",
+  "requestTargetPlatform": "Kezin",
+  "requestTargetPhoto": "Фото"
 }

@@ -7,6 +7,8 @@ export 'requests/models/request_group.dart';
 export 'requests/models/request_item.dart';
 export 'requests/models/request_page_response.dart';
 export 'requests/models/request_refs.dart';
+export 'requests/models/request_report_category.dart';
+export 'requests/models/request_report_target_type.dart';
 export 'requests/models/request_status.dart';
 export 'requests/models/request_status_detail.dart';
 export 'requests/models/request_subject.dart';

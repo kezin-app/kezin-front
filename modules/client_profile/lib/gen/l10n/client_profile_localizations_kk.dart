@@ -809,4 +809,28 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get commercialScreenTitle => 'Коммерциялық қызмет';
+
+  @override
+  String get requestTargetEvent => 'Іс-шара';
+
+  @override
+  String get requestTargetUser => 'Пайдаланушы';
+
+  @override
+  String get requestTargetAvatar => 'Профиль суреті';
+
+  @override
+  String get requestTargetCoverPhoto => 'Іс-шара мұқабасы';
+
+  @override
+  String get requestTargetMessage => 'Хабарлама';
+
+  @override
+  String get requestTargetInvitation => 'Шақыру';
+
+  @override
+  String get requestTargetPlatform => 'Kezin';
+
+  @override
+  String get requestTargetPhoto => 'Сурет';
 }

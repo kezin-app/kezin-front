@@ -316,6 +316,30 @@ void main() {
       expect(find.text(_l10n.appealTitle), findsOneWidget);
       expect(find.text(_l10n.appealIntro), findsOneWidget);
     });
+
+    testWidgets('after the appeal is sent the case reloads and offers no '
+        'second Appeal (S-3)', (tester) async {
+      await startEnv(tester, member);
+      _seed(_Case.answeredActionTaken);
+      await pumpSafety(
+        tester,
+        ClientSafetyPaths.reportCaseOf('case-1'),
+        size: tallPhone,
+      );
+      await tester.tap(buttonLabelled(_l10n.caseAppeal));
+      await settleClient(tester);
+      await tester.tap(buttonLabelled(_l10n.appealSubmit));
+      await settleClient(tester);
+      expect(find.text(_l10n.appealSentTitle), findsOneWidget);
+      await tester.tap(buttonLabelled(_l10n.reportSentDone));
+      await settleClient(tester);
+      expect(
+        FakeCallControl.instance.calls(FakeReportsRemoteDataSource.getCaseOp),
+        2,
+        reason: 'the case reloads once an appeal was filed',
+      );
+      expect(buttonLabelled(_l10n.caseAppeal), findsNothing);
+    });
   });
 
   group('screen states', () {

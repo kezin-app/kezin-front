@@ -1,0 +1,139 @@
+# The one-tap spam report on an invitation (BRQ-11 A13), split from
+# `invitations.yaml`: the operation answers 201 (new case) or 200 (existing
+# case), so it is generated with `response_mode: all_statuses`. The default
+# mode accepts only the lowest 2xx and turned a successful 201 into an error.
+# List 2xx responses only; errors stay in the description.
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (invitations module and the invitation spam report) for Epic
+    106: the private link of an event, the share payload, the preview and redemption of a private link,
+    the search of users to invite, sending invitations, the quota, and the received invitations. Enums
+    are plain strings so an unknown value never fails the decoding. To update, replace the slice and run
+    dart run swagger_parser.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: invitations
+  description: Operations of the invitations module.
+- name: reports
+  description: Operations of the reports module.
+paths:
+  /v1/reports/invitation-spam:
+    post:
+      operationId: reports_create_invitation_spam_report
+      tags:
+      - reports
+      summary: One-tap spam report on an in-app invitation
+      description: 'Called by the invitee on "Report" of an in-app invitation. No ReportForm: the server
+        creates a case with target type `invitation`, category R11 and no description, adds it to the
+        sender''s open invitation-report file (BRQ-13 S9), and returns the case number and the deadline
+        (created_at + 20 calendar days). The invitations module marks the invitation `reported` (it disappears
+        for the invitee and is never shown as reported to the sender) by consuming `reports.case.created`.
+        The sender gets no N10 at any stage (BRQ-10 R7). The third such report on the sender''s invitations
+        within 30 days applies the 30-day invitation cooldown as an automated decision (`reports.automated_decision.applied`).
+        The client then offers to block the sender (S3) with `POST /v1/blocks`. Repeating the report on
+        the same invitation returns the existing case (`is_existing: true`). Offline queueing works as
+        for `reports_create_report`.
+
+        Errors: REPORT_TARGET_NOT_FOUND (404), IDEMPOTENCY_KEY_REUSED (409), IDEMPOTENCY_KEY_IN_PROGRESS
+        (409).
+
+        Trace: BRQ-11 A13, R2, R7, AC13; BRQ-07 S4 step 4, A6, R5, R10, AC8, AC12; BRQ-10 R7, AC14; BRQ-13
+        S9, A24, A25.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInvitationSpamRequest'
+      responses:
+        '201':
+          description: Case created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCaseCreatedResponse'
+        '200':
+          description: Existing case returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCaseCreatedResponse'
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 'Client-generated UUID for writes that may be queued offline and retried (chat send,
+        report and appeal submit, QR scan). Handled once by the common idempotency dependency (table idempotency_keys,
+        scope = operationId, principal = user id): a repeat with the same key and the same body returns
+        the stored first response; the same key with another body returns IDEMPOTENCY_KEY_REUSED (409);
+        a repeat while the first request is still running returns IDEMPOTENCY_KEY_IN_PROGRESS (409, retry_at
+        set). Keys are kept 7 days (Decision D-31, DECISIONS.md). Trace BRQ-09 A4, BRQ-11 A4, BRQ-06 A5.'
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    ReportInvitationSpamRequest:
+      type: object
+      required:
+      - invitation_id
+      properties:
+        invitation_id:
+          type: string
+          format: uuid
+    ReportCaseCreatedResponse:
+      type: object
+      required:
+      - case_id
+      - case_number
+      - kind
+      - status
+      - created_at
+      - due_at
+      - review_due_at
+      - is_existing
+      description: Automatic acknowledgment (R2). Trace BRQ-11 S1 step 3, AC1, AC4, AC13.
+      properties:
+        case_id:
+          type: string
+          format: uuid
+        case_number:
+          type: string
+          pattern: ^KZ-\d{4}-\d{6}$
+          description: Human-readable case number, e.g. KZ-2026-000123.
+        kind:
+          $ref: '#/components/schemas/ReportCaseKind'
+        status:
+          $ref: '#/components/schemas/ReportCaseStatus'
+        created_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+          description: Reply deadline = created_at + 20 calendar days; never moves (R3).
+        review_due_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: For an objection to an automated decision only, created_at + 3 working days (R7,
+            AC9).
+        is_existing:
+          type: boolean
+          description: True when an existing open case was returned instead of a new one (A3).
+    ReportCaseKind:
+      type: string
+    ReportCaseStatus:
+      type: string
+      description: 'Status shown to the reporter or appellant: Received → In review → Answered → Closed
+        (14 days after the reply without appeal); Answered → Appealed while an appeal of the reply is
+        open. Trace: BRQ-11 4.6, S2, AC5.'

@@ -1441,6 +1441,54 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Commercial activity'**
   String get commercialScreenTitle;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get requestTargetEvent;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get requestTargetUser;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get requestTargetAvatar;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cover'**
+  String get requestTargetCoverPhoto;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get requestTargetMessage;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get requestTargetInvitation;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin'**
+  String get requestTargetPlatform;
+
+  /// What a report is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get requestTargetPhoto;
 }
 
 class _ClientProfileLocalizationsDelegate

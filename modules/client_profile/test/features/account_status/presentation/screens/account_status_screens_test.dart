@@ -115,7 +115,7 @@ void main() {
       expect(find.byType(KezinButton), findsNWidgets(2));
     });
 
-    testWidgets('Appeal opens the appeal path with the case id', (
+    testWidgets('Appeal opens the appeal path with the decision id', (
       tester,
     ) async {
       await pump(
@@ -132,7 +132,12 @@ void main() {
       await tester.pump();
 
       verify(
-        () => router.pushPath<Object?>(ClientSafetyPaths.appealOf('case-2')),
+        () => router.pushPath<Object?>(
+          ClientSafetyPaths.appealOf(
+            'case-2',
+            subject: AppealSubject.moderationDecision.name,
+          ),
+        ),
       ).called(1);
     });
 

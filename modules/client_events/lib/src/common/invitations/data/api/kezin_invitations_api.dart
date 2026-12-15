@@ -2,7 +2,7 @@
 
 import 'package:dio/dio.dart' as transport;
 
-import 'exports.dart' as clients show InvitationsClient, ReportsClient;
+import 'exports.dart' as clients show InvitationsClient;
 
 export 'exports.dart';
 
@@ -22,5 +22,4 @@ final class KezinInvitationsApi {
   late final clients.InvitationsClient invitations = clients.InvitationsClient(
     _client,
   );
-  late final clients.ReportsClient reports = clients.ReportsClient(_client);
 }

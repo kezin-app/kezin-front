@@ -27,6 +27,8 @@ class FakeRequest {
     this.exportId,
     this.caseId,
     this.decisionId,
+    this.targetType,
+    this.categoryLabel,
   });
 
   final String id;
@@ -39,6 +41,12 @@ class FakeRequest {
   final String status;
   final String statusDetail;
   final String subjectLabel;
+
+  /// The wire value of what a report is about (`message`, `user`, …).
+  final String? targetType;
+
+  /// The localized category of a report row.
+  final String? categoryLabel;
   final DateTime createdAt;
   final DateTime? deadlineAt;
   final String? reason;
@@ -95,6 +103,12 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
     label: r.subjectLabel,
     eventId: null,
     caseNumber: null,
+    targetType: api.RequestReportTargetType.values
+        .where((value) => value.value == r.targetType)
+        .firstOrNull,
+    category: r.categoryLabel == null
+        ? null
+        : api.RequestReportCategory(code: 'r11', label: r.categoryLabel!),
   );
 
   @override

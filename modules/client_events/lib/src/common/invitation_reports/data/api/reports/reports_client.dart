@@ -10,6 +10,9 @@ import 'models/report_case_created_response.dart'
 import 'models/report_invitation_spam_request.dart'
     as models
     show ReportInvitationSpamRequest;
+import 'reports_client_results.dart';
+
+export 'reports_client_results.dart';
 
 class ReportsClient {
   ReportsClient(this._transport);
@@ -21,7 +24,8 @@ class ReportsClient {
   /// Called by the invitee on "Report" of an in-app invitation. No ReportForm: the server creates a case with target type `invitation`, category R11 and no description, adds it to the sender's open invitation-report file (BRQ-13 S9), and returns the case number and the deadline (created_at + 20 calendar days). The invitations module marks the invitation `reported` (it disappears for the invitee and is never shown as reported to the sender) by consuming `reports.case.created`. The sender gets no N10 at any stage (BRQ-10 R7). The third such report on the sender's invitations within 30 days applies the 30-day invitation cooldown as an automated decision (`reports.automated_decision.applied`). The client then offers to block the sender (S3) with `POST /v1/blocks`. Repeating the report on the same invitation returns the existing case (`is_existing: true`). Offline queueing works as for `reports_create_report`.
   /// Errors: REPORT_TARGET_NOT_FOUND (404), IDEMPOTENCY_KEY_REUSED (409), IDEMPOTENCY_KEY_IN_PROGRESS (409).
   /// Trace: BRQ-11 A13, R2, R7, AC13; BRQ-07 S4 step 4, A6, R5, R10, AC8, AC12; BRQ-10 R7, AC14; BRQ-13 S9, A24, A25.
-  Future<models.ReportCaseCreatedResponse> reportsCreateInvitationSpamReport({
+  Future<ReportsCreateInvitationSpamReportResult>
+  reportsCreateInvitationSpamReport({
     Map<String, Object?> extra = const {
       "openapi.servers": [
         {"url": "https://api.kezin.kz"},
@@ -50,7 +54,8 @@ class ReportsClient {
         'Accept': "application/json",
         "Idempotency-Key": idempotencyKey,
       },
-      validateStatus: (status) => status != null && (status == 200),
+      validateStatus: (status) =>
+          status != null && (status == 200 || status == 201),
     );
     final response = await _transport.request<dynamic>(
       "/v1/reports/invitation-spam",
@@ -58,8 +63,20 @@ class ReportsClient {
       data: convert.jsonEncode(body),
       cancelToken: cancelToken,
     );
-    return models.ReportCaseCreatedResponse.fromJson(
-      response.data as Map<String, Object?>,
-    );
+    return switch (response.statusCode) {
+      200 => ReportsCreateInvitationSpamReport200(
+        models.ReportCaseCreatedResponse.fromJson(
+          response.data as Map<String, Object?>,
+        ),
+      ),
+      201 => ReportsCreateInvitationSpamReport201(
+        models.ReportCaseCreatedResponse.fromJson(
+          response.data as Map<String, Object?>,
+        ),
+      ),
+      _ => throw StateError(
+        'Unexpected response status: ${response.statusCode}',
+      ),
+    };
   }
 }

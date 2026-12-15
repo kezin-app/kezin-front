@@ -824,4 +824,28 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get commercialScreenTitle => 'Коммерческая деятельность';
+
+  @override
+  String get requestTargetEvent => 'Мероприятие';
+
+  @override
+  String get requestTargetUser => 'Пользователь';
+
+  @override
+  String get requestTargetAvatar => 'Фото профиля';
+
+  @override
+  String get requestTargetCoverPhoto => 'Обложка мероприятия';
+
+  @override
+  String get requestTargetMessage => 'Сообщение';
+
+  @override
+  String get requestTargetInvitation => 'Приглашение';
+
+  @override
+  String get requestTargetPlatform => 'Kezin';
+
+  @override
+  String get requestTargetPhoto => 'Фото';
 }
