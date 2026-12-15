@@ -9,6 +9,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/photo_re
 import 'package:client_events/src/features/event_editor/domain/entities/photo_source.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_capacity_below_participants_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_content_prohibited_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_draft_invalid_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_access_denied_failure.dart';
@@ -446,9 +447,12 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
           contentProhibited:
               state.contentProhibited ||
               failure is EventContentProhibitedFailure,
-          review: failure is EventDraftInvalidFailure
-              ? _withIssues(failure)
-              : state.review,
+          review: switch (failure) {
+            EventDraftInvalidFailure() => _withIssues(failure),
+            EventCapacityBelowParticipantsFailure(:final joinedCount?) =>
+              _withJoined(joinedCount),
+            _ => state.review,
+          },
         ),
       ),
       (saved) => emit(
@@ -505,6 +509,20 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
       ),
     );
   }
+
+  /// The review once more people joined than the editor knew of: the sheet
+  /// and the block say so (A9).
+  EventDraftReview _withJoined(int joinedCount) => EventDraftReview(
+    issues: {
+      ...state.review.issues,
+      EventDraftField.capacity: EventDraftIssue.capacityBelowJoined,
+    },
+    emptyRequired: state.review.emptyRequired,
+    needsModeratorReview: state.review.needsModeratorReview,
+    startsWithinHour: state.review.startsWithinHour,
+    restrictionLocked: state.review.restrictionLocked,
+    joinedCount: joinedCount,
+  );
 
   /// The review with the issues the use case found at its own instant (a
   /// start that has passed since the last change, for example).

@@ -42,8 +42,8 @@ enum KezinAttachmentStatus {
 ///   row, determinate for a [progress] from 0 to 1, indeterminate for
 ///   null; [progressLabel] is its `Percent` text.
 /// - [KezinAttachmentStatus.error]: the [errorMessage] (`body/small`
-///   `Error`, announced as a live region) and a Text [retryLabel] button
-///   calling [onRetry].
+///   `Error`, announced as a live region) and, when [retryLabel] is given, a
+///   Text button calling [onRetry].
 ///
 /// [KezinAttachmentType.image] shows the [cover] (160 high, Corner/Small
 /// 8) above the row. [showRemove] false is `Show Remove=false`; a null
@@ -73,9 +73,8 @@ class KezinAttachmentCard extends StatelessWidget {
          'progress runs from 0 to 1',
        ),
        assert(
-         status != KezinAttachmentStatus.error ||
-             (errorMessage != null && retryLabel != null),
-         'The error status needs an errorMessage and a retryLabel',
+         status != KezinAttachmentStatus.error || errorMessage != null,
+         'The error status needs an errorMessage',
        );
 
   /// Figma `Filename`.
@@ -107,7 +106,8 @@ class KezinAttachmentCard extends StatelessWidget {
   /// Figma error text of the error status.
   final String? errorMessage;
 
-  /// Label of the Retry button of the error status.
+  /// Label of the Retry button of the error status; null for an error that
+  /// trying again cannot fix, which shows no button.
   final String? retryLabel;
 
   /// Figma `Show Remove`.

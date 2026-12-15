@@ -39,7 +39,12 @@ List<EventPageHeaderLabel> eventHeaderLabels(
 List<String> eventHeaderNotes(BuildContext context, EventPageDetail event) {
   final l10n = context.l10n;
   final returnReason = event.returnReason;
-  final cancelReason = event.cancelReasonLabel;
+  // What the Organizer typed for "Other" says more than the category; the
+  // server sends it to the author and to going participants only (BRQ-04 S3).
+  final cancelText = event.cancelReasonText?.trim() ?? '';
+  final cancelReason = cancelText.isEmpty
+      ? event.cancelReasonLabel
+      : cancelText;
   return [
     if (event.state == EventLifecycle.draft &&
         returnReason != null &&

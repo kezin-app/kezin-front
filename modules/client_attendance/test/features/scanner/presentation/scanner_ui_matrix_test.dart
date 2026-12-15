@@ -433,6 +433,24 @@ void main() {
       expect(find.text(l10n.scannerJoinFullDescription), findsOneWidget);
     });
 
+    testWidgets('a private event without an invitation says so (A13)', (
+      tester,
+    ) async {
+      await offer(tester);
+      FakeCallControl.instance.failNext(
+        FakeAttendanceRemoteDataSource.scanOp,
+        statusCode: 403,
+        errorCode: 'PRIVATE_EVENT_JOIN_RIGHT_REQUIRED',
+      );
+      await tester.tap(find.text(l10n.scannerJoinAndCheckIn));
+      await settleClient(tester);
+      expect(find.text(l10n.scannerNotJoinableTitle), findsOneWidget);
+      expect(
+        find.text(l10n.scannerJoinInvitationDescription),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('no connection on confirm: error with Scan again, not queued', (
       tester,
     ) async {

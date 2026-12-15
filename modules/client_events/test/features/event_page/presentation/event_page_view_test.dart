@@ -281,6 +281,23 @@ void main() {
       expect(text('Event cancelled'), findsOneWidget);
       expect(text('Reason: Bad weather'), findsOneWidget);
     });
+
+    testWidgets('the typed text of an "Other" reason replaces its category '
+        '(BRQ-04 S3)', (tester) async {
+      answer(
+        Right(
+          eventDetail(
+            state: EventLifecycle.cancelled,
+            cancelReasonLabel: 'Other reason',
+            cancelReasonText: 'The hall is closed',
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('Reason: The hall is closed'), findsOneWidget);
+      expect(text('Reason: Other reason'), findsNothing);
+    });
   });
 
   group('where', () {

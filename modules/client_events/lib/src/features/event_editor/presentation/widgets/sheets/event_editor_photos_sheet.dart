@@ -172,10 +172,11 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
                   onTap: () => _openMenu(photo: photo),
                   onRemove: () => _remove(photo),
                 ),
-              for (final upload in state.uploads)
+              for (final (index, upload) in state.uploads.indexed)
                 EventEditorUploadRow(
                   key: ValueKey('upload-${upload.localId}'),
                   upload: upload,
+                  index: draft.photos.length + index,
                   onRetry: () => _bloc.add(
                     EventEditorEvent.uploadRetried(upload.localId),
                   ),
@@ -213,8 +214,8 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
   }
 }
 
-/// One uploaded photo: its file name and size, or «Фото N» for a photo of a
-/// published event. A tap opens the «Фото встречи» menu.
+/// One uploaded photo: its thumbnail, «Фото N» and, for a picked file, its
+/// size. A tap opens the «Фото встречи» menu.
 class EventEditorPhotoRow extends StatelessWidget {
   const EventEditorPhotoRow({
     required this.photo,
@@ -238,7 +239,9 @@ class EventEditorPhotoRow extends StatelessWidget {
       excludeFromSemantics: true,
       onTap: onTap,
       child: KezinAttachmentCard(
-        name: photo.filename ?? l10n.eventEditorPhotoName(index + 1),
+        name: l10n.eventEditorPhotoName(index + 1),
+        type: KezinAttachmentType.image,
+        cover: _PhotoThumbnail(NetworkImage(photo.url)),
         details: size == null
             ? null
             : l10n.eventEditorPhotoSize(
@@ -254,17 +257,39 @@ class EventEditorPhotoRow extends StatelessWidget {
   }
 }
 
-/// One photo on its way up or refused, with the reason; a photo that only
-/// failed to upload can be tried again.
+/// The picture over a photo row; the `Image` icon while it cannot be drawn.
+/// Decorative: the row already names the photo.
+class _PhotoThumbnail extends StatelessWidget {
+  const _PhotoThumbnail(this.image);
+
+  final ImageProvider image;
+
+  @override
+  Widget build(BuildContext context) => Image(
+    image: image,
+    width: double.infinity,
+    fit: BoxFit.cover,
+    excludeFromSemantics: true,
+    errorBuilder: (context, error, stackTrace) =>
+        const Center(child: KezinIcon(KezinIcons.image)),
+  );
+}
+
+/// One photo on its way up or refused, with its thumbnail and the reason; a
+/// photo that only failed to upload can be tried again.
 class EventEditorUploadRow extends StatelessWidget {
   const EventEditorUploadRow({
     required this.upload,
+    required this.index,
     required this.onRetry,
     required this.onRemove,
     super.key,
   });
 
   final PhotoUpload upload;
+
+  /// The place of the photo in the list, from 0.
+  final int index;
   final VoidCallback onRetry;
   final VoidCallback onRemove;
 
@@ -272,9 +297,15 @@ class EventEditorUploadRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final refusal = upload.refusal;
+    final name = l10n.eventEditorPhotoName(index + 1);
+    final thumbnail = _PhotoThumbnail(
+      MemoryImage(Uint8List.fromList(upload.file.bytes)),
+    );
     if (refusal == null) {
       return KezinAttachmentCard(
-        name: upload.filename,
+        name: name,
+        type: KezinAttachmentType.image,
+        cover: thumbnail,
         details: l10n.eventEditorPhotoUploadingStatus,
         status: KezinAttachmentStatus.uploading,
         removeLabel: l10n.eventEditorPhotoRemove,
@@ -282,7 +313,9 @@ class EventEditorUploadRow extends StatelessWidget {
       );
     }
     return KezinAttachmentCard(
-      name: upload.filename,
+      name: name,
+      type: KezinAttachmentType.image,
+      cover: thumbnail,
       details: switch (refusal) {
         PhotoRefusal.tooLarge => l10n.eventEditorPhotoTooLarge,
         PhotoRefusal.unsupportedFormat => l10n.eventEditorPhotoUnsupported,
@@ -291,9 +324,12 @@ class EventEditorUploadRow extends StatelessWidget {
       },
       status: KezinAttachmentStatus.error,
       errorMessage: l10n.eventEditorPhotoFailedMessage,
-      retryLabel: l10n.eventEditLoadRetry,
+      // Only a failed upload can succeed with the same file.
+      retryLabel: refusal == PhotoRefusal.failed
+          ? l10n.eventEditLoadRetry
+          : null,
       removeLabel: l10n.eventEditorPhotoRemove,
-      onRetry: refusal == PhotoRefusal.failed ? onRetry : null,
+      onRetry: onRetry,
       onRemove: onRemove,
     );
   }

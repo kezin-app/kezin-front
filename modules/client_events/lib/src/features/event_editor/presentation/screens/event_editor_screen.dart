@@ -13,6 +13,7 @@ import 'package:client_events/src/features/event_editor/domain/failures/event_ph
 import 'package:client_events/src/features/event_editor/domain/failures/event_restriction_after_join_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/publish_declined_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_bottom_bar.dart';
@@ -213,6 +214,10 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
           EventDraftInvalidFailure() ||
           EventContentProhibitedFailure() ||
           NoConnectionFailure() => null,
+          EventCapacityBelowParticipantsFailure(:final joinedCount?) =>
+            l10n.eventEditorErrorCapacityJoined(
+              EventDraftRules.capacityFloor(joinedCount),
+            ),
           EventCapacityBelowParticipantsFailure() =>
             l10n.eventEditErrorCapacity,
           EventRestrictionAfterJoinFailure() => l10n.eventEditErrorRestriction,

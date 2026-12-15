@@ -39,6 +39,7 @@
   "scannerJoinStartedDescription": "Кездесу басталып кетті, сканер арқылы жазылу жабылды. Автор сізді өзі белгілей алады.",
   "scannerJoinApprovalDescription": "Бұл кездесуге автордың растауы қажет. Кездесу бетінде сұраныс жіберіңіз.",
   "scannerJoinRestrictionDescription": "Бұл кездесу сіздің профильіңізге қолжетімді емес.",
+  "scannerJoinInvitationDescription": "Бұл жеке кездесу. Оған тек шақыру бойынша жазылуға болады.",
   "scannerJoinFullDescription": "Кездесуде орын қалмады.",
   "scannerJoinGenderDescription": "Кездесу бетіндегі жазылу формасында жынысыңызды көрсетіп, қайта сканерлеңіз.",
   "scannerUnavailableTitle": "Белгілеу қолжетімсіз",

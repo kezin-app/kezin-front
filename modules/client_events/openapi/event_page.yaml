@@ -392,6 +392,10 @@ components:
           type: string
         reason_label:
           type: string
+        reason_text:
+          type:
+          - string
+          - 'null'
     EventOrganizer:
       type: object
       additionalProperties: true

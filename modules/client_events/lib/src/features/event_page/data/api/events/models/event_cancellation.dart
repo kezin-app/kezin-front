@@ -14,6 +14,7 @@ class EventCancellation {
     required this.cancelledAt,
     this.reasonCode,
     this.reasonLabel,
+    this.reasonText,
     this.additionalProperties = const {},
   });
 
@@ -35,10 +36,14 @@ class EventCancellation {
   @JsonKey(name: "reason_label", disallowNullValue: true, includeIfNull: false)
   final String? reasonLabel;
 
+  @JsonKey(name: "reason_text", includeIfNull: false)
+  final String? reasonText;
+
   static const _knownKeys = <String>{
     "cancelled_at",
     "reason_code",
     "reason_label",
+    "reason_text",
   };
 
   @JsonKey(

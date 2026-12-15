@@ -123,6 +123,22 @@ void main() {
       await expectAccessibilityGuidelines(tester);
     });
 
+    testWidgets('an error without a retryLabel offers no Retry', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const KezinAttachmentCard(
+          name: 'Фото 1',
+          removeLabel: 'Удалить вложение',
+          status: KezinAttachmentStatus.error,
+          errorMessage: 'Файл больше 10 МБ',
+        ),
+      );
+      expect(find.text('Файл больше 10 МБ'), findsOneWidget);
+      expect(find.byType(KezinButton), findsNothing);
+    });
+
     testWidgets('null callbacks disable remove and Retry', (tester) async {
       await _pump(
         tester,

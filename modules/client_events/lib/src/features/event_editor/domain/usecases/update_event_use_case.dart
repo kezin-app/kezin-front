@@ -1,5 +1,6 @@
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_update_result.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_capacity_below_participants_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_draft_invalid_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/repositories/event_edit_repository.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
@@ -30,7 +31,9 @@ class UpdateEventParams extends Equatable {
 }
 
 /// Saves an edited event (BRQ-04 S2): the same rules as on creation first
-/// (nothing is sent when a field is invalid), then `events_update_event`.
+/// (nothing is sent when a field is invalid), then `events_update_event`. A
+/// refusal of the capacity means people joined since the editor opened: the
+/// event is read again so the message names them (A9).
 @lazySingleton
 class UpdateEventUseCase extends UseCase<EventUpdateResult, UpdateEventParams> {
   UpdateEventUseCase(this._repository);
@@ -49,10 +52,20 @@ class UpdateEventUseCase extends UseCase<EventUpdateResult, UpdateEventParams> {
         EventDraftInvalidFailure(issues: issues, source: '$runtimeType'),
       );
     }
-    return _repository.update(
+    final result = await _repository.update(
       params.eventId,
       params.draft,
       cityId: params.cityId,
+    );
+    final failure = result.fold((failure) => failure, (_) => null);
+    if (failure is! EventCapacityBelowParticipantsFailure) return result;
+    final current = await _repository.load(params.eventId);
+    return Left(
+      EventCapacityBelowParticipantsFailure(
+        source: failure.source,
+        details: failure.details,
+        joinedCount: current.fold((_) => null, (event) => event.joinedCount),
+      ),
     );
   }
 }

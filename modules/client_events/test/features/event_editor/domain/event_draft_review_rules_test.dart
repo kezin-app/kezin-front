@@ -263,14 +263,18 @@ void main() {
       });
     });
 
-    test('capacity equal to the people who joined is valid', () {
-      final issues = EventDraftRules.validate(
-        validDraft().copyWith(capacity: 8),
-        now: testNow,
-        joinedCount: 8,
-      );
+    test('the Organizer takes one place of the capacity (D-4)', () {
+      Map<EventDraftField, EventDraftIssue> validate(int capacity) =>
+          EventDraftRules.validate(
+            validDraft().copyWith(capacity: capacity),
+            now: testNow,
+            joinedCount: 8,
+          );
 
-      expect(issues, isEmpty);
+      expect(validate(8), {
+        EventDraftField.capacity: EventDraftIssue.capacityBelowJoined,
+      });
+      expect(validate(9), isEmpty);
     });
 
     test('capacity below two wins over the floor of the joined', () {

@@ -569,6 +569,29 @@ void main() {
     });
   });
 
+  test('the start and end time are one error on the page (R20)', () async {
+    final bloc = await opened(
+      start: const EventEditorStart(
+        draft: _fresh,
+        review: EventDraftReview(
+          issues: {
+            EventDraftField.startAt: EventDraftIssue.required,
+            EventDraftField.endAt: EventDraftIssue.required,
+            EventDraftField.category: EventDraftIssue.required,
+          },
+          emptyRequired: 2,
+        ),
+      ),
+    );
+    bloc
+      ..add(const EventEditorEvent.blockChecked(EventEditorBlock.when))
+      ..add(const EventEditorEvent.blockChecked(EventEditorBlock.header));
+    await settle();
+
+    // As many as «Осталось заполнить» counts.
+    expect(bloc.state.shownIssueCount, bloc.state.review.emptyRequired);
+  });
+
   group('«Фото»', () {
     test('the first use of a source asks for the explanation', () async {
       when(
