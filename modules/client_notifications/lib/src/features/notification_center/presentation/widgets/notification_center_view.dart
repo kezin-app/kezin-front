@@ -171,11 +171,10 @@ class _Header extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) =>
-            _stacks(context, constraints.maxWidth)
+            _stacks(context, constraints.maxWidth, canMarkAll || markingAll)
             // The actions move under the title, at the end edge, at large
-            // text (200 % on a phone width, NFR-06) and when a long title
-            // leaves them less than [_minActionsWidth] (Kazakh on a narrow
-            // phone).
+            // text (200 % on a phone width, NFR-06) and when the title and
+            // the whole mark-all label do not fit on one line (Kazakh).
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -187,8 +186,7 @@ class _Header extends StatelessWidget {
                 ],
               )
             // The title keeps its natural width and the actions take the
-            // rest, pinned to the end edge; the mark-all label ellipsizes
-            // when the title leaves little room.
+            // rest, pinned to the end edge.
             : Row(
                 children: [
                   const _HeaderTitle(),
@@ -204,27 +202,35 @@ class _Header extends StatelessWidget {
     );
   }
 
-  bool _stacks(BuildContext context, double maxWidth) {
+  bool _stacks(BuildContext context, double maxWidth, bool hasMarkAll) {
     final scaler = MediaQuery.textScalerOf(context);
     if (scaler.scale(1) >= _stackedTextScale) return true;
-    final title = TextPainter(
-      text: TextSpan(
-        text: context.l10n.notificationsTitle,
-        style: context.kezinText.headlineSmall,
-      ),
-      textDirection: Directionality.of(context),
-      textScaler: scaler,
-      maxLines: 1,
-    )..layout();
-    final width = title.width;
-    title.dispose();
-    return width + _minActionsWidth > maxWidth;
+    double widthOf(String text, TextStyle? style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
+    final title = widthOf(
+      context.l10n.notificationsTitle,
+      context.kezinText.headlineSmall,
+    );
+    final markAll = hasMarkAll
+        ? widthOf(
+                context.l10n.notificationsMarkAllRead,
+                context.kezinText.labelLarge,
+              ) +
+              2 * KezinSpacing.spacing16
+        : 0;
+    return title + markAll + KezinSize.buttonMedium > maxWidth;
   }
 }
-
-/// The least the actions need beside the title: the settings button and a
-/// mark-all label that has begun to ellipsize.
-const double _minActionsWidth = 144;
 
 /// Text scale from which the header actions stack under the title.
 const double _stackedTextScale = 1.5;

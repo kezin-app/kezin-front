@@ -41,6 +41,7 @@ class KezinStatusLabel extends StatelessWidget {
     required this.label,
     this.tone = KezinStatusTone.neutral,
     this.icon,
+    this.maxLines = 1,
     super.key,
   }) : assert(label != '', 'A status label needs a label');
 
@@ -51,6 +52,10 @@ class KezinStatusLabel extends StatelessWidget {
 
   /// Figma `Show Icon` and the 16 dp glyph.
   final KezinIcons? icon;
+
+  /// Lines before the label ellipsizes; null wraps the whole text, for a
+  /// label that can be read nowhere else.
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -121,8 +126,8 @@ class KezinStatusLabel extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: maxLines,
+                  overflow: maxLines == null ? null : TextOverflow.ellipsis,
                   style: context.kezinText.labelLarge?.copyWith(color: content),
                 ),
               ),

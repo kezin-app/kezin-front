@@ -221,7 +221,8 @@ final class KezinPalette {
     tertiaryFixedDim: Color(0xFFC5C5C5),
     onTertiaryFixed: Color(0xFF1C1C1C),
     onTertiaryFixedVariant: Color(0xFF474747),
-    brand: Color(0xFF5726D2),
-    onBrand: Color(0xFFFFFFFF),
+    // Lighter than the Light brand: it is also text on dark surfaces (NFR-06).
+    brand: Color(0xFFB69DF8),
+    onBrand: Color(0xFF181818),
   );
 }

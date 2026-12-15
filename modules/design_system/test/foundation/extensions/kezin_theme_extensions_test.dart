@@ -44,10 +44,42 @@ List<BoxShadow> _level(
 
 void main() {
   group('KezinBrandColors', () {
-    test('is #5726D2 on #FFFFFF in both modes', () {
-      for (final colors in [KezinBrandColors.light, KezinBrandColors.dark]) {
-        expect(colors.brand, const Color(0xFF5726D2));
-        expect(colors.onBrand, const Color(0xFFFFFFFF));
+    test('is #5726D2 on #FFFFFF in Light and #B69DF8 on #181818 in Dark', () {
+      expect(KezinBrandColors.light.brand, const Color(0xFF5726D2));
+      expect(KezinBrandColors.light.onBrand, const Color(0xFFFFFFFF));
+      expect(KezinBrandColors.dark.brand, const Color(0xFFB69DF8));
+      expect(KezinBrandColors.dark.onBrand, const Color(0xFF181818));
+    });
+
+    test('brand text and its content reach 4.5:1 in both modes (NFR-06)', () {
+      double contrast(Color a, Color b) {
+        final [low, high] = [a.computeLuminance(), b.computeLuminance()]
+          ..sort();
+        return (high + 0.05) / (low + 0.05);
+      }
+
+      for (final (scheme, colors) in [
+        (KezinTheme.light().colorScheme, KezinBrandColors.light),
+        (KezinTheme.dark().colorScheme, KezinBrandColors.dark),
+      ]) {
+        for (final surface in [
+          scheme.surface,
+          scheme.surfaceContainerLowest,
+          scheme.surfaceContainerLow,
+          scheme.surfaceContainer,
+          scheme.surfaceContainerHigh,
+          scheme.surfaceContainerHighest,
+        ]) {
+          expect(
+            contrast(colors.brand, surface),
+            greaterThanOrEqualTo(4.5),
+            reason: '${scheme.brightness} on $surface',
+          );
+        }
+        expect(
+          contrast(colors.onBrand, colors.brand),
+          greaterThanOrEqualTo(4.5),
+        );
       }
     });
 
@@ -77,10 +109,6 @@ void main() {
       expect(middle.onBrand, Color.lerp(from.onBrand, to.onBrand, 0.5));
       expect(middle.brand, isNot(from.brand));
       expect(from.lerp(null, 0.5), same(from));
-      expect(
-        KezinBrandColors.light.lerp(KezinBrandColors.dark, 0.5),
-        KezinBrandColors.light,
-      );
     });
   });
 

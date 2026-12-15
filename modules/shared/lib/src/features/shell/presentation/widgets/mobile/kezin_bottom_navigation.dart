@@ -27,7 +27,9 @@ import 'package:shared/src/features/shell/presentation/widgets/mobile/internal/k
 /// never selected. [selectedIndex] null selects nothing. A caller hides a
 /// section by leaving its destination out.
 ///
-/// The row grows with large text (no text-scale cap): the 64 row is a
+/// The row grows with large text up to
+/// `KezinSize.bottomNavigationMaxTextScale`: above it the labels, the badge
+/// and ⊕ keep that size, so that five slots never collide. The 64 row is a
 /// minimum. The bar floats over the content (the screen sets
 /// `Scaffold.extendBody`) and takes no space and draws nothing while the
 /// keyboard is open. ← / → move focus between the items (the way the
@@ -81,87 +83,91 @@ class KezinBottomNavigation extends StatelessWidget {
     final withCreate = createLabel != null && onCreate != null;
     final bottom =
         MediaQuery.paddingOf(context).bottom + KezinSpacing.spacing16;
-    return Semantics(
-      role: SemanticsRole.navigation,
-      container: true,
-      explicitChildNodes: true,
-      label: context.l10n.shellMainNavigation,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: bottom),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final available = constraints.maxWidth;
-            // 16 margins while the bar keeps its 288 minimum, then less.
-            final width = math.min(
-              KezinSize.bottomNavigationMaxWidth,
-              math.max(
-                math.min(available, KezinSize.bottomNavigationMinWidth),
-                available - 2 * KezinSpacing.spacing16,
-              ),
-            );
-            final bump =
-                withCreate && width >= KezinBottomNavigationShape.minBumpWidth;
-            return Center(
-              heightFactor: 1,
-              child: SizedBox(
-                width: width,
-                child: KezinArrowFocusGroup(
-                  axis: Axis.horizontal,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: DecoratedBox(
-                          decoration: ShapeDecoration(
-                            shape: KezinBottomNavigationShape(bump: bump),
-                            color: context.kezinColors.surfaceContainerLowest,
-                            shadows: context.kezinElevations.level2,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          top:
-                              (bump ? KezinBottomNavigationShape.rise : 0) +
-                              KezinSpacing.spacing8,
-                          bottom: KezinSpacing.spacing8,
-                          left: KezinSpacing.spacing8,
-                          right: KezinSpacing.spacing8,
-                        ),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            minHeight: KezinSize.bottomNavigationItemsHeight,
-                          ),
-                          child: _Items(
-                            destinations: destinations,
-                            selectedIndex: selectedIndex,
-                            onSelected: onSelected,
-                            centreSlot: withCreate,
-                          ),
-                        ),
-                      ),
-                      if (withCreate)
-                        Positioned(
-                          top: bump
-                              ? KezinSize.bottomNavigationCreateTop
-                              : KezinSpacing.spacing0,
-                          left: KezinSpacing.spacing0,
-                          right: KezinSpacing.spacing0,
-                          child: Center(
-                            child: SizedBox(
-                              width: KezinSize.bottomNavigationCreateSlot,
-                              child: KezinCreateDestination(
-                                label: createLabel,
-                                onPressed: onCreate,
-                              ),
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: KezinSize.bottomNavigationMaxTextScale,
+      child: Semantics(
+        role: SemanticsRole.navigation,
+        container: true,
+        explicitChildNodes: true,
+        label: context.l10n.shellMainNavigation,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: bottom),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final available = constraints.maxWidth;
+              // 16 margins while the bar keeps its 288 minimum, then less.
+              final width = math.min(
+                KezinSize.bottomNavigationMaxWidth,
+                math.max(
+                  math.min(available, KezinSize.bottomNavigationMinWidth),
+                  available - 2 * KezinSpacing.spacing16,
+                ),
+              );
+              final bump =
+                  withCreate &&
+                  width >= KezinBottomNavigationShape.minBumpWidth;
+              return Center(
+                heightFactor: 1,
+                child: SizedBox(
+                  width: width,
+                  child: KezinArrowFocusGroup(
+                    axis: Axis.horizontal,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: DecoratedBox(
+                            decoration: ShapeDecoration(
+                              shape: KezinBottomNavigationShape(bump: bump),
+                              color: context.kezinColors.surfaceContainerLowest,
+                              shadows: context.kezinElevations.level2,
                             ),
                           ),
                         ),
-                    ],
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top:
+                                (bump ? KezinBottomNavigationShape.rise : 0) +
+                                KezinSpacing.spacing8,
+                            bottom: KezinSpacing.spacing8,
+                            left: KezinSpacing.spacing8,
+                            right: KezinSpacing.spacing8,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minHeight: KezinSize.bottomNavigationItemsHeight,
+                            ),
+                            child: _Items(
+                              destinations: destinations,
+                              selectedIndex: selectedIndex,
+                              onSelected: onSelected,
+                              centreSlot: withCreate,
+                            ),
+                          ),
+                        ),
+                        if (withCreate)
+                          Positioned(
+                            top: bump
+                                ? KezinSize.bottomNavigationCreateTop
+                                : KezinSpacing.spacing0,
+                            left: KezinSpacing.spacing0,
+                            right: KezinSpacing.spacing0,
+                            child: Center(
+                              child: SizedBox(
+                                width: KezinSize.bottomNavigationCreateSlot,
+                                child: KezinCreateDestination(
+                                  label: createLabel,
+                                  onPressed: onCreate,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
