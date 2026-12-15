@@ -318,53 +318,41 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру тоқтатылды. Телефон нөмірі арқылы кіруге болады.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру қазір қолжетімсіз. Телефон нөмірі арқылы кіріңіз.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple аккаунтын',
-        'google': 'Google аккаунтын',
-        'other': 'Аккаунтты',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple аккаунтын',
+      'google': 'Google аккаунтын',
+      'other': 'Аккаунтты',
+    });
     return '$_temp0 растау мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
   }
 
@@ -428,7 +416,7 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String get riskAckOrganizerBody =>
-      'Kezin іс-шараларды жарияланғанға дейін де, кейін де бағаламайды. Ұйымдастырушы ретінде сіз өз іс-шараңыз үшін жауап бересіз және Ұйымдастырушы шарттарын қабылдайсыз.';
+      'Kezin іс-шараларды ұйымдастырмайды. Kezin жария іс-шараны лентада көрінбес бұрын қарай алады, ал екі адамға арналған немесе жынысы бойынша шектелген іс-шараны әрдайым қарайды; сондай-ақ ережелерді бұзатын іс-шараны жасыруы немесе жоюы мүмкін. Қарау іс-шараға, орынға және келетін адамдарға ешқандай кепілдік бермейді. Ұйымдастырушы ретінде сіз өз іс-шараңыз үшін жауап бересіз және Ұйымдастырушы шарттарын қабылдайсыз.';
 
   @override
   String get riskAckCommunityRulesLink => 'Қауымдастық ережелері';

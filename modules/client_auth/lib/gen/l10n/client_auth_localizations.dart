@@ -716,10 +716,10 @@ abstract class ClientAuthLocalizations {
   /// **'Kezin does not organize or vet events and gives no guarantee about what happens at them. You take part at your own risk. The Organizer is responsible for the event.'**
   String get riskAckBody;
 
-  /// The organizer acknowledgment text (BRQ-01 S6.2).
+  /// The organizer acknowledgment text (BRQ-01 S6.2). It must match the real review process: BRQ-04 S4, S5 step 4, A12–A14, BR-014.
   ///
   /// In en, this message translates to:
-  /// **'Kezin does not review events before or after they are published. As the Organizer you are responsible for your event and you accept the Organizer Terms.'**
+  /// **'Kezin does not organize events. Kezin may review a public event before it appears in the feed, and always does for an event for two people or with a gender restriction; it may also hide or remove an event that breaks the rules. A review gives no guarantee about the event, the venue or the people who come. As the Organizer you are responsible for your event and you accept the Organizer Terms.'**
   String get riskAckOrganizerBody;
 
   /// Opens the Community Rules (BRQ-01 S6.1).
