@@ -157,6 +157,10 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
       'This event is not open to your profile.';
 
   @override
+  String get scannerJoinInvitationDescription =>
+      'This is a private event. You can join it only by invitation.';
+
+  @override
   String get scannerJoinFullDescription => 'The event is full.';
 
   @override

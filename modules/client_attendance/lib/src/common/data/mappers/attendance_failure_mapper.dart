@@ -29,6 +29,8 @@ extension AttendanceFailureMapper on Failure {
       'SCAN_JOIN_EVENT_STARTED' => AttendanceFailureReason.scanJoinEventStarted,
       'SCAN_JOIN_APPROVAL_ONLY' => AttendanceFailureReason.scanJoinApprovalOnly,
       'EVENT_RESTRICTION_NOT_MET' => AttendanceFailureReason.restrictionNotMet,
+      'PRIVATE_EVENT_JOIN_RIGHT_REQUIRED' =>
+        AttendanceFailureReason.invitationRequired,
       'GENDER_NOT_DECLARED' => AttendanceFailureReason.genderNotDeclared,
       'EVENT_FULL' => AttendanceFailureReason.eventFull,
       'PHONE_VERIFICATION_REQUIRED' ||

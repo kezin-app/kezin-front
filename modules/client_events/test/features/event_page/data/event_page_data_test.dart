@@ -165,6 +165,20 @@ void main() {
 
       expect(event.state, EventLifecycle.cancelled);
       expect(event.cancelReasonLabel, 'Bad weather');
+      expect(event.cancelReasonText, isNull);
+    });
+
+    test('maps the typed text of an "Other" reason (BRQ-04 S3)', () {
+      final json = guestEventJson()
+        ..['state'] = 'cancelled'
+        ..['cancellation'] = {
+          'cancelled_at': '2026-12-01T10:00:00Z',
+          'reason_code': 'other',
+          'reason_label': 'Other reason',
+          'reason_text': 'The hall is closed',
+        };
+
+      expect(_decode(json).toEntity().cancelReasonText, 'The hall is closed');
     });
   });
 

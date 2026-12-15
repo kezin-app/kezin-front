@@ -16,6 +16,7 @@ extension AttendanceFailureTextX on AttendanceFailure {
       AttendanceFailureReason.scanJoinEventStarted ||
       AttendanceFailureReason.scanJoinApprovalOnly ||
       AttendanceFailureReason.restrictionNotMet ||
+      AttendanceFailureReason.invitationRequired ||
       AttendanceFailureReason.eventFull ||
       AttendanceFailureReason.genderNotDeclared => l10n.scannerNotJoinableTitle,
       _ => l10n.scannerUnavailableTitle,
@@ -37,6 +38,8 @@ extension AttendanceFailureTextX on AttendanceFailure {
         l10n.scannerJoinApprovalDescription,
       AttendanceFailureReason.restrictionNotMet =>
         l10n.scannerJoinRestrictionDescription,
+      AttendanceFailureReason.invitationRequired =>
+        l10n.scannerJoinInvitationDescription,
       AttendanceFailureReason.eventFull => l10n.scannerJoinFullDescription,
       AttendanceFailureReason.genderNotDeclared =>
         l10n.scannerJoinGenderDescription,

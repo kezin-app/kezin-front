@@ -46,6 +46,7 @@ extension EventDetailResponseMapper on api.EventDetailResponse {
           ? null
           : organizer.toEntity(),
       cancelReasonLabel: cancellation?.reasonLabel,
+      cancelReasonText: cancellation?.reasonText,
       returnReason: returnReason,
       authorActions: [
         for (final action in availableActions ?? const <String>[])

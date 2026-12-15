@@ -361,8 +361,23 @@ void main() {
       await settleClient(tester);
 
       expect(find.text(l10n.eventEditCapacityTitle), findsOneWidget);
-      expect(find.text(l10n.eventEditCapacityMessage(4)), findsOneWidget);
-      expect(find.text(l10n.eventEditorErrorCapacityJoined(4)), findsWidgets);
+      expect(find.text(l10n.eventEditCapacityMessage(5)), findsOneWidget);
+      expect(find.text(l10n.eventEditorErrorCapacityJoined(5)), findsWidgets);
+
+      // Four joined and the Organizer: four places are one too few (D-4).
+      tester
+          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .onChanged
+          ?.call(4);
+      await settleClient(tester);
+      expect(find.text(l10n.eventEditCapacityTitle), findsOneWidget);
+
+      tester
+          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .onChanged
+          ?.call(5);
+      await settleClient(tester);
+      expect(find.text(l10n.eventEditCapacityTitle), findsNothing);
     });
   });
 
@@ -418,7 +433,8 @@ void main() {
 
       expect(picker.lastSource, PhotoSource.gallery);
       expect(picker.lastLimit, 5);
-      expect(find.text('walk.jpg'), findsOneWidget);
+      expect(find.text('walk.jpg'), findsNothing);
+      expect(find.text(l10n.eventEditorPhotoName(1)), findsOneWidget);
       expect(find.text(l10n.eventEditorPhotoSize('2,0')), findsOneWidget);
       expect((await keptDraft())?.photos, hasLength(1));
 
@@ -465,9 +481,21 @@ void main() {
       await tapAndSettle(tester, find.text(l10n.eventEditorPhotoGallery));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorAllow));
 
-      expect(find.text('ok.jpg'), findsOneWidget);
-      expect(find.text('big.jpg'), findsOneWidget);
+      // Thumbnails, never the file names of the picker.
+      expect(find.text('ok.jpg'), findsNothing);
+      expect(find.text('big.jpg'), findsNothing);
+      expect(find.text(l10n.eventEditorPhotoName(1)), findsOneWidget);
+      expect(find.text(l10n.eventEditorPhotoName(2)), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(KezinAttachmentCard),
+          matching: find.byType(Image),
+        ),
+        findsNWidgets(2),
+      );
       expect(find.text(l10n.eventEditorPhotoTooLarge), findsOneWidget);
+      // Trying the same file again cannot help.
+      expect(find.text(l10n.eventEditLoadRetry), findsNothing);
       expect((await keptDraft())?.photos, hasLength(1));
     });
 

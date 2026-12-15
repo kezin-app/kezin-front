@@ -50,6 +50,10 @@ enum AttendanceFailureReason {
   /// `EVENT_RESTRICTION_NOT_MET`; a block is never revealed (BRQ-05 A4).
   restrictionNotMet,
 
+  /// `PRIVATE_EVENT_JOIN_RIGHT_REQUIRED`: a Private Event the scanning user
+  /// has no invitation to (BRQ-05 A13).
+  invitationRequired,
+
   /// `GENDER_NOT_DECLARED`.
   genderNotDeclared,
 

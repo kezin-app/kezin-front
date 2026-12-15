@@ -39,6 +39,7 @@
   "scannerJoinStartedDescription": "Встреча уже началась, запись через сканер закрыта. Автор может отметить вас сам.",
   "scannerJoinApprovalDescription": "Для этой встречи нужно подтверждение автора. Отправьте запрос на странице встречи.",
   "scannerJoinRestrictionDescription": "Эта встреча недоступна для вашего профиля.",
+  "scannerJoinInvitationDescription": "Это приватная встреча. Записаться можно только по приглашению.",
   "scannerJoinFullDescription": "Мест на встрече не осталось.",
   "scannerJoinGenderDescription": "Укажите пол в форме записи на странице встречи и отсканируйте код снова.",
   "scannerUnavailableTitle": "Отметка недоступна",

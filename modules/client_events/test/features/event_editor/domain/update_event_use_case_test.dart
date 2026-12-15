@@ -1,5 +1,7 @@
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_edit_snapshot.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_update_result.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_capacity_below_participants_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_draft_invalid_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/repositories/event_edit_repository.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
@@ -55,6 +57,36 @@ void main() {
       EventDraftIssue.capacityBelowTwo,
     );
     verifyNever(() => edits.update(any(), any(), cityId: any(named: 'cityId')));
+  });
+
+  test('a capacity refusal reads the joined count again (A9)', () async {
+    final edits = _MockEdits();
+    when(() => edits.update('e-1', any(), cityId: null)).thenAnswer(
+      (_) async => const Left(
+        EventCapacityBelowParticipantsFailure(source: 'test'),
+      ),
+    );
+    when(() => edits.load('e-1')).thenAnswer(
+      (_) async => Right(
+        EventEditSnapshot(
+          draft: validDraft(),
+          cityId: 'city-1',
+          joinedCount: 7,
+        ),
+      ),
+    );
+
+    final result = await UpdateEventUseCase(edits)(
+      UpdateEventParams(
+        eventId: 'e-1',
+        draft: validDraft(),
+        cityId: null,
+        now: testNow,
+      ),
+    );
+
+    final failure = result.swap().getOrElse(() => throw StateError('ok'));
+    expect((failure as EventCapacityBelowParticipantsFailure).joinedCount, 7);
   });
 
   group('changesScheduleOrPlace (BRQ-04 S2.2, AC5)', () {

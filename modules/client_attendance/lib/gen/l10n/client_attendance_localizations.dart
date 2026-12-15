@@ -338,6 +338,12 @@ abstract class ClientAttendanceLocalizations {
   /// **'This event is not open to your profile.'**
   String get scannerJoinRestrictionDescription;
 
+  /// No description provided for @scannerJoinInvitationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a private event. You can join it only by invitation.'**
+  String get scannerJoinInvitationDescription;
+
   /// No description provided for @scannerJoinFullDescription.
   ///
   /// In en, this message translates to:

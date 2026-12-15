@@ -156,6 +156,10 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
       'Бұл кездесу сіздің профильіңізге қолжетімді емес.';
 
   @override
+  String get scannerJoinInvitationDescription =>
+      'Бұл жеке кездесу. Оған тек шақыру бойынша жазылуға болады.';
+
+  @override
   String get scannerJoinFullDescription => 'Кездесуде орын қалмады.';
 
   @override

@@ -64,7 +64,9 @@ class _EventEditorPeopleSheetState extends State<EventEditorPeopleSheet> {
           if (belowJoined)
             KezinBanner(
               title: l10n.eventEditCapacityTitle,
-              message: l10n.eventEditCapacityMessage(state.review.joinedCount),
+              message: l10n.eventEditCapacityMessage(
+                EventDraftRules.capacityFloor(state.review.joinedCount),
+              ),
               tone: KezinBannerTone.error,
             ),
           KezinNumberField(

@@ -107,7 +107,8 @@ class FakeEventEditRemoteDataSource implements EventEditRemoteDataSource {
     }
     final json = body.toJson();
     final capacity = body.capacity;
-    if (capacity != null && capacity < event.roster.length) {
+    // The capacity includes the Organizer (D-4).
+    if (capacity != null && capacity - 1 < event.roster.length) {
       refuse(409, 'EVENT_CAPACITY_BELOW_PARTICIPANTS');
     }
     if (json['restriction'] != null &&

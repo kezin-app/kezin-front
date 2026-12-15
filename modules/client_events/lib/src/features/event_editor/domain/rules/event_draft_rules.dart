@@ -58,6 +58,11 @@ abstract final class EventDraftRules {
   static const descriptionMax = 2000;
   static const capacityMin = 2;
 
+  /// The smallest capacity of an event [joinedCount] participants joined
+  /// (A9): the capacity includes the Organizer (R4, decision D-4), so this
+  /// is also the number of people going the event page shows.
+  static int capacityFloor(int joinedCount) => joinedCount + 1;
+
   /// The capacity the «Кто может присоединиться» sheet opens with for an
   /// event that has none yet (the default of Figma `Editor/Sheet/People`).
   static const capacityStart = 8;
@@ -261,7 +266,7 @@ abstract final class EventDraftRules {
       issues[EventDraftField.capacity] = EventDraftIssue.required;
     } else if (capacity < capacityMin) {
       issues[EventDraftField.capacity] = EventDraftIssue.capacityBelowTwo;
-    } else if (capacity < joinedCount) {
+    } else if (capacity < capacityFloor(joinedCount)) {
       issues[EventDraftField.capacity] = EventDraftIssue.capacityBelowJoined;
     }
 

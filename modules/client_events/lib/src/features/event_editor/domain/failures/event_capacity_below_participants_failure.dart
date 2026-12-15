@@ -6,5 +6,12 @@ final class EventCapacityBelowParticipantsFailure extends Failure {
   const EventCapacityBelowParticipantsFailure({
     required super.source,
     super.details,
+    this.joinedCount,
   });
+
+  /// The participants joined at the refusal; null when it could not be read.
+  final int? joinedCount;
+
+  @override
+  List<Object?> get props => [...super.props, joinedCount];
 }

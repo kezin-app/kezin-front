@@ -155,6 +155,10 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
       'Эта встреча недоступна для вашего профиля.';
 
   @override
+  String get scannerJoinInvitationDescription =>
+      'Это приватная встреча. Записаться можно только по приглашению.';
+
+  @override
   String get scannerJoinFullDescription => 'Мест на встрече не осталось.';
 
   @override

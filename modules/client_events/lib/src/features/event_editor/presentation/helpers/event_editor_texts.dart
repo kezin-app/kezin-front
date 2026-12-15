@@ -214,7 +214,7 @@ String? editorIssueText(
     EventDraftIssue.endNotAfterStart => l10n.eventEditorErrorEndBeforeStart,
     EventDraftIssue.capacityBelowTwo => l10n.eventEditorErrorCapacity,
     EventDraftIssue.capacityBelowJoined => l10n.eventEditorErrorCapacityJoined(
-      state.review.joinedCount,
+      EventDraftRules.capacityFloor(state.review.joinedCount),
     ),
     EventDraftIssue.ageBelowEighteen => l10n.eventEditorErrorAgeBelowAdult,
     EventDraftIssue.ageRangeInverted => l10n.eventEditorErrorAgeRange,

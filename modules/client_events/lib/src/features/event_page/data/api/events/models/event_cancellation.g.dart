@@ -18,6 +18,7 @@ EventCancellation _$EventCancellationFromJson(Map<String, dynamic> json) {
     cancelledAt: EventCancellation._read_cancelledAt(json['cancelled_at']),
     reasonCode: json['reason_code'] as String?,
     reasonLabel: json['reason_label'] as String?,
+    reasonText: json['reason_text'] as String?,
     additionalProperties:
         EventCancellation._extras(json, 'additional_properties') == null
         ? const {}
@@ -33,4 +34,5 @@ Map<String, dynamic> _$EventCancellationToJson(
   'cancelled_at': ?EventCancellation._write_cancelledAt(instance.cancelledAt),
   'reason_code': ?instance.reasonCode,
   'reason_label': ?instance.reasonLabel,
+  'reason_text': ?instance.reasonText,
 };

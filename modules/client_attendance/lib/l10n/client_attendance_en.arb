@@ -74,6 +74,7 @@
   "scannerJoinStartedDescription": "The event has already started, so joining from the scanner is closed. The Organizer can mark you present.",
   "scannerJoinApprovalDescription": "This event needs the Organizer's approval. Send a join request from the event page.",
   "scannerJoinRestrictionDescription": "This event is not open to your profile.",
+  "scannerJoinInvitationDescription": "This is a private event. You can join it only by invitation.",
   "scannerJoinFullDescription": "The event is full.",
   "scannerJoinGenderDescription": "Add your gender in the join form on the event page, then scan again.",
   "scannerUnavailableTitle": "Check-in is not available",

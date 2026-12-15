@@ -115,10 +115,19 @@ sealed class EventEditorState with _$EventEditorState {
       if (hasIssue(block)) block,
   ];
 
-  /// The values in error, for «N ошибок на странице».
-  int get shownIssueCount =>
-      EventDraftField.values.where((field) => issueOf(field) != null).length +
-      (contentProhibited ? 1 : 0);
+  /// The values in error, for «N ошибок на странице». Counted like
+  /// «Осталось заполнить» (R20): the date and time are one value, so its
+  /// start and end count once.
+  int get shownIssueCount {
+    final fields = {
+      for (final field in EventDraftField.values)
+        if (issueOf(field) != null) field,
+    };
+    if (fields.contains(EventDraftField.startAt)) {
+      fields.remove(EventDraftField.endAt);
+    }
+    return fields.length + (contentProhibited ? 1 : 0);
+  }
 
   bool get isEdit => original != null;
 }
