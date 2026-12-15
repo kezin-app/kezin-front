@@ -27,7 +27,7 @@ class FeedCardTile extends StatelessWidget {
   });
 
   final FeedCard card;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   @override
@@ -91,7 +91,7 @@ class FeedCardTile extends StatelessWidget {
           : (value) => context.read<FeedSaveBloc>().add(
               FeedSaveEvent.toggled(card.eventId, saved: value),
             ),
-      onTap: () => onOpenEvent(card.eventId),
+      onTap: () => unawaited(Future.sync(() => onOpenEvent(card.eventId))),
     );
   }
 

@@ -379,6 +379,8 @@ void main() {
         await tester.tap(find.text('Chess club'));
         await tester.pump();
         expect(shell.pushedPaths, [ClientEventsPaths.eventPageOf('c1')]);
+        // The search runs again when the page closes (NP-2).
+        await tester.pump(const Duration(milliseconds: 400));
       });
     });
   }

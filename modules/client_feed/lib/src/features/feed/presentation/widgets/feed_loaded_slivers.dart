@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
@@ -27,7 +29,7 @@ class FeedLoadedSlivers extends StatelessWidget {
   });
 
   final FeedState state;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback? onCreateEvent;
   final ValueChanged<String>? onOpenPlace;

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
@@ -28,7 +30,7 @@ class FeedSearchScreen extends StatefulWidget {
     super.key,
   });
 
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   /// Builds the bloc of the filter sheet.
@@ -63,6 +65,14 @@ class _FeedSearchScreenState extends State<FeedSearchScreen> {
     _controller.text = text;
     FocusScope.of(context).unfocus();
     _query(text, submitted: true);
+  }
+
+  /// Opens the event and, once its page closes, asks again for the results:
+  /// the page may have changed the seats or the viewer's own status (NP-2).
+  Future<void> _openEvent(String eventId) async {
+    await widget.onOpenEvent(eventId);
+    if (!mounted) return;
+    if (context.read<SearchBloc>().state.isSearching) _query(_controller.text);
   }
 
   void _clear() {
@@ -116,7 +126,7 @@ class _FeedSearchScreenState extends State<FeedSearchScreen> {
                     onSelect: _select,
                     onRetry: () => _query(_controller.text, submitted: true),
                     onClear: _clear,
-                    onOpenEvent: widget.onOpenEvent,
+                    onOpenEvent: _openEvent,
                     onOpenOrganizer: widget.onOpenOrganizer,
                   ),
                 ),
@@ -141,7 +151,7 @@ class _SearchBody extends StatelessWidget {
   final ValueChanged<String> onSelect;
   final VoidCallback onRetry;
   final VoidCallback onClear;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   @override
@@ -181,7 +191,7 @@ class _SearchBody extends StatelessWidget {
             onLoadMore: () => bloc.add(const SearchEvent.nextPageRequested()),
             onOpenEvent: (id) {
               bloc.add(SearchEvent.resultOpened(state.query));
-              onOpenEvent(id);
+              return onOpenEvent(id);
             },
             onOpenOrganizer: onOpenOrganizer,
           ),

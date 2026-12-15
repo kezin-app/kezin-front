@@ -377,6 +377,20 @@ void main() {
       expect(organizers, ['u-9']);
     });
 
+    testWidgets('coming back from an event asks for the cards again (NP-2)', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard(id: 'e-7')])));
+      await pump(tester);
+      verify(() => useCase(const LoadFeedParams())).called(1);
+
+      await tester.tap(text('Sunday hike e-7'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      verify(() => useCase(const LoadFeedParams())).called(1);
+    });
+
     testWidgets('shows no gender, age or reliability value', (tester) async {
       answer(1, Right(feedPage([feedCard()])));
       await pump(tester);

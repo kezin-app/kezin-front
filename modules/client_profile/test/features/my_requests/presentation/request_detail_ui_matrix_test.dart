@@ -511,6 +511,20 @@ void main() {
       expect(shell.pushedPaths.last, ClientSafetyPaths.reportCaseOf('case-1'));
     });
 
+    testWidgets('coming back from the case reloads the request (NP-1)', (
+      tester,
+    ) async {
+      final shell = await _openDetail(tester, _member, [
+        _toRequest(_cases[13]),
+      ]);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
+      await tester.tap(_actionButton(RequestActionKind.openReply));
+      await settleClient(tester);
+      unawaited(shell.root.maybePop());
+      await settleClient(tester);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
+    });
+
     testWidgets('Appeal of a report opens the appeal of its reply', (
       tester,
     ) async {

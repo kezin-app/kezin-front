@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/features/feed/domain/entities/feed_card.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_card_tile.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_footer.dart';
@@ -24,7 +26,7 @@ class SearchResultsList extends StatelessWidget {
   final bool isLoadingMore;
   final bool loadMoreFailed;
   final VoidCallback onLoadMore;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   @override

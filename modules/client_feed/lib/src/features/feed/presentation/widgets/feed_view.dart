@@ -80,9 +80,8 @@ class FeedView extends StatelessWidget {
           onOpenAllPlaces: () => unawaited(
             context.router.pushPath(ClientEventsPaths.popularPlaces),
           ),
-          onOpenEvent: (eventId) => unawaited(
-            context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
-          ),
+          onOpenEvent: (eventId) =>
+              context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
           onOpenOrganizer: (userId) => unawaited(
             context.router.pushPath(ClientProfilePaths.publicProfileOf(userId)),
           ),

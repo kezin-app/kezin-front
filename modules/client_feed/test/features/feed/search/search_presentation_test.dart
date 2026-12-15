@@ -378,6 +378,21 @@ void main() {
       verifyNever(() => search(any()));
     });
 
+    testWidgets('coming back from an event searches again (NP-2)', (
+      tester,
+    ) async {
+      await pump(tester);
+      await type(tester, 'sun');
+      await afterPause(tester);
+      verify(() => search(const SearchEventsParams(text: 'sun'))).called(1);
+
+      await tester.tap(find.text('Sunday hike e-1'));
+      await tester.pump();
+      await afterPause(tester);
+
+      verify(() => search(const SearchEventsParams(text: 'sun'))).called(1);
+    });
+
     testWidgets('opening a card keeps the query', (tester) async {
       await pump(tester);
       await type(tester, 'sun');
@@ -385,6 +400,7 @@ void main() {
 
       await tester.tap(find.text('Sunday hike e-1'));
       await tester.pump();
+      await afterPause(tester);
 
       expect(opened, ['e-1']);
       verify(() => remember('sun')).called(1);
