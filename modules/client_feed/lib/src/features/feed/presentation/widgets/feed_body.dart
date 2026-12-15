@@ -12,6 +12,7 @@ import 'package:client_feed/src/common/location/presentation/widgets/near_you_pr
 import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_scroll_view.dart';
 import 'package:design_system/design_system.dart';
@@ -72,86 +73,106 @@ class FeedBody extends StatelessWidget {
           (bloc) => bloc.state.options?.baseCityId,
         ) ??
         '';
-    return NearYouPromptListener(
-      cityId: cityId,
-      createPickerBloc: createDistrictPicker,
-      child: MultiBlocListener(
-        listeners: [
-          BlocListener<FeedFiltersBloc, FeedFiltersState>(
-            listenWhen: (previous, current) =>
-                previous.appliedSerial != current.appliedSerial,
-            listener: (context, state) => reload(),
+    // Signing in or out changes what the server answers and whose city, mode
+    // and saved events apply (BRQ-01 S2, AC4).
+    return ViewerChangeListener(
+      onChanged: (context) {
+        context.read<FeedBloc>().add(const FeedEvent.viewerChanged());
+        context.read<FeedSaveBloc>().add(const FeedSaveEvent.reset());
+        context.read<FeedModeBloc>().add(const FeedModeEvent.started());
+        context.read<FilterOptionsBloc>().add(
+          FilterOptionsEvent.started(
+            languageCode: Localizations.localeOf(context).languageCode,
           ),
-          BlocListener<FeedModeBloc, FeedModeState>(
-            listenWhen: (previous, current) =>
-                previous.appliedSerial != current.appliedSerial ||
-                previous.failureSerial != current.failureSerial,
-            listener: (context, state) {
-              final failure = state.failure;
-              if (failure != null) {
-                KezinSnackbar.show(
-                  context,
-                  message: failure.messageTextOrDefault(context),
-                  tone: KezinSnackbarTone.error,
+        );
+        context.read<PopularPlacesBloc>().add(
+          const PopularPlacesEvent.started(),
+        );
+      },
+      child: NearYouPromptListener(
+        cityId: cityId,
+        createPickerBloc: createDistrictPicker,
+        child: MultiBlocListener(
+          listeners: [
+            BlocListener<FeedFiltersBloc, FeedFiltersState>(
+              listenWhen: (previous, current) =>
+                  previous.appliedSerial != current.appliedSerial,
+              listener: (context, state) => reload(),
+            ),
+            BlocListener<FeedModeBloc, FeedModeState>(
+              listenWhen: (previous, current) =>
+                  previous.appliedSerial != current.appliedSerial ||
+                  previous.failureSerial != current.failureSerial,
+              listener: (context, state) {
+                final failure = state.failure;
+                if (failure != null) {
+                  KezinSnackbar.show(
+                    context,
+                    message: failure.messageTextOrDefault(context),
+                    tone: KezinSnackbarTone.error,
+                  );
+                  return;
+                }
+                reload();
+                if (state.mode == FeedMode.nonPersonalized) {
+                  KezinSnackbar.show(
+                    context,
+                    message: context.l10n.feedModeEnabled,
+                  );
+                }
+              },
+            ),
+            BlocListener<NearYouBloc, NearYouState>(
+              listenWhen: (previous, current) =>
+                  previous.selection != current.selection,
+              listener: (context, state) {
+                context.read<FeedBloc>().add(
+                  FeedEvent.nearYouChanged(state.selection),
                 );
-                return;
-              }
-              reload();
-              if (state.mode == FeedMode.nonPersonalized) {
-                KezinSnackbar.show(
-                  context,
-                  message: context.l10n.feedModeEnabled,
-                );
-              }
-            },
-          ),
-          BlocListener<NearYouBloc, NearYouState>(
-            listenWhen: (previous, current) =>
-                previous.selection != current.selection,
-            listener: (context, state) {
-              context.read<FeedBloc>().add(
-                FeedEvent.nearYouChanged(state.selection),
+              },
+            ),
+            // The snackbar tells a choice of the person (a district picked, a
+            // position allowed), not the selection read back at the start.
+            BlocListener<NearYouBloc, NearYouState>(
+              listenWhen: (previous, current) =>
+                  previous.selection != current.selection &&
+                  (previous.working || previous.prompt != NearYouPrompt.none),
+              listener: (context, state) => KezinSnackbar.show(
+                context,
+                message: context.l10n.feedNearYouApplied,
+              ),
+            ),
+          ],
+          child: InterfaceLanguageListener(
+            onChanged: (context, languageCode) {
+              context.read<FeedBloc>().add(const FeedEvent.languageChanged());
+              context.read<FilterOptionsBloc>().add(
+                FilterOptionsEvent.started(languageCode: languageCode),
+              );
+              context.read<PopularPlacesBloc>().add(
+                const PopularPlacesEvent.started(),
+              );
+              context.read<NearYouBloc>().add(
+                NearYouEvent.languageChanged(
+                  cityId: cityId,
+                  languageCode: languageCode,
+                ),
               );
             },
-          ),
-          // The snackbar tells a choice of the person (a district picked, a
-          // position allowed), not the selection read back at the start.
-          BlocListener<NearYouBloc, NearYouState>(
-            listenWhen: (previous, current) =>
-                previous.selection != current.selection &&
-                (previous.working || previous.prompt != NearYouPrompt.none),
-            listener: (context, state) => KezinSnackbar.show(
-              context,
-              message: context.l10n.feedNearYouApplied,
-            ),
-          ),
-        ],
-        child: InterfaceLanguageListener(
-          onChanged: (context, languageCode) {
-            context.read<FeedBloc>().add(const FeedEvent.languageChanged());
-            context.read<FilterOptionsBloc>().add(
-              FilterOptionsEvent.started(languageCode: languageCode),
-            );
-            context.read<PopularPlacesBloc>().add(
-              const PopularPlacesEvent.started(),
-            );
-            context.read<NearYouBloc>().add(
-              NearYouEvent.languageChanged(
-                cityId: cityId,
-                languageCode: languageCode,
+            child: FeedScrollView(
+              createFilterPanel: createFilterPanel,
+              createSearch: createSearch,
+              onCreateEvent: onCreateEvent,
+              onOpenPlace: onOpenPlace,
+              onOpenAllPlaces: onOpenAllPlaces,
+              onOpenEvent: onOpenEvent,
+              onOpenOrganizer: onOpenOrganizer,
+              onWidenFilters: () => unawaited(
+                FeedFilterSheet.openAndApply(
+                  context,
+                  create: createFilterPanel,
+                ),
               ),
-            );
-          },
-          child: FeedScrollView(
-            createFilterPanel: createFilterPanel,
-            createSearch: createSearch,
-            onCreateEvent: onCreateEvent,
-            onOpenPlace: onOpenPlace,
-            onOpenAllPlaces: onOpenAllPlaces,
-            onOpenEvent: onOpenEvent,
-            onOpenOrganizer: onOpenOrganizer,
-            onWidenFilters: () => unawaited(
-              FeedFilterSheet.openAndApply(context, create: createFilterPanel),
             ),
           ),
         ),

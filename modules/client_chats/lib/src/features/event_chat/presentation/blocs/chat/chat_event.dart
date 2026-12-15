@@ -12,6 +12,12 @@ class ChatStarted extends ChatEvent {
   const ChatStarted();
 }
 
+/// The person came back from a page opened over the chat, such as "Block":
+/// what the server shows them may differ now (BRQ-09 AC7).
+class ChatReturned extends ChatEvent {
+  const ChatReturned();
+}
+
 /// The list reached its oldest message.
 class ChatOlderRequested extends ChatEvent {
   const ChatOlderRequested();

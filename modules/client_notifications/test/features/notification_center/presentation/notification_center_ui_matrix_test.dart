@@ -109,6 +109,49 @@ void main() {
     });
   });
 
+  group('opened again (BRQ-10 S1, AC9)', () {
+    /// Another page covers the center, then Back: the person is on the tab
+    /// again, as after leaving it for another tab.
+    Future<void> coverAndReturn(
+      WidgetTester tester, {
+      required void Function() whileCovered,
+    }) async {
+      final navigator =
+          tester.state<NavigatorState>(
+            find.byType(Navigator).first,
+          )..push(
+            PageRouteBuilder<void>(pageBuilder: (_, _, _) => const SizedBox()),
+          );
+      await settleClient(tester);
+      whileCovered();
+      navigator.pop();
+      await settleClient(tester);
+    }
+
+    testWidgets('the new items and the tab count show without pulling', (
+      tester,
+    ) async {
+      await start(
+        tester,
+        seed: (server) => server.add(id: 'a', title: 'Old'),
+      );
+      expect(_item('Old'), findsOneWidget);
+      expect(sl<NotificationUnreadTracker>().count, 1);
+
+      await coverAndReturn(
+        tester,
+        whileCovered: () => _server
+          ..add(id: 'b', title: 'Newer')
+          ..add(id: 'c', title: 'Newest'),
+      );
+
+      expect(_item('Old'), findsOneWidget);
+      expect(_item('Newer'), findsOneWidget);
+      expect(_item('Newest'), findsOneWidget);
+      expect(sl<NotificationUnreadTracker>().count, 3);
+    });
+  });
+
   group('every type with its text, glyph, read state and target', () {
     for (final locale in const [Locale('en'), Locale('ru')]) {
       for (final type in notificationTypeCases) {

@@ -37,7 +37,11 @@ class ChatScreen extends StatelessWidget implements AutoRouteWrapper {
           current.status == ChatLoadStatus.ready,
       listener: (context, state) =>
           context.read<ChatBloc>().add(const ChatLiveStarted()),
-      child: const _ChatBody(),
+      child: ScreenReturnListener(
+        onReturn: (context) =>
+            context.read<ChatBloc>().add(const ChatReturned()),
+        child: const _ChatBody(),
+      ),
     ),
   );
 }

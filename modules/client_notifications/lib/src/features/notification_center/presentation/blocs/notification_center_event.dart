@@ -9,7 +9,13 @@ sealed class NotificationCenterEvent extends Equatable {
 
 /// The center opened, or the user pulled to refresh or tapped "Try again".
 class NotificationCenterStarted extends NotificationCenterEvent {
-  const NotificationCenterStarted();
+  const NotificationCenterStarted({this.silent = false});
+
+  /// The person came back to a list already shown: a failure keeps it.
+  final bool silent;
+
+  @override
+  List<Object?> get props => [silent];
 }
 
 class NotificationTapped extends NotificationCenterEvent {

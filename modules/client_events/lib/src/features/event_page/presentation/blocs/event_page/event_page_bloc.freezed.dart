@@ -140,6 +140,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class EventPageViewerChanged implements EventPageEvent {
+  const EventPageViewerChanged();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPageViewerChanged);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'EventPageEvent.viewerChanged()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$EventPageState {
 
  StateStatus get status;/// Set only with a successful load.

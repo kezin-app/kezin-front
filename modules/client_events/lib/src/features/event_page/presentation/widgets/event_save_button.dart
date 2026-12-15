@@ -15,17 +15,24 @@ class EventSaveButton extends StatelessWidget {
 
   final VoidCallback onGuestTap;
 
+  /// The saved flag of the loaded page, false for a guest; null while there
+  /// is no page.
+  static bool? _savedOf(EventPageState state) {
+    final event = state.event;
+    return event == null ? null : event.viewer?.isSaved ?? false;
+  }
+
   @override
   Widget build(BuildContext context) => MultiBlocListener(
     listeners: [
       BlocListener<EventPageBloc, EventPageState>(
         listenWhen: (previous, current) =>
-            previous.event?.viewer?.isSaved != current.event?.viewer?.isSaved,
+            _savedOf(previous) != _savedOf(current),
         listener: (context, state) {
-          final viewer = state.event?.viewer;
-          if (viewer == null) return;
+          final isSaved = _savedOf(state);
+          if (isSaved == null) return;
           context.read<EventSaveBloc>().add(
-            EventSaveEvent.synced(isSaved: viewer.isSaved),
+            EventSaveEvent.synced(isSaved: isSaved),
           );
         },
       ),

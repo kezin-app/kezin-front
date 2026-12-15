@@ -272,6 +272,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class FeedViewerChanged implements FeedEvent {
+  const FeedViewerChanged();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedViewerChanged);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'FeedEvent.viewerChanged()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$FeedState {
 
  StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry

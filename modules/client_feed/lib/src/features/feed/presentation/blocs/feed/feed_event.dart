@@ -22,4 +22,8 @@ sealed class FeedEvent with _$FeedEvent {
   /// The interface language changed (BRQ-14 AC2): the texts of the cards load
   /// again in it.
   const factory FeedEvent.languageChanged() = FeedLanguageChanged;
+
+  /// The person signed in or out: the feed on screen was built for another
+  /// viewer and loads again.
+  const factory FeedEvent.viewerChanged() = FeedViewerChanged;
 }

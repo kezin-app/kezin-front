@@ -119,4 +119,37 @@ void main() {
 
     verify(() => useCase(any())).called(1);
   });
+
+  test('a new viewer reloads at once and an answer for the old one is '
+      'discarded', () async {
+    final guestAnswer = Completer<Either<Failure, EventPageDetail>>();
+    when(() => useCase(any())).thenAnswer((_) => guestAnswer.future);
+    final bloc = build()..add(const EventPageEvent.started());
+    await Future<void>.delayed(Duration.zero);
+
+    when(() => useCase(any())).thenAnswer(
+      (_) async => Right(eventDetail(joinedCount: 7)),
+    );
+    bloc.add(const EventPageEvent.viewerChanged());
+    await bloc.stream.firstWhere((s) => s.status.isSuccess);
+    guestAnswer.complete(Right(eventDetail(joinedCount: 2)));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(bloc.state.event?.joinedCount, 7);
+    verify(() => useCase(any())).called(2);
+  });
+
+  test('a loaded page drops the old view while it reloads', () async {
+    answerWith(Right(eventDetail()));
+    final bloc = build()..add(const EventPageEvent.started());
+    await bloc.stream.firstWhere((s) => s.status.isSuccess);
+
+    final completer = Completer<Either<Failure, EventPageDetail>>();
+    when(() => useCase(any())).thenAnswer((_) => completer.future);
+    bloc.add(const EventPageEvent.viewerChanged());
+    await Future<void>.delayed(Duration.zero);
+
+    expect(bloc.state.status.isLoading, isTrue);
+    expect(bloc.state.event, isNull);
+  });
 }

@@ -46,17 +46,22 @@ class NotificationCenterBloc
       // A retry keeps the error on screen (its Retry button shows the
       // loading state) until the answer replaces it.
       emit(state.copyWith(status: NotificationCenterStatus.loading));
-    } else if (state.items.isEmpty) {
+    } else if (state.items.isEmpty && !event.silent) {
       emit(const NotificationCenterState());
     }
+    final keepOnFailure =
+        event.silent && state.status == NotificationCenterStatus.ready;
     final result = await _load(userId);
     result.fold(
-      (failure) => emit(
-        state.copyWith(
-          status: NotificationCenterStatus.failed,
-          failure: failure,
-        ),
-      ),
+      (failure) {
+        if (keepOnFailure) return;
+        emit(
+          state.copyWith(
+            status: NotificationCenterStatus.failed,
+            failure: failure,
+          ),
+        );
+      },
       (list) => emit(
         state.copyWith(
           status: NotificationCenterStatus.ready,

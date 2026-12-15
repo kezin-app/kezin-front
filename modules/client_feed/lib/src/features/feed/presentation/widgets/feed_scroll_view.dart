@@ -79,6 +79,7 @@ class _FeedScrollViewState extends State<FeedScrollView> {
 
   @override
   Widget build(BuildContext context) {
+    CurrentViewerScope.watchUserId(context);
     final signedIn = context.read<CurrentUserReader>().userId != null;
     return MainTabScrollToTop(
       controller: _controller,

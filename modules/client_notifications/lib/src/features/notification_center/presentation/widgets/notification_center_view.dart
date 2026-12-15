@@ -35,7 +35,14 @@ class NotificationCenterView extends StatelessWidget {
       onChanged: (context, _) => context.read<NotificationCenterBloc>().add(
         const NotificationCenterStarted(),
       ),
-      child: _ReloadOnPush(child: _CenterBody(banner: banner)),
+      // Opened again: the list and the tab badge are read anew (BRQ-10 S1,
+      // AC9).
+      child: ScreenReturnListener(
+        onReturn: (context) => context.read<NotificationCenterBloc>().add(
+          const NotificationCenterStarted(silent: true),
+        ),
+        child: _ReloadOnPush(child: _CenterBody(banner: banner)),
+      ),
     ),
   );
 }
