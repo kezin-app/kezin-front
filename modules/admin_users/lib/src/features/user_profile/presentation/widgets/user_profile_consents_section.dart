@@ -5,10 +5,11 @@ import 'package:admin_users/src/features/user_profile/presentation/extensions/us
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The consents C1, C2 and C5, each on its own: given or not given, the time
-/// of its latest record and the version of every document under the name of
-/// the document (BRQ-13 S3 step 2). The screen shows the section only for the
-/// views that carry consents (R7, AC8).
+/// The consent records of C1, C2 and C5, each on its own: where it stands
+/// now, then its earlier records, each given or not, with its time and the
+/// version of every document under the name of the document (BRQ-13 S3 step
+/// 2). The screen shows the section only for the views that carry consents
+/// (R7, AC8).
 class UserProfileConsentsSection extends StatelessWidget {
   const UserProfileConsentsSection({required this.states, super.key});
 
@@ -26,18 +27,13 @@ class UserProfileConsentsSection extends StatelessWidget {
             KezinCaseFact(
               label: state.type.label(l10n),
               value: [
-                if (state.recordedAt case final recordedAt?)
-                  l10n.profileConsentLine(
-                    state.label(l10n),
-                    format.dateTime(recordedAt),
-                  )
-                else
-                  state.label(l10n),
-                for (final document in state.documents)
-                  l10n.profileConsentDocument(
-                    document.name(l10n),
-                    document.version,
-                  ),
+                ...state.lines(l10n, format),
+                if (state.earlier.isNotEmpty) ...[
+                  '',
+                  l10n.profileConsentEarlier,
+                  for (final record in state.earlier)
+                    ...record.lines(l10n, format),
+                ],
               ].join('\n'),
             ),
         ],

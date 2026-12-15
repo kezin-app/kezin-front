@@ -46,7 +46,8 @@ final class UserConsent extends Equatable {
   List<Object?> get props => [type, granted, recordedAt, documents];
 }
 
-/// Where one consent stands now: what its latest record says.
+/// Where one consent stood after one of its records: the latest record is
+/// where it stands now, with the records before it in [earlier].
 final class UserConsentState extends Equatable {
   const UserConsentState({
     required this.type,
@@ -54,6 +55,7 @@ final class UserConsentState extends Equatable {
     this.withdrawn = false,
     this.recordedAt,
     this.documents = const [],
+    this.earlier = const [],
   });
 
   final UserConsentType type;
@@ -62,14 +64,24 @@ final class UserConsentState extends Equatable {
   /// Not given now, after it was given before.
   final bool withdrawn;
 
-  /// The time of the latest record; null when there is none.
+  /// The time of the record; null when the consent has none.
   final DateTime? recordedAt;
 
-  /// The documents of the latest record.
+  /// The documents of the record.
   final List<UserConsentDocument> documents;
 
+  /// The records before this one, the newest first.
+  final List<UserConsentState> earlier;
+
   @override
-  List<Object?> get props => [type, granted, withdrawn, recordedAt, documents];
+  List<Object?> get props => [
+    type,
+    granted,
+    withdrawn,
+    recordedAt,
+    documents,
+    earlier,
+  ];
 }
 
 /// A legal hold on the account (read-only here; Story 203.4 manages them).
@@ -186,8 +198,9 @@ final class UserProfile extends Equatable {
   /// The case that gave a moderator the `case_linked` view.
   final String? linkedCaseId;
 
-  /// C1, C2 and C5, each with where it stands: [consents] is the history, so
-  /// the latest record of a type is its current state.
+  /// C1, C2 and C5, each with where it stands and its earlier records:
+  /// [consents] is the history, so the latest record of a type is its current
+  /// state.
   List<UserConsentState> get consentStates => [
     for (final type in UserConsentType.values) _stateOf(type),
   ];
@@ -195,16 +208,29 @@ final class UserProfile extends Equatable {
   UserConsentState _stateOf(UserConsentType type) {
     final history = consents.where((consent) => consent.type == type).toList()
       ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
-    if (history.isEmpty) {
-      return UserConsentState(type: type, granted: false);
+    final states = <UserConsentState>[];
+    var given = false;
+    for (final record in history) {
+      given = given || record.granted;
+      states.add(
+        UserConsentState(
+          type: type,
+          granted: record.granted,
+          withdrawn: !record.granted && given,
+          recordedAt: record.recordedAt,
+          documents: record.documents,
+        ),
+      );
     }
-    final latest = history.last;
+    if (states.isEmpty) return UserConsentState(type: type, granted: false);
+    final current = states.removeLast();
     return UserConsentState(
       type: type,
-      granted: latest.granted,
-      withdrawn: !latest.granted && history.any((consent) => consent.granted),
-      recordedAt: latest.recordedAt,
-      documents: latest.documents,
+      granted: current.granted,
+      withdrawn: current.withdrawn,
+      recordedAt: current.recordedAt,
+      documents: current.documents,
+      earlier: states.reversed.toList(),
     );
   }
 

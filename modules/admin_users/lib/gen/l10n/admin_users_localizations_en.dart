@@ -316,6 +316,9 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get profileConsentNotGiven => 'Not given';
 
   @override
+  String get profileConsentEarlier => 'Earlier records';
+
+  @override
   String profileConsentDocument(String name, String version) {
     return '$name · version $version';
   }

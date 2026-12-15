@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/gen/l10n/admin_users_localizations.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_access_reason.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_privacy_level.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
@@ -47,6 +48,19 @@ extension UserConsentStateLabelX on UserConsentState {
         ? l10n.profileConsentWithdrawn
         : l10n.profileConsentNotGiven;
   }
+
+  /// The record in words: its state and time, then its documents.
+  List<String> lines(
+    AdminUsersLocalizations l10n,
+    AdminUsersFormatter format,
+  ) => [
+    if (recordedAt case final recordedAt?)
+      l10n.profileConsentLine(label(l10n), format.dateTime(recordedAt))
+    else
+      label(l10n),
+    for (final document in documents)
+      l10n.profileConsentDocument(document.name(l10n), document.version),
+  ];
 }
 
 extension UserConsentDocumentLabelX on UserConsentDocument {

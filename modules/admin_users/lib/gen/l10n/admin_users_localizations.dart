@@ -674,6 +674,12 @@ abstract class AdminUsersLocalizations {
   /// **'Not given'**
   String get profileConsentNotGiven;
 
+  /// No description provided for @profileConsentEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier records'**
+  String get profileConsentEarlier;
+
   /// No description provided for @profileConsentDocument.
   ///
   /// In en, this message translates to:

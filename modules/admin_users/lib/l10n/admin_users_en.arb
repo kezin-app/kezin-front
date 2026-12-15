@@ -129,6 +129,7 @@
     }
   },
   "profileConsentNotGiven": "Not given",
+  "profileConsentEarlier": "Earlier records",
   "profileConsentDocument": "{name} · version {version}",
   "@profileConsentDocument": {
     "placeholders": {

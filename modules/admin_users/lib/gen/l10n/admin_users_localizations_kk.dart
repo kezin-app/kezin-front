@@ -316,6 +316,9 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get profileConsentNotGiven => 'Берілмеген';
 
   @override
+  String get profileConsentEarlier => 'Алдыңғы жазбалар';
+
+  @override
   String profileConsentDocument(String name, String version) {
     return '$name · нұсқа $version';
   }

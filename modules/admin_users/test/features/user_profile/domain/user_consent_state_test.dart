@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/profile_fixtures.dart';
 
-/// The profile shows each consent as it stands: the latest record of its
-/// type (BRQ-13 S3 step 2).
+/// The profile shows each consent as it stands, the latest record of its
+/// type, and keeps the records before it (BRQ-13 S3 step 2).
 void main() {
   UserConsent record(int day, {required bool granted, String version = '1'}) =>
       UserConsent(
@@ -75,5 +75,29 @@ void main() {
     expect(state.granted, isTrue);
     expect(state.withdrawn, isFalse);
     expect(state.documents.single.version, '3');
+  });
+
+  test('the earlier records are kept, the newest first', () {
+    final state = c2([
+      record(1, granted: false),
+      record(3, granted: false, version: '3'),
+      record(2, granted: true, version: '2'),
+      record(4, granted: true, version: '4'),
+    ]);
+
+    expect(state.documents.single.version, '4');
+    expect(
+      state.earlier.map((record) => record.documents.single.version),
+      ['3', '2', '1'],
+    );
+    // Withdrawn only after it had been given.
+    expect(
+      state.earlier.map((record) => record.withdrawn),
+      [true, false, false],
+    );
+  });
+
+  test('one record has no earlier ones', () {
+    expect(c2([record(1, granted: true)]).earlier, isEmpty);
   });
 }

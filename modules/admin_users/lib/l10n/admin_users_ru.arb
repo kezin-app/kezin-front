@@ -119,6 +119,7 @@
   "profileConsentWithdrawn": "Не дано (отозвано)",
   "profileConsentLine": "{state} · {time}",
   "profileConsentNotGiven": "Не дано",
+  "profileConsentEarlier": "Предыдущие записи",
   "profileConsentDocument": "{name} · версия {version}",
   "profileDocumentTermsOfService": "Пользовательское соглашение",
   "profileDocumentPrivacyPolicy": "Политика конфиденциальности",

@@ -119,6 +119,7 @@
   "profileConsentWithdrawn": "Берілмеген (қайтарылған)",
   "profileConsentLine": "{state} · {time}",
   "profileConsentNotGiven": "Берілмеген",
+  "profileConsentEarlier": "Алдыңғы жазбалар",
   "profileConsentDocument": "{name} · нұсқа {version}",
   "profileDocumentTermsOfService": "Пайдаланушы келісімі",
   "profileDocumentPrivacyPolicy": "Құпиялылық саясаты",

@@ -15,6 +15,7 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
@@ -292,6 +293,63 @@ void main() {
       expect(find.text('Consents'), findsNothing);
       expect(find.text('C1 · Personal data'), findsNothing);
     });
+  });
+
+  testWidgets('a consent lists its earlier records under its state', (
+    tester,
+  ) async {
+    UserConsent record(int day, String version, {required bool granted}) =>
+        UserConsent(
+          type: UserConsentType.c2,
+          granted: granted,
+          recordedAt: DateTime.utc(2026, 11, day),
+          documents: [
+            UserConsentDocument(
+              documentType: 'consent_c2_location',
+              version: version,
+            ),
+          ],
+        );
+    final profile = profileOf(UserPrivacyLevel.full);
+    answer(
+      Right(
+        OpenedUserProfile(
+          profile: UserProfile(
+            userId: profile.userId,
+            level: profile.level,
+            status: profile.status,
+            signInMethods: profile.signInMethods,
+            phoneVerified: profile.phoneVerified,
+            isCommercial: profile.isCommercial,
+            createdAt: profile.createdAt,
+            stats: profile.stats,
+            legalHolds: const [],
+            consents: [
+              record(2, '1.0', granted: true),
+              record(5, '1.1', granted: false),
+            ],
+          ),
+          canApplyAction: true,
+        ),
+      ),
+    );
+    await pump(tester, caseId: 'c');
+
+    final value = tester
+        .widgetList<Text>(find.textContaining('Earlier records'))
+        .single
+        .data;
+    expect(
+      value,
+      matches(
+        RegExp(
+          r'^Not given \(withdrawn\) · .+\n.+ · version 1\.1\n\n'
+          r'Earlier records\nGiven · .+\n.+ · version 1\.0$',
+        ),
+      ),
+    );
+    // A consent without a record still says so.
+    expect(find.text('Not given'), findsNWidgets(2));
   });
 
   group('the profile', () {
