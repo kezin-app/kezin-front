@@ -31,7 +31,13 @@ class AccountRestrictedScreen extends StatelessWidget {
 
   void _appeal(BuildContext context, String appealCaseId) {
     unawaited(
-      context.router.pushPath(ClientSafetyPaths.appealOf(appealCaseId)),
+      context.router.pushPath(
+        // The value is the moderation decision the refusal names, not a case.
+        ClientSafetyPaths.appealOf(
+          appealCaseId,
+          subject: AppealSubject.moderationDecision.name,
+        ),
+      ),
     );
   }
 

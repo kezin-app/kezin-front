@@ -78,6 +78,7 @@ void main() {
       ).thenAnswer((_) async => null);
       when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
       when(() => bloc.add(any())).thenReturn(null);
+      when(() => bloc.isClosed).thenReturn(false);
       when(bloc.close).thenAnswer((_) async {});
     });
 
@@ -194,6 +195,48 @@ void main() {
           ClientProfilePaths.requestDetailOf('req-7'),
         ),
       ).called(1);
+    });
+
+    testWidgets('coming back from a request reloads the list (C-07)', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [item('req-7')],
+          },
+        ),
+      );
+
+      await tester.tap(find.text('Join request'));
+      await tester.pump();
+
+      verify(() => bloc.add(const MyRequestsEvent.started())).called(1);
+    });
+
+    testWidgets('a report row names its target and category', (tester) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [
+              item(
+                'rep',
+                type: 'report',
+                subject: 'KZ-2026-000123',
+                targetType: 'message',
+                categoryLabel: 'Spam',
+              ),
+              item('join'),
+            ],
+          },
+        ),
+      );
+
+      expect(find.textContaining('Message · Spam'), findsOneWidget);
     });
 
     testWidgets('no requests: the empty state explains what appears (A17)', (

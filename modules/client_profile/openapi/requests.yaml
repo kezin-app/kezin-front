@@ -333,6 +333,31 @@ components:
         BRQ-11 A10). report: received, in_review, answered, closed (BRQ-11 4.6). export: preparing, ready,
         expired (BRQ-02 4.6). moderation_decision: applied, appealed, upheld, lifted. Plain string in
         this slice: a value this client does not know is shown generically, never a decoding failure.'
+    RequestReportTargetType:
+      type: string
+      enum:
+      - event
+      - user
+      - avatar
+      - cover_photo
+      - message
+      - invitation
+      - platform
+      - photo
+    RequestReportCategory:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - label
+      properties:
+        code:
+          type: string
+          pattern: ^r([1-9]|1[0-7])$
+          description: Report category R1-R17.
+        label:
+          type: string
+          description: The category name in the user's language.
     RequestSubject:
       type: object
       additionalProperties: true
@@ -341,9 +366,22 @@ components:
       - label
       - event_id
       - case_number
+      - target_type
+      - category
       properties:
         kind:
           type: string
+        target_type:
+          oneOf:
+          - $ref: '#/components/schemas/RequestReportTargetType'
+          - type: 'null'
+          description: What a report row is about; null for other request types. Trace BRQ-11 S2.
+        category:
+          oneOf:
+          - $ref: '#/components/schemas/RequestReportCategory'
+          - type: 'null'
+          description: The category the user chose on a report row; null for other request types. Trace
+            BRQ-11 S2.
         label:
           type: string
           description: Event title exactly as written, the localized "Account", or the case number. Trace

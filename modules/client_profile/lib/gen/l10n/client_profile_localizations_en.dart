@@ -810,4 +810,28 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get commercialScreenTitle => 'Commercial activity';
+
+  @override
+  String get requestTargetEvent => 'Event';
+
+  @override
+  String get requestTargetUser => 'User';
+
+  @override
+  String get requestTargetAvatar => 'Profile photo';
+
+  @override
+  String get requestTargetCoverPhoto => 'Event cover';
+
+  @override
+  String get requestTargetMessage => 'Message';
+
+  @override
+  String get requestTargetInvitation => 'Invitation';
+
+  @override
+  String get requestTargetPlatform => 'Kezin';
+
+  @override
+  String get requestTargetPhoto => 'Photo';
 }

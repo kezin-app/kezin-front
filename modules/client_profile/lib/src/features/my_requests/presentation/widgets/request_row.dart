@@ -34,10 +34,15 @@ class RequestRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final date = DateFormat.yMMMd(locale).format(item.createdAt.toLocal());
+    final about = l10n.requestReportSummary(
+      item.targetType,
+      item.categoryLabel,
+    );
     return KezinRequestRow(
       type: l10n.requestTypeLabel(item.type),
       subject: item.subjectLabel,
-      meta: DateFormat.yMMMd(locale).format(item.createdAt.toLocal()),
+      meta: about == null ? date : '$about · $date',
       status: _status,
       statusLabel: l10n.requestStatusLabel(item.statusDetail),
       showDivider: showDivider,

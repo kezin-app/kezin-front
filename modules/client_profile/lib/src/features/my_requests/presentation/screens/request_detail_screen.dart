@@ -169,6 +169,16 @@ class _Detail extends StatelessWidget {
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: KezinSpacing.spacing4),
+        if (l10n.requestReportSummary(
+              detail.targetType,
+              detail.categoryLabel,
+            )
+            case final about?)
+          Text(
+            about,
+            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        const SizedBox(height: KezinSpacing.spacing4),
         Text(
           l10n.requestStatusLabel(detail.statusDetail),
           style: text.titleMedium?.copyWith(color: scheme.primary),

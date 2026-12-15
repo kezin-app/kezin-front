@@ -58,6 +58,8 @@ class RequestDetail extends Equatable {
     required this.actions,
     required this.refs,
     this.deadlineAt,
+    this.targetType,
+    this.categoryLabel,
     this.reason,
     this.replyOutcome,
   });
@@ -70,6 +72,13 @@ class RequestDetail extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? deadlineAt;
+
+  /// What a report row is about (`event`, `user`, `message`, …); null for
+  /// other request types (BRQ-11 S2).
+  final String? targetType;
+
+  /// The category the reporter chose, localized; null for other types.
+  final String? categoryLabel;
 
   /// The localized reason of a decision or a rejection.
   final String? reason;
@@ -91,6 +100,8 @@ class RequestDetail extends Equatable {
     createdAt,
     updatedAt,
     deadlineAt,
+    targetType,
+    categoryLabel,
     reason,
     replyOutcome,
     timeline,

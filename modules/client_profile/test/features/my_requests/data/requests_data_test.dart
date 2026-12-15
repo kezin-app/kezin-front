@@ -15,6 +15,7 @@ Map<String, Object?> _item(
   String type = 'join_request',
   String status = 'under_review',
   String detail = 'pending',
+  Map<String, Object?> subject = const {},
 }) => {
   'request_id': id,
   'type': type,
@@ -25,6 +26,9 @@ Map<String, Object?> _item(
     'label': 'Hike',
     'event_id': null,
     'case_number': null,
+    'target_type': null,
+    'category': null,
+    ...subject,
   },
   'created_at': created,
   'updated_at': created,
@@ -93,6 +97,48 @@ void main() {
     expect(items?.first.subjectLabel, 'Hike');
     verify(() => remote.list(RequestGroup.completed)).called(1);
   });
+
+  test(
+    'a report row keeps its target and category, other rows have none',
+    () async {
+      when(() => remote.list(any())).thenAnswer(
+        (_) async => RequestPageResponse.fromJson({
+          'items': [
+            _item(
+              'report',
+              '2026-11-21T10:00:00Z',
+              type: 'report',
+              subject: {
+                'kind': 'case',
+                'label': 'KZ-2026-000123',
+                'case_number': 'KZ-2026-000123',
+                'target_type': 'message',
+                'category': {'code': 'r11', 'label': 'Spam'},
+              },
+            ),
+            _item('join', '2026-11-20T10:00:00Z'),
+          ],
+          'pagination': {
+            'page': 1,
+            'limit': 100,
+            'total_items': 2,
+            'total_pages': 1,
+            'has_next': false,
+            'has_previous': false,
+          },
+        }),
+      );
+
+      final items = (await repository.list(
+        RequestGroupFilter.active,
+      )).toOption().toNullable();
+
+      expect(items?.first.targetType, 'message');
+      expect(items?.first.categoryLabel, 'Spam');
+      expect(items?.last.targetType, isNull);
+      expect(items?.last.categoryLabel, isNull);
+    },
+  );
 
   test('a type and a state this client does not know pass through', () async {
     when(() => remote.list(any())).thenAnswer(

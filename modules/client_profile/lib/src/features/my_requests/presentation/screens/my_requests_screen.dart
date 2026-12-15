@@ -98,6 +98,16 @@ class _Body extends StatelessWidget {
 
   final MyRequestsState state;
 
+  /// Opens a request and reloads the list on return: what was done there
+  /// (cancel, an appeal) moves the request between the chips.
+  Future<void> _open(BuildContext context, String requestId) async {
+    final bloc = context.read<MyRequestsBloc>();
+    await context.router.pushPath<Object?>(
+      ClientProfilePaths.requestDetailOf(requestId),
+    );
+    if (!bloc.isClosed) bloc.add(const MyRequestsEvent.started());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -169,11 +179,7 @@ class _Body extends StatelessWidget {
                     key: ValueKey(item.id),
                     item: item,
                     showDivider: index < items.length - 1,
-                    onTap: () => unawaited(
-                      context.router.pushPath(
-                        ClientProfilePaths.requestDetailOf(item.id),
-                      ),
-                    ),
+                    onTap: () => unawaited(_open(context, item.id)),
                   ),
               ],
             ),

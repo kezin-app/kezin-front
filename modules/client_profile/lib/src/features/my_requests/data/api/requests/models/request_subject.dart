@@ -2,6 +2,9 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'request_report_category.dart';
+import 'request_report_target_type.dart';
+
 part 'request_subject.g.dart';
 
 @JsonSerializable(
@@ -12,6 +15,12 @@ part 'request_subject.g.dart';
 class RequestSubject {
   const RequestSubject({
     required this.kind,
+
+    /// What a report row is about; null for other request types. Trace BRQ-11 S2.
+    required this.targetType,
+
+    /// The category the user chose on a report row; null for other request types. Trace BRQ-11 S2.
+    required this.category,
 
     /// Event title exactly as written, the localized "Account", or the case number. Trace BRQ-02 S8.2.
     required this.label,
@@ -28,6 +37,19 @@ class RequestSubject {
   @JsonKey(required: true, disallowNullValue: true)
   final String kind;
 
+  /// What a report row is about; null for other request types. Trace BRQ-11 S2.
+  @JsonKey(
+    name: "target_type",
+    required: true,
+    fromJson: RequestSubject._read_targetType,
+    toJson: RequestSubject._write_targetType,
+  )
+  final RequestReportTargetType? targetType;
+
+  /// The category the user chose on a report row; null for other request types. Trace BRQ-11 S2.
+  @JsonKey(required: true)
+  final RequestReportCategory? category;
+
   /// Event title exactly as written, the localized "Account", or the case number. Trace BRQ-02 S8.2.
   @JsonKey(required: true, disallowNullValue: true)
   final String label;
@@ -41,6 +63,8 @@ class RequestSubject {
 
   static const _knownKeys = <String>{
     "kind",
+    "target_type",
+    "category",
     "label",
     "event_id",
     "case_number",
@@ -52,6 +76,12 @@ class RequestSubject {
     includeToJson: false,
   )
   final Map<String, Object?> additionalProperties;
+
+  static RequestReportTargetType? _read_targetType(Object? value) =>
+      value == null ? null : RequestReportTargetType.fromJson(value);
+
+  static Object? _write_targetType(RequestReportTargetType? value) =>
+      value?.toJson();
 
   static Object? _extras(Map map, String _) => {
     for (final entry in map.entries)

@@ -969,5 +969,37 @@
     }
   },
   "profileSettings": "Settings",
-  "commercialScreenTitle": "Commercial activity"
+  "commercialScreenTitle": "Commercial activity",
+  "requestTargetEvent": "Event",
+  "@requestTargetEvent": {
+    "description": "What a report is about."
+  },
+  "requestTargetUser": "User",
+  "@requestTargetUser": {
+    "description": "What a report is about."
+  },
+  "requestTargetAvatar": "Profile photo",
+  "@requestTargetAvatar": {
+    "description": "What a report is about."
+  },
+  "requestTargetCoverPhoto": "Event cover",
+  "@requestTargetCoverPhoto": {
+    "description": "What a report is about."
+  },
+  "requestTargetMessage": "Message",
+  "@requestTargetMessage": {
+    "description": "What a report is about."
+  },
+  "requestTargetInvitation": "Invitation",
+  "@requestTargetInvitation": {
+    "description": "What a report is about."
+  },
+  "requestTargetPlatform": "Kezin",
+  "@requestTargetPlatform": {
+    "description": "What a report is about."
+  },
+  "requestTargetPhoto": "Photo",
+  "@requestTargetPhoto": {
+    "description": "What a report is about."
+  }
 }

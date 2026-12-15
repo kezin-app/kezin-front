@@ -42,6 +42,8 @@ class RequestsRepositoryImpl implements RequestsRepository {
               createdAt: item.createdAt,
               updatedAt: item.updatedAt,
               deadlineAt: item.deadlineAt,
+              targetType: item.subject.targetType?.value,
+              categoryLabel: item.subject.category?.label,
             ),
         ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       });
@@ -59,6 +61,8 @@ class RequestsRepositoryImpl implements RequestsRepository {
           createdAt: response.createdAt,
           updatedAt: response.updatedAt,
           deadlineAt: response.deadlineAt,
+          targetType: response.subject.targetType?.value,
+          categoryLabel: response.subject.category?.label,
           reason: response.reason,
           replyOutcome: response.replyOutcome,
           timeline: [

@@ -8,7 +8,9 @@
 # field, and the contract needs an explicit null to clear the last three, so
 # the mapper sends all five as extra keys.
 # The invitations slice (Story 106.1) is `openapi/invitations.yaml`: the
-# `invitations_*` operations and the invitation spam report of Epic 106.
+# `invitations_*` operations of Epic 106. Its invitation spam report is
+# `openapi/invitation_spam_report.yaml`, generated with every status as a
+# result variant because it has two success statuses.
 # The publish slice (Story 105.4) is `openapi/event_publish.yaml`: the operation
 # `events_create_event`.
 # The author slice (the organizer row of the event editor) is
@@ -86,3 +88,9 @@ swagger_parser:
       output_directory: lib/src/common/invitations/data/api
       generation:
         root_api_class_name: KezinInvitationsApi
+    invitation_spam_report:
+      schema_path: openapi/invitation_spam_report.yaml
+      output_directory: lib/src/common/invitation_reports/data/api
+      generation:
+        root_api_class_name: KezinInvitationSpamReportApi
+        response_mode: all_statuses

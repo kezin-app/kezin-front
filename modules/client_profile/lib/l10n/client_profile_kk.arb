@@ -344,5 +344,13 @@
     }
   },
   "profileSettings": "Баптаулар",
-  "commercialScreenTitle": "Коммерциялық қызмет"
+  "commercialScreenTitle": "Коммерциялық қызмет",
+  "requestTargetEvent": "Іс-шара",
+  "requestTargetUser": "Пайдаланушы",
+  "requestTargetAvatar": "Профиль суреті",
+  "requestTargetCoverPhoto": "Іс-шара мұқабасы",
+  "requestTargetMessage": "Хабарлама",
+  "requestTargetInvitation": "Шақыру",
+  "requestTargetPlatform": "Kezin",
+  "requestTargetPhoto": "Сурет"
 }

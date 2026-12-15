@@ -14,6 +14,29 @@ extension RequestLabels on ClientProfileLocalizations {
     _ => requestTypeOther,
   };
 
+  /// What a report is about; null for a type this client does not know.
+  String? requestTargetLabel(String? targetType) => switch (targetType) {
+    'event' => requestTargetEvent,
+    'user' => requestTargetUser,
+    'avatar' => requestTargetAvatar,
+    'cover_photo' => requestTargetCoverPhoto,
+    'message' => requestTargetMessage,
+    'invitation' => requestTargetInvitation,
+    'platform' => requestTargetPlatform,
+    'photo' => requestTargetPhoto,
+    _ => null,
+  };
+
+  /// "Message · Spam": the target and the category of a report row, or null
+  /// when the row has neither (BRQ-11 S2).
+  String? requestReportSummary(String? targetType, String? categoryLabel) {
+    final parts = [
+      requestTargetLabel(targetType),
+      categoryLabel,
+    ].whereType<String>().where((part) => part.isNotEmpty);
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
   String requestStatusLabel(String statusDetail) => switch (statusDetail) {
     'pending' => requestStatusPending,
     'approved' => requestStatusApproved,

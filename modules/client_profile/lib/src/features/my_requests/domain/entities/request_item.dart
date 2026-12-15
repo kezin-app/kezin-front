@@ -14,6 +14,8 @@ class RequestItem extends Equatable {
     required this.createdAt,
     required this.updatedAt,
     this.deadlineAt,
+    this.targetType,
+    this.categoryLabel,
   });
 
   final String id;
@@ -31,6 +33,13 @@ class RequestItem extends Equatable {
   final DateTime updatedAt;
   final DateTime? deadlineAt;
 
+  /// What a report row is about (`event`, `user`, `message`, …); null for
+  /// other request types (BRQ-11 S2).
+  final String? targetType;
+
+  /// The category the reporter chose, localized; null for other types.
+  final String? categoryLabel;
+
   /// Active (under review) rather than completed.
   bool get isActive => status == 'under_review';
 
@@ -44,5 +53,7 @@ class RequestItem extends Equatable {
     createdAt,
     updatedAt,
     deadlineAt,
+    targetType,
+    categoryLabel,
   ];
 }

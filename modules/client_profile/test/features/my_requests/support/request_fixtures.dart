@@ -9,6 +9,8 @@ RequestItem item(
   String statusDetail = 'pending',
   String subject = 'Hike to Kok Zhailau',
   DateTime? createdAt,
+  String? targetType,
+  String? categoryLabel,
 }) => RequestItem(
   id: id,
   type: type,
@@ -17,6 +19,8 @@ RequestItem item(
   subjectLabel: subject,
   createdAt: createdAt ?? DateTime.utc(2026, 11, 20, 10),
   updatedAt: DateTime.utc(2026, 11, 21, 10),
+  targetType: targetType,
+  categoryLabel: categoryLabel,
 );
 
 RequestDetail detail({

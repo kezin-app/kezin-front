@@ -60,6 +60,19 @@ class _CaseView extends StatelessWidget {
 
   final ReportCase value;
 
+  /// Opens the appeal form and reloads the case once an appeal was filed, so
+  /// the "Appeal" button goes away (BRQ-11 S4).
+  Future<void> _appeal(BuildContext context) async {
+    final bloc = context.read<ReportCaseBloc>();
+    final filed = await context.router.pushPath<bool>(
+      ClientSafetyPaths.appealOf(
+        value.caseId,
+        subject: AppealSubject.caseReply.name,
+      ),
+    );
+    if (filed ?? false) bloc.add(const ReportCaseEvent.started());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -146,14 +159,7 @@ class _CaseView extends StatelessWidget {
             padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
             child: KezinButton(
               label: l10n.caseAppeal,
-              onPressed: () => unawaited(
-                context.router.pushPath(
-                  ClientSafetyPaths.appealOf(
-                    value.caseId,
-                    subject: AppealSubject.caseReply.name,
-                  ),
-                ),
-              ),
+              onPressed: () => unawaited(_appeal(context)),
             ),
           ),
       ],

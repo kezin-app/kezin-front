@@ -63,6 +63,18 @@ class _DecisionView extends StatelessWidget {
 
   final ModerationDecision value;
 
+  /// Opens the appeal form and reloads the decision once an appeal was filed.
+  Future<void> _appeal(BuildContext context) async {
+    final bloc = context.read<ModerationDecisionBloc>();
+    final filed = await context.router.pushPath<bool>(
+      ClientSafetyPaths.appealOf(
+        value.decisionId,
+        subject: AppealSubject.moderationDecision.name,
+      ),
+    );
+    if (filed ?? false) bloc.add(const ModerationDecisionEvent.started());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -116,11 +128,7 @@ class _DecisionView extends StatelessWidget {
               children: [
                 KezinButton(
                   label: l10n.caseAppeal,
-                  onPressed: () => unawaited(
-                    context.router.pushPath(
-                      ClientSafetyPaths.appealOf(value.decisionId),
-                    ),
-                  ),
+                  onPressed: () => unawaited(_appeal(context)),
                 ),
                 if (appealUntil != null)
                   Text(

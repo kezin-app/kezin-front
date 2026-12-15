@@ -1,3 +1,4 @@
+import 'package:client_events/src/common/invitation_reports/data/api/kezin_invitation_spam_report_api.dart';
 import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart';
 import 'package:injectable/injectable.dart';
 
@@ -49,9 +50,10 @@ abstract interface class InvitationRemoteDataSource {
 
 @Singleton(as: InvitationRemoteDataSource)
 class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
-  InvitationRemoteDataSourceImpl(this._api);
+  InvitationRemoteDataSourceImpl(this._api, this._spamReportApi);
 
   final KezinInvitationsApi _api;
+  final KezinInvitationSpamReportApi _spamReportApi;
 
   @override
   Future<InvitationPrivateLinkResponse> getPrivateLink(String eventId) =>
@@ -142,8 +144,16 @@ class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
   Future<ReportCaseCreatedResponse> reportInvitationSpam(
     String invitationId, {
     required String idempotencyKey,
-  }) => _api.reports.reportsCreateInvitationSpamReport(
-    idempotencyKey: idempotencyKey,
-    body: ReportInvitationSpamRequest(invitationId: invitationId),
-  );
+  }) async {
+    final result = await _spamReportApi.reports
+        .reportsCreateInvitationSpamReport(
+          idempotencyKey: idempotencyKey,
+          body: ReportInvitationSpamRequest(invitationId: invitationId),
+        );
+    // A new case (201) and the existing one (200) mean the same to the caller.
+    return switch (result) {
+      ReportsCreateInvitationSpamReport200(:final value) => value,
+      ReportsCreateInvitationSpamReport201(:final value) => value,
+    };
+  }
 }
