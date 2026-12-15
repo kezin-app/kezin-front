@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/presentation/extensions/client_attendance_context_x.dart';
 import 'package:client_attendance/src/features/check_off/domain/entities/roster_view.dart';

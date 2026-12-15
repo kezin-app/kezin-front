@@ -1,12 +1,12 @@
 import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart'
     as api;
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 
 extension AttendanceQrCodeResponseX on api.AttendanceQrCodeResponse {
-  EventQrCode toEntity() => EventQrCode(
+  EventCheckInCode toEntity() => EventCheckInCode(
     token: token,
     validFrom: validFrom,
     validTo: validTo,
@@ -15,7 +15,7 @@ extension AttendanceQrCodeResponseX on api.AttendanceQrCodeResponse {
 }
 
 extension AttendanceSummaryResponseX on api.AttendanceSummaryResponse {
-  AttendanceSummary toEntity() => AttendanceSummary(
+  OrganizerAttendanceSummary toEntity() => OrganizerAttendanceSummary(
     markedCount: markedCount,
     totalCount: totalCount,
     phase: CheckOffPhase.fromKey(phase),

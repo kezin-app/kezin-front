@@ -1,5 +1,5 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/failures/attendance_failure.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
 import 'package:client_attendance/src/common/domain/usecases/tracked_attendance_use_case.dart';
@@ -12,13 +12,13 @@ import 'package:mocktail/mocktail.dart';
 class _MockRepository extends Mock implements AttendanceRepository {}
 
 void main() {
-  final code = EventQrCode(
+  final code = EventCheckInCode(
     token: 'token-0123456789abcdef',
     validFrom: DateTime.utc(2026, 12, 6, 2),
     validTo: DateTime.utc(2026, 12, 6, 10),
     state: EventQrState.active,
   );
-  final summary = AttendanceSummary(
+  final summary = OrganizerAttendanceSummary(
     markedCount: 1,
     totalCount: 10,
     phase: CheckOffPhase.marking,

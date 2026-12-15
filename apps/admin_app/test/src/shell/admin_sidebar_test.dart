@@ -1,5 +1,5 @@
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
-import 'package:admin_app/src/shell/sidebar.dart';
+import 'package:admin_app/src/shell/admin_sidebar.dart';
 import 'package:admin_app/src/shell/sidebar_account_menu.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,13 +94,13 @@ void main() {
     });
   });
 
-  group('Sidebar', () {
-    Sidebar sidebar({
+  group('AdminSidebar', () {
+    AdminSidebar sidebar({
       bool? collapsed,
       ValueChanged<bool>? onCollapsedChanged,
       AdminSectionBadges? badges,
       ValueChanged<AdminSection>? onSelected,
-    }) => Sidebar(
+    }) => AdminSidebar(
       sections: AdminSection.forRole(AdminStaffRole.support),
       selected: AdminSection.users,
       badges: badges ?? AdminSectionBadges(),

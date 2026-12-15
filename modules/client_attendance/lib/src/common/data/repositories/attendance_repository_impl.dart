@@ -1,8 +1,8 @@
 import 'package:client_attendance/src/common/data/datasources/attendance_remote_data_source.dart';
 import 'package:client_attendance/src/common/data/mappers/attendance_failure_mapper.dart';
 import 'package:client_attendance/src/common/data/mappers/attendance_mapper.dart';
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
@@ -17,13 +17,13 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   final AttendanceRemoteDataSource _remote;
 
   @override
-  FutureEither<EventQrCode> getQrCode(String eventId) => _call(
+  FutureEither<EventCheckInCode> getQrCode(String eventId) => _call(
     'getQrCode',
     () async => (await _remote.getQrCode(eventId)).toEntity(),
   );
 
   @override
-  FutureEither<AttendanceSummary> getSummary(String eventId) => _call(
+  FutureEither<OrganizerAttendanceSummary> getSummary(String eventId) => _call(
     'getSummary',
     () async => (await _remote.getSummary(eventId)).toEntity(),
   );
@@ -59,7 +59,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   );
 
   @override
-  FutureEither<AttendanceSummary> submitCheckOff(
+  FutureEither<OrganizerAttendanceSummary> submitCheckOff(
     String eventId, {
     required List<String> markUserIds,
     required List<String> unmarkUserIds,

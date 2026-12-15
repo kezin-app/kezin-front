@@ -1,28 +1,28 @@
 import 'package:client_notifications/gen/l10n/client_notifications_localizations.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 
 /// The settings label of a service notification type (BRQ-10 R1).
 String notificationTypeLabel(
   ClientNotificationsLocalizations l10n,
-  NotificationType type,
+  NotificationKind type,
 ) => switch (type) {
-  NotificationType.joinRequestReceived => l10n.notificationTypeJoinRequests,
-  NotificationType.joinRequestDecided => l10n.notificationTypeRequestAnswers,
-  NotificationType.waitlistPromoted => l10n.notificationTypeWaitlist,
-  NotificationType.eventChanged => l10n.notificationTypeEventChanged,
-  NotificationType.eventCancelled => l10n.notificationTypeEventCancelled,
-  NotificationType.reminder24h => l10n.notificationTypeReminder24h,
-  NotificationType.reminder2h => l10n.notificationTypeReminder2h,
-  NotificationType.eventReviewStatus => l10n.notificationTypeEventReview,
-  NotificationType.chatMessage => l10n.notificationTypeChat,
-  NotificationType.caseUpdate => l10n.notificationTypeCases,
-  NotificationType.decisionApplied => l10n.notificationTypeDecisions,
-  NotificationType.eventInvitation => l10n.notificationTypeInvitations,
-  NotificationType.accountSecurity => l10n.notificationTypeAccount,
-  NotificationType.dataExport => l10n.notificationTypeDataExport,
-  NotificationType.checkOffReminder => l10n.notificationTypeCheckOff,
-  NotificationType.marketingRecommendation ||
-  NotificationType.marketingNews ||
-  NotificationType.incidentNotice ||
-  NotificationType.unknown => l10n.notificationTypeOther,
+  NotificationKind.joinRequestReceived => l10n.notificationTypeJoinRequests,
+  NotificationKind.joinRequestDecided => l10n.notificationTypeRequestAnswers,
+  NotificationKind.waitlistPromoted => l10n.notificationTypeWaitlist,
+  NotificationKind.eventChanged => l10n.notificationTypeEventChanged,
+  NotificationKind.eventCancelled => l10n.notificationTypeEventCancelled,
+  NotificationKind.reminder24h => l10n.notificationTypeReminder24h,
+  NotificationKind.reminder2h => l10n.notificationTypeReminder2h,
+  NotificationKind.eventReviewStatus => l10n.notificationTypeEventReview,
+  NotificationKind.chatMessage => l10n.notificationTypeChat,
+  NotificationKind.caseUpdate => l10n.notificationTypeCases,
+  NotificationKind.decisionApplied => l10n.notificationTypeDecisions,
+  NotificationKind.eventInvitation => l10n.notificationTypeInvitations,
+  NotificationKind.accountSecurity => l10n.notificationTypeAccount,
+  NotificationKind.dataExport => l10n.notificationTypeDataExport,
+  NotificationKind.checkOffReminder => l10n.notificationTypeCheckOff,
+  NotificationKind.marketingRecommendation ||
+  NotificationKind.marketingNews ||
+  NotificationKind.incidentNotice ||
+  NotificationKind.unknown => l10n.notificationTypeOther,
 };

@@ -1,5 +1,5 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:equatable/equatable.dart';
 
 /// What the QR screen shows: the [code] and, when it could be read, the
@@ -7,8 +7,8 @@ import 'package:equatable/equatable.dart';
 class EventQrView extends Equatable {
   const EventQrView({required this.code, this.summary});
 
-  final EventQrCode code;
-  final AttendanceSummary? summary;
+  final EventCheckInCode code;
+  final OrganizerAttendanceSummary? summary;
 
   @override
   List<Object?> get props => [code, summary];

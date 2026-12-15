@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:equatable/equatable.dart';
 
@@ -8,7 +8,7 @@ class RosterView extends Equatable {
   const RosterView({required this.items, required this.summary});
 
   final List<RosterItem> items;
-  final AttendanceSummary summary;
+  final OrganizerAttendanceSummary summary;
 
   /// No row can change: after end + 24 h (A7, AC6).
   bool get isReadOnly =>

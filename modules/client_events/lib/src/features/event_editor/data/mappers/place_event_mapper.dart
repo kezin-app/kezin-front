@@ -13,7 +13,7 @@ extension EventViewerCardPageMapper on api.EventViewerCardPage {
   );
 }
 
-extension on api.EventCard {
+extension on api.PlaceEventCardResponse {
   PlaceEvent toEntity() {
     final organizer = this.organizer;
     final restriction = restrictionLabel;

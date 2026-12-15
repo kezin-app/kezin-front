@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_notifications/gen/l10n/client_notifications_localizations.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/notification_list.dart';
 import 'package:client_notifications/src/features/notification_center/domain/usecases/load_notifications_use_case.dart';
@@ -43,7 +43,7 @@ class _MockSetMarketing extends Mock implements SetMarketingConsentUseCase {}
 
 AppNotification _notification(
   String id, {
-  required NotificationType type,
+  required NotificationKind type,
   required String title,
   required DateTime createdAt,
   bool isRead = false,
@@ -64,13 +64,13 @@ final _notifications = NotificationList(
   items: [
     _notification(
       'n-1',
-      type: NotificationType.eventChanged,
+      type: NotificationKind.eventChanged,
       title: 'Event changed',
       createdAt: _now.subtract(const Duration(minutes: 5)),
     ),
     _notification(
       'n-2',
-      type: NotificationType.chatMessage,
+      type: NotificationKind.chatMessage,
       title: 'New message',
       createdAt: _now.subtract(const Duration(days: 2)),
       isRead: true,

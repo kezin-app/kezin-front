@@ -1,7 +1,7 @@
 import 'dart:convert';
 
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_cache.dart';
 import 'package:core/core.dart';
@@ -83,8 +83,8 @@ class LocalNotificationCache implements NotificationCache {
   AppNotification _decode(Map<String, Object?> json) => AppNotification(
     id: json['id'] as String? ?? '',
     type:
-        NotificationType.values.asNameMap()[json['type']] ??
-        NotificationType.unknown,
+        NotificationKind.values.asNameMap()[json['type']] ??
+        NotificationKind.unknown,
     title: json['title'] as String? ?? '',
     message: json['message'] as String? ?? '',
     eventTitle: json['event_title'] as String?,

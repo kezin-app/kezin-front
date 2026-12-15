@@ -5,7 +5,7 @@ import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_app/src/router/admin_screen_origins.dart';
 import 'package:admin_app/src/shell/admin_section_gate.dart';
 import 'package:admin_app/src/shell/admin_section_x.dart';
-import 'package:admin_app/src/shell/sidebar.dart';
+import 'package:admin_app/src/shell/admin_sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
@@ -108,7 +108,7 @@ class _AdminShellState extends State<_AdminShell> {
               body: KezinPageLayout(
                 container: KezinPageContainer.wide,
                 scrollable: false,
-                navigation: Sidebar(
+                navigation: AdminSidebar(
                   sections: sections,
                   selected: current,
                   badges: context.read<AdminSectionBadges>(),

@@ -1,5 +1,5 @@
+import 'package:admin_app/src/shell/admin_sidebar.dart';
 import 'package:admin_app/src/shell/main_navigation_screen.dart';
-import 'package:admin_app/src/shell/sidebar.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -70,7 +70,7 @@ void main() {
       find.byType(MainNavigationScreen, skipOffstage: false),
       findsOneWidget,
     );
-    expect(find.byType(Sidebar, skipOffstage: false), findsOneWidget);
+    expect(find.byType(AdminSidebar, skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('a case stays open while another section is shown', (

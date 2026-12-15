@@ -1,7 +1,7 @@
 import 'dart:async';
 
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/common/domain/repositories/notification_read_state.dart';
 import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
@@ -109,7 +109,7 @@ class _MemoryStore implements PushPromptStore {
 
 PushMessage _push(String id, NotificationTarget target) => PushMessage(
   notificationId: id,
-  type: NotificationType.eventChanged,
+  type: NotificationKind.eventChanged,
   target: target,
 );
 
@@ -334,7 +334,7 @@ void main() {
     late _FakeConfirmer confirmer;
     const reminder = PushMessage(
       notificationId: 'n-6',
-      type: NotificationType.reminder24h,
+      type: NotificationKind.reminder24h,
       target: NotificationTarget(
         type: NotificationTargetType.event,
         eventId: 'e-6',

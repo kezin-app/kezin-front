@@ -16,7 +16,7 @@ EventFeedResponse _$EventFeedResponseFromJson(Map<String, dynamic> json) {
   );
   return EventFeedResponse(
     items: (json['items'] as List<dynamic>)
-        .map((e) => EventCard.fromJson(e as Map<String, dynamic>))
+        .map((e) => EventFeedCard.fromJson(e as Map<String, dynamic>))
         .toList(),
     pagination: PaginationMeta.fromJson(
       json['pagination'] as Map<String, dynamic>,

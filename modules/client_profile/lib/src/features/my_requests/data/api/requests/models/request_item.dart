@@ -2,10 +2,10 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'request_status.dart';
 import 'request_status_detail.dart';
 import 'request_subject.dart';
 import 'request_type.dart';
+import 'user_request_status.dart';
 
 part 'request_item.g.dart';
 
@@ -55,7 +55,7 @@ class RequestItem {
     fromJson: RequestItem._read_status,
     toJson: RequestItem._write_status,
   )
-  final RequestStatus status;
+  final UserRequestStatus status;
 
   /// Type-specific state for labels and the timeline. join_request: pending, approved, approved_waitlisted (approved while the event was full: priority waitlist entry, status under_review until promotion → approved or start / cancellation → expired; BRQ-05 A5, adversary F12), declined, expired, cancelled (BRQ-05 R15). appeal: under_review, upheld, rejected, resolved (BRQ-02 4.6, BRQ-11 A10). report: received, in_review, answered, closed (BRQ-11 4.6). export: preparing, ready, expired (BRQ-02 4.6). moderation_decision: applied, appealed, upheld, lifted. Plain string in this slice: a value this client does not know is shown generically, never a decoding failure.
   @JsonKey(
@@ -118,10 +118,10 @@ class RequestItem {
 
   static Object? _write_type(RequestType value) => value.toJson();
 
-  static RequestStatus _read_status(Object? value) =>
-      RequestStatus.fromJson(value);
+  static UserRequestStatus _read_status(Object? value) =>
+      UserRequestStatus.fromJson(value);
 
-  static Object? _write_status(RequestStatus value) => value.toJson();
+  static Object? _write_status(UserRequestStatus value) => value.toJson();
 
   static RequestStatusDetail _read_statusDetail(Object? value) =>
       RequestStatusDetail.fromJson(value);

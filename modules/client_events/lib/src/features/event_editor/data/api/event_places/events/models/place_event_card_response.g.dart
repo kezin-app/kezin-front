@@ -2,29 +2,24 @@
 
 // ignore_for_file: unnecessary_null_checks, document_ignores
 
-part of 'event_card.dart';
+part of 'place_event_card_response.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-EventCard _$EventCardFromJson(Map<String, dynamic> json) {
+PlaceEventCardResponse _$PlaceEventCardResponseFromJson(
+  Map<String, dynamic> json,
+) {
   $checkKeys(
     json,
-    requiredKeys: const [
-      'event_id',
-      'state',
-      'title',
-      'start_at',
-      'time_group',
-    ],
+    requiredKeys: const ['event_id', 'state', 'title', 'start_at'],
     disallowNullValues: const [
       'event_id',
       'state',
       'title',
       'start_at',
       'end_at',
-      'time_group',
       'category',
       'city',
       'location_label',
@@ -36,13 +31,12 @@ EventCard _$EventCardFromJson(Map<String, dynamic> json) {
       'viewer',
     ],
   );
-  return EventCard(
+  return PlaceEventCardResponse(
     eventId: json['event_id'] as String,
     state: json['state'] as String,
     title: json['title'] as String,
-    startAt: EventCard._read_startAt(json['start_at']),
-    endAt: EventCard._read_endAt(json['end_at']),
-    timeGroup: json['time_group'] as String,
+    startAt: PlaceEventCardResponse._read_startAt(json['start_at']),
+    endAt: PlaceEventCardResponse._read_endAt(json['end_at']),
     cover: json['cover'] == null
         ? null
         : MediaImage.fromJson(json['cover'] as Map<String, dynamic>),
@@ -56,9 +50,9 @@ EventCard _$EventCardFromJson(Map<String, dynamic> json) {
         ? null
         : CatalogItem.fromJson(json['district'] as Map<String, dynamic>),
     locationLabel: json['location_label'] as String?,
-    capacity: EventCard._read_capacity(json['capacity']),
-    joinedCount: EventCard._read_joinedCount(json['joined_count']),
-    seatsLeft: EventCard._read_seatsLeft(json['seats_left']),
+    capacity: PlaceEventCardResponse._read_capacity(json['capacity']),
+    joinedCount: PlaceEventCardResponse._read_joinedCount(json['joined_count']),
+    seatsLeft: PlaceEventCardResponse._read_seatsLeft(json['seats_left']),
     isFull: json['is_full'] as bool?,
     restrictionLabel: json['restriction_label'] as String?,
     organizer: json['organizer'] == null
@@ -68,29 +62,32 @@ EventCard _$EventCardFromJson(Map<String, dynamic> json) {
         ? null
         : EventCardViewer.fromJson(json['viewer'] as Map<String, dynamic>),
     additionalProperties:
-        EventCard._extras(json, 'additional_properties') == null
+        PlaceEventCardResponse._extras(json, 'additional_properties') == null
         ? const {}
-        : EventCard._readExtras(
-            EventCard._extras(json, 'additional_properties'),
+        : PlaceEventCardResponse._readExtras(
+            PlaceEventCardResponse._extras(json, 'additional_properties'),
           ),
   );
 }
 
-Map<String, dynamic> _$EventCardToJson(EventCard instance) => <String, dynamic>{
+Map<String, dynamic> _$PlaceEventCardResponseToJson(
+  PlaceEventCardResponse instance,
+) => <String, dynamic>{
   'event_id': instance.eventId,
   'state': instance.state,
   'title': instance.title,
-  'start_at': ?EventCard._write_startAt(instance.startAt),
-  'end_at': ?EventCard._write_endAt(instance.endAt),
-  'time_group': instance.timeGroup,
+  'start_at': ?PlaceEventCardResponse._write_startAt(instance.startAt),
+  'end_at': ?PlaceEventCardResponse._write_endAt(instance.endAt),
   'cover': ?instance.cover?.toJson(),
   'category': ?instance.category?.toJson(),
   'city': ?instance.city?.toJson(),
   'district': ?instance.district?.toJson(),
   'location_label': ?instance.locationLabel,
-  'capacity': ?EventCard._write_capacity(instance.capacity),
-  'joined_count': ?EventCard._write_joinedCount(instance.joinedCount),
-  'seats_left': ?EventCard._write_seatsLeft(instance.seatsLeft),
+  'capacity': ?PlaceEventCardResponse._write_capacity(instance.capacity),
+  'joined_count': ?PlaceEventCardResponse._write_joinedCount(
+    instance.joinedCount,
+  ),
+  'seats_left': ?PlaceEventCardResponse._write_seatsLeft(instance.seatsLeft),
   'is_full': ?instance.isFull,
   'restriction_label': ?instance.restrictionLabel,
   'organizer': ?instance.organizer?.toJson(),

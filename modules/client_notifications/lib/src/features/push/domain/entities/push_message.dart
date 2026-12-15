@@ -1,5 +1,5 @@
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:equatable/equatable.dart';
 
 /// A received push (contract `NotificationPushPayload`, BRQ-10 R4): only the
@@ -15,7 +15,7 @@ class PushMessage extends Equatable {
   });
 
   final String? notificationId;
-  final NotificationType type;
+  final NotificationKind type;
   final String title;
   final String body;
   final NotificationTarget target;

@@ -6,7 +6,7 @@ import 'dart:async';
 
 import 'package:client_events/client_events.dart';
 import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
-    show EventCard, EventCardViewer;
+    show EventCardViewer, PlaceEventCardResponse;
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/address_search_view.dart';
@@ -36,7 +36,7 @@ DateTime _noon() => DateTime.now()
     .copyWith(hour: 7, minute: 0, second: 0, millisecond: 0, microsecond: 0);
 
 /// The [number]th event at a place: 12 of 20 people go.
-EventCard _placeEvent(int number) => EventCard(
+PlaceEventCardResponse _placeEvent(int number) => PlaceEventCardResponse(
   eventId: 'event-$number',
   state: 'published',
   title: 'Hike $number',

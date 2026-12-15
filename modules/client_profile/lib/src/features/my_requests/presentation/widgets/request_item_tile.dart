@@ -8,8 +8,8 @@ import 'package:shared/shared.dart';
 /// One request in the list (BRQ-02 S8 step 2): the type, the subject, the
 /// date and the status (`Product/Shared/RequestRow`). Rows go one after
 /// another without gaps; the last one has no divider.
-class RequestRow extends StatelessWidget {
-  const RequestRow({
+class RequestItemTile extends StatelessWidget {
+  const RequestItemTile({
     required this.item,
     required this.onTap,
     this.showDivider = true,

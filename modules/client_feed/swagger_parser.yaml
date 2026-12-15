@@ -17,6 +17,12 @@ swagger_parser:
     http_client: dio
     serializer: json_serializable
     prune_unused_models: true
+    # The contract's EventCard clashes with the shared EventCard widget; the Dart model is renamed (wire keys unchanged).
+    naming:
+      replace_rules:
+        - target: models
+          pattern: '^EventCard$'
+          replacement: 'EventFeedCard'
     exclude_parameters:
       - name: Accept-Language
         in: header

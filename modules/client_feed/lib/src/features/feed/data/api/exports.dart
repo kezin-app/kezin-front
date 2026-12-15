@@ -2,8 +2,8 @@
 
 export 'events/events_client.dart';
 export 'events/models/catalog_item.dart';
-export 'events/models/event_card.dart';
 export 'events/models/event_card_viewer.dart';
+export 'events/models/event_feed_card.dart';
 export 'events/models/event_feed_response.dart';
 export 'events/models/event_organizer.dart';
 export 'events/models/media_image.dart';

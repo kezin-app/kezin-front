@@ -4,7 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/my_requests/my_requests_bloc.dart';
-import 'package:client_profile/src/features/my_requests/presentation/widgets/request_row.dart';
+import 'package:client_profile/src/features/my_requests/presentation/widgets/request_item_tile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -175,7 +175,7 @@ class _Body extends StatelessWidget {
             Column(
               children: [
                 for (final (index, item) in items.indexed)
-                  RequestRow(
+                  RequestItemTile(
                     key: ValueKey(item.id),
                     item: item,
                     showDivider: index < items.length - 1,

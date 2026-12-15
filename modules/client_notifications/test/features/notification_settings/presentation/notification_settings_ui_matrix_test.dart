@@ -4,7 +4,7 @@
 // layout matrix, on the real screen with the real bloc, use cases and
 // repository (only the remote data source is a fake).
 import 'package:client_notifications/client_notifications.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/features/notification_settings/presentation/helpers/notification_type_label.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
@@ -214,7 +214,7 @@ void main() {
             final l10n = await _l10n(locale.languageCode);
             final label = notificationTypeLabel(
               l10n,
-              NotificationType.fromKey(type.key),
+              NotificationKind.fromKey(type.key),
             );
             final row = find.widgetWithText(KezinSettingsRow, label);
             expect(row, findsOneWidget, reason: type.code);
@@ -274,7 +274,7 @@ void main() {
   group('turning a type off and on (A2, AC2)', () {
     Finder row(String key) => find.widgetWithText(
       KezinSettingsRow,
-      notificationTypeLabel(_en, NotificationType.fromKey(key)),
+      notificationTypeLabel(_en, NotificationKind.fromKey(key)),
     );
 
     testWidgets('a tap saves the change and the row follows', (tester) async {

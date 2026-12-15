@@ -1,4 +1,4 @@
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:equatable/equatable.dart';
 
 /// One service notification type and its switch (contract
@@ -16,7 +16,7 @@ class NotificationSetting extends Equatable {
   final bool enabled;
   final bool canDisable;
 
-  NotificationType get type => NotificationType.fromKey(key);
+  NotificationKind get type => NotificationKind.fromKey(key);
 
   NotificationSetting withEnabled({required bool enabled}) =>
       NotificationSetting(key: key, enabled: enabled, canDisable: canDisable);
