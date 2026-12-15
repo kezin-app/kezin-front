@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
@@ -26,7 +28,7 @@ class FeedStateSlivers extends StatelessWidget {
     super.key,
   });
 
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback onWidenFilters;
   final VoidCallback? onCreateEvent;

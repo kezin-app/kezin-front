@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
@@ -32,7 +34,7 @@ class FeedScrollView extends StatefulWidget {
 
   final FilterPanelBloc Function() createFilterPanel;
   final SearchBloc Function() createSearch;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
   final VoidCallback onWidenFilters;
   final VoidCallback? onCreateEvent;

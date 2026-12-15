@@ -33,7 +33,7 @@ class FeedIntro extends StatelessWidget {
   final bool signedIn;
   final FilterPanelBloc Function() createFilterPanel;
   final SearchBloc Function() createSearch;
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   @override

@@ -42,7 +42,7 @@ class FeedBody extends StatelessWidget {
     super.key,
   });
 
-  final ValueChanged<String> onOpenEvent;
+  final FutureOr<void> Function(String eventId) onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
   /// Builds the bloc of the filter sheet.
@@ -165,7 +165,13 @@ class FeedBody extends StatelessWidget {
               onCreateEvent: onCreateEvent,
               onOpenPlace: onOpenPlace,
               onOpenAllPlaces: onOpenAllPlaces,
-              onOpenEvent: onOpenEvent,
+              onOpenEvent: (eventId) async {
+                final feed = context.read<FeedBloc>();
+                await onOpenEvent(eventId);
+                // The page may have changed the seats or the viewer's own
+                // status (a join): the cards ask again on return (NP-2).
+                if (!feed.isClosed) feed.add(const FeedEvent.refreshed());
+              },
               onOpenOrganizer: onOpenOrganizer,
               onWidenFilters: () => unawaited(
                 FeedFilterSheet.openAndApply(

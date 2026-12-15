@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
@@ -14,7 +16,7 @@ abstract final class FeedSearchRoute {
     BuildContext context, {
     required SearchBloc Function() createSearch,
     required FilterPanelBloc Function() createFilterPanel,
-    required ValueChanged<String> onOpenEvent,
+    required FutureOr<void> Function(String eventId) onOpenEvent,
     required ValueChanged<String> onOpenOrganizer,
   }) {
     final filters = context.read<FeedFiltersBloc>();

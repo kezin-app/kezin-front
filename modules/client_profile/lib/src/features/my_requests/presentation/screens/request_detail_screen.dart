@@ -288,13 +288,20 @@ class _ActionButtonState extends State<_ActionButton> {
         }
       case RequestActionKind.openReply:
         if (refs.caseId case final caseId?) {
-          unawaited(
-            context.router.pushPath(ClientSafetyPaths.reportCaseOf(caseId)),
-          );
+          unawaited(_openReply(context, caseId));
         }
       case RequestActionKind.appeal:
         unawaited(_appeal(context));
     }
+  }
+
+  /// Opens the case of the report. The appeal can be filed from there, two
+  /// screens above this one, so the request reloads whenever the case closes.
+  Future<void> _openReply(BuildContext context, String caseId) async {
+    final detail = context.read<RequestDetailBloc>();
+    final router = context.router;
+    await router.pushPath<Object?>(ClientSafetyPaths.reportCaseOf(caseId));
+    if (!detail.isClosed) detail.add(const RequestDetailEvent.started());
   }
 
   /// A report row appeals the reply of its case, a decision row (no case id)
