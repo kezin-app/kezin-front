@@ -65,116 +65,121 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   @override
-  Widget build(BuildContext context) => ParticipationEffects(
-    child: EventShareEffects(
-      child: Scaffold(
-        appBar: KezinAppBar(
-          title: context.l10n.eventPageTitle,
-          onBack: () => unawaited(context.router.maybePop()),
-          actions: [
-            EventSaveButton(
-              onGuestTap: () => _signInFor(
-                context,
-                PendingAction(
-                  type: PendingAction.saveEventType,
-                  eventId: eventId,
+  Widget build(BuildContext context) => ViewerChangeListener(
+    onChanged: (context) => context.read<EventPageBloc>().add(
+      const EventPageEvent.viewerChanged(),
+    ),
+    child: ParticipationEffects(
+      child: EventShareEffects(
+        child: Scaffold(
+          appBar: KezinAppBar(
+            title: context.l10n.eventPageTitle,
+            onBack: () => unawaited(context.router.maybePop()),
+            actions: [
+              EventSaveButton(
+                onGuestTap: () => _signInFor(
+                  context,
+                  PendingAction(
+                    type: PendingAction.saveEventType,
+                    eventId: eventId,
+                  ),
                 ),
               ),
-            ),
-            EventPageMenu(eventId: eventId),
-          ],
-        ),
-        body: EventPageView(
-          onBack: () => unawaited(context.router.maybePop()),
-          onRoute: (point) => unawaited(openRoute(point)),
-          memberActionsBuilder: (context, event) =>
-              EventMemberActions.isShownFor(
-                event,
-                context.watch<ParticipationBloc>().state,
-              )
-              ? EventMemberActions(event: event)
-              : null,
-          membersBuilder: (context, event) => BlocProvider(
-            key: ValueKey('members-${event.eventId}'),
-            create: (context) =>
-                context.di<EventMembersBloc>(param1: event.eventId)
-                  ..add(const EventMembersEvent.started()),
-            child: const EventPageMembers(),
+              EventPageMenu(eventId: eventId),
+            ],
           ),
-          actionBuilder: (context, event) {
-            final bar = EventActionBar(
-              event: event,
-              onGuestAction: () => _signInFor(
-                context,
-                PendingAction(
-                  type: PendingAction.joinEventType,
-                  eventId: eventId,
-                ),
-              ),
-              onAppeal: (decisionId) => unawaited(
-                context.router.pushPath(
-                  ClientSafetyPaths.appealOf(
-                    decisionId,
-                    subject: AppealSubject.automatedDecision.name,
+          body: EventPageView(
+            onBack: () => unawaited(context.router.maybePop()),
+            onRoute: (point) => unawaited(openRoute(point)),
+            memberActionsBuilder: (context, event) =>
+                EventMemberActions.isShownFor(
+                  event,
+                  context.watch<ParticipationBloc>().state,
+                )
+                ? EventMemberActions(event: event)
+                : null,
+            membersBuilder: (context, event) => BlocProvider(
+              key: ValueKey('members-${event.eventId}'),
+              create: (context) =>
+                  context.di<EventMembersBloc>(param1: event.eventId)
+                    ..add(const EventMembersEvent.started()),
+              child: const EventPageMembers(),
+            ),
+            actionBuilder: (context, event) {
+              final bar = EventActionBar(
+                event: event,
+                onGuestAction: () => _signInFor(
+                  context,
+                  PendingAction(
+                    type: PendingAction.joinEventType,
+                    eventId: eventId,
                   ),
                 ),
-              ),
-              onShowQr: () => unawaited(
-                context.router.pushPath(
-                  ClientAttendancePaths.eventQrOf(eventId),
-                ),
-              ),
-              onScanQr: () => unawaited(
-                context.router.pushPath(
-                  ClientAttendancePaths.scannerOf(eventId),
-                ),
-              ),
-              onCheckOff: () => unawaited(
-                context.router.pushPath(
-                  ClientAttendancePaths.checkOffOf(eventId),
-                ),
-              ),
-            );
-            // The author's menu sits under the Organizer's attendance actions;
-            // only the lower bar keeps the bottom safe area.
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                EventInvitationNotice(event: event),
-                if (EventAuthorActionsBar.isShownFor(event)) ...[
-                  MediaQuery.removePadding(
-                    context: context,
-                    removeBottom: true,
-                    child: bar,
-                  ),
-                  EventAuthorActionsBar(
-                    event: event,
-                    onEdit: () => unawaited(_edit(context)),
-                    onCancel: () => unawaited(_cancel(context)),
-                    onInviteLink: () => unawaited(
-                      context.router.pushPath(
-                        ClientEventsPaths.privateLinkOf(eventId),
-                      ),
+                onAppeal: (decisionId) => unawaited(
+                  context.router.pushPath(
+                    ClientSafetyPaths.appealOf(
+                      decisionId,
+                      subject: AppealSubject.automatedDecision.name,
                     ),
-                    onParticipants: () => unawaited(
-                      context.router.push(
-                        EventOrganizerRoute(
-                          eventId: eventId,
-                          startAt: event.startAt,
+                  ),
+                ),
+                onShowQr: () => unawaited(
+                  context.router.pushPath(
+                    ClientAttendancePaths.eventQrOf(eventId),
+                  ),
+                ),
+                onScanQr: () => unawaited(
+                  context.router.pushPath(
+                    ClientAttendancePaths.scannerOf(eventId),
+                  ),
+                ),
+                onCheckOff: () => unawaited(
+                  context.router.pushPath(
+                    ClientAttendancePaths.checkOffOf(eventId),
+                  ),
+                ),
+              );
+              // The author's menu sits under the Organizer's attendance
+              // actions; only the lower bar keeps the bottom safe area.
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  EventInvitationNotice(event: event),
+                  if (EventAuthorActionsBar.isShownFor(event)) ...[
+                    MediaQuery.removePadding(
+                      context: context,
+                      removeBottom: true,
+                      child: bar,
+                    ),
+                    EventAuthorActionsBar(
+                      event: event,
+                      onEdit: () => unawaited(_edit(context)),
+                      onCancel: () => unawaited(_cancel(context)),
+                      onInviteLink: () => unawaited(
+                        context.router.pushPath(
+                          ClientEventsPaths.privateLinkOf(eventId),
+                        ),
+                      ),
+                      onParticipants: () => unawaited(
+                        context.router.push(
+                          EventOrganizerRoute(
+                            eventId: eventId,
+                            startAt: event.startAt,
+                          ),
+                        ),
+                      ),
+                      onDuplicate: () => unawaited(
+                        context.router.pushPath(
+                          ClientEventsPaths.duplicateEvent(eventId),
                         ),
                       ),
                     ),
-                    onDuplicate: () => unawaited(
-                      context.router.pushPath(
-                        ClientEventsPaths.duplicateEvent(eventId),
-                      ),
-                    ),
-                  ),
-                ] else
-                  bar,
-              ],
-            );
-          },
+                  ] else
+                    bar,
+                ],
+              );
+            },
+          ),
         ),
       ),
     ),

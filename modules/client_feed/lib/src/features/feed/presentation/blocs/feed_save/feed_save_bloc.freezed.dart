@@ -15,67 +15,30 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FeedSaveEvent {
 
- String get eventId; bool get saved;
-/// Create a copy of FeedSaveEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$FeedSaveEventCopyWith<FeedSaveEvent> get copyWith => _$FeedSaveEventCopyWithImpl<FeedSaveEvent>(this as FeedSaveEvent, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as FeedSaveEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedSaveEvent&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.saved, _this.saved) || other.saved == _this.saved));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedSaveEvent);
 }
 
 
 @override
-int get hashCode {
-  final _this = this as FeedSaveEvent;
-  return Object.hash(runtimeType,_this.eventId,_this.saved);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  final _this = this as FeedSaveEvent;
-  return 'FeedSaveEvent(eventId: ${_this.eventId}, saved: ${_this.saved})';
+    return 'FeedSaveEvent()';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $FeedSaveEventCopyWith<$Res>  {
-  factory $FeedSaveEventCopyWith(FeedSaveEvent value, $Res Function(FeedSaveEvent) _then) = _$FeedSaveEventCopyWithImpl;
-@useResult
-$Res call({
- String eventId, bool saved
-});
-
-
-
-
-}
-/// @nodoc
-class _$FeedSaveEventCopyWithImpl<$Res>
-    implements $FeedSaveEventCopyWith<$Res> {
-  _$FeedSaveEventCopyWithImpl(this._self, this._then);
-
-  final FeedSaveEvent _self;
-  final $Res Function(FeedSaveEvent) _then;
-
-/// Create a copy of FeedSaveEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? eventId = null,Object? saved = null,}) {
-  return _then(FeedSaveEvent.toggled(
-null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
-as String,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
-as bool,
-  ));
-}
-
+class $FeedSaveEventCopyWith<$Res>  {
+$FeedSaveEventCopyWith(FeedSaveEvent _, $Res Function(FeedSaveEvent) __);
 }
 
 
@@ -87,12 +50,12 @@ class FeedSaveToggled implements FeedSaveEvent {
   const FeedSaveToggled(this.eventId, {required this.saved});
   
 
-@override final  String eventId;
-@override final  bool saved;
+ final  String eventId;
+ final  bool saved;
 
 /// Create a copy of FeedSaveEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
+@JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $FeedSaveToggledCopyWith<FeedSaveToggled> get copyWith => _$FeedSaveToggledCopyWithImpl<FeedSaveToggled>(this, _$identity);
 
@@ -120,7 +83,7 @@ String toString() {
 /// @nodoc
 abstract mixin class $FeedSaveToggledCopyWith<$Res> implements $FeedSaveEventCopyWith<$Res> {
   factory $FeedSaveToggledCopyWith(FeedSaveToggled value, $Res Function(FeedSaveToggled) _then) = _$FeedSaveToggledCopyWithImpl;
-@override @useResult
+@useResult
 $Res call({
  String eventId, bool saved
 });
@@ -139,7 +102,7 @@ class _$FeedSaveToggledCopyWithImpl<$Res>
 
 /// Create a copy of FeedSaveEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? eventId = null,Object? saved = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? eventId = null,Object? saved = null,}) {
   return _then(FeedSaveToggled(
 null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
 as String,saved: null == saved ? _self.saved : saved // ignore: cast_nullable_to_non_nullable
@@ -149,6 +112,38 @@ as bool,
 
 
 }
+
+/// @nodoc
+
+
+class FeedSaveReset implements FeedSaveEvent {
+  const FeedSaveReset();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedSaveReset);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'FeedSaveEvent.reset()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 mixin _$FeedSaveState {

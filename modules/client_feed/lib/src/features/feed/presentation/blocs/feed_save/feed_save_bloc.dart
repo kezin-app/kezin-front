@@ -15,6 +15,7 @@ part 'feed_save_state.dart';
 class FeedSaveBloc extends Bloc<FeedSaveEvent, FeedSaveState> {
   FeedSaveBloc(this._setSaved) : super(const FeedSaveState()) {
     on<FeedSaveToggled>(_onToggled);
+    on<FeedSaveReset>((event, emit) => emit(const FeedSaveState()));
   }
 
   final SetFeedEventSavedUseCase _setSaved;

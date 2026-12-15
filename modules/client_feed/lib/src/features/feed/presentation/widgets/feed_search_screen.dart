@@ -13,6 +13,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The search screen (BRQ-03 S4, UX-DR7): the field with Cancel, then the
 /// recent and frequent queries, or the results under the filter row, or the
@@ -75,43 +76,52 @@ class _FeedSearchScreenState extends State<FeedSearchScreen> {
     final searching = context.select<SearchBloc, bool>(
       (bloc) => bloc.state.isSearching,
     );
-    return Scaffold(
-      body: SafeArea(
-        child: BlocListener<FeedFiltersBloc, FeedFiltersState>(
-          listenWhen: (previous, current) =>
-              previous.appliedSerial != current.appliedSerial,
-          // Filters apply to the search too (BRQ-03 S4 step 3).
-          listener: (context, state) {
-            if (context.read<SearchBloc>().state.isSearching) {
-              _query(_controller.text);
-            }
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              KezinSearchHeader(
-                bar: KezinSearchBar(
-                  placeholder: l10n.searchPlaceholder,
-                  controller: _controller,
-                  autofocus: true,
-                  onChanged: _query,
-                  onSubmitted: (text) => _query(text, submitted: true),
+    // The results carry the viewer's saved events: ask again for the one who
+    // just signed in or out.
+    return ViewerChangeListener(
+      onChanged: (context) {
+        if (context.read<SearchBloc>().state.isSearching) {
+          _query(_controller.text);
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: BlocListener<FeedFiltersBloc, FeedFiltersState>(
+            listenWhen: (previous, current) =>
+                previous.appliedSerial != current.appliedSerial,
+            // Filters apply to the search too (BRQ-03 S4 step 3).
+            listener: (context, state) {
+              if (context.read<SearchBloc>().state.isSearching) {
+                _query(_controller.text);
+              }
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                KezinSearchHeader(
+                  bar: KezinSearchBar(
+                    placeholder: l10n.searchPlaceholder,
+                    controller: _controller,
+                    autofocus: true,
+                    onChanged: _query,
+                    onSubmitted: (text) => _query(text, submitted: true),
+                  ),
+                  cancelLabel: l10n.searchCancel,
+                  onCancel: () => Navigator.of(context).maybePop(),
                 ),
-                cancelLabel: l10n.searchCancel,
-                onCancel: () => Navigator.of(context).maybePop(),
-              ),
-              if (searching)
-                SearchFilterRow(createPanel: widget.createFilterPanel),
-              Expanded(
-                child: _SearchBody(
-                  onSelect: _select,
-                  onRetry: () => _query(_controller.text, submitted: true),
-                  onClear: _clear,
-                  onOpenEvent: widget.onOpenEvent,
-                  onOpenOrganizer: widget.onOpenOrganizer,
+                if (searching)
+                  SearchFilterRow(createPanel: widget.createFilterPanel),
+                Expanded(
+                  child: _SearchBody(
+                    onSelect: _select,
+                    onRetry: () => _query(_controller.text, submitted: true),
+                    onClear: _clear,
+                    onOpenEvent: widget.onOpenEvent,
+                    onOpenOrganizer: widget.onOpenOrganizer,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

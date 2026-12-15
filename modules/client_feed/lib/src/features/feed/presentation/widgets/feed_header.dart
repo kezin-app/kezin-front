@@ -32,6 +32,8 @@ class FeedHeader extends StatelessWidget {
       if (candidate.id == cityId) city = candidate.name;
     }
     final hour = (now ?? almatyNow()).hour;
+    // The name below is read once per build: signing in or out rebuilds.
+    CurrentViewerScope.watchUserId(context);
     return KezinMobileHeader(
       showLogo: false,
       greeting: feedGreeting(

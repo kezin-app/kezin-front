@@ -424,7 +424,8 @@ void main() {
       await tapAlertAction(tester, l10n.sessionExpiredSignIn);
       await settleApp(tester);
       _expectFlowAbove(app, form);
-      final sentBefore = FakeCallControl.instance.totalCalls;
+      final sent = <String>[];
+      FakeCallControl.instance.onCall = sent.add;
 
       await _back(tester);
 
@@ -437,7 +438,8 @@ void main() {
         reason: 'the form of the signed-out user is closed: the Feed (101-5)',
       );
       expect(app.shows('FeedTabRoute'), isTrue);
-      expect(FakeCallControl.instance.totalCalls, sentBefore);
+      // The Feed reloads as a guest (BRQ-01 S2, AC4); no sign-in request goes.
+      expect(sent.where((op) => op.startsWith('auth.')), isEmpty);
     });
   });
 }

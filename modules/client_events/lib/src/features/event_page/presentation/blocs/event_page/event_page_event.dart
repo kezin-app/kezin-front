@@ -12,4 +12,8 @@ sealed class EventPageEvent with _$EventPageEvent {
   /// leaving the page (counts, seats, the viewer's state). A failure keeps
   /// what is shown.
   const factory EventPageEvent.refreshed() = EventPageRefreshed;
+
+  /// The person signed in or out: the page shown was built for another
+  /// viewer and loads again.
+  const factory EventPageEvent.viewerChanged() = EventPageViewerChanged;
 }

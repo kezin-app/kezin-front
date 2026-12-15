@@ -251,4 +251,36 @@ void main() {
       expect(find.text('From a blocked one'), findsNothing);
     });
   });
+
+  group('a person blocked while the chat is open (BRQ-09 AC7)', () {
+    testWidgets('their messages go once the chat is on screen again', (
+      tester,
+    ) async {
+      await openChat(
+        tester,
+        viewer: _member,
+        seed: (world) => world
+          ..seedChat()
+          ..addMessage('e-1', 'From Arman', authorId: 'user-7')
+          ..addMessage('e-1', 'From Aizhan'),
+      );
+      expect(find.text('From Arman'), findsOneWidget);
+      expect(find.text('From Aizhan'), findsOneWidget);
+
+      // The block page opens over the chat; the server hides the person.
+      final navigator =
+          tester.state<NavigatorState>(
+            find.byType(Navigator).first,
+          )..push(
+            PageRouteBuilder<void>(pageBuilder: (_, _, _) => const SizedBox()),
+          );
+      await settle(tester);
+      chatWorld.chat().blockedAuthors.add('user-7');
+      navigator.pop();
+      await settle(tester);
+
+      expect(find.text('From Arman'), findsNothing);
+      expect(find.text('From Aizhan'), findsOneWidget);
+    });
+  });
 }

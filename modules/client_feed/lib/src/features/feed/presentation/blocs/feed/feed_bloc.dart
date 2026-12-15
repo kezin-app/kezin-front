@@ -16,8 +16,9 @@ part 'feed_state.dart';
 /// request runs at a time: a request that arrives meanwhile is dropped. A
 /// change of the "near you" selection (S6) is kept for every later page and
 /// loads the first page again. A change of the interface language (BRQ-14
-/// AC2) loads it again too and keeps the list until the answer. Neither is
-/// ever dropped, and a load that started before the change is discarded.
+/// AC2) loads it again too and keeps the list until the answer. Signing in or
+/// out loads it again. None of these is ever dropped, and a load that started
+/// before the change is discarded.
 @injectable
 class FeedBloc extends Bloc<FeedEvent, FeedState> {
   FeedBloc(this._loadFeed) : super(const FeedState()) {
@@ -28,7 +29,9 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
       transformer: (events, mapper) => droppable<FeedEvent>().call(
         events.where(
           (event) =>
-              event is! FeedNearYouChanged && event is! FeedLanguageChanged,
+              event is! FeedNearYouChanged &&
+              event is! FeedLanguageChanged &&
+              event is! FeedViewerChanged,
         ),
         mapper,
       ),
@@ -39,6 +42,10 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
     );
     on<FeedLanguageChanged>(
       (event, emit) => _onLanguageChanged(emit),
+      transformer: restartable(),
+    );
+    on<FeedViewerChanged>(
+      (event, emit) => _onViewerChanged(emit),
       transformer: restartable(),
     );
   }
@@ -55,7 +62,9 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
         FeedStarted() || FeedRetried() => _onFirstPage(emit),
         FeedRefreshed() => _onRefreshed(emit),
         FeedNextPageRequested() => _onNextPage(emit),
-        FeedNearYouChanged() || FeedLanguageChanged() => Future.value(),
+        FeedNearYouChanged() ||
+        FeedLanguageChanged() ||
+        FeedViewerChanged() => Future.value(),
       };
 
   Future<void> _onNearYouChanged(
@@ -71,6 +80,11 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   Future<void> _onLanguageChanged(Emitter<FeedState> emit) {
     _generation++;
     return state.status.isSuccess ? _onRefreshed(emit) : _onFirstPage(emit);
+  }
+
+  Future<void> _onViewerChanged(Emitter<FeedState> emit) {
+    _generation++;
+    return _onFirstPage(emit);
   }
 
   Future<void> _onFirstPage(Emitter<FeedState> emit) async {

@@ -34,6 +34,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
     this._markRead,
   ) : super(const ChatBlocState()) {
     on<ChatStarted>(_onStarted, transformer: restartable());
+    on<ChatReturned>(_onReturned, transformer: restartable());
     on<ChatOlderRequested>(_onOlder, transformer: droppable());
     on<ChatSendPressed>(_onSend);
     on<ChatRetryPressed>(_onRetry);
@@ -81,6 +82,48 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
           hasMoreOlder: snapshot.hasMoreOlder,
         ),
       ),
+    );
+  }
+
+  /// Reads the chat again and replaces the history with what the server
+  /// shows now, keeping the own unsent messages and what arrived meanwhile. A
+  /// failed read keeps the chat unless the person may not see it any more.
+  Future<void> _onReturned(
+    ChatReturned event,
+    Emitter<ChatBlocState> emit,
+  ) async {
+    if (state.status != ChatLoadStatus.ready) return;
+    final before = {for (final message in state.messages) message.messageId};
+    final result = await _open(eventId);
+    if (emit.isDone || state.status != ChatLoadStatus.ready) return;
+    await result.fold(
+      (failure) async {
+        final reason = failure is ChatFailure ? failure.reason : null;
+        if (reason != ChatFailureReason.membersOnly &&
+            reason != ChatFailureReason.notFound) {
+          return;
+        }
+        await _stopLive();
+        emit(
+          state.copyWith(status: ChatLoadStatus.failed, failure: failure),
+        );
+      },
+      (snapshot) {
+        emit(
+          state.copyWith(
+            chat: snapshot.chat,
+            hasMoreOlder: snapshot.hasMoreOlder,
+            messages: mergeMessages(snapshot.messages, [
+              for (final message in state.messages)
+                if (!before.contains(message.messageId) ||
+                    (message is ChatUserMessage &&
+                        message.delivery != ChatDelivery.sent))
+                  message,
+            ]),
+          ),
+        );
+        return Future<void>.value();
+      },
     );
   }
 

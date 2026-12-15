@@ -23,6 +23,7 @@ class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
     on<EventPageStarted>(_onLoad);
     on<EventPageRetried>(_onLoad);
     on<EventPageRefreshed>(_onRefresh, transformer: restartable());
+    on<EventPageViewerChanged>(_onViewerChanged, transformer: restartable());
   }
 
   /// The event this bloc loads.
@@ -30,11 +31,26 @@ class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
 
   final GetEventPageUseCase _getEventPage;
 
+  /// Counts the viewer changes: an answer asked for an earlier viewer is
+  /// discarded.
+  int _generation = 0;
+
+  Future<void> _onViewerChanged(
+    EventPageViewerChanged event,
+    Emitter<EventPageState> emit,
+  ) {
+    _generation++;
+    _loading = false;
+    return _onLoad(event, emit);
+  }
+
   Future<void> _onRefresh(
     EventPageRefreshed event,
     Emitter<EventPageState> emit,
   ) async {
+    final generation = _generation;
     final result = await _getEventPage(GetEventPageParams(eventId));
+    if (generation != _generation) return;
     result.fold(
       (failure) {
         // A refresh that fails keeps the page; an event that is gone shows
@@ -62,7 +78,9 @@ class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
           ? state.copyWith(retrying: true)
           : const EventPageState(status: StateStatus.loading()),
     );
+    final generation = _generation;
     final result = await _getEventPage(GetEventPageParams(eventId));
+    if (generation != _generation) return;
     _loading = false;
     result.fold(
       (failure) => emit(EventPageState(status: StateStatus.error(failure))),

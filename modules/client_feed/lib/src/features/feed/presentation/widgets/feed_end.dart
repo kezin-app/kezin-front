@@ -49,6 +49,7 @@ class FeedEnd extends StatelessWidget {
         !state.fromCache &&
         state.events.length < fewEventsLimit &&
         (onCreateEvent != null || onWidenFilters != null);
+    CurrentViewerScope.watchUserId(context);
     final signedIn = context.read<CurrentUserReader>().userId != null;
     final showModeSwitch = context.select<FeedModeBloc, bool>(
       (bloc) =>

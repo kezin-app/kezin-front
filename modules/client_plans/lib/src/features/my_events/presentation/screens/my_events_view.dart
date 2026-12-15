@@ -73,11 +73,16 @@ class _MyEventsViewState extends State<MyEventsView> {
                   create: (context) =>
                       context.di<SavedEventsBloc>()
                         ..add(const SavedEventsEvent.loaded()),
-                  child: InterfaceLanguageListener(
-                    onChanged: (context, _) => context
-                        .read<SavedEventsBloc>()
-                        .add(const SavedEventsEvent.loaded()),
-                    child: SavedEventsList(onFindEvent: widget.onFindEvent),
+                  child: ScreenReturnListener(
+                    onReturn: (context) => context.read<SavedEventsBloc>().add(
+                      const SavedEventsEvent.loaded(),
+                    ),
+                    child: InterfaceLanguageListener(
+                      onChanged: (context, _) => context
+                          .read<SavedEventsBloc>()
+                          .add(const SavedEventsEvent.loaded()),
+                      child: SavedEventsList(onFindEvent: widget.onFindEvent),
+                    ),
                   ),
                 ),
               ],
@@ -114,16 +119,22 @@ class _SectionTab extends StatelessWidget {
         param1: section,
         param2: ownerId,
       )..add(const MyEventsListEvent.loaded()),
-      child: InterfaceLanguageListener(
-        onChanged: (context, _) => context.read<MyEventsListBloc>().add(
+      // Opened again: statuses and actions may have changed meanwhile.
+      child: ScreenReturnListener(
+        onReturn: (context) => context.read<MyEventsListBloc>().add(
           const MyEventsListEvent.loaded(),
         ),
-        child: MyEventsSectionList(
-          emptyTitle: emptyTitle,
-          emptyDescription: emptyDescription,
-          onFindEvent: onFindEvent,
-          onCreateEvent: () => unawaited(
-            context.router.pushPath(ClientEventsPaths.createEvent()),
+        child: InterfaceLanguageListener(
+          onChanged: (context, _) => context.read<MyEventsListBloc>().add(
+            const MyEventsListEvent.loaded(),
+          ),
+          child: MyEventsSectionList(
+            emptyTitle: emptyTitle,
+            emptyDescription: emptyDescription,
+            onFindEvent: onFindEvent,
+            onCreateEvent: () => unawaited(
+              context.router.pushPath(ClientEventsPaths.createEvent()),
+            ),
           ),
         ),
       ),

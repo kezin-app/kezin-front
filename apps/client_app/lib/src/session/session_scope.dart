@@ -148,7 +148,11 @@ class _SessionScopeState extends State<SessionScope> {
         onRefreshUser: () => _userBloc.add(const UserEvent.refreshUser()),
         onNavigationError: (error, stackTrace) =>
             sl<Talker>().error('Navigation command failed', error, stackTrace),
-        child: widget.child,
+        child: BlocSelector<UserBloc, UserState, String?>(
+          selector: (state) => state.user?.id,
+          builder: (context, userId) =>
+              CurrentViewerScope(userId: userId, child: widget.child),
+        ),
       ),
     ),
   );

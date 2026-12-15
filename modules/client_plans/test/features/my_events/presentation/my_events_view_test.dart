@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
@@ -79,9 +81,13 @@ void main() {
   late MyEventsListState listState;
   late SavedEventsState savedState;
   late _MockStackRouter router;
+  late List<_MockMyEventsListBloc> listBlocs;
+  late List<_MockSavedEventsBloc> savedBlocs;
 
   setUp(() {
     router = _MockStackRouter();
+    listBlocs = [];
+    savedBlocs = [];
     when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
     listState = MyEventsListState(loading: false, items: _upcoming);
     savedState = SavedEventsState(loading: false, items: _saved);
@@ -92,6 +98,7 @@ void main() {
         when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
         when(bloc.close).thenAnswer((_) async {});
         when(() => bloc.add(any())).thenReturn(null);
+        listBlocs.add(bloc);
         return bloc;
       },
     );
@@ -101,6 +108,7 @@ void main() {
       when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
       when(bloc.close).thenAnswer((_) async {});
       when(() => bloc.add(any())).thenReturn(null);
+      savedBlocs.add(bloc);
       return bloc;
     });
   });
@@ -176,6 +184,37 @@ void main() {
 
       verify(
         () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('s-1')),
+      ).called(1);
+    });
+  });
+
+  group('opened again (BRQ-10 S1, AC9)', () {
+    testWidgets('every list loads again when the page over it is left', (
+      tester,
+    ) async {
+      await pump(tester);
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).first,
+      );
+      for (final bloc in listBlocs) {
+        verify(() => bloc.add(const MyEventsListEvent.loaded())).called(1);
+      }
+      verify(
+        () => savedBlocs.single.add(const SavedEventsEvent.loaded()),
+      ).called(1);
+
+      navigator.push(
+        PageRouteBuilder<void>(pageBuilder: (_, _, _) => const SizedBox()),
+      );
+      await tester.pumpAndSettle();
+      navigator.pop();
+      await tester.pumpAndSettle();
+
+      for (final bloc in listBlocs) {
+        verify(() => bloc.add(const MyEventsListEvent.loaded())).called(1);
+      }
+      verify(
+        () => savedBlocs.single.add(const SavedEventsEvent.loaded()),
       ).called(1);
     });
   });

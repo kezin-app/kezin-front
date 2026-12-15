@@ -204,4 +204,22 @@ void main() {
       expect(bloc.state.refreshFailure, isA<NoConnectionFailure>());
     });
   });
+
+  test('a new viewer loads the first page again and discards the old '
+      'answer', () async {
+    final guestAnswer = Completer<Either<Failure, FeedPage>>();
+    when(
+      () => useCase(const LoadFeedParams()),
+    ).thenAnswer((_) => guestAnswer.future);
+    final bloc = build()..add(const FeedEvent.started());
+    await Future<void>.delayed(Duration.zero);
+
+    answer(1, Right(feedPage([feedCard(id: 'e-member')])));
+    bloc.add(const FeedEvent.viewerChanged());
+    await bloc.stream.firstWhere((s) => s.status.isSuccess);
+    guestAnswer.complete(Right(feedPage([feedCard(id: 'e-guest')])));
+    await Future<void>.delayed(Duration.zero);
+
+    expect(bloc.state.events.map((e) => e.eventId), ['e-member']);
+  });
 }
