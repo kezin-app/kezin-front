@@ -1,5 +1,5 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:core/core.dart';
@@ -8,10 +8,10 @@ import 'package:core/core.dart';
 /// implementation talks to the generated client.
 abstract interface class AttendanceRepository {
   /// The event's QR code (Organizer only).
-  FutureEither<EventQrCode> getQrCode(String eventId);
+  FutureEither<EventCheckInCode> getQrCode(String eventId);
 
   /// The Organizer's counters.
-  FutureEither<AttendanceSummary> getSummary(String eventId);
+  FutureEither<OrganizerAttendanceSummary> getSummary(String eventId);
 
   /// Submits a scan of [token] for [eventId]. The same [idempotencyKey] is
   /// sent on every retry of one scan.
@@ -32,7 +32,7 @@ abstract interface class AttendanceRepository {
   /// Ticks and unticks participants (Organizer only) and returns the new
   /// counters. [confirmQrRemoval] must be true to remove a record made by a
   /// scan (S3 step 1).
-  FutureEither<AttendanceSummary> submitCheckOff(
+  FutureEither<OrganizerAttendanceSummary> submitCheckOff(
     String eventId, {
     required List<String> markUserIds,
     required List<String> unmarkUserIds,

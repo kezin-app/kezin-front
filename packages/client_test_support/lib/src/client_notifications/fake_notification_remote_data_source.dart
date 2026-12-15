@@ -26,7 +26,7 @@ class FakeNotification {
 
   final String id;
 
-  /// The contract's `NotificationType` key (`join_request_received` ...).
+  /// The contract's `NotificationKind` key (`join_request_received` ...).
   final String type;
   final DateTime createdAt;
   final String title;

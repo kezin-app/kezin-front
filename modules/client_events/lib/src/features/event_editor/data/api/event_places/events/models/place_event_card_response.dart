@@ -2,26 +2,25 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'catalog_item.dart';
+import '../../places/models/catalog_item.dart';
+import '../../places/models/media_image.dart';
 import 'event_card_viewer.dart';
 import 'event_organizer.dart';
-import 'media_image.dart';
 
-part 'event_card.g.dart';
+part 'place_event_card_response.g.dart';
 
 @JsonSerializable(
   explicitToJson: true,
   includeIfNull: true,
   disallowUnrecognizedKeys: false,
 )
-class EventCard {
-  const EventCard({
+class PlaceEventCardResponse {
+  const PlaceEventCardResponse({
     required this.eventId,
     required this.state,
     required this.title,
     required this.startAt,
     this.endAt,
-    required this.timeGroup,
     this.cover,
     this.category,
     this.city,
@@ -37,8 +36,8 @@ class EventCard {
     this.additionalProperties = const {},
   });
 
-  factory EventCard.fromJson(Map<String, Object?> json) =>
-      _$EventCardFromJson(json);
+  factory PlaceEventCardResponse.fromJson(Map<String, Object?> json) =>
+      _$PlaceEventCardResponseFromJson(json);
 
   @JsonKey(name: "event_id", required: true, disallowNullValue: true)
   final String eventId;
@@ -53,8 +52,8 @@ class EventCard {
     name: "start_at",
     required: true,
     disallowNullValue: true,
-    fromJson: EventCard._read_startAt,
-    toJson: EventCard._write_startAt,
+    fromJson: PlaceEventCardResponse._read_startAt,
+    toJson: PlaceEventCardResponse._write_startAt,
   )
   final DateTime startAt;
 
@@ -62,13 +61,10 @@ class EventCard {
     name: "end_at",
     disallowNullValue: true,
     includeIfNull: false,
-    fromJson: EventCard._read_endAt,
-    toJson: EventCard._write_endAt,
+    fromJson: PlaceEventCardResponse._read_endAt,
+    toJson: PlaceEventCardResponse._write_endAt,
   )
   final DateTime? endAt;
-
-  @JsonKey(name: "time_group", required: true, disallowNullValue: true)
-  final String timeGroup;
 
   @JsonKey(includeIfNull: false)
   final MediaImage? cover;
@@ -92,8 +88,8 @@ class EventCard {
   @JsonKey(
     disallowNullValue: true,
     includeIfNull: false,
-    fromJson: EventCard._read_capacity,
-    toJson: EventCard._write_capacity,
+    fromJson: PlaceEventCardResponse._read_capacity,
+    toJson: PlaceEventCardResponse._write_capacity,
   )
   final int? capacity;
 
@@ -101,8 +97,8 @@ class EventCard {
     name: "joined_count",
     disallowNullValue: true,
     includeIfNull: false,
-    fromJson: EventCard._read_joinedCount,
-    toJson: EventCard._write_joinedCount,
+    fromJson: PlaceEventCardResponse._read_joinedCount,
+    toJson: PlaceEventCardResponse._write_joinedCount,
   )
   final int? joinedCount;
 
@@ -110,8 +106,8 @@ class EventCard {
     name: "seats_left",
     disallowNullValue: true,
     includeIfNull: false,
-    fromJson: EventCard._read_seatsLeft,
-    toJson: EventCard._write_seatsLeft,
+    fromJson: PlaceEventCardResponse._read_seatsLeft,
+    toJson: PlaceEventCardResponse._write_seatsLeft,
   )
   final int? seatsLeft;
 
@@ -133,7 +129,6 @@ class EventCard {
     "title",
     "start_at",
     "end_at",
-    "time_group",
     "cover",
     "category",
     "city",
@@ -149,8 +144,8 @@ class EventCard {
   };
 
   @JsonKey(
-    readValue: EventCard._extras,
-    fromJson: EventCard._readExtras,
+    readValue: PlaceEventCardResponse._extras,
+    fromJson: PlaceEventCardResponse._readExtras,
     includeToJson: false,
   )
   final Map<String, Object?> additionalProperties;
@@ -193,6 +188,6 @@ class EventCard {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    ..._$EventCardToJson(this),
+    ..._$PlaceEventCardResponseToJson(this),
   };
 }

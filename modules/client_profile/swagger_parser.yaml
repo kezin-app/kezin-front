@@ -20,6 +20,12 @@ swagger_parser:
     http_client: dio
     serializer: json_serializable
     prune_unused_models: true
+    # The contract's RequestStatus clashes with the shared RequestStatus type; the Dart model is renamed (wire values unchanged).
+    naming:
+      replace_rules:
+        - target: models
+          pattern: '^RequestStatus$'
+          replacement: 'UserRequestStatus'
     exclude_parameters:
       - name: Accept-Language
         in: header

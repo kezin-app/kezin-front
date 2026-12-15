@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
 import 'package:client_attendance/src/common/domain/usecases/tracked_attendance_use_case.dart';
 import 'package:client_attendance/src/features/event_qr/domain/entities/event_qr_view.dart';
@@ -30,7 +30,10 @@ class GetEventQrUseCase
         return Right(
           EventQrView(
             code: qr,
-            summary: summary.fold<AttendanceSummary?>((_) => null, (s) => s),
+            summary: summary.fold<OrganizerAttendanceSummary?>(
+              (_) => null,
+              (s) => s,
+            ),
           ),
         );
       },

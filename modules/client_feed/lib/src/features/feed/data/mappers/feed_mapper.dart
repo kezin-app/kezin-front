@@ -15,7 +15,7 @@ extension EventFeedResponseMapper on api.EventFeedResponse {
   );
 }
 
-extension on api.EventCard {
+extension on api.EventFeedCard {
   FeedCard toEntity() {
     final organizer = this.organizer;
     final viewer = this.viewer;

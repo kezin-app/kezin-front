@@ -130,7 +130,7 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
           api.RequestItem(
             requestId: r.id,
             type: api.RequestType(r.type),
-            status: api.RequestStatus(r.status),
+            status: api.UserRequestStatus(r.status),
             statusDetail: api.RequestStatusDetail(r.statusDetail),
             subject: _subject(r),
             createdAt: r.createdAt,
@@ -167,7 +167,7 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
     return api.RequestDetailResponse(
       requestId: r.id,
       type: api.RequestType(r.type),
-      status: api.RequestStatus(r.status),
+      status: api.UserRequestStatus(r.status),
       statusDetail: api.RequestStatusDetail(r.statusDetail),
       subject: _subject(r),
       createdAt: r.createdAt,

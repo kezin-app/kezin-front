@@ -1,5 +1,5 @@
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:core/core.dart';
 
@@ -14,7 +14,7 @@ abstract final class NotificationMapper {
         (json['target'] as Map?)?.cast<String, Object?>() ?? const {};
     return AppNotification(
       id: id,
-      type: NotificationType.fromKey(json['type'] as String?),
+      type: NotificationKind.fromKey(json['type'] as String?),
       title: json['title'] as String? ?? '',
       message: json['message'] as String? ?? '',
       eventTitle: json['event_title'] as String?,

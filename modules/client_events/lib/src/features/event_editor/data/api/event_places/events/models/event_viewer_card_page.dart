@@ -2,8 +2,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'event_card.dart';
 import 'pagination_meta.dart';
+import 'place_event_card_response.dart';
 
 part 'event_viewer_card_page.g.dart';
 
@@ -23,7 +23,7 @@ class EventViewerCardPage {
       _$EventViewerCardPageFromJson(json);
 
   @JsonKey(required: true, disallowNullValue: true)
-  final List<EventCard> items;
+  final List<PlaceEventCardResponse> items;
 
   @JsonKey(required: true, disallowNullValue: true)
   final PaginationMeta pagination;

@@ -30,8 +30,8 @@ enum RecordingStatus {
 /// The Organizer's attendance counters (BRQ-06 S2 step 2, R8, R11, AC14,
 /// AC15): [markedCount] of [totalCount], the Organizer included in both.
 /// There is no percent anywhere.
-class AttendanceSummary extends Equatable {
-  const AttendanceSummary({
+class OrganizerAttendanceSummary extends Equatable {
+  const OrganizerAttendanceSummary({
     required this.markedCount,
     required this.totalCount,
     required this.phase,

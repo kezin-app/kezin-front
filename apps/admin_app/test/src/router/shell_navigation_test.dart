@@ -1,4 +1,4 @@
-import 'package:admin_app/src/shell/sidebar.dart';
+import 'package:admin_app/src/shell/admin_sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -50,7 +50,10 @@ void main() {
 
   Future<void> section(WidgetTester tester, String label) async {
     await tester.tap(
-      find.descendant(of: find.byType(Sidebar), matching: find.text(label)),
+      find.descendant(
+        of: find.byType(AdminSidebar),
+        matching: find.text(label),
+      ),
     );
     await _wait(tester);
   }

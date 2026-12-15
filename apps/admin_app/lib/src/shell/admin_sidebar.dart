@@ -10,8 +10,8 @@ import 'package:shared/ui_desktop.dart';
 /// use, a count badge on a section that has one, and the account menu in
 /// its footer. Compact below 1200 unless the user chose a layout with the
 /// collapse / expand button.
-class Sidebar extends StatelessWidget {
-  const Sidebar({
+class AdminSidebar extends StatelessWidget {
+  const AdminSidebar({
     required this.sections,
     required this.badges,
     required this.onSectionSelected,

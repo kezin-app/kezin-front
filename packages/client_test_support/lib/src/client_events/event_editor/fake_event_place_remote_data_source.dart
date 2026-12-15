@@ -112,7 +112,7 @@ class FakeEventPlaceRemoteDataSource implements EventPlaceRemoteDataSource {
 
   /// The upcoming events at each place by its id, nearest start first; a
   /// place has none until a test adds them.
-  final Map<String, List<EventCard>> eventsAtPlace = {};
+  final Map<String, List<PlaceEventCardResponse>> eventsAtPlace = {};
 
   static const _almatyOffset = Duration(hours: 5);
 

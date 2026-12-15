@@ -1,4 +1,4 @@
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/notification_list.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_cache.dart';
@@ -30,7 +30,7 @@ class LoadNotificationsUseCase extends UseCase<NotificationList, String> {
       await _cache.write(userId, items);
       _unread.setCount(
         items
-            .where((i) => !i.isRead && i.type != NotificationType.chatMessage)
+            .where((i) => !i.isRead && i.type != NotificationKind.chatMessage)
             .length,
       );
       return Right(NotificationList(items: items));

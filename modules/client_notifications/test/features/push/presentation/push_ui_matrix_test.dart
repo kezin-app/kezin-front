@@ -4,8 +4,8 @@
 // sources and, at the module's `PushGateway` contract, the OS and the push
 // service (the plugins are not mocked).
 import 'package:client_notifications/client_notifications.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
@@ -46,7 +46,7 @@ PushMessage _push(
   List<String> actions = const [],
 }) => PushMessage(
   notificationId: id,
-  type: NotificationType.fromKey(type.key),
+  type: NotificationKind.fromKey(type.key),
   title: 'Title',
   body: 'Body',
   actions: actions,
@@ -61,7 +61,7 @@ PushMessage _push(
 PushMessage _eventPush({String id = 'n-1', String type = 'reminder_24h'}) =>
     PushMessage(
       notificationId: id,
-      type: NotificationType.fromKey(type),
+      type: NotificationKind.fromKey(type),
       target: const NotificationTarget(
         type: NotificationTargetType.event,
         eventId: 'e-1',
@@ -607,7 +607,7 @@ void main() {
       _os.tapPush(
         const PushMessage(
           notificationId: 'n-1',
-          type: NotificationType.unknown,
+          type: NotificationKind.unknown,
           target: NotificationTarget(type: NotificationTargetType.none),
         ),
       );
@@ -734,7 +734,7 @@ void main() {
           PushAction.turnOffMarketing,
           const PushMessage(
             notificationId: 'm-1',
-            type: NotificationType.marketingRecommendation,
+            type: NotificationKind.marketingRecommendation,
             target: NotificationTarget(
               type: NotificationTargetType.notificationSettings,
             ),

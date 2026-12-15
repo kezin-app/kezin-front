@@ -6,8 +6,8 @@ sealed class SubmitReportOutcome {
 }
 
 /// The server received it; the acknowledgment shows the case number.
-final class ReportSent extends SubmitReportOutcome {
-  const ReportSent(this.receipt, {this.blocked = false});
+final class ReportDelivered extends SubmitReportOutcome {
+  const ReportDelivered(this.receipt, {this.blocked = false});
 
   final ReportReceipt receipt;
 

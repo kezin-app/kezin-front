@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
 import 'package:client_attendance/src/features/check_off/domain/entities/roster_view.dart';
@@ -27,14 +27,15 @@ RosterItem _row(
   methods: organizer ? const {'author'} : methods,
 );
 
-AttendanceSummary _summary(int marked, int total) => AttendanceSummary(
-  markedCount: marked,
-  totalCount: total,
-  phase: CheckOffPhase.marking,
-  recordingStatus: RecordingStatus.pending,
-  checkOffOpensAt: DateTime.utc(2026, 12, 6, 3),
-  checkOffClosesAt: DateTime.utc(2026, 12, 7, 8),
-);
+OrganizerAttendanceSummary _summary(int marked, int total) =>
+    OrganizerAttendanceSummary(
+      markedCount: marked,
+      totalCount: total,
+      phase: CheckOffPhase.marking,
+      recordingStatus: RecordingStatus.pending,
+      checkOffOpensAt: DateTime.utc(2026, 12, 6, 3),
+      checkOffClosesAt: DateTime.utc(2026, 12, 7, 8),
+    );
 
 void main() {
   final items = [

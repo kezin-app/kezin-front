@@ -2,7 +2,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'event_card.dart';
+import 'event_feed_card.dart';
 import 'pagination_meta.dart';
 
 part 'event_feed_response.g.dart';
@@ -23,7 +23,7 @@ class EventFeedResponse {
       _$EventFeedResponseFromJson(json);
 
   @JsonKey(required: true, disallowNullValue: true)
-  final List<EventCard> items;
+  final List<EventFeedCard> items;
 
   @JsonKey(required: true, disallowNullValue: true)
   final PaginationMeta pagination;

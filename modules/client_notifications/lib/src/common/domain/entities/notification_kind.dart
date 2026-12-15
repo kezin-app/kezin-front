@@ -1,8 +1,8 @@
 import 'package:shared/shared.dart';
 
-/// The contract's `NotificationType` (BRQ-10 R1), read from a plain string so
+/// The contract's `NotificationKind` (BRQ-10 R1), read from a plain string so
 /// an unknown value never fails the list.
-enum NotificationType {
+enum NotificationKind {
   joinRequestReceived,
   joinRequestDecided,
   waitlistPromoted,
@@ -23,7 +23,7 @@ enum NotificationType {
   incidentNotice,
   unknown;
 
-  static NotificationType fromKey(String? key) => switch (key) {
+  static NotificationKind fromKey(String? key) => switch (key) {
     'join_request_received' => joinRequestReceived,
     'join_request_decided' => joinRequestDecided,
     'waitlist_promoted' => waitlistPromoted,
@@ -46,7 +46,7 @@ enum NotificationType {
   };
 
   /// The glyph group of the `NotificationItem` (contract description of
-  /// `NotificationType`).
+  /// `NotificationKind`).
   KezinNotificationType get glyph => switch (this) {
     reminder24h ||
     reminder2h ||

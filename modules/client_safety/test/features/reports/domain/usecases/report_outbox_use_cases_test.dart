@@ -99,7 +99,7 @@ void main() {
 
         final result = await submit(_draft('k-1', evidence: [file]));
 
-        expect(result.fold((_) => null, (o) => o), isA<ReportSent>());
+        expect(result.fold((_) => null, (o) => o), isA<ReportDelivered>());
         verify(() => reports.create(any(), ['m-1'])).called(1);
         verifyNever(() => pending.add(any()));
       },
@@ -141,7 +141,7 @@ void main() {
       final outcome = result.fold((_) => null, (o) => o);
       expect(
         outcome,
-        isA<ReportSent>().having((o) => o.blocked, 'blocked', true),
+        isA<ReportDelivered>().having((o) => o.blocked, 'blocked', true),
       );
       verify(() => blocker.block('u-1')).called(1);
     });
@@ -159,7 +159,7 @@ void main() {
       final outcome = result.fold((_) => null, (o) => o);
       expect(
         outcome,
-        isA<ReportSent>().having((o) => o.blocked, 'blocked', false),
+        isA<ReportDelivered>().having((o) => o.blocked, 'blocked', false),
       );
     });
 

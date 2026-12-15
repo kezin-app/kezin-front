@@ -56,7 +56,7 @@ class SubmitReportUseCase extends UseCase<SubmitReportOutcome, ReportDraft> {
         final blockId = params.alsoBlockUserId;
         final blocked =
             blockId != null && (await _blocker.block(blockId)).isRight();
-        return Right(ReportSent(receipt, blocked: blocked));
+        return Right(ReportDelivered(receipt, blocked: blocked));
       },
     );
   }

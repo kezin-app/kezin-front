@@ -1,5 +1,5 @@
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_cache.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_repository.dart';
@@ -35,7 +35,7 @@ class _MemoryCache implements NotificationCache {
 
 AppNotification _item(
   String id, {
-  NotificationType type = NotificationType.eventChanged,
+  NotificationKind type = NotificationKind.eventChanged,
   bool isRead = false,
   NotificationTarget target = const NotificationTarget(
     type: NotificationTargetType.event,
@@ -67,7 +67,7 @@ void main() {
       when(() => repository.list()).thenAnswer(
         (_) async => Right([
           _item('a'),
-          _item('b', type: NotificationType.chatMessage),
+          _item('b', type: NotificationKind.chatMessage),
           _item('c', isRead: true),
         ]),
       );

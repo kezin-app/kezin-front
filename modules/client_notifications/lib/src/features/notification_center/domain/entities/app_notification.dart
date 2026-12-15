@@ -1,5 +1,5 @@
+import 'package:client_notifications/src/common/domain/entities/notification_kind.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:equatable/equatable.dart';
 
 /// One item of the notification center (contract `NotificationItem`).
@@ -16,7 +16,7 @@ class AppNotification extends Equatable {
   });
 
   final String id;
-  final NotificationType type;
+  final NotificationKind type;
   final String title;
   final String message;
   final String? eventTitle;

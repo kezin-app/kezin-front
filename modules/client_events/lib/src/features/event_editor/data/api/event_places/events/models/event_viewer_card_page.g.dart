@@ -16,7 +16,7 @@ EventViewerCardPage _$EventViewerCardPageFromJson(Map<String, dynamic> json) {
   );
   return EventViewerCardPage(
     items: (json['items'] as List<dynamic>)
-        .map((e) => EventCard.fromJson(e as Map<String, dynamic>))
+        .map((e) => PlaceEventCardResponse.fromJson(e as Map<String, dynamic>))
         .toList(),
     pagination: PaginationMeta.fromJson(
       json['pagination'] as Map<String, dynamic>,

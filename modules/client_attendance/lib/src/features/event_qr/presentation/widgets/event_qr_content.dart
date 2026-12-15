@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
 import 'package:client_attendance/src/common/presentation/extensions/client_attendance_context_x.dart';
 import 'package:client_attendance/src/common/presentation/helpers/almaty_time.dart';
 import 'package:client_attendance/src/features/event_qr/domain/entities/event_qr_view.dart';
@@ -58,7 +58,7 @@ class EventQrContent extends StatelessWidget {
 class _WindowText extends StatelessWidget {
   const _WindowText({required this.code});
 
-  final EventQrCode code;
+  final EventCheckInCode code;
 
   @override
   Widget build(BuildContext context) => Text(

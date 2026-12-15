@@ -1,7 +1,7 @@
 import 'package:client_attendance/gen/l10n/client_attendance_localizations.dart';
-import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
-import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart'
+import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart'
     as qr;
+import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:client_attendance/src/features/check_off/domain/entities/roster_view.dart';
@@ -31,7 +31,7 @@ class _MockScannerBloc extends Mock implements ScannerBloc {}
 
 final _opens = DateTime(2030, 6, 12, 21);
 
-final _summary = AttendanceSummary(
+final _summary = OrganizerAttendanceSummary(
   markedCount: 1,
   totalCount: 3,
   phase: CheckOffPhase.marking,
@@ -74,7 +74,7 @@ final _roster = RosterView(
 );
 
 final _qr = EventQrView(
-  code: qr.EventQrCode(
+  code: qr.EventCheckInCode(
     token: 'kezin-event-qr-token',
     validFrom: _opens.subtract(const Duration(hours: 2)),
     validTo: _opens.add(const Duration(hours: 2)),
