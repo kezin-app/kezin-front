@@ -512,12 +512,17 @@ class _Stub extends StatelessWidget {
         KezinSpacing.spacing16,
         KezinSpacing.spacing10,
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: KezinSpacing.spacing12,
-        children: [
-          Flexible(
-            child: Wrap(
+      // A status too long to sit beside the date takes its own line and
+      // wraps: a cancellation reason is not shown anywhere else on the card.
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: KezinSpacing.spacing12,
+          runSpacing: KezinSpacing.spacing4,
+          children: [
+            Wrap(
               spacing: KezinSpacing.spacing4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
@@ -532,11 +537,13 @@ class _Stub extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          Flexible(
-            child: KezinStatusLabel(label: statusLabel, tone: status.tone),
-          ),
-        ],
+            KezinStatusLabel(
+              label: statusLabel,
+              tone: status.tone,
+              maxLines: null,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -559,6 +559,10 @@ abstract final class KezinSize {
   /// Top of the ⊕ label in the 108 high frame.
   static const double bottomNavigationCreateLabelTop = 78;
 
+  /// Largest text scale of the bottom navigation, whose five slots share the
+  /// screen width; system tab bars stop growing too.
+  static const double bottomNavigationMaxTextScale = 1.3;
+
   /// `Product/Desktop/Sidebar` `Layout=Expanded` width.
   static const double sidebarExpandedWidth = 264;
 

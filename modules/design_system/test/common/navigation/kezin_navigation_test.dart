@@ -3,6 +3,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:design_system/design_system.dart';
 import 'package:design_system/src/common/navigation/internal/kezin_step_marker.dart';
 import 'package:design_system/src/common/navigation/internal/kezin_tab_item.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -1007,6 +1008,47 @@ void main() {
         isSemantics(label: 'Описание', isButton: false, isSelected: true),
       );
       handle.dispose();
+    });
+
+    testWidgets('fixed with enlarged text: labels that no longer fit make '
+        'the row scroll instead of cutting them', (tester) async {
+      Future<void> pumpTabs(double textScale) => pumpAction(
+        tester,
+        const _TabsHost(),
+        width: 390,
+        layout: (child) => Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: _stretched(child),
+          ),
+        ),
+      );
+      final scrollView = find.descendant(
+        of: find.byType(KezinTabs),
+        matching: find.byType(SingleChildScrollView),
+      );
+
+      await pumpTabs(1);
+      expect(scrollView, findsNothing);
+
+      await pumpTabs(2.35);
+      expect(tester.takeException(), isNull);
+      expect(scrollView, findsOneWidget);
+      for (final element in find.byType(KezinTabItem).evaluate()) {
+        final label = tester.renderObject<RenderParagraph>(
+          find.descendant(
+            of: find.byWidget(element.widget),
+            matching: find.byType(RichText),
+          ),
+        );
+        expect(label.didExceedMaxLines, isFalse);
+        expect(
+          label.size.width,
+          greaterThanOrEqualTo(label.getMaxIntrinsicWidth(double.infinity)),
+        );
+      }
     });
 
     testWidgets('the tab list can grow and shrink', (tester) async {

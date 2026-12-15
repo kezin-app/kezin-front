@@ -21,7 +21,8 @@ enum KezinTabsAppearance {
 
 /// Figma property `Layout` of `Shared/Tabs`.
 enum KezinTabsLayout {
-  /// Tabs share the width equally.
+  /// Tabs share the width equally. With enlarged text, a row whose labels
+  /// no longer fit their shares becomes [scrollable] instead of ellipsizing.
   fixed,
 
   /// Tabs hug their labels and the row scrolls horizontally.
@@ -132,10 +133,9 @@ class _KezinTabsState extends State<KezinTabs> {
   /// Scrolls the row's own horizontal list (never an enclosing page) so
   /// the selected tab is centred, after this frame (Scrollable layout).
   void _revealSelected({required bool animate}) {
-    if (widget.layout != KezinTabsLayout.scrollable) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || widget.layout != KezinTabsLayout.scrollable) return;
-      if (!_scroll.hasClients) return;
+      // Only a row that scrolls has a position to move.
+      if (!mounted || !_scroll.hasClients) return;
       final target = _nodes[widget.selectedIndex].context?.findRenderObject();
       if (target == null || !target.attached) return;
       final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -191,10 +191,57 @@ class _KezinTabsState extends State<KezinTabs> {
     }
   }
 
+  /// Whether every label fits an equal share of [width] uncut.
+  bool _labelsFit(double width) {
+    final filled = widget.appearance == KezinTabsAppearance.filled;
+    final count = widget.tabs.length;
+    final gaps = filled ? KezinSpacing.spacing8 * (count - 1) : 0.0;
+    final padding = filled ? KezinSpacing.spacing8 : KezinSpacing.spacing16;
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    var fits = true;
+    for (final tab in widget.tabs) {
+      painter
+        ..text = TextSpan(
+          text: tab.label,
+          style: context.kezinText.labelLarge,
+        )
+        ..layout();
+      final badge = tab.badge;
+      final badgeRoom = badge != null && badge.isVisible
+          ? KezinSpacing.spacing8 + KezinSize.tabBadgeMaxWidth
+          : 0.0;
+      if (painter.width + badgeRoom + 2 * padding > (width - gaps) / count) {
+        fits = false;
+        break;
+      }
+    }
+    painter.dispose();
+    return fits;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final fixed = widget.layout == KezinTabsLayout.fixed;
+    final enlarged = MediaQuery.textScalerOf(context).scale(1) > 1;
+    return KezinFiniteWidth(
+      fallback: KezinSize.tabsDefaultWidth,
+      child: fixed && enlarged
+          ? LayoutBuilder(
+              builder: (context, constraints) => _buildBar(
+                context,
+                scrollable: !_labelsFit(constraints.maxWidth),
+              ),
+            )
+          : _buildBar(context, scrollable: !fixed),
+    );
+  }
+
+  Widget _buildBar(BuildContext context, {required bool scrollable}) {
     final tabs = widget.tabs;
-    final scrollable = widget.layout == KezinTabsLayout.scrollable;
     final filled = widget.appearance == KezinTabsAppearance.filled;
     final gap = filled ? KezinSpacing.spacing8 : KezinSpacing.spacing0;
     final children = <Widget>[
@@ -233,20 +280,17 @@ class _KezinTabsState extends State<KezinTabs> {
             _jump(last: false),
         const SingleActivator(LogicalKeyboardKey.end): () => _jump(last: true),
       },
-      child: KezinFiniteWidth(
-        fallback: KezinSize.tabsDefaultWidth,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: KezinSize.tabsMinWidth),
-          child: ColoredBox(
-            color: context.kezinColors.surface,
-            child: scrollable
-                ? SingleChildScrollView(
-                    controller: _scroll,
-                    scrollDirection: Axis.horizontal,
-                    child: bar,
-                  )
-                : bar,
-          ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: KezinSize.tabsMinWidth),
+        child: ColoredBox(
+          color: context.kezinColors.surface,
+          child: scrollable
+              ? SingleChildScrollView(
+                  controller: _scroll,
+                  scrollDirection: Axis.horizontal,
+                  child: bar,
+                )
+              : bar,
         ),
       ),
     );

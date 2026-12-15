@@ -97,7 +97,13 @@ class KezinVerticalNavigationItem extends StatelessWidget {
             ),
           ),
           const SizedBox(height: KezinSpacing.spacing4),
-          _Label(label: label, color: labelColor),
+          // Keeps the labels of neighbouring slots apart.
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: KezinSpacing.spacing2,
+            ),
+            child: _Label(label: label, color: labelColor),
+          ),
           if (badgeLabel != null)
             Semantics(label: badgeLabel, child: const SizedBox.shrink()),
         ],

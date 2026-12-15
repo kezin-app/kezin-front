@@ -57,8 +57,8 @@ const _expected = <String, (String, String)>{
   'Schemes/Tertiary Fixed Dim': ('#FFB951', '#C5C5C5'),
   'Schemes/On Tertiary Fixed': ('#1B1B1B', '#1C1C1C'),
   'Schemes/On Tertiary Fixed Variant': ('#464646', '#474747'),
-  'Schemes/Brand': ('#5726D2', '#5726D2'),
-  'Schemes/On Brand': ('#FFFFFF', '#FFFFFF'),
+  'Schemes/Brand': ('#5726D2', '#B69DF8'),
+  'Schemes/On Brand': ('#FFFFFF', '#181818'),
 };
 
 void main() {

@@ -108,8 +108,8 @@ const expectedDarkColors = <String, int>{
   'tertiaryFixedDim': 0xFFC5C5C5,
   'onTertiaryFixed': 0xFF1C1C1C,
   'onTertiaryFixedVariant': 0xFF474747,
-  'brand': 0xFF5726D2,
-  'onBrand': 0xFFFFFFFF,
+  'brand': 0xFFB69DF8,
+  'onBrand': 0xFF181818,
 };
 
 /// Palette fields that have no `ColorScheme` role.

@@ -104,7 +104,7 @@ void main() {
     expectToken('Schemes/Primary', '#F5F5F5');
     expectToken('Schemes/Surface', '#121212');
     expectToken('Schemes/Background', '#121212');
-    expectToken('Schemes/Brand', '#5726D2');
+    expectToken('Schemes/Brand', '#B69DF8');
 
     final surface = tester.widget<Material>(
       find

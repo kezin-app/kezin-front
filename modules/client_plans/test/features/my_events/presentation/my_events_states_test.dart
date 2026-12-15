@@ -391,6 +391,9 @@ void main() {
         path: myEventsHostPath,
       );
       final l10n = await plansL10n(layout.locale);
+      // With enlarged text the tab row scrolls instead of cutting labels.
+      await tester.ensureVisible(find.text(l10n.planTabSaved));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.planTabSaved));
       await settleClient(tester);
       expect(find.byType(KezinEventCard), findsOneWidget);

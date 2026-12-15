@@ -215,6 +215,19 @@ void main() {
       }
     });
 
+    testWidgets('text stops growing at the bar maximum scale, so slots never '
+        'collide', (tester) async {
+      await pumpBar(tester, size: const Size(402, 874), textScale: 1.3);
+      final capped = background(tester);
+      await pumpBar(tester, size: const Size(402, 874), textScale: 3);
+      expect(tester.takeException(), isNull);
+      expect(background(tester), capped);
+      expect(
+        MediaQuery.textScalerOf(tester.element(items.first)).scale(10),
+        13,
+      );
+    });
+
     testWidgets('below 320 the margins shrink to keep 288; below 288 the '
         'bar fills the width and keeps a valid bump', (tester) async {
       await pumpBar(tester, size: const Size(300, 700));

@@ -32,6 +32,7 @@ KezinEventCard _card({
   VoidCallback? onOrganizerTap,
   VoidCallback? onTap,
   String title = _title,
+  String? statusLabel,
 }) => KezinEventCard(
   title: title,
   dateTime: '7 ноября · 08:00',
@@ -39,7 +40,7 @@ KezinEventCard _card({
   month: 'нояб',
   weekday: 'сб',
   status: status,
-  statusLabel: _label(status),
+  statusLabel: statusLabel ?? _label(status),
   cover: cover,
   coverAlt: 'Горное озеро',
   categoryLabel: category,
@@ -280,6 +281,27 @@ void main() {
       textScale: 2,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a long status takes its own line and wraps in full', (
+    tester,
+  ) async {
+    const reason =
+        'Бас тартылды: ұйымдастырушы ауырып қалып, кездесуді өткізе '
+        'алмайды';
+    await pumpProduct(
+      tester,
+      _card(status: KezinEventCardStatus.cancelled, statusLabel: reason),
+      width: 358,
+    );
+    expect(tester.takeException(), isNull);
+    final text = tester.widget<Text>(find.text(reason));
+    expect(text.maxLines, isNull);
+    expect(text.overflow, isNull);
+    expect(
+      tester.getTopLeft(find.text(reason)).dy,
+      greaterThan(tester.getBottomLeft(find.text('7')).dy),
+    );
   });
 
   testWidgets('RTL lays out without errors', (tester) async {

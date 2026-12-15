@@ -38,8 +38,10 @@ void main() {
       final context = await _pump(tester, theme);
 
       expect(context.kezinColors.primary, primary);
-      expect(context.kezinBrand.brand, const Color(0xFF5726D2));
-      expect(context.kezinBrand.onBrand, const Color(0xFFFFFFFF));
+      final brand = mode == 'light'
+          ? KezinBrandColors.light
+          : KezinBrandColors.dark;
+      expect(context.kezinBrand, brand);
       expect(context.kezinText.bodyLarge?.fontSize, 16);
       expect(context.kezinText.bodyLarge?.color, onSurface);
       expect(context.kezinTextEmphasized.bodyLarge.fontWeight, FontWeight.w500);
