@@ -25,6 +25,33 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
       'You will need to sign in again to use the admin.';
 
   @override
+  String get unsavedDiscardTitle => 'Discard unsaved changes?';
+
+  @override
+  String get unsavedDiscardMessage =>
+      'What you entered has not been saved and will be lost.';
+
+  @override
+  String get unsavedDiscard => 'Discard changes';
+
+  @override
+  String get unsavedKeepEditing => 'Keep editing';
+
+  @override
+  String get unsavedSwitchTitle => 'Leave unsaved changes?';
+
+  @override
+  String get unsavedSwitchMessage =>
+      'What you entered is not saved. It stays in its section while the app is open; reloading or signing out loses it.';
+
+  @override
+  String get unsavedSwitch => 'Switch section';
+
+  @override
+  String get logoutUnsavedMessage =>
+      'You have unsaved changes and signing out discards them.';
+
+  @override
   String get cancel => 'Cancel';
 
   @override

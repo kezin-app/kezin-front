@@ -77,6 +77,8 @@ class GetUserProfileUseCase
         canOpenDataRequests: staff.role != AdminStaffRole.moderator,
         canManageHolds: staff.role != AdminStaffRole.support,
         canSetCommercial: staff.role != AdminStaffRole.support,
+        canOpenCases: AdminSection.moderation.isAvailableTo(staff.role),
+        canOpenEvents: AdminSection.events.isAvailableTo(staff.role),
       ),
     );
   }

@@ -8,12 +8,12 @@ sealed class PlaceConfirmEvent extends Equatable {
 }
 
 final class PlaceConfirmSubmittedEvent extends PlaceConfirmEvent {
-  const PlaceConfirmSubmittedEvent(this.placeId);
+  const PlaceConfirmSubmittedEvent(this.revision);
 
-  final String placeId;
+  final PlaceRevision revision;
 
   @override
-  List<Object?> get props => [placeId];
+  List<Object?> get props => [revision];
 }
 
 final class PlaceConfirmResetEvent extends PlaceConfirmEvent {

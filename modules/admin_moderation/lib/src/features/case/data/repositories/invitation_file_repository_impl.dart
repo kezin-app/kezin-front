@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/invitation_file_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/invitation_file_mapper.dart';
+import 'package:admin_moderation/src/features/case/data/mappers/missing_when_malformed.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/invitation_file.dart';
 import 'package:admin_moderation/src/features/case/domain/repositories/invitation_file_repository.dart';
 import 'package:core/core.dart';
@@ -20,7 +21,12 @@ class InvitationFileRepositoryImpl implements InvitationFileRepository {
       final response = await _remoteDataSource.getFile(groupId);
       return Right(response.toEntity());
     } on Object catch (error) {
-      return Left(error.toAdminApiFailure(source: source));
+      return Left(
+        missingWhenMalformed(
+          error.toAdminApiFailure(source: source),
+          errorCode: 'ADMIN_REPORT_FILE_NOT_FOUND',
+        ),
+      );
     }
   }
 

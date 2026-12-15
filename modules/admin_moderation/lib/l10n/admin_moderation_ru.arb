@@ -449,6 +449,10 @@
   "caseTriageS4": "Автоматическое ограничение",
   "caseTriageNoteLabel": "Заметка (необязательно)",
   "caseTriageNoteHelper": "Видна только сотрудникам.",
+  "caseSeverityNotSet": "Не задана при оценке",
+  "caseActionNoticeTriageTitle": "Сначала задайте серьёзность",
+  "caseActionNoticeTriage": "Для постоянной блокировки серьёзность должна быть задана при первичной оценке. Значение по категории — только рекомендация. Закройте окно, задайте серьёзность в разделе первичной оценки обращения и затем примените блокировку.",
+  "caseActionErrorTriageRequired": "Блокировка не применена: серьёзность обращения не задана при первичной оценке. Закройте окно и задайте её в разделе первичной оценки.",
   "caseTriageSubmit": "Задать серьёзность",
   "caseTriageSaved": "Серьёзность: {severity}.",
   "@caseTriageSaved": {
@@ -1328,5 +1332,6 @@
   "caseReplyTextNumberHelper": "Вместо {placeholder} каждый заявитель получит номер своего обращения.",
   "caseEventReasonPostReviewFlagged": "Опубликована автоматически, нужен просмотр",
   "caseEventReasonStopWordMatch": "Совпадение со стоп-словом",
-  "caseDeadlineClosed": "Срок"
+  "caseDeadlineClosed": "Срок",
+  "inviteFileDocumentTitle": "Файл приглашений {id}"
 }

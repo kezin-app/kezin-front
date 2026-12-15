@@ -222,4 +222,25 @@ void main() {
       's-1',
     );
   });
+
+  test('a malformed id reads as not found', () async {
+    when(() => source.getCase(any())).thenThrow(
+      fakeAdminApiError(
+        path: '/v1/admin/reports',
+        statusCode: 422,
+        errorCode: 'VALIDATION_FAILED',
+      ),
+    );
+
+    final failure = (await repository.getCase('not-an-id')).fold(
+      (failure) => failure,
+      (_) => fail('failed'),
+    );
+
+    expect(failure.details?.statusCode, 404);
+    expect(
+      failure is AdminApiFailure ? failure.errorCode : null,
+      'REPORT_CASE_NOT_FOUND',
+    );
+  });
 }

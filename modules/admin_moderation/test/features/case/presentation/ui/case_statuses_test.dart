@@ -90,11 +90,13 @@ List<ShownWhen<String>> _rules(
   ),
   ShownWhen(
     'the triage section',
-    brq: 'BRQ-13 S1 step 4, 4.6 (triage of a new or triaged case)',
+    brq: 'BRQ-13 S1 step 4, A5 (severity on any case that is not closed)',
     when: const {
       'received',
       'triaged',
       'triaged S1 without an interim measure',
+      'decided',
+      'answered',
     },
     finder: () => find.text(l10n.caseSectionTriage),
   ),

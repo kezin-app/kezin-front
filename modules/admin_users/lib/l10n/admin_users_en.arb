@@ -116,8 +116,8 @@
   "profileConsentC2": "C2 · Location",
   "profileConsentC5": "C5 · Marketing",
   "profileConsentGiven": "Given",
-  "profileConsentWithdrawn": "Withdrawn",
-  "profileConsentLine": "{state} · {time} · version {versions}",
+  "profileConsentWithdrawn": "Not given (withdrawn)",
+  "profileConsentLine": "{state} · {time}",
   "@profileConsentLine": {
     "placeholders": {
       "state": {
@@ -125,12 +125,29 @@
       },
       "time": {
         "type": "String"
+      }
+    }
+  },
+  "profileConsentNotGiven": "Not given",
+  "profileConsentDocument": "{name} · version {version}",
+  "@profileConsentDocument": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       },
-      "versions": {
+      "version": {
         "type": "String"
       }
     }
   },
+  "profileDocumentTermsOfService": "Terms of service",
+  "profileDocumentPrivacyPolicy": "Privacy policy",
+  "profileDocumentPersonalData": "Consent to personal data processing",
+  "profileDocumentLocation": "Location consent",
+  "profileDocumentMarketing": "Marketing consent",
+  "profileDocumentCommunityRules": "Community rules",
+  "profileDocumentOrganizerTerms": "Organizer terms",
+  "profileDocumentModerationPolicy": "Moderation policy",
   "profileSectionHolds": "Legal holds",
   "profileNoHolds": "No legal holds.",
   "profileHoldLine": "{reason} · placed {time} by {by}",
@@ -528,5 +545,13 @@
   "staffLinkCopied": "Link copied",
   "staffLinkDone": "Done",
   "staffLinkOnceTitle": "Shown once",
-  "staffLinkOnceMessage": "Once you close this window the link cannot be shown again. A new one can be issued."
+  "staffLinkOnceMessage": "Once you close this window the link cannot be shown again. A new one can be issued.",
+  "userDocumentTitle": "User {id}",
+  "@userDocumentTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
 }

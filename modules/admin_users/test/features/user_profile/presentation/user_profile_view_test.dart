@@ -4,6 +4,8 @@ import 'package:admin_users/src/features/user_profile/domain/entities/user_priva
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_request.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
+import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_page.dart';
+import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_row.dart';
 import 'package:admin_users/src/features/user_profile/domain/usecases/get_user_profile_use_case.dart';
 import 'package:admin_users/src/features/user_profile/domain/usecases/load_user_tab_use_case.dart';
 import 'package:admin_users/src/features/user_profile/presentation/blocs/user_profile/user_profile_bloc.dart';
@@ -15,10 +17,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 import '../../../helpers/accessibility.dart';
 import '../../../helpers/profile_fixtures.dart';
 import '../../../helpers/pump_users.dart';
+import '../../../helpers/user_fixtures.dart';
 
 class _MockGetProfile extends Mock implements GetUserProfileUseCase {}
 
@@ -108,6 +112,24 @@ void main() {
     });
   });
 
+  testWidgets('the browser tab names the profile by id, not by name', (
+    tester,
+  ) async {
+    answer(Right(opened(UserPrivacyLevel.full)));
+    await pump(tester, caseId: 'c');
+
+    final header = tester.widget<KezinAdminPageHeader>(
+      find.byType(KezinAdminPageHeader),
+    );
+    final name = profileOf(UserPrivacyLevel.full).displayName ?? '';
+    expect(header.title, name);
+    expect(header.documentTitle, isNot(contains(name)));
+    expect(
+      header.documentTitle,
+      'User ${profileOf(UserPrivacyLevel.full).userId.split('-').first}',
+    );
+  });
+
   group('the access reason', () {
     testWidgets('is asked before anything is requested', (tester) async {
       answer(Right(opened(UserPrivacyLevel.basic)));
@@ -151,6 +173,77 @@ void main() {
     });
   });
 
+  group('report and event rows', () {
+    UserTabPage rowOf({String? caseId, String? eventId}) => UserTabPage(
+      rows: [
+        UserTabRow(
+          id: 'row-1',
+          title: 'Row one',
+          at: fixtureNow,
+          caseId: caseId,
+          eventId: eventId,
+        ),
+      ],
+      page: 1,
+      totalPages: 1,
+      totalItems: 1,
+    );
+
+    Future<void> openRow(
+      WidgetTester tester, {
+      required String tabLabel,
+      required UserTabPage page,
+      bool allowed = true,
+    }) async {
+      when(() => loadTab(any())).thenAnswer((_) async => Right(page));
+      answer(
+        Right(
+          OpenedUserProfile(
+            profile: profileOf(UserPrivacyLevel.basic),
+            canApplyAction: true,
+            canOpenCases: allowed,
+            canOpenEvents: allowed,
+          ),
+        ),
+      );
+      await pump(tester, caseId: 'c');
+      await tester.ensureVisible(find.text(tabLabel));
+      await tester.tap(find.text(tabLabel));
+      await settle(tester);
+      await tester.ensureVisible(find.text('Row one'));
+      await tester.tap(find.text('Row one'));
+      await settle(tester);
+    }
+
+    testWidgets('a report row opens its case', (tester) async {
+      await openRow(
+        tester,
+        tabLabel: 'Reports',
+        page: rowOf(caseId: 'case-9'),
+      );
+      expect(openedPaths, [AdminModerationPaths.caseOf('case-9')]);
+    });
+
+    testWidgets('an event row opens the event card', (tester) async {
+      await openRow(
+        tester,
+        tabLabel: 'Events joined',
+        page: rowOf(eventId: 'event-9'),
+      );
+      expect(openedPaths, [AdminEventsPaths.eventOf('event-9')]);
+    });
+
+    testWidgets('a role that may not open it gets a plain row', (tester) async {
+      await openRow(
+        tester,
+        tabLabel: 'Reports',
+        page: rowOf(caseId: 'case-9'),
+        allowed: false,
+      );
+      expect(openedPaths, isEmpty);
+    });
+  });
+
   group('the three privacy levels', () {
     testWidgets('full shows the full phone and the consents', (tester) async {
       answer(Right(opened(UserPrivacyLevel.full)));
@@ -179,10 +272,17 @@ void main() {
     ) async {
       answer(Right(opened(UserPrivacyLevel.full)));
       await pump(tester, caseId: 'c');
-      expect(find.textContaining('version 2.0'), findsOneWidget);
-      expect(find.textContaining('version 2.1'), findsOneWidget);
-      expect(find.textContaining('Withdrawn'), findsOneWidget);
-      expect(find.textContaining('Given'), findsNWidgets(2));
+      expect(
+        find.textContaining('Privacy policy · version 2.0'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Privacy policy · version 2.1'),
+        findsOneWidget,
+      );
+      expect(find.text('C5 · Marketing'), findsOneWidget);
+      expect(find.textContaining('Not given ·'), findsOneWidget);
+      expect(find.textContaining(RegExp('^Given ·')), findsNWidgets(2));
     });
 
     testWidgets('basic shows the masked phone and no consents', (tester) async {

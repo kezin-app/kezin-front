@@ -38,6 +38,7 @@ class UserProfileHeader extends StatelessWidget {
     final l10n = context.l10n;
     return KezinAdminPageHeader(
       title: profile.displayName ?? l10n.usersErasedName,
+      documentTitle: l10n.userDocumentTitle(profile.userId.split('-').first),
       labels: [UserStatusChip(status: profile.status)],
       description: profile.level.label(l10n),
       onBack: onBack,

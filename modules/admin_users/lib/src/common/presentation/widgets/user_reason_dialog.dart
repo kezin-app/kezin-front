@@ -7,6 +7,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// A dialog that asks for a reason of 5 or more characters and sends
 /// one request with it (BRQ-13 R6: every change is audited with a reason).
@@ -24,6 +25,7 @@ abstract final class UserReasonDialog {
     bool destructive = false,
     int maxLength = AdminUsersRules.reasonMaxLength,
     Widget? note,
+    bool Function()? isNoteChanged,
   }) => KezinDialog.show<T>(
     context,
     builder: (_) => BlocProvider<B>(
@@ -36,6 +38,7 @@ abstract final class UserReasonDialog {
         destructive: destructive,
         maxLength: maxLength,
         note: note,
+        isNoteChanged: isNoteChanged,
       ),
     ),
   );
@@ -51,6 +54,7 @@ class UserReasonDialogContent<B extends UserMutationBloc<P, T>, P, T>
     required this.destructive,
     required this.maxLength,
     this.note,
+    this.isNoteChanged,
     super.key,
   });
 
@@ -61,6 +65,9 @@ class UserReasonDialogContent<B extends UserMutationBloc<P, T>, P, T>
   final bool destructive;
   final int maxLength;
   final Widget? note;
+
+  /// Whether the input of [note] differs from what the dialog opened with.
+  final bool Function()? isNoteChanged;
 
   @override
   State<UserReasonDialogContent<B, P, T>> createState() =>
@@ -90,6 +97,9 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
     );
   }
 
+  bool get _isDirty =>
+      _reason.text.trim().isNotEmpty || (widget.isNoteChanged?.call() ?? false);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -103,44 +113,52 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<T>(
-          title: widget.title,
-          description: widget.description,
-          primaryAction: KezinOverlayAction<T>(
-            label: widget.submitLabel,
-            destructive: widget.destructive,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<T>(
-            label: l10n.dialogCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              ?widget.note,
-              KezinTextArea(
-                label: l10n.reasonLabel,
-                controller: _reason,
-                required: true,
-                helperText: l10n.reasonHelper(widget.maxLength),
-                errorText: _invalid ? l10n.reasonError(widget.maxLength) : null,
-                maxLength: widget.maxLength,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.failTitle,
-                  message: failure.usersMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<T>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: widget.title,
+            description: widget.description,
+            primaryAction: KezinOverlayAction<T>(
+              label: widget.submitLabel,
+              destructive: widget.destructive,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<T>(
+              label: l10n.dialogCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                ?widget.note,
+                KezinTextArea(
+                  label: l10n.reasonLabel,
+                  controller: _reason,
+                  required: true,
+                  helperText: l10n.reasonHelper(widget.maxLength),
+                  errorText: _invalid
+                      ? l10n.reasonError(widget.maxLength)
+                      : null,
+                  maxLength: widget.maxLength,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
                 ),
-            ],
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.failTitle,
+                    message: failure.usersMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

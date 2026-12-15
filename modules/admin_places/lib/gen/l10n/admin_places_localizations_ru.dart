@@ -500,6 +500,10 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   String get placeFormIssueInvalid => 'Это значение не подходит.';
 
   @override
+  String get placeFormErrorChanged =>
+      'Пока вы редактировали это место, его изменил другой сотрудник, поэтому ничего не сохранено. Введенные данные остались в форме. Запишите свои изменения, откройте место заново и внесите их в текущую версию.';
+
+  @override
   String get placeFormErrorArchived =>
       'Место в архиве. Верните его, чтобы изменить.';
 

@@ -6,6 +6,9 @@ import 'package:admin_app/src/desktop_gate/admin_desktop_gate.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_app/src/router/admin_route_information_provider.dart';
 import 'package:admin_app/src/session/session_ended_gate.dart';
+import 'package:admin_app/src/unsaved/admin_leave_prompt.dart';
+import 'package:admin_app/src/unsaved/admin_leave_rules.dart';
+import 'package:admin_app/src/unsaved/leave_warning.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
@@ -15,6 +18,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 class App extends StatefulWidget {
@@ -40,11 +44,26 @@ class _AppState extends State<App> {
   );
   // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
+  // What the edited forms register with, so their input is not lost unasked.
+  late final AdminUnsavedChanges _unsaved = AdminUnsavedChanges(
+    ask: _askBeforeLeaving,
+  );
+  // What names the browser tab after the screen that is shown.
+  final AdminDocumentTitle _documentTitle = AdminDocumentTitle();
+  late final void Function() _stopLeaveWarning;
   bool _signingOut = false;
   late final RouterConfig<UrlState> _routerConfig = _createRouterConfig();
 
   @override
+  void initState() {
+    super.initState();
+    _appRouter.unsavedChanges = _unsaved;
+    _stopLeaveWarning = warnBeforeLeaving(() => _unsaved.hasUnsaved);
+  }
+
+  @override
   void dispose() {
+    _stopLeaveWarning();
     unawaited(_navigationBloc.close());
     unawaited(_sessionBloc.close());
     _appRouter.dispose();
@@ -59,6 +78,8 @@ class _AppState extends State<App> {
       BlocProvider.value(value: _sessionBloc),
       RepositoryProvider.value(value: _pathOpener),
       RepositoryProvider.value(value: _sectionBadges),
+      RepositoryProvider.value(value: _unsaved),
+      RepositoryProvider.value(value: _documentTitle),
     ],
     child: CoreNavigationListener(
       onAuthenticated: _checkSession,
@@ -81,7 +102,11 @@ class _AppState extends State<App> {
           ),
         ),
         debugShowCheckedModeBanner: false,
-        onGenerateTitle: (context) => context.l10n.adminAppTitle,
+        // The screen shown names the tab; a rebuild of the app keeps it.
+        onGenerateTitle: (context) {
+          _documentTitle.appName = context.l10n.adminAppTitle;
+          return _documentTitle.title;
+        },
         routerConfig: _routerConfig,
         theme: KezinTheme.light(),
         darkTheme: KezinTheme.dark(),
@@ -114,6 +139,7 @@ class _AppState extends State<App> {
     final addresses = AdminRouteInformationProvider(
       inner ?? (throw StateError('The router has no address provider')),
       isTransient: AdminAppRouter.isTransientAddress,
+      beforeLeaving: _beforeLeaving,
     );
     _appRouter.onReplaceAddress = addresses.replaceNextEntry;
     return RouterConfig(
@@ -122,6 +148,28 @@ class _AppState extends State<App> {
       routerDelegate: config.routerDelegate,
       backButtonDispatcher: config.backButtonDispatcher,
     );
+  }
+
+  Future<bool> _askBeforeLeaving(AdminLeaveKind kind) async {
+    final context = _appRouter.navigatorKey.currentContext;
+    return context != null && await AdminLeavePrompt.ask(context, kind);
+  }
+
+  /// Browser Back, Forward or a typed address that would lose input.
+  Future<bool>? _beforeLeaving(Uri from, Uri to) {
+    // Under the sign-in of an ended session the screens stay as they are.
+    if (_sessionBloc.state.keepsShell) return null;
+    final kind = AdminLeaveRules.of(_unsaved, from, to);
+    if (kind == null) return null;
+    return _unsaved.confirm(kind).then((go) {
+      // A dialog that lost its screen does not stay over the next one.
+      if (go && kind == AdminLeaveKind.discard) {
+        _appRouter.navigatorKey.currentState?.popUntil(
+          (route) => route.settings is Page,
+        );
+      }
+      return go;
+    });
   }
 
   Future<Uri> _readAddress(Uri uri) {

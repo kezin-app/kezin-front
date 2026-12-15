@@ -87,13 +87,22 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
   @override
   Future<AdminPlaceResponse> update(
     String placeId,
-    AdminPlaceUpsertRequest body,
+    AdminPlaceUpdateRequest request,
   ) async {
     await _wait(updateOp);
+    // The replacement itself is the create body; the expected version is
+    // checked on its own.
+    final body = AdminPlaceUpsertRequest.fromJson(
+      (jsonDecode(jsonEncode(request.toJson())) as Map<String, Object?>)
+        ..remove('expected_updated_at'),
+    );
     final current = _catalog.byId(placeId);
     if (current == null) throw _error('PUT', 404, 'PLACE_NOT_FOUND', placeId);
     if (current.state == AdminPlaceState.archived) {
       throw _error('PUT', 409, 'PLACE_ARCHIVED', placeId);
+    }
+    if (!current.updatedAt.isAtSameMomentAs(request.expectedUpdatedAt)) {
+      throw _error('PUT', 409, 'PLACE_CHANGED', placeId);
     }
     _validate(body, placeId);
     final hoursChanged =

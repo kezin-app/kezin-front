@@ -457,6 +457,10 @@
   "caseTriageS4": "Automated restriction",
   "caseTriageNoteLabel": "Note (optional)",
   "caseTriageNoteHelper": "Visible to staff only.",
+  "caseSeverityNotSet": "Not set at triage",
+  "caseActionNoticeTriageTitle": "Set the severity first",
+  "caseActionNoticeTriage": "A permanent ban needs a severity set at triage. The category default is only a suggestion. Close this dialog, set the severity in the triage section of the case, then apply the ban.",
+  "caseActionErrorTriageRequired": "The ban was not applied: the severity of this case is not set at triage. Close this dialog and set it in the triage section.",
   "caseTriageSubmit": "Set severity",
   "caseTriageSaved": "Severity set to {severity}.",
   "@caseTriageSaved": {
@@ -1428,5 +1432,13 @@
   "@caseReplyTextNumberHelper": {"placeholders": {"placeholder": {"type": "String"}}},
   "caseEventReasonPostReviewFlagged": "Published automatically, flagged for review",
   "caseEventReasonStopWordMatch": "Stop-word match",
-  "caseDeadlineClosed": "Deadline"
+  "caseDeadlineClosed": "Deadline",
+  "inviteFileDocumentTitle": "Invitation file {id}",
+  "@inviteFileDocumentTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
 }

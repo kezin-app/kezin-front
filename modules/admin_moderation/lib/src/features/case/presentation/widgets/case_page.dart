@@ -88,7 +88,7 @@ class CasePage extends StatelessWidget {
                   : null,
             ),
           CaseOverviewSection(opened: opened, formatter: formatter),
-          if (opened.canTriage && detail.needsTriage)
+          if (opened.canTriage && detail.canSetSeverity)
             CaseTriageSection(
               detail: detail,
               isMainStep: mainStep == CaseMainStep.triage,

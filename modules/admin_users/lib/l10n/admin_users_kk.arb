@@ -116,8 +116,18 @@
   "profileConsentC2": "C2 · Геолокация",
   "profileConsentC5": "C5 · Маркетинг",
   "profileConsentGiven": "Берілген",
-  "profileConsentWithdrawn": "Қайтарылған",
-  "profileConsentLine": "{state} · {time} · нұсқа {versions}",
+  "profileConsentWithdrawn": "Берілмеген (қайтарылған)",
+  "profileConsentLine": "{state} · {time}",
+  "profileConsentNotGiven": "Берілмеген",
+  "profileConsentDocument": "{name} · нұсқа {version}",
+  "profileDocumentTermsOfService": "Пайдаланушы келісімі",
+  "profileDocumentPrivacyPolicy": "Құпиялылық саясаты",
+  "profileDocumentPersonalData": "Жеке деректерді өңдеуге келісім",
+  "profileDocumentLocation": "Геолокацияға келісім",
+  "profileDocumentMarketing": "Жарнамалық хабарламаларға келісім",
+  "profileDocumentCommunityRules": "Қауымдастық ережелері",
+  "profileDocumentOrganizerTerms": "Ұйымдастырушылар шарттары",
+  "profileDocumentModerationPolicy": "Модерация саясаты",
   "profileSectionHolds": "Құқықтық ұстаулар",
   "profileNoHolds": "Құқықтық ұстаулар жоқ.",
   "profileHoldLine": "{reason} · {time} салынды, {by}",
@@ -481,5 +491,6 @@
   "staffLinkCopied": "Сілтеме көшірілді",
   "staffLinkDone": "Дайын",
   "staffLinkOnceTitle": "Бір рет көрсетіледі",
-  "staffLinkOnceMessage": "Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады."
+  "staffLinkOnceMessage": "Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады.",
+  "userDocumentTitle": "Пайдаланушы {id}"
 }

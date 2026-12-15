@@ -199,5 +199,6 @@
   "eventCancelCodeOther": "Басқа",
   "eventCancelCodeAccountDeleted": "Аккаунт жойылды",
   "eventCancelCodeModeratorDecision": "Модератордың шешімі",
-  "eventCancelReasonText": "Бас тарту туралы түсініктеме"
+  "eventCancelReasonText": "Бас тарту туралы түсініктеме",
+  "eventDocumentTitle": "Іс-шара {id}"
 }

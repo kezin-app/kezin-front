@@ -262,6 +262,9 @@ void main() {
       expect(pageButton('Approve event'), findsOneWidget);
       expect(pageButton('Decline event'), findsOneWidget);
       expect(pageButton('Keep published'), findsNothing);
+      // A review has no severity of its own, but staff can set one, so a ban
+      // of the Organizer can follow (BRQ-13 A5).
+      expect(pageButton('Set severity'), findsOneWidget);
     });
 
     testWidgets('a review with no reasons shows a dash', (tester) async {

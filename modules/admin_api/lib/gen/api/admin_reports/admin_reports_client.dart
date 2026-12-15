@@ -232,13 +232,18 @@ class AdminReportsClient {
   /// when a restriction or suspension ends: its own job emits the end, and `restore` /
   /// `lift_automated_decision` carry `restore_reason` (`appeal_upheld` or `moderator_lifted`,
   /// common LiftReason; AD-17).
+  /// A `ban` on a case needs a severity set by staff at triage (`admin_reports_triage_case`);
+  /// the default of the category is only a suggestion. Without it the action is refused with
+  /// ADMIN_REPORT_TRIAGE_REQUIRED, and the ban takes the triaged severity of the case, so the
+  /// request's `severity` does not change the cooling period (A5, D-39).
   /// Roles: super_admin, admin, moderator.
   /// Errors: ADMIN_REPORT_RULE_REQUIRED (422), ADMIN_REPORT_DURATION_INVALID (422),
   /// ADMIN_REPORT_TARGET_TYPE_MISMATCH (422), ADMIN_REPORT_CASE_REQUIRED (422),
   /// REPORT_CASE_NOT_FOUND (404), ADMIN_REPORT_TARGET_NOT_FOUND (404),
   /// REPORT_DECISION_NOT_FOUND (404), REPORT_AUTOMATED_DECISION_NOT_FOUND (404),
   /// ADMIN_REPORT_TARGET_STATE_CONFLICT (409), ADMIN_REPORT_ACTION_NOT_REVERTIBLE (409),
-  /// ADMIN_REPORT_ACTION_ALREADY_REVERTED (409), ADMIN_REPORT_CASE_CLOSED (409), FORBIDDEN (403).
+  /// ADMIN_REPORT_ACTION_ALREADY_REVERTED (409), ADMIN_REPORT_TRIAGE_REQUIRED (409),
+  /// ADMIN_REPORT_CASE_CLOSED (409), FORBIDDEN (403).
   /// Trace: BRQ-13 S2 steps 1–4, S1 step 4, R5, R6, A5–A8, A10, A18, AC5, AC6, AC7, AC14;
   /// BRQ-04 S4, S5 step 5, A11; BRQ-11 A12, R4, R10; BRQ-01 A15.
   Future<models.AdminReportActionResponse> adminReportsCreateAction({
@@ -791,8 +796,9 @@ class AdminReportsClient {
   /// case. `rejected` keeps it. The reply is sent and the appeal closes (`replied_final`).
   /// The server replaces `{case_number}` in `reply_text` with the appeal's number.
   /// An appeal of the caller's own decision is refused for 24 hours after the appeal was
-  /// filed when that decision was S1, so it is reviewed in a separate sitting (A4);
-  /// `details.retry_at` gives the time (Decision D-21, DECISIONS.md).
+  /// filed, whatever the severity of that decision, so it is reviewed in a separate sitting
+  /// (A4); another staff member can decide it at once. `details.retry_at` gives the time
+  /// (Decisions D-21, D-39, DECISIONS.md).
   /// Roles: super_admin, admin, moderator.
   /// Errors: REPORT_CASE_NOT_FOUND (404), ADMIN_REPORT_NOT_AN_APPEAL (409),
   /// ADMIN_REPORT_APPEAL_PAUSE_ACTIVE (409), ADMIN_REPORT_CASE_CLOSED (409),
@@ -1003,10 +1009,14 @@ class AdminReportsClient {
   /// in the path, so no reporter receives another's number (R15). The reported user hears of an applied
   /// measure only through N11 of the action. `is_bad_faith` marks an unfounded report made
   /// in bad faith (BRQ-11 R4).
+  /// `no_violation_found` lifts the automatic photo hide of an R13 objection on every case
+  /// this reply answers: a `restore` of that system action is written in the same
+  /// transaction and the owner gets the restore notice. The hide stays while another case on
+  /// the same photo with its own automatic hide still waits for its reply (D-39).
   /// Roles: super_admin, admin, moderator.
   /// Errors: REPORT_CASE_NOT_FOUND (404), ADMIN_REPORT_REPLY_NOT_ALLOWED (409),
   /// ADMIN_REPORT_ACTION_REQUIRED (409), ADMIN_REPORT_TEMPLATE_NOT_FOUND (422), FORBIDDEN (403).
-  /// Trace: BRQ-13 S1 steps 5–6, A3, R1, 4.6; BRQ-11 S2 step 3, R3, R4, A8.
+  /// Trace: BRQ-13 S1 steps 5–6, A3, A28, R1, 4.6; BRQ-11 S2 step 3, S5, R3, R4, A8.
   Future<models.AdminReportCaseResponse> adminReportsReplyToCase({
     Map<String, Object?> extra = const {
       "openapi.servers": [

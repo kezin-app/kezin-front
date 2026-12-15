@@ -56,6 +56,7 @@ extension PlaceFormFailureTextX on Failure {
     if (this is NoConnectionFailure) return l10n.placesOfflineTitle;
     return switch (placeFormErrorCode) {
       'PLACE_NOT_FOUND' => l10n.placesErrorNotFound,
+      'PLACE_CHANGED' => l10n.placeFormErrorChanged,
       'PLACE_ARCHIVED' => l10n.placeFormErrorArchived,
       'PLACE_KIND_FIELDS_INVALID' => l10n.placeFormErrorKindFields,
       'PLACE_HOURS_INVALID' => l10n.placeFormErrorHours,

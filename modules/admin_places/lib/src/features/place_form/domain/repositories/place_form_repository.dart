@@ -10,8 +10,10 @@ abstract interface class PlaceFormRepository {
   /// `admin_places_create_place`.
   FutureEither<PlaceDetails> create(PlaceDraft draft);
 
-  /// `admin_places_update_place`: a full replacement.
-  FutureEither<PlaceDetails> update(String placeId, PlaceDraft draft);
+  /// `admin_places_update_place`: a full replacement of the version
+  /// [revision] names. It fails with `PLACE_CHANGED` when the place has been
+  /// changed since.
+  FutureEither<PlaceDetails> update(PlaceRevision revision, PlaceDraft draft);
 
   /// The cities, the districts of the first city and the event categories.
   FutureEither<PlaceCatalog> catalog();

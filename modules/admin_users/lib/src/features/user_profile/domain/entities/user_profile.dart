@@ -46,6 +46,32 @@ final class UserConsent extends Equatable {
   List<Object?> get props => [type, granted, recordedAt, documents];
 }
 
+/// Where one consent stands now: what its latest record says.
+final class UserConsentState extends Equatable {
+  const UserConsentState({
+    required this.type,
+    required this.granted,
+    this.withdrawn = false,
+    this.recordedAt,
+    this.documents = const [],
+  });
+
+  final UserConsentType type;
+  final bool granted;
+
+  /// Not given now, after it was given before.
+  final bool withdrawn;
+
+  /// The time of the latest record; null when there is none.
+  final DateTime? recordedAt;
+
+  /// The documents of the latest record.
+  final List<UserConsentDocument> documents;
+
+  @override
+  List<Object?> get props => [type, granted, withdrawn, recordedAt, documents];
+}
+
 /// A legal hold on the account (read-only here; Story 203.4 manages them).
 final class UserLegalHold extends Equatable {
   const UserLegalHold({
@@ -160,6 +186,28 @@ final class UserProfile extends Equatable {
   /// The case that gave a moderator the `case_linked` view.
   final String? linkedCaseId;
 
+  /// C1, C2 and C5, each with where it stands: [consents] is the history, so
+  /// the latest record of a type is its current state.
+  List<UserConsentState> get consentStates => [
+    for (final type in UserConsentType.values) _stateOf(type),
+  ];
+
+  UserConsentState _stateOf(UserConsentType type) {
+    final history = consents.where((consent) => consent.type == type).toList()
+      ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    if (history.isEmpty) {
+      return UserConsentState(type: type, granted: false);
+    }
+    final latest = history.last;
+    return UserConsentState(
+      type: type,
+      granted: latest.granted,
+      withdrawn: !latest.granted && history.any((consent) => consent.granted),
+      recordedAt: latest.recordedAt,
+      documents: latest.documents,
+    );
+  }
+
   @override
   List<Object?> get props => [
     userId,
@@ -191,6 +239,8 @@ final class OpenedUserProfile extends Equatable {
     this.canOpenDataRequests = false,
     this.canManageHolds = false,
     this.canSetCommercial = false,
+    this.canOpenCases = false,
+    this.canOpenEvents = false,
   });
 
   final UserProfile profile;
@@ -211,6 +261,14 @@ final class OpenedUserProfile extends Equatable {
   /// support does not see the control (BRQ-02 S7, A11).
   final bool canSetCommercial;
 
+  /// Whether a report row opens its case: the role has the moderation
+  /// section (BRQ-13 S3 step 2).
+  final bool canOpenCases;
+
+  /// Whether an event row opens the event card: the role has the events
+  /// section (BRQ-13 S3 step 2).
+  final bool canOpenEvents;
+
   @override
   List<Object?> get props => [
     profile,
@@ -218,5 +276,7 @@ final class OpenedUserProfile extends Equatable {
     canOpenDataRequests,
     canManageHolds,
     canSetCommercial,
+    canOpenCases,
+    canOpenEvents,
   ];
 }

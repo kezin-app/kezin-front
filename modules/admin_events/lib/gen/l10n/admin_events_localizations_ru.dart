@@ -671,4 +671,9 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
 
   @override
   String get eventCancelReasonText => 'Комментарий к отмене';
+
+  @override
+  String eventDocumentTitle(String id) {
+    return 'Встреча $id';
+  }
 }

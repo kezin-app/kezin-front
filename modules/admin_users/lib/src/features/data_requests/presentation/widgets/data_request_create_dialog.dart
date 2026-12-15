@@ -11,6 +11,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which an Admin registers an export or deletion request the
 /// person made outside the app; the server then texts a code to the
@@ -62,6 +63,11 @@ class _DataRequestCreateDialogContentState
     ),
   );
 
+  bool get _isDirty =>
+      _kind != DataRequestKind.export ||
+      _channel != DataRequestChannel.email ||
+      _note.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -78,73 +84,79 @@ class _DataRequestCreateDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<DataRequest>(
-          title: l10n.dsrCreateTitle,
-          description: l10n.dsrCreateDescription,
-          primaryAction: KezinOverlayAction<DataRequest>(
-            label: l10n.dsrCreateSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<DataRequest>(
-            label: l10n.dialogCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinRadioGroup<DataRequestKind>(
-                groupValue: _kind,
-                semanticLabel: l10n.dsrKindLabel,
-                onChanged: (value) {
-                  if (!busy) setState(() => _kind = value);
-                },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing8,
-                  children: [
-                    for (final kind in DataRequestKind.values)
-                      KezinRadio<DataRequestKind>(
-                        value: kind,
-                        label: kind.label(l10n),
-                        availability: availability,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<DataRequest>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.dsrCreateTitle,
+            description: l10n.dsrCreateDescription,
+            primaryAction: KezinOverlayAction<DataRequest>(
+              label: l10n.dsrCreateSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<DataRequest>(
+              label: l10n.dialogCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinRadioGroup<DataRequestKind>(
+                  groupValue: _kind,
+                  semanticLabel: l10n.dsrKindLabel,
+                  onChanged: (value) {
+                    if (!busy) setState(() => _kind = value);
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: KezinSpacing.spacing8,
+                    children: [
+                      for (final kind in DataRequestKind.values)
+                        KezinRadio<DataRequestKind>(
+                          value: kind,
+                          label: kind.label(l10n),
+                          availability: availability,
+                        ),
+                    ],
+                  ),
+                ),
+                KezinSelectField<DataRequestChannel>(
+                  label: l10n.dsrChannelLabel,
+                  options: [
+                    for (final channel in DataRequestChannel.values)
+                      KezinSelectOption(
+                        value: channel,
+                        label: channel.label(l10n),
                       ),
                   ],
+                  value: _channel,
+                  required: true,
+                  onChanged: busy
+                      ? null
+                      : (value) {
+                          if (value != null) setState(() => _channel = value);
+                        },
                 ),
-              ),
-              KezinSelectField<DataRequestChannel>(
-                label: l10n.dsrChannelLabel,
-                options: [
-                  for (final channel in DataRequestChannel.values)
-                    KezinSelectOption(
-                      value: channel,
-                      label: channel.label(l10n),
-                    ),
-                ],
-                value: _channel,
-                required: true,
-                onChanged: busy
-                    ? null
-                    : (value) {
-                        if (value != null) setState(() => _channel = value);
-                      },
-              ),
-              KezinTextArea(
-                label: l10n.dsrNoteLabel,
-                controller: _note,
-                maxLength: AdminUsersRules.noteMaxLength,
-                availability: availability,
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.failTitle,
-                  message: failure.usersMessage(l10n),
+                KezinTextArea(
+                  label: l10n.dsrNoteLabel,
+                  controller: _note,
+                  maxLength: AdminUsersRules.noteMaxLength,
+                  availability: availability,
                 ),
-            ],
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.failTitle,
+                    message: failure.usersMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

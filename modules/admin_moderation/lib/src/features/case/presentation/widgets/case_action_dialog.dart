@@ -243,9 +243,18 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
     );
   }
 
+  /// A permanent ban on a case waits for a severity set at triage (BRQ-13
+  /// A5); the default of the category does not count.
+  bool get _needsTriage {
+    final detail = widget.detail;
+    return _type == CaseActionType.ban &&
+        detail != null &&
+        !detail.isSeverityTriaged;
+  }
+
   void _submit() {
     final request = _request();
-    if (request == null) return;
+    if (request == null || _needsTriage) return;
     final followUp = _followUpRequest(request);
     final errors = ActionRules.validate(request);
     final followErrors = followUp == null
@@ -338,6 +347,18 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
     });
   }
 
+  bool get _isDirty =>
+      (_choices.length > 1 && _choice != null) ||
+      _rule != null ||
+      _restriction != null ||
+      _followUp ||
+      _suspectedMinor ||
+      _reason.text.trim().isNotEmpty ||
+      _days.text.trim().isNotEmpty ||
+      _evidence.text.trim().isNotEmpty ||
+      _authority.text.trim().isNotEmpty ||
+      _followDays.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -359,211 +380,220 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
         final reasonError = _errors.contains(ActionFieldError.reasonMissing)
             ? l10n.caseActionErrorReason
             : null;
-        return KezinDialog<bool>(
-          title: widget.lifts != null
-              ? l10n.caseAutomatedLiftTitle
-              : widget.decision != null
-              ? _decisionTitle(l10n)
-              : restores != null
-              ? l10n.caseActionRestoreDialogTitle
-              : widget.interim
-              ? l10n.caseActionInterimDialogTitle
-              : l10n.caseActionDialogTitle,
-          description: widget.lifts != null
-              ? l10n.caseAutomatedLiftDescription
-              : widget.decision != null
-              ? _decisionDescription(l10n)
-              : restores != null
-              ? l10n.caseActionRestoreDialogDescription(
-                  restores.type.label(l10n),
-                )
-              : widget.interim
-              ? l10n.caseActionInterimDialogDescription
-              : l10n.caseActionDialogDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: widget.lifts != null
-                ? l10n.caseAutomatedLiftSubmit
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: widget.lifts != null
+                ? l10n.caseAutomatedLiftTitle
                 : widget.decision != null
-                ? _decisionSubmit(l10n)
+                ? _decisionTitle(l10n)
                 : restores != null
-                ? l10n.caseActionRestoreSubmit
-                : l10n.caseActionSubmit,
-            closes: false,
-            enabled: _choice != null && !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseActionCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: KezinModerationActionForm<CaseActionType>(
-            typeLabel: l10n.caseActionTypeLabel,
-            typePlaceholder: l10n.caseActionTypePlaceholder,
-            typeOptions: [
-              for (final choice in _choices)
-                KezinSelectOption(
-                  value: choice.type,
-                  label: choice.type.choiceLabel(l10n),
-                ),
-            ],
-            type: type,
-            onTypeChanged: restores != null || _choices.length == 1
-                ? null
-                : (value) => setState(() {
-                    _choice = _choices
-                        .where((choice) => choice.type == value)
-                        .firstOrNull;
-                    _errors = {};
-                    _followUp = false;
-                    _suspectedMinor = false;
-                    _followDaysInvalid = false;
-                    _daysRejected = false;
-                    _failureMessage = null;
-                  }),
-            ruleLabel: needsRule
-                ? l10n.caseActionRuleLabel
-                : l10n.caseActionRuleLabelOptional,
-            rulePlaceholder: l10n.caseActionRulePlaceholder,
-            ruleOptions: [
-              for (final rule in ModerationRule.all)
-                KezinSelectOption(
-                  value: rule.code,
-                  label: rule.optionLabel(l10n),
-                ),
-            ],
-            rule: _rule,
-            onRuleChanged: (value) => setState(() {
-              _rule = value;
-              _errors = {..._errors}..remove(ActionFieldError.ruleMissing);
-              _ruleRejected = false;
-              if (!_offersFollowUp) _followUp = false;
-            }),
-            ruleRequired: needsRule,
-            ruleHelperText: l10n.caseActionRuleHelper,
-            ruleError: ruleError,
-            reasonLabel: needsRule
-                ? l10n.caseActionReasonLabel
-                : l10n.caseActionReasonLabelOptional,
-            reasonController: _reason,
-            reasonRequired: needsRule,
-            reasonHelperText: l10n.caseActionReasonHelper,
-            reasonError: reasonError,
-            reasonMaxLength: ActionRules.reasonMaxLength,
-            restrictionLabel: l10n.caseActionRestrictionLabel,
-            restrictionOptions: type == CaseActionType.restrict
-                ? [
-                    for (final kind in CaseRestrictionKind.values)
-                      KezinSelectOption(
-                        value: kind.name,
-                        label: kind.label(l10n),
-                      ),
-                  ]
-                : const [],
-            restriction: _restriction?.name,
-            onRestrictionChanged: (value) => setState(() {
-              _restriction = CaseRestrictionKind.values
-                  .where((kind) => kind.name == value)
-                  .firstOrNull;
-              _errors = {..._errors}
-                ..remove(ActionFieldError.restrictionKindMissing);
-            }),
-            restrictionError:
-                _errors.contains(ActionFieldError.restrictionKindMissing)
-                ? l10n.caseActionErrorRestriction
-                : null,
-            duration: range == null
-                ? null
-                : KezinActionTextInput(
-                    label: l10n.caseActionDurationLabel,
-                    required: true,
-                    controller: _days,
-                    helperText: l10n.caseActionDurationHelper(
-                      range.min,
-                      range.max,
-                    ),
-                    errorText:
-                        _errors.contains(ActionFieldError.durationInvalid) ||
-                            _daysRejected
-                        ? l10n.caseActionErrorDuration(range.min, range.max)
-                        : null,
-                    digitsOnly: true,
-                  ),
-            evidence:
-                type == null ||
-                    type == CaseActionType.restore ||
-                    widget.lifts != null ||
-                    widget.decision != null
-                ? null
-                : KezinActionTextInput(
-                    label: l10n.caseActionEvidenceLabel,
-                    controller: _evidence,
-                    helperText: l10n.caseActionEvidenceHelper,
-                    maxLength: ActionRules.evidenceMaxLength,
-                  ),
-            authorityOrder: type == CaseActionType.removeContent
-                ? KezinActionTextInput(
-                    label: l10n.caseActionAuthorityLabel,
-                    controller: _authority,
-                    helperText: l10n.caseActionAuthorityHelper,
-                    maxLength: ActionRules.evidenceMaxLength,
+                ? l10n.caseActionRestoreDialogTitle
+                : widget.interim
+                ? l10n.caseActionInterimDialogTitle
+                : l10n.caseActionDialogTitle,
+            description: widget.lifts != null
+                ? l10n.caseAutomatedLiftDescription
+                : widget.decision != null
+                ? _decisionDescription(l10n)
+                : restores != null
+                ? l10n.caseActionRestoreDialogDescription(
+                    restores.type.label(l10n),
                   )
-                : null,
-            followUp: _offersFollowUp
-                ? KezinActionFollowUp(
-                    label: l10n.caseActionFollowUpLabel,
-                    value: _followUp,
-                    onChanged: (value) => setState(() => _followUp = value),
-                    duration: KezinActionTextInput(
-                      label: l10n.caseActionFollowUpDurationLabel,
+                : widget.interim
+                ? l10n.caseActionInterimDialogDescription
+                : l10n.caseActionDialogDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: widget.lifts != null
+                  ? l10n.caseAutomatedLiftSubmit
+                  : widget.decision != null
+                  ? _decisionSubmit(l10n)
+                  : restores != null
+                  ? l10n.caseActionRestoreSubmit
+                  : l10n.caseActionSubmit,
+              closes: false,
+              enabled: _choice != null && !busy && !_needsTriage,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: KezinModerationActionForm<CaseActionType>(
+              typeLabel: l10n.caseActionTypeLabel,
+              typePlaceholder: l10n.caseActionTypePlaceholder,
+              typeOptions: [
+                for (final choice in _choices)
+                  KezinSelectOption(
+                    value: choice.type,
+                    label: choice.type.choiceLabel(l10n),
+                  ),
+              ],
+              type: type,
+              onTypeChanged: restores != null || _choices.length == 1
+                  ? null
+                  : (value) => setState(() {
+                      _choice = _choices
+                          .where((choice) => choice.type == value)
+                          .firstOrNull;
+                      _errors = {};
+                      _followUp = false;
+                      _suspectedMinor = false;
+                      _followDaysInvalid = false;
+                      _daysRejected = false;
+                      _failureMessage = null;
+                    }),
+              ruleLabel: needsRule
+                  ? l10n.caseActionRuleLabel
+                  : l10n.caseActionRuleLabelOptional,
+              rulePlaceholder: l10n.caseActionRulePlaceholder,
+              ruleOptions: [
+                for (final rule in ModerationRule.all)
+                  KezinSelectOption(
+                    value: rule.code,
+                    label: rule.optionLabel(l10n),
+                  ),
+              ],
+              rule: _rule,
+              onRuleChanged: (value) => setState(() {
+                _rule = value;
+                _errors = {..._errors}..remove(ActionFieldError.ruleMissing);
+                _ruleRejected = false;
+                if (!_offersFollowUp) _followUp = false;
+              }),
+              ruleRequired: needsRule,
+              ruleHelperText: l10n.caseActionRuleHelper,
+              ruleError: ruleError,
+              reasonLabel: needsRule
+                  ? l10n.caseActionReasonLabel
+                  : l10n.caseActionReasonLabelOptional,
+              reasonController: _reason,
+              reasonRequired: needsRule,
+              reasonHelperText: l10n.caseActionReasonHelper,
+              reasonError: reasonError,
+              reasonMaxLength: ActionRules.reasonMaxLength,
+              restrictionLabel: l10n.caseActionRestrictionLabel,
+              restrictionOptions: type == CaseActionType.restrict
+                  ? [
+                      for (final kind in CaseRestrictionKind.values)
+                        KezinSelectOption(
+                          value: kind.name,
+                          label: kind.label(l10n),
+                        ),
+                    ]
+                  : const [],
+              restriction: _restriction?.name,
+              onRestrictionChanged: (value) => setState(() {
+                _restriction = CaseRestrictionKind.values
+                    .where((kind) => kind.name == value)
+                    .firstOrNull;
+                _errors = {..._errors}
+                  ..remove(ActionFieldError.restrictionKindMissing);
+              }),
+              restrictionError:
+                  _errors.contains(ActionFieldError.restrictionKindMissing)
+                  ? l10n.caseActionErrorRestriction
+                  : null,
+              duration: range == null
+                  ? null
+                  : KezinActionTextInput(
+                      label: l10n.caseActionDurationLabel,
                       required: true,
-                      controller: _followDays,
+                      controller: _days,
                       helperText: l10n.caseActionDurationHelper(
-                        ActionRules.p19SuspendDuration.min,
-                        ActionRules.p19SuspendDuration.max,
+                        range.min,
+                        range.max,
                       ),
-                      errorText: _followDaysInvalid
-                          ? l10n.caseActionErrorDuration(
-                              ActionRules.p19SuspendDuration.min,
-                              ActionRules.p19SuspendDuration.max,
-                            )
+                      errorText:
+                          _errors.contains(ActionFieldError.durationInvalid) ||
+                              _daysRejected
+                          ? l10n.caseActionErrorDuration(range.min, range.max)
                           : null,
                       digitsOnly: true,
                     ),
-                  )
-                : null,
-            flag: type == CaseActionType.suspend && !widget.interim
-                ? KezinActionFlag(
-                    label: l10n.caseActionSuspectedMinorLabel,
-                    helperText: l10n.caseActionSuspectedMinorHelper,
-                    value: _suspectedMinor,
-                    onChanged: (value) => setState(() {
-                      _suspectedMinor = value;
-                      _errors = {..._errors}
-                        ..remove(ActionFieldError.durationInvalid);
-                      _daysRejected = false;
-                    }),
-                  )
-                : null,
-            noticeTitle: switch (type) {
-              CaseActionType.ban => l10n.caseActionNoticeBanTitle,
-              CaseActionType.suspend => l10n.caseActionNoticeSuspendTitle,
-              _ => null,
-            },
-            notice: switch (type) {
-              CaseActionType.ban =>
-                widget.detail?.severity == ReportSeverity.s1
-                    ? l10n.caseActionNoticeBanImmediate
-                    : l10n.caseActionNoticeBanCooling,
-              CaseActionType.suspend => l10n.caseActionNoticeSuspend,
-              _ => null,
-            },
-            errorTitle: _failureMessage == null
-                ? null
-                : l10n.caseActionErrorTitle,
-            errorMessage: _failureMessage,
-            busy: busy,
+              evidence:
+                  type == null ||
+                      type == CaseActionType.restore ||
+                      widget.lifts != null ||
+                      widget.decision != null
+                  ? null
+                  : KezinActionTextInput(
+                      label: l10n.caseActionEvidenceLabel,
+                      controller: _evidence,
+                      helperText: l10n.caseActionEvidenceHelper,
+                      maxLength: ActionRules.evidenceMaxLength,
+                    ),
+              authorityOrder: type == CaseActionType.removeContent
+                  ? KezinActionTextInput(
+                      label: l10n.caseActionAuthorityLabel,
+                      controller: _authority,
+                      helperText: l10n.caseActionAuthorityHelper,
+                      maxLength: ActionRules.evidenceMaxLength,
+                    )
+                  : null,
+              followUp: _offersFollowUp
+                  ? KezinActionFollowUp(
+                      label: l10n.caseActionFollowUpLabel,
+                      value: _followUp,
+                      onChanged: (value) => setState(() => _followUp = value),
+                      duration: KezinActionTextInput(
+                        label: l10n.caseActionFollowUpDurationLabel,
+                        required: true,
+                        controller: _followDays,
+                        helperText: l10n.caseActionDurationHelper(
+                          ActionRules.p19SuspendDuration.min,
+                          ActionRules.p19SuspendDuration.max,
+                        ),
+                        errorText: _followDaysInvalid
+                            ? l10n.caseActionErrorDuration(
+                                ActionRules.p19SuspendDuration.min,
+                                ActionRules.p19SuspendDuration.max,
+                              )
+                            : null,
+                        digitsOnly: true,
+                      ),
+                    )
+                  : null,
+              flag: type == CaseActionType.suspend && !widget.interim
+                  ? KezinActionFlag(
+                      label: l10n.caseActionSuspectedMinorLabel,
+                      helperText: l10n.caseActionSuspectedMinorHelper,
+                      value: _suspectedMinor,
+                      onChanged: (value) => setState(() {
+                        _suspectedMinor = value;
+                        _errors = {..._errors}
+                          ..remove(ActionFieldError.durationInvalid);
+                        _daysRejected = false;
+                      }),
+                    )
+                  : null,
+              noticeTitle: switch (type) {
+                CaseActionType.ban when _needsTriage =>
+                  l10n.caseActionNoticeTriageTitle,
+                CaseActionType.ban => l10n.caseActionNoticeBanTitle,
+                CaseActionType.suspend => l10n.caseActionNoticeSuspendTitle,
+                _ => null,
+              },
+              notice: switch (type) {
+                CaseActionType.ban when _needsTriage =>
+                  l10n.caseActionNoticeTriage,
+                CaseActionType.ban =>
+                  widget.detail?.severity == ReportSeverity.s1
+                      ? l10n.caseActionNoticeBanImmediate
+                      : l10n.caseActionNoticeBanCooling,
+                CaseActionType.suspend => l10n.caseActionNoticeSuspend,
+                _ => null,
+              },
+              errorTitle: _failureMessage == null
+                  ? null
+                  : l10n.caseActionErrorTitle,
+              errorMessage: _failureMessage,
+              busy: busy,
+            ),
           ),
         );
       },

@@ -25,6 +25,34 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
       'Әкімші панелін қолдануды жалғастыру үшін қайта кіру керек.';
 
   @override
+  String get unsavedDiscardTitle =>
+      'Сақталмаған өзгерістерден бас тартасыз ба?';
+
+  @override
+  String get unsavedDiscardMessage =>
+      'Енгізілген деректер сақталмаған және жоғалады.';
+
+  @override
+  String get unsavedDiscard => 'Өзгерістерден бас тарту';
+
+  @override
+  String get unsavedKeepEditing => 'Өңдеуді жалғастыру';
+
+  @override
+  String get unsavedSwitchTitle => 'Өзгерістерді сақтамай кетесіз бе?';
+
+  @override
+  String get unsavedSwitchMessage =>
+      'Енгізілген деректер сақталмаған. Қолданба ашық тұрғанда олар өз бөлімінде қалады; бетті қайта жүктегенде немесе шыққанда жоғалады.';
+
+  @override
+  String get unsavedSwitch => 'Басқа бөлімге өту';
+
+  @override
+  String get logoutUnsavedMessage =>
+      'Сақталмаған өзгерістер бар, шыққанда олар жоғалады.';
+
+  @override
   String get cancel => 'Бас тарту';
 
   @override

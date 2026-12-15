@@ -236,6 +236,7 @@
   "placeFormIssueTooLong": "The text is too long.",
   "placeFormIssueRussianMissing": "Write the Russian text first.",
   "placeFormIssueInvalid": "This value is not accepted.",
+  "placeFormErrorChanged": "Someone else changed this place after you opened it, so nothing was saved. What you typed is still here. Note your changes, open the place again and apply them to the current version.",
   "placeFormErrorArchived": "This place is archived. Restore it to change it.",
   "placeFormErrorKindFields": "A venue needs opening hours and a nature place needs access rules.",
   "placeFormErrorHours": "The opening hours or the exceptions do not add up.",

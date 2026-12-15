@@ -12,6 +12,7 @@ import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which the super admin creates a staff account (BRQ-13 4.3,
 /// A17, R11): e-mail, name, role and, for the super admin role only, the
@@ -61,6 +62,12 @@ class _StaffAccountCreateDialogContentState
     ),
   );
 
+  bool get _isDirty =>
+      _role != AdminStaffRole.moderator ||
+      _emergency ||
+      _email.text.trim().isNotEmpty ||
+      _name.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -82,84 +89,90 @@ class _StaffAccountCreateDialogContentState
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
         final canBeEmergency = _role == AdminStaffRole.superAdmin;
-        return KezinDialog<StaffAccountCreated>(
-          title: l10n.staffCreateTitle,
-          description: l10n.staffCreateDescription,
-          primaryAction: KezinOverlayAction<StaffAccountCreated>(
-            label: l10n.staffCreateSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<StaffAccountCreated>(
-            label: l10n.dialogCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinTextField(
-                label: l10n.staffEmailLabel,
-                controller: _email,
-                required: true,
-                keyboardType: TextInputType.emailAddress,
-                autocorrect: false,
-                maxLength: 254,
-                errorText: (input?.invalidEmail ?? false)
-                    ? l10n.staffEmailInvalid
-                    : null,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.staffNameLabel,
-                controller: _name,
-                required: true,
-                helperText: l10n.staffNameHelper,
-                errorText: (input?.invalidName ?? false)
-                    ? l10n.staffNameInvalid
-                    : null,
-                availability: availability,
-              ),
-              KezinSelectField<AdminStaffRole>(
-                label: l10n.staffRoleLabel,
-                options: [
-                  for (final role in AdminStaffRole.values)
-                    KezinSelectOption(value: role, label: role.label(l10n)),
-                ],
-                value: _role,
-                required: true,
-                onChanged: busy
-                    ? null
-                    : (value) {
-                        if (value == null) return;
-                        setState(() {
-                          _role = value;
-                          if (value != AdminStaffRole.superAdmin) {
-                            _emergency = false;
-                          }
-                        });
-                      },
-              ),
-              KezinCheckbox(
-                selection: _emergency
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
-                label: l10n.staffEmergencyLabel,
-                description: l10n.staffEmergencyDescription,
-                availability: busy || !canBeEmergency
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-                onChanged: (value) => setState(() => _emergency = value),
-              ),
-              if (failure != null && input == null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.failTitle,
-                  message: failure.usersMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<StaffAccountCreated>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.staffCreateTitle,
+            description: l10n.staffCreateDescription,
+            primaryAction: KezinOverlayAction<StaffAccountCreated>(
+              label: l10n.staffCreateSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<StaffAccountCreated>(
+              label: l10n.dialogCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinTextField(
+                  label: l10n.staffEmailLabel,
+                  controller: _email,
+                  required: true,
+                  keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
+                  maxLength: 254,
+                  errorText: (input?.invalidEmail ?? false)
+                      ? l10n.staffEmailInvalid
+                      : null,
+                  availability: availability,
                 ),
-            ],
+                KezinTextField(
+                  label: l10n.staffNameLabel,
+                  controller: _name,
+                  required: true,
+                  helperText: l10n.staffNameHelper,
+                  errorText: (input?.invalidName ?? false)
+                      ? l10n.staffNameInvalid
+                      : null,
+                  availability: availability,
+                ),
+                KezinSelectField<AdminStaffRole>(
+                  label: l10n.staffRoleLabel,
+                  options: [
+                    for (final role in AdminStaffRole.values)
+                      KezinSelectOption(value: role, label: role.label(l10n)),
+                  ],
+                  value: _role,
+                  required: true,
+                  onChanged: busy
+                      ? null
+                      : (value) {
+                          if (value == null) return;
+                          setState(() {
+                            _role = value;
+                            if (value != AdminStaffRole.superAdmin) {
+                              _emergency = false;
+                            }
+                          });
+                        },
+                ),
+                KezinCheckbox(
+                  selection: _emergency
+                      ? KezinCheckboxSelection.checked
+                      : KezinCheckboxSelection.unchecked,
+                  label: l10n.staffEmergencyLabel,
+                  description: l10n.staffEmergencyDescription,
+                  availability: busy || !canBeEmergency
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
+                  onChanged: (value) => setState(() => _emergency = value),
+                ),
+                if (failure != null && input == null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.failTitle,
+                    message: failure.usersMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

@@ -1562,6 +1562,30 @@ abstract class AdminModerationLocalizations {
   /// **'Visible to staff only.'**
   String get caseTriageNoteHelper;
 
+  /// No description provided for @caseSeverityNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set at triage'**
+  String get caseSeverityNotSet;
+
+  /// No description provided for @caseActionNoticeTriageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the severity first'**
+  String get caseActionNoticeTriageTitle;
+
+  /// No description provided for @caseActionNoticeTriage.
+  ///
+  /// In en, this message translates to:
+  /// **'A permanent ban needs a severity set at triage. The category default is only a suggestion. Close this dialog, set the severity in the triage section of the case, then apply the ban.'**
+  String get caseActionNoticeTriage;
+
+  /// No description provided for @caseActionErrorTriageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'The ban was not applied: the severity of this case is not set at triage. Close this dialog and set it in the triage section.'**
+  String get caseActionErrorTriageRequired;
+
   /// No description provided for @caseTriageSubmit.
   ///
   /// In en, this message translates to:
@@ -5071,6 +5095,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Deadline'**
   String get caseDeadlineClosed;
+
+  /// No description provided for @inviteFileDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation file {id}'**
+  String inviteFileDocumentTitle(String id);
 }
 
 class _AdminModerationLocalizationsDelegate

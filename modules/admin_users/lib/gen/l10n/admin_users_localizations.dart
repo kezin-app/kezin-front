@@ -659,14 +659,74 @@ abstract class AdminUsersLocalizations {
   /// No description provided for @profileConsentWithdrawn.
   ///
   /// In en, this message translates to:
-  /// **'Withdrawn'**
+  /// **'Not given (withdrawn)'**
   String get profileConsentWithdrawn;
 
   /// No description provided for @profileConsentLine.
   ///
   /// In en, this message translates to:
-  /// **'{state} · {time} · version {versions}'**
-  String profileConsentLine(String state, String time, String versions);
+  /// **'{state} · {time}'**
+  String profileConsentLine(String state, String time);
+
+  /// No description provided for @profileConsentNotGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given'**
+  String get profileConsentNotGiven;
+
+  /// No description provided for @profileConsentDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · version {version}'**
+  String profileConsentDocument(String name, String version);
+
+  /// No description provided for @profileDocumentTermsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get profileDocumentTermsOfService;
+
+  /// No description provided for @profileDocumentPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get profileDocumentPrivacyPolicy;
+
+  /// No description provided for @profileDocumentPersonalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to personal data processing'**
+  String get profileDocumentPersonalData;
+
+  /// No description provided for @profileDocumentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location consent'**
+  String get profileDocumentLocation;
+
+  /// No description provided for @profileDocumentMarketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing consent'**
+  String get profileDocumentMarketing;
+
+  /// No description provided for @profileDocumentCommunityRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Community rules'**
+  String get profileDocumentCommunityRules;
+
+  /// No description provided for @profileDocumentOrganizerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer terms'**
+  String get profileDocumentOrganizerTerms;
+
+  /// No description provided for @profileDocumentModerationPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation policy'**
+  String get profileDocumentModerationPolicy;
 
   /// No description provided for @profileSectionHolds.
   ///
@@ -2227,6 +2287,12 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Once you close this window the link cannot be shown again. A new one can be issued.'**
   String get staffLinkOnceMessage;
+
+  /// No description provided for @userDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'User {id}'**
+  String userDocumentTitle(String id);
 }
 
 class _AdminUsersLocalizationsDelegate

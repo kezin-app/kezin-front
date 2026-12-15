@@ -11,6 +11,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which an admin tells affected users about an incident
 /// (BRQ-13 S5 step 3, R10, AC11; Q-NOTIFICATIONS-2): the audience (listed
@@ -134,6 +135,14 @@ class _IncidentNotifyUsersDialogContentState
     setState(() => _failureMessage = failure.incidentMessage(context.l10n));
   }
 
+  bool get _isDirty =>
+      _sms ||
+      _audience != IncidentNoticeAudience.allActiveUsers ||
+      _userIds.text.trim().isNotEmpty ||
+      _textRu.text.trim().isNotEmpty ||
+      _textKk.text.trim().isNotEmpty ||
+      _textEn.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -145,106 +154,112 @@ class _IncidentNotifyUsersDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<Incident>(
-          title: l10n.incidentNotifyTitle,
-          description: l10n.incidentNotifyDescription,
-          length: KezinDialogLength.long,
-          primaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentNotifyReview,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: () => unawaited(_review()),
-          ),
-          secondaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentStepCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinRadioGroup<IncidentNoticeAudience>(
-                groupValue: _audience,
-                semanticLabel: l10n.incidentNotifyAudienceLabel,
-                onChanged: (value) {
-                  if (!busy) setState(() => _audience = value);
-                },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing8,
-                  children: [
-                    KezinRadio<IncidentNoticeAudience>(
-                      value: IncidentNoticeAudience.allActiveUsers,
-                      label: l10n.incidentNotifyAudienceAll,
-                      availability: availability,
-                    ),
-                    KezinRadio<IncidentNoticeAudience>(
-                      value: IncidentNoticeAudience.listedUsers,
-                      label: l10n.incidentNotifyAudienceListed,
-                      availability: availability,
-                    ),
-                  ],
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<Incident>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.incidentNotifyTitle,
+            description: l10n.incidentNotifyDescription,
+            length: KezinDialogLength.long,
+            primaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentNotifyReview,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: () => unawaited(_review()),
+            ),
+            secondaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentStepCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinRadioGroup<IncidentNoticeAudience>(
+                  groupValue: _audience,
+                  semanticLabel: l10n.incidentNotifyAudienceLabel,
+                  onChanged: (value) {
+                    if (!busy) setState(() => _audience = value);
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: KezinSpacing.spacing8,
+                    children: [
+                      KezinRadio<IncidentNoticeAudience>(
+                        value: IncidentNoticeAudience.allActiveUsers,
+                        label: l10n.incidentNotifyAudienceAll,
+                        availability: availability,
+                      ),
+                      KezinRadio<IncidentNoticeAudience>(
+                        value: IncidentNoticeAudience.listedUsers,
+                        label: l10n.incidentNotifyAudienceListed,
+                        availability: availability,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              if (_listed)
+                if (_listed)
+                  KezinTextArea(
+                    label: l10n.incidentNotifyUserIds,
+                    controller: _userIds,
+                    required: true,
+                    helperText: l10n.incidentNotifyUserIdsHelper,
+                    errorText: _errors.contains(_Field.userIds)
+                        ? l10n.incidentNotifyUserIdsError
+                        : null,
+                    availability: availability,
+                  ),
+                KezinCheckbox(
+                  label: l10n.incidentNotifySms,
+                  description: l10n.incidentNotifySmsHelper,
+                  selection: _sms
+                      ? KezinCheckboxSelection.checked
+                      : KezinCheckboxSelection.unchecked,
+                  onChanged: (value) {
+                    if (!busy) setState(() => _sms = value);
+                  },
+                ),
                 KezinTextArea(
-                  label: l10n.incidentNotifyUserIds,
-                  controller: _userIds,
+                  label: l10n.incidentNotifyTextRu,
+                  controller: _textRu,
                   required: true,
-                  helperText: l10n.incidentNotifyUserIdsHelper,
-                  errorText: _errors.contains(_Field.userIds)
-                      ? l10n.incidentNotifyUserIdsError
+                  errorText: _errors.contains(_Field.textRu)
+                      ? l10n.incidentNotifyTextError
                       : null,
+                  maxLength: IncidentStepRules.noticeTextMax,
                   availability: availability,
                 ),
-              KezinCheckbox(
-                label: l10n.incidentNotifySms,
-                description: l10n.incidentNotifySmsHelper,
-                selection: _sms
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
-                onChanged: (value) {
-                  if (!busy) setState(() => _sms = value);
-                },
-              ),
-              KezinTextArea(
-                label: l10n.incidentNotifyTextRu,
-                controller: _textRu,
-                required: true,
-                errorText: _errors.contains(_Field.textRu)
-                    ? l10n.incidentNotifyTextError
-                    : null,
-                maxLength: IncidentStepRules.noticeTextMax,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.incidentNotifyTextKk,
-                controller: _textKk,
-                required: true,
-                errorText: _errors.contains(_Field.textKk)
-                    ? l10n.incidentNotifyTextError
-                    : null,
-                maxLength: IncidentStepRules.noticeTextMax,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.incidentNotifyTextEn,
-                controller: _textEn,
-                required: true,
-                errorText: _errors.contains(_Field.textEn)
-                    ? l10n.incidentNotifyTextError
-                    : null,
-                maxLength: IncidentStepRules.noticeTextMax,
-                availability: availability,
-              ),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.incidentStepErrorTitle,
-                  message: _failureMessage,
+                KezinTextArea(
+                  label: l10n.incidentNotifyTextKk,
+                  controller: _textKk,
+                  required: true,
+                  errorText: _errors.contains(_Field.textKk)
+                      ? l10n.incidentNotifyTextError
+                      : null,
+                  maxLength: IncidentStepRules.noticeTextMax,
+                  availability: availability,
                 ),
-            ],
+                KezinTextArea(
+                  label: l10n.incidentNotifyTextEn,
+                  controller: _textEn,
+                  required: true,
+                  errorText: _errors.contains(_Field.textEn)
+                      ? l10n.incidentNotifyTextError
+                      : null,
+                  maxLength: IncidentStepRules.noticeTextMax,
+                  availability: availability,
+                ),
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.incidentStepErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

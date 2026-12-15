@@ -7,6 +7,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// What the dialog gives back: the tab the server answered with after the
 /// correction, or null when nothing was saved (cancelled, or the tab changed
@@ -132,6 +133,8 @@ class _AttendanceCorrectionDialogContentState
     });
   }
 
+  bool get _isDirty => _reason.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -144,50 +147,55 @@ class _AttendanceCorrectionDialogContentState
       listener: _onResult,
       builder: (context, state) {
         final busy = state.status.isLoading;
-        return KezinDialog<bool>(
-          title: adding
-              ? l10n.attendanceAddTitle(name)
-              : l10n.attendanceRemoveTitle(name),
-          description: adding
-              ? l10n.attendanceAddDescription
-              : l10n.attendanceRemoveDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
-            closes: false,
-            destructive: !adding,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.attendanceCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinTextArea(
-                label: l10n.attendanceReasonLabel,
-                controller: _reason,
-                helperText: l10n.attendanceReasonHelper,
-                errorText: _reasonError,
-                maxLength: AttendanceRules.reasonMaxLength,
-                required: true,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-              ),
-              if (widget.caseId != null)
-                KezinBanner(title: l10n.attendanceLinkedToCase),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.attendanceCorrectionErrorTitle,
-                  message: _failureMessage,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: adding
+                ? l10n.attendanceAddTitle(name)
+                : l10n.attendanceRemoveTitle(name),
+            description: adding
+                ? l10n.attendanceAddDescription
+                : l10n.attendanceRemoveDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
+              closes: false,
+              destructive: !adding,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.attendanceCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinTextArea(
+                  label: l10n.attendanceReasonLabel,
+                  controller: _reason,
+                  helperText: l10n.attendanceReasonHelper,
+                  errorText: _reasonError,
+                  maxLength: AttendanceRules.reasonMaxLength,
+                  required: true,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
                 ),
-            ],
+                if (widget.caseId != null)
+                  KezinBanner(title: l10n.attendanceLinkedToCase),
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.attendanceCorrectionErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

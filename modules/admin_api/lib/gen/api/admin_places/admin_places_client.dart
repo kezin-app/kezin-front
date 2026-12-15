@@ -16,6 +16,9 @@ import 'models/admin_place_reason_request.dart'
     show AdminPlaceReasonRequest;
 import 'models/admin_place_response.dart' as models show AdminPlaceResponse;
 import 'models/admin_place_state.dart' as models show AdminPlaceState;
+import 'models/admin_place_update_request.dart'
+    as models
+    show AdminPlaceUpdateRequest;
 import 'models/admin_place_upsert_request.dart'
     as models
     show AdminPlaceUpsertRequest;
@@ -237,8 +240,9 @@ class AdminPlacesClient {
   /// Roles: super_admin, admin, moderator.
   /// Errors: PLACE_NOT_FOUND (404), PLACE_KIND_FIELDS_INVALID (422), PLACE_PHOTO_INVALID (422),
   /// PLACE_PHOTO_ALT_TEXT_REQUIRED (422), CATALOG_ITEM_INVALID (422), PLACE_HOURS_INVALID (422),
-  /// PLACE_ARCHIVED (409), FORBIDDEN (403).
-  /// Trace: BRQ-13 S6 steps 1–2, 4; BRQ-04 R14, A20.
+  /// PLACE_ARCHIVED (409), PLACE_CHANGED (409), FORBIDDEN (403).
+  /// A save against an outdated `expected_updated_at` is refused and changes nothing (D-39).
+  /// Trace: BRQ-13 S6 steps 1–2, 4–5, A26; BRQ-04 R14, A20.
   Future<models.AdminPlaceResponse> adminPlacesUpdatePlace({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -266,7 +270,7 @@ class AdminPlacesClient {
     /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
     String? acceptLanguage,
     required String placeId,
-    required models.AdminPlaceUpsertRequest body,
+    required models.AdminPlaceUpdateRequest body,
   }) async {
     if (const {'', '.', '..'}.contains(Uri.encodeComponent(placeId))) {
       throw ArgumentError('Invalid path segment.');

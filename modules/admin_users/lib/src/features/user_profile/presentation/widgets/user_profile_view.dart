@@ -258,7 +258,7 @@ class _Profile extends StatelessWidget {
           ),
           UserProfileDetailsSection(profile: profile),
           if (profile.level.showsConsents)
-            UserProfileConsentsSection(consents: profile.consents),
+            UserProfileConsentsSection(states: profile.consentStates),
           UserProfileHoldsSection(
             holds: profile.legalHolds,
             onPlace: opened.canManageHolds
@@ -275,7 +275,11 @@ class _Profile extends StatelessWidget {
                 : null,
           ),
           UserProfileStatsSection(stats: profile.stats),
-          UserProfileTabs(userId: profile.userId),
+          UserProfileTabs(
+            userId: profile.userId,
+            canOpenCases: opened.canOpenCases,
+            canOpenEvents: opened.canOpenEvents,
+          ),
         ],
       ),
     );

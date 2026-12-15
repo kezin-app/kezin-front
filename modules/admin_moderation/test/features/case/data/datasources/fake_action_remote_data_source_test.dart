@@ -135,7 +135,23 @@ void main() {
     },
   );
 
+  test('a permanent ban needs a triaged severity', () async {
+    await expectStatus(
+      fake.createAction(_request(AdminReportActionType.ban)),
+      409,
+      'ADMIN_REPORT_TRIAGE_REQUIRED',
+    );
+  });
+
   test('a permanent ban on an S1 case takes effect at once', () async {
+    final opened = await fake.createAction(
+      _request(AdminReportActionType.warn),
+    );
+    await cases.triageCase(
+      caseId: opened.caseId ?? '',
+      severity: AdminReportSeverity.s1,
+      note: null,
+    );
     final ban = await fake.createAction(
       _request(AdminReportActionType.ban),
     );

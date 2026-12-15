@@ -13,6 +13,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The reasoned reply to the reporter of a decided report or guest
 /// complaint (BRQ-13 S1 step 5; BRQ-11 A8, R4): the outcome, a template from
@@ -45,6 +46,9 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
   bool _badFaith = false;
   bool _submitted = false;
   String? _failureMessage;
+
+  /// The reply was sent; what the fields still show is not unsaved.
+  bool _sent = false;
 
   CaseDetail get _detail => widget.detail;
 
@@ -145,6 +149,14 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
     );
   }
 
+  bool get _isDirty =>
+      !_sent &&
+      (_outcome != null ||
+          _templateId != null ||
+          _text.text.trim().isNotEmpty ||
+          _badFaith ||
+          _toGroup != _inTargetGroup);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -164,141 +176,149 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
     ];
     final errors = _submitted ? _errors : const <ReplyFieldError>{};
     final email = _detail.reporterEmail;
-    return BlocListener<CaseReplyBloc, CaseReplyState>(
-      listenWhen: (previous, current) => previous.status != current.status,
-      listener: (context, state) {
-        final failure = state.failure;
-        if (failure != null) {
-          setState(() => _failureMessage = failure.replyMessage(l10n));
-        }
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
-        children: [
-          Text(
-            l10n.caseReplyIntro,
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          if (_detail.kind == ReportCaseKind.guestComplaint)
-            KezinBanner(
-              title: email == null
-                  ? l10n.caseReplyEmailNoteNoAddress
-                  : l10n.caseReplyEmailNote(email),
+    return AdminUnsavedGuard(
+      isDirty: () => _isDirty,
+      child: BlocListener<CaseReplyBloc, CaseReplyState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final failure = state.failure;
+          if (state.status is SuccessStateStatus) _sent = true;
+          if (failure != null) {
+            setState(() => _failureMessage = failure.replyMessage(l10n));
+          }
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: KezinSpacing.spacing16,
+          children: [
+            Text(
+              l10n.caseReplyIntro,
+              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          if (_failureMessage case final message?)
-            KezinBanner(
-              tone: KezinBannerTone.error,
-              title: l10n.caseReplyErrorTitle,
-              message: message,
-            ),
-          KezinRadioGroup<CaseOutcome>(
-            groupValue: _outcome,
-            semanticLabel: l10n.caseReplyOutcomeGroup,
-            onChanged: (value) {
-              if (!busy) _chooseOutcome(value, templates);
-            },
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final outcome in CaseOutcome.values)
-                  KezinRadio<CaseOutcome>(
-                    value: outcome,
-                    label: outcome.label(l10n),
-                    description: switch (outcome) {
-                      CaseOutcome.actionTaken =>
-                        l10n.caseReplyOutcomeActionTakenHint,
-                      CaseOutcome.noViolationFound =>
-                        l10n.caseReplyOutcomeNoViolationHint,
-                    },
-                    availability: availability,
-                  ),
-              ],
-            ),
-          ),
-          if (templatesState.status.isLoading)
-            KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
-          else if (templatesState.failure != null)
-            KezinBanner(
-              tone: KezinBannerTone.error,
-              title: l10n.caseReplyTemplatesError,
-              primaryActionLabel: l10n.caseReplyTemplatesRetry,
-              onPrimaryAction: () => context.read<ReplyTemplatesBloc>().add(
-                ReplyTemplatesRequestedEvent(_detail.kind),
+            if (_detail.kind == ReportCaseKind.guestComplaint)
+              KezinBanner(
+                title: email == null
+                    ? l10n.caseReplyEmailNoteNoAddress
+                    : l10n.caseReplyEmailNote(email),
               ),
-            )
-          else
-            KezinSelectField<String>(
-              label: l10n.caseReplyTemplateLabel,
-              placeholder: l10n.caseReplyTemplatePlaceholder,
-              options: [
-                for (final template in offered)
-                  KezinSelectOption(value: template.id, label: template.title),
-              ],
-              value: offered.any((t) => t.id == _templateId)
-                  ? _templateId
-                  : null,
+            if (_failureMessage case final message?)
+              KezinBanner(
+                tone: KezinBannerTone.error,
+                title: l10n.caseReplyErrorTitle,
+                message: message,
+              ),
+            KezinRadioGroup<CaseOutcome>(
+              groupValue: _outcome,
+              semanticLabel: l10n.caseReplyOutcomeGroup,
+              onChanged: (value) {
+                if (!busy) _chooseOutcome(value, templates);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final outcome in CaseOutcome.values)
+                    KezinRadio<CaseOutcome>(
+                      value: outcome,
+                      label: outcome.label(l10n),
+                      description: switch (outcome) {
+                        CaseOutcome.actionTaken =>
+                          l10n.caseReplyOutcomeActionTakenHint,
+                        CaseOutcome.noViolationFound =>
+                          l10n.caseReplyOutcomeNoViolationHint,
+                      },
+                      availability: availability,
+                    ),
+                ],
+              ),
+            ),
+            if (templatesState.status.isLoading)
+              KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+            else if (templatesState.failure != null)
+              KezinBanner(
+                tone: KezinBannerTone.error,
+                title: l10n.caseReplyTemplatesError,
+                primaryActionLabel: l10n.caseReplyTemplatesRetry,
+                onPrimaryAction: () => context.read<ReplyTemplatesBloc>().add(
+                  ReplyTemplatesRequestedEvent(_detail.kind),
+                ),
+              )
+            else
+              KezinSelectField<String>(
+                label: l10n.caseReplyTemplateLabel,
+                placeholder: l10n.caseReplyTemplatePlaceholder,
+                options: [
+                  for (final template in offered)
+                    KezinSelectOption(
+                      value: template.id,
+                      label: template.title,
+                    ),
+                ],
+                value: offered.any((t) => t.id == _templateId)
+                    ? _templateId
+                    : null,
+                required: true,
+                onChanged: busy ? null : (id) => _chooseTemplate(id, templates),
+                availability: availability,
+              ),
+            KezinTextArea(
+              label: l10n.caseReplyTextLabel,
+              controller: _text,
               required: true,
-              onChanged: busy ? null : (id) => _chooseTemplate(id, templates),
+              helperText:
+                  _text.text.contains(ReplyTemplate.caseNumberPlaceholder)
+                  ? l10n.caseReplyTextNumberHelper(
+                      ReplyTemplate.caseNumberPlaceholder,
+                    )
+                  : l10n.caseReplyTextHelper,
+              errorText: errors.contains(ReplyFieldError.placeholderLeft)
+                  ? l10n.caseReplyErrorPlaceholder
+                  : errors.contains(ReplyFieldError.textTooLong)
+                  ? l10n.caseReplyErrorTooLong(ReplyRules.textMaxLength)
+                  : null,
+              maxLength: ReplyRules.textMaxLength,
               availability: availability,
             ),
-          KezinTextArea(
-            label: l10n.caseReplyTextLabel,
-            controller: _text,
-            required: true,
-            helperText: _text.text.contains(ReplyTemplate.caseNumberPlaceholder)
-                ? l10n.caseReplyTextNumberHelper(
-                    ReplyTemplate.caseNumberPlaceholder,
-                  )
-                : l10n.caseReplyTextHelper,
-            errorText: errors.contains(ReplyFieldError.placeholderLeft)
-                ? l10n.caseReplyErrorPlaceholder
-                : errors.contains(ReplyFieldError.textTooLong)
-                ? l10n.caseReplyErrorTooLong(ReplyRules.textMaxLength)
-                : null,
-            maxLength: ReplyRules.textMaxLength,
-            availability: availability,
-          ),
-          if (_inTargetGroup)
-            KezinCheckbox(
-              label: l10n.caseReplyGroupLabel,
-              description: l10n.caseReplyGroupHelper(
-                _detail.group?.memberCount ?? 0,
+            if (_inTargetGroup)
+              KezinCheckbox(
+                label: l10n.caseReplyGroupLabel,
+                description: l10n.caseReplyGroupHelper(
+                  _detail.group?.memberCount ?? 0,
+                ),
+                selection: _toGroup
+                    ? KezinCheckboxSelection.checked
+                    : KezinCheckboxSelection.unchecked,
+                onChanged: (value) => setState(() => _toGroup = value),
+                availability: availability,
               ),
-              selection: _toGroup
-                  ? KezinCheckboxSelection.checked
-                  : KezinCheckboxSelection.unchecked,
-              onChanged: (value) => setState(() => _toGroup = value),
-              availability: availability,
+            if (_outcome == CaseOutcome.noViolationFound)
+              KezinCheckbox(
+                label: l10n.caseReplyBadFaithLabel,
+                description: l10n.caseReplyBadFaithHelper,
+                selection: _badFaith
+                    ? KezinCheckboxSelection.checked
+                    : KezinCheckboxSelection.unchecked,
+                onChanged: (value) => setState(() => _badFaith = value),
+                availability: availability,
+              ),
+            Text(
+              l10n.caseReplyReportedUserNote,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          if (_outcome == CaseOutcome.noViolationFound)
-            KezinCheckbox(
-              label: l10n.caseReplyBadFaithLabel,
-              description: l10n.caseReplyBadFaithHelper,
-              selection: _badFaith
-                  ? KezinCheckboxSelection.checked
-                  : KezinCheckboxSelection.unchecked,
-              onChanged: (value) => setState(() => _badFaith = value),
-              availability: availability,
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: KezinButton(
+                label: l10n.caseReplySubmit,
+                type: widget.isMainStep
+                    ? KezinButtonType.primary
+                    : KezinButtonType.outlined,
+                size: KezinButtonSize.small,
+                expand: false,
+                loading: busy,
+                onPressed: busy || !_complete ? null : _submit,
+              ),
             ),
-          Text(
-            l10n.caseReplyReportedUserNote,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: KezinButton(
-              label: l10n.caseReplySubmit,
-              type: widget.isMainStep
-                  ? KezinButtonType.primary
-                  : KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              loading: busy,
-              onPressed: busy || !_complete ? null : _submit,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

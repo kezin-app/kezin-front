@@ -72,14 +72,22 @@ PlaceDraft venueDraft({
   hoursExceptions: exceptions,
 );
 
+/// When the fixture place was last changed, to the microsecond.
+final DateTime placeUpdatedAt = DateTime.utc(2026, 11, 20, 8, 15, 30, 123, 456);
+
+PlaceRevision placeRevision([String id = 'place-1']) =>
+    PlaceRevision(placeId: id, updatedAt: placeUpdatedAt);
+
 PlaceDetails placeDetails({
   PlaceDraft? draft,
   String id = 'place-1',
   PlaceState state = PlaceState.active,
   String? checkedAt = '2026-11-20',
   bool flagged = false,
+  DateTime? updatedAt,
 }) => PlaceDetails(
   placeId: id,
+  updatedAt: updatedAt ?? placeUpdatedAt,
   state: state,
   draft: draft ?? natureDraft(),
   checkedAt: checkedAt,

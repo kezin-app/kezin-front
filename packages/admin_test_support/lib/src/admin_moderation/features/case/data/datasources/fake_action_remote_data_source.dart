@@ -110,6 +110,11 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
       throw _error(409, 'ADMIN_REPORT_CASE_CLOSED');
     }
     _validate(request);
+    // A ban on a case needs a severity set by staff at triage (A5, D-39).
+    if (request.actionType == AdminReportActionType.ban &&
+        found.triagedAt == null) {
+      throw _error(409, 'ADMIN_REPORT_TRIAGE_REQUIRED');
+    }
     final reverted = _reverted(request, found);
     final lifted = _lifted(request);
     final expected = request.expectedTargetState;
@@ -251,7 +256,10 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
   ) {
     final now = _now().toUtc();
     final type = request.actionType;
-    final severity = request.severity ?? found?.severity;
+    // A ban on a case takes the triaged severity of the case.
+    final severity = type == AdminReportActionType.ban && found != null
+        ? found.severity
+        : request.severity ?? found?.severity;
     final scheduled =
         type == AdminReportActionType.ban && severity != AdminReportSeverity.s1;
     final startsAt = scheduled ? now.add(_coolingPeriod) : now;

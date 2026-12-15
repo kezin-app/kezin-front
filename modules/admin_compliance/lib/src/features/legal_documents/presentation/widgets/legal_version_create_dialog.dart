@@ -8,6 +8,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog that creates a draft version (BRQ-14 4.6, 4.7): the document
 /// type, the version (`major.minor`, greater than every existing one) and
@@ -79,6 +80,9 @@ class _LegalVersionCreateDialogContentState
     }
   }
 
+  bool get _isDirty =>
+      _type != null || _reconsent || _version.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -88,68 +92,76 @@ class _LegalVersionCreateDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<LegalDocument>(
-          title: l10n.legalCreateTitle,
-          description: l10n.legalCreateDescription,
-          primaryAction: KezinOverlayAction<LegalDocument>(
-            label: l10n.legalCreateAction,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<LegalDocument>(
-            label: l10n.legalCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinSelectField<LegalDocumentType>(
-                label: l10n.legalFilterType,
-                value: _type,
-                required: true,
-                errorText: _invalid && _type == null
-                    ? l10n.legalCreateTypeError
-                    : null,
-                options: [
-                  for (final type in LegalDocumentType.values)
-                    KezinSelectOption(value: type, label: type.label(l10n)),
-                ],
-                onChanged: busy ? null : (type) => setState(() => _type = type),
-              ),
-              KezinTextField(
-                label: l10n.legalCreateVersionLabel,
-                controller: _version,
-                helperText: l10n.legalCreateVersionHelper,
-                maxLength: LegalDocumentRules.versionMaxLength,
-                errorText:
-                    _invalid &&
-                        !LegalDocumentRules.versionPattern.hasMatch(
-                          _version.text.trim(),
-                        )
-                    ? l10n.legalCreateVersionError
-                    : null,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-              ),
-              KezinCheckbox(
-                selection: _reconsent
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
-                label: l10n.legalReconsentLabel,
-                description: l10n.legalReconsentDescription,
-                onChanged: (value) => setState(() => _reconsent = value),
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.legalErrorTitle,
-                  message: failure.legalMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<LegalDocument>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.legalCreateTitle,
+            description: l10n.legalCreateDescription,
+            primaryAction: KezinOverlayAction<LegalDocument>(
+              label: l10n.legalCreateAction,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<LegalDocument>(
+              label: l10n.legalCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinSelectField<LegalDocumentType>(
+                  label: l10n.legalFilterType,
+                  value: _type,
+                  required: true,
+                  errorText: _invalid && _type == null
+                      ? l10n.legalCreateTypeError
+                      : null,
+                  options: [
+                    for (final type in LegalDocumentType.values)
+                      KezinSelectOption(value: type, label: type.label(l10n)),
+                  ],
+                  onChanged: busy
+                      ? null
+                      : (type) => setState(() => _type = type),
                 ),
-            ],
+                KezinTextField(
+                  label: l10n.legalCreateVersionLabel,
+                  controller: _version,
+                  helperText: l10n.legalCreateVersionHelper,
+                  maxLength: LegalDocumentRules.versionMaxLength,
+                  errorText:
+                      _invalid &&
+                          !LegalDocumentRules.versionPattern.hasMatch(
+                            _version.text.trim(),
+                          )
+                      ? l10n.legalCreateVersionError
+                      : null,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
+                ),
+                KezinCheckbox(
+                  selection: _reconsent
+                      ? KezinCheckboxSelection.checked
+                      : KezinCheckboxSelection.unchecked,
+                  label: l10n.legalReconsentLabel,
+                  description: l10n.legalReconsentDescription,
+                  onChanged: (value) => setState(() => _reconsent = value),
+                ),
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.legalErrorTitle,
+                    message: failure.legalMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

@@ -37,6 +37,10 @@ class AdminAppRouter extends RootStackRouter {
   /// app points it at its `AdminRouteInformationProvider`.
   VoidCallback onReplaceAddress = () {};
 
+  /// The open forms with input; the app sets it, so navigation inside the
+  /// app asks before it loses any (BRQ-13 R16).
+  AdminUnsavedChanges? unsavedChanges;
+
   /// The next address the browser gets replaces the current one.
   void replaceNextAddress() => onReplaceAddress();
 
@@ -115,6 +119,32 @@ class AdminAppRouter extends RootStackRouter {
   /// replace a screen of the same kind (a case by another case) and keep its
   /// state. Without a mounted shell the path is navigated.
   Future<void> openInShell(String path) {
+    final unsaved = unsavedChanges;
+    final target = _shellTargetOf(path);
+    // The screen with the input stays in its section; leaving the section is
+    // still asked about.
+    if (unsaved != null &&
+        unsaved.hasVisibleUnsaved &&
+        target != null &&
+        target.index != target.tabs.activeIndex) {
+      return _afterAsking(
+        unsaved,
+        AdminLeaveKind.switchSection,
+        () => _openInShell(path),
+      );
+    }
+    return _openInShell(path);
+  }
+
+  Future<void> _afterAsking(
+    AdminUnsavedChanges unsaved,
+    AdminLeaveKind kind,
+    Future<void> Function() go,
+  ) async {
+    if (await unsaved.confirm(kind)) await go();
+  }
+
+  Future<void> _openInShell(String path) {
     final target = _shellTargetOf(path);
     if (target == null) return _navigateInShell(path);
     final (:tabs, :index, :section, :stack, :screens, :screen) = target;
@@ -139,6 +169,29 @@ class AdminAppRouter extends RootStackRouter {
   /// the section already has that screen, the screens over it close and it
   /// comes back as it was left; otherwise it opens on top.
   Future<void> switchInShell(String path) {
+    final unsaved = unsavedChanges;
+    final target = _shellTargetOf(path);
+    if (unsaved != null && target != null) {
+      final section = AdminUnsavedChanges.sectionOf(path);
+      // The screens over the one asked for close.
+      final drops =
+          (target.stack?.stack.length ?? 0) > 1 &&
+          section != null &&
+          unsaved.hasUnsavedIn(section);
+      final leaves =
+          target.index != target.tabs.activeIndex && unsaved.hasVisibleUnsaved;
+      if (drops || leaves) {
+        return _afterAsking(
+          unsaved,
+          drops ? AdminLeaveKind.discard : AdminLeaveKind.switchSection,
+          () => _switchInShell(path),
+        );
+      }
+    }
+    return _switchInShell(path);
+  }
+
+  Future<void> _switchInShell(String path) {
     final target = _shellTargetOf(path);
     final stack = target?.stack;
     if (target == null || stack == null) return _navigateInShell(path);

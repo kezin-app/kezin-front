@@ -1,6 +1,7 @@
 import 'package:admin_app/app/app.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
@@ -111,5 +112,36 @@ void main() {
     await wait(tester);
 
     expect(browser.address, '/home/users');
+  });
+
+  testWidgets('browser Back asks before it drops unsaved input', (
+    tester,
+  ) async {
+    await pumpApp(tester, '/');
+    await harness.signIn(tester, AdminStaffRole.moderator);
+    await wait(tester);
+    await tester.tap(find.text('Places'));
+    await wait(tester);
+    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await wait(tester);
+    final formAddress = browser.address;
+    await tester.enterText(find.byType(EditableText).first, 'Новое место');
+
+    await browser.back();
+    await wait(tester);
+    expect(find.text('Discard unsaved changes?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(KezinButton, 'Keep editing'));
+    await wait(tester);
+
+    expect(browser.address, formAddress);
+    expect(find.text('Новое место'), findsOneWidget);
+
+    await browser.back();
+    await wait(tester);
+    await tester.tap(find.widgetWithText(KezinButton, 'Discard changes'));
+    await wait(tester);
+
+    expect(find.text('Новое место'), findsNothing);
+    expect(find.text('Add a place'), findsNothing);
   });
 }

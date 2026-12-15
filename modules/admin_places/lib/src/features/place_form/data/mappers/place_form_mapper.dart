@@ -159,11 +159,37 @@ extension PlaceDraftEntityX on PlaceDraft {
     categoryIds: categoryIds,
     confirmChecked: confirmChecked,
   );
+
+  /// The full replacement of a place last changed at [expectedUpdatedAt].
+  api.AdminPlaceUpdateRequest toUpdateApi(DateTime expectedUpdatedAt) {
+    final body = toApi();
+    return api.AdminPlaceUpdateRequest(
+      cityId: body.cityId,
+      districtId: body.districtId,
+      kind: body.kind,
+      subtype: body.subtype,
+      names: body.names,
+      shortDescription: body.shortDescription,
+      description: body.description,
+      address: body.address,
+      point: body.point,
+      openingHours: body.openingHours,
+      hoursExceptions: body.hoursExceptions,
+      access: body.access,
+      howToGet: body.howToGet,
+      tips: body.tips,
+      photos: body.photos,
+      categoryIds: body.categoryIds,
+      confirmChecked: body.confirmChecked,
+      expectedUpdatedAt: expectedUpdatedAt,
+    );
+  }
 }
 
 extension PlaceResponseApiX on api.AdminPlaceResponse {
   PlaceDetails toEntity() => PlaceDetails(
     placeId: placeId,
+    updatedAt: updatedAt,
     state: state.toEntity(),
     checkedAt: checkedAt,
     notChecked90Days: notChecked90Days,

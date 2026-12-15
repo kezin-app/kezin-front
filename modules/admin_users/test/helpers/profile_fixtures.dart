@@ -24,7 +24,10 @@ List<UserConsent> fixtureConsents() => [
       granted: type != UserConsentType.c5,
       recordedAt: fixtureNow,
       documents: [
-        UserConsentDocument(documentType: 'doc', version: '2.${type.index}'),
+        UserConsentDocument(
+          documentType: 'privacy_policy',
+          version: '2.${type.index}',
+        ),
       ],
     ),
 ];

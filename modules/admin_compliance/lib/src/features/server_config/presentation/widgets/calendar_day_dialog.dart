@@ -10,6 +10,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog that marks a day as working or non-working (BRQ-13 R2, AC2).
 /// It says the change applies to deadlines computed after it. It stays open
@@ -73,6 +74,11 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
     );
   }
 
+  bool get _isDirty =>
+      _day != widget.day?.day ||
+      _working != (widget.day?.isWorkingDay ?? false) ||
+      _note.text.trim() != (widget.day?.note ?? '').trim();
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -90,63 +96,70 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<bool>(
-          title: l10n.calendarDialogTitle,
-          description: l10n.calendarAppliesMessage,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.calendarSave,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: () => unawaited(_submit()),
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.legalCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinDateField(
-                label: l10n.calendarColumnDay,
-                confirmLabel: l10n.complianceFilterSelect,
-                value: _day,
-                firstDate: DateTime(now.year - 1),
-                lastDate: DateTime(now.year + 5),
-                required: true,
-                errorText: _invalid && _day == null
-                    ? l10n.calendarDayError
-                    : null,
-                availability: widget.day == null
-                    ? availability
-                    : KezinFieldAvailability.disabled,
-                onChanged: (day) => setState(() => _day = day),
-              ),
-              KezinSegmentedControl(
-                semanticLabel: l10n.calendarColumnState,
-                segments: [
-                  KezinSegment(label: l10n.calendarNonWorking),
-                  KezinSegment(label: l10n.calendarWorking),
-                ],
-                selectedIndex: _working ? 1 : 0,
-                onChanged: (index) => setState(() => _working = index == 1),
-              ),
-              KezinTextField(
-                label: l10n.calendarColumnNote,
-                controller: _note,
-                maxLength: ServerConfigRules.noteMaxLength,
-                errorText: _invalid && _badNote ? l10n.calendarNoteError : null,
-                availability: availability,
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.legalErrorTitle,
-                  message: failure.serverConfigMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.calendarDialogTitle,
+            description: l10n.calendarAppliesMessage,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.calendarSave,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: () => unawaited(_submit()),
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.legalCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinDateField(
+                  label: l10n.calendarColumnDay,
+                  confirmLabel: l10n.complianceFilterSelect,
+                  value: _day,
+                  firstDate: DateTime(now.year - 1),
+                  lastDate: DateTime(now.year + 5),
+                  required: true,
+                  errorText: _invalid && _day == null
+                      ? l10n.calendarDayError
+                      : null,
+                  availability: widget.day == null
+                      ? availability
+                      : KezinFieldAvailability.disabled,
+                  onChanged: (day) => setState(() => _day = day),
                 ),
-            ],
+                KezinSegmentedControl(
+                  semanticLabel: l10n.calendarColumnState,
+                  segments: [
+                    KezinSegment(label: l10n.calendarNonWorking),
+                    KezinSegment(label: l10n.calendarWorking),
+                  ],
+                  selectedIndex: _working ? 1 : 0,
+                  onChanged: (index) => setState(() => _working = index == 1),
+                ),
+                KezinTextField(
+                  label: l10n.calendarColumnNote,
+                  controller: _note,
+                  maxLength: ServerConfigRules.noteMaxLength,
+                  errorText: _invalid && _badNote
+                      ? l10n.calendarNoteError
+                      : null,
+                  availability: availability,
+                ),
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.legalErrorTitle,
+                    message: failure.serverConfigMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

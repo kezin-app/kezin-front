@@ -31,11 +31,16 @@ class CaseOverviewSection extends StatelessWidget {
     final detail = opened.detail;
     final deadlines = detail.deadlines;
     final category = detail.category;
-    final severity = detail.severity;
-    final suggested = detail.severityGuidance.suggestedSeverity;
+    final triaged = detail.isSeverityTriaged;
+    final severity = triaged ? detail.severity : null;
+    // Until a triage the severity of the case is the category default, shown
+    // as a suggestion only (BRQ-13 A5).
+    final suggested =
+        detail.severityGuidance.suggestedSeverity ??
+        (triaged ? null : detail.severity);
     final review = detail.reviewDueAt;
     final outcome = detail.outcome;
-    // An event review has no severity or category of its own.
+    // An event review has no category of its own.
     final isReview = detail.kind == ReportCaseKind.eventReview;
     final group = detail.group;
     final groupPath = group == null
@@ -64,25 +69,24 @@ class CaseOverviewSection extends StatelessWidget {
                 label: l10n.caseFactSource,
                 value: detail.source.label(l10n),
               ),
-              if (!isReview) ...[
+              KezinCaseFact(
+                label: l10n.caseFactSeverity,
+                value: severity == null
+                    ? l10n.caseSeverityNotSet
+                    : severity.name.toUpperCase(),
+              ),
+              if (suggested != null && suggested != severity)
                 KezinCaseFact(
-                  label: l10n.caseFactSeverity,
-                  value: severity == null
-                      ? l10n.queueNoSeverity
-                      : severity.name.toUpperCase(),
+                  label: l10n.caseFactSuggestedSeverity,
+                  value: suggested.name.toUpperCase(),
                 ),
-                if (suggested != null && suggested != severity)
-                  KezinCaseFact(
-                    label: l10n.caseFactSuggestedSeverity,
-                    value: suggested.name.toUpperCase(),
-                  ),
+              if (!isReview)
                 KezinCaseFact(
                   label: l10n.caseFactCategory,
                   value: category == null
                       ? l10n.queueNoCategory
                       : reportCategoryLabel(l10n, category.code),
                 ),
-              ],
               KezinCaseFact(
                 label: l10n.caseFactAssignee,
                 value: detail.assignee?.displayName ?? l10n.queueUnassigned,

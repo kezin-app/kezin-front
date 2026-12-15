@@ -851,6 +851,20 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get caseTriageNoteHelper => 'Тек қызметкерлерге көрінеді.';
 
   @override
+  String get caseSeverityNotSet => 'Алғашқы бағалауда белгіленбеген';
+
+  @override
+  String get caseActionNoticeTriageTitle => 'Алдымен ауырлықты белгілеңіз';
+
+  @override
+  String get caseActionNoticeTriage =>
+      'Біржола бұғаттау үшін ауырлық алғашқы бағалауда белгіленуі керек. Санат бойынша мән тек ұсыныс болып саналады. Терезені жауып, өтініштің алғашқы бағалау бөлімінде ауырлықты белгілеңіз, содан кейін бұғаттаңыз.';
+
+  @override
+  String get caseActionErrorTriageRequired =>
+      'Бұғаттау қолданылмады: өтініштің ауырлығы алғашқы бағалауда белгіленбеген. Терезені жауып, оны алғашқы бағалау бөлімінде белгілеңіз.';
+
+  @override
   String get caseTriageSubmit => 'Ауырлықты белгілеу';
 
   @override
@@ -2863,4 +2877,9 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseDeadlineClosed => 'Мерзімі';
+
+  @override
+  String inviteFileDocumentTitle(String id) {
+    return 'Шақыру файлы $id';
+  }
 }

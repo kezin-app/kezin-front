@@ -116,8 +116,18 @@
   "profileConsentC2": "C2 · Геолокация",
   "profileConsentC5": "C5 · Маркетинг",
   "profileConsentGiven": "Дано",
-  "profileConsentWithdrawn": "Отозвано",
-  "profileConsentLine": "{state} · {time} · версия {versions}",
+  "profileConsentWithdrawn": "Не дано (отозвано)",
+  "profileConsentLine": "{state} · {time}",
+  "profileConsentNotGiven": "Не дано",
+  "profileConsentDocument": "{name} · версия {version}",
+  "profileDocumentTermsOfService": "Пользовательское соглашение",
+  "profileDocumentPrivacyPolicy": "Политика конфиденциальности",
+  "profileDocumentPersonalData": "Согласие на обработку персональных данных",
+  "profileDocumentLocation": "Согласие на геолокацию",
+  "profileDocumentMarketing": "Согласие на рассылки",
+  "profileDocumentCommunityRules": "Правила сообщества",
+  "profileDocumentOrganizerTerms": "Условия для организаторов",
+  "profileDocumentModerationPolicy": "Политика модерации",
   "profileSectionHolds": "Правовые удержания",
   "profileNoHolds": "Правовых удержаний нет.",
   "profileHoldLine": "{reason} · наложено {time}, {by}",
@@ -481,5 +491,6 @@
   "staffLinkCopied": "Ссылка скопирована",
   "staffLinkDone": "Готово",
   "staffLinkOnceTitle": "Показывается один раз",
-  "staffLinkOnceMessage": "После закрытия окна ссылку показать снова нельзя. Можно выдать новую."
+  "staffLinkOnceMessage": "После закрытия окна ссылку показать снова нельзя. Можно выдать новую.",
+  "userDocumentTitle": "Пользователь {id}"
 }

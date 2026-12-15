@@ -349,5 +349,13 @@
   "eventCancelCodeOther": "Other",
   "eventCancelCodeAccountDeleted": "The account was deleted",
   "eventCancelCodeModeratorDecision": "Moderator decision",
-  "eventCancelReasonText": "Cancellation comment"
+  "eventCancelReasonText": "Cancellation comment",
+  "eventDocumentTitle": "Event {id}",
+  "@eventDocumentTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  }
 }

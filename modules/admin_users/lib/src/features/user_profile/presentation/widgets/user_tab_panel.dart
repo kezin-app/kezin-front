@@ -13,11 +13,31 @@ import 'package:shared/admin_navigation.dart';
 
 /// One tab of a profile with its own loading, empty and error state; a
 /// `403` shows the role state (NFR-08). Blocks and reports offer the
-/// direction (by or against) as choice chips.
+/// direction (by or against) as choice chips. A report row opens its case and
+/// an event row the event card, when the role may open them; other rows are
+/// plain (BRQ-13 S3 step 2).
 class UserTabPanel extends StatelessWidget {
-  const UserTabPanel({required this.group, super.key});
+  const UserTabPanel({
+    required this.group,
+    this.canOpenCases = false,
+    this.canOpenEvents = false,
+    super.key,
+  });
 
   final UserProfileTabGroup group;
+  final bool canOpenCases;
+  final bool canOpenEvents;
+
+  /// Whether the rows of [tab] lead anywhere for this role.
+  bool _opens(UserProfileTab? tab) => switch (tab) {
+    UserProfileTab.reportsBy || UserProfileTab.reportsAgainst => canOpenCases,
+    UserProfileTab.eventsOrganized ||
+    UserProfileTab.eventsJoined => canOpenEvents,
+    UserProfileTab.blocksBy ||
+    UserProfileTab.blocksAgainst ||
+    UserProfileTab.moderationHistory ||
+    null => false,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +67,19 @@ class UserTabPanel extends StatelessWidget {
               ),
             KezinTable<UserTabRow>(
               rows: state.rows,
+              onRowTap: _opens(state.tab)
+                  ? (row) {
+                      if (row.caseId case final caseId?) {
+                        context.openAdminPath(
+                          AdminModerationPaths.caseOf(caseId),
+                        );
+                      } else if (row.eventId case final eventId?) {
+                        context.openAdminPath(
+                          AdminEventsPaths.eventOf(eventId),
+                        );
+                      }
+                    }
+                  : null,
               loading: state.status.isInitial || state.status.isLoading,
               empty: KezinTableMessage(
                 title: l10n.profileTabEmptyTitle,

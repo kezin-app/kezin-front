@@ -890,6 +890,20 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get caseTriageNoteHelper => 'Видна только сотрудникам.';
 
   @override
+  String get caseSeverityNotSet => 'Не задана при оценке';
+
+  @override
+  String get caseActionNoticeTriageTitle => 'Сначала задайте серьёзность';
+
+  @override
+  String get caseActionNoticeTriage =>
+      'Для постоянной блокировки серьёзность должна быть задана при первичной оценке. Значение по категории — только рекомендация. Закройте окно, задайте серьёзность в разделе первичной оценки обращения и затем примените блокировку.';
+
+  @override
+  String get caseActionErrorTriageRequired =>
+      'Блокировка не применена: серьёзность обращения не задана при первичной оценке. Закройте окно и задайте её в разделе первичной оценки.';
+
+  @override
   String get caseTriageSubmit => 'Задать серьёзность';
 
   @override
@@ -2896,4 +2910,9 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseDeadlineClosed => 'Срок';
+
+  @override
+  String inviteFileDocumentTitle(String id) {
+    return 'Файл приглашений $id';
+  }
 }

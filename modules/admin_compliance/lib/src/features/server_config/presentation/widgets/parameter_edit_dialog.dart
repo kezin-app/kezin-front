@@ -8,6 +8,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog that changes the value of a server parameter (BRQ-04 A14;
 /// BRQ-13 R6): the new value and the reason, which the action log keeps. It
@@ -85,6 +86,12 @@ class _ParameterEditDialogContentState
     );
   }
 
+  bool get _isDirty =>
+      (_isBool
+          ? _enabled != (widget.parameter.boolValue ?? false)
+          : _number.text.trim() != '${widget.parameter.intValue ?? 0}') ||
+      _reason.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -101,60 +108,65 @@ class _ParameterEditDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<bool>(
-          title: l10n.parameterDialogTitle(widget.parameter.key),
-          description: widget.parameter.description,
-          tone: KezinOverlayTone.warning,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.parameterSave,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.legalCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              if (_isBool)
-                KezinCheckbox(
-                  selection: _enabled
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
-                  label: l10n.parameterEnabled,
-                  onChanged: (value) => setState(() => _enabled = value),
-                )
-              else
-                KezinTextField(
-                  label: l10n.parameterValue,
-                  controller: _number,
-                  errorText: _invalid && _int == null
-                      ? l10n.parameterNumberError
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.parameterDialogTitle(widget.parameter.key),
+            description: widget.parameter.description,
+            tone: KezinOverlayTone.warning,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.parameterSave,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.legalCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                if (_isBool)
+                  KezinCheckbox(
+                    selection: _enabled
+                        ? KezinCheckboxSelection.checked
+                        : KezinCheckboxSelection.unchecked,
+                    label: l10n.parameterEnabled,
+                    onChanged: (value) => setState(() => _enabled = value),
+                  )
+                else
+                  KezinTextField(
+                    label: l10n.parameterValue,
+                    controller: _number,
+                    errorText: _invalid && _int == null
+                        ? l10n.parameterNumberError
+                        : null,
+                    availability: availability,
+                  ),
+                KezinTextArea(
+                  label: l10n.parameterReason,
+                  controller: _reason,
+                  helperText: l10n.parameterReasonHelper,
+                  maxLength: ServerConfigRules.reasonMaxLength,
+                  errorText: _invalid && _badReason
+                      ? l10n.parameterReasonError
                       : null,
                   availability: availability,
                 ),
-              KezinTextArea(
-                label: l10n.parameterReason,
-                controller: _reason,
-                helperText: l10n.parameterReasonHelper,
-                maxLength: ServerConfigRules.reasonMaxLength,
-                errorText: _invalid && _badReason
-                    ? l10n.parameterReasonError
-                    : null,
-                availability: availability,
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.legalErrorTitle,
-                  message: failure.serverConfigMessage(l10n),
-                ),
-            ],
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.legalErrorTitle,
+                    message: failure.serverConfigMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

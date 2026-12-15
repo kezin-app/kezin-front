@@ -62,6 +62,8 @@ CaseDetail caseDetail({
   CasePartyHistory? ownerHistory,
   DateTime? reviewDueAt,
   ReportSeverity? severity = ReportSeverity.s2,
+  // Whether staff set [severity]; by default every case past "received".
+  bool? triaged,
   CaseOutcome? outcome,
   AppealSubject? appealSubject,
   AppealOutcome? appealOutcome,
@@ -75,6 +77,9 @@ CaseDetail caseDetail({
   outcome: outcome,
   category: const CaseCategory(code: 'r3', name: 'R3'),
   severity: severity,
+  triagedAt: (triaged ?? status != ReportCaseStatus.received)
+      ? fixtureNow.subtract(const Duration(days: 9))
+      : null,
   severityGuidance: const CaseSeverityGuidance(
     defaultSeverity: ReportSeverity.s2,
     sameLevelActionsLast12Months: 1,

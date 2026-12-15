@@ -49,6 +49,7 @@ extension CaseFailureTextX on Failure {
     if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
     return switch (caseErrorCode) {
       'ADMIN_REPORT_CASE_CLOSED' => l10n.caseActionErrorClosed,
+      'ADMIN_REPORT_TRIAGE_REQUIRED' => l10n.caseActionErrorTriageRequired,
       'ADMIN_REPORT_ACTION_NOT_REVERTIBLE' => l10n.caseActionErrorNotRevertible,
       'ADMIN_REPORT_ACTION_ALREADY_REVERTED' =>
         l10n.caseActionErrorAlreadyReverted,

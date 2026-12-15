@@ -15,18 +15,21 @@ class SessionErrorPage extends StatelessWidget {
   final Failure failure;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.kezinColors.surface,
-    child: AdminAnswerPageFrame(
-      child: KezinAnswerPage(
-        status: failure is NoConnectionFailure
-            ? KezinAnswerPageStatus.offline
-            : KezinAnswerPageStatus.error,
-        title: context.l10n.sessionLoadFailureTitle,
-        description: failure.messageTextOrDefault(context),
-        primaryActionLabel: context.l10n.retry,
-        onPrimaryAction: () => context.read<StaffSessionBloc>().add(
-          const StaffSessionEvent.checkRequested(),
+  Widget build(BuildContext context) => AdminPageTitle(
+    title: context.l10n.sessionLoadFailureTitle,
+    child: ColoredBox(
+      color: context.kezinColors.surface,
+      child: AdminAnswerPageFrame(
+        child: KezinAnswerPage(
+          status: failure is NoConnectionFailure
+              ? KezinAnswerPageStatus.offline
+              : KezinAnswerPageStatus.error,
+          title: context.l10n.sessionLoadFailureTitle,
+          description: failure.messageTextOrDefault(context),
+          primaryActionLabel: context.l10n.retry,
+          onPrimaryAction: () => context.read<StaffSessionBloc>().add(
+            const StaffSessionEvent.checkRequested(),
+          ),
         ),
       ),
     ),

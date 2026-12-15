@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dar
 import 'package:admin_moderation/src/features/case/data/datasources/assignable_staff_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/case_mapper.dart';
+import 'package:admin_moderation/src/features/case/data/mappers/missing_when_malformed.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -28,7 +29,12 @@ class CaseRepositoryImpl implements CaseRepository {
     try {
       return Right((await _remoteDataSource.getCase(caseId)).toEntity());
     } on Object catch (error) {
-      return Left(error.toAdminApiFailure(source: source));
+      return Left(
+        missingWhenMalformed(
+          error.toAdminApiFailure(source: source),
+          errorCode: 'REPORT_CASE_NOT_FOUND',
+        ),
+      );
     }
   }
 

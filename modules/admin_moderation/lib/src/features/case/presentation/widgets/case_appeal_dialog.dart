@@ -17,6 +17,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which a moderator decides an appeal or an objection to an
 /// automated decision (BRQ-13 A4, A10; BRQ-11 S4, AC9): "Upheld" or
@@ -164,6 +165,13 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
     });
   }
 
+  bool get _isDirty =>
+      _outcome != null ||
+      _rule != null ||
+      _templateId != null ||
+      _reason.text.trim().isNotEmpty ||
+      _text.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -182,143 +190,148 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
         final errors = _submitted ? _errors : const <AppealFieldError>{};
-        return KezinDialog<bool>(
-          title: l10n.caseAppealDialogTitle,
-          description: l10n.caseAppealDialogDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseAppealSubmit,
-            closes: false,
-            enabled: _outcome != null && !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseActionCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              if (_failureMessage case final message?)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.caseAppealErrorTitle,
-                  message: message,
-                ),
-              KezinRadioGroup<AppealOutcome>(
-                groupValue: _outcome,
-                semanticLabel: l10n.caseAppealOutcomeGroup,
-                onChanged: (value) {
-                  if (!busy) _chooseOutcome(value, templates);
-                },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    KezinRadio<AppealOutcome>(
-                      value: AppealOutcome.upheld,
-                      label: AppealOutcome.upheld.label(l10n),
-                      description: l10n.caseAppealOutcomeUpheldHint,
-                      availability: availability,
-                    ),
-                    KezinRadio<AppealOutcome>(
-                      value: AppealOutcome.rejected,
-                      label: AppealOutcome.rejected.label(l10n),
-                      description: l10n.caseAppealOutcomeRejectedHint,
-                      availability: availability,
-                    ),
-                  ],
-                ),
-              ),
-              KezinSelectField<String>(
-                label: l10n.caseActionRuleLabel,
-                placeholder: l10n.caseActionRulePlaceholder,
-                options: [
-                  for (final rule in ModerationRule.all)
-                    KezinSelectOption(
-                      value: rule.code,
-                      label: rule.optionLabel(l10n),
-                    ),
-                ],
-                value: _rule,
-                required: true,
-                helperText: l10n.caseActionRuleHelper,
-                errorText:
-                    errors.contains(AppealFieldError.ruleMissing) ||
-                        _ruleRejected
-                    ? l10n.caseActionErrorRule
-                    : null,
-                onChanged: busy
-                    ? null
-                    : (value) => setState(() {
-                        _rule = value;
-                        _ruleRejected = false;
-                      }),
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.caseActionReasonLabel,
-                controller: _reason,
-                required: true,
-                helperText: l10n.caseAppealReasonHelper,
-                errorText: errors.contains(AppealFieldError.reasonMissing)
-                    ? l10n.caseActionErrorReason
-                    : null,
-                maxLength: AppealRules.reasonMaxLength,
-                availability: availability,
-              ),
-              if (templatesState.status.isLoading)
-                KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
-              else if (templatesState.failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.caseReplyTemplatesError,
-                  primaryActionLabel: l10n.caseReplyTemplatesRetry,
-                  onPrimaryAction: () =>
-                      context.read<AppealTemplatesBloc>().add(
-                        const AppealTemplatesRequestedEvent(),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.caseAppealDialogTitle,
+            description: l10n.caseAppealDialogDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseAppealSubmit,
+              closes: false,
+              enabled: _outcome != null && !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                if (_failureMessage case final message?)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.caseAppealErrorTitle,
+                    message: message,
+                  ),
+                KezinRadioGroup<AppealOutcome>(
+                  groupValue: _outcome,
+                  semanticLabel: l10n.caseAppealOutcomeGroup,
+                  onChanged: (value) {
+                    if (!busy) _chooseOutcome(value, templates);
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      KezinRadio<AppealOutcome>(
+                        value: AppealOutcome.upheld,
+                        label: AppealOutcome.upheld.label(l10n),
+                        description: l10n.caseAppealOutcomeUpheldHint,
+                        availability: availability,
                       ),
-                )
-              else
+                      KezinRadio<AppealOutcome>(
+                        value: AppealOutcome.rejected,
+                        label: AppealOutcome.rejected.label(l10n),
+                        description: l10n.caseAppealOutcomeRejectedHint,
+                        availability: availability,
+                      ),
+                    ],
+                  ),
+                ),
                 KezinSelectField<String>(
-                  label: l10n.caseReplyTemplateLabel,
-                  placeholder: l10n.caseReplyTemplatePlaceholder,
+                  label: l10n.caseActionRuleLabel,
+                  placeholder: l10n.caseActionRulePlaceholder,
                   options: [
-                    for (final template in offered)
+                    for (final rule in ModerationRule.all)
                       KezinSelectOption(
-                        value: template.id,
-                        label: template.title,
+                        value: rule.code,
+                        label: rule.optionLabel(l10n),
                       ),
                   ],
-                  value: offered.any((t) => t.id == _templateId)
-                      ? _templateId
-                      : null,
+                  value: _rule,
                   required: true,
-                  errorText: errors.contains(AppealFieldError.templateMissing)
-                      ? l10n.caseAppealErrorTemplateMissing
+                  helperText: l10n.caseActionRuleHelper,
+                  errorText:
+                      errors.contains(AppealFieldError.ruleMissing) ||
+                          _ruleRejected
+                      ? l10n.caseActionErrorRule
                       : null,
                   onChanged: busy
                       ? null
-                      : (id) => _chooseTemplate(id, templates),
+                      : (value) => setState(() {
+                          _rule = value;
+                          _ruleRejected = false;
+                        }),
                   availability: availability,
                 ),
-              KezinTextArea(
-                label: l10n.caseReplyTextLabel,
-                controller: _text,
-                required: true,
-                helperText: l10n.caseAppealReplyHelper,
-                errorText: errors.contains(AppealFieldError.placeholderLeft)
-                    ? l10n.caseReplyErrorPlaceholder
-                    : errors.contains(AppealFieldError.textTooLong)
-                    ? l10n.caseReplyErrorTooLong(ReplyRules.textMaxLength)
-                    : errors.contains(AppealFieldError.textMissing)
-                    ? l10n.caseAppealErrorTextMissing
-                    : null,
-                maxLength: ReplyRules.textMaxLength,
-                availability: availability,
-              ),
-            ],
+                KezinTextArea(
+                  label: l10n.caseActionReasonLabel,
+                  controller: _reason,
+                  required: true,
+                  helperText: l10n.caseAppealReasonHelper,
+                  errorText: errors.contains(AppealFieldError.reasonMissing)
+                      ? l10n.caseActionErrorReason
+                      : null,
+                  maxLength: AppealRules.reasonMaxLength,
+                  availability: availability,
+                ),
+                if (templatesState.status.isLoading)
+                  KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+                else if (templatesState.failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.caseReplyTemplatesError,
+                    primaryActionLabel: l10n.caseReplyTemplatesRetry,
+                    onPrimaryAction: () =>
+                        context.read<AppealTemplatesBloc>().add(
+                          const AppealTemplatesRequestedEvent(),
+                        ),
+                  )
+                else
+                  KezinSelectField<String>(
+                    label: l10n.caseReplyTemplateLabel,
+                    placeholder: l10n.caseReplyTemplatePlaceholder,
+                    options: [
+                      for (final template in offered)
+                        KezinSelectOption(
+                          value: template.id,
+                          label: template.title,
+                        ),
+                    ],
+                    value: offered.any((t) => t.id == _templateId)
+                        ? _templateId
+                        : null,
+                    required: true,
+                    errorText: errors.contains(AppealFieldError.templateMissing)
+                        ? l10n.caseAppealErrorTemplateMissing
+                        : null,
+                    onChanged: busy
+                        ? null
+                        : (id) => _chooseTemplate(id, templates),
+                    availability: availability,
+                  ),
+                KezinTextArea(
+                  label: l10n.caseReplyTextLabel,
+                  controller: _text,
+                  required: true,
+                  helperText: l10n.caseAppealReplyHelper,
+                  errorText: errors.contains(AppealFieldError.placeholderLeft)
+                      ? l10n.caseReplyErrorPlaceholder
+                      : errors.contains(AppealFieldError.textTooLong)
+                      ? l10n.caseReplyErrorTooLong(ReplyRules.textMaxLength)
+                      : errors.contains(AppealFieldError.textMissing)
+                      ? l10n.caseAppealErrorTextMissing
+                      : null,
+                  maxLength: ReplyRules.textMaxLength,
+                  availability: availability,
+                ),
+              ],
+            ),
           ),
         );
       },

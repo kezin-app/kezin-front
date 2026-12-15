@@ -304,12 +304,45 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get profileConsentGiven => 'Дано';
 
   @override
-  String get profileConsentWithdrawn => 'Отозвано';
+  String get profileConsentWithdrawn => 'Не дано (отозвано)';
 
   @override
-  String profileConsentLine(String state, String time, String versions) {
-    return '$state · $time · версия $versions';
+  String profileConsentLine(String state, String time) {
+    return '$state · $time';
   }
+
+  @override
+  String get profileConsentNotGiven => 'Не дано';
+
+  @override
+  String profileConsentDocument(String name, String version) {
+    return '$name · версия $version';
+  }
+
+  @override
+  String get profileDocumentTermsOfService => 'Пользовательское соглашение';
+
+  @override
+  String get profileDocumentPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get profileDocumentPersonalData =>
+      'Согласие на обработку персональных данных';
+
+  @override
+  String get profileDocumentLocation => 'Согласие на геолокацию';
+
+  @override
+  String get profileDocumentMarketing => 'Согласие на рассылки';
+
+  @override
+  String get profileDocumentCommunityRules => 'Правила сообщества';
+
+  @override
+  String get profileDocumentOrganizerTerms => 'Условия для организаторов';
+
+  @override
+  String get profileDocumentModerationPolicy => 'Политика модерации';
 
   @override
   String get profileSectionHolds => 'Правовые удержания';
@@ -1157,4 +1190,9 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   @override
   String get staffLinkOnceMessage =>
       'После закрытия окна ссылку показать снова нельзя. Можно выдать новую.';
+
+  @override
+  String userDocumentTitle(String id) {
+    return 'Пользователь $id';
+  }
 }

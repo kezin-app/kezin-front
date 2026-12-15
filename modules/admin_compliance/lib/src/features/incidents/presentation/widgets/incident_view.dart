@@ -85,6 +85,7 @@ class IncidentView extends StatelessWidget {
                 onBack: () => context.router.maybePop(),
                 backLabel: l10n.incidentsTitle,
                 title: '${incident.summary.number}: ${incident.summary.title}',
+                documentTitle: incident.summary.number,
                 labels: [
                   KezinStatusLabel(
                     label: incident.summary.status.label(l10n),

@@ -27,6 +27,7 @@ class EventHeader extends StatelessWidget {
     final l10n = context.l10n;
     return KezinAdminPageHeader(
       title: event.title,
+      documentTitle: l10n.eventDocumentTitle(event.eventId.split('-').first),
       description: l10n.eventIdValue(event.eventId),
       onBack: onBack,
       backLabel: l10n.eventBack,

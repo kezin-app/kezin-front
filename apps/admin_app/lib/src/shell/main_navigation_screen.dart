@@ -4,6 +4,7 @@ import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_app/src/router/admin_screen_origins.dart';
 import 'package:admin_app/src/shell/admin_section_gate.dart';
+import 'package:admin_app/src/shell/admin_section_x.dart';
 import 'package:admin_app/src/shell/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
@@ -119,10 +120,15 @@ class _AdminShellState extends State<_AdminShell> {
                 ),
                 // The router stays mounted, so the sidebar can leave a section
                 // the role cannot use; the gate only withholds its content.
-                body: AdminSectionGate(
-                  section: current,
-                  role: role,
-                  child: content,
+                // The section names the tab while its screen has no title
+                // of its own (loading, nothing found).
+                body: AdminPageTitle(
+                  title: current?.label(context.l10n),
+                  child: AdminSectionGate(
+                    section: current,
+                    role: role,
+                    child: content,
+                  ),
                 ),
               ),
             ),
@@ -134,9 +140,24 @@ class _AdminShellState extends State<_AdminShell> {
 
   /// Shows the tab of [section], or goes back to its first screen when it is
   /// the one shown.
-  void _selectSection(TabsRouter tabs, AdminSection section) {
+  Future<void> _selectSection(TabsRouter tabs, AdminSection section) async {
     final index = AdminAppRouter.tabIndexOf(tabs, section);
-    if (tabs.activeIndex == index) {
+    final shown = tabs.activeIndex == index;
+    final unsaved = context.read<AdminUnsavedChanges?>();
+    // Input on screen is asked about before the section is left; going back
+    // to the first screen of the section loses what is over it (BRQ-13 R16).
+    final loses =
+        shown &&
+        (tabs.stackRouterOfIndex(index)?.stack.length ?? 0) > 1 &&
+        (unsaved?.hasUnsavedIn(section) ?? false);
+    final leaves = !shown && (unsaved?.hasVisibleUnsaved ?? false);
+    if (unsaved != null && (loses || leaves)) {
+      final go = await unsaved.confirm(
+        loses ? AdminLeaveKind.discard : AdminLeaveKind.switchSection,
+      );
+      if (!go || !mounted) return;
+    }
+    if (shown) {
       // Closing them all is not Back: stay in this section.
       _origins.forget(tabs.current.name);
       tabs.stackRouterOfIndex(index)?.popUntilRoot();
@@ -149,7 +170,9 @@ class _AdminShellState extends State<_AdminShell> {
     final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.logoutTitle,
-      description: context.l10n.logoutMessage,
+      description: (context.read<AdminUnsavedChanges?>()?.hasUnsaved ?? false)
+          ? context.l10n.logoutUnsavedMessage
+          : context.l10n.logoutMessage,
       tone: KezinOverlayTone.warning,
       primaryAction: KezinOverlayAction(
         label: context.l10n.logout,

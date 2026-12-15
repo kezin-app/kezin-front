@@ -255,6 +255,9 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
             ? AdminReportCaseStatus.triaged
             : status,
         targetDueAt: found.detail.deadlines.createdAt.add(Duration(days: days)),
+        triagedAt: found.detail.deadlines.createdAt.add(
+          const Duration(hours: 1),
+        ),
       ),
     );
     return _find(caseId).detail;
@@ -561,6 +564,14 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
               name: 'Category ${category.value.toUpperCase()}',
             ),
       severity: item.severity,
+      // Staff registration sets the severity itself; any other severity is
+      // the category default until a triage (D-39).
+      triagedAt:
+          _triage.of(item.caseId)?.triagedAt ??
+          (kind == AdminReportCaseKind.staffReport ||
+                  item.status == AdminReportCaseStatus.triaged
+              ? received
+              : null),
       severityGuidance: _guidance(item),
       description: entry.description,
       happenedOffline:

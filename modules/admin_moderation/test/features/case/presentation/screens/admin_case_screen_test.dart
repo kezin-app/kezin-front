@@ -923,13 +923,28 @@ void main() {
       expect(find.text('Set severity'), findsNothing);
     });
 
-    testWidgets('a decided case is not offered triage', (tester) async {
-      answer(
-        Right(openedCase(caseDetail(status: ReportCaseStatus.decided))),
-      );
+    for (final status in [
+      ReportCaseStatus.decided,
+      ReportCaseStatus.answered,
+      ReportCaseStatus.appealed,
+    ]) {
+      testWidgets('a ${status.name} case can still be given a severity', (
+        tester,
+      ) async {
+        answer(Right(openedCase(caseDetail(status: status, triaged: false))));
+        await pump(tester);
+
+        expect(find.text('Set severity'), findsOneWidget);
+        expect(find.text('Not set at triage'), findsOneWidget);
+      });
+    }
+
+    testWidgets('the category default is only a suggestion', (tester) async {
+      answer(Right(openedCase(caseDetail())));
       await pump(tester);
 
-      expect(find.text('Triage'), findsNothing);
+      expect(find.text('Not set at triage'), findsOneWidget);
+      expect(find.text('Suggested severity'), findsOneWidget);
     });
 
     testWidgets('support opens the case without triage', (tester) async {

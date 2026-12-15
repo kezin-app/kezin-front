@@ -40,6 +40,30 @@ extension UserConsentTypeLabelX on UserConsentType {
   };
 }
 
+extension UserConsentStateLabelX on UserConsentState {
+  String label(AdminUsersLocalizations l10n) {
+    if (granted) return l10n.profileConsentGiven;
+    return withdrawn
+        ? l10n.profileConsentWithdrawn
+        : l10n.profileConsentNotGiven;
+  }
+}
+
+extension UserConsentDocumentLabelX on UserConsentDocument {
+  /// The name of the legal document; an unknown type keeps its code.
+  String name(AdminUsersLocalizations l10n) => switch (documentType) {
+    'terms_of_service' => l10n.profileDocumentTermsOfService,
+    'privacy_policy' => l10n.profileDocumentPrivacyPolicy,
+    'personal_data_consent' => l10n.profileDocumentPersonalData,
+    'consent_c2_location' => l10n.profileDocumentLocation,
+    'consent_c5_marketing' => l10n.profileDocumentMarketing,
+    'community_rules' => l10n.profileDocumentCommunityRules,
+    'organizer_terms' => l10n.profileDocumentOrganizerTerms,
+    'moderation_policy' => l10n.profileDocumentModerationPolicy,
+    _ => documentType,
+  };
+}
+
 /// The tabs of the profile screen: five, with by and against of blocks and
 /// of reports chosen inside their tab.
 enum UserProfileTabGroup {

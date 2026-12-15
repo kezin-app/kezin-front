@@ -28,7 +28,7 @@ class PlaceConfirmBloc extends Bloc<PlaceConfirmEvent, PlaceConfirmState> {
   ) async {
     if (state.status.isLoading) return;
     emit(const PlaceConfirmState(status: StateStatus.loading()));
-    final result = await _confirmPlaceInformationUseCase(event.placeId);
+    final result = await _confirmPlaceInformationUseCase(event.revision);
     if (emit.isDone) return;
     result.fold(
       (failure) => emit(PlaceConfirmState(status: StateStatus.error(failure))),

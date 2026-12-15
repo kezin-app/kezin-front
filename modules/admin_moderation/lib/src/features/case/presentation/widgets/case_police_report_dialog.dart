@@ -8,6 +8,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which a moderator records a police report (BRQ-13 A9, R6;
 /// BRQ-11 R5): its reference, the time it was made and an optional note.
@@ -113,6 +114,12 @@ class _CasePoliceReportDialogContentState
     setState(() => _failureMessage = failure.policeReportMessage(context.l10n));
   }
 
+  bool get _isDirty =>
+      _reference.text.trim().isNotEmpty ||
+      _note.text.trim().isNotEmpty ||
+      _date != DateUtils.dateOnly(_now) ||
+      _time != TimeOfDay.fromDateTime(_now);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -124,77 +131,83 @@ class _CasePoliceReportDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<RecordedPoliceReport>(
-          title: l10n.casePoliceDialogTitle,
-          description: l10n.casePoliceDialogDescription,
-          primaryAction: KezinOverlayAction<RecordedPoliceReport>(
-            label: l10n.casePoliceSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<RecordedPoliceReport>(
-            label: l10n.caseActionCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              if (_failureMessage case final message?)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.casePoliceErrorTitle,
-                  message: message,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<RecordedPoliceReport>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.casePoliceDialogTitle,
+            description: l10n.casePoliceDialogDescription,
+            primaryAction: KezinOverlayAction<RecordedPoliceReport>(
+              label: l10n.casePoliceSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<RecordedPoliceReport>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                if (_failureMessage case final message?)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.casePoliceErrorTitle,
+                    message: message,
+                  ),
+                KezinTextField(
+                  label: l10n.casePoliceRefLabel,
+                  controller: _reference,
+                  required: true,
+                  helperText: l10n.casePoliceRefHelper,
+                  errorText: _submitted && _referenceInvalid
+                      ? l10n.casePoliceErrorRef
+                      : null,
+                  maxLength: PoliceReportRules.referenceMaxLength,
+                  availability: availability,
                 ),
-              KezinTextField(
-                label: l10n.casePoliceRefLabel,
-                controller: _reference,
-                required: true,
-                helperText: l10n.casePoliceRefHelper,
-                errorText: _submitted && _referenceInvalid
-                    ? l10n.casePoliceErrorRef
-                    : null,
-                maxLength: PoliceReportRules.referenceMaxLength,
-                availability: availability,
-              ),
-              KezinDateField(
-                label: l10n.casePoliceDateLabel,
-                value: _date,
-                firstDate: DateTime(_now.year - 1),
-                lastDate: DateUtils.dateOnly(_now),
-                confirmLabel: l10n.casePoliceConfirm,
-                required: true,
-                errorText: _submitted && _timeInvalid
-                    ? _reportedAt == null
-                          ? l10n.moderationErrorDateTimeRequired
-                          : l10n.casePoliceErrorReportedAt
-                    : null,
-                onChanged: (value) => setState(() => _date = value),
-                onCompleted: _timeFocus.requestFocus,
-                availability: availability,
-              ),
-              KezinTimeField(
-                label: l10n.casePoliceTimeLabel,
-                value: _time,
-                confirmLabel: l10n.casePoliceConfirm,
-                required: true,
-                onChanged: (value) => setState(() => _time = value),
-                focusNode: _timeFocus,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.casePoliceNoteLabel,
-                controller: _note,
-                helperText: l10n.casePoliceNoteHelper,
-                errorText: _submitted && _noteInvalid
-                    ? l10n.casePoliceErrorNote
-                    : null,
-                maxLength: PoliceReportRules.noteMaxLength,
-                availability: availability,
-              ),
-            ],
+                KezinDateField(
+                  label: l10n.casePoliceDateLabel,
+                  value: _date,
+                  firstDate: DateTime(_now.year - 1),
+                  lastDate: DateUtils.dateOnly(_now),
+                  confirmLabel: l10n.casePoliceConfirm,
+                  required: true,
+                  errorText: _submitted && _timeInvalid
+                      ? _reportedAt == null
+                            ? l10n.moderationErrorDateTimeRequired
+                            : l10n.casePoliceErrorReportedAt
+                      : null,
+                  onChanged: (value) => setState(() => _date = value),
+                  onCompleted: _timeFocus.requestFocus,
+                  availability: availability,
+                ),
+                KezinTimeField(
+                  label: l10n.casePoliceTimeLabel,
+                  value: _time,
+                  confirmLabel: l10n.casePoliceConfirm,
+                  required: true,
+                  onChanged: (value) => setState(() => _time = value),
+                  focusNode: _timeFocus,
+                  availability: availability,
+                ),
+                KezinTextArea(
+                  label: l10n.casePoliceNoteLabel,
+                  controller: _note,
+                  helperText: l10n.casePoliceNoteHelper,
+                  errorText: _submitted && _noteInvalid
+                      ? l10n.casePoliceErrorNote
+                      : null,
+                  maxLength: PoliceReportRules.noteMaxLength,
+                  availability: availability,
+                ),
+              ],
+            ),
           ),
         );
       },

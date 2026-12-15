@@ -9,6 +9,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which an admin registers a security incident (BRQ-13 S5
 /// steps 1-2, R10, A14, AC11): discovery time, description, systems, data
@@ -156,6 +157,17 @@ class _IncidentRegisterDialogContentState
     setState(() => _failureMessage = failure.incidentMessage(context.l10n));
   }
 
+  bool get _isDirty =>
+      _title.text.trim().isNotEmpty ||
+      _description.text.trim().isNotEmpty ||
+      _responsible.text.trim().isNotEmpty ||
+      _systems.text.trim().isNotEmpty ||
+      _categories.text.trim().isNotEmpty ||
+      _subjects.text.trim().isNotEmpty ||
+      _consequences.text.trim().isNotEmpty ||
+      _date != DateUtils.dateOnly(_now) ||
+      _time != TimeOfDay.fromDateTime(_now);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -167,137 +179,143 @@ class _IncidentRegisterDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<Incident>(
-          title: l10n.incidentRegisterTitle,
-          description: l10n.incidentRegisterDescription,
-          length: KezinDialogLength.long,
-          primaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentRegisterSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentRegisterCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinTextField(
-                label: l10n.incidentFieldTitle,
-                controller: _title,
-                required: true,
-                helperText: l10n.incidentFieldTitleHelper,
-                errorText: _errors.contains(_Field.title)
-                    ? l10n.incidentFieldErrorTitle
-                    : null,
-                maxLength: IncidentRules.titleMax,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.incidentFieldDescription,
-                controller: _description,
-                required: true,
-                helperText: l10n.incidentFieldDescriptionHelper,
-                errorText: _errors.contains(_Field.description)
-                    ? l10n.incidentFieldErrorDescription
-                    : null,
-                maxLength: IncidentRules.descriptionMax,
-                availability: availability,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing16,
-                children: [
-                  Expanded(
-                    child: KezinDateField(
-                      label: l10n.incidentFieldDiscoveredDate,
-                      value: _date,
-                      firstDate: DateTime(_now.year - 2),
-                      lastDate: DateUtils.dateOnly(_now),
-                      confirmLabel: l10n.incidentRegisterConfirm,
-                      required: true,
-                      errorText: _errors.contains(_Field.discovered)
-                          ? _discoveredAt == null
-                                ? l10n.incidentErrorDateTimeRequired
-                                : l10n.incidentFieldErrorDiscovered
-                          : null,
-                      onChanged: (value) => setState(() => _date = value),
-                      onCompleted: _timeFocus.requestFocus,
-                      availability: availability,
-                    ),
-                  ),
-                  Expanded(
-                    child: KezinTimeField(
-                      label: l10n.incidentFieldDiscoveredTime,
-                      value: _time,
-                      confirmLabel: l10n.incidentRegisterConfirm,
-                      required: true,
-                      onChanged: (value) => setState(() => _time = value),
-                      focusNode: _timeFocus,
-                      availability: availability,
-                    ),
-                  ),
-                ],
-              ),
-              KezinTextField(
-                label: l10n.incidentFieldResponsible,
-                controller: _responsible,
-                required: true,
-                errorText: _errors.contains(_Field.responsible)
-                    ? l10n.incidentFieldErrorResponsible
-                    : null,
-                maxLength: IncidentRules.responsibleMax,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.incidentFieldSystems,
-                controller: _systems,
-                required: true,
-                helperText: l10n.incidentFieldSystemsHelper,
-                errorText: _errors.contains(_Field.systems)
-                    ? l10n.incidentFieldErrorSystems
-                    : null,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.incidentFieldCategories,
-                controller: _categories,
-                helperText: l10n.incidentFieldCategoriesHelper,
-                errorText: _errors.contains(_Field.categories)
-                    ? l10n.incidentFieldErrorCategories
-                    : null,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.incidentFieldSubjects,
-                controller: _subjects,
-                helperText: l10n.incidentFieldSubjectsHelper,
-                errorText: _errors.contains(_Field.subjects)
-                    ? l10n.incidentFieldErrorSubjects
-                    : null,
-                keyboardType: TextInputType.number,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.incidentFieldConsequences,
-                controller: _consequences,
-                errorText: _errors.contains(_Field.consequences)
-                    ? l10n.incidentFieldErrorConsequences
-                    : null,
-                maxLength: IncidentRules.consequencesMax,
-                availability: availability,
-              ),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.incidentErrorTitle,
-                  message: _failureMessage,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<Incident>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.incidentRegisterTitle,
+            description: l10n.incidentRegisterDescription,
+            length: KezinDialogLength.long,
+            primaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentRegisterSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentRegisterCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinTextField(
+                  label: l10n.incidentFieldTitle,
+                  controller: _title,
+                  required: true,
+                  helperText: l10n.incidentFieldTitleHelper,
+                  errorText: _errors.contains(_Field.title)
+                      ? l10n.incidentFieldErrorTitle
+                      : null,
+                  maxLength: IncidentRules.titleMax,
+                  availability: availability,
                 ),
-            ],
+                KezinTextArea(
+                  label: l10n.incidentFieldDescription,
+                  controller: _description,
+                  required: true,
+                  helperText: l10n.incidentFieldDescriptionHelper,
+                  errorText: _errors.contains(_Field.description)
+                      ? l10n.incidentFieldErrorDescription
+                      : null,
+                  maxLength: IncidentRules.descriptionMax,
+                  availability: availability,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: KezinSpacing.spacing16,
+                  children: [
+                    Expanded(
+                      child: KezinDateField(
+                        label: l10n.incidentFieldDiscoveredDate,
+                        value: _date,
+                        firstDate: DateTime(_now.year - 2),
+                        lastDate: DateUtils.dateOnly(_now),
+                        confirmLabel: l10n.incidentRegisterConfirm,
+                        required: true,
+                        errorText: _errors.contains(_Field.discovered)
+                            ? _discoveredAt == null
+                                  ? l10n.incidentErrorDateTimeRequired
+                                  : l10n.incidentFieldErrorDiscovered
+                            : null,
+                        onChanged: (value) => setState(() => _date = value),
+                        onCompleted: _timeFocus.requestFocus,
+                        availability: availability,
+                      ),
+                    ),
+                    Expanded(
+                      child: KezinTimeField(
+                        label: l10n.incidentFieldDiscoveredTime,
+                        value: _time,
+                        confirmLabel: l10n.incidentRegisterConfirm,
+                        required: true,
+                        onChanged: (value) => setState(() => _time = value),
+                        focusNode: _timeFocus,
+                        availability: availability,
+                      ),
+                    ),
+                  ],
+                ),
+                KezinTextField(
+                  label: l10n.incidentFieldResponsible,
+                  controller: _responsible,
+                  required: true,
+                  errorText: _errors.contains(_Field.responsible)
+                      ? l10n.incidentFieldErrorResponsible
+                      : null,
+                  maxLength: IncidentRules.responsibleMax,
+                  availability: availability,
+                ),
+                KezinTextField(
+                  label: l10n.incidentFieldSystems,
+                  controller: _systems,
+                  required: true,
+                  helperText: l10n.incidentFieldSystemsHelper,
+                  errorText: _errors.contains(_Field.systems)
+                      ? l10n.incidentFieldErrorSystems
+                      : null,
+                  availability: availability,
+                ),
+                KezinTextField(
+                  label: l10n.incidentFieldCategories,
+                  controller: _categories,
+                  helperText: l10n.incidentFieldCategoriesHelper,
+                  errorText: _errors.contains(_Field.categories)
+                      ? l10n.incidentFieldErrorCategories
+                      : null,
+                  availability: availability,
+                ),
+                KezinTextField(
+                  label: l10n.incidentFieldSubjects,
+                  controller: _subjects,
+                  helperText: l10n.incidentFieldSubjectsHelper,
+                  errorText: _errors.contains(_Field.subjects)
+                      ? l10n.incidentFieldErrorSubjects
+                      : null,
+                  keyboardType: TextInputType.number,
+                  availability: availability,
+                ),
+                KezinTextArea(
+                  label: l10n.incidentFieldConsequences,
+                  controller: _consequences,
+                  errorText: _errors.contains(_Field.consequences)
+                      ? l10n.incidentFieldErrorConsequences
+                      : null,
+                  maxLength: IncidentRules.consequencesMax,
+                  availability: availability,
+                ),
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.incidentErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

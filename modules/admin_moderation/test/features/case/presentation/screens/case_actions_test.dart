@@ -444,6 +444,24 @@ void main() {
       expect(find.textContaining('24-hour cooling period'), findsOneWidget);
     });
 
+    testWidgets('a ban on a case not triaged yet says what to do first', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        openedCase(_eventCase(status: ReportCaseStatus.received)),
+      );
+      await openDialog(tester);
+      await choose(tester, typeField(), 'Ban permanently');
+
+      expect(find.text('Set the severity first'), findsOneWidget);
+      expect(find.textContaining('set the severity in the triage'), findsOne);
+      expect(find.textContaining('24-hour cooling period'), findsNothing);
+      await tester.tap(dialogButton('Apply'));
+      await _settle(tester);
+      verifyNever(() => apply(any()));
+    });
+
     testWidgets('a ban on an S1 case takes effect at once', (tester) async {
       await pump(
         tester,

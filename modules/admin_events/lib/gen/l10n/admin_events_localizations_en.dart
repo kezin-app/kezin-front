@@ -667,4 +667,9 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get eventCancelReasonText => 'Cancellation comment';
+
+  @override
+  String eventDocumentTitle(String id) {
+    return 'Event $id';
+  }
 }

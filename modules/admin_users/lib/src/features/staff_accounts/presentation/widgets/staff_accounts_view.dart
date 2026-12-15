@@ -58,6 +58,7 @@ class StaffAccountsView extends StatelessWidget {
           description: l10n.staffRoleChangeDescription(account.displayName),
           submitLabel: l10n.staffRoleChangeSubmit,
           note: StaffRolePicker(role: role),
+          isNoteChanged: () => role.value != account.role,
           params: (reason) => StaffAccountActionParams(
             kind: StaffAccountActionKind.changeRole,
             userId: account.userId,

@@ -225,8 +225,8 @@ class AdminIncidentsClient {
 
   /// The prefilled notice to the authorized body.
   ///
-  /// Template of doc 10 prefilled from the incident (R10): operator `[FOUNDER FULL NAME]`
-  /// and contact from settings, responsible person, discovery time, nature, data
+  /// Template of doc 10 prefilled from the incident (R10): operator name and contact from the
+  /// settings of the environment (placeholders only in development and test, D-39), responsible person, discovery time, nature, data
   /// categories, counts, consequences, measures and user notification, in Russian and
   /// Kazakh. Staff send it outside Kezin and record `notify_authority`.
   /// Roles: super_admin, admin.
