@@ -500,6 +500,10 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   String get placeFormIssueInvalid => 'This value is not accepted.';
 
   @override
+  String get placeFormErrorChanged =>
+      'Someone else changed this place after you opened it, so nothing was saved. What you typed is still here. Note your changes, open the place again and apply them to the current version.';
+
+  @override
   String get placeFormErrorArchived =>
       'This place is archived. Restore it to change it.';
 

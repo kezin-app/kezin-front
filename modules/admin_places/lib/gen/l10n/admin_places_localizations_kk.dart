@@ -500,6 +500,10 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   String get placeFormIssueInvalid => 'Бұл мән қабылданбайды.';
 
   @override
+  String get placeFormErrorChanged =>
+      'Сіз ашқаннан кейін бұл орынды басқа қызметкер өзгертті, сондықтан ештеңе сақталмады. Енгізген деректеріңіз формада қалды. Өзгерістеріңізді жазып алып, орынды қайта ашыңыз да, оларды ағымдағы нұсқаға енгізіңіз.';
+
+  @override
   String get placeFormErrorArchived =>
       'Орын мұрағатта. Өзгерту үшін оны қайтарыңыз.';
 

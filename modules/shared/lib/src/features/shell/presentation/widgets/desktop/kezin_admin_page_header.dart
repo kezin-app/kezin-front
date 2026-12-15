@@ -2,6 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/features/shell/presentation/widgets/desktop/admin_page_title.dart';
 import 'package:shared/src/features/shell/presentation/widgets/desktop/kezin_section_navigation.dart';
 
 /// `Product/Desktop/AdminPageHeader`: the head of every Web Admin page.
@@ -35,6 +36,7 @@ class KezinAdminPageHeader extends StatelessWidget {
     this.onBack,
     this.backLabel,
     this.navigation,
+    this.documentTitle,
     super.key,
   }) : assert(title != '', 'A page needs a title'),
        assert(
@@ -67,6 +69,10 @@ class KezinAdminPageHeader extends StatelessWidget {
 
   final KezinSectionNavigation? navigation;
 
+  /// What the browser tab calls the page; null is [title]. Give it where the
+  /// title holds a name a person could be known by (BRQ-13 R17).
+  final String? documentTitle;
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
@@ -74,60 +80,63 @@ class KezinAdminPageHeader extends StatelessWidget {
     final note = this.note;
     final onBack = this.onBack;
     final navigation = this.navigation;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (onBack != null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            heightFactor: 1,
-            child: KezinPressable(
-              onPressed: onBack,
-              padding: const EdgeInsetsDirectional.only(
-                end: KezinSpacing.spacing12,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: KezinSpacing.spacing4,
-                children: [
-                  KezinIcon(KezinIcons.arrowBack, color: scheme.primary),
-                  Flexible(
-                    child: Text(
-                      backLabel ?? context.l10n.adminPageBack,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.labelLarge?.copyWith(color: scheme.primary),
+    return AdminPageTitle(
+      title: documentTitle ?? title,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (onBack != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              heightFactor: 1,
+              child: KezinPressable(
+                onPressed: onBack,
+                padding: const EdgeInsetsDirectional.only(
+                  end: KezinSpacing.spacing12,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: KezinSpacing.spacing4,
+                  children: [
+                    KezinIcon(KezinIcons.arrowBack, color: scheme.primary),
+                    Flexible(
+                      child: Text(
+                        backLabel ?? context.l10n.adminPageBack,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.labelLarge?.copyWith(color: scheme.primary),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        if (onBack != null) const SizedBox(height: KezinSpacing.spacing4),
-        if (navigation != null && navigation.isVisible)
-          Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
-            child: navigation,
-          ),
-        KezinTableHeader(
-          level: KezinTableHeaderLevel.page,
-          title: title,
-          description: description,
-          recordCount: recordCount,
-          recordCountLabel: recordCountLabel,
-          labels: labels,
-          actions: actions,
-        ),
-        if (note != null)
-          Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing4),
-            child: Text(
-              note,
-              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          if (onBack != null) const SizedBox(height: KezinSpacing.spacing4),
+          if (navigation != null && navigation.isVisible)
+            Padding(
+              padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+              child: navigation,
             ),
+          KezinTableHeader(
+            level: KezinTableHeaderLevel.page,
+            title: title,
+            description: description,
+            recordCount: recordCount,
+            recordCountLabel: recordCountLabel,
+            labels: labels,
+            actions: actions,
           ),
-      ],
+          if (note != null)
+            Padding(
+              padding: const EdgeInsets.only(top: KezinSpacing.spacing4),
+              child: Text(
+                note,
+                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

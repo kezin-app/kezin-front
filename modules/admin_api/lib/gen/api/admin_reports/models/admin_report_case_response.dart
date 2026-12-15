@@ -39,6 +39,9 @@ class AdminReportCaseResponse {
     required this.category,
     required this.severity,
 
+    /// When staff last set the severity at triage (or on registration of a staff case); null while the severity is only the category default. A `ban` needs it (BRQ-13 A5, D-39).
+    required this.triagedAt,
+
     /// R5 repetition rule: two actions of the same level within 12 months raise the next case one level. Advisory; staff set the severity at triage. Trace BRQ-13 R5.
     required this.severityGuidance,
 
@@ -85,6 +88,9 @@ class AdminReportCaseResponse {
     }
     if (!json.containsKey("severity")) {
       throw ArgumentError("Missing required property: severity");
+    }
+    if (!json.containsKey("triaged_at")) {
+      throw ArgumentError("Missing required property: triaged_at");
     }
     if (!json.containsKey("description")) {
       throw ArgumentError("Missing required property: description");
@@ -139,6 +145,9 @@ class AdminReportCaseResponse {
       severity: json["severity"] == null
           ? null
           : AdminReportSeverity.fromJson(json["severity"]),
+      triagedAt: json["triaged_at"] == null
+          ? null
+          : DateTime.parse(json["triaged_at"] as String).toUtc(),
       severityGuidance: AdminReportSeverityGuidance.fromJson(
         json["severity_guidance"] as Map<String, Object?>,
       ),
@@ -235,6 +244,9 @@ class AdminReportCaseResponse {
 
   final AdminReportSeverity? severity;
 
+  /// When staff last set the severity at triage (or on registration of a staff case); null while the severity is only the category default. A `ban` needs it (BRQ-13 A5, D-39).
+  final DateTime? triagedAt;
+
   /// R5 repetition rule: two actions of the same level within 12 months raise the next case one level. Advisory; staff set the severity at triage. Trace BRQ-13 R5.
   final AdminReportSeverityGuidance severityGuidance;
 
@@ -293,6 +305,7 @@ class AdminReportCaseResponse {
     "appeal_outcome",
     "category",
     "severity",
+    "triaged_at",
     "severity_guidance",
     "description",
     "happened_offline",
@@ -327,6 +340,7 @@ class AdminReportCaseResponse {
     "appeal_outcome": this.appealOutcome?.toJson(),
     "category": this.category?.toJson(),
     "severity": this.severity?.toJson(),
+    "triaged_at": this.triagedAt?.toUtc().toIso8601String(),
     "severity_guidance": this.severityGuidance.toJson(),
     "description": this.description,
     "happened_offline": this.happenedOffline,

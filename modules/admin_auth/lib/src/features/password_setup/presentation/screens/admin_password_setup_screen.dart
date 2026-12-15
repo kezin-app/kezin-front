@@ -106,110 +106,116 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocConsumer<PasswordSetupBloc, PasswordSetupState>(
-        listenWhen: (previous, current) =>
-            previous.status.isLoading && !current.status.isLoading,
-        listener: _onRequestEnded,
-        builder: (context, state) {
-          if (state.linkInvalid) {
-            return Scaffold(
-              body: AdminAnswerPageFrame(
-                child: KezinAnswerPage(
-                  status: KezinAnswerPageStatus.error,
-                  title: context.l10n.passwordSetupLinkInvalidTitle,
-                  description: context.l10n.passwordSetupLinkInvalidDescription,
-                  primaryActionLabel: context.l10n.passwordSetupGoToSignIn,
-                  onPrimaryAction: _goToSignIn,
-                ),
+  Widget build(
+    BuildContext context,
+  ) => BlocConsumer<PasswordSetupBloc, PasswordSetupState>(
+    listenWhen: (previous, current) =>
+        previous.status.isLoading && !current.status.isLoading,
+    listener: _onRequestEnded,
+    builder: (context, state) {
+      if (state.linkInvalid) {
+        return AdminPageTitle(
+          title: context.l10n.passwordSetupTitle,
+          child: Scaffold(
+            body: AdminAnswerPageFrame(
+              child: KezinAnswerPage(
+                status: KezinAnswerPageStatus.error,
+                title: context.l10n.passwordSetupLinkInvalidTitle,
+                description: context.l10n.passwordSetupLinkInvalidDescription,
+                primaryActionLabel: context.l10n.passwordSetupGoToSignIn,
+                onPrimaryAction: _goToSignIn,
               ),
-            );
-          }
+            ),
+          ),
+        );
+      }
 
-          final bloc = context.read<PasswordSetupBloc>();
-          final availability = state.isEditable
-              ? KezinFieldAvailability.enabled
-              : KezinFieldAvailability.disabled;
-          final failure = state.failure;
-          final bannerText = failure.bannerText(context);
-          return Scaffold(
-            body: SafeArea(
-              child: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(KezinSpacing.spacing24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: KezinSize.dialogAlertMaxWidth,
-                    ),
-                    child: AutofillGroup(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              context.l10n.passwordSetupTitle,
-                              style: context.kezinText.headlineSmall,
-                            ),
+      final bloc = context.read<PasswordSetupBloc>();
+      final availability = state.isEditable
+          ? KezinFieldAvailability.enabled
+          : KezinFieldAvailability.disabled;
+      final failure = state.failure;
+      final bannerText = failure.bannerText(context);
+      return AdminPageTitle(
+        title: context.l10n.passwordSetupTitle,
+        child: Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(KezinSpacing.spacing24),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: KezinSize.dialogAlertMaxWidth,
+                  ),
+                  child: AutofillGroup(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            context.l10n.passwordSetupTitle,
+                            style: context.kezinText.headlineSmall,
                           ),
-                          const SizedBox(height: KezinSpacing.spacing8),
-                          Text(
-                            context.l10n.passwordSetupDescription,
-                            style: context.kezinText.bodyMedium,
-                          ),
-                          const SizedBox(height: KezinSpacing.spacing24),
-                          if (bannerText != null) ...[
-                            KezinBanner(
-                              title: bannerText,
-                              tone: KezinBannerTone.error,
-                            ),
-                            const SizedBox(height: KezinSpacing.spacing16),
-                          ],
-                          KezinPasswordField(
-                            label: context.l10n.passwordSetupPasswordLabel,
-                            controller: _passwordController,
-                            helperText:
-                                context.l10n.passwordSetupPasswordHelper,
-                            errorText: failure.passwordErrorText(context),
-                            autofocus: true,
-                            newPassword: true,
-                            availability: availability,
-                            textInputAction: TextInputAction.next,
-                            onChanged: (value) => bloc.add(
-                              PasswordSetupEvent.passwordChanged(value),
-                            ),
-                            onSubmitted: (_) =>
-                                _confirmationFocusNode.requestFocus(),
+                        ),
+                        const SizedBox(height: KezinSpacing.spacing8),
+                        Text(
+                          context.l10n.passwordSetupDescription,
+                          style: context.kezinText.bodyMedium,
+                        ),
+                        const SizedBox(height: KezinSpacing.spacing24),
+                        if (bannerText != null) ...[
+                          KezinBanner(
+                            title: bannerText,
+                            tone: KezinBannerTone.error,
                           ),
                           const SizedBox(height: KezinSpacing.spacing16),
-                          KezinPasswordField(
-                            label: context.l10n.passwordSetupConfirmationLabel,
-                            controller: _confirmationController,
-                            focusNode: _confirmationFocusNode,
-                            errorText: failure.confirmationErrorText(context),
-                            newPassword: true,
-                            availability: availability,
-                            textInputAction: TextInputAction.done,
-                            onChanged: (value) => bloc.add(
-                              PasswordSetupEvent.confirmationChanged(value),
-                            ),
-                            onSubmitted: (_) => _submit(),
-                          ),
-                          const SizedBox(height: KezinSpacing.spacing24),
-                          KezinButton(
-                            label: context.l10n.passwordSetupSubmit,
-                            loading: state.status.isLoading,
-                            onPressed: state.canSubmit ? _submit : null,
-                          ),
                         ],
-                      ),
+                        KezinPasswordField(
+                          label: context.l10n.passwordSetupPasswordLabel,
+                          controller: _passwordController,
+                          helperText: context.l10n.passwordSetupPasswordHelper,
+                          errorText: failure.passwordErrorText(context),
+                          autofocus: true,
+                          newPassword: true,
+                          availability: availability,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => bloc.add(
+                            PasswordSetupEvent.passwordChanged(value),
+                          ),
+                          onSubmitted: (_) =>
+                              _confirmationFocusNode.requestFocus(),
+                        ),
+                        const SizedBox(height: KezinSpacing.spacing16),
+                        KezinPasswordField(
+                          label: context.l10n.passwordSetupConfirmationLabel,
+                          controller: _confirmationController,
+                          focusNode: _confirmationFocusNode,
+                          errorText: failure.confirmationErrorText(context),
+                          newPassword: true,
+                          availability: availability,
+                          textInputAction: TextInputAction.done,
+                          onChanged: (value) => bloc.add(
+                            PasswordSetupEvent.confirmationChanged(value),
+                          ),
+                          onSubmitted: (_) => _submit(),
+                        ),
+                        const SizedBox(height: KezinSpacing.spacing24),
+                        KezinButton(
+                          label: context.l10n.passwordSetupSubmit,
+                          loading: state.status.isLoading,
+                          onPressed: state.canSubmit ? _submit : null,
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ),
       );
+    },
+  );
 }

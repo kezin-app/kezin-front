@@ -64,6 +64,7 @@ extension CaseDetailMapper on api.AdminReportCaseResponse {
           ? null
           : CaseCategory(code: cat.code.value, name: cat.name),
       severity: severity?.toEntity(),
+      triagedAt: triagedAt,
       severityGuidance: CaseSeverityGuidance(
         defaultSeverity: guidance.defaultSeverity?.toEntity(),
         sameLevelActionsLast12Months: guidance.sameLevelActionsLast12Months,

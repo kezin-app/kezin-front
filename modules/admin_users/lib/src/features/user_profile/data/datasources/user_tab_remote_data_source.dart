@@ -75,6 +75,7 @@ class UserTabRemoteDataSourceImpl implements UserTabRemoteDataSource {
             for (final item in response.items)
               UserTabRow(
                 id: item.caseId,
+                caseId: item.caseId,
                 title: item.caseNumber,
                 subtitle: item.targetTitle,
                 status: item.status.value,
@@ -117,6 +118,7 @@ class UserTabRemoteDataSourceImpl implements UserTabRemoteDataSource {
             for (final item in response.items)
               UserTabRow(
                 id: item.eventId,
+                eventId: item.eventId,
                 title: item.title,
                 status: item.state.value,
                 at: item.startAt,
@@ -138,6 +140,7 @@ class UserTabRemoteDataSourceImpl implements UserTabRemoteDataSource {
             for (final item in response.items)
               UserTabRow(
                 id: item.id,
+                eventId: item.event.eventId,
                 title: item.event.title,
                 status: item.status.value,
                 at: item.event.startAt,

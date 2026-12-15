@@ -866,6 +866,20 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get caseTriageNoteHelper => 'Visible to staff only.';
 
   @override
+  String get caseSeverityNotSet => 'Not set at triage';
+
+  @override
+  String get caseActionNoticeTriageTitle => 'Set the severity first';
+
+  @override
+  String get caseActionNoticeTriage =>
+      'A permanent ban needs a severity set at triage. The category default is only a suggestion. Close this dialog, set the severity in the triage section of the case, then apply the ban.';
+
+  @override
+  String get caseActionErrorTriageRequired =>
+      'The ban was not applied: the severity of this case is not set at triage. Close this dialog and set it in the triage section.';
+
+  @override
   String get caseTriageSubmit => 'Set severity';
 
   @override
@@ -2859,4 +2873,9 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseDeadlineClosed => 'Deadline';
+
+  @override
+  String inviteFileDocumentTitle(String id) {
+    return 'Invitation file $id';
+  }
 }

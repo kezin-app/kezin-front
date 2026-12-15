@@ -12,10 +12,12 @@ import 'package:admin_compliance/src/features/legal_documents/presentation/widge
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../helpers/legal_fixtures.dart';
 import '../../../helpers/log_fixtures.dart';
@@ -35,6 +37,11 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
   errorCode: code,
   details: FailureDetails(statusCode: status),
 );
+
+Widget _withUnsaved(AdminUnsavedChanges? unsaved, Widget child) =>
+    unsaved == null
+    ? child
+    : RepositoryProvider.value(value: unsaved, child: child);
 
 void main() {
   late _MockGet get;
@@ -78,7 +85,10 @@ void main() {
     when(() => publish(any())).thenAnswer((_) async => Right(legalDocument()));
   });
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    AdminUnsavedChanges? unsaved,
+  }) async {
     final version = LegalVersionBloc(get);
     final saving = LegalTextSaveBloc(save);
     final announcing = LegalAnnounceBloc(announce);
@@ -89,14 +99,17 @@ void main() {
     addTearDown(publishing.close);
     await pumpCompliance(
       tester,
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: version),
-          BlocProvider.value(value: saving),
-          BlocProvider.value(value: announcing),
-          BlocProvider.value(value: publishing),
-        ],
-        child: const LegalDocumentView(),
+      _withUnsaved(
+        unsaved,
+        MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: version),
+            BlocProvider.value(value: saving),
+            BlocProvider.value(value: announcing),
+            BlocProvider.value(value: publishing),
+          ],
+          child: const LegalDocumentView(),
+        ),
       ),
     );
     version.add(const LegalVersionStartedEvent('version-1'));
@@ -177,6 +190,78 @@ void main() {
     await settle(tester);
     expect(typed(), 'English title');
     verifyNever(() => save(any()));
+  });
+
+  testWidgets('announcing over unsaved text asks first', (tester) async {
+    final asked = <AdminLeaveKind>[];
+    var discard = false;
+    await pump(
+      tester,
+      unsaved: AdminUnsavedChanges(
+        ask: (kind) async {
+          asked.add(kind);
+          return discard;
+        },
+      ),
+    );
+    await tester.enterText(
+      find.widgetWithText(KezinTextField, 'Title'),
+      'Typed',
+    );
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await settle(tester);
+
+    expect(asked, [AdminLeaveKind.discard]);
+    expect(find.byType(KezinDialog<bool>), findsNothing);
+
+    discard = true;
+    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await settle(tester);
+
+    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+  });
+
+  testWidgets('saved text is no longer unsaved', (tester) async {
+    final unsaved = AdminUnsavedChanges(ask: (_) async => false);
+    when(() => save(any())).thenAnswer(
+      (_) async => Right(
+        LegalDocument(
+          version: legalVersion(),
+          texts: [
+            LegalDocumentText(
+              documentId: 'doc-kk',
+              language: LegalLanguage.kk,
+              title: 'Terms',
+              summary: 'Sum',
+              body: 'Body',
+              updatedAt: fixtureNow,
+            ),
+          ],
+          canWrite: true,
+        ),
+      ),
+    );
+    await pump(tester, unsaved: unsaved);
+    expect(unsaved.hasUnsaved, isFalse);
+    await tester.enterText(
+      find.widgetWithText(KezinTextField, 'Title'),
+      'Terms',
+    );
+    await tester.enterText(
+      find.widgetWithText(KezinTextArea, 'Short summary of the key terms'),
+      'Sum',
+    );
+    await tester.enterText(
+      find.widgetWithText(KezinTextArea, 'Full text'),
+      'Body',
+    );
+    expect(unsaved.hasUnsaved, isTrue);
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Save text (KK)'));
+    await settle(tester);
+
+    expect(unsaved.hasUnsaved, isFalse);
   });
 
   testWidgets('an empty field is marked and not sent', (tester) async {

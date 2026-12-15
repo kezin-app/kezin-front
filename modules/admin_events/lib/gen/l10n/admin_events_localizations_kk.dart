@@ -672,4 +672,9 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
 
   @override
   String get eventCancelReasonText => 'Бас тарту туралы түсініктеме';
+
+  @override
+  String eventDocumentTitle(String id) {
+    return 'Іс-шара $id';
+  }
 }

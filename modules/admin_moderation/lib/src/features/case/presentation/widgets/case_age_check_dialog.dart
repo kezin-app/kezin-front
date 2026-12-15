@@ -131,6 +131,12 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
     });
   }
 
+  bool get _isDirty =>
+      _resolution != null ||
+      _rule != null ||
+      _reason.text.trim().isNotEmpty ||
+      _evidence.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -139,68 +145,73 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
       listener: _onResult,
       builder: (context, state) {
         final busy = state.status.isLoading;
-        return KezinDialog<bool>(
-          title: l10n.caseAgeCheckDialogTitle,
-          description: l10n.caseAgeCheckDialogDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseAgeCheckSubmit,
-            closes: false,
-            enabled: _resolution != null && !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseActionCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: KezinModerationActionForm<AgeCheckResolution>(
-            typeLabel: l10n.caseAgeCheckOutcomeLabel,
-            typePlaceholder: l10n.caseAgeCheckOutcomePlaceholder,
-            typeOptions: [
-              for (final resolution in AgeCheckResolution.values)
-                KezinSelectOption(
-                  value: resolution,
-                  label: resolution.label(l10n),
-                ),
-            ],
-            type: _resolution,
-            onTypeChanged: (value) => setState(() {
-              _resolution = value;
-              _failureMessage = null;
-            }),
-            ruleLabel: l10n.caseActionRuleLabel,
-            rulePlaceholder: l10n.caseActionRulePlaceholder,
-            ruleOptions: [
-              for (final rule in ModerationRule.all)
-                KezinSelectOption(
-                  value: rule.code,
-                  label: rule.optionLabel(l10n),
-                ),
-            ],
-            rule: _rule,
-            onRuleChanged: (value) => setState(() {
-              _rule = value;
-              _ruleMissing = false;
-            }),
-            ruleHelperText: l10n.caseActionRuleHelper,
-            ruleError: _ruleMissing ? l10n.caseActionErrorRule : null,
-            reasonLabel: l10n.caseActionReasonLabel,
-            reasonController: _reason,
-            reasonHelperText: l10n.caseActionReasonHelper,
-            reasonError: _reasonMissing ? l10n.caseActionErrorReason : null,
-            reasonMaxLength: ActionRules.reasonMaxLength,
-            evidence: KezinActionTextInput(
-              label: l10n.caseActionEvidenceLabel,
-              controller: _evidence,
-              helperText: l10n.caseActionEvidenceHelper,
-              maxLength: ActionRules.evidenceMaxLength,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.caseAgeCheckDialogTitle,
+            description: l10n.caseAgeCheckDialogDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseAgeCheckSubmit,
+              closes: false,
+              enabled: _resolution != null && !busy,
+              loading: busy,
+              onPressed: _submit,
             ),
-            errorTitle: _failureMessage == null
-                ? null
-                : l10n.caseAgeCheckErrorTitle,
-            errorMessage: _failureMessage,
-            busy: busy,
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: KezinModerationActionForm<AgeCheckResolution>(
+              typeLabel: l10n.caseAgeCheckOutcomeLabel,
+              typePlaceholder: l10n.caseAgeCheckOutcomePlaceholder,
+              typeOptions: [
+                for (final resolution in AgeCheckResolution.values)
+                  KezinSelectOption(
+                    value: resolution,
+                    label: resolution.label(l10n),
+                  ),
+              ],
+              type: _resolution,
+              onTypeChanged: (value) => setState(() {
+                _resolution = value;
+                _failureMessage = null;
+              }),
+              ruleLabel: l10n.caseActionRuleLabel,
+              rulePlaceholder: l10n.caseActionRulePlaceholder,
+              ruleOptions: [
+                for (final rule in ModerationRule.all)
+                  KezinSelectOption(
+                    value: rule.code,
+                    label: rule.optionLabel(l10n),
+                  ),
+              ],
+              rule: _rule,
+              onRuleChanged: (value) => setState(() {
+                _rule = value;
+                _ruleMissing = false;
+              }),
+              ruleHelperText: l10n.caseActionRuleHelper,
+              ruleError: _ruleMissing ? l10n.caseActionErrorRule : null,
+              reasonLabel: l10n.caseActionReasonLabel,
+              reasonController: _reason,
+              reasonHelperText: l10n.caseActionReasonHelper,
+              reasonError: _reasonMissing ? l10n.caseActionErrorReason : null,
+              reasonMaxLength: ActionRules.reasonMaxLength,
+              evidence: KezinActionTextInput(
+                label: l10n.caseActionEvidenceLabel,
+                controller: _evidence,
+                helperText: l10n.caseActionEvidenceHelper,
+                maxLength: ActionRules.evidenceMaxLength,
+              ),
+              errorTitle: _failureMessage == null
+                  ? null
+                  : l10n.caseAgeCheckErrorTitle,
+              errorMessage: _failureMessage,
+              busy: busy,
+            ),
           ),
         );
       },

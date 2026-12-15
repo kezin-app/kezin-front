@@ -15,14 +15,14 @@ import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
 class SavePlaceParams extends Equatable {
-  const SavePlaceParams({required this.draft, this.placeId});
+  const SavePlaceParams({required this.draft, this.revision});
 
-  /// The place to change; null adds a new one.
-  final String? placeId;
+  /// The version of the place to change; null adds a new one.
+  final PlaceRevision? revision;
   final PlaceDraft draft;
 
   @override
-  List<Object?> get props => [placeId, draft];
+  List<Object?> get props => [revision, draft];
 }
 
 /// Adds a place to the catalog or replaces the curated fields of one (BRQ-13
@@ -60,10 +60,10 @@ class SavePlaceUseCase extends UseCase<PlaceDetails, SavePlaceParams> {
     if (issues.isNotEmpty) {
       return Left(PlaceFormInvalidFailure(source: source, issues: issues));
     }
-    final placeId = params.placeId;
-    final result = placeId == null
+    final revision = params.revision;
+    final result = revision == null
         ? await _repository.create(params.draft)
-        : await _repository.update(placeId, params.draft);
+        : await _repository.update(revision, params.draft);
     unawaited(
       Analytics.track(
         result.fold(
@@ -76,7 +76,7 @@ class SavePlaceUseCase extends UseCase<PlaceDetails, SavePlaceParams> {
           ),
           (_) => PlaceUseCaseEvent.success(
             'save',
-            properties: {'new': placeId == null},
+            properties: {'new': revision == null},
           ),
         ),
       ),

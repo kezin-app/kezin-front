@@ -7,11 +7,15 @@ class FakeTriageResult {
     required this.severity,
     required this.status,
     required this.targetDueAt,
+    required this.triagedAt,
   });
 
   final AdminReportSeverity severity;
   final AdminReportCaseStatus status;
   final DateTime targetDueAt;
+
+  /// Null for a seeded severity nobody set at triage.
+  final DateTime? triagedAt;
 }
 
 /// The triage staff did since the app started, shared by the fake queue and

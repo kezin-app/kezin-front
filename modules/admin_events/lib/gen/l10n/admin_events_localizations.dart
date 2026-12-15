@@ -1303,6 +1303,12 @@ abstract class AdminEventsLocalizations {
   /// In en, this message translates to:
   /// **'Cancellation comment'**
   String get eventCancelReasonText;
+
+  /// No description provided for @eventDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event {id}'**
+  String eventDocumentTitle(String id);
 }
 
 class _AdminEventsLocalizationsDelegate

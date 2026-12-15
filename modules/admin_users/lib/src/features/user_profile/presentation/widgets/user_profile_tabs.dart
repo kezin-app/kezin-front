@@ -12,9 +12,20 @@ import 'package:material_ui/material_ui.dart';
 /// `UserTabBloc` when selected, so a failing list does not touch the
 /// others.
 class UserProfileTabs extends StatefulWidget {
-  const UserProfileTabs({required this.userId, super.key});
+  const UserProfileTabs({
+    required this.userId,
+    this.canOpenCases = false,
+    this.canOpenEvents = false,
+    super.key,
+  });
 
   final String userId;
+
+  /// Whether report rows open their case.
+  final bool canOpenCases;
+
+  /// Whether event rows open the event card.
+  final bool canOpenEvents;
 
   @override
   State<UserProfileTabs> createState() => _UserProfileTabsState();
@@ -49,7 +60,11 @@ class _UserProfileTabsState extends State<UserProfileTabs> {
                 tab: groups[_index].first,
               ),
             ),
-          child: UserTabPanel(group: groups[_index]),
+          child: UserTabPanel(
+            group: groups[_index],
+            canOpenCases: widget.canOpenCases,
+            canOpenEvents: widget.canOpenEvents,
+          ),
         ),
       ],
     );

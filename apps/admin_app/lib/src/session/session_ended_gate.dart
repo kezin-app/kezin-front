@@ -37,7 +37,12 @@ class SessionEndedGate extends StatelessWidget {
           children: [
             Offstage(
               offstage: state.keepsShell,
-              child: ExcludeFocus(excluding: state.keepsShell, child: child),
+              // The hidden screens count as not shown, so they neither name
+              // the browser tab nor are asked about.
+              child: TickerMode(
+                enabled: !state.keepsShell,
+                child: ExcludeFocus(excluding: state.keepsShell, child: child),
+              ),
             ),
             if (state.keepsShell)
               const KezinDesktopTheme(child: AdminSessionEndedSignIn()),

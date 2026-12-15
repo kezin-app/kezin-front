@@ -25,6 +25,33 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
       'Чтобы продолжить работу в админке, потребуется войти снова.';
 
   @override
+  String get unsavedDiscardTitle => 'Отменить несохранённые изменения?';
+
+  @override
+  String get unsavedDiscardMessage =>
+      'Введённые данные не сохранены и будут потеряны.';
+
+  @override
+  String get unsavedDiscard => 'Отменить изменения';
+
+  @override
+  String get unsavedKeepEditing => 'Продолжить редактирование';
+
+  @override
+  String get unsavedSwitchTitle => 'Уйти, не сохранив изменения?';
+
+  @override
+  String get unsavedSwitchMessage =>
+      'Введённые данные не сохранены. Они останутся в своём разделе, пока приложение открыто; при перезагрузке страницы или выходе они будут потеряны.';
+
+  @override
+  String get unsavedSwitch => 'Перейти в другой раздел';
+
+  @override
+  String get logoutUnsavedMessage =>
+      'Есть несохранённые изменения, при выходе они будут потеряны.';
+
+  @override
   String get cancel => 'Отмена';
 
   @override

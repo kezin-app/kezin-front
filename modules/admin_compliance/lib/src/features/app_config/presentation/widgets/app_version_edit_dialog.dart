@@ -9,6 +9,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog that sets the latest and minimum version of a platform (BRQ-01
 /// S9, R15). It says that raising the minimum makes the update mandatory for
@@ -88,6 +89,11 @@ class _AppVersionEditDialogContentState
     );
   }
 
+  bool get _isDirty =>
+      _latest.text.trim() != widget.config.latestVersion ||
+      _minimum.text.trim() != widget.config.minimumVersion ||
+      _store.text.trim() != widget.config.storeUrl;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -105,59 +111,64 @@ class _AppVersionEditDialogContentState
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<bool>(
-          title: l10n.appVersionDialogTitle(platform),
-          description: l10n.appVersionDialogDescription,
-          tone: KezinOverlayTone.warning,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.appVersionSave,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.legalCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinTextField(
-                label: l10n.appVersionLatest,
-                controller: _latest,
-                helperText: l10n.appVersionFormatHelper,
-                errorText: _invalid && _badVersion(_latest)
-                    ? l10n.appVersionFormatError
-                    : null,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.appVersionMinimum,
-                controller: _minimum,
-                helperText: l10n.appVersionMinimumHelper,
-                errorText: _invalid && _badVersion(_minimum)
-                    ? l10n.appVersionFormatError
-                    : null,
-                availability: availability,
-              ),
-              KezinTextField(
-                label: l10n.appVersionStoreUrl,
-                controller: _store,
-                errorText: _invalid && _badStore
-                    ? l10n.appConfigUrlError
-                    : null,
-                availability: availability,
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.legalErrorTitle,
-                  message: failure.appConfigMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.appVersionDialogTitle(platform),
+            description: l10n.appVersionDialogDescription,
+            tone: KezinOverlayTone.warning,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.appVersionSave,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.legalCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinTextField(
+                  label: l10n.appVersionLatest,
+                  controller: _latest,
+                  helperText: l10n.appVersionFormatHelper,
+                  errorText: _invalid && _badVersion(_latest)
+                      ? l10n.appVersionFormatError
+                      : null,
+                  availability: availability,
                 ),
-            ],
+                KezinTextField(
+                  label: l10n.appVersionMinimum,
+                  controller: _minimum,
+                  helperText: l10n.appVersionMinimumHelper,
+                  errorText: _invalid && _badVersion(_minimum)
+                      ? l10n.appVersionFormatError
+                      : null,
+                  availability: availability,
+                ),
+                KezinTextField(
+                  label: l10n.appVersionStoreUrl,
+                  controller: _store,
+                  errorText: _invalid && _badStore
+                      ? l10n.appConfigUrlError
+                      : null,
+                  availability: availability,
+                ),
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.legalErrorTitle,
+                    message: failure.appConfigMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

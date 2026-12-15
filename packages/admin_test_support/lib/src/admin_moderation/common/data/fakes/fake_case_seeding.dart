@@ -22,6 +22,11 @@ abstract final class FakeCaseSeeding {
       severity: severity,
       status: status,
       targetDueAt: targetDueAt ?? DateTime.now().add(const Duration(days: 5)),
+      // A case past "received" was triaged; a received one has only the
+      // default of its category.
+      triagedAt: status == AdminReportCaseStatus.received
+          ? null
+          : DateTime.now(),
     ),
   );
 

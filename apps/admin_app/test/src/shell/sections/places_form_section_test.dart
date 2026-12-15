@@ -89,6 +89,9 @@ void main() {
 
     await addPlace(tester);
 
+    // Saved input is left without a question.
+    expect(find.text('Discard unsaved changes?'), findsNothing);
+    expect(harness.unsaved.hasUnsaved, isFalse);
     expect(find.text('Add a place'), findsNothing);
     expect(find.text('Аааа новое место'), findsOneWidget);
   });
@@ -103,6 +106,9 @@ void main() {
 
     await addPlace(tester);
 
+    // Saved input is left without a question.
+    expect(find.text('Discard unsaved changes?'), findsNothing);
+    expect(harness.unsaved.hasUnsaved, isFalse);
     expect(find.text('Add a place'), findsNothing);
     expect(find.text('Аааа новое место'), findsOneWidget);
   });

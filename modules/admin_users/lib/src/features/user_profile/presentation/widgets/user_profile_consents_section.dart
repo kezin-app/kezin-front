@@ -5,13 +5,15 @@ import 'package:admin_users/src/features/user_profile/presentation/extensions/us
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The consents C1, C2 and C5 with the time they were recorded and the
-/// version of each document (BRQ-13 S3 step 2). The screen shows the
-/// section only for the views that carry consents (R7, AC8).
+/// The consent records of C1, C2 and C5, each on its own: where it stands
+/// now, then its earlier records, each given or not, with its time and the
+/// version of every document under the name of the document (BRQ-13 S3 step
+/// 2). The screen shows the section only for the views that carry consents
+/// (R7, AC8).
 class UserProfileConsentsSection extends StatelessWidget {
-  const UserProfileConsentsSection({required this.consents, super.key});
+  const UserProfileConsentsSection({required this.states, super.key});
 
-  final List<UserConsent> consents;
+  final List<UserConsentState> states;
 
   @override
   Widget build(BuildContext context) {
@@ -21,16 +23,18 @@ class UserProfileConsentsSection extends StatelessWidget {
       title: l10n.profileSectionConsents,
       child: KezinCaseFacts(
         facts: [
-          for (final consent in consents)
+          for (final state in states)
             KezinCaseFact(
-              label: consent.type.label(l10n),
-              value: l10n.profileConsentLine(
-                consent.granted
-                    ? l10n.profileConsentGiven
-                    : l10n.profileConsentWithdrawn,
-                format.dateTime(consent.recordedAt),
-                consent.documents.map((d) => d.version).join(', '),
-              ),
+              label: state.type.label(l10n),
+              value: [
+                ...state.lines(l10n, format),
+                if (state.earlier.isNotEmpty) ...[
+                  '',
+                  l10n.profileConsentEarlier,
+                  for (final record in state.earlier)
+                    ...record.lines(l10n, format),
+                ],
+              ].join('\n'),
             ),
         ],
         minColumnWidth: 320,

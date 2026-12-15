@@ -9,6 +9,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which a moderator edits the term or the severity of a stop
 /// word, for example after a legitimate text matched (BRQ-04 A15, R11), with
@@ -108,6 +109,11 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
     setState(() => _failureMessage = failure.stopWordMessage(context.l10n));
   }
 
+  bool get _isDirty =>
+      _term.text.trim() != widget.word.term ||
+      _severity != widget.word.severity ||
+      _reason.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -116,57 +122,63 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
       listener: _onResult,
       builder: (context, state) {
         final busy = state.status.isLoading;
-        return KezinDialog<bool>(
-          title: l10n.stopWordEditTitle,
-          description: l10n.stopWordEditDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.stopWordEditSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseActionCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              StopWordFormFields(
-                term: _term,
-                language: widget.word.language,
-                severity: _severity,
-                busy: busy,
-                termError: _termInvalid ? l10n.stopWordTermError : null,
-                onSeverityChanged: (value) => setState(() => _severity = value),
-              ),
-              KezinTextArea(
-                label: l10n.stopWordReasonOptionalLabel,
-                controller: _reason,
-                helperText: l10n.stopWordReasonOptionalHelper,
-                errorText: _reasonInvalid
-                    ? l10n.stopWordReasonOptionalError
-                    : null,
-                maxLength: StopWordRules.reasonMaxLength,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-              ),
-              if (_unchanged)
-                KezinBanner(
-                  tone: KezinBannerTone.warning,
-                  title: l10n.stopWordEditUnchanged,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.stopWordEditTitle,
+            description: l10n.stopWordEditDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.stopWordEditSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                StopWordFormFields(
+                  term: _term,
+                  language: widget.word.language,
+                  severity: _severity,
+                  busy: busy,
+                  termError: _termInvalid ? l10n.stopWordTermError : null,
+                  onSeverityChanged: (value) =>
+                      setState(() => _severity = value),
                 ),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.stopWordErrorTitle,
-                  message: _failureMessage,
+                KezinTextArea(
+                  label: l10n.stopWordReasonOptionalLabel,
+                  controller: _reason,
+                  helperText: l10n.stopWordReasonOptionalHelper,
+                  errorText: _reasonInvalid
+                      ? l10n.stopWordReasonOptionalError
+                      : null,
+                  maxLength: StopWordRules.reasonMaxLength,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
                 ),
-            ],
+                if (_unchanged)
+                  KezinBanner(
+                    tone: KezinBannerTone.warning,
+                    title: l10n.stopWordEditUnchanged,
+                  ),
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.stopWordErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

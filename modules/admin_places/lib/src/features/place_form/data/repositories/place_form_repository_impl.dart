@@ -54,10 +54,17 @@ class PlaceFormRepositoryImpl implements PlaceFormRepository {
   }
 
   @override
-  FutureEither<PlaceDetails> update(String placeId, PlaceDraft draft) async {
+  FutureEither<PlaceDetails> update(
+    PlaceRevision revision,
+    PlaceDraft draft,
+  ) async {
     final source = '$runtimeType.update';
     try {
-      return Right((await _remote.update(placeId, draft.toApi())).toEntity());
+      final response = await _remote.update(
+        revision.placeId,
+        draft.toUpdateApi(revision.updatedAt),
+      );
+      return Right(response.toEntity());
     } on Object catch (error) {
       return Left(error.toAdminApiFailure(source: source));
     }

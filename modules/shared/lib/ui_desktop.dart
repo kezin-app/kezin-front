@@ -1,5 +1,6 @@
 library;
 
+export 'src/features/admin/presentation/widgets/desktop/admin_unsaved_guard.dart';
 export 'src/features/admin/presentation/widgets/desktop/kezin_case_facts.dart';
 export 'src/features/admin/presentation/widgets/desktop/kezin_case_list_table.dart';
 export 'src/features/admin/presentation/widgets/desktop/kezin_case_section.dart';
@@ -16,6 +17,7 @@ export 'src/features/events/presentation/widgets/desktop/kezin_desktop_filter_pa
 export 'src/features/places/presentation/widgets/desktop/kezin_desktop_location_picker.dart';
 export 'src/features/shell/presentation/widgets/desktop/admin_answer_page_frame.dart';
 export 'src/features/shell/presentation/widgets/desktop/admin_not_available_state.dart';
+export 'src/features/shell/presentation/widgets/desktop/admin_page_title.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_admin_page_header.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_desktop_footer.dart';
 export 'src/features/shell/presentation/widgets/desktop/kezin_desktop_header.dart';

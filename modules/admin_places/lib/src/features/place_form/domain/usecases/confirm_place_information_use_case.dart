@@ -13,11 +13,15 @@ import 'package:shared/admin_navigation.dart';
 /// "Information is still correct": moves the confirmation date of a place to
 /// today without any other change (`confirm_checked`; BRQ-13 S6 step 2; D-13).
 /// It reads the place as the server holds it and saves it again unchanged
-/// with the confirmation, so nothing typed in the form is saved with it.
+/// with the confirmation, so nothing typed in the form is saved with it. The
+/// revision is the one the form holds: a place changed by someone else since
+/// then is refused (`PLACE_CHANGED`), so the form never adopts a version the
+/// staff member has not seen.
 /// Support is read-only: with that role (or nobody signed in) it makes no
 /// request and fails as forbidden.
 @lazySingleton
-class ConfirmPlaceInformationUseCase extends UseCase<PlaceDetails, String> {
+class ConfirmPlaceInformationUseCase
+    extends UseCase<PlaceDetails, PlaceRevision> {
   ConfirmPlaceInformationUseCase(
     this._repository,
     this._session,
@@ -29,7 +33,7 @@ class ConfirmPlaceInformationUseCase extends UseCase<PlaceDetails, String> {
   final PlaceCatalogChanges _changes;
 
   @override
-  FutureEither<PlaceDetails> call(String params) async {
+  FutureEither<PlaceDetails> call(PlaceRevision params) async {
     final source = '$runtimeType.call';
     final staff = _session.currentStaff;
     if (staff == null) return Left(UnauthorizedFailure(source: source));
@@ -43,7 +47,7 @@ class ConfirmPlaceInformationUseCase extends UseCase<PlaceDetails, String> {
         ),
       );
     }
-    final current = await _repository.get(params);
+    final current = await _repository.get(params.placeId);
     final result = await current.fold(
       (failure) => Future.value(Left<Failure, PlaceDetails>(failure)),
       (place) => _repository.update(

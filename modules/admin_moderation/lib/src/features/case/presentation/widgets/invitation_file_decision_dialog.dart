@@ -15,6 +15,7 @@ import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which a moderator decides an invitation file once (BRQ-13
 /// S9 steps 3 to 5, R15): "No violation", "Warning" or "Invitation cooldown"
@@ -163,6 +164,13 @@ class _InvitationFileDecisionDialogContentState
     });
   }
 
+  bool get _isDirty =>
+      _decision != null ||
+      _rule != null ||
+      _templateId != null ||
+      _reason.text.trim().isNotEmpty ||
+      _days.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -190,152 +198,161 @@ class _InvitationFileDecisionDialogContentState
         final errors = _submitted
             ? _errors
             : const <InvitationFileFieldError>{};
-        return KezinDialog<bool>(
-          title: l10n.inviteFileDialogTitle,
-          description: l10n.inviteFileDialogDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.inviteFileSubmit,
-            closes: false,
-            enabled: _decision != null && !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.caseActionCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              if (_failureMessage case final message?)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.inviteFileErrorTitle,
-                  message: message,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.inviteFileDialogTitle,
+            description: l10n.inviteFileDialogDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.inviteFileSubmit,
+              closes: false,
+              enabled: _decision != null && !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.caseActionCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                if (_failureMessage case final message?)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.inviteFileErrorTitle,
+                    message: message,
+                  ),
+                KezinRadioGroup<InvitationFileDecision>(
+                  groupValue: _decision,
+                  semanticLabel: l10n.inviteFileDecisionGroup,
+                  onChanged: (value) {
+                    if (!busy) _chooseDecision(value, templates);
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final option in InvitationFileDecision.values)
+                        KezinRadio<InvitationFileDecision>(
+                          value: option,
+                          label: option.label(l10n),
+                          description: option.hint(l10n),
+                          availability: availability,
+                        ),
+                    ],
+                  ),
                 ),
-              KezinRadioGroup<InvitationFileDecision>(
-                groupValue: _decision,
-                semanticLabel: l10n.inviteFileDecisionGroup,
-                onChanged: (value) {
-                  if (!busy) _chooseDecision(value, templates);
-                },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final option in InvitationFileDecision.values)
-                      KezinRadio<InvitationFileDecision>(
-                        value: option,
-                        label: option.label(l10n),
-                        description: option.hint(l10n),
-                        availability: availability,
-                      ),
-                  ],
-                ),
-              ),
-              if (_isMeasure) ...[
-                KezinSelectField<String>(
-                  label: l10n.caseActionRuleLabel,
-                  options: [
-                    for (final rule in ModerationRule.all)
-                      KezinSelectOption(
-                        value: rule.code,
-                        label: rule.optionLabel(l10n),
-                      ),
-                  ],
-                  value: _rule,
-                  required: true,
-                  helperText: l10n.caseActionRuleHelper,
-                  errorText:
-                      errors.contains(InvitationFileFieldError.ruleMissing) ||
-                          _ruleRejected
-                      ? l10n.caseActionErrorRule
-                      : null,
-                  onChanged: busy
-                      ? null
-                      : (value) => setState(() {
-                          _rule = value;
-                          _ruleRejected = false;
-                        }),
-                  availability: availability,
-                ),
-                KezinTextArea(
-                  label: l10n.caseActionReasonLabel,
-                  controller: _reason,
-                  required: true,
-                  helperText: l10n.inviteFileReasonHelper,
-                  errorText:
-                      errors.contains(InvitationFileFieldError.reasonMissing)
-                      ? l10n.caseActionErrorReason
-                      : null,
-                  maxLength: InvitationFileRules.reasonMaxLength,
-                  availability: availability,
-                ),
-              ],
-              if (decision == InvitationFileDecision.invitationCooldown)
-                if (_confirmsAutomated)
-                  KezinBanner(title: l10n.inviteFileConfirmAutomated)
-                else
-                  KezinTextField(
-                    label: l10n.inviteFileDaysLabel,
-                    controller: _days,
+                if (_isMeasure) ...[
+                  KezinSelectField<String>(
+                    label: l10n.caseActionRuleLabel,
+                    options: [
+                      for (final rule in ModerationRule.all)
+                        KezinSelectOption(
+                          value: rule.code,
+                          label: rule.optionLabel(l10n),
+                        ),
+                    ],
+                    value: _rule,
                     required: true,
-                    helperText: l10n.inviteFileDaysHelper,
+                    helperText: l10n.caseActionRuleHelper,
                     errorText:
-                        errors.contains(InvitationFileFieldError.daysInvalid) ||
-                            _daysRejected
-                        ? l10n.inviteFileErrorDays
+                        errors.contains(InvitationFileFieldError.ruleMissing) ||
+                            _ruleRejected
+                        ? l10n.caseActionErrorRule
                         : null,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    onChanged: busy
+                        ? null
+                        : (value) => setState(() {
+                            _rule = value;
+                            _ruleRejected = false;
+                          }),
                     availability: availability,
                   ),
-              if (templatesState.status.isLoading)
-                KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
-              else if (templatesState.failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.caseReplyTemplatesError,
-                  primaryActionLabel: l10n.caseReplyTemplatesRetry,
-                  onPrimaryAction: () =>
-                      context.read<InvitationFileTemplatesBloc>().add(
-                        const InvitationFileTemplatesRequestedEvent(),
-                      ),
-                )
-              else
-                KezinSelectField<String>(
-                  label: l10n.caseReplyTemplateLabel,
-                  placeholder: l10n.caseReplyTemplatePlaceholder,
-                  options: [
-                    for (final template in offered)
-                      KezinSelectOption(
-                        value: template.id,
-                        label: template.title,
-                      ),
-                  ],
-                  value: chosen?.id,
-                  required: true,
-                  helperText: l10n.inviteFileTemplateHelper,
-                  errorText:
-                      errors.contains(InvitationFileFieldError.templateMissing)
-                      ? l10n.inviteFileErrorTemplate
-                      : null,
-                  onChanged: busy
-                      ? null
-                      : (id) => setState(() {
-                          _templateId = id;
-                          _failureMessage = null;
-                        }),
-                  availability: availability,
-                ),
-              if (chosen != null)
-                KezinBanner(
-                  title: l10n.inviteFileTemplatePreview,
-                  // Every reporter gets their own case number here.
-                  message: chosen.textFor(l10n.inviteFilePreviewCaseNumber),
-                ),
-            ],
+                  KezinTextArea(
+                    label: l10n.caseActionReasonLabel,
+                    controller: _reason,
+                    required: true,
+                    helperText: l10n.inviteFileReasonHelper,
+                    errorText:
+                        errors.contains(InvitationFileFieldError.reasonMissing)
+                        ? l10n.caseActionErrorReason
+                        : null,
+                    maxLength: InvitationFileRules.reasonMaxLength,
+                    availability: availability,
+                  ),
+                ],
+                if (decision == InvitationFileDecision.invitationCooldown)
+                  if (_confirmsAutomated)
+                    KezinBanner(title: l10n.inviteFileConfirmAutomated)
+                  else
+                    KezinTextField(
+                      label: l10n.inviteFileDaysLabel,
+                      controller: _days,
+                      required: true,
+                      helperText: l10n.inviteFileDaysHelper,
+                      errorText:
+                          errors.contains(
+                                InvitationFileFieldError.daysInvalid,
+                              ) ||
+                              _daysRejected
+                          ? l10n.inviteFileErrorDays
+                          : null,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      availability: availability,
+                    ),
+                if (templatesState.status.isLoading)
+                  KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+                else if (templatesState.failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.caseReplyTemplatesError,
+                    primaryActionLabel: l10n.caseReplyTemplatesRetry,
+                    onPrimaryAction: () =>
+                        context.read<InvitationFileTemplatesBloc>().add(
+                          const InvitationFileTemplatesRequestedEvent(),
+                        ),
+                  )
+                else
+                  KezinSelectField<String>(
+                    label: l10n.caseReplyTemplateLabel,
+                    placeholder: l10n.caseReplyTemplatePlaceholder,
+                    options: [
+                      for (final template in offered)
+                        KezinSelectOption(
+                          value: template.id,
+                          label: template.title,
+                        ),
+                    ],
+                    value: chosen?.id,
+                    required: true,
+                    helperText: l10n.inviteFileTemplateHelper,
+                    errorText:
+                        errors.contains(
+                          InvitationFileFieldError.templateMissing,
+                        )
+                        ? l10n.inviteFileErrorTemplate
+                        : null,
+                    onChanged: busy
+                        ? null
+                        : (id) => setState(() {
+                            _templateId = id;
+                            _failureMessage = null;
+                          }),
+                    availability: availability,
+                  ),
+                if (chosen != null)
+                  KezinBanner(
+                    title: l10n.inviteFileTemplatePreview,
+                    // Every reporter gets their own case number here.
+                    message: chosen.textFor(l10n.inviteFilePreviewCaseNumber),
+                  ),
+              ],
+            ),
           ),
         );
       },

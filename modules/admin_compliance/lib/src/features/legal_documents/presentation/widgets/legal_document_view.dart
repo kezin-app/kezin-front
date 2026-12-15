@@ -54,13 +54,28 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
     return _drafts[key] = LegalTextDraft(text);
   }
 
+  /// Whether a draft holds text that was not saved. Only the roles that
+  /// change documents have drafts.
+  bool get _isDirty => _drafts.values.any((draft) => draft.isDirty);
+
+  /// Announcing and publishing take the saved texts, so typed ones would be
+  /// lost: asked first.
+  Future<bool> _mayDropDrafts() async {
+    final unsaved = context.read<AdminUnsavedChanges?>();
+    return !_isDirty ||
+        unsaved == null ||
+        await unsaved.confirm(AdminLeaveKind.discard);
+  }
+
   Future<void> _announce(LegalDocumentVersion version) async {
+    if (!await _mayDropDrafts() || !mounted) return;
     final bloc = context.read<LegalVersionBloc>();
     final done = await LegalAnnounceDialog.show(context, version: version);
     if (done) bloc.add(const LegalVersionRefreshedEvent());
   }
 
   Future<void> _publish(LegalDocumentVersion version) async {
+    if (!await _mayDropDrafts() || !mounted) return;
     final bloc = context.read<LegalVersionBloc>();
     final done = await LegalPublishDialog.show(context, version: version);
     if (done) bloc.add(const LegalVersionRefreshedEvent());
@@ -69,6 +84,12 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
   void _onSaved(BuildContext context, SubmitState<LegalDocument> state) {
     final saved = state.result;
     if (saved != null) {
+      for (final MapEntry(key: (versionId, language), value: draft)
+          in _drafts.entries) {
+        if (versionId == saved.version.versionId) {
+          draft.settle(saved.textOf(language));
+        }
+      }
       KezinSnackbar.show(context, message: context.l10n.legalTextSaved);
       context.read<LegalVersionBloc>().add(const LegalVersionRefreshedEvent());
     } else if (state.failure?.isLegalStale ?? false) {
@@ -129,124 +150,127 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
         document.canWrite && version.status == LegalDocumentStatus.draft;
     final format = ComplianceFormatter(l10n);
     final text = document.textOf(_language);
-    return BlocListener<LegalTextSaveBloc, SubmitState<LegalDocument>>(
-      listenWhen: (previous, current) => previous.status != current.status,
-      listener: _onSaved,
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
-          children: [
-            KezinAdminPageHeader(
-              onBack: () => context.router.maybePop(),
-              backLabel: l10n.legalTitle,
-              title: l10n.legalVersionHeading(
-                version.type.label(l10n),
-                version.version,
-              ),
-              labels: [
-                KezinStatusLabel(
-                  label: version.status.label(l10n),
-                  tone: version.status.tone,
+    return AdminUnsavedGuard(
+      isDirty: () => _isDirty,
+      child: BlocListener<LegalTextSaveBloc, SubmitState<LegalDocument>>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: _onSaved,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing24,
+            children: [
+              KezinAdminPageHeader(
+                onBack: () => context.router.maybePop(),
+                backLabel: l10n.legalTitle,
+                title: l10n.legalVersionHeading(
+                  version.type.label(l10n),
+                  version.version,
                 ),
-              ],
-              actions: [
-                if (editable) ...[
-                  if (document.canPublishNow)
-                    KezinButton(
-                      label: l10n.legalPublishAction,
-                      type: KezinButtonType.outlined,
-                      expand: false,
-                      onPressed: () => unawaited(_publish(version)),
-                    ),
-                  KezinButton(
-                    label: l10n.legalAnnounceAction,
-                    expand: false,
-                    onPressed: () => unawaited(_announce(version)),
+                labels: [
+                  KezinStatusLabel(
+                    label: version.status.label(l10n),
+                    tone: version.status.tone,
                   ),
                 ],
-              ],
-            ),
-            KezinCaseFacts(
-              minColumnWidth: 200,
-              facts: [
-                KezinCaseFact(
-                  label: l10n.legalFactAnnounced,
-                  value: format.dateTimeOr(
-                    version.announcedAt,
-                    l10n.complianceNone,
-                  ),
-                ),
-                KezinCaseFact(
-                  label: l10n.legalFactEffective,
-                  value: format.dateTimeOr(
-                    version.effectiveAt,
-                    l10n.complianceNone,
-                  ),
-                ),
-                KezinCaseFact(
-                  label: l10n.legalFactSuperseded,
-                  value: format.dateTimeOr(
-                    version.supersededAt,
-                    l10n.complianceNone,
-                  ),
-                ),
-                KezinCaseFact(
-                  label: l10n.legalColumnConsent,
-                  value: version.requiresReconsent
-                      ? l10n.legalConsentAsked
-                      : l10n.legalConsentNotAsked,
-                ),
-              ],
-            ),
-            KezinBanner(
-              title: l10n.legalAuthoritativeTitle,
-              message: l10n.legalAuthoritativeMessage,
-            ),
-            if (editable && !version.hasAuthoritativeTexts)
-              KezinBanner(
-                tone: KezinBannerTone.warning,
-                title: l10n.legalTextsMissingTitle,
-                message: l10n.legalTextsMissingMessage,
-              ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: KezinSize.fieldMaxWidth,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing16,
-                  children: [
-                    KezinSegmentedControl(
-                      semanticLabel: l10n.legalLanguageSwitch,
-                      segments: [
-                        for (final language in LegalLanguage.values)
-                          KezinSegment(label: language.label(l10n)),
-                      ],
-                      selectedIndex: LegalLanguage.values.indexOf(_language),
-                      onChanged: (index) => setState(
-                        () => _language = LegalLanguage.values[index],
+                actions: [
+                  if (editable) ...[
+                    if (document.canPublishNow)
+                      KezinButton(
+                        label: l10n.legalPublishAction,
+                        type: KezinButtonType.outlined,
+                        expand: false,
+                        onPressed: () => unawaited(_publish(version)),
                       ),
+                    KezinButton(
+                      label: l10n.legalAnnounceAction,
+                      expand: false,
+                      onPressed: () => unawaited(_announce(version)),
                     ),
-                    if (editable)
-                      LegalTextEditor(
-                        key: ValueKey(
-                          '${version.versionId}-${_language.value}-'
-                          '${text?.updatedAt.toIso8601String()}',
-                        ),
-                        versionId: version.versionId,
-                        language: _language,
-                        draft: _draftOf(version.versionId, text),
-                      )
-                    else
-                      LegalTextReader(text: text),
                   ],
+                ],
+              ),
+              KezinCaseFacts(
+                minColumnWidth: 200,
+                facts: [
+                  KezinCaseFact(
+                    label: l10n.legalFactAnnounced,
+                    value: format.dateTimeOr(
+                      version.announcedAt,
+                      l10n.complianceNone,
+                    ),
+                  ),
+                  KezinCaseFact(
+                    label: l10n.legalFactEffective,
+                    value: format.dateTimeOr(
+                      version.effectiveAt,
+                      l10n.complianceNone,
+                    ),
+                  ),
+                  KezinCaseFact(
+                    label: l10n.legalFactSuperseded,
+                    value: format.dateTimeOr(
+                      version.supersededAt,
+                      l10n.complianceNone,
+                    ),
+                  ),
+                  KezinCaseFact(
+                    label: l10n.legalColumnConsent,
+                    value: version.requiresReconsent
+                        ? l10n.legalConsentAsked
+                        : l10n.legalConsentNotAsked,
+                  ),
+                ],
+              ),
+              KezinBanner(
+                title: l10n.legalAuthoritativeTitle,
+                message: l10n.legalAuthoritativeMessage,
+              ),
+              if (editable && !version.hasAuthoritativeTexts)
+                KezinBanner(
+                  tone: KezinBannerTone.warning,
+                  title: l10n.legalTextsMissingTitle,
+                  message: l10n.legalTextsMissingMessage,
+                ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: KezinSize.fieldMaxWidth,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: KezinSpacing.spacing16,
+                    children: [
+                      KezinSegmentedControl(
+                        semanticLabel: l10n.legalLanguageSwitch,
+                        segments: [
+                          for (final language in LegalLanguage.values)
+                            KezinSegment(label: language.label(l10n)),
+                        ],
+                        selectedIndex: LegalLanguage.values.indexOf(_language),
+                        onChanged: (index) => setState(
+                          () => _language = LegalLanguage.values[index],
+                        ),
+                      ),
+                      if (editable)
+                        LegalTextEditor(
+                          key: ValueKey(
+                            '${version.versionId}-${_language.value}-'
+                            '${text?.updatedAt.toIso8601String()}',
+                          ),
+                          versionId: version.versionId,
+                          language: _language,
+                          draft: _draftOf(version.versionId, text),
+                        )
+                      else
+                        LegalTextReader(text: text),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:admin_places/admin_places.dart';
 import 'package:admin_places/src/common/domain/entities/place_enums.dart';
 import 'package:admin_places/src/common/domain/services/place_catalog_changes.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_catalog.dart';
+import 'package:admin_places/src/features/place_form/domain/entities/place_details.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_hours.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_text.dart';
@@ -71,6 +72,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(natureDraft());
+    registerFallbackValue(placeRevision());
   });
 
   setUp(() {
@@ -356,7 +358,9 @@ void main() {
     await tapButton(tester, 'Save');
 
     final draft =
-        verify(() => repository.update('place-1', captureAny())).captured.single
+        verify(() => repository.update(placeRevision(), captureAny()))
+                .captured
+                .single
             as PlaceDraft;
     expect(draft.nameEn, 'Cafe Tary');
     expect(draft.hours, dailyHours);
@@ -386,7 +390,7 @@ void main() {
       await tapButton(tester, 'Information is still correct');
 
       final draft =
-          verify(() => repository.update('place-1', captureAny()))
+          verify(() => repository.update(placeRevision(), captureAny()))
                   .captured
                   .single
               as PlaceDraft;
@@ -456,6 +460,53 @@ void main() {
       findsOneWidget,
     );
     expect(closed, 0);
+  });
+
+  testWidgets(
+    'PLACE_CHANGED says someone else changed it and keeps what was typed',
+    (tester) async {
+      when(() => repository.update(any(), any())).thenAnswer(
+        (_) async => Left(_failure(409, 'PLACE_CHANGED')),
+      );
+      await pump(tester, placeId: 'place-1');
+
+      await type(tester, 'Name · EN', 'My own change');
+      await tapButton(tester, 'Save');
+
+      expect(
+        find.textContaining('Someone else changed this place'),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<EditableText>(fieldOf('Name · EN')).controller.text,
+        'My own change',
+      );
+      expect(closed, 0);
+      // The save carried the loaded version and nothing was read again.
+      verify(() => repository.update(placeRevision(), any())).called(1);
+      verify(() => repository.get('place-1')).called(1);
+    },
+  );
+
+  testWidgets('a save after the confirmation starts from the new version', (
+    tester,
+  ) async {
+    final confirmed = DateTime.utc(2026, 12, 1, 9, 0, 0, 654, 321);
+    when(() => repository.update(any(), any())).thenAnswer(
+      (_) async => Right(placeDetails(updatedAt: confirmed)),
+    );
+    await pump(tester, placeId: 'place-1');
+
+    await tapButton(tester, 'Information is still correct');
+    await tapButton(tester, 'Save');
+
+    final sent = verify(
+      () => repository.update(captureAny(), any()),
+    ).captured;
+    expect(sent, [
+      placeRevision(),
+      PlaceRevision(placeId: 'place-1', updatedAt: confirmed),
+    ]);
   });
 
   for (final entry in {

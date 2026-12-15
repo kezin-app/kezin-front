@@ -103,4 +103,25 @@ void main() {
       'ADMIN_REPORT_FILE_NOT_FOUND',
     );
   });
+
+  test('a malformed id reads as not found', () async {
+    when(() => source.getFile(any())).thenThrow(
+      fakeAdminApiError(
+        path: '/v1/admin/reports',
+        statusCode: 422,
+        errorCode: 'VALIDATION_FAILED',
+      ),
+    );
+
+    final failure = (await repository.getFile('not-an-id')).fold(
+      (failure) => failure,
+      (_) => fail('failed'),
+    );
+
+    expect(failure.details?.statusCode, 404);
+    expect(
+      failure is AdminApiFailure ? failure.errorCode : null,
+      'ADMIN_REPORT_FILE_NOT_FOUND',
+    );
+  });
 }

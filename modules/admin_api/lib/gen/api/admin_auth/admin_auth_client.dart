@@ -84,7 +84,8 @@ class AdminAuthClient {
   /// admin users contract) and receives a one-time setup token; a super admin can re-issue one
   /// for a staff member who forgot the password (`admin_users_reissue_staff_setup_link`,
   /// Decision D-33, DECISIONS.md). This sets the password (12 characters to 72 bytes,
-  /// Decision D-10, DECISIONS.md), clears the failure count and the lock, and voids the token;
+  /// Decision D-10, DECISIONS.md). A blank password, a common one and one known from breaches
+  /// answer PASSWORD_TOO_WEAK; the list is checked offline (D-39). This clears the failure count and the lock, and voids the token;
   /// the member then signs in with e-mail and password (no MFA, Decision D-32).
   /// Roles: the invited staff member (no session yet).
   /// Errors: SETUP_TOKEN_INVALID (410), PASSWORD_TOO_WEAK (422).
@@ -197,7 +198,8 @@ class AdminAuthClient {
   /// by the Web Admin; the refresh token is set only as the httpOnly cookie `kezin_staff_refresh`
   /// (`Set-Cookie`, Decision D-8, DECISIONS.md) and never appears in the body. Five failed
   /// sign-ins lock the account for 15 minutes; `details.blocked_until` carries the end (A16).
-  /// Wrong e-mail and wrong password give the same error. The session expires after 30 minutes
+  /// Wrong e-mail and wrong password give the same error, and an e-mail without a staff account
+  /// locks after five failures exactly like a staff e-mail (BRQ-13 A16, D-39). The session expires after 30 minutes
   /// without activity (`idle_expires_at`, A16). Sign-in of the emergency admin account emits
   /// `auth.staff.signed_in` with `is_emergency = true` so the founder is notified (A17).
   /// Roles: super_admin, admin, moderator, support.

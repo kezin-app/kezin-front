@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_users/gen/l10n/admin_users_localizations.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_users_formatter.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_access_reason.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_privacy_level.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
@@ -37,6 +38,43 @@ extension UserConsentTypeLabelX on UserConsentType {
     UserConsentType.c1 => l10n.profileConsentC1,
     UserConsentType.c2 => l10n.profileConsentC2,
     UserConsentType.c5 => l10n.profileConsentC5,
+  };
+}
+
+extension UserConsentStateLabelX on UserConsentState {
+  String label(AdminUsersLocalizations l10n) {
+    if (granted) return l10n.profileConsentGiven;
+    return withdrawn
+        ? l10n.profileConsentWithdrawn
+        : l10n.profileConsentNotGiven;
+  }
+
+  /// The record in words: its state and time, then its documents.
+  List<String> lines(
+    AdminUsersLocalizations l10n,
+    AdminUsersFormatter format,
+  ) => [
+    if (recordedAt case final recordedAt?)
+      l10n.profileConsentLine(label(l10n), format.dateTime(recordedAt))
+    else
+      label(l10n),
+    for (final document in documents)
+      l10n.profileConsentDocument(document.name(l10n), document.version),
+  ];
+}
+
+extension UserConsentDocumentLabelX on UserConsentDocument {
+  /// The name of the legal document; an unknown type keeps its code.
+  String name(AdminUsersLocalizations l10n) => switch (documentType) {
+    'terms_of_service' => l10n.profileDocumentTermsOfService,
+    'privacy_policy' => l10n.profileDocumentPrivacyPolicy,
+    'personal_data_consent' => l10n.profileDocumentPersonalData,
+    'consent_c2_location' => l10n.profileDocumentLocation,
+    'consent_c5_marketing' => l10n.profileDocumentMarketing,
+    'community_rules' => l10n.profileDocumentCommunityRules,
+    'organizer_terms' => l10n.profileDocumentOrganizerTerms,
+    'moderation_policy' => l10n.profileDocumentModerationPolicy,
+    _ => documentType,
   };
 }
 

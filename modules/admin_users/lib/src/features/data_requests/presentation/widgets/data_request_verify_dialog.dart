@@ -11,6 +11,7 @@ import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which an Admin enters the six-digit code the person read
 /// back (BRQ-13 A12, UX-DR4). The field takes digits only, a pasted code too
@@ -61,6 +62,8 @@ class _DataRequestVerifyDialogContentState
     ),
   );
 
+  bool get _isDirty => _code.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -78,53 +81,59 @@ class _DataRequestVerifyDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<DataRequest>(
-          title: l10n.dsrVerifyTitle,
-          description: l10n.dsrVerifyDescription,
-          primaryAction: KezinOverlayAction<DataRequest>(
-            label: l10n.dsrVerifySubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<DataRequest>(
-            label: l10n.dialogCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              Semantics(
-                label: l10n.dsrCodeSemantics,
-                child: KezinTextField(
-                  label: l10n.dsrCodeLabel,
-                  controller: _code,
-                  required: true,
-                  autofocus: true,
-                  helperText: l10n.dsrCodeHelper,
-                  keyboardType: TextInputType.number,
-                  maxLength: AdminUsersRules.codeLength,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(
-                      AdminUsersRules.codeLength,
-                    ),
-                  ],
-                  onSubmitted: (_) => busy ? null : _submit(),
-                  availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<DataRequest>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.dsrVerifyTitle,
+            description: l10n.dsrVerifyDescription,
+            primaryAction: KezinOverlayAction<DataRequest>(
+              label: l10n.dsrVerifySubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<DataRequest>(
+              label: l10n.dialogCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                Semantics(
+                  label: l10n.dsrCodeSemantics,
+                  child: KezinTextField(
+                    label: l10n.dsrCodeLabel,
+                    controller: _code,
+                    required: true,
+                    autofocus: true,
+                    helperText: l10n.dsrCodeHelper,
+                    keyboardType: TextInputType.number,
+                    maxLength: AdminUsersRules.codeLength,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(
+                        AdminUsersRules.codeLength,
+                      ),
+                    ],
+                    onSubmitted: (_) => busy ? null : _submit(),
+                    availability: busy
+                        ? KezinFieldAvailability.disabled
+                        : KezinFieldAvailability.enabled,
+                  ),
                 ),
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.failTitle,
-                  message: failure.usersMessage(l10n),
-                ),
-            ],
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.failTitle,
+                    message: failure.usersMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

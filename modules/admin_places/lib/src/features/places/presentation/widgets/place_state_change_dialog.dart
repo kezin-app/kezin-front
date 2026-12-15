@@ -9,6 +9,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which a moderator archives a place or returns an archived
 /// one to the picker (BRQ-13 S6 step 3; BRQ-04 A20), with a required reason.
@@ -101,6 +102,8 @@ class _PlaceStateChangeDialogContentState
     setState(() => _failureMessage = failure.placeMessage(context.l10n));
   }
 
+  bool get _isDirty => _reason.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -109,44 +112,49 @@ class _PlaceStateChangeDialogContentState
       listener: _onResult,
       builder: (context, state) {
         final busy = state.status.isLoading;
-        return KezinDialog<bool>(
-          title: _archive ? l10n.placesArchiveTitle : l10n.placesRestoreTitle,
-          description: _archive
-              ? l10n.placesArchiveDescription
-              : l10n.placesRestoreDescription,
-          primaryAction: KezinOverlayAction<bool>(
-            label: _archive ? l10n.placesArchive : l10n.placesRestore,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.placesCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinTextField(
-                label: l10n.placesReasonLabel,
-                controller: _reason,
-                helperText: l10n.placesReasonHelper,
-                errorText: _reasonInvalid ? l10n.placesReasonError : null,
-                maxLength: PlaceRules.reasonMaxLength,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-              ),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.placesActionErrorTitle,
-                  message: _failureMessage,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: _archive ? l10n.placesArchiveTitle : l10n.placesRestoreTitle,
+            description: _archive
+                ? l10n.placesArchiveDescription
+                : l10n.placesRestoreDescription,
+            primaryAction: KezinOverlayAction<bool>(
+              label: _archive ? l10n.placesArchive : l10n.placesRestore,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.placesCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinTextField(
+                  label: l10n.placesReasonLabel,
+                  controller: _reason,
+                  helperText: l10n.placesReasonHelper,
+                  errorText: _reasonInvalid ? l10n.placesReasonError : null,
+                  maxLength: PlaceRules.reasonMaxLength,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
                 ),
-            ],
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.placesActionErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

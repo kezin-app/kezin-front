@@ -305,12 +305,48 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get profileConsentGiven => 'Given';
 
   @override
-  String get profileConsentWithdrawn => 'Withdrawn';
+  String get profileConsentWithdrawn => 'Not given (withdrawn)';
 
   @override
-  String profileConsentLine(String state, String time, String versions) {
-    return '$state · $time · version $versions';
+  String profileConsentLine(String state, String time) {
+    return '$state · $time';
   }
+
+  @override
+  String get profileConsentNotGiven => 'Not given';
+
+  @override
+  String get profileConsentEarlier => 'Earlier records';
+
+  @override
+  String profileConsentDocument(String name, String version) {
+    return '$name · version $version';
+  }
+
+  @override
+  String get profileDocumentTermsOfService => 'Terms of service';
+
+  @override
+  String get profileDocumentPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get profileDocumentPersonalData =>
+      'Consent to personal data processing';
+
+  @override
+  String get profileDocumentLocation => 'Location consent';
+
+  @override
+  String get profileDocumentMarketing => 'Marketing consent';
+
+  @override
+  String get profileDocumentCommunityRules => 'Community rules';
+
+  @override
+  String get profileDocumentOrganizerTerms => 'Organizer terms';
+
+  @override
+  String get profileDocumentModerationPolicy => 'Moderation policy';
 
   @override
   String get profileSectionHolds => 'Legal holds';
@@ -1160,4 +1196,9 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   @override
   String get staffLinkOnceMessage =>
       'Once you close this window the link cannot be shown again. A new one can be issued.';
+
+  @override
+  String userDocumentTitle(String id) {
+    return 'User $id';
+  }
 }

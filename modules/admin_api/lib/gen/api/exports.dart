@@ -177,6 +177,7 @@ export 'admin_places/models/admin_place_staff_ref.dart';
 export 'admin_places/models/admin_place_state.dart';
 export 'admin_places/models/admin_place_subtype.dart';
 export 'admin_places/models/admin_place_text.dart';
+export 'admin_places/models/admin_place_update_request.dart';
 export 'admin_places/models/admin_place_upsert_request.dart';
 export 'admin_places/models/admin_place_weekly_hours.dart';
 export 'admin_reports/admin_reports_client.dart';

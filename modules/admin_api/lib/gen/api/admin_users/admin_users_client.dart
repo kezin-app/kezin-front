@@ -765,7 +765,9 @@ class AdminUsersClient {
   /// Data-subject and case lookup (BRQ-13 S3 step 1). `q` is matched according to `search_by`:
   /// `phone` — exact E.164 match through auth `IdentityReader.find_user_id_by_phone`;
   /// `display_name` — trigram match; `user_id` — exact id; `event_id` — the event's Organizer
-  /// and its participants (Decision Q-ADMIN-USERS-1, DECISIONS.md); `auto` picks by the shape of `q`.
+  /// and its participants (Decision Q-ADMIN-USERS-1, DECISIONS.md); `auto` picks by the shape of `q`:
+  /// an E.164 number is a phone, a UUID is a user id, or an event id when no user has it, and
+  /// anything else is a display name.
   /// The list shows display name, masked phone (last 4 digits) and status for every role
   /// (S3 step 1); the full phone is only on the profile, for Admin (R7). A search itself is
   /// not a profile view and is not access-logged; a search by phone is logged as an access

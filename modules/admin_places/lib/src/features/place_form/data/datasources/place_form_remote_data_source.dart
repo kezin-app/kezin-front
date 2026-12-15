@@ -11,7 +11,7 @@ abstract class PlaceFormRemoteDataSource {
 
   Future<AdminPlaceResponse> update(
     String placeId,
-    AdminPlaceUpsertRequest body,
+    AdminPlaceUpdateRequest body,
   );
 }
 
@@ -33,6 +33,6 @@ class PlaceFormRemoteDataSourceImpl implements PlaceFormRemoteDataSource {
   @override
   Future<AdminPlaceResponse> update(
     String placeId,
-    AdminPlaceUpsertRequest body,
+    AdminPlaceUpdateRequest body,
   ) => _api.adminPlaces.adminPlacesUpdatePlace(placeId: placeId, body: body);
 }

@@ -199,5 +199,6 @@
   "eventCancelCodeOther": "Другое",
   "eventCancelCodeAccountDeleted": "Аккаунт удалён",
   "eventCancelCodeModeratorDecision": "Решение модератора",
-  "eventCancelReasonText": "Комментарий к отмене"
+  "eventCancelReasonText": "Комментарий к отмене",
+  "eventDocumentTitle": "Встреча {id}"
 }

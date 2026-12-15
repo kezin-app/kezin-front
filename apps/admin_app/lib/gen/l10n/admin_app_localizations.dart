@@ -128,6 +128,54 @@ abstract class AdminAppLocalizations {
   /// **'You will need to sign in again to use the admin.'**
   String get logoutMessage;
 
+  /// No description provided for @unsavedDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsaved changes?'**
+  String get unsavedDiscardTitle;
+
+  /// No description provided for @unsavedDiscardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered has not been saved and will be lost.'**
+  String get unsavedDiscardMessage;
+
+  /// No description provided for @unsavedDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes'**
+  String get unsavedDiscard;
+
+  /// No description provided for @unsavedKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get unsavedKeepEditing;
+
+  /// No description provided for @unsavedSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave unsaved changes?'**
+  String get unsavedSwitchTitle;
+
+  /// No description provided for @unsavedSwitchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered is not saved. It stays in its section while the app is open; reloading or signing out loses it.'**
+  String get unsavedSwitchMessage;
+
+  /// No description provided for @unsavedSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch section'**
+  String get unsavedSwitch;
+
+  /// No description provided for @logoutUnsavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes and signing out discards them.'**
+  String get logoutUnsavedMessage;
+
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:

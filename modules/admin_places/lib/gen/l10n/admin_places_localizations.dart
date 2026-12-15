@@ -1004,6 +1004,12 @@ abstract class AdminPlacesLocalizations {
   /// **'This value is not accepted.'**
   String get placeFormIssueInvalid;
 
+  /// No description provided for @placeFormErrorChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed this place after you opened it, so nothing was saved. What you typed is still here. Note your changes, open the place again and apply them to the current version.'**
+  String get placeFormErrorChanged;
+
   /// No description provided for @placeFormErrorArchived.
   ///
   /// In en, this message translates to:

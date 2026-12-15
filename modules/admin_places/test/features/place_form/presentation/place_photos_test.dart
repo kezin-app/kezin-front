@@ -89,6 +89,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(natureDraft());
+    registerFallbackValue(placeRevision());
     registerFallbackValue(_ticket);
     registerFallbackValue(<int>[]);
   });
@@ -216,7 +217,7 @@ void main() {
   ];
 
   PlaceDraft sentUpdate() =>
-      verify(() => form.update('place-1', captureAny())).captured.single
+      verify(() => form.update(placeRevision(), captureAny())).captured.single
           as PlaceDraft;
 
   Future<void> tap(WidgetTester tester, Finder finder) async {

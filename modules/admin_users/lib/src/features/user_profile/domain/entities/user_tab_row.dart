@@ -9,6 +9,8 @@ final class UserTabRow extends Equatable {
     required this.at,
     this.subtitle,
     this.status,
+    this.caseId,
+    this.eventId,
   });
 
   final String id;
@@ -20,6 +22,20 @@ final class UserTabRow extends Equatable {
   final String? status;
   final DateTime at;
 
+  /// The case a report row opens.
+  final String? caseId;
+
+  /// The event an event row opens.
+  final String? eventId;
+
   @override
-  List<Object?> get props => [id, title, subtitle, status, at];
+  List<Object?> get props => [
+    id,
+    title,
+    subtitle,
+    status,
+    at,
+    caseId,
+    eventId,
+  ];
 }

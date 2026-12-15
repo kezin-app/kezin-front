@@ -45,6 +45,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(natureDraft());
+    registerFallbackValue(placeRevision());
   });
 
   setUp(() {
@@ -140,12 +141,12 @@ void main() {
       );
       expect(
         (await useCase(
-          SavePlaceParams(placeId: 'place-1', draft: venueDraft()),
+          SavePlaceParams(revision: placeRevision(), draft: venueDraft()),
         )).isRight(),
         isTrue,
       );
       verify(() => repository.create(any())).called(1);
-      verify(() => repository.update('place-1', any())).called(1);
+      verify(() => repository.update(placeRevision(), any())).called(1);
     });
 
     test('refuses a broken form before any request, with its issues', () async {
@@ -193,7 +194,7 @@ void main() {
       );
       final result =
           await SavePlaceUseCase(repository, session, PlaceCatalogChanges())(
-            SavePlaceParams(placeId: 'place-1', draft: natureDraft()),
+            SavePlaceParams(revision: placeRevision(), draft: natureDraft()),
           );
       expect(_code(result), 'PLACE_ARCHIVED');
     });
@@ -203,17 +204,14 @@ void main() {
     test(
       'saves the place as the server holds it with confirm_checked',
       () async {
-        final result =
-            await ConfirmPlaceInformationUseCase(
-              repository,
-              session,
-              PlaceCatalogChanges(),
-            )(
-              'place-1',
-            );
+        final result = await ConfirmPlaceInformationUseCase(
+          repository,
+          session,
+          PlaceCatalogChanges(),
+        )(placeRevision());
         expect(result.isRight(), isTrue);
         final sent =
-            verify(() => repository.update('place-1', captureAny()))
+            verify(() => repository.update(placeRevision(), captureAny()))
                     .captured
                     .single
                 as PlaceDraft;
@@ -225,14 +223,11 @@ void main() {
     test('Support is forbidden without a request', () async {
       when(() => session.currentStaff)
           .thenReturn(_staff(AdminStaffRole.support));
-      final result =
-          await ConfirmPlaceInformationUseCase(
-            repository,
-            session,
-            PlaceCatalogChanges(),
-          )(
-            'place-1',
-          );
+      final result = await ConfirmPlaceInformationUseCase(
+        repository,
+        session,
+        PlaceCatalogChanges(),
+      )(placeRevision());
       expect(_code(result), 'FORBIDDEN');
       verifyNever(() => repository.get(any()));
     });
@@ -240,14 +235,11 @@ void main() {
     test('a place that cannot be read is not changed', () async {
       when(() => repository.get(any()))
           .thenAnswer((_) async => const Left(_notFound));
-      final result =
-          await ConfirmPlaceInformationUseCase(
-            repository,
-            session,
-            PlaceCatalogChanges(),
-          )(
-            'nope',
-          );
+      final result = await ConfirmPlaceInformationUseCase(
+        repository,
+        session,
+        PlaceCatalogChanges(),
+      )(placeRevision('nope'));
       expect(_code(result), 'PLACE_NOT_FOUND');
       verifyNever(() => repository.update(any(), any()));
     });
@@ -264,7 +256,7 @@ void main() {
         SavePlaceParams(draft: natureDraft()),
       );
       await ConfirmPlaceInformationUseCase(repository, session, changes)(
-        'place-1',
+        placeRevision(),
       );
       await pumpEventQueue();
 

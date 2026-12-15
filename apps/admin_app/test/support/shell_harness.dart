@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
+import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/app/localization/app_localization_config.dart';
 import 'package:admin_app/src/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/router/admin_app_router.dart';
 import 'package:admin_app/src/session/session_ended_gate.dart';
+import 'package:admin_app/src/unsaved/admin_leave_prompt.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
@@ -22,6 +24,7 @@ import 'package:injectable/injectable.dart' show GetItHelper;
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
 
 class MockStaffSessionBloc extends Mock implements StaffSessionBloc {}
 
@@ -74,6 +77,9 @@ class ShellHarness {
   final AdminSectionBadges badges = AdminSectionBadges();
   final HarnessStaffSession session = HarnessStaffSession();
   late final AdminAppRouter router;
+
+  late AdminUnsavedChanges unsaved;
+  late AdminDocumentTitle documentTitle;
 
   /// What the app provides: opens a path inside the mounted shell.
   late final AdminPathOpener pathOpener;
@@ -153,6 +159,14 @@ class ShellHarness {
     }
     router = AdminAppRouter();
     addTearDown(router.dispose);
+    unsaved = AdminUnsavedChanges(
+      ask: (kind) async {
+        final context = router.navigatorKey.currentContext;
+        return context != null && await AdminLeavePrompt.ask(context, kind);
+      },
+    );
+    router.unsavedChanges = unsaved;
+    documentTitle = AdminDocumentTitle();
     pathOpener = AdminPathOpener(
       router.openInShell,
       switchTo: router.switchInShell,
@@ -164,6 +178,8 @@ class ShellHarness {
           BlocProvider<CoreNavigationBloc>.value(value: navigation),
           RepositoryProvider.value(value: pathOpener),
           RepositoryProvider.value(value: badges),
+          RepositoryProvider.value(value: unsaved),
+          RepositoryProvider.value(value: documentTitle),
         ],
         child: MaterialApp.router(
           builder: (context, child) => SessionEndedGate(
@@ -172,6 +188,10 @@ class ShellHarness {
           ),
           theme: KezinTheme.light(),
           locale: locale,
+          onGenerateTitle: (context) {
+            documentTitle.appName = context.l10n.adminAppTitle;
+            return documentTitle.title;
+          },
           localizationsDelegates:
               AppLocalizationConfig.appLocalizationsDelegates,
           supportedLocales: AppLocalizationConfig.supportedLocales,

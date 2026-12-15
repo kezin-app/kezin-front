@@ -305,12 +305,47 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get profileConsentGiven => 'Берілген';
 
   @override
-  String get profileConsentWithdrawn => 'Қайтарылған';
+  String get profileConsentWithdrawn => 'Берілмеген (қайтарылған)';
 
   @override
-  String profileConsentLine(String state, String time, String versions) {
-    return '$state · $time · нұсқа $versions';
+  String profileConsentLine(String state, String time) {
+    return '$state · $time';
   }
+
+  @override
+  String get profileConsentNotGiven => 'Берілмеген';
+
+  @override
+  String get profileConsentEarlier => 'Алдыңғы жазбалар';
+
+  @override
+  String profileConsentDocument(String name, String version) {
+    return '$name · нұсқа $version';
+  }
+
+  @override
+  String get profileDocumentTermsOfService => 'Пайдаланушы келісімі';
+
+  @override
+  String get profileDocumentPrivacyPolicy => 'Құпиялылық саясаты';
+
+  @override
+  String get profileDocumentPersonalData => 'Жеке деректерді өңдеуге келісім';
+
+  @override
+  String get profileDocumentLocation => 'Геолокацияға келісім';
+
+  @override
+  String get profileDocumentMarketing => 'Жарнамалық хабарламаларға келісім';
+
+  @override
+  String get profileDocumentCommunityRules => 'Қауымдастық ережелері';
+
+  @override
+  String get profileDocumentOrganizerTerms => 'Ұйымдастырушылар шарттары';
+
+  @override
+  String get profileDocumentModerationPolicy => 'Модерация саясаты';
 
   @override
   String get profileSectionHolds => 'Құқықтық ұстаулар';
@@ -1156,4 +1191,9 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   @override
   String get staffLinkOnceMessage =>
       'Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады.';
+
+  @override
+  String userDocumentTitle(String id) {
+    return 'Пайдаланушы $id';
+  }
 }

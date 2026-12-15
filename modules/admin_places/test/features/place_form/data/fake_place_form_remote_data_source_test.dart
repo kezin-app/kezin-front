@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_form_remote_data_source.dart';
@@ -205,13 +207,45 @@ void main() {
     );
   });
 
+  Future<AdminPlaceResponse> update(
+    String placeId,
+    AdminPlaceUpsertRequest body, {
+    DateTime? expectedUpdatedAt,
+  }) => source.update(
+    placeId,
+    AdminPlaceUpdateRequest.fromJson(
+      jsonDecode(
+        jsonEncode({
+          ...body.toJson(),
+          'expected_updated_at':
+              (expectedUpdatedAt ??
+                      catalog.byId(placeId)?.updatedAt ??
+                      DateTime.utc(2026))
+                  .toUtc()
+                  .toIso8601String(),
+        }),
+      ) as Map<String, Object?>,
+    ),
+  );
+
   group('update', () {
+    test('a change that starts from an older version is refused', () {
+      expect(
+        update(
+          'place-4',
+          _request(),
+          expectedUpdatedAt: DateTime.utc(2020),
+        ),
+        _failsWith(409, 'PLACE_CHANGED'),
+      );
+    });
+
     test(
       'a change of the hours moves the confirmation date to today',
       () async {
         // place-5 was confirmed 95 days ago and is flagged.
         expect(catalog.byId('place-5')?.notChecked90Days, isTrue);
-        final updated = await source.update(
+        final updated = await update(
           'place-5',
           _request(
             hours: const AdminPlaceWeeklyHours(
@@ -232,7 +266,7 @@ void main() {
 
     test('a change of the texts alone keeps the confirmation date', () async {
       final before = catalog.byId('place-4');
-      final updated = await source.update(
+      final updated = await update(
         'place-4',
         _request(
           hours: before?.openingHours,
@@ -245,7 +279,7 @@ void main() {
 
     test('confirm_checked moves the date with nothing else changed', () async {
       final before = catalog.byId('place-5');
-      final updated = await source.update(
+      final updated = await update(
         'place-5',
         _request(hours: before?.openingHours, confirm: true),
       );
@@ -254,11 +288,11 @@ void main() {
 
     test('an archived place cannot be changed and a missing one is 404', () {
       expect(
-        source.update('place-6', _request()),
+        update('place-6', _request()),
         _failsWith(409, 'PLACE_ARCHIVED'),
       );
       expect(
-        source.update('nope', _request()),
+        update('nope', _request()),
         _failsWith(404, 'PLACE_NOT_FOUND'),
       );
     });

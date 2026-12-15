@@ -278,6 +278,7 @@ final class CaseDetail extends Equatable {
     this.outcome,
     this.category,
     this.severity,
+    this.triagedAt,
     this.description,
     this.offlineDate,
     this.reporter,
@@ -301,6 +302,10 @@ final class CaseDetail extends Equatable {
   final CaseOutcome? outcome;
   final CaseCategory? category;
   final ReportSeverity? severity;
+
+  /// When staff set the severity. Null while [severity] is only the default
+  /// of the category (D-39).
+  final DateTime? triagedAt;
   final CaseSeverityGuidance severityGuidance;
 
   /// The reporter's text; null for a one-tap invitation report.
@@ -370,7 +375,14 @@ final class CaseDetail extends Equatable {
   /// approved or declined, it gets no severity (BRQ-13 4.6).
   bool get needsTriage => isTriageOpen && kind != ReportCaseKind.eventReview;
 
-  /// Whether the severity can still be set at triage: the case is received
+  /// Whether staff set the severity. A permanent ban needs it (BRQ-13 A5).
+  bool get isSeverityTriaged => triagedAt != null;
+
+  /// Whether staff can set or change the severity: on any case that is not
+  /// closed, event reviews and answered cases included (BRQ-13 A5).
+  bool get canSetSeverity => status != ReportCaseStatus.closed;
+
+  /// Whether the case still waits for its first triage step: it is received
   /// or triaged (BRQ-13 S1 step 4).
   bool get isTriageOpen =>
       status == ReportCaseStatus.received || status == ReportCaseStatus.triaged;
@@ -410,6 +422,7 @@ final class CaseDetail extends Equatable {
     outcome,
     category,
     severity,
+    triagedAt,
     severityGuidance,
     description,
     happenedOffline,

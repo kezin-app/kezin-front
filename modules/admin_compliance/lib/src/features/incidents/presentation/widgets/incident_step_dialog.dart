@@ -10,6 +10,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog in which an admin marks a checklist step done with its time and
 /// evidence, or adds a note (BRQ-13 S5 step 3, R6, A14). "Assess" asks for the
@@ -128,6 +129,13 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
     setState(() => _failureMessage = failure.incidentMessage(context.l10n));
   }
 
+  bool get _isDirty =>
+      _classification != null ||
+      _note.text.trim().isNotEmpty ||
+      _evidence.text.trim().isNotEmpty ||
+      _date != DateUtils.dateOnly(_now) ||
+      _time != TimeOfDay.fromDateTime(_now);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -140,118 +148,124 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
         final availability = busy
             ? KezinFieldAvailability.disabled
             : KezinFieldAvailability.enabled;
-        return KezinDialog<Incident>(
-          title: _isNote
-              ? l10n.incidentNoteDialogTitle
-              : l10n.incidentStepDialogTitle(step),
-          description: _isNote
-              ? l10n.incidentNoteDialogDescription
-              : l10n.incidentStepDialogDescription,
-          primaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentStepSubmit,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: _submit,
-          ),
-          secondaryAction: KezinOverlayAction<Incident>(
-            label: l10n.incidentStepCancel,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing16,
-                children: [
-                  Expanded(
-                    child: KezinDateField(
-                      label: l10n.incidentStepDoneDate,
-                      value: _date,
-                      firstDate: DateTime(_now.year - 2),
-                      lastDate: DateUtils.dateOnly(_now),
-                      confirmLabel: l10n.incidentStepConfirm,
-                      required: true,
-                      errorText: _errors.contains(_Field.doneAt)
-                          ? l10n.incidentErrorDateTimeRequired
-                          : null,
-                      onChanged: (value) => setState(() => _date = value),
-                      onCompleted: _timeFocus.requestFocus,
-                      availability: availability,
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<Incident>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: _isNote
+                ? l10n.incidentNoteDialogTitle
+                : l10n.incidentStepDialogTitle(step),
+            description: _isNote
+                ? l10n.incidentNoteDialogDescription
+                : l10n.incidentStepDialogDescription,
+            primaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentStepSubmit,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: _submit,
+            ),
+            secondaryAction: KezinOverlayAction<Incident>(
+              label: l10n.incidentStepCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: KezinSpacing.spacing16,
+                  children: [
+                    Expanded(
+                      child: KezinDateField(
+                        label: l10n.incidentStepDoneDate,
+                        value: _date,
+                        firstDate: DateTime(_now.year - 2),
+                        lastDate: DateUtils.dateOnly(_now),
+                        confirmLabel: l10n.incidentStepConfirm,
+                        required: true,
+                        errorText: _errors.contains(_Field.doneAt)
+                            ? l10n.incidentErrorDateTimeRequired
+                            : null,
+                        onChanged: (value) => setState(() => _date = value),
+                        onCompleted: _timeFocus.requestFocus,
+                        availability: availability,
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: KezinTimeField(
-                      label: l10n.incidentStepDoneTime,
-                      value: _time,
-                      confirmLabel: l10n.incidentStepConfirm,
-                      required: true,
-                      onChanged: (value) => setState(() => _time = value),
-                      focusNode: _timeFocus,
-                      availability: availability,
+                    Expanded(
+                      child: KezinTimeField(
+                        label: l10n.incidentStepDoneTime,
+                        value: _time,
+                        confirmLabel: l10n.incidentStepConfirm,
+                        required: true,
+                        onChanged: (value) => setState(() => _time = value),
+                        focusNode: _timeFocus,
+                        availability: availability,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              if (_isAssess)
-                KezinRadioGroup<IncidentClassification>(
-                  groupValue: _classification,
-                  semanticLabel: l10n.incidentStepClassification,
-                  onChanged: (value) {
-                    if (!busy) setState(() => _classification = value);
-                  },
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing8,
-                    children: [
-                      for (final value in const [
-                        IncidentClassification.personalDataBreach,
-                        IncidentClassification.notPersonalDataBreach,
-                      ])
-                        KezinRadio<IncidentClassification>(
-                          value: value,
-                          label: value.label(l10n),
-                          availability: availability,
-                        ),
-                      if (_errors.contains(_Field.classification))
-                        Text(
-                          l10n.incidentStepErrorClassification,
-                          style: context.kezinText.bodySmall?.copyWith(
-                            color: context.kezinColors.error,
+                  ],
+                ),
+                if (_isAssess)
+                  KezinRadioGroup<IncidentClassification>(
+                    groupValue: _classification,
+                    semanticLabel: l10n.incidentStepClassification,
+                    onChanged: (value) {
+                      if (!busy) setState(() => _classification = value);
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: KezinSpacing.spacing8,
+                      children: [
+                        for (final value in const [
+                          IncidentClassification.personalDataBreach,
+                          IncidentClassification.notPersonalDataBreach,
+                        ])
+                          KezinRadio<IncidentClassification>(
+                            value: value,
+                            label: value.label(l10n),
+                            availability: availability,
                           ),
-                        ),
-                    ],
+                        if (_errors.contains(_Field.classification))
+                          Text(
+                            l10n.incidentStepErrorClassification,
+                            style: context.kezinText.bodySmall?.copyWith(
+                              color: context.kezinColors.error,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
+                KezinTextField(
+                  label: l10n.incidentStepEvidence,
+                  controller: _evidence,
+                  helperText: l10n.incidentStepEvidenceHelper,
+                  errorText: _errors.contains(_Field.evidence)
+                      ? l10n.incidentStepErrorEvidence
+                      : null,
+                  maxLength: IncidentStepRules.evidenceMax,
+                  availability: availability,
                 ),
-              KezinTextField(
-                label: l10n.incidentStepEvidence,
-                controller: _evidence,
-                helperText: l10n.incidentStepEvidenceHelper,
-                errorText: _errors.contains(_Field.evidence)
-                    ? l10n.incidentStepErrorEvidence
-                    : null,
-                maxLength: IncidentStepRules.evidenceMax,
-                availability: availability,
-              ),
-              KezinTextArea(
-                label: l10n.incidentStepNote,
-                controller: _note,
-                required: _isNote,
-                errorText: _errors.contains(_Field.note)
-                    ? l10n.incidentStepErrorNote
-                    : null,
-                maxLength: IncidentStepRules.noteMax,
-                availability: availability,
-              ),
-              if (_failureMessage != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.incidentStepErrorTitle,
-                  message: _failureMessage,
+                KezinTextArea(
+                  label: l10n.incidentStepNote,
+                  controller: _note,
+                  required: _isNote,
+                  errorText: _errors.contains(_Field.note)
+                      ? l10n.incidentStepErrorNote
+                      : null,
+                  maxLength: IncidentStepRules.noteMax,
+                  availability: availability,
                 ),
-            ],
+                if (_failureMessage != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.incidentStepErrorTitle,
+                    message: _failureMessage,
+                  ),
+              ],
+            ),
           ),
         );
       },

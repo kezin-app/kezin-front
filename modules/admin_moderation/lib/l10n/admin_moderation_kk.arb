@@ -449,6 +449,10 @@
   "caseTriageS4": "Автоматты шектеу",
   "caseTriageNoteLabel": "Ескертпе (міндетті емес)",
   "caseTriageNoteHelper": "Тек қызметкерлерге көрінеді.",
+  "caseSeverityNotSet": "Алғашқы бағалауда белгіленбеген",
+  "caseActionNoticeTriageTitle": "Алдымен ауырлықты белгілеңіз",
+  "caseActionNoticeTriage": "Біржола бұғаттау үшін ауырлық алғашқы бағалауда белгіленуі керек. Санат бойынша мән тек ұсыныс болып саналады. Терезені жауып, өтініштің алғашқы бағалау бөлімінде ауырлықты белгілеңіз, содан кейін бұғаттаңыз.",
+  "caseActionErrorTriageRequired": "Бұғаттау қолданылмады: өтініштің ауырлығы алғашқы бағалауда белгіленбеген. Терезені жауып, оны алғашқы бағалау бөлімінде белгілеңіз.",
   "caseTriageSubmit": "Ауырлықты белгілеу",
   "caseTriageSaved": "Ауырлық: {severity}.",
   "@caseTriageSaved": {
@@ -1328,5 +1332,6 @@
   "caseReplyTextNumberHelper": "{placeholder} орнына әр өтініш беруші өз өтінішінің нөмірін алады.",
   "caseEventReasonPostReviewFlagged": "Автоматты түрде жарияланды, қарап шығу керек",
   "caseEventReasonStopWordMatch": "Тыйым салынған сөзге сәйкестік",
-  "caseDeadlineClosed": "Мерзімі"
+  "caseDeadlineClosed": "Мерзімі",
+  "inviteFileDocumentTitle": "Шақыру файлы {id}"
 }

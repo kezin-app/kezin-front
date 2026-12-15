@@ -10,6 +10,7 @@ import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The dialog that announces a draft (BRQ-14 A3, 4.6; BRQ-01 A22): the
 /// effective day, at least 10 calendar days ahead, and whether users are
@@ -95,6 +96,9 @@ class _LegalAnnounceDialogContentState
     }
   }
 
+  bool get _isDirty =>
+      _day != null || _reconsent != widget.version.requiresReconsent;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -105,58 +109,63 @@ class _LegalAnnounceDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<bool>(
-          title: l10n.legalAnnounceTitle(
-            widget.version.type.label(l10n),
-            widget.version.version,
-          ),
-          description: l10n.legalAnnounceDescription,
-          tone: KezinOverlayTone.warning,
-          primaryAction: KezinOverlayAction<bool>(
-            label: l10n.legalAnnounceAction,
-            closes: false,
-            enabled: !busy,
-            loading: busy,
-            onPressed: () => unawaited(_submit()),
-          ),
-          secondaryAction: KezinOverlayAction<bool>(
-            label: l10n.legalCancel,
-            value: false,
-            enabled: !busy,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
-            children: [
-              KezinDateField(
-                label: l10n.legalAnnounceDateLabel,
-                confirmLabel: l10n.complianceFilterSelect,
-                value: _day,
-                firstDate: first,
-                lastDate: DateTime(first.year + 5),
-                helperText: l10n.legalAnnounceDateHelper,
-                errorText: _invalid ? l10n.legalAnnounceDateError : null,
-                required: true,
-                availability: busy
-                    ? KezinFieldAvailability.disabled
-                    : KezinFieldAvailability.enabled,
-                onChanged: (day) => setState(() => _day = day),
-              ),
-              KezinCheckbox(
-                selection: _reconsent
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
-                label: l10n.legalReconsentLabel,
-                description: l10n.legalReconsentDescription,
-                onChanged: (value) => setState(() => _reconsent = value),
-              ),
-              if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
-                  title: l10n.legalErrorTitle,
-                  message: failure.legalMessage(l10n),
+        return AdminUnsavedGuard(
+          isDirty: () => _isDirty,
+          child: KezinDialog<bool>(
+            onClose: () => AdminUnsavedGuard.leave(context),
+            title: l10n.legalAnnounceTitle(
+              widget.version.type.label(l10n),
+              widget.version.version,
+            ),
+            description: l10n.legalAnnounceDescription,
+            tone: KezinOverlayTone.warning,
+            primaryAction: KezinOverlayAction<bool>(
+              label: l10n.legalAnnounceAction,
+              closes: false,
+              enabled: !busy,
+              loading: busy,
+              onPressed: () => unawaited(_submit()),
+            ),
+            secondaryAction: KezinOverlayAction<bool>(
+              label: l10n.legalCancel,
+              enabled: !busy,
+              closes: false,
+              onPressed: () => AdminUnsavedGuard.leave(context),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                KezinDateField(
+                  label: l10n.legalAnnounceDateLabel,
+                  confirmLabel: l10n.complianceFilterSelect,
+                  value: _day,
+                  firstDate: first,
+                  lastDate: DateTime(first.year + 5),
+                  helperText: l10n.legalAnnounceDateHelper,
+                  errorText: _invalid ? l10n.legalAnnounceDateError : null,
+                  required: true,
+                  availability: busy
+                      ? KezinFieldAvailability.disabled
+                      : KezinFieldAvailability.enabled,
+                  onChanged: (day) => setState(() => _day = day),
                 ),
-            ],
+                KezinCheckbox(
+                  selection: _reconsent
+                      ? KezinCheckboxSelection.checked
+                      : KezinCheckboxSelection.unchecked,
+                  label: l10n.legalReconsentLabel,
+                  description: l10n.legalReconsentDescription,
+                  onChanged: (value) => setState(() => _reconsent = value),
+                ),
+                if (failure != null)
+                  KezinBanner(
+                    tone: KezinBannerTone.error,
+                    title: l10n.legalErrorTitle,
+                    message: failure.legalMessage(l10n),
+                  ),
+              ],
+            ),
           ),
         );
       },

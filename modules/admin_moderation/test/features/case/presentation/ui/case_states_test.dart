@@ -1,7 +1,9 @@
+import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
 import 'package:admin_test_support/admin_test_support.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_seeding.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_action_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_police_report_remote_data_source.dart';
@@ -251,8 +253,15 @@ void main() {
       expect(_calls().calls(FakeActionRemoteDataSource.createOp), 0);
     });
 
-    testWidgets('a ban says when it takes effect', (tester) async {
+    testWidgets('a ban says when it takes effect, once triaged', (
+      tester,
+    ) async {
       await startAs(AdminStaffRole.moderator);
+      FakeCaseSeeding.status(
+        Seeding.triage,
+        SeededCase.report,
+        AdminReportCaseStatus.triaged,
+      );
       await openCase(tester, SeededCase.report, size: tallContent);
       await tapVisible(tester, buttonLabelled(_l10n.caseActionApplyButton));
       await settleAdmin(tester);

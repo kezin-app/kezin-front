@@ -10,6 +10,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// Staff sign-in with e-mail and password (BRQ-13 R11, A16; D-32): no code
 /// step. A failure shows above the fields; a lockout disables the button for
@@ -60,71 +61,74 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
           ? KezinFieldAvailability.enabled
           : KezinFieldAvailability.disabled;
       final failure = state.visibleFailure;
-      return Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing24),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: KezinSize.dialogAlertMaxWidth,
-                ),
-                child: AutofillGroup(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          context.l10n.authTitle,
-                          style: context.kezinText.headlineSmall,
+      return AdminPageTitle(
+        title: context.l10n.authTitle,
+        child: Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(KezinSpacing.spacing24),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: KezinSize.dialogAlertMaxWidth,
+                  ),
+                  child: AutofillGroup(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            context.l10n.authTitle,
+                            style: context.kezinText.headlineSmall,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: KezinSpacing.spacing24),
-                      if (state.sessionEndReason case final reason?)
-                        _SessionEndedNotice(reason: reason),
-                      if (failure != null) ...[
-                        KezinBanner(
-                          title: failure.signInMessage(context),
-                          tone: KezinBannerTone.error,
+                        const SizedBox(height: KezinSpacing.spacing24),
+                        if (state.sessionEndReason case final reason?)
+                          _SessionEndedNotice(reason: reason),
+                        if (failure != null) ...[
+                          KezinBanner(
+                            title: failure.signInMessage(context),
+                            tone: KezinBannerTone.error,
+                          ),
+                          const SizedBox(height: KezinSpacing.spacing16),
+                        ],
+                        KezinTextField(
+                          label: context.l10n.authEmailLabel,
+                          autofocus: true,
+                          availability: availability,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          autocorrect: false,
+                          autofillHints: const [
+                            AutofillHints.username,
+                            AutofillHints.email,
+                          ],
+                          onChanged: (value) =>
+                              bloc.add(SignInEvent.emailChanged(value)),
+                          onSubmitted: (_) => bloc.state.canSubmit
+                              ? _submit()
+                              : _passwordFocusNode.requestFocus(),
                         ),
                         const SizedBox(height: KezinSpacing.spacing16),
+                        KezinPasswordField(
+                          label: context.l10n.authPasswordLabel,
+                          focusNode: _passwordFocusNode,
+                          availability: availability,
+                          textInputAction: TextInputAction.done,
+                          onChanged: (value) =>
+                              bloc.add(SignInEvent.passwordChanged(value)),
+                          onSubmitted: (_) => _submit(),
+                        ),
+                        const SizedBox(height: KezinSpacing.spacing24),
+                        KezinButton(
+                          label: context.l10n.authSubmit,
+                          loading: state.status.isLoading,
+                          onPressed: state.canSubmit ? _submit : null,
+                        ),
                       ],
-                      KezinTextField(
-                        label: context.l10n.authEmailLabel,
-                        autofocus: true,
-                        availability: availability,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        autocorrect: false,
-                        autofillHints: const [
-                          AutofillHints.username,
-                          AutofillHints.email,
-                        ],
-                        onChanged: (value) =>
-                            bloc.add(SignInEvent.emailChanged(value)),
-                        onSubmitted: (_) => bloc.state.canSubmit
-                            ? _submit()
-                            : _passwordFocusNode.requestFocus(),
-                      ),
-                      const SizedBox(height: KezinSpacing.spacing16),
-                      KezinPasswordField(
-                        label: context.l10n.authPasswordLabel,
-                        focusNode: _passwordFocusNode,
-                        availability: availability,
-                        textInputAction: TextInputAction.done,
-                        onChanged: (value) =>
-                            bloc.add(SignInEvent.passwordChanged(value)),
-                        onSubmitted: (_) => _submit(),
-                      ),
-                      const SizedBox(height: KezinSpacing.spacing24),
-                      KezinButton(
-                        label: context.l10n.authSubmit,
-                        loading: state.status.isLoading,
-                        onPressed: state.canSubmit ? _submit : null,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
