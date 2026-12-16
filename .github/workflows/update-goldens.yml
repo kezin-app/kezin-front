@@ -57,7 +57,8 @@ jobs:
           fi
           for package in "${packages[@]}"; do
             echo "==> ${package}"
-            (cd "${package}" && flutter test --update-goldens)
+            (cd "${package}" && flutter test --update-goldens \
+              --dart-define-from-file="${GITHUB_WORKSPACE}/config/brand/brand.development.json")
           done
 
       - name: List changed goldens

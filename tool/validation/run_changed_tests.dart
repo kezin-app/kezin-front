@@ -7,6 +7,7 @@ Future<void> main(List<String> arguments) async {
   final repositoryRoot = _findRepositoryRoot();
   final baseRevision = await _baseRevision(repositoryRoot, arguments);
   final changedFiles = await _changedFiles(repositoryRoot, baseRevision);
+  final brandFile = _brandFile(repositoryRoot, arguments);
   final packagePaths = testPackagePathsForChangedFiles(
     repositoryRoot,
     changedFiles,
@@ -38,7 +39,7 @@ Future<void> main(List<String> arguments) async {
     if (isFlutterPackage) {
       await _run(
         'flutter',
-        const ['test'],
+        ['test', '--dart-define-from-file=${brandFile.path}'],
         workingDirectory: packageDirectory.path,
       );
     } else {
@@ -92,8 +93,13 @@ List<String> testPackagePathsForChangedFiles(
       if (hasTests(rootTestPackage)) packagePaths.add(rootTestPackage);
       continue;
     }
-    if (segments.length < 3 ||
-        !const {'apps', 'modules', 'packages'}.contains(segments.first)) {
+    final isBrandPackage =
+        segments.length >= 3 &&
+        segments[0] == 'config' &&
+        segments[1] == 'brand';
+    if (!isBrandPackage &&
+        (segments.length < 3 ||
+            !const {'apps', 'modules', 'packages'}.contains(segments.first))) {
       continue;
     }
 
@@ -106,6 +112,22 @@ List<String> testPackagePathsForChangedFiles(
   }
 
   return packagePaths.toList()..sort();
+}
+
+/// Every test run passes the brand values (`BrandConfig` reads them as
+/// defines). `--brand-file <path>` picks another file, for example the dummy
+/// brand of `test/fixtures/brand/`; the default is the development brand.
+File _brandFile(Directory repositoryRoot, List<String> arguments) {
+  final index = arguments.indexOf('--brand-file');
+  if (index != -1 && index + 1 >= arguments.length) {
+    _usageError('Missing value after --brand-file.');
+  }
+  final path = index == -1
+      ? 'config/brand/brand.development.json'
+      : arguments[index + 1];
+  final file = File.fromUri(repositoryRoot.uri.resolve(path));
+  if (!file.existsSync()) _usageError('Brand file not found: $path');
+  return file;
 }
 
 Future<String> _baseRevision(
@@ -202,7 +224,7 @@ Never _usageError(String message) {
     ..writeln(message)
     ..writeln(
       'Usage: dart run tool/validation/run_changed_tests.dart '
-      '[--base <git-revision>]',
+      '[--base <git-revision>] [--brand-file <path>]',
     );
   exit(64);
 }

@@ -105,13 +105,19 @@ jobs:
           ENABLE_CRASHLYTICS: ${{ steps.environment.outputs.enable_crashlytics }}
         run: |
           set -euo pipefail
+          # Brand values are not secrets: one --dart-define per key from the committed brand file.
+          brand_defines=()
+          while IFS= read -r define; do
+            brand_defines+=(--dart-define="${define}")
+          done < <(jq -r 'to_entries[] | "\(.key)=\(.value)"' "../../config/brand/brand.${FLAVOR}.json")
           flutter build web --release \
             --dart-define="API_URL=${API_URL}" \
             --dart-define="FLAVOR=${FLAVOR}" \
             --dart-define="ENABLE_LOGGING=${ENABLE_LOGGING}" \
             --dart-define="ENABLE_ANALYTICS=${ENABLE_ANALYTICS}" \
             --dart-define="ANALYTICS_API_KEY=${ANALYTICS_API_KEY}" \
-            --dart-define="ENABLE_CRASHLYTICS=${ENABLE_CRASHLYTICS}"
+            --dart-define="ENABLE_CRASHLYTICS=${ENABLE_CRASHLYTICS}" \
+            "${brand_defines[@]}"
 
       - name: Package immutable Admin release
         id: package

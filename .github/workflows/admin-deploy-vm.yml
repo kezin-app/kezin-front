@@ -42,12 +42,18 @@ jobs:
             echo "::error::ADMIN_VM_API_URL must be an https URL without a path."
             exit 1
           }
+          # Brand values are not secrets: one --dart-define per key from the committed brand file.
+          brand_defines=()
+          while IFS= read -r define; do
+            brand_defines+=(--dart-define="${define}")
+          done < <(jq -r 'to_entries[] | "\(.key)=\(.value)"' ../../config/brand/brand.development.json)
           flutter build web --release \
             --dart-define="API_URL=${API_URL}" \
             --dart-define="FLAVOR=development" \
             --dart-define="ENABLE_LOGGING=false" \
             --dart-define="ENABLE_ANALYTICS=false" \
-            --dart-define="ENABLE_CRASHLYTICS=false"
+            --dart-define="ENABLE_CRASHLYTICS=false" \
+            "${brand_defines[@]}"
           printf '{"source_sha":"%s","release_tag":"%s"}\n' \
             "${GITHUB_SHA}" "${GITHUB_REF_NAME}" >build/web/release.json
           tar --create --gzip --file="${RUNNER_TEMP}/admin-web.tar.gz" --directory=build/web .

@@ -1,5 +1,6 @@
 require "base64"
 require "fileutils"
+require "json"
 
 # App name and bundle id live in config/brand/client/<flavor>/app_identity.xcconfig
 # (plain `KEY = value` lines, shared with the iOS and Android builds).
@@ -93,6 +94,19 @@ def resolve_local_paths
   end
 end
 
+# Brand values (BrandConfig) are not secrets: they come from the committed
+# config/brand/brand.<flavor>.json and are passed as one --dart-define per key,
+# locally and in CI (the env file or the CI secrets carry the Env values only).
+def brand_values(flavor)
+  path = File.join(PROJECT_ROOT, "..", "..", "config", "brand", "brand.#{flavor}.json")
+  UI.user_error!("Missing #{path}") unless File.file?(path)
+  JSON.parse(File.read(path, encoding: "UTF-8"))
+end
+
+def brand_dart_define_args(flavor)
+  brand_values(flavor).map { |key, value| "--dart-define=#{key}=#{value}" }
+end
+
 def flutter_dart_define_args(flavor)
   cfg = flavor_config(flavor)
   if ci?
@@ -108,12 +122,12 @@ def flutter_dart_define_args(flavor)
       end
       "--dart-define=#{key}=#{val}"
     end
-    args + ["--dart-define=FLAVOR=#{flavor}"]
+    args + ["--dart-define=FLAVOR=#{flavor}"] + brand_dart_define_args(flavor)
   else
     rel = cfg[:dart_define_file]
     full = File.join(PROJECT_ROOT, rel)
     UI.user_error!("Missing #{rel}") unless File.file?(full)
-    ["--dart-define-from-file=#{rel}"]
+    ["--dart-define-from-file=#{rel}"] + brand_dart_define_args(flavor)
   end
 end
 

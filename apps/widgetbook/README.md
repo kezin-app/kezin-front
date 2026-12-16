@@ -20,8 +20,8 @@ make widgetbook
 or from this directory:
 
 ```sh
-flutter run -d chrome
-flutter build web
+flutter run -d chrome --dart-define-from-file=../../config/brand/brand.development.json
+flutter build web --dart-define-from-file=../../config/brand/brand.development.json
 ```
 
 The theme switch (Light / Dark) is the **Theme** addon on the **Addons** tab

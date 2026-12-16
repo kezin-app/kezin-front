@@ -12,7 +12,9 @@ and set `API_URL` (the API host, no path: the client adds `/v1/admin`):
 cp config/env/admin/config.example.json config/env/admin/config.development.json
 # local stack of a kezin-back checkout: API_URL is http://localhost:<api port>
 # from `make stack-info` there (the default stack uses 8000).
-flutter run -d chrome --web-port 5173 --dart-define-from-file=config/env/admin/config.development.json
+flutter run -d chrome --web-port 5173 \
+  --dart-define-from-file=../../config/env/admin/config.development.json \
+  --dart-define-from-file=../../config/brand/brand.development.json
 ```
 
 - Use `--web-port 5173`: the backend allows the origin `http://localhost:5173`
@@ -39,7 +41,9 @@ singleton breaks the web app at start-up.
 Build the production website:
 
 ```sh
-flutter build web --dart-define-from-file=config/env/admin/config.production.json
+flutter build web \
+  --dart-define-from-file=../../config/env/admin/config.production.json \
+  --dart-define-from-file=../../config/brand/brand.production.json
 ```
 
 ## Web icons
@@ -58,9 +62,12 @@ variant of the Figma component set `Brand/AppIcon` (file
 The maskable files are the full-bleed Figma exports. `web/icons/Icon-192.png`,
 `Icon-512.png` and `web/favicon.png` are the same exports with rounded corners
 (22 % radius, transparent outside; the favicon is scaled down to 32 px),
-made by `python3 tool/round_web_icons.py web`. Do not edit the files by hand:
-change the component in Figma, export the maskable files again and re-run the
-script (or export the rounded variant at 32, 192 and 512 px from Figma).
+written by `make config` (`tool/generation/apply_config.dart`) from the two
+maskable files named in the brand file (`BRAND_ADMIN_ICON_MASKABLE_192` and
+`BRAND_ADMIN_ICON_MASKABLE_512`). Do not edit the three rounded files by hand:
+change the component in Figma, export the maskable files again and run
+`make config`. `web/index.html` and `web/manifest.json` also take the admin
+name from the brand file and are patched in place by the same command.
 
 The tile color `#181818` (Figma variable `Schemes/Primary`) is also set as
 `background_color` and `theme_color` in `web/manifest.json` and as
