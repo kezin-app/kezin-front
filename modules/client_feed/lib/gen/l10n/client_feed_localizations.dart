@@ -107,8 +107,8 @@ abstract class ClientFeedLocalizations {
   /// Title of the guest onboarding (BRQ-01 S1).
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Kezin'**
-  String get onboardingTitle;
+  /// **'Welcome to {appName}'**
+  String onboardingTitle(String appName);
 
   /// Description of the guest onboarding; the choices stay on the device (R2).
   ///
@@ -179,7 +179,7 @@ abstract class ClientFeedLocalizations {
   /// Body of the explanation: approximate location, on the device, not stored.
   ///
   /// In en, this message translates to:
-  /// **'Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.'**
+  /// **'The app uses your approximate location only to put events closest to you first. Your location stays on your phone and is not stored.'**
   String get nearYouExplanationBody;
 
   /// Allow on the location explanation; the system dialog follows.
@@ -245,7 +245,7 @@ abstract class ClientFeedLocalizations {
   /// Title of the banner shown when location is denied permanently.
   ///
   /// In en, this message translates to:
-  /// **'Location is off for Kezin'**
+  /// **'Location is off for the app'**
   String get nearYouSettingsTitle;
 
   /// Message of the banner shown when location is denied permanently.

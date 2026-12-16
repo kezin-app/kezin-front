@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:brand/brand_config.dart';
 import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
 import 'package:client_feed/src/features/onboarding/domain/entities/onboarding_data.dart';
 import 'package:client_feed/src/features/onboarding/domain/usecases/finish_onboarding_use_case.dart';
@@ -352,7 +353,7 @@ void main() {
     ) async {
       await pump(tester);
 
-      expect(find.text('Welcome to Kezin'), findsOneWidget);
+      expect(find.text('Welcome to ${BrandConfig.appName}'), findsOneWidget);
       expect(find.text('Almaty'), findsOneWidget);
       expect(find.text('Board games'), findsOneWidget);
       expect(find.text('Running'), findsOneWidget);
@@ -416,8 +417,8 @@ void main() {
 
     testWidgets('ru and kk are complete', (tester) async {
       for (final (locale, title) in [
-        ('ru', 'Добро пожаловать в Kezin'),
-        ('kk', 'Kezin-ге қош келдіңіз'),
+        ('ru', 'Добро пожаловать в приложение ${BrandConfig.appName}'),
+        ('kk', '${BrandConfig.appName} қолданбасына қош келдіңіз'),
       ]) {
         bloc = OnboardingBloc(load, finish);
         await pump(tester, locale: locale);

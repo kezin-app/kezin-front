@@ -1,6 +1,6 @@
 {
   "@@locale": "kk",
-  "onboardingTitle": "Kezin-ге қош келдіңіз",
+  "onboardingTitle": "{appName} қолданбасына қош келдіңіз",
   "onboardingDescription": "Қаланы және ұнайтын нәрселерді таңдаңыз, лента сізге бейімделеді. Мұны өткізіп жіберуге болады. Таңдау осы телефонда қалады, аккаунт қажет емес.",
   "onboardingCityLabel": "Қала",
   "onboardingInterestsTitle": "Қызығушылықтар",
@@ -12,7 +12,7 @@
   "onboardingErrorTitle": "Нұсқаларды жүктеу мүмкін болмады",
   "onboardingLoadingDescription": "Бір сәт.",
   "nearYouExplanationTitle": "Жақын іс-шараларды көрсету керек пе?",
-  "nearYouExplanationBody": "Kezin шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Ол телефонда қалады және сақталмайды.",
+  "nearYouExplanationBody": "Қолданба шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Орналасқан жер телефонда қалады және сақталмайды.",
   "nearYouExplanationAllow": "Рұқсат ету",
   "nearYouExplanationNotNow": "Қазір емес",
   "districtPickerTitle": "Ауданды таңдаңыз",
@@ -23,7 +23,7 @@
   "districtPickerErrorTitle": "Аудандарды жүктеу мүмкін болмады",
   "districtPickerEmptyTitle": "Әзірге аудандар жоқ",
   "districtPickerEmptyDescription": "Лентада бүкіл қаланың іс-шаралары көрсетіледі.",
-  "nearYouSettingsTitle": "Kezin үшін геолокация өшірулі",
+  "nearYouSettingsTitle": "Қолданба үшін геолокация өшірулі",
   "nearYouSettingsMessage": "Таңдалған аудан қолданылады. Орналасқан жеріңізді қолдану үшін оны баптауда қосыңыз.",
   "nearYouSettingsOpen": "Баптауды ашу",
   "feedTimeGroupToday": "Бүгін",
@@ -147,6 +147,13 @@
         "type": "String"
       },
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingTitle": {
+    "placeholders": {
+      "appName": {
         "type": "String"
       }
     }

@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "onboardingTitle": "Добро пожаловать в Kezin",
+  "onboardingTitle": "Добро пожаловать в приложение {appName}",
   "onboardingDescription": "Выберите город и то, что вам нравится, и лента подстроится. Это можно пропустить. Выбор остаётся на этом телефоне, аккаунт не нужен.",
   "onboardingCityLabel": "Город",
   "onboardingInterestsTitle": "Интересы",
@@ -12,7 +12,7 @@
   "onboardingErrorTitle": "Не удалось загрузить варианты",
   "onboardingLoadingDescription": "Минуту.",
   "nearYouExplanationTitle": "Показать встречи рядом?",
-  "nearYouExplanationBody": "Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Оно остаётся на телефоне и не сохраняется.",
+  "nearYouExplanationBody": "Приложение использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Местоположение остаётся на телефоне и не сохраняется.",
   "nearYouExplanationAllow": "Разрешить",
   "nearYouExplanationNotNow": "Не сейчас",
   "districtPickerTitle": "Выберите район",
@@ -23,7 +23,7 @@
   "districtPickerErrorTitle": "Не удалось загрузить районы",
   "districtPickerEmptyTitle": "Районов пока нет",
   "districtPickerEmptyDescription": "В ленте показаны встречи всего города.",
-  "nearYouSettingsTitle": "Геолокация для Kezin выключена",
+  "nearYouSettingsTitle": "Геолокация для приложения выключена",
   "nearYouSettingsMessage": "Используется выбранный район. Чтобы использовать ваше местоположение, включите его в настройках.",
   "nearYouSettingsOpen": "Открыть настройки",
   "feedTimeGroupToday": "Сегодня",
@@ -147,6 +147,13 @@
         "type": "String"
       },
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingTitle": {
+    "placeholders": {
+      "appName": {
         "type": "String"
       }
     }

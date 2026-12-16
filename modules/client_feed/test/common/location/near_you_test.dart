@@ -586,7 +586,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Location is off for Kezin'), findsOneWidget);
+      expect(find.text('Location is off for the app'), findsOneWidget);
       await tester.tap(find.text('Open settings'));
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),

@@ -2,6 +2,7 @@
 // interests with "Skip", choices kept only on the device, no location
 // dialog. The real screen through `clientFeedRoutes`, real bloc, use cases
 // and the real guest store on in-memory storage, over the fake catalog.
+import 'package:brand/brand_config.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/src/common/config/constants/client_feed_navigation_paths.dart';
 import 'package:client_feed/src/features/onboarding/domain/usecases/should_show_onboarding_use_case.dart';
@@ -64,7 +65,10 @@ void main() {
           addTearDown(env.dispose);
           await _pump(tester, locale: locale);
           final l10n = await feedL10n(locale);
-          expect(find.text(l10n.onboardingTitle), findsOneWidget);
+          expect(
+            find.text(l10n.onboardingTitle(BrandConfig.appName)),
+            findsOneWidget,
+          );
           expect(find.text(l10n.onboardingDescription), findsOneWidget);
           expect(find.byType(KezinSelectField<String>), findsOneWidget);
           expect(
@@ -240,7 +244,10 @@ void main() {
         button: _button(l10n.onboardingRetry),
         operation: FakeCatalogRemoteDataSource.citiesOp,
       );
-      expect(find.text(l10n.onboardingTitle), findsOneWidget);
+      expect(
+        find.text(l10n.onboardingTitle(BrandConfig.appName)),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a Retry that fails again keeps the error', (tester) async {

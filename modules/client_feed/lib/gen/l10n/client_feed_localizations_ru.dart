@@ -12,7 +12,9 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   ClientFeedLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get onboardingTitle => 'Добро пожаловать в Kezin';
+  String onboardingTitle(String appName) {
+    return 'Добро пожаловать в приложение $appName';
+  }
 
   @override
   String get onboardingDescription =>
@@ -50,7 +52,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get nearYouExplanationBody =>
-      'Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Оно остаётся на телефоне и не сохраняется.';
+      'Приложение использует ваше примерное местоположение только для того, чтобы показывать ближайшие встречи выше. Местоположение остаётся на телефоне и не сохраняется.';
 
   @override
   String get nearYouExplanationAllow => 'Разрешить';
@@ -85,7 +87,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
       'В ленте показаны встречи всего города.';
 
   @override
-  String get nearYouSettingsTitle => 'Геолокация для Kezin выключена';
+  String get nearYouSettingsTitle => 'Геолокация для приложения выключена';
 
   @override
   String get nearYouSettingsMessage =>
