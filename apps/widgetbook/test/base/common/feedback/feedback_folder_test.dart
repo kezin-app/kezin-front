@@ -110,12 +110,11 @@ void main() {
           expect(first<KezinBanner>(tester).tone, tone, reason: reason),
     for (final MapEntry(key: name, value: type)
         in StatusUseCases.stateViewVariants.entries)
-      'StateView/$name': (tester, reason) =>
-          expect(
-            first<KezinStateView>(tester).illustration,
-            type,
-            reason: reason,
-          ),
+      'StateView/$name': (tester, reason) => expect(
+        first<KezinStateView>(tester).illustration,
+        type,
+        reason: reason,
+      ),
     for (final MapEntry(key: name, value: status)
         in StatusUseCases.answerPageVariants.entries)
       'AnswerPage/$name': (tester, reason) {
