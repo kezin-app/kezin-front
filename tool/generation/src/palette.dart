@@ -88,6 +88,9 @@ List<Output> paletteOutputs(Directory root, List<BrandFile> brands) {
     ..writeln('// $_designDirectory/Dark.tokens.json (the Figma export).')
     ..writeln('// Run `make config` to regenerate.')
     ..writeln()
+    ..writeln('// The two palettes are different objects with the same type.')
+    ..writeln('// ignore_for_file: use_named_constants')
+    ..writeln()
     ..writeln("part of 'kezin_palette.dart';")
     ..writeln();
   _writePalette(buffer, '_lightPalette', light);
@@ -213,5 +216,5 @@ String _readColor(
 
   String byte(num channel) =>
       (channel * 255).round().toRadixString(16).padLeft(2, '0').toUpperCase();
-  return '0x${byte(alpha)}${components.map((c) => byte(c as num)).join()}';
+  return '0x${byte(alpha)}${components.whereType<num>().map(byte).join()}';
 }

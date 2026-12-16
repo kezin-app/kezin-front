@@ -10,6 +10,9 @@ import '../support/workspace_fixture.dart';
 const _output =
     'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart';
 
+Map<String, Object?> _object(Object? value) =>
+    value is Map<String, Object?> ? value : throw StateError('not an object');
+
 void main() {
   late Directory workspace;
   late Directory root;
@@ -35,11 +38,10 @@ void main() {
   ).writeAsStringSync(jsonEncode(tokens));
 
   Map<String, Object?> schemes(Map<String, Object?> tokens) =>
-      tokens['Schemes']! as Map<String, Object?>;
+      _object(tokens['Schemes']);
 
   Map<String, Object?> value(Map<String, Object?> tokens, String name) =>
-      (schemes(tokens)[name]! as Map<String, Object?>)[r'$value']!
-          as Map<String, Object?>;
+      _object(_object(schemes(tokens)[name])[r'$value']);
 
   String generate() {
     final outputs = paletteOutputs(root, const []);
@@ -98,8 +100,8 @@ void main() {
   test('ignores State Layers, Extended Colors, Add-ons and metadata', () {
     final before = generate();
     final tokens = readTokens('Light');
-    (tokens['State Layers']! as Map<String, Object?>).remove('Primary');
-    (tokens['Extended Colors']! as Map<String, Object?>)['Surprise'] = 7;
+    _object(tokens['State Layers']).remove('Primary');
+    _object(tokens['Extended Colors'])['Surprise'] = 7;
     tokens.remove('Add-ons');
     tokens[r'$extensions'] = {'other': true};
     writeTokens('Light', tokens);
@@ -184,8 +186,7 @@ void main() {
 
     test('an alias instead of a color', () {
       final tokens = readTokens('Light');
-      (schemes(tokens)['Error']! as Map<String, Object?>)[r'$value'] =
-          '{Palette.Red}';
+      _object(schemes(tokens)['Error'])[r'$value'] = '{Palette.Red}';
       writeTokens('Light', tokens);
 
       expect(
@@ -229,8 +230,7 @@ void main() {
 
     test('a token that is not a color', () {
       final tokens = readTokens('Dark');
-      (schemes(tokens)['Primary']! as Map<String, Object?>)[r'$type'] =
-          'number';
+      _object(schemes(tokens)['Primary'])[r'$type'] = 'number';
       writeTokens('Dark', tokens);
 
       expect(generate, failsWith(contains(r'$type is not "color"')));

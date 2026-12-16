@@ -4,6 +4,9 @@
 // config/design/Dark.tokens.json (the Figma export).
 // Run `make config` to regenerate.
 
+// The two palettes are different objects with the same type.
+// ignore_for_file: use_named_constants
+
 part of 'kezin_palette.dart';
 
 const _lightPalette = KezinPalette(
