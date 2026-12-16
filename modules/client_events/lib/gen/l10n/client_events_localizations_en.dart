@@ -152,7 +152,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String eventPageCostOutside(int amount, String covers) {
-    return 'Paid outside Kezin: $amount ₸ — $covers';
+    return 'Paid outside the app: $amount ₸ — $covers';
   }
 
   @override
@@ -707,7 +707,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorProhibitedDescription =>
-      'Kezin is not for dating or meetups with intimate purposes. Change the description to continue.';
+      'The app is not for dating or meetups with intimate purposes. Change the description to continue.';
 
   @override
   String get eventEditorPhotoInvalid =>
@@ -1457,7 +1457,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventCalendarNotAdded =>
-      'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.';
+      'Not added to the calendar. If the app has no calendar access, allow it in your phone settings.';
 
   @override
   String get eventActionCheckOff => 'Who was there';
@@ -1745,7 +1745,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String eventEditorExtrasCost(int amount) {
-    return 'Costs outside Kezin: $amount ₸';
+    return 'Costs outside the app: $amount ₸';
   }
 
   @override
@@ -1976,18 +1976,18 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorPhotoDelete => 'Delete photo';
 
   @override
-  String get eventEditorCameraAccessTitle => 'Allow Kezin to use the camera?';
+  String get eventEditorCameraAccessTitle => 'Allow the app to use the camera?';
 
   @override
   String get eventEditorCameraAccessMessage =>
       'The camera is needed to take a photo of the place of the event.';
 
   @override
-  String get eventEditorPhotosAccessTitle => 'Allow Kezin to access photos?';
+  String get eventEditorPhotosAccessTitle => 'Allow the app to access photos?';
 
   @override
   String get eventEditorPhotosAccessMessage =>
-      'Photos are needed to add them to the event. Kezin sees only the photos you choose.';
+      'Photos are needed to add them to the event. The app sees only the photos you choose.';
 
   @override
   String get eventEditorAllow => 'Allow';
@@ -2034,11 +2034,11 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorEquipmentHelper => 'What to bring';
 
   @override
-  String get eventEditorCostCheckbox => 'Costs outside Kezin';
+  String get eventEditorCostCheckbox => 'Costs outside the app';
 
   @override
   String get eventEditorCostDescription =>
-      'For example, tickets or rent. Kezin charges nothing';
+      'For example, tickets or rent. The app charges nothing';
 
   @override
   String get eventEditorCostAmountLabel => 'Amount, ₸';
@@ -2073,7 +2073,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCostNotice =>
-      'The costs are shown on the event card. Payment happens outside Kezin.';
+      'The costs are shown on the event card. Payment happens outside the app.';
 
   @override
   String get eventEditorRuleText =>
