@@ -81,7 +81,10 @@ void main() {
         viewer: _signedIn,
         seed: _withLink,
       );
-      expect(find.textContaining('https://example.test/i/tok-'), findsOneWidget);
+      expect(
+        find.textContaining('https://example.test/i/tok-'),
+        findsOneWidget,
+      );
       expect(buttonLabelled(l10n.privateLinkCopy), findsOneWidget);
       expect(buttonLabelled(l10n.privateLinkShare), findsOneWidget);
       expect(buttonLabelled(l10n.privateLinkRegenerate), findsOneWidget);
