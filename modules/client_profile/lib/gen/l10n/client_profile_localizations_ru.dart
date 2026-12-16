@@ -145,11 +145,11 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count месяца на Kezin',
-      many: '$count месяцев на Kezin',
-      few: '$count месяца на Kezin',
-      one: '$count месяц на Kezin',
-      zero: 'Меньше месяца на Kezin',
+      other: '$count месяца в приложении',
+      many: '$count месяцев в приложении',
+      few: '$count месяца в приложении',
+      one: '$count месяц в приложении',
+      zero: 'Меньше месяца в приложении',
     );
     return '$_temp0';
   }
@@ -381,7 +381,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get photoAccessDescription =>
-      'Kezin нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.';
+      'Приложению нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.';
 
   @override
   String get photoAccessOpenSettings => 'Открыть настройки';
@@ -554,7 +554,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get commercialDescription =>
-      'Включите, если берёте с участников плату за свои встречи вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках встреч появится «Коммерческий»; метка — ваше собственное заявление.';
+      'Включите, если берёте с участников плату за свои встречи вне приложения: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках встреч появится «Коммерческий»; метка — ваше собственное заявление.';
 
   @override
   String get commercialSetByModerator =>
@@ -768,7 +768,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get otherProfileWallDescription =>
-      'Профили людей видны только участникам Kezin. Регистрация займёт пару минут.';
+      'Профили людей видны только зарегистрированным пользователям. Регистрация займёт пару минут.';
 
   @override
   String get otherProfileWallBenefitProfiles =>
@@ -844,7 +844,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get requestTargetInvitation => 'Приглашение';
 
   @override
-  String get requestTargetPlatform => 'Kezin';
+  String get requestTargetPlatform => 'Приложение';
 
   @override
   String get requestTargetPhoto => 'Фото';

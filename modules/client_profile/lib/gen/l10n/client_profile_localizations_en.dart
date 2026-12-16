@@ -144,9 +144,9 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count months on Kezin',
-      one: '$count month on Kezin',
-      zero: 'Less than a month on Kezin',
+      other: '$count months in the app',
+      one: '$count month in the app',
+      zero: 'Less than a month in the app',
     );
     return '$_temp0';
   }
@@ -375,7 +375,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get photoAccessDescription =>
-      'Kezin needs access to your photo library to set a photo. Your profile has not changed.';
+      'The app needs access to your photo library to set a photo. Your profile has not changed.';
 
   @override
   String get photoAccessOpenSettings => 'Open settings';
@@ -541,7 +541,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get commercialDescription =>
-      'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.';
+      'Turn this on if you charge participants for your events outside the app: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.';
 
   @override
   String get commercialSetByModerator =>
@@ -755,7 +755,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get otherProfileWallDescription =>
-      'Profiles are visible only to Kezin members. Registration takes a couple of minutes.';
+      'Profiles are visible only to registered users. Registration takes a couple of minutes.';
 
   @override
   String get otherProfileWallBenefitProfiles => 'Organizer profiles and stats';
@@ -830,7 +830,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get requestTargetInvitation => 'Invitation';
 
   @override
-  String get requestTargetPlatform => 'Kezin';
+  String get requestTargetPlatform => 'The app';
 
   @override
   String get requestTargetPhoto => 'Photo';

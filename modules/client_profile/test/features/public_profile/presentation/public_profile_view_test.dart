@@ -113,7 +113,7 @@ void main() {
       await pump(tester);
 
       expect(text('Aida Nur'), findsOneWidget);
-      expect(text('Almaty · Less than a month on Kezin'), findsOneWidget);
+      expect(text('Almaty · Less than a month in the app'), findsOneWidget);
       expect(text('Events created'), findsOneWidget);
       expect(text('Events attended'), findsOneWidget);
       expect(text('Attendance at hosted events'), findsNothing);
@@ -203,7 +203,7 @@ void main() {
       expect(text('80 %'), findsOneWidget);
       expect(text('Cancellations in 90 days'), findsOneWidget);
       expect(text('Force majeure: 2'), findsOneWidget);
-      expect(text('Almaty · 5 months on Kezin'), findsOneWidget);
+      expect(text('Almaty · 5 months in the app'), findsOneWidget);
       expect(find.textContaining('Shown after 3 events'), findsNothing);
     });
 

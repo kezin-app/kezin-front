@@ -145,8 +145,8 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Kezin-де $count ай',
-      zero: 'Kezin-де бір айдан аз',
+      other: 'Қолданбада $count ай',
+      zero: 'Қолданбада бір айдан аз',
     );
     return '$_temp0';
   }
@@ -374,7 +374,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get photoAccessDescription =>
-      'Сурет қою үшін Kezin-ге құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.';
+      'Сурет қою үшін қолданбаға құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.';
 
   @override
   String get photoAccessOpenSettings => 'Параметрлерді ашу';
@@ -537,7 +537,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get commercialDescription =>
-      'Іс-шараларыңыз үшін қатысушылардан Kezin-нен тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.';
+      'Іс-шараларыңыз үшін қатысушылардан қолданбадан тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.';
 
   @override
   String get commercialSetByModerator =>
@@ -752,7 +752,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get otherProfileWallDescription =>
-      'Адамдардың профильдерін тек Kezin қатысушылары көреді. Тіркелу бірнеше минутты алады.';
+      'Адамдардың профильдерін тек тіркелген пайдаланушылар көреді. Тіркелу бірнеше минутты алады.';
 
   @override
   String get otherProfileWallBenefitProfiles =>
@@ -829,7 +829,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get requestTargetInvitation => 'Шақыру';
 
   @override
-  String get requestTargetPlatform => 'Kezin';
+  String get requestTargetPlatform => 'Қолданба';
 
   @override
   String get requestTargetPhoto => 'Сурет';

@@ -106,7 +106,7 @@ void main() {
       await pump(tester);
 
       expect(text('Aida Nur'), findsOneWidget);
-      expect(text('Almaty · Less than a month on Kezin'), findsOneWidget);
+      expect(text('Almaty · Less than a month in the app'), findsOneWidget);
       expect(text('Events created'), findsOneWidget);
       expect(text('Events attended'), findsOneWidget);
       expect(text('Attendance at your events'), findsNothing);
@@ -174,7 +174,7 @@ void main() {
       expect(text('Cancellations in 90 days'), findsOneWidget);
       expect(text('1'), findsOneWidget);
       expect(text('Force majeure: 2'), findsOneWidget);
-      expect(text('Almaty · 5 months on Kezin'), findsOneWidget);
+      expect(text('Almaty · 5 months in the app'), findsOneWidget);
       expect(find.textContaining('Shown after 3 events'), findsNothing);
     });
 
@@ -262,7 +262,7 @@ void main() {
       answer(Right(profile(months: -1)));
       await pump(tester);
 
-      expect(text('Almaty · Less than a month on Kezin'), findsOneWidget);
+      expect(text('Almaty · Less than a month in the app'), findsOneWidget);
     });
 
     testWidgets('a percent outside 0..100 is clamped', (tester) async {
@@ -329,7 +329,7 @@ void main() {
         answer(Right(profile(months: months)));
         await pump(tester, locale: 'ru');
 
-        expect(find.textContaining('$expected на Kezin'), findsOneWidget);
+        expect(find.textContaining('$expected в приложении'), findsOneWidget);
       });
     }
 
@@ -338,7 +338,7 @@ void main() {
         answer(Right(profile(months: months)));
         await pump(tester, locale: 'kk');
 
-        expect(find.textContaining('Kezin-де $months ай'), findsOneWidget);
+        expect(find.textContaining('Қолданбада $months ай'), findsOneWidget);
       });
     }
 

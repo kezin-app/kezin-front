@@ -82,7 +82,7 @@
       }
     }
   },
-  "ownProfileMonthsOnPlatform": "{count, plural, =0{Kezin-де бір айдан аз} other{Kezin-де {count} ай}}",
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Қолданбада бір айдан аз} other{Қолданбада {count} ай}}",
   "@ownProfileMonthsOnPlatform": {
     "placeholders": {
       "count": {
@@ -169,7 +169,7 @@
   "photoErrorTooLarge": "Сурет 10 МБ-тан үлкен. Кішірек файл таңдаңыз.",
   "photoErrorFormat": "JPEG, PNG немесе HEIC форматындағы суретті пайдаланыңыз.",
   "photoAccessTitle": "Суреттерге рұқсат беріңіз",
-  "photoAccessDescription": "Сурет қою үшін Kezin-ге құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.",
+  "photoAccessDescription": "Сурет қою үшін қолданбаға құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.",
   "photoAccessOpenSettings": "Параметрлерді ашу",
   "sessionsThisDevice": "Осы құрылғы",
   "sessionsPlatformIos": "iOS",
@@ -210,7 +210,7 @@
   "dataExportLoadingTitle": "Деректер көшірмесі тексерілуде",
   "dataExportErrorTitle": "Күйді жүктеу мүмкін болмады",
   "commercialTitle": "Мен коммерциялық негізде ұйымдастырамын",
-  "commercialDescription": "Іс-шараларыңыз үшін қатысушылардан Kezin-нен тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.",
+  "commercialDescription": "Іс-шараларыңыз үшін қатысушылардан қолданбадан тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.",
   "commercialSetByModerator": "Профиліңіздегі «Коммерциялық» белгісін модератор қойды, сондықтан оны өшіру мүмкін емес.",
   "myRequestsTitle": "Менің сұраныстарым",
   "requestsChipActive": "Белсенді",
@@ -298,7 +298,7 @@
     "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
   },
   "otherProfileWallTitle": "Профильді ашу үшін тіркеліңіз",
-  "otherProfileWallDescription": "Адамдардың профильдерін тек Kezin қатысушылары көреді. Тіркелу бірнеше минутты алады.",
+  "otherProfileWallDescription": "Адамдардың профильдерін тек тіркелген пайдаланушылар көреді. Тіркелу бірнеше минутты алады.",
   "otherProfileWallBenefitProfiles": "Ұйымдастырушылардың профильдері мен статистикасы",
   "otherProfileWallBenefitJoin": "Кездесулерге жазылу және күту тізімі",
   "otherProfileWallBenefitChats": "Кездесу чаттары мен еске салулар",
@@ -351,6 +351,6 @@
   "requestTargetCoverPhoto": "Іс-шара мұқабасы",
   "requestTargetMessage": "Хабарлама",
   "requestTargetInvitation": "Шақыру",
-  "requestTargetPlatform": "Kezin",
+  "requestTargetPlatform": "Қолданба",
   "requestTargetPhoto": "Сурет"
 }
