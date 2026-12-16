@@ -44,7 +44,7 @@ void main() {
 
     final result = testPackagePathsForChangedFiles(repository, [
       'config/brand/lib/brand_config.dart',
-      'config/brand/brand.development.json',
+      'config/brand/brand.production.json',
       'config/other/lib/x.dart',
       'config/design/Light.tokens.json',
     ]);

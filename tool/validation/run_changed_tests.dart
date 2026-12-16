@@ -116,14 +116,14 @@ List<String> testPackagePathsForChangedFiles(
 
 /// Every test run passes the brand values (`BrandConfig` reads them as
 /// defines). `--brand-file <path>` picks another file, for example the dummy
-/// brand of `test/fixtures/brand/`; the default is the development brand.
+/// brand of `test/fixtures/brand/`; the default is the production brand.
 File _brandFile(Directory repositoryRoot, List<String> arguments) {
   final index = arguments.indexOf('--brand-file');
   if (index != -1 && index + 1 >= arguments.length) {
     _usageError('Missing value after --brand-file.');
   }
   final path = index == -1
-      ? 'config/brand/brand.development.json'
+      ? 'config/brand/brand.production.json'
       : arguments[index + 1];
   final file = File.fromUri(repositoryRoot.uri.resolve(path));
   if (!file.existsSync()) _usageError('Brand file not found: $path');

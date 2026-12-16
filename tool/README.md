@@ -36,7 +36,7 @@ never edited by hand.
 `make check` runs `apply_config.dart --check` and every validator below.
 
 `scripts/run_all_tests.sh` and `validation/run_changed_tests.dart` pass the
-development brand file to every `flutter test` (`BRAND_FILE=<path>` and
+production brand file to every `flutter test` (`BRAND_FILE=<path>` and
 `--brand-file <path>` pick another one).
 
 Every script has a test in `test/tool/`.
