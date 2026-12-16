@@ -15,6 +15,7 @@ import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The Attendance tab of the event card (BRQ-13 S7 step 1, A20, A22, AC16):
@@ -82,11 +83,11 @@ class _AttendanceTabState extends State<AttendanceTab> {
           final offline = failure is NoConnectionFailure;
           return Center(
             child: KezinStateView(
-              type: unavailable
-                  ? KezinStateViewType.empty
+              illustration: unavailable
+                  ? StatusIllustration.empty
                   : offline
-                  ? KezinStateViewType.offline
-                  : KezinStateViewType.error,
+                  ? StatusIllustration.offline
+                  : StatusIllustration.serverError,
               title: unavailable
                   ? l10n.attendanceUnavailableTitle
                   : offline

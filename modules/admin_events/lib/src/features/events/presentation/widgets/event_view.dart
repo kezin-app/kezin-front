@@ -8,6 +8,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The event card screen body (BRQ-13 S3): loading, the card, or one of its
@@ -62,11 +63,11 @@ class EventView extends StatelessWidget {
       final offline = failure is NoConnectionFailure;
       return Center(
         child: KezinStateView(
-          type: missing
-              ? KezinStateViewType.empty
+          illustration: missing
+              ? StatusIllustration.empty
               : offline
-              ? KezinStateViewType.offline
-              : KezinStateViewType.error,
+              ? StatusIllustration.offline
+              : StatusIllustration.serverError,
           title: missing
               ? l10n.eventNotFoundTitle
               : offline

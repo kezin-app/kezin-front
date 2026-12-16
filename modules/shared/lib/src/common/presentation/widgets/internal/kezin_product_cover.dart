@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/presentation/illustrations/cover_art_illustration.dart';
 
 /// The cover photo of an event or place card: [image] covering the box on
 /// `Surface Container High`, or the default mountain art (`KezinCoverArt`)
@@ -21,7 +22,7 @@ class KezinProductCover extends StatelessWidget {
       image: hasAlt,
       label: hasAlt ? alt : null,
       excludeSemantics: true,
-      child: const KezinCoverArt(),
+      child: const KezinCoverArt(CoverArtIllustration()),
     );
     if (image == null) return art;
     return ColoredBox(

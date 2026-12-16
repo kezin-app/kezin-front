@@ -120,6 +120,7 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
             body: AdminAnswerPageFrame(
               child: KezinAnswerPage(
                 status: KezinAnswerPageStatus.error,
+                illustration: StatusIllustration.error,
                 title: context.l10n.passwordSetupLinkInvalidTitle,
                 description: context.l10n.passwordSetupLinkInvalidDescription,
                 primaryActionLabel: context.l10n.passwordSetupGoToSignIn,

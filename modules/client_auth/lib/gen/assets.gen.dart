@@ -19,6 +19,10 @@ class $AssetsClientAuthGen {
   $AssetsClientAuthAnimationsGen get animations =>
       const $AssetsClientAuthAnimationsGen();
 
+  /// Directory path: assets/client_auth/illustrations
+  $AssetsClientAuthIllustrationsGen get illustrations =>
+      const $AssetsClientAuthIllustrationsGen();
+
   /// List of all assets
   List<String> get values => [aGitkeep];
 }
@@ -32,6 +36,17 @@ class $AssetsClientAuthAnimationsGen {
 
   /// List of all assets
   List<String> get values => [authHero];
+}
+
+class $AssetsClientAuthIllustrationsGen {
+  const $AssetsClientAuthIllustrationsGen();
+
+  /// File path: assets/client_auth/illustrations/update_required.svg
+  String get updateRequired =>
+      'packages/client_auth/assets/client_auth/illustrations/update_required.svg';
+
+  /// List of all assets
+  List<String> get values => [updateRequired];
 }
 
 abstract final class Assets {

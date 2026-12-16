@@ -39,6 +39,7 @@ class EventQrLoadState extends StatelessWidget {
     if (failure is AttendanceFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: l10n.eventQrUnavailableTitle,
         description: l10n.eventQrUnavailableDescription,
         primaryActionLabel: l10n.eventQrBack,
@@ -50,6 +51,9 @@ class EventQrLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.eventQrOfflineTitle : l10n.eventQrErrorTitle,
       description: offline
           ? l10n.eventQrOfflineDescription

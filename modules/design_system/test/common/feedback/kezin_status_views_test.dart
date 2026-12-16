@@ -3,7 +3,7 @@ import 'package:design_system/src/common/feedback/internal/kezin_answer_page_sta
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../support/package_assets.dart';
+import '../../support/fake_illustration.dart';
 import '../actions/support/action_harness.dart';
 
 const _title = 'Пока нет встреч';
@@ -60,23 +60,26 @@ TextStyle? _style(WidgetTester tester, String text) =>
     tester.widget<Text>(find.text(text)).style;
 
 void main() {
-  usePackageAssets();
+  useFakeIllustration();
 
   group('KezinStateView', () {
-    for (final (type, scene) in [
-      (KezinStateViewType.empty, KezinIllustrations.empty),
-      (KezinStateViewType.error, KezinIllustrations.serverError),
-      (KezinStateViewType.offline, KezinIllustrations.offline),
-      (KezinStateViewType.noPermission, KezinIllustrations.locationOff),
+    for (final (name, scene) in [
+      ('first', const FakeIllustration()),
+      (
+        'second',
+        const FakeIllustration(
+          'packages/design_system/assets/icons/kezin/arrow_back.svg',
+        ),
+      ),
     ]) {
-      testWidgets('${type.name}: ${scene.name} 160 x 120, texts, action', (
+      testWidgets('$name scene: 160 x 120, texts, action', (
         tester,
       ) async {
         var taps = 0;
         await pumpAction(
           tester,
           KezinStateView(
-            type: type,
+            illustration: scene,
             title: _title,
             description: _description,
             actionLabel: _primary,
@@ -88,7 +91,7 @@ void main() {
         final scheme = _scheme(tester);
         final text = tester.element(find.text(_title)).kezinText;
 
-        expect(_illustration(tester).illustration, scene);
+        expect(_illustration(tester).art, scene);
         expect(
           tester.getSize(find.byType(KezinIllustration)),
           const Size(160, 120),
@@ -125,6 +128,7 @@ void main() {
       await pumpAction(
         tester,
         const KezinStateView(
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           actionLabel: _primary,
@@ -152,6 +156,7 @@ void main() {
       await pumpAction(
         tester,
         const KezinStateView(
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           actionLabel: _primary,
@@ -170,6 +175,7 @@ void main() {
     test('an action label needs its callback', () {
       expect(
         () => KezinStateView(
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           actionLabel: _primary,
@@ -183,6 +189,7 @@ void main() {
         tester,
         const SingleChildScrollView(
           child: KezinStateView(
+            illustration: fakeIllustration,
             title: _long,
             description: _long,
             actionLabel: _primary,
@@ -198,7 +205,11 @@ void main() {
     testWidgets('no action label hides the action', (tester) async {
       await pumpAction(
         tester,
-        const KezinStateView(title: _title, description: _description),
+        const KezinStateView(
+          illustration: fakeIllustration,
+          title: _title,
+          description: _description,
+        ),
       );
       expect(find.byType(KezinButton), findsNothing);
     });
@@ -211,7 +222,7 @@ void main() {
         await pumpAction(
           tester,
           const KezinStateView(
-            type: KezinStateViewType.error,
+            illustration: fakeIllustration,
             title: _title,
             description: _description,
             actionLabel: _primary,
@@ -233,20 +244,23 @@ void main() {
       await pumpAction(
         tester,
         const KezinStateView(
-          type: KezinStateViewType.noPermission,
-          illustration: KezinIllustrations.cameraOff,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
         ),
       );
-      expect(_illustration(tester).illustration, KezinIllustrations.cameraOff);
+      expect(_illustration(tester).art, fakeIllustration);
     });
 
     testWidgets('the illustration is decorative', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpAction(
         tester,
-        const KezinStateView(title: _title, description: _description),
+        const KezinStateView(
+          illustration: fakeIllustration,
+          title: _title,
+          description: _description,
+        ),
       );
       expect(_illustration(tester).semanticLabel, isNull);
       expect(find.bySemanticsLabel(_title), findsOneWidget);
@@ -258,7 +272,11 @@ void main() {
         tester,
         const SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: KezinStateView(title: _title, description: _description),
+          child: KezinStateView(
+            illustration: fakeIllustration,
+            title: _title,
+            description: _description,
+          ),
         ),
       );
       expect(tester.takeException(), isNull);
@@ -273,6 +291,7 @@ void main() {
           tester,
           const SingleChildScrollView(
             child: KezinStateView(
+              illustration: fakeIllustration,
               title: _long,
               description: _long,
               actionLabel: _long,
@@ -289,13 +308,13 @@ void main() {
   });
 
   group('KezinAnswerPage', () {
-    for (final (status, scene) in [
-      (KezinAnswerPageStatus.success, KezinIllustrations.success),
-      (KezinAnswerPageStatus.error, KezinIllustrations.error),
-      (KezinAnswerPageStatus.empty, KezinIllustrations.empty),
-      (KezinAnswerPageStatus.offline, KezinIllustrations.offline),
+    for (final status in [
+      KezinAnswerPageStatus.success,
+      KezinAnswerPageStatus.error,
+      KezinAnswerPageStatus.empty,
+      KezinAnswerPageStatus.offline,
     ]) {
-      testWidgets('${status.name}: ${scene.name}, heading, actions at bottom', (
+      testWidgets('${status.name}: heading, actions at bottom', (
         tester,
       ) async {
         final handle = tester.ensureSemantics();
@@ -305,6 +324,7 @@ void main() {
           tester,
           KezinAnswerPage(
             status: status,
+            illustration: fakeIllustration,
             title: _title,
             description: _description,
             primaryActionLabel: _primary,
@@ -318,7 +338,7 @@ void main() {
         final scheme = _scheme(tester);
         final text = tester.element(find.text(_title)).kezinText;
 
-        expect(_illustration(tester).illustration, scene);
+        expect(_illustration(tester).art, fakeIllustration);
         expect(
           tester.getSize(find.byType(KezinIllustration)),
           const Size(240, 180),
@@ -376,6 +396,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.success,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           details: _details,
@@ -395,6 +416,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           primaryActionLabel: _primary,
@@ -417,6 +439,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.empty,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           secondaryActionLabel: _secondary,
@@ -522,13 +545,13 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.success,
-          illustration: KezinIllustrations.celebrate,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
         ),
         layout: _FullScreen.new,
       );
-      expect(_illustration(tester).illustration, KezinIllustrations.celebrate);
+      expect(_illustration(tester).art, fakeIllustration);
     });
 
     testWidgets('gaps: illustration to texts 24, between texts 12', (
@@ -538,6 +561,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.success,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           details: _details,
@@ -561,6 +585,7 @@ void main() {
             tester,
             KezinAnswerPage(
               status: KezinAnswerPageStatus.error,
+              illustration: fakeIllustration,
               title: _title,
               description: _description,
               primaryActionLabel: withActions ? _primary : null,
@@ -589,6 +614,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.offline,
+          illustration: fakeIllustration,
           title: _long,
           description: _long,
           primaryActionLabel: _primary,
@@ -625,6 +651,7 @@ void main() {
           tester,
           const KezinAnswerPage(
             status: KezinAnswerPageStatus.error,
+            illustration: fakeIllustration,
             title: _title,
             description: _description,
             primaryActionLabel: _primary,
@@ -654,6 +681,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.success,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
         ),
@@ -669,6 +697,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
         ),
@@ -681,6 +710,7 @@ void main() {
       expect(
         () => KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           primaryActionLabel: _primary,
@@ -690,6 +720,7 @@ void main() {
       expect(
         () => KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: fakeIllustration,
           title: _title,
           description: _description,
           secondaryActionLabel: _secondary,
@@ -704,7 +735,7 @@ void main() {
           status: KezinAnswerPageStatus.loading,
           title: _title,
           description: _description,
-          illustration: KezinIllustrations.pending,
+          illustration: fakeIllustration,
         ),
         throwsAssertionError,
       );
@@ -727,6 +758,7 @@ void main() {
         tester,
         const KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: fakeIllustration,
           title: _long,
           description: _long,
           primaryActionLabel: _primary,
@@ -748,6 +780,7 @@ void main() {
           tester,
           const KezinAnswerPage(
             status: KezinAnswerPageStatus.offline,
+            illustration: fakeIllustration,
             title: _long,
             description: _long,
             details: _long,

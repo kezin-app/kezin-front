@@ -169,6 +169,9 @@ class _LoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.onboardingOfflineTitle : l10n.onboardingErrorTitle,
       description: failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.onboardingRetry,

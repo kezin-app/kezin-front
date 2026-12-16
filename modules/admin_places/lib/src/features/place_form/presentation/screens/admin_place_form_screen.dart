@@ -14,6 +14,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The place form (BRQ-13 S6 steps 1-2, 4): `/home/places/new` adds a place
@@ -79,6 +80,7 @@ class PlaceFormBody extends StatelessWidget {
       final offline = failure is NoConnectionFailure;
       return Center(
         child: KezinStateView(
+          illustration: StatusIllustration.empty,
           title: missing
               ? l10n.placesErrorNotFound
               : offline

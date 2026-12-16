@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/illustrations/cover_art_illustration.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 import 'package:shared/src/common/presentation/widgets/kezin_overscroll_pin.dart';
 
@@ -291,7 +292,7 @@ class _Cover extends StatelessWidget {
     final onTap = this.onTap;
     final hasAlt = coverAlt != null && coverAlt.isNotEmpty;
     final art = cover == null
-        ? const KezinCoverArt()
+        ? const KezinCoverArt(CoverArtIllustration())
         : ColoredBox(
             color: scheme.surfaceContainerHigh,
             child: Image(
@@ -306,7 +307,7 @@ class _Cover extends StatelessWidget {
                 image: hasAlt,
                 label: hasAlt ? coverAlt : null,
                 excludeSemantics: !hasAlt,
-                child: const KezinCoverArt(),
+                child: const KezinCoverArt(CoverArtIllustration()),
               ),
             ),
           );

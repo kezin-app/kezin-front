@@ -1,9 +1,7 @@
-import 'package:design_system/gen/assets.gen.dart';
-import 'package:design_system/src/common/display/internal/kezin_cover_art_color_mapper.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
-import 'package:design_system/src/foundation/tokens/kezin_cover_art_colors.dart';
+import 'package:design_system/src/foundation/illustrations/kezin_illustration_art.dart';
+import 'package:design_system/src/foundation/illustrations/kezin_recolored_svg.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The default cover (BRQ-02 S1, "the default mountain cover"): the
@@ -15,7 +13,9 @@ import 'package:material_ui/material_ui.dart';
 /// bottom; an unbounded side takes the Figma frame size
 /// ([KezinSize.coverArt], 440 × 200). Decorative: excluded from semantics.
 class KezinCoverArt extends StatelessWidget {
-  const KezinCoverArt({super.key});
+  const KezinCoverArt(this.art, {super.key});
+
+  final KezinIllustrationArt art;
 
   @override
   Widget build(BuildContext context) {
@@ -30,18 +30,10 @@ class KezinCoverArt extends StatelessWidget {
           height: constraints.hasBoundedHeight
               ? constraints.maxHeight
               : KezinSize.coverArt.height,
-          child: SvgPicture(
-            SvgAssetLoader(
-              Assets.media.coverMountains.path,
-              packageName: Assets.package,
-              colorMapper: KezinCoverArtColorMapper({
-                KezinCoverArtRole.outlineVariant: scheme.outlineVariant,
-                KezinCoverArtRole.brand: context.kezinBrand.brand,
-              }),
-            ),
+          child: KezinRecoloredSvg(
+            art,
             fit: BoxFit.cover,
             alignment: Alignment.bottomCenter,
-            excludeFromSemantics: true,
           ),
         ),
       ),

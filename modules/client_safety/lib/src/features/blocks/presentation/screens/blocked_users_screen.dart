@@ -47,6 +47,7 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
           child: switch (state.status) {
             SuccessStateStatus() when state.users.isEmpty => KezinAnswerPage(
               status: KezinAnswerPageStatus.empty,
+              illustration: StatusIllustration.empty,
               title: l10n.blockedUsersEmptyTitle,
               description: l10n.blockedUsersEmptyDescription,
             ),

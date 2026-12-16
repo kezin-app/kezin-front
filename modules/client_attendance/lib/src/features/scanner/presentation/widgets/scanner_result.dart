@@ -30,6 +30,7 @@ class ScannerResult extends StatelessWidget {
     if (failure is AttendanceFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: failure.scanTitle(context),
         description: failure.scanDescription(context),
         primaryActionLabel: l10n.scannerScanAgain,
@@ -41,6 +42,7 @@ class ScannerResult extends StatelessWidget {
     if (failure != null) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.error,
+        illustration: StatusIllustration.error,
         title: l10n.scannerErrorTitle,
         description: failure.messageTextOrDefault(context),
         primaryActionLabel: l10n.scannerScanAgain,
@@ -73,6 +75,9 @@ class ScannerResult extends StatelessWidget {
     };
     return KezinAnswerPage(
       status: status,
+      illustration: status == KezinAnswerPageStatus.offline
+          ? StatusIllustration.offline
+          : StatusIllustration.success,
       title: title,
       description: description,
       primaryActionLabel: l10n.scannerDone,

@@ -39,6 +39,7 @@ class PublicProfileLoadState extends StatelessWidget {
     if (failure is ProfileNotAvailableFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: l10n.publicProfileUnavailableTitle,
         description: l10n.publicProfileUnavailableDescription,
         primaryActionLabel: l10n.publicProfileBack,
@@ -48,6 +49,7 @@ class PublicProfileLoadState extends StatelessWidget {
     if (failure is UserDeletedFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: l10n.publicProfileDeletedTitle,
         description: l10n.publicProfileDeletedDescription,
         primaryActionLabel: l10n.publicProfileBack,
@@ -59,6 +61,9 @@ class PublicProfileLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline
           ? l10n.ownProfileOfflineTitle
           : l10n.publicProfileErrorTitle,

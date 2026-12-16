@@ -57,9 +57,9 @@ class _DistrictPickerBody extends StatelessWidget {
       child: BlocBuilder<DistrictPickerBloc, DistrictPickerState>(
         builder: (context, state) => switch (state.status) {
           ErrorStateStatus(:final failure) => KezinStateView(
-            type: failure is NoConnectionFailure
-                ? KezinStateViewType.offline
-                : KezinStateViewType.error,
+            illustration: failure is NoConnectionFailure
+                ? StatusIllustration.offline
+                : StatusIllustration.serverError,
             title: failure is NoConnectionFailure
                 ? l10n.districtPickerOfflineTitle
                 : l10n.districtPickerErrorTitle,
@@ -74,6 +74,7 @@ class _DistrictPickerBody extends StatelessWidget {
             ),
           ),
           SuccessStateStatus() when state.districts.isEmpty => KezinStateView(
+            illustration: StatusIllustration.empty,
             title: l10n.districtPickerEmptyTitle,
             description: l10n.districtPickerEmptyDescription,
           ),

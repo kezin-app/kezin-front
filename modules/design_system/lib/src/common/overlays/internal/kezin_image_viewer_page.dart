@@ -6,6 +6,7 @@ import 'package:design_system/src/common/feedback/kezin_state_view.dart';
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_motion.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
+import 'package:design_system/src/foundation/illustrations/kezin_illustration_art.dart';
 import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -25,11 +26,15 @@ import 'package:material_ui/material_ui.dart';
 class KezinImageViewerPage extends StatefulWidget {
   const KezinImageViewerPage({
     required this.image,
+    required this.errorIllustration,
     required this.onZoomChanged,
     super.key,
   });
 
   final KezinGalleryImage image;
+
+  /// The scene of the error state; supplied by the caller.
+  final KezinIllustrationArt errorIllustration;
   final ValueChanged<bool> onZoomChanged;
 
   @override
@@ -149,8 +154,10 @@ class _KezinImageViewerPageState extends State<KezinImageViewerPage>
         _markReady();
         return child;
       },
-      errorBuilder: (context, error, stackTrace) =>
-          _Error(message: image.errorMessage),
+      errorBuilder: (context, error, stackTrace) => _Error(
+        message: image.errorMessage,
+        illustration: widget.errorIllustration,
+      ),
     );
 
     return GestureDetector(
@@ -238,9 +245,10 @@ class _Loading extends StatelessWidget {
 }
 
 class _Error extends StatelessWidget {
-  const _Error({required this.message});
+  const _Error({required this.message, required this.illustration});
 
   final String? message;
+  final KezinIllustrationArt illustration;
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +256,7 @@ class _Error extends StatelessWidget {
     return Center(
       child: SingleChildScrollView(
         child: KezinStateView(
-          type: KezinStateViewType.error,
+          illustration: illustration,
           title: message ?? l10n.imageError,
           description: l10n.imageViewerErrorDescription,
         ),

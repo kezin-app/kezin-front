@@ -12,6 +12,7 @@ import 'package:design_system/src/common/overlays/internal/kezin_overlay_scope.d
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/illustrations/kezin_illustration_art.dart';
 import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
 import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
@@ -50,6 +51,7 @@ enum KezinImageViewerType {
 class KezinImageViewer extends StatefulWidget {
   const KezinImageViewer({
     required this.images,
+    required this.errorIllustration,
     this.title,
     this.initialIndex = 0,
     this.type = KezinImageViewerType.mobile,
@@ -61,6 +63,11 @@ class KezinImageViewer extends StatefulWidget {
   }) : assert(images.length > 0, 'The viewer needs a photo');
 
   final List<KezinGalleryImage> images;
+
+  /// The scene of the `Shared/StateView` Error a photo that fails to load
+  /// shows; the design system holds no illustration, so the caller supplies
+  /// it.
+  final KezinIllustrationArt errorIllustration;
 
   /// Figma `Title`; null keeps only Close in the header.
   final String? title;
@@ -90,6 +97,7 @@ class KezinImageViewer extends StatefulWidget {
   static Future<void> show(
     BuildContext context, {
     required List<KezinGalleryImage> images,
+    required KezinIllustrationArt errorIllustration,
     String? title,
     int initialIndex = 0,
     bool useRootNavigator = true,
@@ -119,6 +127,7 @@ class KezinImageViewer extends StatefulWidget {
           themes: themes,
           child: _AdaptiveViewerPage(
             images: images,
+            errorIllustration: errorIllustration,
             title: title,
             initialIndex: initialIndex,
             moreLabel: moreLabel,
@@ -271,6 +280,7 @@ class _KezinImageViewerState extends State<KezinImageViewer> {
                 onPageChanged: _onPageChanged,
                 itemBuilder: (context, index) => KezinImageViewerPage(
                   image: images[index],
+                  errorIllustration: widget.errorIllustration,
                   onZoomChanged: (zoomed) {
                     if (index == _index) setState(() => _zoomed = zoomed);
                   },
@@ -388,6 +398,7 @@ class _Controls extends StatelessWidget {
 class _AdaptiveViewerPage extends StatefulWidget {
   const _AdaptiveViewerPage({
     required this.images,
+    required this.errorIllustration,
     required this.title,
     required this.initialIndex,
     this.moreLabel,
@@ -395,6 +406,7 @@ class _AdaptiveViewerPage extends StatefulWidget {
   });
 
   final List<KezinGalleryImage> images;
+  final KezinIllustrationArt errorIllustration;
   final String? title;
   final int initialIndex;
   final String? moreLabel;
@@ -414,6 +426,7 @@ class _AdaptiveViewerPageState extends State<_AdaptiveViewerPage> {
     final viewer = KezinImageViewer(
       key: _viewer,
       images: widget.images,
+      errorIllustration: widget.errorIllustration,
       title: widget.title,
       initialIndex: widget.initialIndex,
       moreLabel: widget.moreLabel,

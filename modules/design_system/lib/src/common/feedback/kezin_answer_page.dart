@@ -5,42 +5,35 @@ import 'package:design_system/src/common/feedback/internal/kezin_answer_page_ann
 import 'package:design_system/src/common/feedback/internal/kezin_answer_page_status_symbol.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/illustrations/kezin_illustration.dart';
-import 'package:design_system/src/foundation/illustrations/kezin_illustrations.dart';
+import 'package:design_system/src/foundation/illustrations/kezin_illustration_art.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Figma property `Status` of `Shared/AnswerPage` and the illustration it
-/// shows by default.
+/// Figma property `Status` of `Shared/AnswerPage`.
 enum KezinAnswerPageStatus {
   /// The operation succeeded; next step as the primary action.
-  success(KezinIllustrations.success),
+  success,
 
   /// The operation or the data failed; retry as the primary action.
-  error(KezinIllustrations.error),
+  error,
 
   /// There is nothing yet; creation as the primary action.
-  empty(KezinIllustrations.empty),
+  empty,
 
   /// No connection; retry as the primary action. Not a loss of data.
-  offline(KezinIllustrations.offline),
+  offline,
 
   /// Still working: a turning status symbol, no actions.
-  loading(null);
-
-  const KezinAnswerPageStatus(this.illustration);
-
-  /// The Figma default `Illustration`; null for [loading], which shows the
-  /// status symbol.
-  final KezinIllustrations? illustration;
+  loading,
 }
 
 /// `Shared/AnswerPage`: the full-screen result of an operation or state of
 /// the data. A state inside a section is `KezinStateView`.
 ///
 /// A `Surface` page, padding 24 inside the safe area. The content (max 480
-/// wide) is centred in the height above the actions: the illustration of
-/// the [status] at 240 × 180 (for [KezinAnswerPageStatus.loading] the
+/// wide) is centred in the height above the actions: the [illustration]
+/// at 240 × 180 (for [KezinAnswerPageStatus.loading] the
 /// turning status symbol), then, gap 12 apart, the [title] (`headline/small`
 /// `On Surface`, a heading), the [description] (`body/large` `On Surface
 /// Variant`) and the optional [details] (`body/small` `On Surface
@@ -72,6 +65,10 @@ class KezinAnswerPage extends StatelessWidget {
          'Status=Loading has no actions and no illustration',
        ),
        assert(
+         status == KezinAnswerPageStatus.loading || illustration != null,
+         'A result page needs its illustration',
+       ),
+       assert(
          (primaryActionLabel == null || onPrimaryAction != null) &&
              (secondaryActionLabel == null || onSecondaryAction != null),
          'An action label needs its callback',
@@ -88,10 +85,11 @@ class KezinAnswerPage extends StatelessWidget {
   /// Figma `Details`; null is `Show Details=false`.
   final String? details;
 
-  /// Figma `Illustration` swap; null uses the illustration of the
-  /// [status]. Not allowed for [KezinAnswerPageStatus.loading], which shows
-  /// the status symbol.
-  final KezinIllustrations? illustration;
+  /// Figma `Illustration`: the scene the caller supplies (the design system
+  /// holds none). Required for every status but
+  /// [KezinAnswerPageStatus.loading], which shows the status symbol and
+  /// takes none.
+  final KezinIllustrationArt? illustration;
 
   /// Figma `Primary Action`; null hides it. Both labels null is
   /// `Show Actions=false`. A label needs its callback.
@@ -113,7 +111,7 @@ class KezinAnswerPage extends StatelessWidget {
     final loading = status == KezinAnswerPageStatus.loading;
     final details = this.details;
     // Null only for loading (asserted above).
-    final scene = illustration ?? status.illustration;
+    final scene = illustration;
     final primaryLabel = loading ? null : primaryActionLabel;
     final secondaryLabel = loading ? null : secondaryActionLabel;
     final hasActions = primaryLabel != null || secondaryLabel != null;

@@ -24,6 +24,9 @@ class SessionErrorPage extends StatelessWidget {
           status: failure is NoConnectionFailure
               ? KezinAnswerPageStatus.offline
               : KezinAnswerPageStatus.error,
+          illustration: failure is NoConnectionFailure
+              ? StatusIllustration.offline
+              : StatusIllustration.error,
           title: context.l10n.sessionLoadFailureTitle,
           description: failure.messageTextOrDefault(context),
           primaryActionLabel: context.l10n.retry,

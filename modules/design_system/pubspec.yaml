@@ -34,9 +34,6 @@ index_generator:
     - "src/foundation/theme/kezin_component_themes.dart"
     - "src/foundation/theme/kezin_text_theme.dart"
     - "src/**/internal/**"
-    - "src/foundation/tokens/kezin_illustration_colors.dart"
-    - "src/foundation/tokens/kezin_cover_art_colors.dart"
-    - "src/foundation/tokens/kezin_auth_hero_colors.dart"
   libraries:
     - directory_path: lib
       file_name: design_system
@@ -59,8 +56,6 @@ flutter:
     - assets/brand/
     - assets/icons/country_flags/
     - assets/icons/kezin/
-    - assets/illustrations/status/
-    - assets/media/
 
   fonts:
     - family: Roboto

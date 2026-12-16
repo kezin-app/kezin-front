@@ -81,7 +81,7 @@ void main() {
       'Loading',
     ]);
     expect(useCases['Illustration'], [
-      for (final scene in KezinIllustrations.values) scene.figmaType,
+      for (final (name, _) in StatusUseCases.scenes) name,
     ]);
     expect(useCases['Snackbar'], [
       'Neutral',
@@ -110,20 +110,28 @@ void main() {
           expect(first<KezinBanner>(tester).tone, tone, reason: reason),
     for (final MapEntry(key: name, value: type)
         in StatusUseCases.stateViewVariants.entries)
-      'StateView/$name': (tester, reason) =>
-          expect(first<KezinStateView>(tester).type, type, reason: reason),
+      'StateView/$name': (tester, reason) => expect(
+        first<KezinStateView>(tester).illustration,
+        type,
+        reason: reason,
+      ),
     for (final MapEntry(key: name, value: status)
         in StatusUseCases.answerPageVariants.entries)
       'AnswerPage/$name': (tester, reason) {
         final page = first<KezinAnswerPage>(tester);
         expect(page.status, status, reason: reason);
+        expect(
+          page.illustration,
+          StatusUseCases.answerPageIllustrations[status],
+          reason: reason,
+        );
         final loading = status == KezinAnswerPageStatus.loading;
         expect(page.primaryActionLabel == null, loading, reason: reason);
         expect(page.secondaryActionLabel == null, loading, reason: reason);
       },
-    for (final scene in KezinIllustrations.values)
-      'Illustration/${scene.figmaType}': (tester, reason) => expect(
-        first<KezinIllustration>(tester).illustration,
+    for (final (name, scene) in StatusUseCases.scenes)
+      'Illustration/$name': (tester, reason) => expect(
+        first<KezinIllustration>(tester).art,
         scene,
         reason: reason,
       ),

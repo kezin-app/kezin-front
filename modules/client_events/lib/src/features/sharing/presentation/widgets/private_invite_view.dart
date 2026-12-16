@@ -8,6 +8,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The body of a private link page: loading, "Invitation no longer valid",
 /// "Event cancelled", an error, or the restricted view with "Join". Needs a
@@ -34,7 +35,7 @@ class PrivateInviteView extends StatelessWidget {
         }
         if (state.invalid) {
           return SharingStateView(
-            type: KezinStateViewType.error,
+            illustration: StatusIllustration.serverError,
             title: l10n.privateInviteInvalidTitle,
             description: l10n.privateInviteInvalidDescription,
             actionLabel: l10n.eventPageBack,
@@ -44,9 +45,9 @@ class PrivateInviteView extends StatelessWidget {
         final loadFailure = state.loadFailure;
         if (loadFailure != null) {
           return SharingStateView(
-            type: loadFailure is NoConnectionFailure
-                ? KezinStateViewType.offline
-                : KezinStateViewType.error,
+            illustration: loadFailure is NoConnectionFailure
+                ? StatusIllustration.offline
+                : StatusIllustration.serverError,
             title: l10n.privateLinkLoadErrorTitle,
             description: loadFailure.invitationMessage(context),
             actionLabel: l10n.privateLinkRetry,

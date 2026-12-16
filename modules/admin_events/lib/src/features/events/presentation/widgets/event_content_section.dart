@@ -47,6 +47,7 @@ class EventContentSection extends StatelessWidget {
               images: photos,
               onImageTap: (index) => KezinImageViewer.show(
                 context,
+                errorIllustration: StatusIllustration.serverError,
                 images: photos,
                 title: l10n.eventSectionContent,
                 initialIndex: index,

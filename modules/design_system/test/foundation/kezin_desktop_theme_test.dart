@@ -4,12 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/desktop_harness.dart';
-import '../support/package_assets.dart';
+import '../support/fake_illustration.dart';
 
 const _options = [KezinSelectOption(value: 1, label: 'Cafe')];
 
 void main() {
-  usePackageAssets();
+  useFakeIllustration();
 
   Future<void> pump(
     WidgetTester tester,
@@ -116,6 +116,7 @@ void main() {
     Widget view() => Column(
       children: [
         KezinStateView(
+          illustration: fakeIllustration,
           title: 'Title',
           description: 'Description',
           actionLabel: 'Retry',

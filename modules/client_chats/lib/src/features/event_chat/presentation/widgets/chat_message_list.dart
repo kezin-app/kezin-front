@@ -5,6 +5,7 @@ import 'package:client_chats/src/features/event_chat/presentation/widgets/chat_m
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The messages, newest at the bottom (BRQ-09 S1 steps 1, 4). The list runs
 /// in reverse so it stays at the newest message; reaching its far end loads
@@ -73,6 +74,7 @@ class _EmptyChat extends StatelessWidget {
         constraints: BoxConstraints(minHeight: constraints.maxHeight),
         child: Center(
           child: KezinStateView(
+            illustration: StatusIllustration.empty,
             title: context.l10n.chatEmptyTitle,
             description: context.l10n.chatEmptyDescription,
           ),

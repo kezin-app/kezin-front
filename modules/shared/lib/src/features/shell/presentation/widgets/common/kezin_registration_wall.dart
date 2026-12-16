@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/presentation/illustrations/status_illustration.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 
 /// One thing an account unlocks, with the glyph that stands for it.
@@ -71,7 +72,7 @@ class KezinRegistrationWall extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: KezinSpacing.spacing24,
         children: [
-          const Center(child: KezinIllustration(KezinIllustrations.celebrate)),
+          const Center(child: KezinIllustration(StatusIllustration.celebrate)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,

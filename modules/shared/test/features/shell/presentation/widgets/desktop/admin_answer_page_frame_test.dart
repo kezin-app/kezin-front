@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/presentation/illustrations/status_illustration.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../../design_system/test/support/package_assets.dart';
@@ -12,6 +13,7 @@ void main() {
   Widget page() => AdminAnswerPageFrame(
     child: KezinAnswerPage(
       status: KezinAnswerPageStatus.error,
+      illustration: StatusIllustration.error,
       title: 'Title',
       description: 'Description',
       primaryActionLabel: 'Try again',

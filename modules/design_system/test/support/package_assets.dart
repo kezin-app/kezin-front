@@ -28,8 +28,14 @@ Directory packageDirectory(String path) =>
 /// which has no assets; then the asset channel serves the files from disk,
 /// but only those under a folder declared in `flutter: assets:`, so an
 /// undeclared or missing asset still fails.
-void usePackageAssets() {
-  if (!_startedFromWorkspaceRoot) return;
+///
+/// [inMemory] adds assets that exist only for the test (key -> content), for
+/// example a test scene: the design system holds no illustration of its own.
+/// With [inMemory] the channel is also served in the package directory, where
+/// every other key is read from the bundle `flutter test` wrote to
+/// `build/unit_test_assets`.
+void usePackageAssets({Map<String, String> inMemory = const {}}) {
+  if (!_startedFromWorkspaceRoot && inMemory.isEmpty) return;
 
   final declared = [
     for (final line in packageFile('pubspec.yaml').readAsLinesSync())
@@ -42,6 +48,16 @@ void usePackageAssets() {
         .setMockMessageHandler(_assetChannel, (message) async {
           if (message == null) return null;
           final key = Uri.decodeFull(utf8.decode(message.buffer.asUint8List()));
+          final memory = inMemory[key];
+          if (memory != null) {
+            return ByteData.sublistView(utf8.encode(memory));
+          }
+          if (!_startedFromWorkspaceRoot) {
+            final file = File('build/unit_test_assets/$key');
+            return file.existsSync()
+                ? ByteData.sublistView(file.readAsBytesSync())
+                : null;
+          }
           if (!key.startsWith(prefix)) return null;
           final path = key.substring(prefix.length);
           final file = packageFile(path);

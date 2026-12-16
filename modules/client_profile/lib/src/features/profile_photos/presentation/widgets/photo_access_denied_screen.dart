@@ -2,6 +2,7 @@ import 'package:client_profile/src/common/presentation/extensions/client_profile
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The full-screen state shown when access to the photo library is denied
 /// (BRQ-02 A20): why access is needed, "Open settings", and a way back. The
@@ -19,6 +20,7 @@ class PhotoAccessDeniedScreen extends StatelessWidget {
       body: SafeArea(
         child: KezinAnswerPage(
           status: KezinAnswerPageStatus.empty,
+          illustration: StatusIllustration.empty,
           title: l10n.photoAccessTitle,
           description: l10n.photoAccessDescription,
           primaryActionLabel: l10n.photoAccessOpenSettings,

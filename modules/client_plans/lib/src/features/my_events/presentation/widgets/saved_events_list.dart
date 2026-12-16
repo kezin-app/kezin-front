@@ -7,6 +7,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The "Saved" tab of My events (Q-SAVE): loading, the saved events, the
 /// empty state with "Find an event", or an error with "Retry". An unsave
@@ -72,9 +73,9 @@ class SavedEventsList extends StatelessWidget {
           if (failure != null) {
             return Center(
               child: KezinStateView(
-                type: failure is NoConnectionFailure
-                    ? KezinStateViewType.offline
-                    : KezinStateViewType.error,
+                illustration: failure is NoConnectionFailure
+                    ? StatusIllustration.offline
+                    : StatusIllustration.serverError,
                 title: l10n.planLoadErrorTitle,
                 description: failure is NoConnectionFailure
                     ? l10n.planOfflineDescription
@@ -92,6 +93,7 @@ class SavedEventsList extends StatelessWidget {
               builder: (physics) => PullableCenter(
                 physics: physics,
                 child: KezinStateView(
+                  illustration: StatusIllustration.empty,
                   title: l10n.planSavedEmptyTitle,
                   description: l10n.planSavedEmptyDescription,
                   actionLabel: l10n.planFindEvent,

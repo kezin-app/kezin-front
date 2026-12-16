@@ -7,6 +7,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The compliance section's start: one card per screen the role sees. The
@@ -34,6 +35,7 @@ class ComplianceHomeView extends StatelessWidget {
               ),
               if (state.status.isSuccess && state.entries.isEmpty)
                 KezinStateView(
+                  illustration: StatusIllustration.empty,
                   title: l10n.complianceHomeEmptyTitle,
                   description: l10n.complianceHomeEmptyDescription,
                 ),

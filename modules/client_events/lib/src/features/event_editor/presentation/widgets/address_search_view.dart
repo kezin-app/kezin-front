@@ -6,6 +6,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// Address search with a map point (BRQ-04 S7.5, R6). When the search is
 /// unavailable the typed address can still be used, without a point
@@ -53,6 +54,7 @@ class AddressSearchView extends StatelessWidget {
             else if (state.status.isSuccess && state.results.isEmpty)
               KezinAnswerPage(
                 status: KezinAnswerPageStatus.empty,
+                illustration: StatusIllustration.empty,
                 title: l10n.eventPlaceAddressNoResults,
                 description: '',
               )

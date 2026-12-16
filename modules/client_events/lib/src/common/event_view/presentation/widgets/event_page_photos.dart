@@ -60,6 +60,7 @@ class EventPagePhotos extends StatelessWidget {
         KezinImageViewer.show(
           context,
           title: title,
+          errorIllustration: StatusIllustration.serverError,
           images: images,
           initialIndex: index,
           moreLabel: anyReportable ? l10n.eventPageMenu : null,

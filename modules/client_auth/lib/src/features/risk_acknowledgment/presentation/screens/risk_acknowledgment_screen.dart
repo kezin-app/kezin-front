@@ -98,6 +98,9 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                 status: failure is NoConnectionFailure
                     ? KezinAnswerPageStatus.offline
                     : KezinAnswerPageStatus.error,
+                illustration: failure is NoConnectionFailure
+                    ? StatusIllustration.offline
+                    : StatusIllustration.error,
                 title: l10n.riskAckLoadErrorTitle,
                 description: failure.messageTextOrDefault(context),
                 primaryActionLabel: l10n.registrationRetry,

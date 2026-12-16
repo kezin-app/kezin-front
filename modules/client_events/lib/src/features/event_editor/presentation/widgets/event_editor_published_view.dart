@@ -3,6 +3,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
+import 'package:shared/shared.dart';
 
 /// What a publication ended with (BRQ-04 S1.5, S4): «Встреча опубликована»
 /// for an event that is live, «Отправлена на проверку» for a Public Event
@@ -30,6 +31,7 @@ class EventEditorPublishedView extends StatelessWidget {
     if (published.underReview) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.success,
+        illustration: StatusIllustration.success,
         title: l10n.eventEditorUnderReviewTitle,
         description: l10n.eventEditorUnderReviewMessage,
         primaryActionLabel: l10n.eventEditorToEvent,
@@ -41,6 +43,7 @@ class EventEditorPublishedView extends StatelessWidget {
     final private = visibility == DraftVisibility.private;
     return KezinAnswerPage(
       status: KezinAnswerPageStatus.success,
+      illustration: StatusIllustration.success,
       title: l10n.eventEditorPublishedTitle,
       description: private
           ? l10n.eventEditorPublishedPrivate

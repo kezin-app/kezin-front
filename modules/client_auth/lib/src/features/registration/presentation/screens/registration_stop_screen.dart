@@ -6,6 +6,7 @@ import 'package:client_auth/src/features/registration/domain/failures/registrati
 import 'package:client_auth/src/features/registration/presentation/extensions/registration_failure_text_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The full-screen stop after the backend refused the age (BRQ-01 A14,
 /// AC10, D5): under 18 (`UNDER_MINIMUM_AGE`), or a flagged identity
@@ -27,6 +28,7 @@ class RegistrationStopScreen extends StatelessWidget {
       body: SafeArea(
         child: KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
+          illustration: StatusIllustration.error,
           title: switch (failure) {
             UnderMinimumAgeFailure() => l10n.registrationUnderAgeTitle,
             RegistrationBlockedFailure() => l10n.registrationBlockedTitle,

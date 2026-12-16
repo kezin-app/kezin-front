@@ -7,14 +7,14 @@ import 'package:material_ui/material_ui.dart';
 /// the way back to the queue, since retrying a wrong address never helps.
 class ModerationErrorState extends StatelessWidget {
   const ModerationErrorState({
-    required this.type,
+    required this.illustration,
     required this.title,
     required this.description,
     required this.onRetry,
     super.key,
   });
 
-  final KezinStateViewType type;
+  final KezinIllustrationArt illustration;
   final String title;
   final String description;
 
@@ -31,7 +31,7 @@ class ModerationErrorState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           KezinStateView(
-            type: type,
+            illustration: illustration,
             title: title,
             description: description,
             actionLabel: onRetry == null

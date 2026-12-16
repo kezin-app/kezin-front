@@ -308,7 +308,7 @@ class _Content extends StatelessWidget {
       case NotificationCenterStatus.failed:
         return Center(
           child: KezinStateView(
-            type: KezinStateViewType.error,
+            illustration: StatusIllustration.serverError,
             title: context.l10n.notificationsLoadFailedTitle,
             description: context.l10n.notificationsLoadFailedDescription,
             actionLabel: context.l10n.notificationsRetry,
@@ -328,6 +328,7 @@ class _Content extends StatelessWidget {
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Center(
                     child: KezinStateView(
+                      illustration: StatusIllustration.empty,
                       title: context.l10n.notificationsEmptyTitle,
                       description: context.l10n.notificationsEmptyDescription,
                     ),
