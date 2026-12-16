@@ -47,3 +47,27 @@ a key of the English template (or has an extra one), or when a message uses a
 word banned by project rule 4 («проверено», «безопасно», "checked" and their
 forms). The release build and deploy targets in the `Makefile` run `make check`
 first.
+
+`validation/check_brand.dart` (run by `make check`) finds every brand word in
+the tracked files outside `config/` and `test/fixtures/brand/`. The words are
+derived from `config/brand/brand.production.json` (`--brand-file <path>` picks
+another file, such as the dummy brand): the distinctive parts of the app names,
+the organization, the bundle id and the hosts, lower-case. Generic parts
+(`app`, `www`, `kz`, `mobile`, `admin`, ...) never become words. Matching is
+case-insensitive and finds a word inside identifiers (`<Brand>Button`,
+`<brand>_button`), file and folder names, strings, comments, ARB messages and
+`@description` metadata, native files, workflows, docs and tests. The Kazakh
+word «кезін» is Cyrillic and never matches.
+
+It is a report for now: it prints counts by category (class prefix and
+identifiers, file names, strings and URLs, ARB, comments, native, workflows,
+docs, tests, generated code) and by package, and exits 0. `--details` lists
+file, line and category of every occurrence, `--fail` exits 1 when anything is
+found (the failing mode comes with step 9 of the brand-free plan). Files that
+`apply_config.dart` writes hold brand values by design: the check asks the
+generator for its output list and ignores the brand values on a line of those
+files, but still reports any other brand word there (a comment). Generated
+Dart code is its own category: names disappear when the generator runs again
+after a rename, and values copied from a source (a `servers.url` of an OpenAPI
+contract, an ARB message, an asset path) are listed with the source file,
+because they can only be fixed there. Binary files and lock files are skipped.

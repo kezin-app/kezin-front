@@ -147,8 +147,8 @@ validation paths required to complete the request.
   `GOOGLE_IOS_CLIENT_ID` and commit the result. Run and build targets warn
   when it is stale; CI fails on it (`apply_config.dart --check`).
 - `make check`: run every validator (config freshness, ARB completeness and
-  banned words, hardcoded UI strings, design tokens). Release builds and
-  deploys run it first.
+  banned words, hardcoded UI strings, design tokens, brand words in report
+  mode). Release builds and deploys run it first.
 - Every run, build and test passes the brand values, next to the env file:
   `--dart-define-from-file=config/brand/brand.<flavor>.json` (a relative path
   from the folder the command runs in). Without it `BrandConfig` is empty.
@@ -171,6 +171,11 @@ validation paths required to complete the request.
   message. `make check` runs it with the other validators.
 - `dart run tool/validation/check_design_tokens.dart`: reject colour
   literals and theme lookups outside the design system tokens and theme.
+- `dart run tool/validation/check_brand.dart [--details] [--fail]
+  [--brand-file <path>]`: find the brand words (derived from
+  `config/brand/brand.production.json`) outside `config/`. Report mode only
+  for now: it prints counts by category and package and exits 0; `--fail` is
+  for the later failing mode.
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:
   regenerate package code.
 - `cd <package> && flutter gen-l10n`: regenerate package-local localization.
