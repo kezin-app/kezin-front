@@ -17,52 +17,55 @@ const _permissionKeys = [
 ];
 
 const _calendarEn =
-    '{appName} adds an event you join to your calendar only when you tap '
-    '"Add to calendar". {appName} does not read your calendar.';
+    'The app adds an event you join to your calendar only when you tap "Add '
+    'to calendar". It does not read your calendar.';
 const _calendarKk =
-    '{appName} сіз қосылған кездесуді күнтізбеңізге тек «Күнтізбеге қосу» '
-    'түймесін басқанда ғана қосады. {appName} күнтізбеңізді оқымайды.';
+    'Қолданба сіз қосылған кездесуді күнтізбеңізге тек «Күнтізбеге қосу» '
+    'түймесін басқанда ғана қосады. Ол күнтізбеңізді оқымайды.';
 const _calendarRu =
-    '{appName} добавляет встречу, к которой вы присоединились, в ваш '
-    'календарь только когда вы нажимаете «Добавить в календарь». {appName} не '
+    'Приложение добавляет встречу, к которой вы присоединились, в ваш '
+    'календарь только когда вы нажимаете «Добавить в календарь». Оно не '
     'читает ваш календарь.';
 
 /// The permission prompts per language. `en` is also the base text of
-/// `Info.plist`. Each takes the app name from the brand file.
+/// `Info.plist`. The confirmed texts name no app ("the app"); a text may still
+/// use `{appName}`, which takes the name from the brand file.
 const _texts = <String, Map<String, String>>{
   'en': {
     'NSCalendarsUsageDescription': _calendarEn,
     'NSCalendarsWriteOnlyAccessUsageDescription': _calendarEn,
     'NSCameraUsageDescription':
-        '{appName} uses the camera only to scan the QR code of an event you '
+        'The app uses the camera only to scan the QR code of an event you '
         'came to. Nothing is recorded or stored.',
     'NSLocationAlwaysAndWhenInUseUsageDescription':
-        '{appName} uses your approximate location only while the app is '
-        'open, to put the events closest to you first. It stays on your phone '
-        'and is not stored.',
+        'The app uses your approximate location only while it is open, to '
+        'put the events closest to you first. Your location stays on your '
+        'phone and is not stored.',
     'NSLocationWhenInUseUsageDescription':
-        '{appName} uses your approximate location only to put the events '
-        'closest to you first. It stays on your phone and is not stored.',
+        'The app uses your approximate location only to put the events '
+        'closest to you first. Your location stays on your phone and is not '
+        'stored.',
     'NSPhotoLibraryUsageDescription':
-        '{appName} lets you choose photos from your library for your profile, '
-        'for events and for reports. Only the photos you choose are uploaded.',
+        'The app lets you choose photos from your library for your profile, '
+        'for events and for reports. Only the photos you choose are '
+        'uploaded.',
   },
   'kk': {
     'NSCalendarsUsageDescription': _calendarKk,
     'NSCalendarsWriteOnlyAccessUsageDescription': _calendarKk,
     'NSCameraUsageDescription':
-        '{appName} камераны тек өзіңіз келген кездесудің QR кодын сканерлеу '
+        'Қолданба камераны тек өзіңіз келген кездесудің QR кодын сканерлеу '
         'үшін ғана пайдаланады. Ештеңе жазылмайды және сақталмайды.',
     'NSLocationAlwaysAndWhenInUseUsageDescription':
-        '{appName} шамамен орналасқан жеріңізді тек қолданба ашық тұрғанда, '
-        'өзіңізге ең жақын кездесулерді бірінші көрсету үшін ғана пайдаланады. '
-        'Ол телефоныңызда қалады және сақталмайды.',
+        'Қолданба шамамен орналасқан жеріңізді тек өзі ашық тұрғанда, '
+        'өзіңізге ең жақын кездесулерді бірінші көрсету үшін ғана '
+        'пайдаланады. Орналасқан жер телефоныңызда қалады және сақталмайды.',
     'NSLocationWhenInUseUsageDescription':
-        '{appName} шамамен орналасқан жеріңізді тек өзіңізге ең жақын '
-        'кездесулерді бірінші көрсету үшін ғана пайдаланады. Ол телефоныңызда '
-        'қалады және сақталмайды.',
+        'Қолданба шамамен орналасқан жеріңізді тек өзіңізге ең жақын '
+        'кездесулерді бірінші көрсету үшін ғана пайдаланады. Орналасқан жер '
+        'телефоныңызда қалады және сақталмайды.',
     'NSPhotoLibraryUsageDescription':
-        '{appName} профиль, кездесулер және шағымдар үшін кітапханаңыздан '
+        'Қолданба профиль, кездесулер және шағымдар үшін кітапханаңыздан '
         'фото таңдауға мүмкіндік береді. Тек өзіңіз таңдаған фотолар '
         'жүктеледі.',
   },
@@ -70,19 +73,19 @@ const _texts = <String, Map<String, String>>{
     'NSCalendarsUsageDescription': _calendarRu,
     'NSCalendarsWriteOnlyAccessUsageDescription': _calendarRu,
     'NSCameraUsageDescription':
-        '{appName} использует камеру только для сканирования QR-кода '
+        'Приложение использует камеру только для сканирования QR-кода '
         'встречи, на которую вы пришли. Ничего не записывается и не '
         'сохраняется.',
     'NSLocationAlwaysAndWhenInUseUsageDescription':
-        '{appName} использует ваше примерное местоположение только пока '
-        'приложение открыто, чтобы показать ближайшие к вам встречи первыми. '
-        'Оно остаётся на вашем телефоне и не сохраняется.',
+        'Приложение использует ваше примерное местоположение только пока '
+        'открыто, чтобы показать ближайшие к вам встречи первыми. '
+        'Местоположение остаётся на вашем телефоне и не сохраняется.',
     'NSLocationWhenInUseUsageDescription':
-        '{appName} использует ваше примерное местоположение только чтобы '
-        'показать ближайшие к вам встречи первыми. Оно остаётся на вашем '
-        'телефоне и не сохраняется.',
+        'Приложение использует ваше примерное местоположение только чтобы '
+        'показать ближайшие к вам встречи первыми. Местоположение остаётся '
+        'на вашем телефоне и не сохраняется.',
     'NSPhotoLibraryUsageDescription':
-        '{appName} позволяет выбрать фото из вашей библиотеки для профиля, '
+        'Приложение позволяет выбрать фото из вашей библиотеки для профиля, '
         'встреч и жалоб. Загружаются только выбранные вами фото.',
   },
 };
