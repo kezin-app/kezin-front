@@ -214,7 +214,7 @@ jobs:
             fi
             echo "::group::flutter test ${package}"
             flutter test "${package}" \
-              --dart-define-from-file=config/brand/brand.development.json
+              --dart-define-from-file=config/brand/brand.production.json
             echo "::endgroup::"
           done
 

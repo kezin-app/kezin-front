@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// `BrandConfig` reads compile-time defines, so these tests only pass in a
 /// run that received a brand file: `flutter test --dart-define-from-file=
-/// config/brand/brand.development.json` (`make`, `run_all_tests.sh` and
+/// config/brand/brand.production.json` (`run_all_tests.sh` and
 /// `run_changed_tests.dart` do it). An empty value means an entry point forgot
 /// the brand file.
 void main() {

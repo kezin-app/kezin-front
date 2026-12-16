@@ -31,9 +31,7 @@ Future<void> main(List<String> arguments) async {
         packageDirectory.uri.resolve('pubspec.yaml'),
       ).readAsStringSync(),
     );
-    final dependencies = pubspec is YamlMap ? pubspec['dependencies'] : null;
-    final isFlutterPackage =
-        dependencies is YamlMap && dependencies.containsKey('flutter');
+    final isFlutterPackage = pubspec is YamlMap && usesFlutterTest(pubspec);
 
     stdout.writeln('\n==> $packagePath');
     if (isFlutterPackage) {
@@ -59,6 +57,20 @@ Future<void> main(List<String> arguments) async {
   }
 
   stdout.writeln('\nAll changed-package tests passed.');
+}
+
+/// Whether `flutter test` runs the package: it depends on Flutter, or only its
+/// tests do (the `brand` package lists `flutter_test` as a dev dependency).
+bool usesFlutterTest(YamlMap pubspec) {
+  for (final section in const ['dependencies', 'dev_dependencies']) {
+    final dependencies = pubspec[section];
+    if (dependencies is YamlMap &&
+        (dependencies.containsKey('flutter') ||
+            dependencies.containsKey('flutter_test'))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /// The workspace root itself, returned when `tool/**` or `test/**`
@@ -116,14 +128,14 @@ List<String> testPackagePathsForChangedFiles(
 
 /// Every test run passes the brand values (`BrandConfig` reads them as
 /// defines). `--brand-file <path>` picks another file, for example the dummy
-/// brand of `test/fixtures/brand/`; the default is the development brand.
+/// brand of `test/fixtures/brand/`; the default is the production brand.
 File _brandFile(Directory repositoryRoot, List<String> arguments) {
   final index = arguments.indexOf('--brand-file');
   if (index != -1 && index + 1 >= arguments.length) {
     _usageError('Missing value after --brand-file.');
   }
   final path = index == -1
-      ? 'config/brand/brand.development.json'
+      ? 'config/brand/brand.production.json'
       : arguments[index + 1];
   final file = File.fromUri(repositoryRoot.uri.resolve(path));
   if (!file.existsSync()) _usageError('Brand file not found: $path');

@@ -80,7 +80,7 @@ its own `--dart-define`, read from the committed brand file (brand values are
 not secrets). A test of one package passes it by hand:
 
 ```sh
-flutter test modules/shared --dart-define-from-file=config/brand/brand.development.json
+flutter test modules/shared --dart-define-from-file=config/brand/brand.production.json
 ```
 
 ## Generated native files

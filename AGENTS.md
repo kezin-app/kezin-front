@@ -157,7 +157,7 @@ validation paths required to complete the request.
   `--dart-define-from-file=config/brand/brand.<flavor>.json` (a relative path
   from the folder the command runs in). Without it `BrandConfig` is empty.
   Per-package tests:
-  `flutter test modules/<package> --dart-define-from-file=config/brand/brand.development.json`.
+  `flutter test modules/<package> --dart-define-from-file=config/brand/brand.production.json`.
   `./tool/scripts/run_all_tests.sh` and `tool/validation/run_changed_tests.dart`
   pass it themselves (`BRAND_FILE` / `--brand-file` pick another file, such as
   the dummy brand `test/fixtures/brand/brand.ci.json`). Fastlane and the CI
@@ -166,7 +166,7 @@ validation paths required to complete the request.
 - `dart analyze`: run workspace static analysis.
 - `dart format .`: format Dart sources using the standard formatter.
 - `./tool/scripts/run_all_tests.sh`: run every app and module test suite.
-- `flutter test modules/core --dart-define-from-file=config/brand/brand.development.json`:
+- `flutter test modules/core --dart-define-from-file=config/brand/brand.production.json`:
   test one package; replace the path as needed.
 - `dart run tool/validation/check_hardcoded_ui_strings.dart`: reject
   user-facing literals.

@@ -8,7 +8,7 @@ cd "$repository_root"
 # Every run passes the brand values (BrandConfig reads them as defines); a run
 # without them sees empty strings. BRAND_FILE picks another brand file, for
 # example the dummy brand of test/fixtures/brand/.
-brand_file="${BRAND_FILE:-config/brand/brand.development.json}"
+brand_file="${BRAND_FILE:-config/brand/brand.production.json}"
 if [[ ! -f "$brand_file" ]]; then
   echo "Brand file not found: $brand_file" >&2
   exit 1

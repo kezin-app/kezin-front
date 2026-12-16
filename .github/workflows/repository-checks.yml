@@ -83,7 +83,7 @@ jobs:
       - name: Check Widgetbook catalogue coverage
         run: |
           flutter test apps/widgetbook/test/catalogue_coverage_test.dart \
-            --dart-define-from-file=config/brand/brand.development.json
+            --dart-define-from-file=config/brand/brand.production.json
 
       - name: Run tests for changed packages
         env:

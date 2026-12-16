@@ -44,7 +44,7 @@ void main() {
       'name: y\n',
     );
     copyPaths(workspace, root, [
-      'config/brand/brand.development.json',
+      'config/brand/brand.production.json',
       'test/fixtures/brand/brand.ci.json',
     ]);
   });
@@ -62,12 +62,12 @@ void main() {
         },
       );
 
-  test('runs flutter test per package with the development brand', () async {
+  test('runs flutter test per package with the production brand', () async {
     final result = await run();
 
     expect(result.exitCode, 0, reason: '${result.stderr}');
     final calls = log.readAsLinesSync();
-    const brand = '--dart-define-from-file=config/brand/brand.development.json';
+    const brand = '--dart-define-from-file=config/brand/brand.production.json';
     expect(
       calls,
       contains(
@@ -138,7 +138,7 @@ void main() {
     for (final package in ['apps', 'modules', 'config', 'packages']) {
       Directory('${root.path}/$package').deleteSync(recursive: true);
     }
-    copyPaths(workspace, root, ['config/brand/brand.development.json']);
+    copyPaths(workspace, root, ['config/brand/brand.production.json']);
 
     final result = await run();
 
