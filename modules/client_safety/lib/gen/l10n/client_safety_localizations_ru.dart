@@ -28,7 +28,7 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   }
 
   @override
-  String get reportFormSubjectPlatform => 'Kezin';
+  String get reportFormSubjectPlatform => 'Приложение';
 
   @override
   String get reportFormCommentLabel => 'Комментарий';
@@ -58,7 +58,7 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   String get reportFormOfflineDateConfirm => 'Выбрать';
 
   @override
-  String get reportFormContact => 'Kezin может связаться со мной';
+  String get reportFormContact => 'Со мной можно связаться по этой жалобе';
 
   @override
   String get reportFormNoteDefault =>

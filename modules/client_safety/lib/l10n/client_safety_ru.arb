@@ -18,7 +18,7 @@
       }
     }
   },
-  "reportFormSubjectPlatform": "Kezin",
+  "reportFormSubjectPlatform": "Приложение",
   "reportFormCommentLabel": "Комментарий",
   "reportFormCommentHelper": "Опишите, что произошло: от 20 до 1000 символов.",
   "reportFormCommentTooShort": "Напишите не меньше 20 символов.",
@@ -34,7 +34,7 @@
   "reportFormOffline": "Это случилось на встрече офлайн",
   "reportFormOfflineDate": "Дата встречи",
   "reportFormOfflineDateConfirm": "Выбрать",
-  "reportFormContact": "Kezin может связаться со мной",
+  "reportFormContact": "Со мной можно связаться по этой жалобе",
   "reportFormNoteDefault": "Не добавляйте лишние персональные данные.",
   "reportFormNoteOffline": "Если это случилось на встрече офлайн, другой человек может догадаться, кто пожаловался.",
   "reportFormEmergencyTitle": "Если вам угрожает опасность сейчас, звоните 112.",

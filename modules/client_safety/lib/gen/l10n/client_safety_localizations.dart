@@ -131,7 +131,7 @@ abstract class ClientSafetyLocalizations {
   /// No description provided for @reportFormSubjectPlatform.
   ///
   /// In en, this message translates to:
-  /// **'Kezin'**
+  /// **'The app'**
   String get reportFormSubjectPlatform;
 
   /// No description provided for @reportFormCommentLabel.
@@ -185,7 +185,7 @@ abstract class ClientSafetyLocalizations {
   /// No description provided for @reportFormContact.
   ///
   /// In en, this message translates to:
-  /// **'Kezin may contact me'**
+  /// **'I can be contacted about this report'**
   String get reportFormContact;
 
   /// No description provided for @reportFormNoteDefault.
