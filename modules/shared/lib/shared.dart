@@ -1,6 +1,7 @@
 library;
 
 export 'gen/l10n/shared_localizations.dart';
+export 'src/common/branding/brand_wordmark.dart';
 export 'src/common/extensions/di_context_x.dart';
 export 'src/common/extensions/string_x.dart';
 export 'src/common/localization/supported_locale_resolver.dart';

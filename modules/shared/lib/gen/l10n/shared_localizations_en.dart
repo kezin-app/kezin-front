@@ -58,9 +58,6 @@ class SharedLocalizationsEn extends SharedLocalizations {
   String get shellMainNavigation => 'Main navigation';
 
   @override
-  String get shellWordmark => 'kezin';
-
-  @override
   String get adminPageBack => 'Back';
 
   @override

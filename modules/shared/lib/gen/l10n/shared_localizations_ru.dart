@@ -58,9 +58,6 @@ class SharedLocalizationsRu extends SharedLocalizations {
   String get shellMainNavigation => 'Основная навигация';
 
   @override
-  String get shellWordmark => 'kezin';
-
-  @override
   String get adminPageBack => 'Назад';
 
   @override

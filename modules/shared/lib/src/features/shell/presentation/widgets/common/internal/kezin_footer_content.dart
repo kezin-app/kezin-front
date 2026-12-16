@@ -3,7 +3,7 @@ import 'dart:ui' show SemanticsRole;
 
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/branding/brand_wordmark.dart';
 import 'package:shared/src/features/shell/presentation/widgets/common/kezin_footer_link.dart';
 
 /// The content both footers share: on `Surface` (full width) with
@@ -76,7 +76,7 @@ class KezinFooterContent extends StatelessWidget {
                             ConstrainedBox(
                               constraints: BoxConstraints(maxWidth: row / 2),
                               child: Text(
-                                context.l10n.shellWordmark,
+                                brandWordmark,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: context.kezinText.headlineMedium
