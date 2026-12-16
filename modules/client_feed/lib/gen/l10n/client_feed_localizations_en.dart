@@ -12,7 +12,9 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   ClientFeedLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get onboardingTitle => 'Welcome to Kezin';
+  String onboardingTitle(String appName) {
+    return 'Welcome to $appName';
+  }
 
   @override
   String get onboardingDescription =>
@@ -50,7 +52,7 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
 
   @override
   String get nearYouExplanationBody =>
-      'Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.';
+      'The app uses your approximate location only to put events closest to you first. Your location stays on your phone and is not stored.';
 
   @override
   String get nearYouExplanationAllow => 'Allow';
@@ -85,7 +87,7 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
       'The feed shows events of the whole city.';
 
   @override
-  String get nearYouSettingsTitle => 'Location is off for Kezin';
+  String get nearYouSettingsTitle => 'Location is off for the app';
 
   @override
   String get nearYouSettingsMessage =>

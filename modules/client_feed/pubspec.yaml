@@ -14,6 +14,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
+  brand:
+    path: ../../config/brand
   core:
     path: ../core
   design_system:

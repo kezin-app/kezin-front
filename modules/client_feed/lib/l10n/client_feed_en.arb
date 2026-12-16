@@ -1,8 +1,13 @@
 {
   "@@locale": "en",
-  "onboardingTitle": "Welcome to Kezin",
+  "onboardingTitle": "Welcome to {appName}",
   "@onboardingTitle": {
-    "description": "Title of the guest onboarding (BRQ-01 S1)."
+    "description": "Title of the guest onboarding (BRQ-01 S1).",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
   },
   "onboardingDescription": "Pick your city and what you like, and the feed will fit you. You can skip this. Your choices stay on this phone and no account is needed.",
   "@onboardingDescription": {
@@ -48,7 +53,7 @@
   "@nearYouExplanationTitle": {
     "description": "Title of the explanation shown before the location dialog (consent C2)."
   },
-  "nearYouExplanationBody": "Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.",
+  "nearYouExplanationBody": "The app uses your approximate location only to put events closest to you first. Your location stays on your phone and is not stored.",
   "@nearYouExplanationBody": {
     "description": "Body of the explanation: approximate location, on the device, not stored."
   },
@@ -92,7 +97,7 @@
   "@districtPickerEmptyDescription": {
     "description": "Empty description of the district picker."
   },
-  "nearYouSettingsTitle": "Location is off for Kezin",
+  "nearYouSettingsTitle": "Location is off for the app",
   "@nearYouSettingsTitle": {
     "description": "Title of the banner shown when location is denied permanently."
   },

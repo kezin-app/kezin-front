@@ -12,7 +12,9 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   ClientFeedLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get onboardingTitle => 'Kezin-ге қош келдіңіз';
+  String onboardingTitle(String appName) {
+    return '$appName қолданбасына қош келдіңіз';
+  }
 
   @override
   String get onboardingDescription =>
@@ -50,7 +52,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get nearYouExplanationBody =>
-      'Kezin шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Ол телефонда қалады және сақталмайды.';
+      'Қолданба шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Орналасқан жер телефонда қалады және сақталмайды.';
 
   @override
   String get nearYouExplanationAllow => 'Рұқсат ету';
@@ -85,7 +87,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
       'Лентада бүкіл қаланың іс-шаралары көрсетіледі.';
 
   @override
-  String get nearYouSettingsTitle => 'Kezin үшін геолокация өшірулі';
+  String get nearYouSettingsTitle => 'Қолданба үшін геолокация өшірулі';
 
   @override
   String get nearYouSettingsMessage =>

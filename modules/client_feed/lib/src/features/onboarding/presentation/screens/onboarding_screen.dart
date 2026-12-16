@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:brand/brand_config.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/onboarding/presentation/blocs/onboarding/onboarding_bloc.dart';
 import 'package:core/core.dart';
@@ -63,7 +64,7 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
                 padding: const EdgeInsets.all(KezinSpacing.spacing24),
                 children: [
                   Text(
-                    l10n.onboardingTitle,
+                    l10n.onboardingTitle(BrandConfig.appName),
                     style: context.kezinText.headlineSmall?.copyWith(
                       color: context.kezinColors.onSurface,
                     ),
