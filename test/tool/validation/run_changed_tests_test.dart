@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 import '../../../tool/validation/run_changed_tests.dart';
 
@@ -17,6 +18,23 @@ void main() {
     if (repository.existsSync()) {
       repository.deleteSync(recursive: true);
     }
+  });
+
+  test('runs a package with flutter tests through flutter test', () {
+    YamlMap load(String source) => loadYaml(source) as YamlMap;
+
+    expect(
+      usesFlutterTest(load('dependencies:\n  flutter:\n    sdk: flutter')),
+      isTrue,
+    );
+    expect(
+      usesFlutterTest(
+        load('dev_dependencies:\n  flutter_test:\n    sdk: flutter'),
+      ),
+      isTrue,
+    );
+    expect(usesFlutterTest(load('dev_dependencies:\n  test: ^1.0.0')), isFalse);
+    expect(usesFlutterTest(load('name: plain')), isFalse);
   });
 
   test('returns each changed testable package once in sorted order', () {

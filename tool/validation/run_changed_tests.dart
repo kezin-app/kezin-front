@@ -31,9 +31,7 @@ Future<void> main(List<String> arguments) async {
         packageDirectory.uri.resolve('pubspec.yaml'),
       ).readAsStringSync(),
     );
-    final dependencies = pubspec is YamlMap ? pubspec['dependencies'] : null;
-    final isFlutterPackage =
-        dependencies is YamlMap && dependencies.containsKey('flutter');
+    final isFlutterPackage = pubspec is YamlMap && usesFlutterTest(pubspec);
 
     stdout.writeln('\n==> $packagePath');
     if (isFlutterPackage) {
@@ -59,6 +57,20 @@ Future<void> main(List<String> arguments) async {
   }
 
   stdout.writeln('\nAll changed-package tests passed.');
+}
+
+/// Whether `flutter test` runs the package: it depends on Flutter, or only its
+/// tests do (the `brand` package lists `flutter_test` as a dev dependency).
+bool usesFlutterTest(YamlMap pubspec) {
+  for (final section in const ['dependencies', 'dev_dependencies']) {
+    final dependencies = pubspec[section];
+    if (dependencies is YamlMap &&
+        (dependencies.containsKey('flutter') ||
+            dependencies.containsKey('flutter_test'))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /// The workspace root itself, returned when `tool/**` or `test/**`
