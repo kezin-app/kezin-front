@@ -18,7 +18,7 @@
       }
     }
   },
-  "reportFormSubjectPlatform": "Kezin",
+  "reportFormSubjectPlatform": "Қолданба",
   "reportFormCommentLabel": "Пікір",
   "reportFormCommentHelper": "Не болғанын сипаттаңыз: 20-дан 1000 таңбаға дейін.",
   "reportFormCommentTooShort": "Кемінде 20 таңба жазыңыз.",
@@ -34,7 +34,7 @@
   "reportFormOffline": "Бұл офлайн кездесуде болды",
   "reportFormOfflineDate": "Кездесу күні",
   "reportFormOfflineDateConfirm": "Таңдау",
-  "reportFormContact": "Kezin менімен байланыса алады",
+  "reportFormContact": "Менімен осы шағым бойынша байланысуға болады",
   "reportFormNoteDefault": "Артық жеке деректерді қоспаңыз.",
   "reportFormNoteOffline": "Егер бұл офлайн кездесуде болса, екінші адам кімнің шағымданғанын болжауы мүмкін.",
   "reportFormEmergencyTitle": "Қазір қауіп төніп тұрса, 112-ге қоңырау шалыңыз.",

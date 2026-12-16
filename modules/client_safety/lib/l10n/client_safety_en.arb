@@ -18,7 +18,7 @@
       }
     }
   },
-  "reportFormSubjectPlatform": "Kezin",
+  "reportFormSubjectPlatform": "The app",
   "reportFormCommentLabel": "Comment",
   "reportFormCommentHelper": "Describe what happened: 20 to 1000 characters.",
   "reportFormCommentTooShort": "Write at least 20 characters.",
@@ -34,7 +34,7 @@
   "reportFormOffline": "This happened at an offline meetup",
   "reportFormOfflineDate": "Date of the meetup",
   "reportFormOfflineDateConfirm": "Choose",
-  "reportFormContact": "Kezin may contact me",
+  "reportFormContact": "I can be contacted about this report",
   "reportFormNoteDefault": "Do not add extra personal data.",
   "reportFormNoteOffline": "If this happened at an offline meetup, the other person may guess who reported it.",
   "reportFormEmergencyTitle": "If you are in danger now, call 112.",
