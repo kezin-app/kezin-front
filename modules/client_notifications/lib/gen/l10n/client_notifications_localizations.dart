@@ -269,7 +269,7 @@ abstract class ClientNotificationsLocalizations {
   /// Consent C5 description; {count} is the 7-day limit (BRQ-10 R3).
   ///
   /// In en, this message translates to:
-  /// **'Event picks and Kezin news, at most {count} in 7 days.'**
+  /// **'Event picks and news from the app, at most {count} in 7 days.'**
   String notificationSettingsMarketingDescription(int count);
 
   /// Story 110.4 notification settings (BRQ-10 R1, S2).

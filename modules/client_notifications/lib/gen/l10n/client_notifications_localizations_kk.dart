@@ -105,7 +105,7 @@ class ClientNotificationsLocalizationsKk
 
   @override
   String notificationSettingsMarketingDescription(int count) {
-    return 'Кездесулер іріктемесі мен Kezin жаңалықтары, 7 күнде $count реттен артық емес.';
+    return 'Кездесулер іріктемесі мен қолданба жаңалықтары, 7 күнде $count реттен артық емес.';
   }
 
   @override

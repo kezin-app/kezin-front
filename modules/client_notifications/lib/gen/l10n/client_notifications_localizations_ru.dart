@@ -104,7 +104,7 @@ class ClientNotificationsLocalizationsRu
 
   @override
   String notificationSettingsMarketingDescription(int count) {
-    return 'Подборки встреч и новости Kezin, не чаще $count раз за 7 дней.';
+    return 'Подборки встреч и новости приложения, не чаще $count раз за 7 дней.';
   }
 
   @override
