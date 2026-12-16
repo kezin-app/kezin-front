@@ -123,7 +123,88 @@ List<String> testPackagePathsForChangedFiles(
     }
   }
 
+  // A change reaches every package that builds on the changed one, and a
+  // golden image shows it: run each package with goldens that depends,
+  // directly or through other packages, on a changed package. The other
+  // dependants stay out, which keeps the run within the workflow's limit.
+  final changedPackages = {
+    for (final path in packagePaths)
+      if (path != rootTestPackage) path,
+  };
+  if (changedPackages.isNotEmpty) {
+    packagePaths.addAll(
+      goldenPackagesDependingOn(repositoryRoot, changedPackages),
+    );
+  }
+
   return packagePaths.toList()..sort();
+}
+
+/// The packages with a `goldens` folder under `test/` that depend, directly
+/// or through other workspace packages, on one of [changedPackages] (paths
+/// such as `modules/design_system`).
+List<String> goldenPackagesDependingOn(
+  Directory repositoryRoot,
+  Set<String> changedPackages,
+) {
+  final namesByPath = <String, String>{};
+  final dependenciesByPath = <String, Set<String>>{};
+  for (final root in const ['apps', 'modules', 'packages', 'config']) {
+    final parent = Directory.fromUri(repositoryRoot.uri.resolve('$root/'));
+    if (!parent.existsSync()) continue;
+    for (final directory in parent.listSync().whereType<Directory>()) {
+      final path = '$root/${directory.uri.pathSegments.reversed.skip(1).first}';
+      final pubspecFile = File.fromUri(directory.uri.resolve('pubspec.yaml'));
+      if (!pubspecFile.existsSync()) continue;
+      final pubspec = loadYaml(pubspecFile.readAsStringSync());
+      if (pubspec is! YamlMap || pubspec['name'] is! String) continue;
+      namesByPath[path] = pubspec['name'] as String;
+      dependenciesByPath[path] = {
+        for (final section in const ['dependencies', 'dev_dependencies'])
+          if (pubspec[section] is YamlMap)
+            ...(pubspec[section] as YamlMap).keys.cast<String>(),
+      };
+    }
+  }
+
+  final affectedNames = {
+    for (final path in changedPackages) ?namesByPath[path],
+  };
+  var grew = true;
+  while (grew) {
+    grew = false;
+    for (final entry in namesByPath.entries) {
+      final dependencies = dependenciesByPath[entry.key] ?? const <String>{};
+      if (!affectedNames.contains(entry.value) &&
+          dependencies.any(affectedNames.contains)) {
+        affectedNames.add(entry.value);
+        grew = true;
+      }
+    }
+  }
+
+  bool hasGoldens(String path) {
+    final tests = Directory.fromUri(repositoryRoot.uri.resolve('$path/test/'));
+    return tests.existsSync() &&
+        tests
+            .listSync(recursive: true)
+            .whereType<Directory>()
+            .any(
+              (directory) =>
+                  directory.uri.pathSegments
+                      .where((segment) => segment.isNotEmpty)
+                      .last ==
+                  'goldens',
+            );
+  }
+
+  return [
+    for (final entry in namesByPath.entries)
+      if (affectedNames.contains(entry.value) &&
+          !changedPackages.contains(entry.key) &&
+          hasGoldens(entry.key))
+        entry.key,
+  ]..sort();
 }
 
 /// Every test run passes the brand values (`BrandConfig` reads them as

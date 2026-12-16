@@ -107,6 +107,50 @@ void main() {
     );
   });
 
+  test('adds the packages with goldens that depend on a changed package', () {
+    _createPackage(repository, 'modules/design_system');
+    _createPackage(
+      repository,
+      'modules/shared',
+      withGoldens: true,
+      dependsOn: ['modules_design_system'],
+    );
+    // Reaches design_system only through shared.
+    _createPackage(
+      repository,
+      'apps/client_app',
+      withGoldens: true,
+      dependsOn: ['modules_shared'],
+    );
+    // Depends on design_system but has no goldens.
+    _createPackage(
+      repository,
+      'modules/client_feed',
+      dependsOn: ['modules_design_system'],
+    );
+    // Has goldens but does not depend on it.
+    _createPackage(repository, 'modules/other', withGoldens: true);
+
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'modules/design_system/lib/a.dart',
+      ]),
+      ['apps/client_app', 'modules/design_system', 'modules/shared'],
+    );
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'modules/shared/lib/a.dart',
+      ]),
+      ['apps/client_app', 'modules/shared'],
+    );
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'apps/client_app/lib/a.dart',
+      ]),
+      ['apps/client_app'],
+    );
+  });
+
   test('adds Widgetbook when design_system or shared changes', () {
     _createPackage(repository, 'apps/widgetbook');
     _createPackage(repository, 'modules/design_system');
@@ -152,12 +196,21 @@ void _createPackage(
   Directory repository,
   String path, {
   bool withTests = true,
+  bool withGoldens = false,
+  List<String> dependsOn = const [],
 }) {
   final package = Directory.fromUri(repository.uri.resolve('$path/'))
     ..createSync(recursive: true);
   File.fromUri(package.uri.resolve('pubspec.yaml')).writeAsStringSync(
-    'name: ${path.replaceAll('/', '_')}\n',
+    'name: ${path.replaceAll('/', '_')}\n'
+    '${dependsOn.isEmpty ? '' : 'dependencies:\n'}'
+    '${dependsOn.map((name) => '  $name: any\n').join()}',
   );
+  if (withGoldens) {
+    Directory.fromUri(
+      package.uri.resolve('test/ui/goldens/'),
+    ).createSync(recursive: true);
+  }
   if (withTests) {
     Directory.fromUri(package.uri.resolve('test/')).createSync();
   }
