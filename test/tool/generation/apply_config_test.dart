@@ -428,6 +428,38 @@ void main() {
     expect((await run(['--check'])).exitCode, 0);
   });
 
+  test(
+    'copies the maskable admin icons byte for byte from config/brand/admin',
+    () async {
+      const copies = {
+        'config/brand/admin/Icon-maskable-192.png':
+            'apps/admin_app/web/icons/Icon-maskable-192.png',
+        'config/brand/admin/Icon-maskable-512.png':
+            'apps/admin_app/web/icons/Icon-maskable-512.png',
+      };
+      for (final entry in copies.entries) {
+        expect(
+          File('${root.path}/${entry.value}').readAsBytesSync(),
+          File('${root.path}/${entry.key}').readAsBytesSync(),
+          reason: '${entry.value} is not the copy of ${entry.key}',
+        );
+        File('${root.path}/${entry.value}').deleteSync();
+      }
+
+      expect((await run(['--check'])).exitCode, 1);
+      final result = await run();
+      expect(result.exitCode, 0, reason: result.stderr);
+
+      for (final entry in copies.entries) {
+        expect(
+          File('${root.path}/${entry.value}').readAsBytesSync(),
+          File('${root.path}/${entry.key}').readAsBytesSync(),
+        );
+      }
+      expect((await run(['--check'])).exitCode, 0);
+    },
+  );
+
   test('an unknown argument is a usage error', () async {
     final result = await run(['--nope']);
     expect(result.exitCode, 64);

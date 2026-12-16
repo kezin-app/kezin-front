@@ -98,13 +98,24 @@ Output _serviceWorker(Directory root, BrandFile brand) {
   return TextOutput(path, script);
 }
 
-/// The rounded 192 and 512 px icons and the 32 px favicon, derived from the
+/// The two maskable icons (copies of the sources named in the brand file), the
+/// rounded 192 and 512 px icons and the 32 px favicon, derived from the
 /// full-bleed maskable icons (which stay as they are): the corner radius is
 /// 22 % of the side.
 List<Output> _icons(Directory root, BrandFile brand) {
   final maskable512 = _readIcon(root, brand['BRAND_ADMIN_ICON_MASKABLE_512']);
   final maskable192 = _readIcon(root, brand['BRAND_ADMIN_ICON_MASKABLE_192']);
   return [
+    // The full-bleed sources are copied byte for byte: the manifest and the
+    // apple-touch-icon link point at them.
+    BinaryOutput(
+      '$_webDirectory/icons/Icon-maskable-512.png',
+      _readBytes(root, brand['BRAND_ADMIN_ICON_MASKABLE_512']),
+    ),
+    BinaryOutput(
+      '$_webDirectory/icons/Icon-maskable-192.png',
+      _readBytes(root, brand['BRAND_ADMIN_ICON_MASKABLE_192']),
+    ),
     PngOutput('$_webDirectory/icons/Icon-512.png', roundCorners(maskable512)),
     PngOutput('$_webDirectory/icons/Icon-192.png', roundCorners(maskable192)),
     PngOutput(
@@ -113,6 +124,9 @@ List<Output> _icons(Directory root, BrandFile brand) {
     ),
   ];
 }
+
+List<int> _readBytes(Directory root, String path) =>
+    File('${root.path}/$path').readAsBytesSync();
 
 RgbaImage _readIcon(Directory root, String path) {
   final image = readPng('${root.path}/$path');
