@@ -140,13 +140,14 @@ void main() {
     expect(
       read('apps/client_app/ios/Runner/Info.plist'),
       allOf(
-        contains('Acme &amp; Co adds an event you join'),
+        contains('The app adds an event you join'),
         isNot(contains('Kezin')),
+        isNot(contains('Acme')),
       ),
     );
     expect(
       read('apps/client_app/ios/Runner/ru.lproj/InfoPlist.strings'),
-      startsWith('"NSCalendarsUsageDescription" = "Acme & Co добавляет'),
+      startsWith('"NSCalendarsUsageDescription" = "Приложение добавляет'),
     );
     expect(
       read('apps/client_app/ios/Runner/en.lproj/InfoPlist.strings'),
