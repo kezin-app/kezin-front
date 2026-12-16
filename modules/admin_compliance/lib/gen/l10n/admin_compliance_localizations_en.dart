@@ -1311,7 +1311,7 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentAuthorityNoticeDescription =>
-      'Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".';
+      'Prefilled from the incident in Russian and Kazakh. Send it outside the admin panel, then record the step \"Notify the authorized body\".';
 
   @override
   String incidentAuthorityNoticeOperator(String name, String contact) {

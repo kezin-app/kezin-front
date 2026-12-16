@@ -469,7 +469,7 @@
   "incidentErrorNoticeText": "Хабарландыру мәтінін үш тілде енгізіңіз.",
   "incidentAuthorityNoticeButton": "Органға хабарландыру",
   "incidentAuthorityNoticeTitle": "Уәкілетті органға хабарландыру",
-  "incidentAuthorityNoticeDescription": "Инцидент бойынша орысша және қазақша толтырылған. Оны Kezin сыртында жіберіп, «Уәкілетті органды хабардар ету» қадамын жазыңыз.",
+  "incidentAuthorityNoticeDescription": "Инцидент бойынша орысша және қазақша толтырылған. Оны әкімші панелінен тыс жіберіп, «Уәкілетті органды хабардар ету» қадамын жазыңыз.",
   "incidentAuthorityNoticeOperator": "Оператор: {name}, {contact}",
   "@incidentAuthorityNoticeOperator": {
     "placeholders": {

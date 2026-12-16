@@ -2447,7 +2447,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @incidentAuthorityNoticeDescription.
   ///
   /// In en, this message translates to:
-  /// **'Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".'**
+  /// **'Prefilled from the incident in Russian and Kazakh. Send it outside the admin panel, then record the step \"Notify the authorized body\".'**
   String get incidentAuthorityNoticeDescription;
 
   /// No description provided for @incidentAuthorityNoticeOperator.
