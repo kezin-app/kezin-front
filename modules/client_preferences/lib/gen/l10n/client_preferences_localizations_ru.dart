@@ -75,7 +75,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String settingsConsentMarketingDescription(int count) {
-    return 'Предложения и новости Kezin, не чаще $count в неделю.';
+    return 'Предложения и новости приложения, не чаще $count в неделю.';
   }
 
   @override
@@ -106,7 +106,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsWithdrawMessage =>
-      'Без него Kezin не может хранить ваш аккаунт. Если продолжить, начнётся удаление аккаунта: вы увидите, что произойдёт, и подтвердите до удаления.';
+      'Без него приложение не может хранить ваш аккаунт. Если продолжить, начнётся удаление аккаунта: вы увидите, что произойдёт, и подтвердите до удаления.';
 
   @override
   String get settingsWithdrawContinue => 'Продолжить';

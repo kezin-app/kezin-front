@@ -91,7 +91,7 @@ void main() {
     expect(find.text('Precise location'), findsOneWidget);
     expect(find.text('Marketing messages'), findsOneWidget);
     expect(
-      find.text('Offers and news from Kezin, at most 2 a week.'),
+      find.text('Offers and news from the app, at most 2 a week.'),
       findsOneWidget,
     );
     // The only switch is the feed mode; no analytics consent exists.
