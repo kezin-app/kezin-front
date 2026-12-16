@@ -936,12 +936,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.34117648005485535,
-          0.14901961386203766,
-          0.8235294222831726
+          0.7137255072593689,
+          0.615686297416687,
+          0.9725490212440491
         ],
         "alpha": 1,
-        "hex": "#5726D2"
+        "hex": "#B69DF8"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:61176:19",
@@ -959,12 +959,12 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          1,
-          1,
-          1
+          0.0941176488995552,
+          0.0941176488995552,
+          0.0941176488995552
         ],
         "alpha": 1,
-        "hex": "#FFFFFF"
+        "hex": "#181818"
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:61176:20",

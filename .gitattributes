@@ -5,3 +5,6 @@
 *.gr.dart -whitespace
 *.config.dart -whitespace
 *.module.dart -whitespace
+# Font files and licenses are the upstream's; make config copies them.
+config/design/fonts/** -whitespace
+modules/design_system/assets/fonts/** -whitespace

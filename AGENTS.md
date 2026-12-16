@@ -20,13 +20,17 @@ component registers its use case there.
   `config/env/<app>/` holds the build config passed with
   `--dart-define-from-file` (`config.example.json` is tracked,
   `config.<flavor>.json` is gitignored). `config/design/` holds the Figma
-  token exports. The brand values are two hand-edited files,
+  color export (`Light`/`Dark.tokens.json`) and the font files (`fonts/`).
+  The brand values are two hand-edited files,
   `config/brand/brand.<flavor>.json` (flat `BRAND_*` keys), read in Dart as
   `BrandConfig` (compile-time defines, like `Env`). Native files that hold a
   brand value are generated from them by `make config`
   (`tool/generation/apply_config.dart`): `app_identity.xcconfig`, the iOS
-  permission texts, the deep-link hosts and the admin web files. Never edit
-  those by hand: edit the brand file and run `make config`.
+  permission texts, the deep-link hosts, the admin web files, the palette
+  values `kezin_palette.g.dart` (from the Figma export) and the copies of the
+  fonts in `design_system/assets/fonts/`. Never edit those by hand: edit the
+  source (a brand file, the export, a font file in `config/design/fonts/`) and
+  run `make config`.
 
 Dependency direction is `app -> features -> shared -> core/design_system`;
 features may also use `core` and `design_system`. `brand` (`config/brand`) may
@@ -204,6 +208,9 @@ only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
 `modules/design_system/lib/src/foundation/{tokens,theme}` do not write `Color(0x…)`,
 `Colors.*`, `Theme.of(context)`, `ColorScheme.fromSeed`, or literal visual
 values; a role that is missing is added to Figma and to the tokens first.
+The palette values are never edited as hex: change the colors by replacing
+`config/design/Light.tokens.json` and `Dark.tokens.json` (the Figma export)
+and running `make config`; `KezinPalette` (the class) is hand-written.
 `dart run tool/validation/check_design_tokens.dart` (from the workspace;
 `--root <package>` or `--dependencies-of <package>` narrows it) scans the
 `lib/` of every workspace package, outside comments, for: `Color(` with a

@@ -22,16 +22,22 @@ holds a brand value from `config/brand/brand.<flavor>.json`, and nothing else:
 - the iOS permission texts (`Info.plist`, `InfoPlist.strings` in en, ru, kk);
 - the deep-link hosts (Android manifest, iOS entitlements);
 - the admin web files (`index.html`, `manifest.json`, rounded icons and
-  favicon, derived from the maskable icons named in the brand file).
+  favicon, derived from the maskable icons named in the brand file);
+- the design-system palette values (`kezin_palette.g.dart`, from the `Schemes`
+  group of `config/design/Light.tokens.json` and `Dark.tokens.json`; the
+  palette class itself is hand-written);
+- the font copies in `modules/design_system/assets/fonts/`, from
+  `config/design/fonts/` (a package cannot bundle fonts from outside its
+  folder; a missing or extra copy is stale).
 
 It is idempotent: a second run changes nothing, and a PNG counts as current
 when its pixels match. `--check` writes nothing, lists the stale files and
 exits 1; CI runs it and run and build targets of the `Makefile` warn on it.
 It fails when a brand key and an `Env` key share a name, when the brand files
 hold different keys, or when a native file lost the line it patches. Its
-parts live in `generation/src/`; a later step adds its own part (color
-palette, fonts) to the list in `apply_config.dart`. The generated files are
-never edited by hand.
+parts live in `generation/src/` and are listed in `apply_config.dart`. It
+also fails on a missing, renamed or extra palette variable, an unknown token
+group or an unreadable color. The generated files are never edited by hand.
 
 `make check` runs `apply_config.dart --check` and every validator below.
 
