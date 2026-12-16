@@ -488,7 +488,7 @@ void main() {
       await emitMaintenance(tester, blocking);
 
       expect(
-        find.text('Kezin is under maintenance until Dec 1 22:00'),
+        find.text('The app is under maintenance until Dec 1 22:00'),
         findsOneWidget,
       );
       await tester.tap(find.text('Try again'));
@@ -507,7 +507,7 @@ void main() {
       await tester.pump();
 
       expect(
-        find.text('Kezin is under maintenance until Dec 1 22:00'),
+        find.text('The app is under maintenance until Dec 1 22:00'),
         findsOneWidget,
       );
       final retry = find.ancestor(
