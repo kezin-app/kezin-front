@@ -1,6 +1,7 @@
 // Registration, step 1: the agreement, the consents and the loading of the
 // documents and catalogs (BRQ-01 S5.1-S5.2, R9, A13, AC9, AC19; Story
 // 101.3 D3, D4) on the real screen, bloc, use cases and repositories.
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
     show LegalDocumentType;
@@ -33,7 +34,10 @@ void main() {
           '${locale.languageCode}', (tester) async {
         await openRegistration(tester, locale: locale);
         final l10n = await l10nOf(locale);
-        expect(find.text(l10n.registrationConsentsHeadline), findsOneWidget);
+        expect(
+          find.text(l10n.registrationConsentsHeadline(BrandConfig.appName)),
+          findsOneWidget,
+        );
         expect(find.text(l10n.registrationConsentsSummary), findsOneWidget);
         expect(checkboxes(), findsNWidgets(2));
         expect(
@@ -45,7 +49,10 @@ void main() {
           KezinCheckboxSelection.unchecked,
         );
         expect(find.text(l10n.registrationC1Label), findsOneWidget);
-        expect(find.text(l10n.registrationC5Label), findsOneWidget);
+        expect(
+          find.text(l10n.registrationC5Label(BrandConfig.appName)),
+          findsOneWidget,
+        );
         expect(find.byType(KezinSwitch), findsNothing);
         expect(find.byType(Switch), findsNothing);
         for (final document in _documents(l10n)) {
@@ -100,7 +107,10 @@ void main() {
       await tester.tap(registrationContinue(l10n), warnIfMissed: false);
       await settleClient(tester);
       expect(find.text(l10n.registrationBirthDateHeadline), findsNothing);
-      expect(find.text(l10n.registrationConsentsHeadline), findsOneWidget);
+      expect(
+        find.text(l10n.registrationConsentsHeadline(BrandConfig.appName)),
+        findsOneWidget,
+      );
     });
 
     testWidgets('C5 never blocks: with C1 alone the flow goes on', (
@@ -158,7 +168,10 @@ void main() {
         tester,
         find.widgetWithText(KezinLink, l10n.registrationTermsLink),
       );
-      expect(find.text(l10n.registrationTermsSummary), findsOneWidget);
+      expect(
+        find.text(l10n.registrationTermsSummary(BrandConfig.appName)),
+        findsOneWidget,
+      );
     });
   });
 

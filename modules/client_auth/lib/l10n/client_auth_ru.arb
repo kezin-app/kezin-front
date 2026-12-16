@@ -33,22 +33,22 @@
   "registrationLoadingDescription": "Это займёт немного времени.",
   "registrationLoadErrorTitle": "Не удалось открыть регистрацию",
   "registrationRetry": "Повторить",
-  "registrationConsentsHeadline": "Добро пожаловать в Kezin",
-  "registrationConsentsSummary": "Kezin — бесплатное приложение для офлайн-встреч в Алматы. Чтобы создать аккаунт, прочитайте Пользовательское соглашение и Политику конфиденциальности и примите их ниже.",
+  "registrationConsentsHeadline": "Добро пожаловать в приложение {appName}",
+  "registrationConsentsSummary": "Это бесплатное приложение для офлайн-встреч в Алматы. Чтобы создать аккаунт, прочитайте Пользовательское соглашение и Политику конфиденциальности и примите их ниже.",
   "registrationTermsLink": "Пользовательское соглашение",
   "registrationPrivacyLink": "Политика конфиденциальности",
-  "registrationTermsSummary": "Пользовательское соглашение описывает, как работает Kezin: кто может им пользоваться (люди от 18 лет), как публикуются события и как к ним присоединиться, какой контент запрещён и что происходит при нарушении правил. Kezin не организует события: за каждое событие отвечает его организатор.",
-  "registrationPrivacySummary": "Политика конфиденциальности объясняет, какие персональные данные обрабатывает Kezin (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.",
+  "registrationTermsSummary": "Пользовательское соглашение описывает, как работает приложение: кто может им пользоваться (люди от 18 лет), как публикуются события и как к ним присоединиться, какой контент запрещён и что происходит при нарушении правил. {appName} не организует события: за каждое событие отвечает его организатор.",
+  "registrationPrivacySummary": "Политика конфиденциальности объясняет, какие персональные данные обрабатывает {appName} (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.",
   "registrationC1Label": "Я принимаю Пользовательское соглашение и Политику конфиденциальности и даю согласие на обработку моих персональных данных",
   "registrationC1Description": "Обязательно для создания аккаунта",
-  "registrationC5Label": "Хочу получать новости и предложения от Kezin",
+  "registrationC5Label": "Хочу получать новости и предложения от приложения {appName}",
   "registrationC5Description": "Необязательно",
   "registrationContinue": "Продолжить",
   "registrationBirthDateHeadline": "Ваша дата рождения",
-  "registrationBirthDateDescription": "Kezin — для людей от {age} лет. Дата рождения никогда не показывается другим людям.",
+  "registrationBirthDateDescription": "Приложение — для людей от {age} лет. Дата рождения никогда не показывается другим людям.",
   "registrationBirthDateLabel": "Дата рождения",
   "registrationBirthDateConfirm": "Выбрать",
-  "registrationUnderAgeTitle": "Kezin — только для взрослых",
+  "registrationUnderAgeTitle": "Приложение — только для взрослых",
   "registrationUnderAgeDescription": "Создать аккаунт можно с {age} лет. Аккаунт не создан.",
   "registrationUnderAgeBack": "Вернуться в приложение",
   "registrationProfileHeadline": "О вас",
@@ -70,13 +70,13 @@
   "registrationErrorTokenInvalid": "Время входа истекло. Введите номер телефона ещё раз.",
   "registrationErrorDocumentsChanged": "Документы обновились. Закройте регистрацию и начните её заново.",
   "registrationErrorCatalogInvalid": "Выбранный город или интересы больше недоступны. Выберите ещё раз.",
-  "registrationErrorAlreadyRegistered": "У этого номера уже есть аккаунт в Kezin. Войдите в него.",
+  "registrationErrorAlreadyRegistered": "У этого номера уже есть аккаунт. Войдите в него.",
   "registrationErrorRateLimited": "Слишком много попыток. Повторите в {time}.",
   "registrationErrorRateLimitedNoTime": "Слишком много попыток. Повторите позже.",
   "registrationPersonalDataLink": "Согласие на обработку персональных данных",
-  "registrationPersonalDataSummary": "Давая это согласие, вы разрешаете Kezin обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.",
+  "registrationPersonalDataSummary": "Давая это согласие, вы разрешаете приложению {appName} обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.",
   "registrationMarketingLink": "Согласие на получение новостей и предложений",
-  "registrationMarketingSummary": "С этим согласием Kezin может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.",
+  "registrationMarketingSummary": "С этим согласием {appName} может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.",
   "registrationBlockedTitle": "Регистрация недоступна",
   "registrationErrorRateLimitedOn": "Слишком много попыток. Повторите {date} в {time}.",
   "registrationErrorSessionNotSaved": "Аккаунт создан. Войдите, чтобы продолжить.",
@@ -92,7 +92,7 @@
   "phoneVerificationAlreadyVerified": "Этот номер уже подтверждён",
   "phoneVerificationLinkTitle": "Связать аккаунты",
   "phoneVerificationLinkHeadline": "У этого номера уже есть аккаунт",
-  "phoneVerificationLinkDescription": "Этот номер принадлежит аккаунту Kezin пользователя {name}. Если подтвердить, вы войдёте в тот аккаунт, а этот способ входа будет к нему присоединён.",
+  "phoneVerificationLinkDescription": "Этот номер принадлежит аккаунту пользователя {name}. Если подтвердить, вы войдёте в тот аккаунт, а этот способ входа будет к нему присоединён.",
   "phoneVerificationLinkConfirm": "Связать и продолжить",
   "phoneVerificationLinkCancel": "Отмена",
   "phoneVerificationLinkDeletedAccount": "Удалённый пользователь",
@@ -101,12 +101,12 @@
   "riskAckTitle": "Перед участием",
   "riskAckOrganizerTitle": "Перед публикацией",
   "riskAckHeadline": "Вы участвуете на свой страх и риск",
-  "riskAckBody": "Kezin не организует события, не оценивает их и не даёт гарантий относительно того, что на них происходит. Вы участвуете на свой страх и риск. За событие отвечает Организатор.",
-  "riskAckOrganizerBody": "Kezin не организует события. Kezin может рассмотреть публичное событие до его появления в ленте, а событие на двоих или с ограничением по полу рассматривает всегда; Kezin также может скрыть или удалить событие, нарушающее правила. Рассмотрение не даёт никаких гарантий относительно события, места и людей, которые придут. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.",
+  "riskAckBody": "{appName} не организует события, не оценивает их и не даёт гарантий относительно того, что на них происходит. Вы участвуете на свой страх и риск. За событие отвечает Организатор.",
+  "riskAckOrganizerBody": "{appName} не организует события. {appName} может рассмотреть публичное событие до его появления в ленте, а событие на двоих или с ограничением по полу рассматривает всегда; {appName} также может скрыть или удалить событие, нарушающее правила. Рассмотрение не даёт никаких гарантий относительно события, места и людей, которые придут. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.",
   "riskAckCommunityRulesLink": "Правила сообщества",
   "riskAckOrganizerTermsLink": "Условия для организаторов",
-  "riskAckCommunityRulesSummary": "Правила сообщества описывают, как люди ведут себя на событиях и вокруг них: уважение, никаких домогательств, ненависти и незаконного контента, и что происходит после жалобы. Нарушитель может потерять доступ к Kezin.",
-  "riskAckOrganizerTermsSummary": "Условия для организаторов описывают, за что отвечает Организатор: достоверность описания события, место и людей, которые приходят, и соблюдение Правил сообщества. Kezin не организует события и не даёт гарантий.",
+  "riskAckCommunityRulesSummary": "Правила сообщества описывают, как люди ведут себя на событиях и вокруг них: уважение, никаких домогательств, ненависти и незаконного контента, и что происходит после жалобы. Нарушитель может потерять доступ к приложению.",
+  "riskAckOrganizerTermsSummary": "Условия для организаторов описывают, за что отвечает Организатор: достоверность описания события, место и людей, которые приходят, и соблюдение Правил сообщества. {appName} не организует события и не даёт гарантий.",
   "riskAckCheckboxLabel": "Я прочитал(а) это и принимаю",
   "riskAckCheckboxDescription": "Обязательно",
   "riskAckContinue": "Продолжить",
@@ -126,17 +126,17 @@
   "@appUpdateRequiredTitle": {
     "description": "Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3)."
   },
-  "appUpdateRequiredDescription": "Эта версия Kezin больше не поддерживается. Обновите приложение, чтобы продолжить.",
+  "appUpdateRequiredDescription": "Эта версия приложения больше не поддерживается. Обновите приложение, чтобы продолжить.",
   "@appUpdateRequiredDescription": {
     "description": "Explanation on the blocking update screen."
   },
-  "appUpdateStoreFailedDescription": "Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.",
+  "appUpdateStoreFailedDescription": "Не удалось открыть магазин приложений. Повторите попытку или найдите приложение в магазине вручную.",
   "@appUpdateStoreFailedDescription": {
     "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
   },
   "maintenanceBannerTitle": "Плановые работы {date} {start}–{end}",
   "maintenanceBannerTitleMultiDay": "Плановые работы {start} – {end}",
-  "maintenanceBlockingTitle": "Kezin на техническом обслуживании до {end}",
+  "maintenanceBlockingTitle": "Приложение на техническом обслуживании до {end}",
   "maintenanceBlockingDescription": "Несохранённые изменения не потеряются. Повторите попытку чуть позже.",
   "updateAndMaintenanceRetry": "Повторить",
   "pendingActionTitle": "Продолжить: {action}?",
@@ -161,5 +161,68 @@
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
   },
-  "authDocuments": "Документы и правила"
+  "authDocuments": "Документы и правила",
+  "@registrationConsentsHeadline": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@registrationTermsSummary": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@registrationPrivacySummary": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@registrationC5Label": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@registrationPersonalDataSummary": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@registrationMarketingSummary": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@riskAckBody": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@riskAckOrganizerBody": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "@riskAckOrganizerTermsSummary": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  }
 }

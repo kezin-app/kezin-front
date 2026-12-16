@@ -137,11 +137,13 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get registrationRetry => 'Повторить';
 
   @override
-  String get registrationConsentsHeadline => 'Добро пожаловать в Kezin';
+  String registrationConsentsHeadline(String appName) {
+    return 'Добро пожаловать в приложение $appName';
+  }
 
   @override
   String get registrationConsentsSummary =>
-      'Kezin — бесплатное приложение для офлайн-встреч в Алматы. Чтобы создать аккаунт, прочитайте Пользовательское соглашение и Политику конфиденциальности и примите их ниже.';
+      'Это бесплатное приложение для офлайн-встреч в Алматы. Чтобы создать аккаунт, прочитайте Пользовательское соглашение и Политику конфиденциальности и примите их ниже.';
 
   @override
   String get registrationTermsLink => 'Пользовательское соглашение';
@@ -150,12 +152,14 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get registrationPrivacyLink => 'Политика конфиденциальности';
 
   @override
-  String get registrationTermsSummary =>
-      'Пользовательское соглашение описывает, как работает Kezin: кто может им пользоваться (люди от 18 лет), как публикуются события и как к ним присоединиться, какой контент запрещён и что происходит при нарушении правил. Kezin не организует события: за каждое событие отвечает его организатор.';
+  String registrationTermsSummary(String appName) {
+    return 'Пользовательское соглашение описывает, как работает приложение: кто может им пользоваться (люди от 18 лет), как публикуются события и как к ним присоединиться, какой контент запрещён и что происходит при нарушении правил. $appName не организует события: за каждое событие отвечает его организатор.';
+  }
 
   @override
-  String get registrationPrivacySummary =>
-      'Политика конфиденциальности объясняет, какие персональные данные обрабатывает Kezin (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.';
+  String registrationPrivacySummary(String appName) {
+    return 'Политика конфиденциальности объясняет, какие персональные данные обрабатывает $appName (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.';
+  }
 
   @override
   String get registrationC1Label =>
@@ -165,8 +169,9 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get registrationC1Description => 'Обязательно для создания аккаунта';
 
   @override
-  String get registrationC5Label =>
-      'Хочу получать новости и предложения от Kezin';
+  String registrationC5Label(String appName) {
+    return 'Хочу получать новости и предложения от приложения $appName';
+  }
 
   @override
   String get registrationC5Description => 'Необязательно';
@@ -179,7 +184,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String registrationBirthDateDescription(int age) {
-    return 'Kezin — для людей от $age лет. Дата рождения никогда не показывается другим людям.';
+    return 'Приложение — для людей от $age лет. Дата рождения никогда не показывается другим людям.';
   }
 
   @override
@@ -189,7 +194,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get registrationBirthDateConfirm => 'Выбрать';
 
   @override
-  String get registrationUnderAgeTitle => 'Kezin — только для взрослых';
+  String get registrationUnderAgeTitle => 'Приложение — только для взрослых';
 
   @override
   String registrationUnderAgeDescription(int age) {
@@ -293,7 +298,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get registrationErrorAlreadyRegistered =>
-      'У этого номера уже есть аккаунт в Kezin. Войдите в него.';
+      'У этого номера уже есть аккаунт. Войдите в него.';
 
   @override
   String registrationErrorRateLimited(String time) {
@@ -309,16 +314,18 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
       'Согласие на обработку персональных данных';
 
   @override
-  String get registrationPersonalDataSummary =>
-      'Давая это согласие, вы разрешаете Kezin обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.';
+  String registrationPersonalDataSummary(String appName) {
+    return 'Давая это согласие, вы разрешаете приложению $appName обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.';
+  }
 
   @override
   String get registrationMarketingLink =>
       'Согласие на получение новостей и предложений';
 
   @override
-  String get registrationMarketingSummary =>
-      'С этим согласием Kezin может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.';
+  String registrationMarketingSummary(String appName) {
+    return 'С этим согласием $appName может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.';
+  }
 
   @override
   String get registrationBlockedTitle => 'Регистрация недоступна';
@@ -337,41 +344,53 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(provider, {
-      'apple': 'Apple',
-      'google': 'Google',
-      'other': 'этот сервис',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
     return 'Вход через $_temp0 отменён. Можно войти по номеру телефона.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(provider, {
-      'apple': 'Apple',
-      'google': 'Google',
-      'other': 'этот сервис',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
     return 'Не удалось войти через $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(provider, {
-      'apple': 'Apple',
-      'google': 'Google',
-      'other': 'этот сервис',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
     return 'Вход через $_temp0 сейчас недоступен. Войдите по номеру телефона.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(provider, {
-      'apple': 'аккаунт Apple',
-      'google': 'аккаунт Google',
-      'other': 'аккаунт',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'аккаунт Apple',
+        'google': 'аккаунт Google',
+        'other': 'аккаунт',
+      },
+    );
     return 'Не удалось подтвердить $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
   }
 
@@ -399,7 +418,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String phoneVerificationLinkDescription(String name) {
-    return 'Этот номер принадлежит аккаунту Kezin пользователя $name. Если подтвердить, вы войдёте в тот аккаунт, а этот способ входа будет к нему присоединён.';
+    return 'Этот номер принадлежит аккаунту пользователя $name. Если подтвердить, вы войдёте в тот аккаунт, а этот способ входа будет к нему присоединён.';
   }
 
   @override
@@ -428,12 +447,14 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get riskAckHeadline => 'Вы участвуете на свой страх и риск';
 
   @override
-  String get riskAckBody =>
-      'Kezin не организует события, не оценивает их и не даёт гарантий относительно того, что на них происходит. Вы участвуете на свой страх и риск. За событие отвечает Организатор.';
+  String riskAckBody(String appName) {
+    return '$appName не организует события, не оценивает их и не даёт гарантий относительно того, что на них происходит. Вы участвуете на свой страх и риск. За событие отвечает Организатор.';
+  }
 
   @override
-  String get riskAckOrganizerBody =>
-      'Kezin не организует события. Kezin может рассмотреть публичное событие до его появления в ленте, а событие на двоих или с ограничением по полу рассматривает всегда; Kezin также может скрыть или удалить событие, нарушающее правила. Рассмотрение не даёт никаких гарантий относительно события, места и людей, которые придут. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.';
+  String riskAckOrganizerBody(String appName) {
+    return '$appName не организует события. $appName может рассмотреть публичное событие до его появления в ленте, а событие на двоих или с ограничением по полу рассматривает всегда; $appName также может скрыть или удалить событие, нарушающее правила. Рассмотрение не даёт никаких гарантий относительно события, места и людей, которые придут. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.';
+  }
 
   @override
   String get riskAckCommunityRulesLink => 'Правила сообщества';
@@ -443,11 +464,12 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get riskAckCommunityRulesSummary =>
-      'Правила сообщества описывают, как люди ведут себя на событиях и вокруг них: уважение, никаких домогательств, ненависти и незаконного контента, и что происходит после жалобы. Нарушитель может потерять доступ к Kezin.';
+      'Правила сообщества описывают, как люди ведут себя на событиях и вокруг них: уважение, никаких домогательств, ненависти и незаконного контента, и что происходит после жалобы. Нарушитель может потерять доступ к приложению.';
 
   @override
-  String get riskAckOrganizerTermsSummary =>
-      'Условия для организаторов описывают, за что отвечает Организатор: достоверность описания события, место и людей, которые приходят, и соблюдение Правил сообщества. Kezin не организует события и не даёт гарантий.';
+  String riskAckOrganizerTermsSummary(String appName) {
+    return 'Условия для организаторов описывают, за что отвечает Организатор: достоверность описания события, место и людей, которые приходят, и соблюдение Правил сообщества. $appName не организует события и не даёт гарантий.';
+  }
 
   @override
   String get riskAckCheckboxLabel => 'Я прочитал(а) это и принимаю';
@@ -482,11 +504,11 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get appUpdateRequiredDescription =>
-      'Эта версия Kezin больше не поддерживается. Обновите приложение, чтобы продолжить.';
+      'Эта версия приложения больше не поддерживается. Обновите приложение, чтобы продолжить.';
 
   @override
   String get appUpdateStoreFailedDescription =>
-      'Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.';
+      'Не удалось открыть магазин приложений. Повторите попытку или найдите приложение в магазине вручную.';
 
   @override
   String maintenanceBannerTitle(String date, String start, String end) {
@@ -500,7 +522,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String maintenanceBlockingTitle(String end) {
-    return 'Kezin на техническом обслуживании до $end';
+    return 'Приложение на техническом обслуживании до $end';
   }
 
   @override

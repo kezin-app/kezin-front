@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/common/presentation/widgets/legal_document_link.dart';
@@ -78,7 +79,7 @@ class _ConsentsStep extends StatelessWidget {
     final marketing = data.document(LegalDocumentType.consentC5Marketing);
     return RegistrationStepLayout(
       step: 1,
-      headline: l10n.registrationConsentsHeadline,
+      headline: l10n.registrationConsentsHeadline(BrandConfig.appName),
       description: l10n.registrationConsentsSummary,
       onBack: onClose,
       action: KezinButton(
@@ -98,13 +99,13 @@ class _ConsentsStep extends StatelessWidget {
             LegalDocumentLink(
               label: l10n.registrationTermsLink,
               title: terms?.title ?? l10n.registrationTermsLink,
-              summary: l10n.registrationTermsSummary,
+              summary: l10n.registrationTermsSummary(BrandConfig.appName),
               documentType: 'terms_of_service',
             ),
             LegalDocumentLink(
               label: l10n.registrationPrivacyLink,
               title: privacy?.title ?? l10n.registrationPrivacyLink,
-              summary: l10n.registrationPrivacySummary,
+              summary: l10n.registrationPrivacySummary(BrandConfig.appName),
               documentType: 'privacy_policy',
             ),
           ],
@@ -122,14 +123,14 @@ class _ConsentsStep extends StatelessWidget {
         LegalDocumentLink(
           label: l10n.registrationPersonalDataLink,
           title: personalData?.title ?? l10n.registrationPersonalDataLink,
-          summary: l10n.registrationPersonalDataSummary,
+          summary: l10n.registrationPersonalDataSummary(BrandConfig.appName),
           documentType: 'personal_data_consent',
         ),
         KezinCheckbox(
           selection: c5Granted
               ? KezinCheckboxSelection.checked
               : KezinCheckboxSelection.unchecked,
-          label: l10n.registrationC5Label,
+          label: l10n.registrationC5Label(BrandConfig.appName),
           description: l10n.registrationC5Description,
           onChanged: (granted) =>
               bloc.add(RegistrationEvent.c5Changed(granted: granted)),
@@ -137,7 +138,7 @@ class _ConsentsStep extends StatelessWidget {
         LegalDocumentLink(
           label: l10n.registrationMarketingLink,
           title: marketing?.title ?? l10n.registrationMarketingLink,
-          summary: l10n.registrationMarketingSummary,
+          summary: l10n.registrationMarketingSummary(BrandConfig.appName),
           documentType: 'consent_c5_marketing',
         ),
       ],
