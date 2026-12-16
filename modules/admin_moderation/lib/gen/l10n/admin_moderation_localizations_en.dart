@@ -2366,7 +2366,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get casePoliceDialogDescription =>
-      'For a reliably known crime listed in Criminal Code art. 434: a prepared or committed grave crime against a minor\'s sexual inviolability, an especially grave crime or a prepared terrorist act. The report is made outside Kezin without delay; record its reference and time here. The record cannot be edited or deleted.';
+      'For a reliably known crime listed in Criminal Code art. 434: a prepared or committed grave crime against a minor\'s sexual inviolability, an especially grave crime or a prepared terrorist act. The report is made outside the admin panel without delay; record its reference and time here. The record cannot be edited or deleted.';
 
   @override
   String get casePoliceRefLabel => 'Report reference';
@@ -2768,7 +2768,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get webPushPromptDescription =>
-      'When a case reaches 80 % of its legal deadline, Kezin sends you an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.';
+      'When a case reaches 80 % of its legal deadline, you get an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.';
 
   @override
   String get webPushAllow => 'Allow notifications';
