@@ -18,7 +18,7 @@ enum IllustrationRole {
 /// Most scenes use the `Light` mode of the M3 collection; their colours
 /// are bound to theme roles ([roles]) and follow the theme. Figma pins
 /// `Success` to `Green LT`, `Warning` to `Yellow LT` and `Info` to
-/// `Blue LT`, palettes Kezin does not have; their colours keep the Figma
+/// `Blue LT`, palettes the design does not have; their colours keep the Figma
 /// values ([pinned]): the exported `LT` value in a light theme, the same
 /// variable's `DT` value in a dark one.
 abstract final class IllustrationColors {

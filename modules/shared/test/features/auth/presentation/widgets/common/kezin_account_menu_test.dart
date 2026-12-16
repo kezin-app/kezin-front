@@ -26,7 +26,7 @@ KezinAccountMenu _signedIn({
 
 KezinAccountMenu _signedOut({VoidCallback? onSignIn}) =>
     KezinAccountMenu.signedOut(
-      title: 'Присоединяйтесь к Kezin',
+      title: 'Присоединяйтесь к Example',
       body: 'Войдите, чтобы создавать встречи и находить компанию.',
       signInLabel: 'Войти',
       onSignIn: onSignIn ?? () {},
@@ -78,7 +78,7 @@ void main() {
     await pumpProduct(tester, _signedOut(onSignIn: () => signIn++));
     expect(find.byType(KezinAvatar), findsNothing);
     expect(
-      tester.getSemantics(find.text('Присоединяйтесь к Kezin')),
+      tester.getSemantics(find.text('Присоединяйтесь к Example')),
       isSemantics(isHeader: true),
     );
     await tester.tap(find.text('Войти'));
@@ -123,7 +123,7 @@ void main() {
     );
     expect(
       () => KezinAccountMenu.signedOut(
-        title: 'Kezin',
+        title: 'Example',
         signInLabel: '',
         onSignIn: () {},
       ),

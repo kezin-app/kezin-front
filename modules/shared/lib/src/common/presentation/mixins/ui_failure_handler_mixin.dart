@@ -57,7 +57,7 @@ mixin UiFailureHandlerMixin {
       ..hideCurrentMaterialBanner()
       ..showMaterialBanner(
         MaterialBanner(
-          // The Kezin banner draws the surface, icon, text and close.
+          // The design-system banner draws the surface, icon, text and close.
           padding: EdgeInsets.zero,
           leadingPadding: EdgeInsets.zero,
           backgroundColor: context.kezinColors.surface,

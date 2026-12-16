@@ -11,8 +11,8 @@ class _MockSecureStorage extends Mock implements SecureStorage {}
 class _MockDeviceInfoService extends Mock implements DeviceInfoService {}
 
 const _appInfo = AppInfo(
-  appName: 'Kezin',
-  packageName: 'kz.kezin',
+  appName: 'Example App',
+  packageName: 'example.app',
   version: '1.4.0',
   buildNumber: '12',
   buildSignature: '',
@@ -148,8 +148,8 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     when(deviceInfo.getAppInfo).thenAnswer(
       (_) async => const AppInfo(
-        appName: 'Kezin',
-        packageName: 'kz.kezin.development',
+        appName: 'Example App',
+        packageName: 'example.app.development',
         version: '0.1.1-development',
         buildNumber: '3',
         buildSignature: '',

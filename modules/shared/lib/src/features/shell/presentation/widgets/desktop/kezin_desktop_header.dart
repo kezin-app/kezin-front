@@ -13,7 +13,7 @@ import 'package:shared/src/common/localization/shared_localization_context_x.dar
 ///
 /// On `Surface` (full width), the content held to the 1280 web container
 /// and centred in it, padding 32, one row (gap 16, centred): the wordmark
-/// «kezin» (`headline/medium`, at most half the row, ellipsized at large
+/// (`headline/medium`, at most half the row, ellipsized at large
 /// text), then a bar with the navigation at the start and, at the end,
 /// the language button (`Shared/Button/Text` with `Expand More`) and
 /// «Войти» (`Shared/Button/Outlined`, Figma `Show Sign In`). The

@@ -1,3 +1,4 @@
+import 'package:brand/brand.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +34,7 @@ void main() {
       ],
       selectedIndex: 0,
       onSelected: (_) {},
-      brand: 'Kezin Admin',
+      brand: BrandConfig.adminAppName,
       sectionLabel: 'Разделы',
       collapsed: collapsed,
       semanticLabel: 'Разделы админки',

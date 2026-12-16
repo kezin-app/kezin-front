@@ -68,7 +68,7 @@ class KezinAccountMenu extends StatelessWidget {
   final String? signOutLabel;
   final VoidCallback? onSignOut;
 
-  /// For example «Присоединяйтесь к Kezin».
+  /// For example «Присоединяйтесь к …».
   final String? title;
   final String? body;
 

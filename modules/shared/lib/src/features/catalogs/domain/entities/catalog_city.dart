@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// A city where Kezin runs (contract `CatalogCity`); the pilot has only
+/// A city where the app runs (contract `CatalogCity`); the pilot has only
 /// Almaty (BRQ-03 4.3, BRQ-14 A8).
 class CatalogCity extends Equatable {
   const CatalogCity({

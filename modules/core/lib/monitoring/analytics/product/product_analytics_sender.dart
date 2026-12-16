@@ -14,7 +14,7 @@ final class NoopProductAnalyticsSender implements ProductAnalyticsSender {
   Future<void> send(List<ProductAnalyticsItem> items) async {}
 }
 
-/// Posts to Kezin's own backend with a Dio of its own: no `Authorization`,
+/// Posts to the app's own backend with a Dio of its own: no `Authorization`,
 /// no `X-Client-Instance`, no cookies, so no request can be linked to a
 /// person or an install (BRQ-14 R10, AC10). Only the platform, the app
 /// version and the language travel as headers.

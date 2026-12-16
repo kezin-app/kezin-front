@@ -22,7 +22,7 @@ final MemoryImage brokenPhoto = MemoryImage(
 /// The stage a product golden captures.
 const Key productStage = ValueKey('product stage');
 
-/// Pumps [child] at the top-start of a Kezin app: [width] wide (null: no
+/// Pumps [child] at the top-start of a themed app: [width] wide (null: no
 /// width bound) inside a 16 padding on `Surface`, in [locale] (Russian, the
 /// Figma copy, by default), the light or [dark] theme and [textScale].
 /// Waits for SVG icons and images, so the result can be matched with

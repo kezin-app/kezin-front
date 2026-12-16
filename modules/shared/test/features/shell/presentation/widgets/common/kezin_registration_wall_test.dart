@@ -19,7 +19,7 @@ KezinRegistrationWall _wall({
 }) => KezinRegistrationWall(
   title: 'Зарегистрируйтесь, чтобы открыть профиль',
   description:
-      'Профили людей видны только участникам Kezin. '
+      'Профили людей видны только участникам Example. '
       'Регистрация займёт пару минут.',
   benefits: [
     for (final benefit in benefits) (icon: KezinIcons.person, label: benefit),
@@ -109,7 +109,7 @@ void main() {
       KezinRegistrationWall(
         title: 'Профильді ашу үшін тіркеліңіз',
         description:
-            'Адамдардың профильдері тек Kezin қатысушыларына көрінеді.',
+            'Адамдардың профильдері тек Example қатысушыларына көрінеді.',
         benefits: const [
           (
             icon: KezinIcons.person,

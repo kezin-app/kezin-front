@@ -3,23 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/src/common/media/media_url.dart';
 
 void main() {
-  const base = 'https://api.kezin.app/v1/';
+  const base = 'https://api.example.test/v1/';
 
   test('an absolute URL passes through', () {
     expect(
-      resolveMediaUrl(' https://cdn.kezin.app/a.png ', baseUrl: base),
-      'https://cdn.kezin.app/a.png',
+      resolveMediaUrl(' https://cdn.example.test/a.png ', baseUrl: base),
+      'https://cdn.example.test/a.png',
     );
   });
 
   test('a relative URL resolves against the origin of the base URL', () {
     expect(
       resolveMediaUrl('/media/a.png', baseUrl: base),
-      'https://api.kezin.app/media/a.png',
+      'https://api.example.test/media/a.png',
     );
     expect(
       resolveMediaUrl('media/a.png', baseUrl: base),
-      'https://api.kezin.app/media/a.png',
+      'https://api.example.test/media/a.png',
     );
   });
 

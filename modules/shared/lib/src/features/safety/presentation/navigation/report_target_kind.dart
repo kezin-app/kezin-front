@@ -8,6 +8,6 @@ enum ReportTargetKind {
   photo,
   message,
 
-  /// Kezin itself ("Report a problem" in Settings); no target id.
+  /// The app itself ("Report a problem" in Settings); no target id.
   platform,
 }

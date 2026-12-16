@@ -77,3 +77,17 @@ Dart code is its own category: names disappear when the generator runs again
 after a rename, and values copied from a source (a `servers.url` of an OpenAPI
 contract, an ARB message, an asset path) are listed with the source file,
 because they can only be fixed there. Binary files and lock files are skipped.
+
+The allow-list `config/brand/allow_list.json` (read by the check, never part of
+the scan because it sits in `config/`) names the few brand words that cannot
+move because something outside this repository holds them: the backend
+contract (`modules/*/openapi/`, the Dart clients generated from it and the
+`kezin_staff_refresh` cookie; the backend is out of scope, D1) and real
+repository, organization and deployment names. It has two kinds of entry, each
+with a required `reason`: `strings` (an exact string, optionally only in one
+exact file `path`) and `paths` (one exact file; no pattern, no folder). A
+string entry blanks that string out of the line, so any other brand word on
+the same line is still reported. What the list covers is printed as "Allowed"
+with its own count, and an entry that matches nothing is listed so it can be
+removed. Add an entry only for a name an outside system depends on, as
+narrow as possible.

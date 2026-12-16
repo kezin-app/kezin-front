@@ -9,7 +9,7 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 /// Column gap 12: the labels (gap 8; an empty label counts as none), each
 /// with its distinct glyph (BRQ-14 AC7), [meetLabel] («Сбор: …») and
 /// [visitLabel] («Активность: …»), then the `Button/Outlined` Small
-/// [routeLabel]. [onRoute] opens another app with the destination: Kezin
+/// [routeLabel]. [onRoute] opens another app with the destination: the app
 /// shows no map and draws no route. For a private event and a non-member the
 /// screen leaves the component out (BRQ-14 A7). Without a width bound the
 /// block takes 560.

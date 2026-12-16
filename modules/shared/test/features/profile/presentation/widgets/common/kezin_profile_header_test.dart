@@ -7,7 +7,7 @@ import '../../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../../support/product_harness.dart';
 
 const _name = 'Айдана К.';
-const _meta = 'Алматы · в Kezin 1 год 2 месяца · Русский, Қазақша';
+const _meta = 'Алматы · в Example 1 год 2 месяца · Русский, Қазақша';
 
 KezinProfileHeader _other({
   ImageProvider? cover,

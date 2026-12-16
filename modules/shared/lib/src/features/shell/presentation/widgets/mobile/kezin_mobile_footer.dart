@@ -6,7 +6,7 @@ import 'package:shared/src/features/shell/presentation/widgets/common/kezin_foot
 /// `Product/Mobile/Footer`: the footer of the mobile public web (below
 /// 1024 wide); in the app the rules and support links live in Profile.
 ///
-/// On `Surface`, padding 16, gap 16: the wordmark «kezin»
+/// On `Surface`, padding 16, gap 16: the wordmark
 /// (`headline/medium`) with the [tagline] (`title/large`, filling the
 /// row and wrapping), then the [links] as `Shared/Link`s separated by «·»
 /// (wrapping to new lines; the separators are hidden from screen readers)
@@ -30,7 +30,7 @@ class KezinMobileFooter extends StatelessWidget {
   /// Figma «О проекте · Правила сообщества · Поддержка».
   final List<KezinFooterLink> links;
 
-  /// Figma «© 2026 Kezin · Алматы»; null hides it.
+  /// Figma «© 2026 … · Алматы»; null hides it.
   final String? copyright;
 
   @override

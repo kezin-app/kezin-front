@@ -54,7 +54,7 @@ void main() {
           destinations: _destinations(),
           selectedIndex: selected,
           onSelected: onSelected ?? (_) {},
-          brand: 'Kezin Admin',
+          brand: 'Example Admin',
           sectionLabel: 'Разделы',
           collapsed: collapsed,
           onCollapsedChanged: onCollapsedChanged,
@@ -87,9 +87,9 @@ void main() {
     final foreground = container.foregroundDecoration as BoxDecoration?;
     final border = foreground?.border as BorderDirectional?;
     expect(border?.end.color, theme.colorScheme.outlineVariant);
-    final brand = tester.widget<Text>(find.text('Kezin Admin'));
+    final brand = tester.widget<Text>(find.text('Example Admin'));
     expect(brand.style?.color, theme.colorScheme.primary);
-    expect(tester.getTopLeft(find.text('Kezin Admin')).dx, 16);
+    expect(tester.getTopLeft(find.text('Example Admin')).dx, 16);
     final label = tester.widget<Text>(find.text('Разделы'));
     expect(label.style?.color, theme.colorScheme.onSurfaceVariant);
     expect(items, findsNWidgets(7));
@@ -115,7 +115,7 @@ void main() {
   ) async {
     await pumpSidebar(tester, size: const Size(1000, 800));
     expect(tester.getSize(sidebar).width, 88);
-    expect(find.text('Kezin Admin'), findsNothing);
+    expect(find.text('Example Admin'), findsNothing);
     expect(find.text('Разделы'), findsNothing);
     expect(find.text('Пользователи'), findsNothing);
     expect(
@@ -219,10 +219,13 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     // The whole column scrolls: header, items and footer move together.
-    final brandTop = tester.getTopLeft(find.text('Kezin Admin')).dy;
+    final brandTop = tester.getTopLeft(find.text('Example Admin')).dy;
     await tester.drag(sidebar, const Offset(0, -200));
     await tester.pump();
-    expect(tester.getTopLeft(find.text('Kezin Admin')).dy, lessThan(brandTop));
+    expect(
+      tester.getTopLeft(find.text('Example Admin')).dy,
+      lessThan(brandTop),
+    );
     expect(find.text('Модерация').hitTestable(), findsOneWidget);
   });
 
