@@ -3,7 +3,7 @@ import 'dart:ui' show Size;
 import 'package:flutter/foundation.dart' show TargetPlatform;
 
 /// Layer 2. Sizes in dp from the Figma "Size Usage" rules and from the
-/// base components on pages 00–03 of the Kezin file.
+/// base components on pages 00–03 of the Figma file.
 abstract final class KezinSize {
   /// Minimum touch target on mobile.
   static const double touchTargetMobile = 48;
@@ -434,11 +434,11 @@ abstract final class KezinSize {
   /// icon button 48 + gap 4.
   static const double appBarLeadingWidth = 56;
 
-  /// Largest text scale of the texts of every Kezin app bar (compact,
+  /// Largest text scale of the texts of every app bar (compact,
   /// large, modal), so the fixed Figma heights 52 / 72 / 56 never overflow:
   /// `headline/large` 40 × 1.2 fills the 48 heading row, a Medium button's
   /// `label/large` 20 × 1.2 + 24 padding fills 48. Material caps app-bar
-  /// titles at 1.34 for the same reason; Kezin uses one lower cap for all
+  /// titles at 1.34 for the same reason; the app uses one lower cap for all
   /// three bars.
   static const double appBarMaxTextScale = 1.2;
 
