@@ -469,7 +469,7 @@
   "incidentErrorNoticeText": "Введите текст уведомления на всех трёх языках.",
   "incidentAuthorityNoticeButton": "Уведомление для органа",
   "incidentAuthorityNoticeTitle": "Уведомление для уполномоченного органа",
-  "incidentAuthorityNoticeDescription": "Заполнено по инциденту на русском и казахском. Отправьте его вне Kezin, затем запишите шаг «Уведомить уполномоченный орган».",
+  "incidentAuthorityNoticeDescription": "Заполнено по инциденту на русском и казахском. Отправьте его вне панели администратора, затем запишите шаг «Уведомить уполномоченный орган».",
   "incidentAuthorityNoticeOperator": "Оператор: {name}, {contact}",
   "@incidentAuthorityNoticeOperator": {
     "placeholders": {

@@ -572,7 +572,7 @@
   "incidentErrorNoticeText": "Enter the notice text in all three languages.",
   "incidentAuthorityNoticeButton": "Authority notice",
   "incidentAuthorityNoticeTitle": "Notice to the authorized body",
-  "incidentAuthorityNoticeDescription": "Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".",
+  "incidentAuthorityNoticeDescription": "Prefilled from the incident in Russian and Kazakh. Send it outside the admin panel, then record the step \"Notify the authorized body\".",
   "incidentAuthorityNoticeOperator": "Operator: {name}, {contact}",
   "@incidentAuthorityNoticeOperator": {
     "placeholders": {

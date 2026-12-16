@@ -1325,7 +1325,7 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get incidentAuthorityNoticeDescription =>
-      'Заполнено по инциденту на русском и казахском. Отправьте его вне Kezin, затем запишите шаг «Уведомить уполномоченный орган».';
+      'Заполнено по инциденту на русском и казахском. Отправьте его вне панели администратора, затем запишите шаг «Уведомить уполномоченный орган».';
 
   @override
   String incidentAuthorityNoticeOperator(String name, String contact) {
