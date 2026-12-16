@@ -12,7 +12,9 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   AdminAppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get adminAppTitle => 'Kezin Admin';
+  String adminAppTitle(String appName) {
+    return '$appName Admin';
+  }
 
   @override
   String get logout => 'Sign out';
@@ -71,12 +73,12 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
 
   @override
   String desktopGateDescription(int minWidth) {
-    return 'Kezin Admin works in a window at least $minWidth px wide. Open it on a computer or widen the browser window.';
+    return 'The admin panel works in a window at least $minWidth px wide. Open it on a computer or widen the browser window.';
   }
 
   @override
   String get desktopGateSemanticsLabel =>
-      'Kezin Admin is available only in a desktop browser';
+      'The admin panel is available only in a desktop browser';
 
   @override
   String get sectionModeration => 'Moderation';
@@ -109,7 +111,7 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get roleSupport => 'Support';
 
   @override
-  String get homeEmptyTitle => 'Welcome to Kezin Admin';
+  String get homeEmptyTitle => 'Welcome to the admin panel';
 
   @override
   String get homeEmptyDescription => 'Choose a section in the sidebar.';

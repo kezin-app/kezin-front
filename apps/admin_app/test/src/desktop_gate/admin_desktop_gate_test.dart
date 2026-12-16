@@ -12,7 +12,7 @@ import 'package:shared/shared.dart';
 
 import '../../../../../modules/design_system/test/support/package_assets.dart';
 
-const _gateLabel = 'Kezin Admin is available only in a desktop browser';
+const _gateLabel = 'The admin panel is available only in a desktop browser';
 const _narrow = Size(1023, 800);
 const _desktop = Size(1024, 800);
 

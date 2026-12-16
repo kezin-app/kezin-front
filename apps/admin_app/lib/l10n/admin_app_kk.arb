@@ -1,6 +1,6 @@
 {
   "@@locale": "kk",
-  "adminAppTitle": "Kezin Әкімші",
+  "adminAppTitle": "{appName} Әкімші",
   "logout": "Шығу",
   "logoutTitle": "Шығасыз ба?",
   "logoutMessage": "Әкімші панелін қолдануды жалғастыру үшін қайта кіру керек.",
@@ -18,8 +18,8 @@
   "account": "Аккаунт",
   "adminNavigation": "Әкімші бөлімдері",
   "desktopGateTitle": "Компьютердегі браузерде ашыңыз",
-  "desktopGateDescription": "Kezin Әкімші ені кемінде {minWidth} px терезеде жұмыс істейді. Оны компьютерде ашыңыз немесе браузер терезесін кеңейтіңіз.",
-  "desktopGateSemanticsLabel": "Kezin Әкімші тек компьютердегі браузерде қолжетімді",
+  "desktopGateDescription": "Әкімші панелі ені кемінде {minWidth} px терезеде жұмыс істейді. Оны компьютерде ашыңыз немесе браузер терезесін кеңейтіңіз.",
+  "desktopGateSemanticsLabel": "Әкімші панелі тек компьютердегі браузерде қолжетімді",
   "sectionModeration": "Модерация",
   "sectionUsers": "Пайдаланушылар",
   "sectionEvents": "Кездесулер",
@@ -30,10 +30,17 @@
   "roleAdmin": "Әкімші",
   "roleModerator": "Модератор",
   "roleSupport": "Қолдау",
-  "homeEmptyTitle": "Kezin Әкімшісіне қош келдіңіз",
+  "homeEmptyTitle": "Әкімші панеліне қош келдіңіз",
   "homeEmptyDescription": "Бүйірлік мәзірден бөлімді таңдаңыз.",
   "pageNotFoundTitle": "Бет табылмады",
   "pageNotFoundDescription": "Бүйірлік мәзірден бөлімді таңдаңыз.",
   "sidebarBadgeLabel": "Жаңа: {count}",
-  "accountMenuSemanticLabel": "Тіркелгі мәзірі"
+  "accountMenuSemanticLabel": "Тіркелгі мәзірі",
+  "@adminAppTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  }
 }

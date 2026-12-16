@@ -1,6 +1,7 @@
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
 import 'package:admin_app/src/shell/admin_sidebar.dart';
 import 'package:admin_app/src/shell/sidebar_account_menu.dart';
+import 'package:brand/brand_config.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -115,7 +116,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester, sidebar());
-      expect(find.text('Kezin Admin'), findsOneWidget);
+      expect(find.text('${BrandConfig.appName} Admin'), findsOneWidget);
       final kezin = tester.widget<KezinSidebar>(find.byType(KezinSidebar));
       expect(kezin.destinations, hasLength(5));
       expect(kezin.selectedIndex, 1);
