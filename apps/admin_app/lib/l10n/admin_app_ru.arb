@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "adminAppTitle": "Kezin Админ",
+  "adminAppTitle": "{appName} Админ",
   "logout": "Выйти",
   "logoutTitle": "Выйти?",
   "logoutMessage": "Чтобы продолжить работу в админке, потребуется войти снова.",
@@ -18,8 +18,8 @@
   "account": "Аккаунт",
   "adminNavigation": "Разделы админки",
   "desktopGateTitle": "Откройте в браузере на компьютере",
-  "desktopGateDescription": "Kezin Админ работает в окне шириной от {minWidth} px. Откройте его на компьютере или расширьте окно браузера.",
-  "desktopGateSemanticsLabel": "Kezin Админ доступен только в браузере на компьютере",
+  "desktopGateDescription": "Панель администратора работает в окне шириной от {minWidth} px. Откройте её на компьютере или расширьте окно браузера.",
+  "desktopGateSemanticsLabel": "Панель администратора доступна только в браузере на компьютере",
   "sectionModeration": "Модерация",
   "sectionUsers": "Пользователи",
   "sectionEvents": "Встречи",
@@ -30,10 +30,17 @@
   "roleAdmin": "Администратор",
   "roleModerator": "Модератор",
   "roleSupport": "Поддержка",
-  "homeEmptyTitle": "Добро пожаловать в Kezin Админ",
+  "homeEmptyTitle": "Добро пожаловать в панель администратора",
   "homeEmptyDescription": "Выберите раздел в боковом меню.",
   "pageNotFoundTitle": "Страница не найдена",
   "pageNotFoundDescription": "Выберите раздел в боковом меню.",
   "sidebarBadgeLabel": "Новых: {count}",
-  "accountMenuSemanticLabel": "Меню аккаунта"
+  "accountMenuSemanticLabel": "Меню аккаунта",
+  "@adminAppTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  }
 }

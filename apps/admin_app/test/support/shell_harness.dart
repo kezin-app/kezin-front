@@ -16,6 +16,7 @@ import 'package:admin_places/admin_places.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:brand/brand_config.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -189,7 +190,9 @@ class ShellHarness {
           theme: KezinTheme.light(),
           locale: locale,
           onGenerateTitle: (context) {
-            documentTitle.appName = context.l10n.adminAppTitle;
+            documentTitle.appName = context.l10n.adminAppTitle(
+              BrandConfig.appName,
+            );
             return documentTitle.title;
           },
           localizationsDelegates:

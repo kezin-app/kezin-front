@@ -107,8 +107,8 @@ abstract class AdminAppLocalizations {
   /// No description provided for @adminAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kezin Admin'**
-  String get adminAppTitle;
+  /// **'{appName} Admin'**
+  String adminAppTitle(String appName);
 
   /// No description provided for @logout.
   ///
@@ -215,13 +215,13 @@ abstract class AdminAppLocalizations {
   /// Description of the desktop gate state.
   ///
   /// In en, this message translates to:
-  /// **'Kezin Admin works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.'**
+  /// **'The admin panel works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.'**
   String desktopGateDescription(int minWidth);
 
   /// Accessible label of the desktop gate state.
   ///
   /// In en, this message translates to:
-  /// **'Kezin Admin is available only in a desktop browser'**
+  /// **'The admin panel is available only in a desktop browser'**
   String get desktopGateSemanticsLabel;
 
   /// Sidebar label of the moderation section (queue and cases).
@@ -287,7 +287,7 @@ abstract class AdminAppLocalizations {
   /// Title of the admin home state.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Kezin Admin'**
+  /// **'Welcome to the admin panel'**
   String get homeEmptyTitle;
 
   /// Description of the admin home state.

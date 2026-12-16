@@ -12,6 +12,7 @@ import 'package:admin_app/src/unsaved/leave_warning.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:brand/brand_config.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -104,7 +105,9 @@ class _AppState extends State<App> {
         debugShowCheckedModeBanner: false,
         // The screen shown names the tab; a rebuild of the app keeps it.
         onGenerateTitle: (context) {
-          _documentTitle.appName = context.l10n.adminAppTitle;
+          _documentTitle.appName = context.l10n.adminAppTitle(
+            BrandConfig.appName,
+          );
           return _documentTitle.title;
         },
         routerConfig: _routerConfig,

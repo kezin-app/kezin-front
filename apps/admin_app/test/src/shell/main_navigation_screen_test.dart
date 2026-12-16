@@ -87,7 +87,7 @@ void main() {
     ) async {
       await open(tester, AdminStaffRole.admin);
 
-      expect(find.text('Welcome to Kezin Admin'), findsOneWidget);
+      expect(find.text('Welcome to the admin panel'), findsOneWidget);
       expect(find.text('Dashboard'), findsNothing);
       expect(selectedIndex(tester), isNull);
     });

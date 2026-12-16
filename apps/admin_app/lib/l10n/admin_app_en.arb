@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "adminAppTitle": "Kezin Admin",
+  "adminAppTitle": "{appName} Admin",
   "logout": "Sign out",
   "logoutTitle": "Sign out?",
   "logoutMessage": "You will need to sign in again to use the admin.",
@@ -18,8 +18,8 @@
   "account": "Account",
   "adminNavigation": "Admin sections",
   "desktopGateTitle": "Use a desktop browser",
-  "desktopGateDescription": "Kezin Admin works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.",
-  "desktopGateSemanticsLabel": "Kezin Admin is available only in a desktop browser",
+  "desktopGateDescription": "The admin panel works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.",
+  "desktopGateSemanticsLabel": "The admin panel is available only in a desktop browser",
   "@account": {
     "description": "Label of the sidebar account row when the user has no e-mail."
   },
@@ -50,7 +50,7 @@
   "roleAdmin": "Admin",
   "roleModerator": "Moderator",
   "roleSupport": "Support",
-  "homeEmptyTitle": "Welcome to Kezin Admin",
+  "homeEmptyTitle": "Welcome to the admin panel",
   "homeEmptyDescription": "Choose a section in the sidebar.",
   "pageNotFoundTitle": "Page not found",
   "pageNotFoundDescription": "Choose a section in the sidebar.",
@@ -106,6 +106,13 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "@adminAppTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
       }
     }
   }

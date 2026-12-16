@@ -12,7 +12,9 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   AdminAppLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get adminAppTitle => 'Kezin Әкімші';
+  String adminAppTitle(String appName) {
+    return '$appName Әкімші';
+  }
 
   @override
   String get logout => 'Шығу';
@@ -73,12 +75,12 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
 
   @override
   String desktopGateDescription(int minWidth) {
-    return 'Kezin Әкімші ені кемінде $minWidth px терезеде жұмыс істейді. Оны компьютерде ашыңыз немесе браузер терезесін кеңейтіңіз.';
+    return 'Әкімші панелі ені кемінде $minWidth px терезеде жұмыс істейді. Оны компьютерде ашыңыз немесе браузер терезесін кеңейтіңіз.';
   }
 
   @override
   String get desktopGateSemanticsLabel =>
-      'Kezin Әкімші тек компьютердегі браузерде қолжетімді';
+      'Әкімші панелі тек компьютердегі браузерде қолжетімді';
 
   @override
   String get sectionModeration => 'Модерация';
@@ -111,7 +113,7 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get roleSupport => 'Қолдау';
 
   @override
-  String get homeEmptyTitle => 'Kezin Әкімшісіне қош келдіңіз';
+  String get homeEmptyTitle => 'Әкімші панеліне қош келдіңіз';
 
   @override
   String get homeEmptyDescription => 'Бүйірлік мәзірден бөлімді таңдаңыз.';

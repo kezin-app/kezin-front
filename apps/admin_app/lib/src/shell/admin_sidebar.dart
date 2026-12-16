@@ -1,6 +1,7 @@
 import 'package:admin_app/app/localization/admin_app_localization_x.dart';
 import 'package:admin_app/src/shell/admin_section_x.dart';
 import 'package:admin_app/src/shell/sidebar_account_menu.dart';
+import 'package:brand/brand_config.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
@@ -67,7 +68,7 @@ class AdminSidebar extends StatelessWidget {
           ],
           selectedIndex: index < 0 ? null : index,
           onSelected: (i) => onSectionSelected(sections[i]),
-          brand: l10n.adminAppTitle,
+          brand: l10n.adminAppTitle(BrandConfig.appName),
           collapsed: collapsed,
           onCollapsedChanged: onCollapsedChanged,
           footerBuilder: (context, compact) => SidebarAccountMenu(

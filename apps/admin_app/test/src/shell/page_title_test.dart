@@ -1,4 +1,5 @@
 import 'package:admin_auth/admin_auth.dart';
+import 'package:brand/brand_config.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
@@ -37,15 +38,15 @@ void main() {
     tester,
   ) async {
     await start(tester, AdminModerationPaths.caseOf('case-C-2026-0412'));
-    expect(title(), 'Case C-2026-0412 · Kezin Admin');
+    expect(title(), 'Case C-2026-0412 · ${BrandConfig.appName} Admin');
 
     await tester.tap(find.text('Places'));
     await wait(tester);
-    expect(title(), 'Places · Kezin Admin');
+    expect(title(), 'Places · ${BrandConfig.appName} Admin');
 
     await tester.tap(find.text('Moderation'));
     await wait(tester);
-    expect(title(), 'Case C-2026-0412 · Kezin Admin');
+    expect(title(), 'Case C-2026-0412 · ${BrandConfig.appName} Admin');
   });
 
   testWidgets('an event is named by its id, not its title', (tester) async {
@@ -58,18 +59,18 @@ void main() {
         caseId: 'case-1',
       ),
     );
-    expect(title(), 'Event 00000000 · Kezin Admin');
+    expect(title(), 'Event 00000000 · ${BrandConfig.appName} Admin');
   });
 
   testWidgets('not found and sign-in have their own names', (tester) async {
     await start(tester, '/home/nothing-here');
-    expect(title(), 'Page not found · Kezin Admin');
+    expect(title(), 'Page not found · ${BrandConfig.appName} Admin');
 
     await harness.emit(
       tester,
       const StaffSessionState(status: StateStatus.success()),
     );
     await wait(tester);
-    expect(title(), 'Sign in · Kezin Admin');
+    expect(title(), 'Sign in · ${BrandConfig.appName} Admin');
   });
 }
