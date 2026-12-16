@@ -947,7 +947,7 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialSetDescription =>
-      'Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.';
+      'Қолданбадан тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.';
 
   @override
   String get profileCommercialClearTitle => '«Коммерциялық» белгісін алу';

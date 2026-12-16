@@ -951,7 +951,7 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialSetDescription =>
-      'Use it for a user who charges outside Kezin. The change is recorded with your reason.';
+      'Use it for a user who charges outside the app. The change is recorded with your reason.';
 
   @override
   String get profileCommercialClearTitle => 'Clear the Commercial badge';

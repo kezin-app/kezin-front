@@ -950,7 +950,7 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialSetDescription =>
-      'Для пользователя, который берёт плату вне Kezin. Изменение записывается с вашей причиной.';
+      'Для пользователя, который берёт плату вне приложения. Изменение записывается с вашей причиной.';
 
   @override
   String get profileCommercialClearTitle => 'Снять значок «Коммерческий»';

@@ -417,7 +417,7 @@
   "profileCommercialSet": "Set badge",
   "profileCommercialClear": "Clear badge",
   "profileCommercialSetTitle": "Set the Commercial badge",
-  "profileCommercialSetDescription": "Use it for a user who charges outside Kezin. The change is recorded with your reason.",
+  "profileCommercialSetDescription": "Use it for a user who charges outside the app. The change is recorded with your reason.",
   "profileCommercialClearTitle": "Clear the Commercial badge",
   "profileCommercialClearDescription": "The badge is removed from the profile. The change is recorded with your reason.",
   "profileCommercialWasSet": "The badge was set",

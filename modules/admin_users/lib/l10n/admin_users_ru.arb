@@ -363,7 +363,7 @@
   "profileCommercialSet": "Установить значок",
   "profileCommercialClear": "Снять значок",
   "profileCommercialSetTitle": "Установить значок «Коммерческий»",
-  "profileCommercialSetDescription": "Для пользователя, который берёт плату вне Kezin. Изменение записывается с вашей причиной.",
+  "profileCommercialSetDescription": "Для пользователя, который берёт плату вне приложения. Изменение записывается с вашей причиной.",
   "profileCommercialClearTitle": "Снять значок «Коммерческий»",
   "profileCommercialClearDescription": "Значок снимается с профиля. Изменение записывается с вашей причиной.",
   "profileCommercialWasSet": "Значок установлен",
