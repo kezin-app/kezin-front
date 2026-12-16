@@ -75,7 +75,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String settingsConsentMarketingDescription(int count) {
-    return 'Offers and news from Kezin, at most $count a week.';
+    return 'Offers and news from the app, at most $count a week.';
   }
 
   @override
@@ -105,7 +105,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsWithdrawMessage =>
-      'Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.';
+      'Without it the app cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.';
 
   @override
   String get settingsWithdrawContinue => 'Continue';

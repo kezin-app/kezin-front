@@ -227,7 +227,7 @@ abstract class ClientPreferencesLocalizations {
   /// Consent C5 checkbox description; {count} is the weekly limit (BRQ-10 R3).
   ///
   /// In en, this message translates to:
-  /// **'Offers and news from Kezin, at most {count} a week.'**
+  /// **'Offers and news from the app, at most {count} a week.'**
   String settingsConsentMarketingDescription(int count);
 
   /// Title while the settings load.
@@ -281,7 +281,7 @@ abstract class ClientPreferencesLocalizations {
   /// Message of the Dialog shown when C1 is unticked.
   ///
   /// In en, this message translates to:
-  /// **'Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.'**
+  /// **'Without it the app cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.'**
   String get settingsWithdrawMessage;
 
   /// Continues into the account deletion flow.

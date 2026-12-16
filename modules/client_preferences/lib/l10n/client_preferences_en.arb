@@ -44,7 +44,7 @@
   "@settingsConsentMarketingLabel": {
     "description": "Consent C5 checkbox label."
   },
-  "settingsConsentMarketingDescription": "Offers and news from Kezin, at most {count} a week.",
+  "settingsConsentMarketingDescription": "Offers and news from the app, at most {count} a week.",
   "@settingsConsentMarketingDescription": {
     "description": "Consent C5 checkbox description; {count} is the weekly limit (BRQ-10 R3).",
     "placeholders": {
@@ -86,7 +86,7 @@
   "@settingsWithdrawTitle": {
     "description": "Title of the Dialog shown when C1 is unticked."
   },
-  "settingsWithdrawMessage": "Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.",
+  "settingsWithdrawMessage": "Without it the app cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.",
   "@settingsWithdrawMessage": {
     "description": "Message of the Dialog shown when C1 is unticked."
   },

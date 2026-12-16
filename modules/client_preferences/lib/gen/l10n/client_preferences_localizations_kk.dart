@@ -75,7 +75,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String settingsConsentMarketingDescription(int count) {
-    return 'Kezin ұсыныстары мен жаңалықтары, аптасына $count реттен жиі емес.';
+    return 'Қолданба ұсыныстары мен жаңалықтары, аптасына $count реттен жиі емес.';
   }
 
   @override
@@ -105,7 +105,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsWithdrawMessage =>
-      'Онсыз Kezin аккаунтыңызды сақтай алмайды. Жалғастырсаңыз, аккаунтты жою басталады: не болатынын көресіз және жоюдан бұрын растайсыз.';
+      'Онсыз қолданба аккаунтыңызды сақтай алмайды. Жалғастырсаңыз, аккаунтты жою басталады: не болатынын көресіз және жоюдан бұрын растайсыз.';
 
   @override
   String get settingsWithdrawContinue => 'Жалғастыру';
