@@ -1,3 +1,4 @@
+import 'package:brand/brand.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,7 +56,7 @@ KezinReportForm _form({
   offline: offline,
   onOfflineChanged: onOffline ?? (_) {},
   offlineDate: const Text('date field'),
-  contactLabel: 'Example может связаться со мной',
+  contactLabel: '${BrandConfig.appName} может связаться со мной',
   contactDescription: 'По номеру телефона из профиля',
   contact: false,
   onContactChanged: onContact ?? (_) {},
@@ -119,7 +120,9 @@ void main() {
     await tester.tap(find.text('Угроза или опасное поведение'));
     expect(reason, 'R1');
     await tester.tap(find.text('Это случилось на встрече офлайн'));
-    await tester.tap(find.text('Example может связаться со мной'));
+    await tester.tap(
+      find.text('${BrandConfig.appName} может связаться со мной'),
+    );
     await tester.tap(find.text('Добавить скриншоты · до 3'));
     await tester.ensureVisible(find.text('Отправить жалобу'));
     await tester.tap(find.text('Отправить жалобу'));

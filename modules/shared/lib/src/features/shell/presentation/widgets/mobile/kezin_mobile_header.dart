@@ -11,7 +11,7 @@ import 'package:shared/src/common/localization/shared_localization_context_x.dar
 /// (`title/large-emphasized`, filling the row, two lines at most; Figma
 /// `Show Greeting` / `Greeting`), [city] (`MapPin` 20 and `body/medium`,
 /// Figma `City`, at most half the row) and [actions]. With [onCityPressed]
-/// the city is a `KezinPressable` (at least 48 high, design-system state layers and
+/// the city is a `KezinPressable` (at least 48 high, standard state layers and
 /// focus ring) with the hint «Выбрать город». Without a width bound the
 /// header takes the Figma 440.
 /// Sections are switched only by `KezinBottomNavigation`; tabs inside a

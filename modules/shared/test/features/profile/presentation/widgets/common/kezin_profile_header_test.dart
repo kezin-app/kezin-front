@@ -1,3 +1,4 @@
+import 'package:brand/brand.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,8 @@ import '../../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../../support/product_harness.dart';
 
 const _name = 'Айдана К.';
-const _meta = 'Алматы · в Example 1 год 2 месяца · Русский, Қазақша';
+const _meta =
+    'Алматы · в ${BrandConfig.appName} 1 год 2 месяца · Русский, Қазақша';
 
 KezinProfileHeader _other({
   ImageProvider? cover,
