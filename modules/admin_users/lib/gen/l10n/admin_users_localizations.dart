@@ -1847,7 +1847,7 @@ abstract class AdminUsersLocalizations {
   /// No description provided for @profileCommercialSetDescription.
   ///
   /// In en, this message translates to:
-  /// **'Use it for a user who charges outside Kezin. The change is recorded with your reason.'**
+  /// **'Use it for a user who charges outside the app. The change is recorded with your reason.'**
   String get profileCommercialSetDescription;
 
   /// No description provided for @profileCommercialClearTitle.
