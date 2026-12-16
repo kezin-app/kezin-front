@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
 import '../../../../../../../design_system/test/support/package_assets.dart';
@@ -31,10 +32,10 @@ void main() {
   ) async {
     await pumpHeader(tester, const KezinMobileHeader(city: 'Алматы'));
     expect(tester.getSize(header), const Size(440, 68));
-    final logo = tester.widget<Text>(find.text('kezin'));
+    final logo = tester.widget<Text>(find.text(brandWordmark));
     expect(logo.style?.fontSize, theme.textTheme.headlineMedium?.fontSize);
     expect(logo.style?.color, theme.colorScheme.onSurface);
-    expect(tester.getTopLeft(find.text('kezin')), const Offset(16, 16));
+    expect(tester.getTopLeft(find.text(brandWordmark)), const Offset(16, 16));
     final city = tester.widget<Text>(find.text('Алматы'));
     expect(city.style?.fontSize, theme.textTheme.bodyMedium?.fontSize);
     expect(tester.getTopRight(find.text('Алматы')).dx, 440 - 16);
@@ -69,7 +70,7 @@ void main() {
         ],
       ),
     );
-    expect(find.text('kezin'), findsNothing);
+    expect(find.text(brandWordmark), findsNothing);
     final greeting = tester.widget<Text>(find.text('Добрый вечер, Баха'));
     expect(
       greeting.style?.fontWeight,
@@ -112,10 +113,10 @@ void main() {
       padding: const EdgeInsets.only(top: 47),
     );
     expect(tester.getSize(header).height, 68 + 47);
-    expect(tester.getTopLeft(find.text('kezin')).dy, 47 + 16);
+    expect(tester.getTopLeft(find.text(brandWordmark)).dy, 47 + 16);
     expect(
-      tester.getSemantics(find.text('kezin')),
-      isSemantics(label: 'kezin', isHeader: true),
+      tester.getSemantics(find.text(brandWordmark)),
+      isSemantics(label: brandWordmark, isHeader: true),
     );
     handle.dispose();
   });

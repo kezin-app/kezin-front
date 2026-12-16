@@ -53,9 +53,12 @@ void main() {
     final footer = find.byType(KezinDesktopFooter);
     expect(tester.getSize(footer).width, 1280);
     final top = tester.getTopLeft(footer);
-    expect(tester.getTopLeft(find.text('kezin')) - top, const Offset(32, 32));
     expect(
-      tester.widget<Text>(find.text('kezin')).style?.fontSize,
+      tester.getTopLeft(find.text(brandWordmark)) - top,
+      const Offset(32, 32),
+    );
+    expect(
+      tester.widget<Text>(find.text(brandWordmark)).style?.fontSize,
       theme.textTheme.headlineMedium?.fontSize,
     );
     final taglineText = tester.widget<Text>(find.text(tagline));
@@ -63,7 +66,7 @@ void main() {
     expect(taglineText.style?.color, theme.colorScheme.onSurface);
     expect(
       tester.getTopLeft(find.text(tagline)).dx,
-      tester.getTopRight(find.text('kezin')).dx + 16,
+      tester.getTopRight(find.text(brandWordmark)).dx + 16,
     );
     final copyrightText = tester.widget<Text>(find.text(copyright));
     expect(copyrightText.style?.fontSize, theme.textTheme.bodySmall?.fontSize);
@@ -146,7 +149,10 @@ void main() {
     );
     final footer = find.byType(KezinDesktopFooter);
     expect(tester.getSize(footer).width, 1600);
-    expect(tester.getTopLeft(find.text('kezin')).dx, (1600 - 1280) / 2 + 32);
+    expect(
+      tester.getTopLeft(find.text(brandWordmark)).dx,
+      (1600 - 1280) / 2 + 32,
+    );
     expect(
       tester.getTopRight(find.text(tagline)).dx,
       lessThanOrEqualTo(1600 - (1600 - 1280) / 2 - 32),

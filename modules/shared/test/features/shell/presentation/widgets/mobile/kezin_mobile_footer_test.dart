@@ -54,7 +54,8 @@ void main() {
     final footer = find.byType(KezinMobileFooter);
     expect(tester.getSize(footer).width, 440);
     expect(
-      tester.getTopLeft(find.text('kezin')).dx - tester.getTopLeft(footer).dx,
+      tester.getTopLeft(find.text(brandWordmark)).dx -
+          tester.getTopLeft(footer).dx,
       16,
     );
     // Wordmark centred against the wrapped tagline, which starts at 16.
@@ -63,7 +64,7 @@ void main() {
       16,
     );
     expect(
-      tester.getCenter(find.text('kezin')).dy,
+      tester.getCenter(find.text(brandWordmark)).dy,
       tester.getCenter(find.text(tagline)).dy,
     );
     expect(tester.getSize(find.text(tagline)).height, greaterThan(28));
@@ -140,7 +141,7 @@ void main() {
       const KezinMobileFooter(copyright: copyright),
       size: const Size(900, 900),
     );
-    expect(tester.getTopLeft(find.text('kezin')).dx, 16);
+    expect(tester.getTopLeft(find.text(brandWordmark)).dx, 16);
   });
 
   testWidgets('narrower than the padding: no negative constraints', (

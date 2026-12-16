@@ -185,12 +185,6 @@ abstract class SharedLocalizations {
   /// **'Main navigation'**
   String get shellMainNavigation;
 
-  /// Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language.
-  ///
-  /// In en, this message translates to:
-  /// **'kezin'**
-  String get shellWordmark;
-
   /// Product/Desktop/AdminPageHeader: the back action above the title of a Web Admin page opened from another page.
   ///
   /// In en, this message translates to:

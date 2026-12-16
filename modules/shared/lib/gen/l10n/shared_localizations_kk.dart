@@ -59,9 +59,6 @@ class SharedLocalizationsKk extends SharedLocalizations {
   String get shellMainNavigation => 'Негізгі навигация';
 
   @override
-  String get shellWordmark => 'kezin';
-
-  @override
   String get adminPageBack => 'Артқа';
 
   @override

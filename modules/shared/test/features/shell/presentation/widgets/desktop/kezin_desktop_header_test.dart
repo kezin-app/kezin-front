@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../../design_system/test/support/package_assets.dart';
@@ -93,11 +94,17 @@ void main() {
   ) async {
     await pumpHeader(tester, signedIn());
     expect(tester.getSize(header), const Size(1280, 112));
-    expect(tester.getTopLeft(find.text('kezin')).dx, 32);
-    final logo = tester.widget<Text>(find.text('kezin'));
+    expect(tester.getTopLeft(find.text(brandWordmark)).dx, 32);
+    final logo = tester.widget<Text>(find.text(brandWordmark));
     expect(logo.style?.fontSize, theme.textTheme.headlineMedium?.fontSize);
     expect(logo.style?.color, theme.colorScheme.onSurface);
-    final order = ['kezin', 'Лента', 'Мои встречи', 'Создать', 'Уведомления'];
+    final order = [
+      brandWordmark,
+      'Лента',
+      'Мои встречи',
+      'Создать',
+      'Уведомления',
+    ];
     for (var i = 1; i < order.length; i++) {
       expect(
         left(tester, order[i]),
@@ -299,8 +306,8 @@ void main() {
       isSemantics(label: 'Создать', isButton: true, hasTapAction: true),
     );
     expect(
-      tester.getSemantics(find.text('kezin')),
-      isSemantics(label: 'kezin', isHeader: true),
+      tester.getSemantics(find.text(brandWordmark)),
+      isSemantics(label: brandWordmark, isHeader: true),
     );
     expect(
       tester.getSemantics(find.bySemanticsLabel('Русский')),
@@ -368,7 +375,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: reason);
         expect(tester.getSize(header).width, width, reason: reason);
         expect(
-          tester.getTopRight(find.text('kezin')).dx,
+          tester.getTopRight(find.text(brandWordmark)).dx,
           lessThanOrEqualTo(width / 2),
           reason: reason,
         );
@@ -382,7 +389,10 @@ void main() {
   ) async {
     await pumpHeader(tester, signedIn(), size: const Size(1600, 900));
     expect(tester.getSize(header).width, 1600);
-    expect(tester.getTopLeft(find.text('kezin')).dx, (1600 - 1280) / 2 + 32);
+    expect(
+      tester.getTopLeft(find.text(brandWordmark)).dx,
+      (1600 - 1280) / 2 + 32,
+    );
     expect(
       tester.getTopRight(find.widgetWithText(KezinButton, 'RU')).dx,
       1600 - (1600 - 1280) / 2 - 32,

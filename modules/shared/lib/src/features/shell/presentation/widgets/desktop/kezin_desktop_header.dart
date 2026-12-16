@@ -4,6 +4,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:design_system/design_system.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/branding/brand_wordmark.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 /// `Product/Desktop/Header`: the main navigation of the web from 1024 wide
@@ -143,7 +144,7 @@ class KezinDesktopHeader extends StatelessWidget {
                         child: Semantics(
                           header: true,
                           child: Text(
-                            context.l10n.shellWordmark,
+                            brandWordmark,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: context.kezinText.headlineMedium?.copyWith(

@@ -20,10 +20,6 @@
   "@shellMainNavigation": {
     "description": "Accessible name of the main navigation (Product/Mobile/BottomNavigation)."
   },
-  "shellWordmark": "kezin",
-  "@shellWordmark": {
-    "description": "Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language."
-  },
   "adminPageBack": "Back",
   "@adminPageBack": {
     "description": "Product/Desktop/AdminPageHeader: the back action above the title of a Web Admin page opened from another page."
