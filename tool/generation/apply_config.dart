@@ -3,9 +3,11 @@ import 'dart:io';
 import 'src/admin_web.dart';
 import 'src/brand_files.dart';
 import 'src/deep_links.dart';
+import 'src/fonts.dart';
 import 'src/ios_identity.dart';
 import 'src/ios_permissions.dart';
 import 'src/outputs.dart';
+import 'src/palette.dart';
 
 const _usage = '''
 Write every native file that holds a brand value from the brand files.
@@ -14,9 +16,11 @@ Usage:
   dart run tool/generation/apply_config.dart [options]
 
 Reads config/brand/brand.<flavor>.json (and GOOGLE_IOS_CLIENT_ID from
-config/env/client/config.<flavor>.json when that file exists) and writes the
-generated files. Running it twice changes nothing. Never edit a generated file
-by hand; edit the brand file and run `make config`.
+config/env/client/config.<flavor>.json when that file exists), the Figma color
+export config/design/{Light,Dark}.tokens.json and the fonts in
+config/design/fonts/, and writes the generated files. Running it twice changes
+nothing. Never edit a generated file by hand; edit its source and run
+`make config`.
 
 Options:
   --check        Write nothing; list the stale files and exit 1 when any
@@ -25,13 +29,14 @@ Options:
   -h, --help     Show this help.
 ''';
 
-/// The parts of the generator. A later step adds its own part here (the color
-/// palette, the font copies).
+/// The parts of the generator.
 const _parts = <List<Output> Function(Directory, List<BrandFile>)>[
   iosIdentityOutputs,
   iosPermissionOutputs,
   deepLinkOutputs,
   adminWebOutputs,
+  paletteOutputs,
+  fontOutputs,
 ];
 
 /// Generates the outputs of every part for the repository at [root].

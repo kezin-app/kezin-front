@@ -69,6 +69,47 @@ final class PngOutput extends Output {
   }
 }
 
+/// A binary file (a font) copied byte for byte.
+final class BinaryOutput extends Output {
+  const BinaryOutput(super.path, this.bytes);
+
+  final List<int> bytes;
+
+  @override
+  bool isCurrent(Directory root) {
+    final file = _file(root, path);
+    if (!file.existsSync()) return false;
+    final existing = file.readAsBytesSync();
+    if (existing.length != bytes.length) return false;
+    for (var i = 0; i < bytes.length; i++) {
+      if (existing[i] != bytes[i]) return false;
+    }
+    return true;
+  }
+
+  @override
+  void write(Directory root) {
+    final file = _file(root, path);
+    file.parent.createSync(recursive: true);
+    file.writeAsBytesSync(bytes);
+  }
+}
+
+/// A file that must not exist (a copy whose source is gone). It is current
+/// when the file is absent; writing deletes it.
+final class DeleteOutput extends Output {
+  const DeleteOutput(super.path);
+
+  @override
+  bool isCurrent(Directory root) => !_file(root, path).existsSync();
+
+  @override
+  void write(Directory root) {
+    final file = _file(root, path);
+    if (file.existsSync()) file.deleteSync();
+  }
+}
+
 /// Reads a repository file the generator patches in place.
 String readSource(Directory root, String path) {
   final file = _file(root, path);

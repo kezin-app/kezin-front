@@ -21,6 +21,10 @@ const _inputs = [
   'apps/client_app/ios/Runner/ru.lproj/InfoPlist.strings',
   'apps/client_app/android/app/src/main/AndroidManifest.xml',
   'apps/admin_app/web',
+  'config/design',
+  'modules/design_system/pubspec.yaml',
+  'modules/design_system/assets/fonts',
+  'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart',
 ];
 
 const _script = 'tool/generation/apply_config.dart';
