@@ -34,7 +34,7 @@ void main() {
 
   for (final MapEntry(key: mode, value: (theme, primary, onSurface))
       in modes.entries) {
-    testWidgets('accessors read the $mode Kezin theme', (tester) async {
+    testWidgets('accessors read the $mode theme', (tester) async {
       final context = await _pump(tester, theme);
 
       expect(context.kezinColors.primary, primary);

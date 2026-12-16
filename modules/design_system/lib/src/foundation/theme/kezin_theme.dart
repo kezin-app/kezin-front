@@ -9,7 +9,7 @@ import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_type_scale.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Layer 3. The Kezin Material theme; apps use only [light] and [dark].
+/// Layer 3. The design-system Material theme; apps use only [light] and [dark].
 abstract final class KezinTheme {
   static final ThemeData _light = fromPalette(
     KezinPalette.light,

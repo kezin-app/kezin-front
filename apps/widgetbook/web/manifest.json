@@ -1,11 +1,11 @@
 {
-    "name": "Kezin Widgetbook",
-    "short_name": "Kezin Widgetbook",
+    "name": "Design system",
+    "short_name": "Design system",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Kezin design system catalogue.",
+    "description": "Design system catalogue.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

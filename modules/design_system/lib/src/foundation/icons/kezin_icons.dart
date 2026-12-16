@@ -1,7 +1,7 @@
 import 'package:design_system/gen/assets.gen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// The icons of the Kezin Figma file, page `00 — Foundations`: one value per
+/// The icons of the Figma file, page `00 — Foundations`: one value per
 /// `Shared/Icon/*` component, named after it in lowerCamelCase. Outline and
 /// filled glyphs are separate values because Figma models them as separate
 /// components.

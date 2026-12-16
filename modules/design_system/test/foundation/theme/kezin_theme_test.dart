@@ -90,7 +90,7 @@ void main() {
         }
       });
 
-      test('registers the three Kezin extensions', () {
+      test('registers the three theme extensions', () {
         expect(theme.extension<KezinBrandColors>(), isNotNull);
         expect(theme.extension<KezinEmphasizedTextTheme>(), isNotNull);
         expect(theme.extension<KezinElevations>(), isNotNull);

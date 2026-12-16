@@ -103,7 +103,7 @@ abstract final class ProductMessagingAccount {
     'Поддержка',
   ];
   static const String signOut = 'Выйти';
-  static const String joinTitle = 'Присоединяйтесь к Kezin';
+  static const String joinTitle = 'Присоединяйтесь к Example';
   static const String joinBody =
       'Войдите, чтобы создавать встречи и находить компанию.';
   static const String signIn = 'Войти';
@@ -132,7 +132,7 @@ abstract final class ProductMessagingAccount {
   static const Map<String, (String, String, List<String>)> wallContexts = {
     'Profile': (
       'Зарегистрируйтесь, чтобы открыть профиль',
-      'Профили людей видны только участникам Kezin. Регистрация займёт пару '
+      'Профили людей видны только участникам Example. Регистрация займёт пару '
           'минут.',
       [
         'Профили и статистика организаторов',
@@ -196,7 +196,7 @@ abstract final class ProductMessagingAccount {
   static const String reportOfflineNote =
       'Укажите дату — поле появится после отметки';
   static const String reportOfflineDate = 'Дата встречи';
-  static const String reportContact = 'Kezin может связаться со мной';
+  static const String reportContact = 'Example может связаться со мной';
   static const String reportContactNote = 'По номеру телефона из профиля';
   static const String reportBlock = 'Также заблокировать пользователя';
   static const String reportNote =

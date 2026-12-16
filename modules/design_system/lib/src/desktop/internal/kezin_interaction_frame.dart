@@ -14,7 +14,7 @@ typedef KezinInteractionBuilder = Widget Function(
 /// whole card, which is one button).
 ///
 /// Reports `hovered`, `pressed`, `focused` (only while focus came from the
-/// keyboard, as the Kezin focus ring) and `disabled` to [builder]. A tap,
+/// keyboard, as the focus ring) and `disabled` to [builder]. A tap,
 /// Enter or Space calls [onTap]; [onKeyEvent] sees every key first and can
 /// claim it. Without [onTap] and [onKeyEvent] the part takes no focus.
 class KezinInteractionFrame extends StatefulWidget {

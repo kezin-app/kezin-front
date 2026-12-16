@@ -9,7 +9,7 @@ import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The layers every Kezin action shares: `Background` and stroke, `State
+/// The layers every action shares: `Background` and stroke, `State
 /// Layer`, `Focus Ring` and `Touch Target`, around the auto-layout content
 /// in [child].
 ///

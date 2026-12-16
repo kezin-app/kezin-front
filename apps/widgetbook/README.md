@@ -1,6 +1,6 @@
-# Kezin Widgetbook
+# Design system Widgetbook
 
-Catalogue of the Kezin design system, browsable in the light and the dark
+Catalogue of the design system, browsable in the light and the dark
 theme. It shows five token groups today - palette, type scale, spacing, shape
 and elevation (with the focus indicator) - and the icon set; the size, state
 and motion tokens have no page. Component stories add their use cases one by one. A developer tool, not
@@ -68,7 +68,7 @@ of the right panel. It renders the use case under `KezinTheme.light()` or
 - Depends on `design_system` only (plus `widgetbook`, `material_ui`;
   `flutter_svg` in tests, to inspect the rendered icons).
 - Icons are `KezinIcon(KezinIcons.x)`; no Material `Icons.*`.
-- Read theme values through `context.kezin*` and the static Kezin token
+- Read theme values through `context.kezin*` and the static token
   classes; no hex, `Colors.`, `Theme.of(` or `fromSeed`. Check with
   `dart run tool/validation/check_design_tokens.dart --root apps/widgetbook`
   from the repository root (no `--root` scans the whole workspace).

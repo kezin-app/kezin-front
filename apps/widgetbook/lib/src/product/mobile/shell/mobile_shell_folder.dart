@@ -35,7 +35,7 @@ abstract final class MobileShellFolder {
 
   static const String tagline = 'Less scrolling. More living.';
 
-  static const String copyright = '© 2026 Kezin · Алматы';
+  static const String copyright = '© 2026 Example · Алматы';
 
   static const List<String> footerLinks = [
     'О проекте',

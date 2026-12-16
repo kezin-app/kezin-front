@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pumps a Kezin app of [width] × 800 whose page shows an `open` button;
+/// Pumps a themed app of [width] × 800 whose page shows an `open` button;
 /// a tap calls [open] with the button's context (the anchor).
 Future<void> pumpOverlayHost(
   WidgetTester tester,
@@ -61,7 +61,7 @@ Future<void> openOverlay(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Pumps [child] inline (no route) in a Kezin app of [width] × 800.
+/// Pumps [child] inline (no route) in a themed app of [width] × 800.
 Future<void> pumpPanel(
   WidgetTester tester,
   Widget child, {

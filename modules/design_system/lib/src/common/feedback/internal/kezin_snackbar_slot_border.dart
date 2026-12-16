@@ -1,7 +1,7 @@
 import 'package:design_system/src/common/feedback/internal/kezin_snackbar_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The shape of the Material `SnackBar` around the Kezin snackbar: only
+/// The shape of the Material `SnackBar` around the design-system snackbar: only
 /// the rectangle the snackbar occupies ([KezinSnackbarLayout]), so the
 /// transparent rest of the full-width slot lets taps through to the
 /// screen. Paints nothing.

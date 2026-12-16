@@ -33,7 +33,7 @@ abstract final class MobileOverlaysFolder {
 
   static const String secondary = 'Отмена';
 
-  static const String permissionTitle = 'Разрешить Kezin доступ к камере?';
+  static const String permissionTitle = 'Разрешить Example доступ к камере?';
 
   static const String permissionText =
       'Камера нужна, чтобы отсканировать QR встречи.';

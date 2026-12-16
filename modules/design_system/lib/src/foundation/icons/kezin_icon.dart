@@ -2,7 +2,7 @@ import 'package:design_system/src/foundation/icons/kezin_icons.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Paints one icon of the Kezin set.
+/// Paints one icon of the design-system set.
 ///
 /// Size, color and opacity come from the parent [IconTheme], the way
 /// Material's `Icon` reads them, so the glyph follows the label color of the

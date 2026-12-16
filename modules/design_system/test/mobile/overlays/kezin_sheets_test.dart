@@ -282,7 +282,7 @@ void main() {
           result = await KezinPermissionDialog.show(
             context,
             icon: KezinIcons.camera,
-            title: 'Разрешить Kezin доступ к камере?',
+            title: 'Разрешить Example доступ к камере?',
             description: 'Камера нужна, чтобы отсканировать QR встречи.',
             allowLabel: 'Разрешить',
             notNowLabel: 'Не сейчас',

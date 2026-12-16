@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// The Kezin design system catalogue.
+/// The design system catalogue.
 ///
 /// The directory tree mirrors the code layout (`Base` / `Product`, then
 /// Common / Mobile / Desktop); [CatalogueTree] places every component.

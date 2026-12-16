@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 export '../../actions/support/action_harness.dart' show longLabel, pumpAction;
 
-/// Pumps [child] at the top of a [width]-wide Kezin app, stretched to the
+/// Pumps [child] at the top of a [width]-wide themed app, stretched to the
 /// width the way a form column lays out its fields.
 Future<void> pumpField(
   WidgetTester tester,

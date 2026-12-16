@@ -1,7 +1,7 @@
 import 'package:design_system/src/common/overlays/internal/kezin_overlay_scope.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The root of every Kezin overlay route's content.
+/// The root of every design-system overlay route's content.
 ///
 /// It gives the route the localizations, text direction and (when
 /// [themes] is given) themes of the widget that opened it — a route is
