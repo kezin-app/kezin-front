@@ -82,7 +82,7 @@
       }
     }
   },
-  "ownProfileMonthsOnPlatform": "{count, plural, =0{Меньше месяца на Kezin} one{{count} месяц на Kezin} few{{count} месяца на Kezin} many{{count} месяцев на Kezin} other{{count} месяца на Kezin}}",
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Меньше месяца в приложении} one{{count} месяц в приложении} few{{count} месяца в приложении} many{{count} месяцев в приложении} other{{count} месяца в приложении}}",
   "@ownProfileMonthsOnPlatform": {
     "placeholders": {
       "count": {
@@ -169,7 +169,7 @@
   "photoErrorTooLarge": "Фото больше 10 МБ. Выберите файл меньшего размера.",
   "photoErrorFormat": "Используйте фото в формате JPEG, PNG или HEIC.",
   "photoAccessTitle": "Разрешите доступ к фото",
-  "photoAccessDescription": "Kezin нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.",
+  "photoAccessDescription": "Приложению нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.",
   "photoAccessOpenSettings": "Открыть настройки",
   "sessionsThisDevice": "Это устройство",
   "sessionsPlatformIos": "iOS",
@@ -210,7 +210,7 @@
   "dataExportLoadingTitle": "Проверяем копию данных",
   "dataExportErrorTitle": "Не удалось загрузить статус",
   "commercialTitle": "Я организую на коммерческой основе",
-  "commercialDescription": "Включите, если берёте с участников плату за свои встречи вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках встреч появится «Коммерческий»; метка — ваше собственное заявление.",
+  "commercialDescription": "Включите, если берёте с участников плату за свои встречи вне приложения: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках встреч появится «Коммерческий»; метка — ваше собственное заявление.",
   "commercialSetByModerator": "Метку «Коммерческий» в вашем профиле поставил модератор, поэтому снять её нельзя.",
   "myRequestsTitle": "Мои заявки",
   "requestsChipActive": "Активные",
@@ -298,7 +298,7 @@
     "description": "What an account unlocks: a benefit row of the guest wall of the profile tab."
   },
   "otherProfileWallTitle": "Зарегистрируйтесь, чтобы открыть профиль",
-  "otherProfileWallDescription": "Профили людей видны только участникам Kezin. Регистрация займёт пару минут.",
+  "otherProfileWallDescription": "Профили людей видны только зарегистрированным пользователям. Регистрация займёт пару минут.",
   "otherProfileWallBenefitProfiles": "Профили и статистика организаторов",
   "otherProfileWallBenefitJoin": "Запись на встречи и лист ожидания",
   "otherProfileWallBenefitChats": "Чаты встреч и напоминания",
@@ -351,6 +351,6 @@
   "requestTargetCoverPhoto": "Обложка мероприятия",
   "requestTargetMessage": "Сообщение",
   "requestTargetInvitation": "Приглашение",
-  "requestTargetPlatform": "Kezin",
+  "requestTargetPlatform": "Приложение",
   "requestTargetPhoto": "Фото"
 }

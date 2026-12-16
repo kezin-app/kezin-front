@@ -317,7 +317,7 @@ abstract class ClientProfileLocalizations {
   /// Time on the platform in months (BRQ-02 S1.1).
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Less than a month on Kezin} one{{count} month on Kezin} other{{count} months on Kezin}}'**
+  /// **'{count, plural, =0{Less than a month in the app} one{{count} month in the app} other{{count} months in the app}}'**
   String ownProfileMonthsOnPlatform(int count);
 
   /// Status label next to the name of a Commercial profile (BRQ-02 R9).
@@ -707,7 +707,7 @@ abstract class ClientProfileLocalizations {
   /// Explanation of the denied-access state.
   ///
   /// In en, this message translates to:
-  /// **'Kezin needs access to your photo library to set a photo. Your profile has not changed.'**
+  /// **'The app needs access to your photo library to set a photo. Your profile has not changed.'**
   String get photoAccessDescription;
 
   /// Opens the system settings of the app.
@@ -953,7 +953,7 @@ abstract class ClientProfileLocalizations {
   /// Explains when the Commercial label is mandatory (R9); it never claims verification (R10).
   ///
   /// In en, this message translates to:
-  /// **'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.'**
+  /// **'Turn this on if you charge participants for your events outside the app: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.'**
   String get commercialDescription;
 
   /// Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR.
@@ -1349,7 +1349,7 @@ abstract class ClientProfileLocalizations {
   /// No description provided for @otherProfileWallDescription.
   ///
   /// In en, this message translates to:
-  /// **'Profiles are visible only to Kezin members. Registration takes a couple of minutes.'**
+  /// **'Profiles are visible only to registered users. Registration takes a couple of minutes.'**
   String get otherProfileWallDescription;
 
   /// No description provided for @otherProfileWallBenefitProfiles.
@@ -1481,7 +1481,7 @@ abstract class ClientProfileLocalizations {
   /// What a report is about.
   ///
   /// In en, this message translates to:
-  /// **'Kezin'**
+  /// **'The app'**
   String get requestTargetPlatform;
 
   /// What a report is about.

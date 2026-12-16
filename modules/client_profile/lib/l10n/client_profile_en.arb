@@ -100,7 +100,7 @@
       }
     }
   },
-  "ownProfileMonthsOnPlatform": "{count, plural, =0{Less than a month on Kezin} one{{count} month on Kezin} other{{count} months on Kezin}}",
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Less than a month in the app} one{{count} month in the app} other{{count} months in the app}}",
   "@ownProfileMonthsOnPlatform": {
     "description": "Time on the platform in months (BRQ-02 S1.1).",
     "placeholders": {
@@ -414,7 +414,7 @@
   "@photoAccessTitle": {
     "description": "Title of the state shown when library access is denied (A20)."
   },
-  "photoAccessDescription": "Kezin needs access to your photo library to set a photo. Your profile has not changed.",
+  "photoAccessDescription": "The app needs access to your photo library to set a photo. Your profile has not changed.",
   "@photoAccessDescription": {
     "description": "Explanation of the denied-access state."
   },
@@ -622,7 +622,7 @@
   "@commercialTitle": {
     "description": "Switch that shows the Commercial label (BRQ-02 S7)."
   },
-  "commercialDescription": "Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
+  "commercialDescription": "Turn this on if you charge participants for your events outside the app: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
   "@commercialDescription": {
     "description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."
   },
@@ -905,7 +905,7 @@
   "@otherProfileWallTitle": {
     "description": "Title of the registration wall a guest sees when opening someone else's profile (BRQ-01 S11, AC20)."
   },
-  "otherProfileWallDescription": "Profiles are visible only to Kezin members. Registration takes a couple of minutes.",
+  "otherProfileWallDescription": "Profiles are visible only to registered users. Registration takes a couple of minutes.",
   "otherProfileWallBenefitProfiles": "Organizer profiles and stats",
   "otherProfileWallBenefitJoin": "Joining meetups and the waitlist",
   "otherProfileWallBenefitChats": "Meetup chats and reminders",
@@ -994,7 +994,7 @@
   "@requestTargetInvitation": {
     "description": "What a report is about."
   },
-  "requestTargetPlatform": "Kezin",
+  "requestTargetPlatform": "The app",
   "@requestTargetPlatform": {
     "description": "What a report is about."
   },
