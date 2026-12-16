@@ -227,7 +227,9 @@ class _OptionsState extends StatelessWidget {
     }
     final offline = failure is NoConnectionFailure;
     return KezinStateView(
-      type: offline ? KezinStateViewType.offline : KezinStateViewType.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.serverError,
       title: offline ? l10n.feedOfflineTitle : l10n.filtersErrorTitle,
       description: failure.messageTextOrDefault(context),
       actionLabel: l10n.feedRetry,

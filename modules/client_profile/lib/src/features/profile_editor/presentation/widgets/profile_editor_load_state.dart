@@ -35,6 +35,9 @@ class ProfileEditorLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.ownProfileOfflineTitle : l10n.ownProfileErrorTitle,
       description: offline
           ? l10n.ownProfileOfflineDescription

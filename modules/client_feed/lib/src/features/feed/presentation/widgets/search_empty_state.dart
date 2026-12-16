@@ -1,6 +1,7 @@
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
+import 'package:shared/shared.dart';
 
 /// No event matches the query (BRQ-03 A4): "Clear search", and "Reset
 /// filters" while filters are active.
@@ -25,6 +26,7 @@ class SearchEmptyState extends StatelessWidget {
         Expanded(
           child: Center(
             child: KezinStateView(
+              illustration: StatusIllustration.empty,
               title: l10n.searchEmptyTitle,
               description: onResetFilters == null
                   ? l10n.searchEmptyDescription

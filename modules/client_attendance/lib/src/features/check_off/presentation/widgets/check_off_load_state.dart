@@ -40,6 +40,7 @@ class CheckOffLoadState extends StatelessWidget {
       final notOpen = failure.reason == AttendanceFailureReason.checkOffNotOpen;
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: notOpen
             ? l10n.checkOffNotOpenTitle
             : l10n.checkOffUnavailableTitle,
@@ -55,6 +56,9 @@ class CheckOffLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.checkOffOfflineTitle : l10n.checkOffErrorTitle,
       description: offline
           ? l10n.checkOffOfflineDescription

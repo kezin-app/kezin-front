@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/common/presentation/illustrations/status_illustration.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_choice_chip_wrap.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_actions.dart';
 import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_column.dart';
@@ -221,7 +222,7 @@ class _Error extends StatelessWidget {
       container: true,
       liveRegion: true,
       child: KezinStateView(
-        type: KezinStateViewType.error,
+        illustration: StatusIllustration.serverError,
         title: title,
         description: message,
         actionLabel: hasRetry ? retryLabel : null,

@@ -26,6 +26,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The profile screen body (BRQ-13 S3 step 2, R7): the access-reason step
@@ -82,11 +83,11 @@ class UserProfileView extends StatelessWidget {
           final offline = failure is NoConnectionFailure;
           return Center(
             child: KezinStateView(
-              type: missing || linkInvalid
-                  ? KezinStateViewType.empty
+              illustration: missing || linkInvalid
+                  ? StatusIllustration.empty
                   : offline
-                  ? KezinStateViewType.offline
-                  : KezinStateViewType.error,
+                  ? StatusIllustration.offline
+                  : StatusIllustration.serverError,
               title: missing
                   ? l10n.profileNotFoundTitle
                   : linkInvalid

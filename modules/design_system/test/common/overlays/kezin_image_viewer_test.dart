@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../support/package_assets.dart';
+import '../../support/fake_illustration.dart';
 import '../pickers/picker_harness.dart' show expectFocusReturns;
 import 'overlay_harness.dart';
 
@@ -76,6 +76,7 @@ Future<void> _pumpInline(
         child: app ?? const SizedBox.shrink(),
       ),
       home: KezinImageViewer(
+        errorIllustration: fakeIllustration,
         images: images,
         title: title,
         initialIndex: initialIndex,
@@ -108,7 +109,7 @@ Future<void> _doubleTap(WidgetTester tester, Offset at) async {
 }
 
 void main() {
-  usePackageAssets();
+  useFakeIllustration();
 
   group('KezinImageViewer', () {
     testWidgets('Figma: header, viewport, caption, controls; arrows move', (
@@ -219,6 +220,7 @@ void main() {
           ],
           supportedLocales: DesignSystemLocalizations.supportedLocales,
           home: KezinImageViewer(
+            errorIllustration: fakeIllustration,
             images: [KezinGalleryImage(image: _brokenImage())],
           ),
         ),
@@ -309,6 +311,7 @@ void main() {
           ],
           supportedLocales: DesignSystemLocalizations.supportedLocales,
           home: KezinImageViewer(
+            errorIllustration: fakeIllustration,
             images: [
               KezinGalleryImage(image: _brokenImage()),
             ],
@@ -375,6 +378,7 @@ void main() {
       await pumpOverlayHost(tester, (context) async {
         await KezinImageViewer.show(
           context,
+          errorIllustration: fakeIllustration,
           images: _photos(2),
           title: 'Аватар',
         );
@@ -397,7 +401,11 @@ void main() {
     ) async {
       await pumpOverlayHost(
         tester,
-        (context) => KezinImageViewer.show(context, images: _photos(2)),
+        (context) => KezinImageViewer.show(
+          context,
+          errorIllustration: fakeIllustration,
+          images: _photos(2),
+        ),
         width: 1280,
       );
       await openOverlay(tester);
@@ -422,7 +430,11 @@ void main() {
         'image', (tester) async {
       await pumpOverlayHost(
         tester,
-        (context) => KezinImageViewer.show(context, images: _photos(3)),
+        (context) => KezinImageViewer.show(
+          context,
+          errorIllustration: fakeIllustration,
+          images: _photos(3),
+        ),
         width: 1280,
       );
       await openOverlay(tester);
@@ -448,7 +460,11 @@ void main() {
       for (final width in [390.0, 1280.0]) {
         await expectFocusReturns(
           tester,
-          (context) => KezinImageViewer.show(context, images: _photos(1)),
+          (context) => KezinImageViewer.show(
+            context,
+            errorIllustration: fakeIllustration,
+            images: _photos(1),
+          ),
           width: width,
         );
       }
@@ -457,7 +473,11 @@ void main() {
     testWidgets('an empty list opens nothing', (tester) async {
       var done = false;
       await pumpOverlayHost(tester, (context) async {
-        await KezinImageViewer.show(context, images: const []);
+        await KezinImageViewer.show(
+          context,
+          errorIllustration: fakeIllustration,
+          images: const [],
+        );
         done = true;
       });
       await openOverlay(tester);

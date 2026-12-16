@@ -439,6 +439,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                       ),
                       EventEditorPhase.failed => KezinAnswerPage(
                         status: KezinAnswerPageStatus.error,
+                        illustration: StatusIllustration.error,
                         title: l10n.eventEditLoadErrorTitle,
                         description:
                             state.loadFailure?.messageTextOrDefault(context) ??

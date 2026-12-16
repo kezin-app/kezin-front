@@ -66,7 +66,7 @@ class PlaceListView extends StatelessWidget {
                 padding: _inset,
                 child: switch (state.status) {
                   ErrorStateStatus() => KezinStateView(
-                    type: KezinStateViewType.offline,
+                    illustration: StatusIllustration.offline,
                     title: l10n.eventPlaceCatalogErrorTitle,
                     description: canEnterAddress
                         ? l10n.eventPlaceCatalogErrorDescription
@@ -76,6 +76,7 @@ class PlaceListView extends StatelessWidget {
                   ),
                   SuccessStateStatus() when state.places.isEmpty =>
                     KezinStateView(
+                      illustration: StatusIllustration.empty,
                       title: l10n.eventPlaceEmptyTitle,
                       description: switch ((
                         state.isSearchResult,

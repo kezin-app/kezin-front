@@ -12,6 +12,9 @@ const _notInCatalogue = <String, String>{
   'KezinAuthHeroArt': 'Art of the AuthHero; shown in the AuthHero use case.',
   'KezinCoverArt':
       'Default profile cover art; shown in the ProfileHeader use case.',
+  'KezinRecoloredSvg':
+      'Recolouring picture inside KezinIllustration, KezinAuthHeroArt and '
+      'KezinCoverArt; shown through them.',
   'KezinFieldInput':
       'Bare input inside the fields and the message composer; shown '
       'through them.',

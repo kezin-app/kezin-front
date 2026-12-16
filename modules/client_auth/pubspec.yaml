@@ -63,6 +63,7 @@ flutter:
   assets:
     - assets/client_auth/
     - assets/client_auth/animations/
+    - assets/client_auth/illustrations/
 
 flutter_gen:
   assets:

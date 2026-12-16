@@ -52,7 +52,7 @@ void main() {
     final illustration = tester.widget<KezinIllustration>(
       find.byType(KezinIllustration),
     );
-    expect(illustration.illustration, KezinIllustrations.celebrate);
+    expect(illustration.art, StatusIllustration.celebrate);
     final title = tester.widget<Text>(
       find.text('Зарегистрируйтесь, чтобы открыть профиль'),
     );

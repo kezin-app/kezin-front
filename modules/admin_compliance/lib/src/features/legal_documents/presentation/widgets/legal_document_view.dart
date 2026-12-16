@@ -18,6 +18,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// One version of a legal document (BRQ-14 S2, A3, 4.6): its state and
@@ -109,6 +110,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
     if (failure != null && failure.isLegalVersionMissing) {
       return Center(
         child: KezinStateView(
+          illustration: StatusIllustration.empty,
           title: l10n.legalNotFoundTitle,
           description: l10n.legalNotFoundDescription,
           actionLabel: l10n.legalNotFoundBack,

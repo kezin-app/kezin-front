@@ -30,6 +30,7 @@ class CaseImages extends StatelessWidget {
         images: photos,
         onImageTap: (index) => KezinImageViewer.show(
           context,
+          errorIllustration: StatusIllustration.serverError,
           images: photos,
           title: viewerTitle,
           initialIndex: index,

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/account_status/presentation/illustrations/account_status_illustration.dart';
 import 'package:core/core_navigation/core_navigation_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +35,7 @@ class AccountDeletionScreen extends StatelessWidget {
       child: Scaffold(
         body: KezinAnswerPage(
           status: KezinAnswerPageStatus.error,
-          illustration: KezinIllustrations.deleting,
+          illustration: AccountStatusIllustration.deleting,
           title: isDeleted
               ? l10n.userDeletedTitle
               : l10n.userDeletionRequestedTitle,

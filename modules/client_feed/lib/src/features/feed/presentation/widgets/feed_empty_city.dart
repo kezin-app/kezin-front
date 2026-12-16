@@ -5,6 +5,7 @@ import 'package:client_feed/src/features/feed/presentation/widgets/feed_discover
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The feed of a city with no upcoming events (BRQ-03 A12, AC13): the
 /// "Popular places" of the catalog, each with "No events yet" and opening its
@@ -36,6 +37,7 @@ class FeedEmptyCity extends StatelessWidget {
     if (places.isEmpty && onCreateEvent == null) {
       return FeedCenteredState(
         child: KezinStateView(
+          illustration: StatusIllustration.empty,
           title: l10n.feedEmptyTitle,
           description: l10n.feedEmptyDescription,
           actionLabel: l10n.feedRetry,

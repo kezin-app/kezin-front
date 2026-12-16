@@ -108,16 +108,17 @@ class _ChatFailureView extends StatelessWidget {
     final reason = current is ChatFailure ? current.reason : null;
     return switch (reason) {
       ChatFailureReason.membersOnly => KezinStateView(
-        type: KezinStateViewType.noPermission,
+        illustration: StatusIllustration.locationOff,
         title: context.l10n.chatMembersOnlyTitle,
         description: context.l10n.chatMembersOnlyDescription,
       ),
       ChatFailureReason.notFound => KezinStateView(
+        illustration: StatusIllustration.empty,
         title: context.l10n.chatNotFoundTitle,
         description: context.l10n.chatNotFoundDescription,
       ),
       _ => KezinStateView(
-        type: KezinStateViewType.error,
+        illustration: StatusIllustration.serverError,
         title: context.l10n.chatLoadFailedTitle,
         description: context.l10n.chatLoadFailedDescription,
         actionLabel: context.l10n.chatRetryLoad,

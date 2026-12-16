@@ -41,6 +41,7 @@ class EventPageLoadState extends StatelessWidget {
     if (failure is EventNotFoundFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.empty,
+        illustration: StatusIllustration.empty,
         title: l10n.eventPageNotFoundTitle,
         description: l10n.eventPageNotFoundDescription,
         primaryActionLabel: l10n.eventPageBack,
@@ -50,6 +51,7 @@ class EventPageLoadState extends StatelessWidget {
     if (failure is EventPageRateLimitedFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.error,
+        illustration: StatusIllustration.error,
         title: l10n.eventPageRateLimitedTitle,
         description: l10n.eventPageRateLimitedDescription,
         primaryActionLabel: l10n.eventPageRetry,
@@ -64,6 +66,9 @@ class EventPageLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.eventPageOfflineTitle : l10n.eventPageErrorTitle,
       description: offline
           ? l10n.eventPageOfflineDescription

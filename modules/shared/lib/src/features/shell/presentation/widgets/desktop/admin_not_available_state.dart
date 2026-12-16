@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/illustrations/status_illustration.dart';
 
 /// The Web Admin state "Not available for your role": shown in place of a
 /// section the staff role cannot open and by any screen whose operation
@@ -15,7 +16,7 @@ class AdminNotAvailableState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: KezinStateView(
-      type: KezinStateViewType.noPermission,
+      illustration: StatusIllustration.locationOff,
       title: context.l10n.adminNotAvailableTitle,
       description: context.l10n.adminNotAvailableDescription,
     ),

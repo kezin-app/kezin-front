@@ -12,6 +12,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// One incident: its facts and the countdown to the authority deadline
@@ -35,6 +36,7 @@ class IncidentView extends StatelessWidget {
           if (failure != null && failure.isIncidentMissing) {
             return Center(
               child: KezinStateView(
+                illustration: StatusIllustration.empty,
                 title: l10n.incidentNotFoundTitle,
                 description: l10n.incidentNotFoundDescription,
                 actionLabel: l10n.incidentNotFoundBack,
@@ -63,6 +65,7 @@ class IncidentView extends StatelessWidget {
                         ),
                       )
                     : KezinStateView(
+                        illustration: StatusIllustration.empty,
                         title: failure is NoConnectionFailure
                             ? l10n.complianceOfflineTitle
                             : l10n.complianceErrorTitle,

@@ -12,6 +12,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The list, or the state that replaces it (BRQ-03 S1): the loaded feed, the
 /// empty city (A12), filters that match nothing (A9), or the loading,
@@ -57,6 +58,7 @@ class FeedStateSlivers extends StatelessWidget {
           return SliverToBoxAdapter(
             child: FeedCenteredState(
               child: KezinStateView(
+                illustration: StatusIllustration.empty,
                 title: context.l10n.feedFilteredEmptyTitle,
                 description: context.l10n.feedFilteredEmptyDescription,
                 actionLabel: context.l10n.feedFiltersReset,

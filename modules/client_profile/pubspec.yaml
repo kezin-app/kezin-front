@@ -60,6 +60,7 @@ flutter:
   generate: true
   assets:
     - assets/client_profile/
+    - assets/client_profile/illustrations/
 
 flutter_gen:
   assets:

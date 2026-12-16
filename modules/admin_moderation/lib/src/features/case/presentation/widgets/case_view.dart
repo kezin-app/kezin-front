@@ -224,11 +224,11 @@ class CaseView extends StatelessWidget {
         final missing = failure.isCaseNotFound;
         final offline = failure is NoConnectionFailure;
         return ModerationErrorState(
-          type: missing
-              ? KezinStateViewType.empty
+          illustration: missing
+              ? StatusIllustration.empty
               : offline
-              ? KezinStateViewType.offline
-              : KezinStateViewType.error,
+              ? StatusIllustration.offline
+              : StatusIllustration.serverError,
           title: missing
               ? l10n.caseNotFoundTitle
               : offline

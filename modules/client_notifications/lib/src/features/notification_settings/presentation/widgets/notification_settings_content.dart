@@ -21,7 +21,7 @@ class NotificationSettingsContent extends StatelessWidget {
           if (data == null) {
             return state.loadFailure != null
                 ? KezinStateView(
-                    type: KezinStateViewType.error,
+                    illustration: StatusIllustration.serverError,
                     title: l10n.notificationsLoadFailedTitle,
                     description: l10n.notificationsLoadFailedDescription,
                     actionLabel: l10n.notificationsRetry,

@@ -50,6 +50,7 @@ class LegalDocumentsScreen extends StatelessWidget implements AutoRouteWrapper {
             if (list.documents.isEmpty) {
               return KezinAnswerPage(
                 status: KezinAnswerPageStatus.empty,
+                illustration: StatusIllustration.empty,
                 title: l10n.legalEmptyTitle,
                 description: l10n.legalEmptyDescription,
               );

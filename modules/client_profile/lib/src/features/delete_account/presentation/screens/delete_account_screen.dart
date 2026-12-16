@@ -121,6 +121,9 @@ class _PreviewState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.sessionsOfflineTitle : l10n.deleteAccountErrorTitle,
       description: failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.sessionsRetry,

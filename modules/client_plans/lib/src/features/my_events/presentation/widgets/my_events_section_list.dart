@@ -7,6 +7,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// One list of My events: loading, the items, the empty state with "Find an
 /// event" and "Create an event" (BRQ-08 A2, AC3), the cached list under an
@@ -52,9 +53,9 @@ class MyEventsSectionList extends StatelessWidget {
         if (failure != null) {
           return Center(
             child: KezinStateView(
-              type: failure is NoConnectionFailure
-                  ? KezinStateViewType.offline
-                  : KezinStateViewType.error,
+              illustration: failure is NoConnectionFailure
+                  ? StatusIllustration.offline
+                  : StatusIllustration.serverError,
               title: l10n.planLoadErrorTitle,
               description: failure is NoConnectionFailure
                   ? l10n.planOfflineDescription
@@ -75,6 +76,7 @@ class MyEventsSectionList extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   KezinStateView(
+                    illustration: StatusIllustration.empty,
                     title: emptyTitle,
                     description: emptyDescription,
                     actionLabel: l10n.planFindEvent,

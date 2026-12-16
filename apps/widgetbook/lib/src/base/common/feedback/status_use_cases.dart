@@ -1,8 +1,11 @@
+import 'package:client_auth/client_auth.dart';
+import 'package:client_profile/client_profile.dart';
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// The status components of `Base / Common / Feedback`: `Shared/StateView`,
@@ -28,11 +31,11 @@ abstract final class StatusUseCases {
   static const double answerPageStageHeight = 844;
 
   /// Figma `Type` of `Shared/StateView`.
-  static const Map<String, KezinStateViewType> stateViewVariants = {
-    'Empty': KezinStateViewType.empty,
-    'Error': KezinStateViewType.error,
-    'Offline': KezinStateViewType.offline,
-    'No Permission': KezinStateViewType.noPermission,
+  static const Map<String, StatusIllustration> stateViewVariants = {
+    'Empty': StatusIllustration.empty,
+    'Error': StatusIllustration.serverError,
+    'Offline': StatusIllustration.offline,
+    'No Permission': StatusIllustration.locationOff,
   };
 
   /// Figma `Status` of `Shared/AnswerPage`.
@@ -44,6 +47,41 @@ abstract final class StatusUseCases {
     'Loading': KezinAnswerPageStatus.loading,
   };
 
+  /// The default illustration of each `Shared/AnswerPage` status; the design
+  /// system holds none, so the catalogue supplies it like a screen does.
+  static const Map<KezinAnswerPageStatus, StatusIllustration>
+  answerPageIllustrations = {
+    KezinAnswerPageStatus.success: StatusIllustration.success,
+    KezinAnswerPageStatus.error: StatusIllustration.error,
+    KezinAnswerPageStatus.empty: StatusIllustration.empty,
+    KezinAnswerPageStatus.offline: StatusIllustration.offline,
+  };
+
+  /// Every scene of `Shared/Illustration/Status`, in the Figma order, with
+  /// its Figma `Type`: 16 generic scenes of `shared` and the three that one
+  /// feature module owns.
+  static const List<(String, KezinIllustrationArt)> scenes = [
+    ('Success', StatusIllustration.success),
+    ('Warning', StatusIllustration.warning),
+    ('Error', StatusIllustration.error),
+    ('Info', StatusIllustration.info),
+    ('Pending', StatusIllustration.pending),
+    ('Offline', StatusIllustration.offline),
+    ('Server Error', StatusIllustration.serverError),
+    ('Empty', StatusIllustration.empty),
+    ('Not Found', StatusIllustration.notFound),
+    ('Celebrate', StatusIllustration.celebrate),
+    ('Age Restricted', StatusIllustration.ageRestricted),
+    ('Blocked', AccountStatusIllustration.blocked),
+    ('Update Required', AppUpdateIllustration.updateRequired),
+    ('Invite Invalid', StatusIllustration.inviteInvalid),
+    ('Rate Limited', StatusIllustration.rateLimited),
+    ('Deleting', AccountStatusIllustration.deleting),
+    ('Location Off', StatusIllustration.locationOff),
+    ('Camera Off', StatusIllustration.cameraOff),
+    ('Photos Off', StatusIllustration.photosOff),
+  ];
+
   /// Illustration widths: the Figma component and the StateView size.
   static const List<double> illustrationWidths = [
     KezinSize.illustrationWidth,
@@ -53,7 +91,7 @@ abstract final class StatusUseCases {
   static WidgetbookComponent stateView() => WidgetbookComponent(
     name: 'StateView',
     useCases: [
-      for (final MapEntry(key: variant, value: type)
+      for (final MapEntry(key: variant, value: scene)
           in stateViewVariants.entries)
         WidgetbookUseCase(
           name: variant,
@@ -62,7 +100,7 @@ abstract final class StatusUseCases {
             return ActionStage(
               width: ActionKnobs.width(context),
               child: KezinStateView(
-                type: type,
+                illustration: scene,
                 title: long == 'Short' ? stateViewTitle : longText,
                 description: long == 'Short' ? stateViewDescription : longText,
                 actionLabel:
@@ -115,6 +153,7 @@ abstract final class StatusUseCases {
                 height: answerPageStageHeight,
                 child: KezinAnswerPage(
                   status: status,
+                  illustration: answerPageIllustrations[status],
                   title: long == 'Short' ? answerTitle : longText,
                   description: long == 'Short' ? answerDescription : longText,
                   // Widgetbook knob name. hardcoded-ui-text: allow
@@ -136,9 +175,9 @@ abstract final class StatusUseCases {
   static WidgetbookComponent illustration() => WidgetbookComponent(
     name: 'Illustration',
     useCases: [
-      for (final scene in KezinIllustrations.values)
+      for (final (name, scene) in scenes)
         WidgetbookUseCase(
-          name: scene.figmaType,
+          name: name,
           builder: (context) => ActionStage(
             width: KezinSize.referenceWidthMobile,
             child: KezinIllustration(

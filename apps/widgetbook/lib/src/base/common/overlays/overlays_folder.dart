@@ -4,6 +4,7 @@ import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs
 import 'package:kezin_widgetbook/src/base/common/data_display/pending_image.dart';
 import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Overlays`: menu and popover of page
@@ -234,6 +235,7 @@ abstract final class OverlaysFolder {
               title: titled ? viewerTitle : null,
               type: type,
               images: photos(status),
+              errorIllustration: StatusIllustration.serverError,
               onClose: () {},
             ),
           ),
@@ -246,6 +248,7 @@ abstract final class OverlaysFolder {
             anchor,
             title: viewerTitle,
             images: photos('loaded'),
+            errorIllustration: StatusIllustration.serverError,
           ),
         ),
       ),

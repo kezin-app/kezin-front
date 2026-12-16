@@ -3,6 +3,7 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 import 'package:shared/src/common/presentation/extensions/failure_ui_x.dart';
+import 'package:shared/src/common/presentation/illustrations/status_illustration.dart';
 
 mixin UiFailureHandlerMixin {
   Future<void> handleFailure(Failure failure, BuildContext context) async {
@@ -86,6 +87,7 @@ mixin UiFailureHandlerMixin {
             body: SafeArea(
               child: KezinAnswerPage(
                 status: KezinAnswerPageStatus.error,
+                illustration: StatusIllustration.error,
                 title: l10n.failureTitle,
                 description: message,
                 primaryActionLabel: l10n.commonDismiss,

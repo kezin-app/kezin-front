@@ -36,6 +36,7 @@ class FeedLoadState extends StatelessWidget {
     if (failure is FeedRateLimitedFailure) {
       return KezinAnswerPage(
         status: KezinAnswerPageStatus.error,
+        illustration: StatusIllustration.error,
         title: l10n.feedRateLimitedTitle,
         description: l10n.feedRateLimitedDescription,
         primaryActionLabel: l10n.feedRetry,
@@ -48,6 +49,9 @@ class FeedLoadState extends StatelessWidget {
       status: offline
           ? KezinAnswerPageStatus.offline
           : KezinAnswerPageStatus.error,
+      illustration: offline
+          ? StatusIllustration.offline
+          : StatusIllustration.error,
       title: offline ? l10n.feedOfflineTitle : l10n.feedErrorTitle,
       description: offline
           ? l10n.feedOfflineDescription

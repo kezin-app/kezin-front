@@ -46,6 +46,7 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
         body: SafeArea(
           child: KezinAnswerPage(
             status: KezinAnswerPageStatus.empty,
+            illustration: StatusIllustration.empty,
             title: l10n.settingsGuestTitle,
             description: l10n.settingsGuestDescription,
             primaryActionLabel: l10n.settingsGuestAction,

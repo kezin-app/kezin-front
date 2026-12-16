@@ -130,6 +130,9 @@ class _Body extends StatelessWidget {
         status: offline
             ? KezinAnswerPageStatus.offline
             : KezinAnswerPageStatus.error,
+        illustration: offline
+            ? StatusIllustration.offline
+            : StatusIllustration.error,
         title: offline ? l10n.requestsOfflineTitle : l10n.requestsErrorTitle,
         description: shown.messageTextOrDefault(context),
         primaryActionLabel: l10n.sessionsRetry,
@@ -165,6 +168,7 @@ class _Body extends StatelessWidget {
               height: 360,
               child: KezinAnswerPage(
                 status: KezinAnswerPageStatus.empty,
+                illustration: StatusIllustration.empty,
                 title: state.group == RequestGroupFilter.active
                     ? l10n.requestsEmptyActiveTitle
                     : l10n.requestsEmptyCompletedTitle,

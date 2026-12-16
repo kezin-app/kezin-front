@@ -181,6 +181,9 @@ class _RegistrationLoadState extends StatelessWidget {
                 status: failure is NoConnectionFailure
                     ? KezinAnswerPageStatus.offline
                     : KezinAnswerPageStatus.error,
+                illustration: failure is NoConnectionFailure
+                    ? StatusIllustration.offline
+                    : StatusIllustration.error,
                 title: l10n.registrationLoadErrorTitle,
                 description: failure.messageTextOrDefault(context),
                 primaryActionLabel: l10n.registrationRetry,

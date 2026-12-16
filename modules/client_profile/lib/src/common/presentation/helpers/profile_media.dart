@@ -34,5 +34,6 @@ Future<void> viewProfileAvatar(
     // The title names the viewer; the photo needs no second name.
     title: title,
     images: [KezinGalleryImage(image: full, alt: alt)],
+    errorIllustration: StatusIllustration.serverError,
   );
 }

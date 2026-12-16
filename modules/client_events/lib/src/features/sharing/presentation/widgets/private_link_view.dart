@@ -33,7 +33,7 @@ class PrivateLinkView extends StatelessWidget {
         }
         if (state.loadFailure != null) {
           return SharingStateView(
-            type: KezinStateViewType.error,
+            illustration: StatusIllustration.serverError,
             title: l10n.privateLinkLoadErrorTitle,
             description: l10n.privateLinkLoadErrorDescription,
             actionLabel: l10n.privateLinkRetry,

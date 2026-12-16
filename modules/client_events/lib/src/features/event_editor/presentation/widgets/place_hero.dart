@@ -4,6 +4,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/place_de
 import 'package:client_events/src/features/event_editor/presentation/helpers/place_format.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// The photos of a place edge to edge at the top of its page: swiped one at
 /// a time, with the [kindLabel] pill at the start and the "1 of 5" counter
@@ -63,7 +64,7 @@ class _PlaceHeroState extends State<PlaceHero> {
       fit: StackFit.expand,
       children: [
         if (images.isEmpty)
-          const KezinCoverArt()
+          const KezinCoverArt(CoverArtIllustration())
         else
           PageView.builder(
             itemCount: images.length,
@@ -74,6 +75,7 @@ class _PlaceHeroState extends State<PlaceHero> {
                 KezinImageViewer.show(
                   context,
                   title: widget.title,
+                  errorIllustration: StatusIllustration.serverError,
                   images: images,
                   initialIndex: index,
                 ),
@@ -137,7 +139,7 @@ class _HeroPhoto extends StatelessWidget {
             image: true,
             label: photo.alt,
             excludeSemantics: true,
-            child: const KezinCoverArt(),
+            child: const KezinCoverArt(CoverArtIllustration()),
           ),
         ),
       ),
