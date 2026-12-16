@@ -104,7 +104,7 @@ class ClientNotificationsLocalizationsEn
 
   @override
   String notificationSettingsMarketingDescription(int count) {
-    return 'Event picks and Kezin news, at most $count in 7 days.';
+    return 'Event picks and news from the app, at most $count in 7 days.';
   }
 
   @override

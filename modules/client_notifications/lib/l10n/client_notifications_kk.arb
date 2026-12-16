@@ -27,7 +27,7 @@
   "notificationSettingsLockedFooter": "Олар аккаунтыңызға, өтінімдеріңізге және кездесулердегі өзгерістерге қатысты, сондықтан өшірілмейді.",
   "notificationSettingsAlwaysOn": "Қосулы",
   "notificationSettingsMarketingLabel": "Ұсыныстар мен жаңалықтар",
-  "notificationSettingsMarketingDescription": "Кездесулер іріктемесі мен Kezin жаңалықтары, 7 күнде {count} реттен артық емес.",
+  "notificationSettingsMarketingDescription": "Кездесулер іріктемесі мен қолданба жаңалықтары, 7 күнде {count} реттен артық емес.",
   "notificationSettingsMarketingResetTitle": "Бұл келісімді жаңарттық",
   "notificationSettingsMarketingResetMessage": "Мәтіні өзгергендіктен, ол өшірілді. Ұсыныстар мен жаңалықтарды алғыңыз келсе, қайта белгілеңіз.",
   "notificationTypeJoinRequests": "Менің кездесулеріме өтінімдер",

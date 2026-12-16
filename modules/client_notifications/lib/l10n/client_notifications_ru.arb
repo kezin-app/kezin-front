@@ -27,7 +27,7 @@
   "notificationSettingsLockedFooter": "Они касаются вашего аккаунта, заявок и изменений встреч, поэтому не выключаются.",
   "notificationSettingsAlwaysOn": "Вкл.",
   "notificationSettingsMarketingLabel": "Рекомендации и новости",
-  "notificationSettingsMarketingDescription": "Подборки встреч и новости Kezin, не чаще {count} раз за 7 дней.",
+  "notificationSettingsMarketingDescription": "Подборки встреч и новости приложения, не чаще {count} раз за 7 дней.",
   "notificationSettingsMarketingResetTitle": "Мы обновили это согласие",
   "notificationSettingsMarketingResetMessage": "Его текст изменился, поэтому оно выключено. Отметьте снова, если хотите получать рекомендации и новости.",
   "notificationTypeJoinRequests": "Заявки на мои встречи",

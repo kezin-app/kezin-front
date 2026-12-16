@@ -78,7 +78,7 @@
   "@notificationSettingsMarketingLabel": {
     "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
   },
-  "notificationSettingsMarketingDescription": "Event picks and Kezin news, at most {count} in 7 days.",
+  "notificationSettingsMarketingDescription": "Event picks and news from the app, at most {count} in 7 days.",
   "@notificationSettingsMarketingDescription": {
     "description": "Consent C5 description; {count} is the 7-day limit (BRQ-10 R3).",
     "placeholders": {
