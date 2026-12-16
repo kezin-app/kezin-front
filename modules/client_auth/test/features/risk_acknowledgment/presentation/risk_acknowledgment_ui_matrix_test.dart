@@ -3,6 +3,7 @@
 // bloc, use cases and repository; only the remote data source is a fake. The
 // screen is pushed over a host page, as the app pushes it over the shell,
 // and pops with true once accepted and with false when declined.
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart'
     show UserAcknowledgmentType;
@@ -99,8 +100,8 @@ void main() {
           expect(
             find.text(
               kind == AcknowledgmentKind.participant
-                  ? l10n.riskAckBody
-                  : l10n.riskAckOrganizerBody,
+                  ? l10n.riskAckBody(BrandConfig.appName)
+                  : l10n.riskAckOrganizerBody(BrandConfig.appName),
             ),
             findsOneWidget,
           );

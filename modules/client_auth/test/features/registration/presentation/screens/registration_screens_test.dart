@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/src/features/registration/data/mappers/registration_failure_mapper.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
@@ -53,7 +54,7 @@ void main() {
   );
   final c5 = find.widgetWithText(
     KezinCheckbox,
-    'I agree to receive news and offers from Kezin',
+    'I agree to receive news and offers from ${BrandConfig.appName}',
   );
   final nameInput = find.descendant(
     of: find.byType(KezinTextField),
@@ -178,7 +179,7 @@ void main() {
       expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
       expect(find.text('Title termsOfService'), findsOneWidget);
       expect(
-        find.textContaining('The Terms of Service set out how Kezin works'),
+        find.textContaining('The Terms of Service set out how the app works'),
         findsOneWidget,
       );
     });
@@ -195,7 +196,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Title personalDataConsent'), findsOneWidget);
       expect(
-        find.textContaining('By giving this consent you allow Kezin'),
+        find.textContaining(
+          'By giving this consent you allow ${BrandConfig.appName}',
+        ),
         findsOneWidget,
       );
       Navigator.of(tester.element(find.text('Title personalDataConsent')))
@@ -491,7 +494,7 @@ void main() {
               as RegistrationSubmission;
       expect(sent.dateOfBirth, _almost18());
       expect(find.byType(RegistrationStopScreen), findsOneWidget);
-      expect(find.text('Kezin is for adults only'), findsOneWidget);
+      expect(find.text('The app is for adults only'), findsOneWidget);
       expect(harness.tokenHolder.current, isNull);
 
       await tester.tap(find.text('Back to the app'));
@@ -530,7 +533,7 @@ void main() {
           'IDENTITY_ALREADY_REGISTERED',
           statusCode: 409,
         ).toRegistrationFailure(),
-        'This number already has a Kezin account. Sign in instead.',
+        'This number already has an account. Sign in instead.',
       ),
       'a session that was not saved': (
         const RegistrationSessionNotSavedFailure(source: 'test'),

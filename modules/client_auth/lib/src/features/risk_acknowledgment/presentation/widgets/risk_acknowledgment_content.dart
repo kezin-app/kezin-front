@@ -1,3 +1,4 @@
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/common/presentation/widgets/legal_document_link.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/domain/entities/acknowledgment_document.dart';
@@ -45,7 +46,9 @@ class RiskAcknowledgmentContent extends StatelessWidget {
             ),
           ),
           Text(
-            organizer ? l10n.riskAckOrganizerBody : l10n.riskAckBody,
+            organizer
+                ? l10n.riskAckOrganizerBody(BrandConfig.appName)
+                : l10n.riskAckBody(BrandConfig.appName),
             style: text.bodyLarge?.copyWith(color: scheme.onSurface),
           ),
           Column(
@@ -55,7 +58,7 @@ class RiskAcknowledgmentContent extends StatelessWidget {
               LegalDocumentLink(
                 label: l10n.registrationTermsLink,
                 title: l10n.registrationTermsLink,
-                summary: l10n.registrationTermsSummary,
+                summary: l10n.registrationTermsSummary(BrandConfig.appName),
                 documentType: 'terms_of_service',
               ),
               LegalDocumentLink(
@@ -68,7 +71,9 @@ class RiskAcknowledgmentContent extends StatelessWidget {
                 LegalDocumentLink(
                   label: l10n.riskAckOrganizerTermsLink,
                   title: l10n.riskAckOrganizerTermsLink,
-                  summary: l10n.riskAckOrganizerTermsSummary,
+                  summary: l10n.riskAckOrganizerTermsSummary(
+                    BrandConfig.appName,
+                  ),
                   documentType: 'organizer_terms',
                 ),
             ],

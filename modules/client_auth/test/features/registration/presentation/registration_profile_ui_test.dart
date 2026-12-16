@@ -3,6 +3,7 @@ import 'dart:async';
 // Registration, steps 2 and 3 and the outcomes of creating the account
 // (BRQ-01 S5.3-S5.5, R10, R11, A14, A16, AC10, AC11; Story 101.3 D4-D6) on
 // the real screens, bloc, use cases and repositories.
+import 'package:brand/brand_config.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/registration/domain/rules/registration_age.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -89,7 +90,7 @@ void main() {
     });
 
     for (final locale in const [Locale('en'), Locale('ru')]) {
-      testWidgets('the step says Kezin is for 18 and over and never shows '
+      testWidgets('the step says the app is for 18 and over and never shows '
           'the date to others (${locale.languageCode})', (tester) async {
         await openRegistration(
           tester,
@@ -433,7 +434,10 @@ void main() {
       // The consent was given to 1.0, which the server no longer accepts.
       await tapAndSettle(tester, registrationCreate(l10n));
       expect(find.text(l10n.registrationErrorDocumentsChanged), findsOneWidget);
-      expect(find.text(l10n.registrationConsentsHeadline), findsOneWidget);
+      expect(
+        find.text(l10n.registrationConsentsHeadline(BrandConfig.appName)),
+        findsOneWidget,
+      );
       expect(
         selectionOf(tester, consentC1()),
         KezinCheckboxSelection.unchecked,

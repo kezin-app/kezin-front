@@ -305,13 +305,13 @@ abstract class ClientAuthLocalizations {
   /// No description provided for @registrationConsentsHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Kezin'**
-  String get registrationConsentsHeadline;
+  /// **'Welcome to {appName}'**
+  String registrationConsentsHeadline(String appName);
 
   /// The user agreement summary of the consents step (BRQ-01 S5.1).
   ///
   /// In en, this message translates to:
-  /// **'Kezin is a free app for offline meetups in Almaty. To create an account, read the Terms of Service and the Privacy Policy and accept them below.'**
+  /// **'This is a free app for offline meetups in Almaty. To create an account, read the Terms of Service and the Privacy Policy and accept them below.'**
   String get registrationConsentsSummary;
 
   /// Opens the Terms of Service (BRQ-01 S5.1).
@@ -329,14 +329,14 @@ abstract class ClientAuthLocalizations {
   /// Summary of the Terms of Service shown in the document sheet until the full text is available (Story 101.3, D3).
   ///
   /// In en, this message translates to:
-  /// **'The Terms of Service set out how Kezin works: who may use it (people aged 18 and over), how events are published and joined, what content is not allowed and what happens when the rules are broken. Kezin does not organize events; the organizer of each event is responsible for it.'**
-  String get registrationTermsSummary;
+  /// **'The Terms of Service set out how the app works: who may use it (people aged 18 and over), how events are published and joined, what content is not allowed and what happens when the rules are broken. {appName} does not organize events; the organizer of each event is responsible for it.'**
+  String registrationTermsSummary(String appName);
 
   /// Summary of the Privacy Policy shown in the document sheet until the full text is available (Story 101.3, D3).
   ///
   /// In en, this message translates to:
-  /// **'The Privacy Policy explains which personal data Kezin processes (your phone number, name, date of birth, city and interests), why it is needed, how long it is kept and how you can download or delete it. Your date of birth and phone number are never shown to other people. Product analytics is anonymous.'**
-  String get registrationPrivacySummary;
+  /// **'The Privacy Policy explains which personal data {appName} processes (your phone number, name, date of birth, city and interests), why it is needed, how long it is kept and how you can download or delete it. Your date of birth and phone number are never shown to other people. Product analytics is anonymous.'**
+  String registrationPrivacySummary(String appName);
 
   /// Mandatory consent C1; a checkbox, unticked by default (BRQ-01 S5.2, R9).
   ///
@@ -353,8 +353,8 @@ abstract class ClientAuthLocalizations {
   /// Optional marketing consent C5; a checkbox, unticked by default (BRQ-01 R9).
   ///
   /// In en, this message translates to:
-  /// **'I agree to receive news and offers from Kezin'**
-  String get registrationC5Label;
+  /// **'I agree to receive news and offers from {appName}'**
+  String registrationC5Label(String appName);
 
   /// No description provided for @registrationC5Description.
   ///
@@ -377,7 +377,7 @@ abstract class ClientAuthLocalizations {
   /// No description provided for @registrationBirthDateDescription.
   ///
   /// In en, this message translates to:
-  /// **'Kezin is for people aged {age} and over. Your date of birth is never shown to other people.'**
+  /// **'The app is for people aged {age} and over. Your date of birth is never shown to other people.'**
   String registrationBirthDateDescription(int age);
 
   /// No description provided for @registrationBirthDateLabel.
@@ -395,7 +395,7 @@ abstract class ClientAuthLocalizations {
   /// Stop screen of a date of birth under 18 (BRQ-01 A14, AC10).
   ///
   /// In en, this message translates to:
-  /// **'Kezin is for adults only'**
+  /// **'The app is for adults only'**
   String get registrationUnderAgeTitle;
 
   /// No description provided for @registrationUnderAgeDescription.
@@ -527,7 +527,7 @@ abstract class ClientAuthLocalizations {
   /// IDENTITY_ALREADY_REGISTERED.
   ///
   /// In en, this message translates to:
-  /// **'This number already has a Kezin account. Sign in instead.'**
+  /// **'This number already has an account. Sign in instead.'**
   String get registrationErrorAlreadyRegistered;
 
   /// RATE_LIMITED with the retry time.
@@ -551,8 +551,8 @@ abstract class ClientAuthLocalizations {
   /// Summary of the personal-data consent shown in the document sheet (Story 101.3, D3).
   ///
   /// In en, this message translates to:
-  /// **'By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.'**
-  String get registrationPersonalDataSummary;
+  /// **'By giving this consent you allow {appName} to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.'**
+  String registrationPersonalDataSummary(String appName);
 
   /// Opens the marketing consent given with C5 (BRQ-01 R9, D4).
   ///
@@ -563,8 +563,8 @@ abstract class ClientAuthLocalizations {
   /// Summary of the marketing consent shown in the document sheet (Story 101.3, D3).
   ///
   /// In en, this message translates to:
-  /// **'With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.'**
-  String get registrationMarketingSummary;
+  /// **'With this consent {appName} may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.'**
+  String registrationMarketingSummary(String appName);
 
   /// Stop screen of REGISTRATION_BLOCKED (BRQ-01 A14, AC10).
   ///
@@ -659,7 +659,7 @@ abstract class ClientAuthLocalizations {
   /// Link confirmation naming the existing account (BRQ-01 A12, AC8).
   ///
   /// In en, this message translates to:
-  /// **'This number belongs to the Kezin account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.'**
+  /// **'This number belongs to the account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.'**
   String phoneVerificationLinkDescription(String name);
 
   /// No description provided for @phoneVerificationLinkConfirm.
@@ -713,14 +713,14 @@ abstract class ClientAuthLocalizations {
   /// The risk acknowledgment text (BRQ-01 S6.1, R14). It must not use the words safe, verified or checked.
   ///
   /// In en, this message translates to:
-  /// **'Kezin does not organize or vet events and gives no guarantee about what happens at them. You take part at your own risk. The Organizer is responsible for the event.'**
-  String get riskAckBody;
+  /// **'{appName} does not organize or vet events and gives no guarantee about what happens at them. You take part at your own risk. The Organizer is responsible for the event.'**
+  String riskAckBody(String appName);
 
   /// The organizer acknowledgment text (BRQ-01 S6.2). It must match the real review process: BRQ-04 S4, S5 step 4, A12–A14, BR-014.
   ///
   /// In en, this message translates to:
-  /// **'Kezin does not organize events. Kezin may review a public event before it appears in the feed, and always does for an event for two people or with a gender restriction; it may also hide or remove an event that breaks the rules. A review gives no guarantee about the event, the venue or the people who come. As the Organizer you are responsible for your event and you accept the Organizer Terms.'**
-  String get riskAckOrganizerBody;
+  /// **'{appName} does not organize events. {appName} may review a public event before it appears in the feed, and always does for an event for two people or with a gender restriction; it may also hide or remove an event that breaks the rules. A review gives no guarantee about the event, the venue or the people who come. As the Organizer you are responsible for your event and you accept the Organizer Terms.'**
+  String riskAckOrganizerBody(String appName);
 
   /// Opens the Community Rules (BRQ-01 S6.1).
   ///
@@ -737,14 +737,14 @@ abstract class ClientAuthLocalizations {
   /// Summary of the Community Rules shown in the document sheet until the full text is available (Story 104.1).
   ///
   /// In en, this message translates to:
-  /// **'The Community Rules describe how people treat each other at and around events: respect, no harassment, no hate, no illegal content, and what happens when a report is made. Anyone who breaks them may lose access to Kezin.'**
+  /// **'The Community Rules describe how people treat each other at and around events: respect, no harassment, no hate, no illegal content, and what happens when a report is made. Anyone who breaks them may lose access to the app.'**
   String get riskAckCommunityRulesSummary;
 
   /// Summary of the Organizer Terms (Story 104.1).
   ///
   /// In en, this message translates to:
-  /// **'The Organizer Terms describe what an Organizer is responsible for: the accuracy of the event description, the place and the people who attend, and following the Community Rules. Kezin does not organize or guarantee events.'**
-  String get riskAckOrganizerTermsSummary;
+  /// **'The Organizer Terms describe what an Organizer is responsible for: the accuracy of the event description, the place and the people who attend, and following the Community Rules. {appName} does not organize or guarantee events.'**
+  String riskAckOrganizerTermsSummary(String appName);
 
   /// The required checkbox of the risk acknowledgment (BRQ-01 S6.2, A21).
   ///
@@ -809,13 +809,13 @@ abstract class ClientAuthLocalizations {
   /// Explanation on the blocking update screen.
   ///
   /// In en, this message translates to:
-  /// **'This version of Kezin is no longer supported. Update the app to keep using it.'**
+  /// **'This version of the app is no longer supported. Update the app to keep using it.'**
   String get appUpdateRequiredDescription;
 
   /// Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again.
   ///
   /// In en, this message translates to:
-  /// **'We couldn\'t open the store. Try again, or find Kezin in your app store.'**
+  /// **'We couldn\'t open the store. Try again, or find the app in your app store.'**
   String get appUpdateStoreFailedDescription;
 
   /// Banner while a maintenance window is near or running, within one day (BRQ-01 S9 step 5, R19). Times are Asia/Almaty.
@@ -833,7 +833,7 @@ abstract class ClientAuthLocalizations {
   /// Title of the blocking state shown while the service is down inside the window; {end} is a date and time in Asia/Almaty.
   ///
   /// In en, this message translates to:
-  /// **'Kezin is under maintenance until {end}'**
+  /// **'The app is under maintenance until {end}'**
   String maintenanceBlockingTitle(String end);
 
   /// Explanation on the maintenance screen; the action reads Try again.
