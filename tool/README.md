@@ -43,7 +43,7 @@ group or an unreadable color. The generated files are never edited by hand.
 
 `scripts/run_all_tests.sh` and `validation/run_changed_tests.dart` pass the
 production brand file to every `flutter test` (`BRAND_FILE=<path>` and
-`--brand-file <path>` pick another one).
+`--brand-file <path>` pick another one). `run_changed_tests.dart` also runs every package with golden images that depends, directly or through other packages, on a changed one (a change in `design_system`, `core` or `config/brand` reaches `shared` and `client_app`), because a golden image is where such a change shows.
 
 Every script has a test in `test/tool/`.
 
