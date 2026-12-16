@@ -188,25 +188,25 @@ abstract class DesignSystemLocalizations {
   /// **'Country code'**
   String get phoneCountryCode;
 
-  /// Country name in KezinCountryList.
+  /// Country name in the country list.
   ///
   /// In en, this message translates to:
   /// **'Kazakhstan'**
   String get countryKazakhstan;
 
-  /// Country name in KezinCountryList.
+  /// Country name in the country list.
   ///
   /// In en, this message translates to:
   /// **'Russia'**
   String get countryRussia;
 
-  /// Country name in KezinCountryList.
+  /// Country name in the country list.
   ///
   /// In en, this message translates to:
   /// **'United States'**
   String get countryUnitedStates;
 
-  /// Country name in KezinCountryList.
+  /// Country name in the country list.
   ///
   /// In en, this message translates to:
   /// **'United Kingdom'**

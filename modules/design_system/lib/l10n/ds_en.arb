@@ -65,19 +65,19 @@
   },
   "countryKazakhstan": "Kazakhstan",
   "@countryKazakhstan": {
-    "description": "Country name in KezinCountryList."
+    "description": "Country name in the country list."
   },
   "countryRussia": "Russia",
   "@countryRussia": {
-    "description": "Country name in KezinCountryList."
+    "description": "Country name in the country list."
   },
   "countryUnitedStates": "United States",
   "@countryUnitedStates": {
-    "description": "Country name in KezinCountryList."
+    "description": "Country name in the country list."
   },
   "countryUnitedKingdom": "United Kingdom",
   "@countryUnitedKingdom": {
-    "description": "Country name in KezinCountryList."
+    "description": "Country name in the country list."
   },
   "fieldCounter": "{count} / {max}",
   "@fieldCounter": {
