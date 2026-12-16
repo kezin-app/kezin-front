@@ -128,11 +128,11 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
       'The code works from 1 hour before the start until 2 hours after the end. The Organizer can mark you present instead.';
 
   @override
-  String get scannerInvalidTitle => 'This is not a Kezin code';
+  String get scannerInvalidTitle => 'This is not an event code';
 
   @override
   String get scannerInvalidDescription =>
-      'Scan the QR code the Organizer shows in the Kezin app.';
+      'Scan the QR code the Organizer shows in the app.';
 
   @override
   String get scannerOrganizerTitle => 'You are the Organizer';

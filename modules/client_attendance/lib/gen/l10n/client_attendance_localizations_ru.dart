@@ -126,11 +126,11 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
       'Код действует с 1 часа до начала и до 2 часов после окончания встречи. Автор может отметить вас сам.';
 
   @override
-  String get scannerInvalidTitle => 'Это не код Kezin';
+  String get scannerInvalidTitle => 'Это не код встречи';
 
   @override
   String get scannerInvalidDescription =>
-      'Отсканируйте QR-код, который автор показывает в приложении Kezin.';
+      'Отсканируйте QR-код, который автор показывает в приложении.';
 
   @override
   String get scannerOrganizerTitle => 'Вы автор встречи';
