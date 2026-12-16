@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 /// Web push of the staff member's browser (BRQ-13 A2), through the page's
-/// `kezin_push.js` and the Firebase web SDK. Off the web the bridge says
+/// `staff_push.js` and the Firebase web SDK. Off the web the bridge says
 /// "unsupported", so every call is a no-op. A browser error is a failure.
 @LazySingleton(as: StaffWebPushGateway)
 class BrowserStaffWebPushGateway implements StaffWebPushGateway {

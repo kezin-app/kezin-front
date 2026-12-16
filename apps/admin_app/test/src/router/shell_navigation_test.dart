@@ -262,7 +262,7 @@ void main() {
     tester,
   ) async {
     // The first demo token of the fake setup data source.
-    const token = 'kezin-setup-demo-0000000000000000000001';
+    const token = 'setup-demo-0000000000000000000001';
     await harness.pump(
       tester,
       initialPath: '/sign-in/password-setup?token=$token',

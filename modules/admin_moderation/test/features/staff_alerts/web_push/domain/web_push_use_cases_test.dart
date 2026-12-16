@@ -26,7 +26,7 @@ class _Session implements AdminStaffSessionContract {
 
 const _moderator = AdminCurrentStaff(
   userId: 'staff-1',
-  email: 'm@kezin.test',
+  email: 'm@example.test',
   displayName: 'Moderator',
   role: AdminStaffRole.moderator,
 );

@@ -25,7 +25,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-1',
-        email: 'm@kezin.test',
+        email: 'm@example.test',
         displayName: 'M',
         role: AdminStaffRole.moderator,
       ),
@@ -89,7 +89,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-2',
-        email: 's@kezin.test',
+        email: 's@example.test',
         displayName: 'S',
         role: AdminStaffRole.support,
       ),

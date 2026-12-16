@@ -27,7 +27,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'me',
-        email: 'me@kezin.test',
+        email: 'me@example.test',
         displayName: 'Me',
         role: AdminStaffRole.superAdmin,
       ),
@@ -39,7 +39,7 @@ void main() {
   });
 
   AdminStaffAccountCreateRequest request({
-    String email = 'new@kezin.test',
+    String email = 'new@example.test',
     StaffRole role = StaffRole.moderator,
     bool emergency = false,
   }) => AdminStaffAccountCreateRequest(
@@ -52,18 +52,21 @@ void main() {
   test('create returns an invited account and a 72-hour link', () async {
     final created = await source.create(request());
     expect(created.account.accountState, AdminStaffAccountAccountState.invited);
-    expect(created.setup.setupUrl, startsWith('https://admin.kezin.kz/setup'));
+    expect(
+      created.setup.setupUrl,
+      startsWith('https://admin.example.test/setup'),
+    );
     expect(
       created.setup.expiresAt,
       DateTime.utc(2026, 12).add(const Duration(hours: 72)),
     );
     final list = await source.list(page: 1, limit: 20);
-    expect(list.items.any((a) => a.email == 'new@kezin.test'), isTrue);
+    expect(list.items.any((a) => a.email == 'new@example.test'), isTrue);
   });
 
   test('e-mail taken and emergency role rules', () async {
     expect(
-      await _failure(() => source.create(request(email: 'admin@kezin.test'))),
+      await _failure(() => source.create(request(email: 'admin@example.test'))),
       'ADMIN_STAFF_EMAIL_TAKEN',
     );
     expect(
@@ -132,7 +135,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'a',
-        email: 'a@kezin.test',
+        email: 'a@example.test',
         displayName: 'A',
         role: AdminStaffRole.admin,
       ),

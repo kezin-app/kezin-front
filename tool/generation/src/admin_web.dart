@@ -10,14 +10,16 @@ const _webDirectory = 'apps/admin_app/web';
 /// The description line of the admin web files, with the app name.
 const _description = '{appName} staff administration.';
 
-/// Writes the admin web files: `index.html` and `manifest.json` (patched in
-/// place) and the rounded icons derived from the full-bleed maskable icons.
+/// Writes the admin web files: `index.html`, `manifest.json` and the default
+/// notification title of `firebase-messaging-sw.js` (patched in place) and the
+/// rounded icons derived from the full-bleed maskable icons.
 /// The admin has no flavor, so the shared flavor's brand file is used.
 List<Output> adminWebOutputs(Directory root, List<BrandFile> brands) {
   final brand = brands.firstWhere((brand) => brand.flavor == sharedFlavor);
   return [
     _indexHtml(root, brand),
     _manifestJson(root, brand),
+    _serviceWorker(root, brand),
     ..._icons(root, brand),
   ];
 }
@@ -77,6 +79,23 @@ Output _manifestJson(Directory root, BrandFile brand) {
     );
   }
   return TextOutput(path, json);
+}
+
+/// The title staff web push shows when a message carries none: the app name.
+/// The service worker cannot read compile-time defines, and the Firebase
+/// settings file next to it is replaced by the deployment, so the generator
+/// writes the line.
+Output _serviceWorker(Directory root, BrandFile brand) {
+  const path = '$_webDirectory/firebase-messaging-sw.js';
+  final title = jsonEncode(brand['BRAND_APP_NAME']).replaceAll('<', r'\u003c');
+  final script = patch(
+    readSource(root, path),
+    RegExp(r'^(var DEFAULT_TITLE = ).*(;)$', multiLine: true),
+    (m) => '${m.group(1)}$title${m.group(2)}',
+    path: path,
+    what: 'the DEFAULT_TITLE line',
+  );
+  return TextOutput(path, script);
 }
 
 /// The rounded 192 and 512 px icons and the 32 px favicon, derived from the

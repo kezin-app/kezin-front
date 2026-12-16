@@ -11,7 +11,7 @@ final fixtureNow = DateTime.utc(2026, 12, 1, 10);
 
 AdminCurrentStaff staffOf(AdminStaffRole role) => AdminCurrentStaff(
   userId: 'staff-${role.name}',
-  email: 's@kezin.test',
+  email: 's@example.test',
   displayName: 'S',
   role: role,
 );

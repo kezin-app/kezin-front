@@ -188,7 +188,7 @@ void main() {
       final saved =
           verify(() => saver.save(captureAny())).captured.single
               as AnalyticsCsv;
-      expect(saved.fileName, 'kezin-metrics-events-2026-11-01_2026-11-27.csv');
+      expect(saved.fileName, 'metrics-events-2026-11-01_2026-11-27.csv');
       expect(saved.content, startsWith('week_start'));
     });
 

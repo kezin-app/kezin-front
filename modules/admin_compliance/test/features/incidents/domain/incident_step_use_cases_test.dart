@@ -79,7 +79,7 @@ void main() {
         AuthorityNotice(
           incidentId: _id,
           operatorName: 'Operator',
-          operatorContact: 'privacy@kezin.kz',
+          operatorContact: 'privacy@example.test',
           ru: 'ru',
           kk: 'kk',
           generatedAt: fixtureNow,

@@ -52,7 +52,7 @@ Map<String, Object?> sessionBody(String accessToken) => {
 
 const Map<String, Object?> staffBody = {
   'user_id': 'staff-1',
-  'email': 'admin@kezin.test',
+  'email': 'admin@example.test',
   'display_name': 'Admin',
   'role': 'admin',
   'is_emergency': false,

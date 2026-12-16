@@ -38,7 +38,7 @@ void main() {
 
   Future<void> fillIn(
     WidgetTester tester, {
-    String email = 'admin@kezin.test',
+    String email = 'admin@example.test',
     String password = FakeSignInRemoteDataSource.password,
   }) async {
     await tester.enterText(input(KezinTextField), email);

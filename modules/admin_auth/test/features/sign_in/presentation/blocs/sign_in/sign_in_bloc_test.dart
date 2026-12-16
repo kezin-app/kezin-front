@@ -32,7 +32,7 @@ void main() {
   void answer(Either<Failure, StaffMember> result) =>
       when(() => useCase(any())).thenAnswer((_) async => result);
 
-  const filled = SignInState(email: 'admin@kezin.test', password: 'secret');
+  const filled = SignInState(email: 'admin@example.test', password: 'secret');
 
   blocTest<SignInBloc, SignInState>(
     'started reads why the last session ended',
@@ -58,10 +58,10 @@ void main() {
     'field changes update the state',
     build: build,
     act: (bloc) => bloc
-      ..add(const SignInEvent.emailChanged('admin@kezin.test'))
+      ..add(const SignInEvent.emailChanged('admin@example.test'))
       ..add(const SignInEvent.passwordChanged('secret')),
     expect: () => [
-      const SignInState(email: 'admin@kezin.test'),
+      const SignInState(email: 'admin@example.test'),
       filled,
     ],
   );
@@ -79,7 +79,7 @@ void main() {
     verify: (_) {
       final params =
           verify(() => useCase(captureAny())).captured.single as SignInParams;
-      expect(params.email, 'admin@kezin.test');
+      expect(params.email, 'admin@example.test');
       expect(params.password, 'secret');
     },
   );
@@ -120,7 +120,7 @@ void main() {
         status: StateStatus.error(locked),
         failure: locked,
         lockedUntil: blockedUntil,
-        lockedEmail: 'admin@kezin.test',
+        lockedEmail: 'admin@example.test',
       ),
     ],
     verify: (bloc) {
@@ -136,14 +136,14 @@ void main() {
       status: StateStatus.error(locked),
       failure: locked,
       lockedUntil: blockedUntil,
-      lockedEmail: 'admin@kezin.test',
+      lockedEmail: 'admin@example.test',
     ),
     act: (bloc) => bloc
-      ..add(const SignInEvent.emailChanged('support@kezin.test'))
-      ..add(const SignInEvent.emailChanged(' Admin@Kezin.test ')),
+      ..add(const SignInEvent.emailChanged('support@example.test'))
+      ..add(const SignInEvent.emailChanged(' Admin@Example.test ')),
     verify: (bloc) {
       expect(bloc.state.isLocked, isTrue);
-      final other = bloc.state.copyWith(email: 'support@kezin.test');
+      final other = bloc.state.copyWith(email: 'support@example.test');
       expect(other.isLocked, isFalse);
       expect(other.canSubmit, isTrue);
       expect(other.visibleFailure, isNull);
@@ -190,7 +190,7 @@ void main() {
       status: StateStatus.error(locked),
       failure: locked,
       lockedUntil: blockedUntil,
-      lockedEmail: 'admin@kezin.test',
+      lockedEmail: 'admin@example.test',
     ),
     act: (bloc) => bloc.add(const SignInEvent.lockExpired()),
     expect: () => [filled],
@@ -206,12 +206,12 @@ void main() {
 
   for (final (name, seed) in [
     ('the e-mail is blank', const SignInState(email: '  ', password: 'x')),
-    ('the password is empty', const SignInState(email: 'a@kezin.test')),
+    ('the password is empty', const SignInState(email: 'a@example.test')),
     (
       'the form is locked',
       filled.copyWith(
         lockedUntil: _now.add(const Duration(minutes: 1)),
-        lockedEmail: 'admin@kezin.test',
+        lockedEmail: 'admin@example.test',
       ),
     ),
     (
@@ -230,16 +230,16 @@ void main() {
   }
 
   test('toString of the state and the password event hides the password', () {
-    const password = 'kezin-admin-demo';
-    const state = SignInState(email: 'admin@kezin.test', password: password);
+    const password = 'admin-demo';
+    const state = SignInState(email: 'admin@example.test', password: password);
     const event = SignInEvent.passwordChanged(password);
 
     expect(state.toString(), isNot(contains(password)));
-    expect(state.toString(), contains('admin@kezin.test'));
+    expect(state.toString(), contains('admin@example.test'));
     expect(event.toString(), isNot(contains(password)));
     expect(
-      const SignInEvent.emailChanged('admin@kezin.test').toString(),
-      contains('admin@kezin.test'),
+      const SignInEvent.emailChanged('admin@example.test').toString(),
+      contains('admin@example.test'),
     );
   });
 }

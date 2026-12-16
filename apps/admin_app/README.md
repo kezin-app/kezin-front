@@ -1,6 +1,6 @@
-# Kezin admin app
+# Admin app
 
-Kezin web administration panel. This app is web-only and uses a persistent
+Web administration panel. This app is web-only and uses a persistent
 sidebar with nested URL navigation.
 
 ## Run against a backend
@@ -10,7 +10,7 @@ and set `API_URL` (the API host, no path: the client adds `/v1/admin`):
 
 ```sh
 cp config/env/admin/config.example.json config/env/admin/config.development.json
-# local stack of a kezin-back checkout: API_URL is http://localhost:<api port>
+# local stack of a backend checkout: API_URL is http://localhost:<api port>
 # from `make stack-info` there (the default stack uses 8000).
 flutter run -d chrome --web-port 5173 \
   --dart-define-from-file=../../config/env/admin/config.development.json \

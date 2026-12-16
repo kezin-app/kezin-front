@@ -117,10 +117,10 @@ void main() {
     ) async {
       await _pump(tester, sidebar());
       expect(find.text('${BrandConfig.appName} Admin'), findsOneWidget);
-      final kezin = tester.widget<KezinSidebar>(find.byType(KezinSidebar));
-      expect(kezin.destinations, hasLength(5));
-      expect(kezin.selectedIndex, 1);
-      expect(kezin.landmark, isFalse);
+      final shown = tester.widget<KezinSidebar>(find.byType(KezinSidebar));
+      expect(shown.destinations, hasLength(5));
+      expect(shown.selectedIndex, 1);
+      expect(shown.landmark, isFalse);
       expect(find.byType(SidebarAccountMenu), findsOneWidget);
     });
 

@@ -16,7 +16,7 @@ Matcher _refusedWith(String errorCode) => throwsA(
 
 const _staff = AuthStaffIdentity(
   userId: 'staff-admin',
-  email: 'admin@kezin.test',
+  email: 'admin@example.test',
   displayName: 'Admin',
   role: StaffRole.admin,
   isEmergency: false,

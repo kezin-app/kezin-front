@@ -262,7 +262,7 @@ void main() {
       expect(find.byType(KezinAccountMenu), findsOneWidget);
       expect(find.byType(KezinPopover), findsOneWidget);
       expect(find.text('Staff moderator'), findsWidgets);
-      expect(find.textContaining('moderator@kezin.test'), findsOneWidget);
+      expect(find.textContaining('moderator@example.test'), findsOneWidget);
       expect(find.textContaining('Moderator'), findsWidgets);
       expect(find.text('Sign out'), findsOneWidget);
     });

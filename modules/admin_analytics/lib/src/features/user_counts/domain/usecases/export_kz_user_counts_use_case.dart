@@ -34,7 +34,7 @@ class ExportKzUserCountsUseCase extends UseCase<AnalyticsCsv, AnalyticsPeriod> {
       (content) async {
         final csv = AnalyticsCsv(
           fileName:
-              'kezin-users-kazakhstan-'
+              'users-kazakhstan-'
               '${params.fromParam}_${params.toParam}.csv',
           content: content,
         );

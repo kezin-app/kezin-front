@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Pumps [child] on a 1800 x 1000 desktop window under the module's
-/// localizations (English) and the Kezin theme.
+/// localizations (English) and the theme.
 Future<void> pumpUsers(
   WidgetTester tester,
   Widget child, {

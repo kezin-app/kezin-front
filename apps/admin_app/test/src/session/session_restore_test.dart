@@ -118,7 +118,7 @@ void main() {
     // The sign-in fields take the input.
     await tester.enterText(
       find.byType(EditableText).first,
-      'admin@kezin.test',
+      'admin@example.test',
     );
     await harness.emit(
       tester,

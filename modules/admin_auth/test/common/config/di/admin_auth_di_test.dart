@@ -50,7 +50,7 @@ void main() {
       ..registerSingleton<SignInRemoteDataSource>(dataSource);
 
     final result = await getIt<SignInRepository>().signIn(
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       password: 'secret',
     );
 
@@ -64,7 +64,7 @@ void main() {
       getIt<AdminStaffSessionContract>().currentStaff,
       const AdminCurrentStaff(
         userId: 'staff-admin',
-        email: 'admin@kezin.test',
+        email: 'admin@example.test',
         displayName: 'Admin',
         role: AdminStaffRole.admin,
       ),
@@ -73,8 +73,8 @@ void main() {
 
   test('the fake sign-in opens a session the fake session reads', () async {
     final signedIn = await getIt<SignInRepository>().signIn(
-      email: 'moderator@kezin.test',
-      password: 'kezin-admin-demo',
+      email: 'moderator@example.test',
+      password: 'admin-demo',
     );
     expect(signedIn.isRight(), isTrue);
 
@@ -84,7 +84,7 @@ void main() {
 
     expect(
       restored.fold((_) => null, (staff) => staff?.email),
-      'moderator@kezin.test',
+      'moderator@example.test',
     );
   });
 

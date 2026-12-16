@@ -47,7 +47,7 @@ class ExportMetricsUseCase extends UseCase<AnalyticsCsv, MetricsExportRequest> {
     return saved;
   }
 
-  /// `kezin-metrics-weekly-2026-11-01_2026-11-28.csv`.
+  /// `metrics-weekly-2026-11-01_2026-11-28.csv`.
   static String fileNameOf(MetricsExportRequest request) =>
-      'kezin-metrics-${request.block.name}-${request.from}_${request.to}.csv';
+      'metrics-${request.block.name}-${request.from}_${request.to}.csv';
 }

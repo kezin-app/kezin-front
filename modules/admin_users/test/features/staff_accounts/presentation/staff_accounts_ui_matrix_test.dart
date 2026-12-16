@@ -494,7 +494,7 @@ void main() {
         final l10n = usersL10n(const Locale('en'));
         await _open(tester);
         await tapAndSettle(tester, buttonLabelled(l10n.staffCreate));
-        await tester.enterText(dialogFields.at(0), 'new.person@kezin.test');
+        await tester.enterText(dialogFields.at(0), 'new.person@example.test');
         await tester.enterText(dialogFields.at(1), 'New Person');
         await tester.pump();
         await expectActionLoadsOnItsButton(

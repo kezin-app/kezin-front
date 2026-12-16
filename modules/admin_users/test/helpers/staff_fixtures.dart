@@ -11,7 +11,7 @@ StaffAccount staffOf(
 }) => StaffAccount(
   userId: id,
   displayName: 'Member $id',
-  email: '$id@kezin.test',
+  email: '$id@example.test',
   role: role,
   isEmergency: emergency,
   state: state,
@@ -29,6 +29,6 @@ OpenedStaffAccounts openedStaff(List<StaffAccount> accounts) =>
     );
 
 final setupLink = StaffSetupLink(
-  url: 'https://admin.kezin.kz/setup?token=abc123',
+  url: 'https://admin.example.test/setup?token=abc123',
   expiresAt: fixtureNow.add(const Duration(hours: 72)),
 );

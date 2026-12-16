@@ -7,6 +7,10 @@ importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
 importScripts('firebase-config.js');
 
+// The title of a notification that carries none. Written by `make config` from
+// BRAND_APP_NAME of the brand file; never edit it by hand.
+var DEFAULT_TITLE = "Kezin";
+
 var ALERTS_PATH = '/home/moderation/alerts';
 
 function linkFor(data) {
@@ -16,14 +20,14 @@ function linkFor(data) {
   return ALERTS_PATH;
 }
 
-if (globalThis.kezinFirebaseConfig && globalThis.kezinFirebaseConfig.apiKey) {
-  firebase.initializeApp(globalThis.kezinFirebaseConfig);
+if (globalThis.staffFirebaseConfig && globalThis.staffFirebaseConfig.apiKey) {
+  firebase.initializeApp(globalThis.staffFirebaseConfig);
   firebase.messaging().onBackgroundMessage(function (payload) {
     var data = payload.data || {};
     if (payload.notification) return; // Already shown by the browser.
-    return self.registration.showNotification(data.title || 'Kezin', {
+    return self.registration.showNotification(data.title || DEFAULT_TITLE, {
       body: data.body || '',
-      tag: data.alert_id || data.object_id || 'kezin-alert',
+      tag: data.alert_id || data.object_id || 'staff-alert',
       icon: 'icons/Icon-192.png',
       data: { path: linkFor(data) },
     });

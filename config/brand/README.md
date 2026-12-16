@@ -97,7 +97,7 @@ brand file and run `make config`, then commit the result.
 | `config/brand/client/<flavor>/app_identity.xcconfig` | the brand file of the flavor (name, bundle id), and `GOOGLE_IOS_CLIENT_ID` of the env file |
 | `apps/client_app/ios/Runner/Info.plist` (the permission texts) and `{en,kk,ru}.lproj/InfoPlist.strings` | `BRAND_APP_NAME` of the production file |
 | `apps/client_app/android/app/src/main/AndroidManifest.xml` (the `android:host` lines), `apps/client_app/ios/Runner/Runner.entitlements` (the `applinks:` lines) | `BRAND_DEEP_LINK_HOSTS` of the production file |
-| `apps/admin_app/web/index.html`, `manifest.json`, `favicon.png`, `icons/Icon-192.png`, `icons/Icon-512.png` | `BRAND_ADMIN_APP_NAME`, `BRAND_APP_NAME` and the maskable icons of the production file |
+| `apps/admin_app/web/index.html`, `manifest.json`, `firebase-messaging-sw.js` (the default notification title), `favicon.png`, `icons/Icon-192.png`, `icons/Icon-512.png` | `BRAND_ADMIN_APP_NAME`, `BRAND_APP_NAME` and the maskable icons of the production file |
 
 The files that exist once for all flavors (`Info.plist`, the manifest, the
 entitlements, the admin web files) come from the production file. A file that

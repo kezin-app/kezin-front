@@ -94,6 +94,7 @@ void main() {
       'apps/client_app/android/app/src/main/AndroidManifest.xml',
       'apps/admin_app/web/index.html',
       'apps/admin_app/web/manifest.json',
+      'apps/admin_app/web/firebase-messaging-sw.js',
       'apps/admin_app/web/favicon.png',
       'apps/admin_app/web/icons/Icon-192.png',
       'apps/admin_app/web/icons/Icon-512.png',
@@ -194,6 +195,10 @@ void main() {
     expect(webManifest['name'], 'Acme Admin');
     expect(webManifest['short_name'], 'Acme Admin');
     expect(webManifest['description'], 'Acme & Co staff administration.');
+    expect(
+      read('apps/admin_app/web/firebase-messaging-sw.js'),
+      contains('var DEFAULT_TITLE = "Acme & Co";'),
+    );
   });
 
   test(

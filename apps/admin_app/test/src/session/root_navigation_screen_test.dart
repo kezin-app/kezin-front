@@ -21,7 +21,7 @@ class _MockSessionBloc extends Mock implements StaffSessionBloc {}
 
 class _MockHeadersProvider extends Mock implements ApiRequestHeadersProvider {}
 
-const _token = 'kezin-setup-demo-0000000000000000000001';
+const _token = 'setup-demo-0000000000000000000001';
 
 void main() {
   late _MockSessionBloc sessionBloc;
@@ -193,7 +193,7 @@ void main() {
 
 const _admin = StaffMember(
   userId: 'staff-admin',
-  email: 'admin@kezin.test',
+  email: 'admin@example.test',
   displayName: 'Admin',
   role: AdminStaffRole.admin,
   isEmergency: false,

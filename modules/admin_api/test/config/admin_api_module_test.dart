@@ -67,7 +67,7 @@ void main() {
 
     final me = await api.adminAuth.adminAuthGetCurrentStaff();
 
-    expect(me.staff.email, 'admin@kezin.test');
+    expect(me.staff.email, 'admin@example.test');
     final request = adapter.requests.single;
     expect(request.path, '/v1/admin/auth/me');
     expect(authorization(request), 'Bearer access-1');

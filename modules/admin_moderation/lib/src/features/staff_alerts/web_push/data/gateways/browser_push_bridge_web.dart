@@ -2,7 +2,7 @@ import 'dart:js_interop';
 
 import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateways/browser_push_bridge.dart';
 
-/// `window.kezinPush` of `apps/admin_app/web/kezin_push.js`.
+/// `window.staffPush` of `apps/admin_app/web/staff_push.js`.
 @JS()
 extension type _KezinPush._(JSObject _) implements JSObject {
   external String permission();
@@ -18,10 +18,10 @@ extension type _KezinPush._(JSObject _) implements JSObject {
   external void markPromptShown();
 }
 
-@JS('kezinPush')
+@JS('staffPush')
 external _KezinPush? get _kezinPush;
 
-/// The bridge of a browser. A page without `kezin_push.js` (a blocked
+/// The bridge of a browser. A page without `staff_push.js` (a blocked
 /// script, an old cache) reports "unsupported".
 BrowserPushBridge createBrowserPushBridge() => _WebBridge();
 

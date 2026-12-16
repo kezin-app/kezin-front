@@ -28,7 +28,7 @@ void main() {
             ? null
             : AdminCurrentStaff(
                 userId: 'staff-1',
-                email: 'staff@kezin.test',
+                email: 'staff@example.test',
                 displayName: 'Staff',
                 role: role,
               ),

@@ -4,10 +4,13 @@
 // or stores the staff session; the token goes to the server through the
 // admin API, never through this file.
 (function () {
-  var PROMPTED_KEY = 'kezin_admin_push_prompted';
+  var PROMPTED_KEY = 'admin_push_prompted';
+  // The flag browsers stored before the key was renamed: read, so staff who
+  // already saw the explanation are not asked again.
+  var LEGACY_PROMPTED_KEY = 'kezin_admin_push_prompted';
 
   function configured() {
-    var config = globalThis.kezinFirebaseConfig;
+    var config = globalThis.staffFirebaseConfig;
     return !!(config && config.apiKey && config.messagingSenderId &&
       config.appId && config.vapidKey);
   }
@@ -27,13 +30,13 @@
   var messaging;
   function messagingOf() {
     if (!messaging) {
-      if (!firebase.apps.length) firebase.initializeApp(globalThis.kezinFirebaseConfig);
+      if (!firebase.apps.length) firebase.initializeApp(globalThis.staffFirebaseConfig);
       messaging = firebase.messaging();
     }
     return messaging;
   }
 
-  globalThis.kezinPush = {
+  globalThis.staffPush = {
     permission: function () {
       return supported() ? permissionName(Notification.permission) : 'unsupported';
     },
@@ -51,7 +54,7 @@
         .register('firebase-messaging-sw.js')
         .then(function (registration) {
           return messagingOf().getToken({
-            vapidKey: globalThis.kezinFirebaseConfig.vapidKey,
+            vapidKey: globalThis.staffFirebaseConfig.vapidKey,
             serviceWorkerRegistration: registration,
           });
         })
@@ -65,7 +68,8 @@
 
     promptShown: function () {
       try {
-        return localStorage.getItem(PROMPTED_KEY) === '1';
+        return localStorage.getItem(PROMPTED_KEY) === '1' ||
+          localStorage.getItem(LEGACY_PROMPTED_KEY) === '1';
       } catch (_) {
         // Storage blocked: ask again next time rather than never.
         return false;

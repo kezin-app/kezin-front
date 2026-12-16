@@ -13,10 +13,10 @@ import 'package:flutter/foundation.dart';
 /// `DioException` bad response with an `ErrorResponse` JSON body, so the
 /// repository's error mapping runs as it will against the server.
 ///
-/// Accounts (password `kezin-admin-demo`): `super.admin@kezin.test`,
-/// `admin@kezin.test`, `moderator@kezin.test`, `support@kezin.test`,
-/// `emergency@kezin.test` (emergency super admin); `locked@kezin.test`,
-/// `disabled@kezin.test` and `suspended@kezin.test` are refused. Any other
+/// Accounts (password `admin-demo`): `super.admin@example.test`,
+/// `admin@example.test`, `moderator@example.test`, `support@example.test`,
+/// `emergency@example.test` (emergency super admin); `locked@example.test`,
+/// `disabled@example.test` and `suspended@example.test` are refused. Any other
 /// e-mail or a wrong password is `STAFF_CREDENTIALS_INVALID`; the fifth
 /// failure in a row for one e-mail locks it for 15 minutes (A16); more than
 /// 20 attempts in a minute are `RATE_LIMITED`. A successful sign-in opens
@@ -44,7 +44,7 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   /// The operation a test holds, counts or fails with `FakeCallControl`.
   static const signInOp = 'sign_in.sign_in';
 
-  static const password = 'kezin-admin-demo';
+  static const password = 'admin-demo';
   static const _lockDuration = Duration(minutes: 15);
   static const _maxFailures = 5;
   static const _rateWindow = Duration(minutes: 1);
@@ -52,11 +52,14 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   static const _path = '/v1/admin/auth/sign-in';
 
   static const _accounts = <String, _SeededStaff>{
-    'super.admin@kezin.test': _SeededStaff('Super Admin', StaffRole.superAdmin),
-    'admin@kezin.test': _SeededStaff('Admin', StaffRole.admin),
-    'moderator@kezin.test': _SeededStaff('Moderator', StaffRole.moderator),
-    'support@kezin.test': _SeededStaff('Support', StaffRole.support),
-    'emergency@kezin.test': _SeededStaff(
+    'super.admin@example.test': _SeededStaff(
+      'Super Admin',
+      StaffRole.superAdmin,
+    ),
+    'admin@example.test': _SeededStaff('Admin', StaffRole.admin),
+    'moderator@example.test': _SeededStaff('Moderator', StaffRole.moderator),
+    'support@example.test': _SeededStaff('Support', StaffRole.support),
+    'emergency@example.test': _SeededStaff(
       'Emergency Admin',
       StaffRole.superAdmin,
       isEmergency: true,
@@ -88,11 +91,11 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
     }
 
     switch (email) {
-      case 'locked@kezin.test':
+      case 'locked@example.test':
         throw _error(403, 'STAFF_ACCOUNT_LOCKED', blockedUntil: _lockEnd(now));
-      case 'disabled@kezin.test':
+      case 'disabled@example.test':
         throw _error(403, 'STAFF_ACCOUNT_DISABLED');
-      case 'suspended@kezin.test':
+      case 'suspended@example.test':
         throw _error(403, 'ACCOUNT_SUSPENDED');
     }
 

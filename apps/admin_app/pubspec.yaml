@@ -1,5 +1,5 @@
 name: admin_app
-description: "Kezin Web Admin (Flutter web)."
+description: "Web Admin (Flutter web)."
 publish_to: none
 version: 0.1.2+3
 resolution: workspace

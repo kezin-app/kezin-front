@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The prefilled notice to the authorized body in Russian and Kazakh with a
-/// copy action for each (BRQ-13 S5 step 2, R10). Staff send it outside Kezin
+/// copy action for each (BRQ-13 S5 step 2, R10). Staff send it outside the app
 /// and then record the "notify the authorized body" step. The dialog only
 /// reads.
 abstract final class IncidentAuthorityNoticeDialog {
