@@ -177,7 +177,9 @@ validation paths required to complete the request.
   for now: it prints counts by category and package and exits 0; `--fail` is
   for the later failing mode.
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:
-  regenerate package code.
+  regenerate package code, then run `dart format` on the regenerated files
+  (the injectable output is not in the formatter's style, and CI checks
+  `dart format --set-exit-if-changed .`).
 - `cd <package> && flutter gen-l10n`: regenerate package-local localization.
 - when after analyzing you faced error with max width 80 and error is about text to show then try to fix it using parametrized localization
 

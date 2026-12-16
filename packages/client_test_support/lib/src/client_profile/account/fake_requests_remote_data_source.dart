@@ -98,18 +98,21 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
       if (request.id != id) request,
   ];
 
-  api.RequestSubject _subject(FakeRequest r) => api.RequestSubject(
-    kind: 'other',
-    label: r.subjectLabel,
-    eventId: null,
-    caseNumber: null,
-    targetType: api.RequestReportTargetType.values
-        .where((value) => value.value == r.targetType)
-        .firstOrNull,
-    category: r.categoryLabel == null
-        ? null
-        : api.RequestReportCategory(code: 'r11', label: r.categoryLabel!),
-  );
+  api.RequestSubject _subject(FakeRequest r) {
+    final categoryLabel = r.categoryLabel;
+    return api.RequestSubject(
+      kind: 'other',
+      label: r.subjectLabel,
+      eventId: null,
+      caseNumber: null,
+      targetType: api.RequestReportTargetType.values
+          .where((value) => value.value == r.targetType)
+          .firstOrNull,
+      category: categoryLabel == null
+          ? null
+          : api.RequestReportCategory(code: 'r11', label: categoryLabel),
+    );
+  }
 
   @override
   Future<api.RequestSummaryResponse> summary() async {
