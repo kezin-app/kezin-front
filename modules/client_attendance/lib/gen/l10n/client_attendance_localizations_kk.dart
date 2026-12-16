@@ -127,11 +127,11 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
       'Код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды. Автор сізді өзі белгілей алады.';
 
   @override
-  String get scannerInvalidTitle => 'Бұл Kezin коды емес';
+  String get scannerInvalidTitle => 'Бұл кездесу коды емес';
 
   @override
   String get scannerInvalidDescription =>
-      'Автор Kezin қолданбасында көрсететін QR-кодты сканерлеңіз.';
+      'Автор қолданбада көрсететін QR-кодты сканерлеңіз.';
 
   @override
   String get scannerOrganizerTitle => 'Сіз кездесу авторысыз';

@@ -293,13 +293,13 @@ abstract class ClientAttendanceLocalizations {
   /// No description provided for @scannerInvalidTitle.
   ///
   /// In en, this message translates to:
-  /// **'This is not a Kezin code'**
+  /// **'This is not an event code'**
   String get scannerInvalidTitle;
 
   /// No description provided for @scannerInvalidDescription.
   ///
   /// In en, this message translates to:
-  /// **'Scan the QR code the Organizer shows in the Kezin app.'**
+  /// **'Scan the QR code the Organizer shows in the app.'**
   String get scannerInvalidDescription;
 
   /// No description provided for @scannerOrganizerTitle.
