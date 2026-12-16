@@ -255,6 +255,10 @@ jobs:
             env_name="${CFG_PREFIX}_${key}"
             dart_defines+=(--dart-define="${key}=${!env_name}")
           done
+          # Brand values are not secrets: one --dart-define per key from the committed brand file.
+          while IFS= read -r define; do
+            dart_defines+=(--dart-define="${define}")
+          done < <(jq -r 'to_entries[] | "\(.key)=\(.value)"' "config/brand/brand.${FLAVOR}.json")
           # Android versionCode must be <= 2100000000; GITHUB_RUN_ID can be larger. Last 5 decimal digits.
           RID="${GITHUB_RUN_ID:-0}"
           BN=$(( RID % 100000 ))

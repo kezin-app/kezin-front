@@ -38,6 +38,20 @@ void main() {
     ]);
   });
 
+  test('treats config/brand as a testable package', () {
+    _createPackage(repository, 'config/brand');
+    _createPackage(repository, 'config/other');
+
+    final result = testPackagePathsForChangedFiles(repository, [
+      'config/brand/lib/brand_config.dart',
+      'config/brand/brand.development.json',
+      'config/other/lib/x.dart',
+      'config/design/Light.tokens.json',
+    ]);
+
+    expect(result, ['config/brand']);
+  });
+
   test('ignores unrelated files and packages without tests', () {
     _createPackage(repository, 'modules/core', withTests: false);
 

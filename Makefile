@@ -1,5 +1,5 @@
 .PHONY: help \
-	check-hardcoded-ui check-l10n \
+	config check \
 	client-dev client-prod client-apk-dev client-apk-prod client-ios-dev client-ios-prod \
 	client-xcode-dev client-xcode-prod client-identity client-icons client-splash \
 	client-android-deploy-dev client-android-deploy-prod \
@@ -19,13 +19,25 @@ CLIENT_CONFIG_PRODUCTION := ../../config/env/client/config.production.json
 ADMIN_CONFIG_DEVELOPMENT := ../../config/env/admin/config.development.json
 ADMIN_CONFIG_PRODUCTION := ../../config/env/admin/config.production.json
 
+# The brand values of a flavor (config/brand/brand.<flavor>.json). BrandConfig
+# reads them as defines, so every run, build and test passes them next to the
+# env file. The two files must not share a key (apply_config.dart checks it).
+BRAND_DEVELOPMENT := ../../config/brand/brand.development.json
+BRAND_PRODUCTION := ../../config/brand/brand.production.json
+
+# Run and build targets only warn when the generated native files are older
+# than the brand files; they never regenerate (`make config` does).
+define WARN_IF_CONFIG_STALE
+-@fvm dart run tool/generation/apply_config.dart --check >/dev/null || echo "WARNING: generated native config is stale (a brand file was edited without 'make config'); builds use the old values. Run 'make config'."
+endef
+
 help:
 	@echo "Flutter project template commands"
 	@echo ""
-	@echo "Quality"
-	@echo "  make check-hardcoded-ui  Reject user-facing string literals in UI code"
-	@echo "  make check-l10n        Reject missing ru/kk keys and banned words in ARB files"
-	@echo "                        (release builds and deploys run it first)"
+	@echo "Config and quality"
+	@echo "  make config           Write the native files that hold a brand value from config/brand/brand.<flavor>.json"
+	@echo "  make check            Run every validator: config freshness, ARB completeness and banned"
+	@echo "                        words, hardcoded UI strings, design tokens (release builds run it first)"
 	@echo ""
 	@echo "Client"
 	@echo "  make client-dev       Run client app with development config"
@@ -49,29 +61,43 @@ help:
 	@echo "Design system"
 	@echo "  make widgetbook       Run the Widgetbook catalogue in Chrome"
 
+config:
+	fvm dart run tool/generation/apply_config.dart
+
+check:
+	fvm dart run tool/generation/apply_config.dart --check
+	fvm dart run tool/validation/check_arb_completeness.dart
+	fvm dart run tool/validation/check_hardcoded_ui_strings.dart
+	fvm dart run tool/validation/check_design_tokens.dart
+
 client-dev:
-	cd $(CLIENT_APP) && flutter run --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(CLIENT_APP) && flutter run --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT) --dart-define-from-file=$(BRAND_DEVELOPMENT)
 
 client-prod:
-	cd $(CLIENT_APP) && flutter run --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(CLIENT_APP) && flutter run --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION) --dart-define-from-file=$(BRAND_PRODUCTION)
 
 client-apk-dev:
-	cd $(CLIENT_APP) && flutter build apk --debug --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(CLIENT_APP) && flutter build apk --debug --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT) --dart-define-from-file=$(BRAND_DEVELOPMENT)
 
-client-apk-prod: check-l10n
-	cd $(CLIENT_APP) && flutter build apk --release --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
+client-apk-prod: check
+	cd $(CLIENT_APP) && flutter build apk --release --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION) --dart-define-from-file=$(BRAND_PRODUCTION)
 
 client-ios-dev:
-	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT) --dart-define-from-file=$(BRAND_DEVELOPMENT)
 
-client-ios-prod: check-l10n
-	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
+client-ios-prod: check
+	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION) --dart-define-from-file=$(BRAND_PRODUCTION)
 
 client-xcode-dev:
-	cd $(CLIENT_APP) && flutter build ios --config-only --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(CLIENT_APP) && flutter build ios --config-only --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT) --dart-define-from-file=$(BRAND_DEVELOPMENT)
 
-client-xcode-prod: check-l10n
-	cd $(CLIENT_APP) && flutter build ios --config-only --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
+client-xcode-prod: check
+	cd $(CLIENT_APP) && flutter build ios --config-only --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION) --dart-define-from-file=$(BRAND_PRODUCTION)
 
 client-identity: client-icons client-splash
 
@@ -95,29 +121,26 @@ client-splash:
 	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=../../config/brand/client/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
 	true
 
-client-android-deploy-dev: check-l10n
+client-android-deploy-dev: check
 	cd $(CLIENT_APP)/android && bundle exec fastlane beta_development
 
-client-android-deploy-prod: check-l10n
+client-android-deploy-prod: check
 	cd $(CLIENT_APP)/android && bundle exec fastlane beta_production
 
-client-ios-deploy-dev: check-l10n
+client-ios-deploy-dev: check
 	cd $(CLIENT_APP)/ios && bundle exec fastlane beta_development
 
-client-ios-deploy-prod: check-l10n
+client-ios-deploy-prod: check
 	cd $(CLIENT_APP)/ios && bundle exec fastlane beta_production
 
 admin-dev:
-	cd $(ADMIN_APP) && flutter run --dart-define-from-file=$(ADMIN_CONFIG_DEVELOPMENT)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(ADMIN_APP) && flutter run --dart-define-from-file=$(ADMIN_CONFIG_DEVELOPMENT) --dart-define-from-file=$(BRAND_DEVELOPMENT)
 
 admin-prod:
-	cd $(ADMIN_APP) && flutter run --dart-define-from-file=$(ADMIN_CONFIG_PRODUCTION)
+	$(WARN_IF_CONFIG_STALE)
+	cd $(ADMIN_APP) && flutter run --dart-define-from-file=$(ADMIN_CONFIG_PRODUCTION) --dart-define-from-file=$(BRAND_PRODUCTION)
 
 widgetbook:
-	cd $(WIDGETBOOK_APP) && flutter run -d chrome
-
-check-hardcoded-ui:
-	dart run tool/validation/check_hardcoded_ui_strings.dart
-
-check-l10n:
-	fvm dart run tool/validation/check_arb_completeness.dart
+	$(WARN_IF_CONFIG_STALE)
+	cd $(WIDGETBOOK_APP) && flutter run -d chrome --dart-define-from-file=$(BRAND_DEVELOPMENT)

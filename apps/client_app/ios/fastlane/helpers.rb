@@ -1,4 +1,5 @@
 require "fileutils"
+require "json"
 require "shellwords"
 
 # App name and bundle id live in config/brand/client/<flavor>/app_identity.xcconfig
@@ -40,6 +41,19 @@ def flavor_config(flavor)
   FLAVORS[flavor] || UI.user_error!("Unknown flavor: #{flavor}. Use development or production.")
 end
 
+# Brand values (BrandConfig) are not secrets: they come from the committed
+# config/brand/brand.<flavor>.json and are passed as one --dart-define per key,
+# locally and in CI (the env file or the CI secrets carry the Env values only).
+def brand_values(flavor)
+  path = File.join(PROJECT_ROOT, "..", "..", "config", "brand", "brand.#{flavor}.json")
+  UI.user_error!("Missing #{path}") unless File.file?(path)
+  JSON.parse(File.read(path, encoding: "UTF-8"))
+end
+
+def brand_dart_define_args(flavor)
+  brand_values(flavor).map { |key, value| "--dart-define=#{key}=#{value}" }
+end
+
 def flutter_dart_define_args(flavor)
   cfg = flavor_config(flavor)
   if ci?
@@ -55,12 +69,12 @@ def flutter_dart_define_args(flavor)
       end
       "--dart-define=#{key}=#{val}"
     end
-    args + ["--dart-define=FLAVOR=#{flavor}"]
+    args + ["--dart-define=FLAVOR=#{flavor}"] + brand_dart_define_args(flavor)
   else
     rel = cfg[:dart_define_file]
     full = File.join(PROJECT_ROOT, rel)
     UI.user_error!("Missing #{rel}") unless File.file?(full)
-    ["--dart-define-from-file=#{rel}"]
+    ["--dart-define-from-file=#{rel}"] + brand_dart_define_args(flavor)
   end
 end
 
@@ -213,13 +227,19 @@ def install_signing(flavor)
   )
 end
 
+# The Apple team id is a brand value; the IOS_TEAM_ID secret overrides it.
+def ios_team_id(flavor)
+  override = ENV["IOS_TEAM_ID"].to_s
+  override.empty? ? brand_values(flavor).fetch("BRAND_IOS_TEAM_ID") : override
+end
+
 def configure_project_signing(flavor)
   cfg = flavor_config(flavor)
 
   update_code_signing_settings(
     use_automatic_signing: false,
     path:                  File.join(IOS_DIR, "Runner.xcodeproj"),
-    team_id:               ENV.fetch("IOS_TEAM_ID", "ABCDE12345"),
+    team_id:               ios_team_id(flavor),
     bundle_identifier:     cfg[:bundle_id],
     profile_name:          provisioning_profile_name(flavor),
     build_configurations:  ["Release-#{flavor}"],

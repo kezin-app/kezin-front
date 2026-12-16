@@ -56,6 +56,9 @@ jobs:
       - name: Set up Flutter workspace once
         uses: ./.github/actions/setup-flutter
 
+      - name: Check generated config is current
+        run: dart run tool/generation/apply_config.dart --check
+
       - name: Check workspace formatting
         run: dart format --output=none --set-exit-if-changed .
 
@@ -78,7 +81,9 @@ jobs:
         run: dart test test/tool
 
       - name: Check Widgetbook catalogue coverage
-        run: flutter test apps/widgetbook/test/catalogue_coverage_test.dart
+        run: |
+          flutter test apps/widgetbook/test/catalogue_coverage_test.dart \
+            --dart-define-from-file=config/brand/brand.development.json
 
       - name: Run tests for changed packages
         env:

@@ -20,7 +20,13 @@ component registers its use case there.
   `config/env/<app>/` holds the build config passed with
   `--dart-define-from-file` (`config.example.json` is tracked,
   `config.<flavor>.json` is gitignored). `config/design/` holds the Figma
-  token exports.
+  token exports. The brand values are two hand-edited files,
+  `config/brand/brand.<flavor>.json` (flat `BRAND_*` keys), read in Dart as
+  `BrandConfig` (compile-time defines, like `Env`). Native files that hold a
+  brand value are generated from them by `make config`
+  (`tool/generation/apply_config.dart`): `app_identity.xcconfig`, the iOS
+  permission texts, the deep-link hosts and the admin web files. Never edit
+  those by hand: edit the brand file and run `make config`.
 
 Dependency direction is `app -> features -> shared -> core/design_system`;
 features may also use `core` and `design_system`. `brand` (`config/brand`) may
@@ -133,17 +139,36 @@ validation paths required to complete the request.
 
 - `flutter pub get`: resolve the workspace from the repository root.
 - `make client-dev` / `make admin-dev`: run an app with development config
-  (`config/env/<app>/config.development.json`).
+  (`config/env/<app>/config.development.json` and
+  `config/brand/brand.development.json`).
 - `make widgetbook`: run the design system catalogue in Chrome.
+- `make config`: write the native files that hold a brand value from the
+  brand files (idempotent). Run it after editing a brand file or
+  `GOOGLE_IOS_CLIENT_ID` and commit the result. Run and build targets warn
+  when it is stale; CI fails on it (`apply_config.dart --check`).
+- `make check`: run every validator (config freshness, ARB completeness and
+  banned words, hardcoded UI strings, design tokens). Release builds and
+  deploys run it first.
+- Every run, build and test passes the brand values, next to the env file:
+  `--dart-define-from-file=config/brand/brand.<flavor>.json` (a relative path
+  from the folder the command runs in). Without it `BrandConfig` is empty.
+  Per-package tests:
+  `flutter test modules/<package> --dart-define-from-file=config/brand/brand.development.json`.
+  `./tool/scripts/run_all_tests.sh` and `tool/validation/run_changed_tests.dart`
+  pass it themselves (`BRAND_FILE` / `--brand-file` pick another file, such as
+  the dummy brand `test/fixtures/brand/brand.ci.json`). Fastlane and the CI
+  workflows pass each brand key as its own `--dart-define`, read from the
+  committed brand file.
 - `dart analyze`: run workspace static analysis.
 - `dart format .`: format Dart sources using the standard formatter.
 - `./tool/scripts/run_all_tests.sh`: run every app and module test suite.
-- `flutter test modules/core`: test one package; replace the path as needed.
+- `flutter test modules/core --dart-define-from-file=config/brand/brand.development.json`:
+  test one package; replace the path as needed.
 - `dart run tool/validation/check_hardcoded_ui_strings.dart`: reject
   user-facing literals.
-- `dart run tool/validation/check_arb_completeness.dart` (`make check-l10n`):
-  reject a missing en/ru/kk ARB file or key and the words banned by project
-  rule 4 in any message; release builds and deploys run it first.
+- `dart run tool/validation/check_arb_completeness.dart`: reject a missing
+  en/ru/kk ARB file or key and the words banned by project rule 4 in any
+  message. `make check` runs it with the other validators.
 - `dart run tool/validation/check_design_tokens.dart`: reject colour
   literals and theme lookups outside the design system tokens and theme.
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:

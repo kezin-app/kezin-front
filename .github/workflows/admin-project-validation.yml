@@ -213,7 +213,8 @@ jobs:
               continue
             fi
             echo "::group::flutter test ${package}"
-            flutter test "${package}"
+            flutter test "${package}" \
+              --dart-define-from-file=config/brand/brand.development.json
             echo "::endgroup::"
           done
 
@@ -235,13 +236,19 @@ jobs:
       - name: Build Admin Web with synthetic configuration
         working-directory: apps/admin_app
         run: |
+          # Brand values are not secrets: one --dart-define per key from the committed brand file.
+          brand_defines=()
+          while IFS= read -r define; do
+            brand_defines+=(--dart-define="${define}")
+          done < <(jq -r 'to_entries[] | "\(.key)=\(.value)"' ../../test/fixtures/brand/brand.ci.json)
           flutter build web --release \
             --dart-define=API_URL=https://admin-ci.invalid \
             --dart-define=FLAVOR=ci \
             --dart-define=ENABLE_LOGGING=false \
             --dart-define=ENABLE_ANALYTICS=false \
             --dart-define=ANALYTICS_API_KEY=ci \
-            --dart-define=ENABLE_CRASHLYTICS=false
+            --dart-define=ENABLE_CRASHLYTICS=false \
+            "${brand_defines[@]}"
 
       - name: Upload Admin Web quality artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
