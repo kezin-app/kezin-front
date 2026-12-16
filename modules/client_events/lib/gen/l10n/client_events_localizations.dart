@@ -311,7 +311,7 @@ abstract class ClientEventsLocalizations {
   /// Cost outside the app (BRQ-04 A4).
   ///
   /// In en, this message translates to:
-  /// **'Paid outside Kezin: {amount} ₸ — {covers}'**
+  /// **'Paid outside the app: {amount} ₸ — {covers}'**
   String eventPageCostOutside(int amount, String covers);
 
   /// How the cost outside is paid.
@@ -1208,10 +1208,10 @@ abstract class ClientEventsLocalizations {
   /// **'Rule P19'**
   String get eventEditorProhibitedTitle;
 
-  /// Event editor (BRQ-04): Kezin is not for dating or meetups with intimate purposes. Change the descriptio…
+  /// Event editor (BRQ-04): The app is not for dating or meetups with intimate purposes. Change the description to continue.
   ///
   /// In en, this message translates to:
-  /// **'Kezin is not for dating or meetups with intimate purposes. Change the description to continue.'**
+  /// **'The app is not for dating or meetups with intimate purposes. Change the description to continue.'**
   String get eventEditorProhibitedDescription;
 
   /// Event editor (BRQ-04): A photo was not accepted. Remove it and add it again.
@@ -2447,7 +2447,7 @@ abstract class ClientEventsLocalizations {
   /// Snackbar when nothing was saved: the dialog was closed or calendar access is denied (BRQ-08 A8).
   ///
   /// In en, this message translates to:
-  /// **'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.'**
+  /// **'Not added to the calendar. If the app has no calendar access, allow it in your phone settings.'**
   String get eventCalendarNotAdded;
 
   /// No description provided for @eventActionCheckOff.
@@ -2858,10 +2858,10 @@ abstract class ClientEventsLocalizations {
   /// **'Restriction: {restriction}'**
   String eventEditorExtrasRestriction(String restriction);
 
-  /// Event editor (BRQ-04): Costs outside Kezin:…
+  /// Event editor (BRQ-04): Costs outside the app: {amount} ₸
   ///
   /// In en, this message translates to:
-  /// **'Costs outside Kezin: {amount} ₸'**
+  /// **'Costs outside the app: {amount} ₸'**
   String eventEditorExtrasCost(int amount);
 
   /// Event editor (BRQ-04): Tell what you will do and who the event suits
@@ -3162,10 +3162,10 @@ abstract class ClientEventsLocalizations {
   /// **'Delete photo'**
   String get eventEditorPhotoDelete;
 
-  /// Event editor (BRQ-04): Allow Kezin to use the camera?
+  /// Event editor (BRQ-04): Allow the app to use the camera?
   ///
   /// In en, this message translates to:
-  /// **'Allow Kezin to use the camera?'**
+  /// **'Allow the app to use the camera?'**
   String get eventEditorCameraAccessTitle;
 
   /// Event editor (BRQ-04): The camera is needed to take a photo of the place of the event.
@@ -3174,16 +3174,16 @@ abstract class ClientEventsLocalizations {
   /// **'The camera is needed to take a photo of the place of the event.'**
   String get eventEditorCameraAccessMessage;
 
-  /// Event editor (BRQ-04): Allow Kezin to access photos?
+  /// Event editor (BRQ-04): Allow the app to access photos?
   ///
   /// In en, this message translates to:
-  /// **'Allow Kezin to access photos?'**
+  /// **'Allow the app to access photos?'**
   String get eventEditorPhotosAccessTitle;
 
-  /// Event editor (BRQ-04): Photos are needed to add them to the event. Kezin sees only the photos you choos…
+  /// Event editor (BRQ-04): Photos are needed to add them to the event. The app sees only the photos you choose.
   ///
   /// In en, this message translates to:
-  /// **'Photos are needed to add them to the event. Kezin sees only the photos you choose.'**
+  /// **'Photos are needed to add them to the event. The app sees only the photos you choose.'**
   String get eventEditorPhotosAccessMessage;
 
   /// Event editor (BRQ-04): Allow
@@ -3264,16 +3264,16 @@ abstract class ClientEventsLocalizations {
   /// **'What to bring'**
   String get eventEditorEquipmentHelper;
 
-  /// Event editor (BRQ-04): Costs outside Kezin
+  /// Event editor (BRQ-04): Costs outside the app
   ///
   /// In en, this message translates to:
-  /// **'Costs outside Kezin'**
+  /// **'Costs outside the app'**
   String get eventEditorCostCheckbox;
 
-  /// Event editor (BRQ-04): For example, tickets or rent. Kezin charges nothing
+  /// Event editor (BRQ-04): For example, tickets or rent. The app charges nothing
   ///
   /// In en, this message translates to:
-  /// **'For example, tickets or rent. Kezin charges nothing'**
+  /// **'For example, tickets or rent. The app charges nothing'**
   String get eventEditorCostDescription;
 
   /// Event editor (BRQ-04): Amount, ₸
@@ -3336,10 +3336,10 @@ abstract class ClientEventsLocalizations {
   /// **'On site, everyone for themselves'**
   String get eventEditorCostHowPaidVenue;
 
-  /// Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside Kezin.
+  /// Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside the app.
   ///
   /// In en, this message translates to:
-  /// **'The costs are shown on the event card. Payment happens outside Kezin.'**
+  /// **'The costs are shown on the event card. Payment happens outside the app.'**
   String get eventEditorCostNotice;
 
   /// Event editor (BRQ-04): Rule P19 of the Community Rules: events with a sexual purpose and dating events …

@@ -191,7 +191,7 @@
       }
     }
   },
-  "eventPageCostOutside": "Paid outside Kezin: {amount} ₸ — {covers}",
+  "eventPageCostOutside": "Paid outside the app: {amount} ₸ — {covers}",
   "@eventPageCostOutside": {
     "description": "Cost outside the app (BRQ-04 A4).",
     "placeholders": {
@@ -907,9 +907,9 @@
   "@eventEditorProhibitedTitle": {
     "description": "Event editor (BRQ-04): Rule P19"
   },
-  "eventEditorProhibitedDescription": "Kezin is not for dating or meetups with intimate purposes. Change the description to continue.",
+  "eventEditorProhibitedDescription": "The app is not for dating or meetups with intimate purposes. Change the description to continue.",
   "@eventEditorProhibitedDescription": {
-    "description": "Event editor (BRQ-04): Kezin is not for dating or meetups with intimate purposes. Change the descriptio…"
+    "description": "Event editor (BRQ-04): The app is not for dating or meetups with intimate purposes. Change the description to continue."
   },
   "eventEditorPhotoInvalid": "A photo was not accepted. Remove it and add it again.",
   "@eventEditorPhotoInvalid": {
@@ -1861,7 +1861,7 @@
   "@eventCalendarAdded": {
     "description": "Snackbar after the calendar entry was saved."
   },
-  "eventCalendarNotAdded": "Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.",
+  "eventCalendarNotAdded": "Not added to the calendar. If the app has no calendar access, allow it in your phone settings.",
   "@eventCalendarNotAdded": {
     "description": "Snackbar when nothing was saved: the dialog was closed or calendar access is denied (BRQ-08 A8)."
   },
@@ -2219,9 +2219,9 @@
       }
     }
   },
-  "eventEditorExtrasCost": "Costs outside Kezin: {amount} ₸",
+  "eventEditorExtrasCost": "Costs outside the app: {amount} ₸",
   "@eventEditorExtrasCost": {
-    "description": "Event editor (BRQ-04): Costs outside Kezin:…",
+    "description": "Event editor (BRQ-04): Costs outside the app: {amount} ₸",
     "placeholders": {
       "amount": {
         "type": "int"
@@ -2479,21 +2479,21 @@
   "@eventEditorPhotoDelete": {
     "description": "Event editor (BRQ-04): Delete photo"
   },
-  "eventEditorCameraAccessTitle": "Allow Kezin to use the camera?",
+  "eventEditorCameraAccessTitle": "Allow the app to use the camera?",
   "@eventEditorCameraAccessTitle": {
-    "description": "Event editor (BRQ-04): Allow Kezin to use the camera?"
+    "description": "Event editor (BRQ-04): Allow the app to use the camera?"
   },
   "eventEditorCameraAccessMessage": "The camera is needed to take a photo of the place of the event.",
   "@eventEditorCameraAccessMessage": {
     "description": "Event editor (BRQ-04): The camera is needed to take a photo of the place of the event."
   },
-  "eventEditorPhotosAccessTitle": "Allow Kezin to access photos?",
+  "eventEditorPhotosAccessTitle": "Allow the app to access photos?",
   "@eventEditorPhotosAccessTitle": {
-    "description": "Event editor (BRQ-04): Allow Kezin to access photos?"
+    "description": "Event editor (BRQ-04): Allow the app to access photos?"
   },
-  "eventEditorPhotosAccessMessage": "Photos are needed to add them to the event. Kezin sees only the photos you choose.",
+  "eventEditorPhotosAccessMessage": "Photos are needed to add them to the event. The app sees only the photos you choose.",
   "@eventEditorPhotosAccessMessage": {
-    "description": "Event editor (BRQ-04): Photos are needed to add them to the event. Kezin sees only the photos you choos…"
+    "description": "Event editor (BRQ-04): Photos are needed to add them to the event. The app sees only the photos you choose."
   },
   "eventEditorAllow": "Allow",
   "@eventEditorAllow": {
@@ -2560,13 +2560,13 @@
   "@eventEditorEquipmentHelper": {
     "description": "Event editor (BRQ-04): What to bring"
   },
-  "eventEditorCostCheckbox": "Costs outside Kezin",
+  "eventEditorCostCheckbox": "Costs outside the app",
   "@eventEditorCostCheckbox": {
-    "description": "Event editor (BRQ-04): Costs outside Kezin"
+    "description": "Event editor (BRQ-04): Costs outside the app"
   },
-  "eventEditorCostDescription": "For example, tickets or rent. Kezin charges nothing",
+  "eventEditorCostDescription": "For example, tickets or rent. The app charges nothing",
   "@eventEditorCostDescription": {
-    "description": "Event editor (BRQ-04): For example, tickets or rent. Kezin charges nothing"
+    "description": "Event editor (BRQ-04): For example, tickets or rent. The app charges nothing"
   },
   "eventEditorCostAmountLabel": "Amount, ₸",
   "@eventEditorCostAmountLabel": {
@@ -2608,9 +2608,9 @@
   "@eventEditorCostHowPaidVenue": {
     "description": "Event editor (BRQ-04): On site, everyone for themselves"
   },
-  "eventEditorCostNotice": "The costs are shown on the event card. Payment happens outside Kezin.",
+  "eventEditorCostNotice": "The costs are shown on the event card. Payment happens outside the app.",
   "@eventEditorCostNotice": {
-    "description": "Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside Kezin."
+    "description": "Event editor (BRQ-04): The costs are shown on the event card. Payment happens outside the app."
   },
   "eventEditorRuleText": "Rule P19 of the Community Rules: events with a sexual purpose and dating events are prohibited. The title and description of an event must not invite to them.",
   "@eventEditorRuleText": {

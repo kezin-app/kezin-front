@@ -153,7 +153,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String eventPageCostOutside(int amount, String covers) {
-    return 'Kezin-нен тыс төлем: $amount ₸ — $covers';
+    return 'Қолданбадан тыс төлем: $amount ₸ — $covers';
   }
 
   @override
@@ -703,7 +703,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorProhibitedDescription =>
-      'Kezin танысуға және интимдік мақсаттағы кездесулерге арналмаған. Жалғастыру үшін сипаттаманы өзгертіңіз.';
+      'Қолданба танысуға және интимдік мақсаттағы кездесулерге арналмаған. Жалғастыру үшін сипаттаманы өзгертіңіз.';
 
   @override
   String get eventEditorPhotoInvalid =>
@@ -1457,7 +1457,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventCalendarNotAdded =>
-      'Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз.';
+      'Кездесу күнтізбеге қосылмады. Қолданбаның күнтізбеге рұқсаты болмаса, оны телефон баптауларында беріңіз.';
 
   @override
   String get eventActionCheckOff => 'Кім болды';
@@ -1740,7 +1740,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String eventEditorExtrasCost(int amount) {
-    return 'Kezin-нен тыс шығындар: $amount ₸';
+    return 'Қолданбадан тыс шығындар: $amount ₸';
   }
 
   @override
@@ -1973,7 +1973,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCameraAccessTitle =>
-      'Kezin-ге камераны пайдалануға рұқсат бересіз бе?';
+      'Қолданбаға камераны пайдалануға рұқсат бересіз бе?';
 
   @override
   String get eventEditorCameraAccessMessage =>
@@ -1981,11 +1981,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorPhotosAccessTitle =>
-      'Kezin-ге фотоларға қол жеткізуге рұқсат бересіз бе?';
+      'Қолданбаға фотоларға қол жеткізуге рұқсат бересіз бе?';
 
   @override
   String get eventEditorPhotosAccessMessage =>
-      'Фотолар оларды кездесуге қосу үшін қажет. Kezin тек таңдалған фотоларды көреді.';
+      'Фотолар оларды кездесуге қосу үшін қажет. Қолданба тек таңдалған фотоларды көреді.';
 
   @override
   String get eventEditorAllow => 'Рұқсат беру';
@@ -2032,11 +2032,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorEquipmentHelper => 'Өзіңізбен не алу керек';
 
   @override
-  String get eventEditorCostCheckbox => 'Kezin-нен тыс шығындар';
+  String get eventEditorCostCheckbox => 'Қолданбадан тыс шығындар';
 
   @override
   String get eventEditorCostDescription =>
-      'Мысалы, билеттер немесе жалға алу. Kezin ештеңе алмайды';
+      'Мысалы, билеттер немесе жалға алу. Қолданба ештеңе алмайды';
 
   @override
   String get eventEditorCostAmountLabel => 'Сома, ₸';
@@ -2071,7 +2071,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorCostNotice =>
-      'Шығындар кездесу карточкасында көрсетіледі. Төлем Kezin-нен тыс жүреді.';
+      'Шығындар кездесу карточкасында көрсетіледі. Төлем қолданбадан тыс жүреді.';
 
   @override
   String get eventEditorRuleText =>
