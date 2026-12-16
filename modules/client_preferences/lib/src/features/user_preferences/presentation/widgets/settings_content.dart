@@ -44,7 +44,7 @@ class SettingsContent extends StatelessWidget {
   /// account, which the screen confirms first (BRQ-02 A7).
   final VoidCallback onWithdrawPersonalData;
 
-  /// "Report a problem" (BRQ-11 S1, a report about Kezin itself); the row
+  /// "Report a problem" (BRQ-11 S1, a report about the app itself); the row
   /// shows only when the app can open the report.
   final VoidCallback? onReportProblem;
 

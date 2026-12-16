@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_events/src/common/config/constants/client_events_names.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart';
 import 'package:client_events/src/common/invitations/domain/repositories/system_share.dart';
@@ -49,22 +50,27 @@ class ShareEventParams extends Equatable {
 /// `invitations_get_share_payload` (a Public Event: the permanent public
 /// link; a Private Event: the current private link, never the address). A
 /// guest shares the public link of the event. A Private Event without a link
-/// opens no sheet. Kezin sends nothing itself; opening the sheet is counted as
-/// the anonymous `share_opened` counter (BRQ-14 AC13).
+/// opens no sheet. The app sends nothing itself; opening the sheet is counted
+/// as the anonymous `share_opened` counter (BRQ-14 AC13).
 @lazySingleton
 class ShareEventUseCase extends UseCase<ShareOutcome, ShareEventParams> {
-  ShareEventUseCase(this._repository, this._share);
-
-  /// The public host of events: `/{lang}/e/{eventId}` (Q-INVITATIONS-2).
-  static const publicHost = 'https://kezin.kz';
+  ShareEventUseCase(
+    this._repository,
+    this._share,
+    @Named(publicWebUrlName) this._publicWebUrl,
+  );
 
   final InvitationRepository _repository;
   final SystemShare _share;
 
+  /// The public web address of events: `/{lang}/e/{eventId}`
+  /// (Q-INVITATIONS-2).
+  final String _publicWebUrl;
+
   @override
   FutureEither<ShareOutcome> call(ShareEventParams params) async {
     if (params.isGuest) {
-      final url = '$publicHost/${params.languageCode}/e/${params.eventId}';
+      final url = '$_publicWebUrl/${params.languageCode}/e/${params.eventId}';
       return _open(
         params,
         text: '${params.title}\n$url',

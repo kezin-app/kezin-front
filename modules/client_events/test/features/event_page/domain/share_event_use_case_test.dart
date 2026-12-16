@@ -27,7 +27,7 @@ void main() {
   setUp(() {
     repository = _MockRepository();
     share = _MockShare();
-    useCase = ShareEventUseCase(repository, share);
+    useCase = ShareEventUseCase(repository, share, 'https://example.test');
     when(
       () => share.share(
         text: any(named: 'text'),
@@ -59,7 +59,7 @@ void main() {
       verifyNever(() => repository.getSharePayload(any()));
       verify(
         () => share.share(
-          text: 'Chess in the park\nhttps://kezin.kz/kk/e/e-1',
+          text: 'Chess in the park\nhttps://example.test/kk/e/e-1',
           subject: 'Chess in the park',
         ),
       ).called(1);
@@ -71,9 +71,9 @@ void main() {
       (_) async => const Right(
         SharePayload(
           hasLink: true,
-          url: 'https://kezin.kz/i/t',
+          url: 'https://example.test/i/t',
           subject: 'Chess in the park',
-          text: 'Chess, Sat 10:00\nhttps://kezin.kz/i/t',
+          text: 'Chess, Sat 10:00\nhttps://example.test/i/t',
           canManageLink: false,
         ),
       ),
@@ -87,7 +87,7 @@ void main() {
     );
     verify(
       () => share.share(
-        text: 'Chess, Sat 10:00\nhttps://kezin.kz/i/t',
+        text: 'Chess, Sat 10:00\nhttps://example.test/i/t',
         subject: 'Chess in the park',
       ),
     ).called(1);

@@ -12,7 +12,7 @@ import 'package:dio/dio.dart' show DioException;
 /// entry it was given and answers whether the person saved it.
 ///
 /// The plugin (`add_2_calendar`) is not mocked; the module's own service
-/// contract is replaced. Nothing reaches a Kezin server (BRQ-08 R6).
+/// contract is replaced. Nothing reaches a server of the app (BRQ-08 R6).
 class FakeDeviceCalendar implements DeviceCalendar {
   /// The operation a test holds, counts or fails with `FakeCallControl`.
   static const addOp = 'device_calendar.add';

@@ -7,7 +7,7 @@ typedef RouteLauncher = Future<bool> Function(Uri uri);
 
 /// The URIs that open [point] as the destination, in the order they are
 /// tried (BRQ-14 S3.2): the 2GIS app first, then the device's map app for a
-/// phone without 2GIS. Kezin computes no route, and a URI carries only the
+/// phone without 2GIS. The app computes no route, and a URI carries only the
 /// destination, never the user's position or an identifier.
 List<Uri> routeUris(EventMapPoint point, {TargetPlatform? platform}) {
   final EventMapPoint(:latitude, :longitude) = point;

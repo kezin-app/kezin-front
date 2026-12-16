@@ -1,7 +1,8 @@
+import 'package:brand/brand.dart';
 import 'package:shared/shared.dart';
 
-/// Turns the path of a Kezin link into the route it opens, or null when the
-/// pattern does not match. [segments] come without the language prefix.
+/// Turns the path of a link of the app into the route it opens, or null when
+/// the pattern does not match. [segments] come without the language prefix.
 typedef LinkResolver = String? Function(List<String> segments);
 
 /// One pattern of the link router (Story 103.8), for example the private
@@ -28,18 +29,21 @@ class LinkPattern {
   final LinkResolver resolve;
 }
 
-/// Resolves the links of Kezin to routes (BRQ-01 S8 step 2, FR-009).
+/// Resolves the links of the app to routes (BRQ-01 S8 step 2, FR-009).
 ///
 /// Only `https` links of [hosts] match; an optional language prefix is
 /// ignored; the first matching pattern wins. Anything else resolves to null.
 class LinkRouter {
-  LinkRouter({required List<LinkPattern> patterns})
-    : _patterns = List.of(patterns);
+  LinkRouter({required Set<String> hosts, required List<LinkPattern> patterns})
+    : hosts = Set.unmodifiable(hosts.map((host) => host.toLowerCase())),
+      _patterns = List.of(patterns);
 
   /// The links the client app opens (Story 103.8): `/e/{event_id}` and
   /// `/u/{user_id}` (Q-INVITATIONS-2; the profile path is Story 103.8 D1),
-  /// and `/i/{token}`, the private link of Story 106.3.
-  factory LinkRouter.kezin() => LinkRouter(
+  /// and `/i/{token}`, the private link of Story 106.3. The hosts are the
+  /// brand's deep-link hosts.
+  factory LinkRouter.brand() => LinkRouter(
+    hosts: BrandConfig.deepLinkHosts,
     patterns: [
       // The event page (Story 103.2): guests and users alike, no sign-in.
       LinkPattern.withId(
@@ -61,9 +65,9 @@ class LinkRouter {
     ],
   );
 
-  /// The hosts the app is verified for (iOS associated domains, Android
-  /// app links).
-  static const hosts = {'kezin.kz', 'www.kezin.kz'};
+  /// The hosts the router accepts, lower-case: the ones the app is verified
+  /// for (iOS associated domains, Android app links).
+  final Set<String> hosts;
 
   static const _languages = {'kk', 'ru', 'en'};
   static final _plainId = RegExp(r'^[A-Za-z0-9_-]+$');

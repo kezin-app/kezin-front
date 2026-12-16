@@ -16,10 +16,10 @@ import UIKit
   }
 
   /// Reads and writes the language iOS keeps for this app alone (Settings →
-  /// Kezin → Language), so the choice made in the app and the one made in
+  /// (the app) → Language), so the choice made in the app and the one made in
   /// Settings stay the same.
   private func registerAppLanguageChannel(_ messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "kezin/app_language", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "app/app_language", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
       // iOS stores the per-app language under this key in the app's own
       // defaults; without it the app follows the device languages.

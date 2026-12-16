@@ -75,7 +75,7 @@ final _roster = RosterView(
 
 final _qr = EventQrView(
   code: qr.EventCheckInCode(
-    token: 'kezin-event-qr-token',
+    token: 'event-qr-token',
     validFrom: _opens.subtract(const Duration(hours: 2)),
     validTo: _opens.add(const Duration(hours: 2)),
     state: qr.EventQrState.active,

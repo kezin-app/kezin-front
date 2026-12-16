@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// What "Add to calendar" hands to the OS calendar dialog (BRQ-08 S3): the
-/// entry is not stored on Kezin servers (R6).
+/// entry is not stored on the servers of the app (R6).
 class CalendarEntry extends Equatable {
   const CalendarEntry({
     required this.title,

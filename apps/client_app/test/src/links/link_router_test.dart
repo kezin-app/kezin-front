@@ -1,9 +1,19 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:brand/brand.dart';
 import 'package:client_app/src/links/incoming_links.dart';
 import 'package:client_app/src/links/link_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
+const _hosts = {'example.test', 'www.example.test'};
+
+/// The public web address of the brand under test, without a slash.
+const _web = BrandConfig.webUrl;
+
 LinkRouter _router() => LinkRouter(
+  hosts: _hosts,
   patterns: [
     LinkPattern.withId(
       name: 'event',
@@ -18,11 +28,27 @@ LinkRouter _router() => LinkRouter(
   ],
 );
 
+/// The production brand file, found from the working directory upwards.
+Map<String, Object?> _productionBrand() {
+  var directory = Directory.current.absolute;
+  while (true) {
+    final file = File('${directory.path}/config/brand/brand.production.json');
+    if (file.existsSync()) {
+      return jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
+    }
+    final parent = directory.parent;
+    if (parent.path == directory.path) {
+      fail('config/brand/brand.production.json not found');
+    }
+    directory = parent;
+  }
+}
+
 void main() {
   group('LinkRouter', () {
     test('opens a public event link', () {
       expect(
-        _router().resolve(Uri.parse('https://kezin.kz/e/abc-1')),
+        _router().resolve(Uri.parse('https://example.test/e/abc-1')),
         ClientEventsPaths.eventPageOf('abc-1'),
       );
     });
@@ -30,10 +56,10 @@ void main() {
     test('accepts www, a language prefix, a slash, query and fragment', () {
       final router = _router();
       for (final url in [
-        'https://www.kezin.kz/e/x1',
-        'https://kezin.kz/ru/e/x1',
-        'https://kezin.kz/kk/e/x1/',
-        'https://kezin.kz/en/e/x1?utm=a#b',
+        'https://www.example.test/e/x1',
+        'https://example.test/ru/e/x1',
+        'https://example.test/kk/e/x1/',
+        'https://example.test/en/e/x1?utm=a#b',
       ]) {
         expect(
           router.resolve(Uri.parse(url)),
@@ -45,7 +71,7 @@ void main() {
 
     test('opens a profile link', () {
       expect(
-        _router().resolve(Uri.parse('https://kezin.kz/u/u1')),
+        _router().resolve(Uri.parse('https://example.test/u/u1')),
         ClientProfilePaths.publicProfileOf('u1'),
       );
     });
@@ -53,14 +79,14 @@ void main() {
     test('ignores links it does not know', () {
       final router = _router();
       for (final url in [
-        'https://kezin.kz/e/',
-        'https://kezin.kz/e/a/b',
-        'https://kezin.kz/e/a%20b',
-        'https://kezin.kz/ru/almaty',
-        'https://kezin.kz/',
-        'http://kezin.kz/e/a',
+        'https://example.test/e/',
+        'https://example.test/e/a/b',
+        'https://example.test/e/a%20b',
+        'https://example.test/ru/almaty',
+        'https://example.test/',
+        'http://example.test/e/a',
         'https://other.kz/e/a',
-        'kezin://e/a',
+        'custom-scheme://e/a',
         '/home/profile',
       ]) {
         expect(router.resolve(Uri.parse(url)), isNull, reason: url);
@@ -69,6 +95,7 @@ void main() {
 
     test('the first matching pattern wins', () {
       final router = LinkRouter(
+        hosts: _hosts,
         patterns: [
           LinkPattern.withId(
             name: 'a',
@@ -83,45 +110,54 @@ void main() {
         ],
       );
       expect(
-        router.resolve(Uri.parse('https://kezin.kz/e/tok')),
+        router.resolve(Uri.parse('https://example.test/e/tok')),
         ClientEventsPaths.eventPageOf('tok'),
       );
     });
   });
 
-  group('LinkRouter.kezin', () {
-    test('an event link opens the event page, in any language (103.2)', () {
-      final router = LinkRouter.kezin();
+  group('LinkRouter.brand', () {
+    test('accepts the deep-link hosts of the production brand file', () {
+      final production = _productionBrand();
 
       expect(
-        router.resolve(Uri.parse('https://kezin.kz/e/abc-1')),
+        LinkRouter.brand().hosts,
+        '${production['BRAND_DEEP_LINK_HOSTS']}'
+            .split(',')
+            .map((host) => host.trim())
+            .toSet(),
+      );
+    });
+
+    test('an event link opens the event page, in any language (103.2)', () {
+      final router = LinkRouter.brand();
+
+      expect(
+        router.resolve(Uri.parse('$_web/e/abc-1')),
         ClientEventsPaths.eventPageOf('abc-1'),
       );
       expect(
-        router.resolve(Uri.parse('https://kezin.kz/ru/e/abc-1')),
+        router.resolve(Uri.parse('$_web/ru/e/abc-1')),
         ClientEventsPaths.eventPageOf('abc-1'),
       );
     });
 
     test('a profile link opens the public profile (103.8)', () {
       expect(
-        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/u/user-1')),
+        LinkRouter.brand().resolve(Uri.parse('$_web/u/user-1')),
         ClientProfilePaths.publicProfileOf('user-1'),
       );
     });
 
     test('a private link opens the private invite (106.3)', () {
       expect(
-        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/i/tok-1')),
+        LinkRouter.brand().resolve(Uri.parse('$_web/i/tok-1')),
         ClientEventsPaths.privateInviteOf('tok-1'),
       );
     });
 
     test('an unknown link resolves to nothing', () {
-      expect(
-        LinkRouter.kezin().resolve(Uri.parse('https://kezin.kz/x/abc')),
-        isNull,
-      );
+      expect(LinkRouter.brand().resolve(Uri.parse('$_web/x/abc')), isNull);
     });
   });
 
@@ -130,7 +166,7 @@ void main() {
       final opened = <String>[];
       final links = IncomingLinks(router: _router(), open: opened.add);
 
-      final uri = Uri.parse('https://kezin.kz/e/a');
+      final uri = Uri.parse('https://example.test/e/a');
       expect(links.observe(uri), uri);
       expect(opened, isEmpty);
       links
@@ -142,8 +178,8 @@ void main() {
     test('a later link replaces a held one', () {
       final opened = <String>[];
       IncomingLinks(router: _router(), open: opened.add)
-        ..observe(Uri.parse('https://kezin.kz/e/a'))
-        ..observe(Uri.parse('https://kezin.kz/e/b'))
+        ..observe(Uri.parse('https://example.test/e/a'))
+        ..observe(Uri.parse('https://example.test/e/b'))
         ..markReady();
       expect(opened, [ClientEventsPaths.eventPageOf('b')]);
     });
@@ -153,8 +189,8 @@ void main() {
       IncomingLinks(router: _router(), open: opened.add)
         ..markReady()
         ..observe(Uri.parse('/home/profile'))
-        ..observe(Uri.parse('https://kezin.kz/ru/almaty'))
-        ..observe(Uri.parse('https://kezin.kz/e/c'));
+        ..observe(Uri.parse('https://example.test/ru/almaty'))
+        ..observe(Uri.parse('https://example.test/e/c'));
       expect(opened, [ClientEventsPaths.eventPageOf('c')]);
     });
 
@@ -166,7 +202,7 @@ void main() {
         onError: (error, _) => errors.add(error),
       )..markReady();
       expect(
-        () => links.observe(Uri.parse('https://kezin.kz/e/a')),
+        () => links.observe(Uri.parse('https://example.test/e/a')),
         returnsNormally,
       );
       expect(errors, hasLength(1));

@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// While the service is down inside a maintenance window it covers
-/// everything the navigator shows with "Kezin is under maintenance until
+/// everything the navigator shows with "The app is under maintenance until
 /// `end`" and "Try again" (BRQ-01 S9 step 5, R19, AC23). [child] stays
 /// mounted beneath, so unsaved forms and drafts keep their values (R13);
 /// "Try again" removes the state and the user is on the same screen. The

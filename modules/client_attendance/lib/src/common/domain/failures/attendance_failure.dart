@@ -26,7 +26,7 @@ enum AttendanceFailureReason {
   /// `ATTENDANCE_QR_REMOVAL_CONFIRMATION_REQUIRED` (S3 step 1, AC13).
   qrRemovalConfirmationRequired,
 
-  /// `QR_CODE_INVALID`: not a Kezin code.
+  /// `QR_CODE_INVALID`: not a code of this app.
   qrInvalid,
 
   /// `QR_CODE_OTHER_EVENT` (A6).

@@ -52,6 +52,12 @@ abstract final class BrandConfig {
   /// The public web address of the product, without a trailing slash.
   static const webUrl = String.fromEnvironment('BRAND_WEB_URL');
 
+  /// The address guests write to with a complaint about the app (BRQ-11 A1),
+  /// shown in the complaint form.
+  static const complaintEmail = String.fromEnvironment(
+    'BRAND_COMPLAINT_EMAIL',
+  );
+
   static const _deepLinkHosts = String.fromEnvironment(
     'BRAND_DEEP_LINK_HOSTS',
   );

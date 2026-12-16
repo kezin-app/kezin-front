@@ -21,8 +21,8 @@ class _MockTokenStorage extends Mock implements TokenStorage {}
 class _MockDeviceInfo extends Mock implements DeviceInfoService {}
 
 const _appInfo = AppInfo(
-  appName: 'Kezin',
-  packageName: 'kz.kezin',
+  appName: 'Example App',
+  packageName: 'example.app',
   version: '1.0.0',
   buildNumber: '1',
   buildSignature: '',

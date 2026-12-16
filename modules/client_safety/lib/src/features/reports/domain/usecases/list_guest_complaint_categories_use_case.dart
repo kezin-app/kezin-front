@@ -7,7 +7,7 @@ import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
-/// The categories a guest may choose for an event or for Kezin itself.
+/// The categories a guest may choose for an event or for the app itself.
 @lazySingleton
 class ListGuestComplaintCategoriesUseCase
     extends UseCase<List<ReportCategory>, ReportTargetKind> {

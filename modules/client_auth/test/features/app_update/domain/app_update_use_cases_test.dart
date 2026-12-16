@@ -25,7 +25,7 @@ class _MockOpener extends Mock implements StoreOpener {}
 
 class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}
 
-const _storeUrl = 'https://apps.apple.com/app/kezin/id1';
+const _storeUrl = 'https://apps.apple.com/app/example/id1';
 
 AppVersionGate _gate(AppUpdateKind kind, {String latest = '1.4.0'}) =>
     AppVersionGate(kind: kind, latestVersion: latest, storeUrl: _storeUrl);
@@ -299,8 +299,8 @@ void main() {
         '',
         'javascript:alert(1)',
         'file:///etc/hosts',
-        'http://store.example/kezin',
-        'https:///kezin',
+        'http://store.example/app',
+        'https:///app',
         'https://',
       ]) {
         expect(await useCase(url), unavailable, reason: '$url');
@@ -314,7 +314,7 @@ void main() {
       ).thenAnswer((_) async => const Right(unit));
       const cases = {
         'itms-apps://apps.apple.com/app/id1': TargetPlatform.iOS,
-        'market://details?id=kz.kezin': TargetPlatform.android,
+        'market://details?id=example.app': TargetPlatform.android,
       };
       for (final MapEntry(key: url, value: own) in cases.entries) {
         for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {

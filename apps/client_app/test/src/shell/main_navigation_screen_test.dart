@@ -541,7 +541,7 @@ void main() {
       await pumpApp(
         tester,
         appUpdate: const AppUpdateState(
-          update: AppUpdate.mandatory(storeUrl: 'https://store.example/kezin'),
+          update: AppUpdate.mandatory(storeUrl: 'https://store.example/app'),
         ),
       );
       await emitMaintenance(tester, blocking);
@@ -677,11 +677,11 @@ void main() {
     const optional = AppUpdateState(
       update: AppUpdate.optional(
         latestVersion: '1.4.0',
-        storeUrl: 'https://store.example/kezin',
+        storeUrl: 'https://store.example/app',
       ),
     );
     const mandatory = AppUpdateState(
-      update: AppUpdate.mandatory(storeUrl: 'https://store.example/kezin'),
+      update: AppUpdate.mandatory(storeUrl: 'https://store.example/app'),
     );
 
     setUp(() {

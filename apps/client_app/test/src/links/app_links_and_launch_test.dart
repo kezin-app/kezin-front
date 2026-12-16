@@ -1,3 +1,4 @@
+import 'package:brand/brand.dart';
 import 'package:client_app/app/app.dart';
 import 'package:client_app/di/session_module.dart';
 import 'package:client_feed/client_feed.dart';
@@ -25,8 +26,8 @@ Future<void> _deliver(WidgetTester tester, String url) async {
   await settleApp(tester);
 }
 
-/// One kind of Kezin link (BRQ-12 S1, BRQ-03 A8, BRQ-07; spec 103-8) and what
-/// it opens for a guest and for a signed-in user.
+/// One kind of link of the app (BRQ-12 S1, BRQ-03 A8, BRQ-07; spec 103-8) and
+/// what it opens for a guest and for a signed-in user.
 class _Link {
   const _Link(this.name, this.url, {required this.guest, required this.user});
 
@@ -38,41 +39,44 @@ class _Link {
   final List<String> user;
 }
 
-const _links = <_Link>[
-  _Link(
+/// The host of the brand's public web address.
+final _host = Uri.parse(BrandConfig.webUrl).host;
+
+final _links = <_Link>[
+  const _Link(
     'a public event',
-    'https://kezin.kz/e/e-1',
+    '${BrandConfig.webUrl}/e/e-1',
     guest: ['EventPageRoute'],
     user: ['EventPageRoute'],
   ),
   _Link(
     'a public event on www',
-    'https://www.kezin.kz/e/e-1',
+    'https://www.$_host/e/e-1',
     guest: ['EventPageRoute'],
     user: ['EventPageRoute'],
   ),
-  _Link(
+  const _Link(
     'a public event with the Russian prefix and a trailing slash',
-    'https://kezin.kz/ru/e/e-1/',
+    '${BrandConfig.webUrl}/ru/e/e-1/',
     guest: ['EventPageRoute'],
     user: ['EventPageRoute'],
   ),
-  _Link(
+  const _Link(
     'a public event with the Kazakh prefix, a query and a fragment',
-    'https://kezin.kz/kk/e/e-1?utm=x#top',
+    '${BrandConfig.webUrl}/kk/e/e-1?utm=x#top',
     guest: ['EventPageRoute'],
     user: ['EventPageRoute'],
   ),
-  _Link(
+  const _Link(
     'a profile',
-    'https://kezin.kz/u/u-2',
+    '${BrandConfig.webUrl}/u/u-2',
     // BRQ-01 S11, AC20: the registration wall for a guest.
     guest: ['ProfileWallRoute'],
     user: ['PublicProfileRoute'],
   ),
-  _Link(
+  const _Link(
     'a private invitation',
-    'https://kezin.kz/i/tok-1',
+    '${BrandConfig.webUrl}/i/tok-1',
     // BRQ-07: a guest sees the restricted view of the private event.
     guest: ['PrivateInviteRoute'],
     user: ['PrivateInviteRoute'],
@@ -81,15 +85,15 @@ const _links = <_Link>[
 
 /// Links the app does not claim: nothing opens, the app stays where it is
 /// (spec 103-8, "unknown links").
-const _ignored = <String>[
-  'http://kezin.kz/e/e-1',
+final _ignored = <String>[
+  'http://$_host/e/e-1',
   'https://example.com/e/e-1',
-  'https://kezin.kz/e/',
-  'https://kezin.kz/e/a/b',
-  'https://kezin.kz/ru/almaty',
-  'https://kezin.kz/e/ab%20cd',
-  'https://kezin.kz/',
-  'kezin://e/e-1',
+  '${BrandConfig.webUrl}/e/',
+  '${BrandConfig.webUrl}/e/a/b',
+  '${BrandConfig.webUrl}/ru/almaty',
+  '${BrandConfig.webUrl}/e/ab%20cd',
+  '${BrandConfig.webUrl}/',
+  'custom-scheme://e/e-1',
 ];
 
 void main() {
@@ -153,7 +157,7 @@ void main() {
         registerApp: registerSessionObjects,
       );
 
-      await _deliver(tester, 'https://kezin.kz/u/u-2');
+      await _deliver(tester, '${BrandConfig.webUrl}/u/u-2');
       expect(app.shows('ProfileWallRoute'), isTrue);
       expect(find.text(l10n.otherProfileWallTitle), findsOneWidget);
       // No profile request is sent for a guest (BRQ-01 AC20).
@@ -174,7 +178,7 @@ void main() {
           viewer: const ClientViewer.suspended(reason: 'Spam'),
         );
 
-        await _deliver(tester, 'https://kezin.kz/e/e-1');
+        await _deliver(tester, '${BrandConfig.webUrl}/e/e-1');
 
         expect(app.routeChain, [
           'RootNavigationRoute',
@@ -192,7 +196,7 @@ void main() {
         tester,
         app: const App(),
         registerApp: registerSessionObjects,
-        initialLink: 'https://kezin.kz/e/e-1',
+        initialLink: '${BrandConfig.webUrl}/e/e-1',
       );
 
       expect(app.shows('EventPageRoute'), isTrue, reason: '${app.routeChain}');
@@ -206,7 +210,7 @@ void main() {
         app: const App(),
         registerApp: registerSessionObjects,
         viewer: const ClientViewer.signedIn(),
-        initialLink: 'https://kezin.kz/e/e-1',
+        initialLink: '${BrandConfig.webUrl}/e/e-1',
         seed: (_) async => FakeCallControl.instance.hold(
           FakeUserProfileRemoteDataSource.getCurrentUserOp,
         ),
@@ -234,7 +238,7 @@ void main() {
         tester,
         app: const App(),
         registerApp: registerSessionObjects,
-        initialLink: 'https://kezin.kz/u/u-2',
+        initialLink: '${BrandConfig.webUrl}/u/u-2',
       );
 
       expect(
@@ -251,7 +255,7 @@ void main() {
         tester,
         app: const App(),
         registerApp: registerSessionObjects,
-        initialLink: 'https://kezin.kz/ru/almaty',
+        initialLink: '${BrandConfig.webUrl}/ru/almaty',
       );
 
       expect(app.routeChain, [

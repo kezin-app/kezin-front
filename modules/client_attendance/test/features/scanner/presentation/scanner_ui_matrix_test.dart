@@ -67,7 +67,7 @@ void main() {
     await settleClient(tester);
   }
 
-  String token([String id = 'e-1']) => 'kezin-qr:$id';
+  String token([String id = 'e-1']) => 'qr-token:$id';
 
   group('the viewfinder', () {
     testWidgets('shows the camera frame with the hint', (tester) async {
@@ -169,7 +169,7 @@ void main() {
       expect(server.hasRecord('e-1', 'me-1'), isFalse);
     });
 
-    testWidgets('a code that is not a Kezin code is refused', (tester) async {
+    testWidgets('a code that is not an event code is refused', (tester) async {
       await pump(tester, going);
       await scan(tester, 'https://example.com');
       expect(find.text(l10n.scannerInvalidTitle), findsOneWidget);

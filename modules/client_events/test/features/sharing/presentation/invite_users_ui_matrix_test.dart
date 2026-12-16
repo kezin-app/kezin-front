@@ -30,7 +30,7 @@ Future<void> _search(WidgetTester tester, String query) async {
   await settleClient(tester);
 }
 
-/// "Invite" (BRQ-07 S4, R5, R8, R9, A5-A7, AC7-AC9, AC16): search Kezin users
+/// "Invite" (BRQ-07 S4, R5, R8, R9, A5-A7, AC7-AC9, AC16): search users
 /// by display name, tick them (check boxes, never switches) and send in-app
 /// invitations, 30 a day.
 void main() {

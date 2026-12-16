@@ -22,6 +22,7 @@ void main() {
     'BRAND_ADMIN_ICON_MASKABLE_192': BrandConfig.adminIconMaskable192,
     'BRAND_ADMIN_ICON_MASKABLE_512': BrandConfig.adminIconMaskable512,
     'BRAND_WEB_URL': BrandConfig.webUrl,
+    'BRAND_COMPLAINT_EMAIL': BrandConfig.complaintEmail,
   };
 
   final repository = _repositoryRoot();

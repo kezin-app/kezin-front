@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-/// Kazakhstan time (UTC+5), the zone every Kezin time is shown in.
+/// Kazakhstan time (UTC+5), the zone every time of the app is shown in.
 DateTime almatyTime(DateTime utc) => utc.toUtc().add(const Duration(hours: 5));
 
 String chatTimeLabel(DateTime createdAt) =>

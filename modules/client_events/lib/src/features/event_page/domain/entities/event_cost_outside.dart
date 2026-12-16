@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// What the participants pay outside Kezin (BRQ-04 A4). Kezin handles no
+/// What the participants pay outside the app (BRQ-04 A4). The app handles no
 /// payments.
 class EventCostOutside extends Equatable {
   const EventCostOutside({

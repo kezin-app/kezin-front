@@ -51,8 +51,8 @@ abstract class DraftMeetingPoint with _$DraftMeetingPoint {
   }) = _DraftMeetingPoint;
 }
 
-/// What the participants pay outside Kezin (BRQ-04 A4): once stated, the
-/// amount and what it covers are mandatory. Kezin handles no payments.
+/// What the participants pay outside the app (BRQ-04 A4): once stated, the
+/// amount and what it covers are mandatory. The app handles no payments.
 @freezed
 abstract class DraftCostOutside with _$DraftCostOutside {
   const factory DraftCostOutside({

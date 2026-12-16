@@ -19,8 +19,8 @@ class FakeDeviceInfoService implements DeviceInfoService {
 
   @override
   Future<AppInfo> getAppInfo() async => const AppInfo(
-    appName: 'Kezin',
-    packageName: 'app.kezin.test',
+    appName: 'Example App',
+    packageName: 'example.app',
     version: '1.0.0',
     buildNumber: '1',
     buildSignature: '',

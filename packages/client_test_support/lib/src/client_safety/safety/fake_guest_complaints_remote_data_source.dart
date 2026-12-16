@@ -7,7 +7,7 @@ import 'package:client_test_support/src/client_safety/safety/fake_safety_server.
 import 'package:client_test_support/src/testing/fake_call_control.dart';
 
 /// The complaint channel of a guest (BRQ-11 A1, AC3): the categories of an
-/// event or Kezin and the complaint. No sign-in is needed: both answer for
+/// event or the app and the complaint. No sign-in is needed: both answer for
 /// every viewer. The reply with the case number comes by e-mail; the
 /// acknowledgment carries the number and the 20-day deadline (R2, R3).
 class FakeGuestComplaintsRemoteDataSource

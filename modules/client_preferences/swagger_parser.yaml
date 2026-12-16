@@ -1,4 +1,4 @@
-# Generates the settings and consents slice of the Kezin `/v1` client from
+# Generates the settings and consents slice of the `/v1` client from
 # the architecture contract (`contracts/openapi.yaml`) (Story 102.5, D1):
 # `openapi/settings.yaml`, the operations `users_get_settings`,
 # `users_update_settings`, `users_get_consents` and `users_record_consent`

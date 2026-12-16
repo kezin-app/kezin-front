@@ -405,7 +405,7 @@ void main() {
     });
   });
 
-  group('cost outside Kezin (BRQ-04 A4)', () {
+  group('cost outside the app (BRQ-04 A4)', () {
     Map<EventDraftField, EventDraftIssue> check(DraftCostOutside? cost) =>
         EventDraftRules.validate(
           validDraft().copyWith(costOutside: cost),

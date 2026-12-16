@@ -1,6 +1,6 @@
 # client_test_support
 
-Test-only fakes, a fake environment and widget-test helpers for the Kezin
+Test-only fakes, a fake environment and widget-test helpers for the
 mobile app (`apps/client_app` and `modules/client_*`). It is the mobile twin of
 `packages/admin_test_support`.
 

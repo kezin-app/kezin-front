@@ -16,7 +16,7 @@ enum _RestrictionKind { women, men, age }
 
 /// «Дополнительно» (Figma `Editor/Sheet/Extras`): the restriction from the
 /// closed list with its required justification (R5, FR-042), the skill
-/// level, the equipment and the cost outside Kezin (A4). All optional; none
+/// level, the equipment and the cost outside the app (A4). All optional; none
 /// counts in «Осталось заполнить» (R20). Both toggles are checkboxes, never
 /// switches. A restriction cannot be added to an event people joined (A9).
 class EventEditorExtrasSheet extends StatefulWidget {

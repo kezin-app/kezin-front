@@ -94,7 +94,7 @@ List<ShownWhen<ClientViewer>> _matrix(ClientPreferencesLocalizations l10n) {
     ),
     ShownWhen(
       'Report a problem row',
-      brq: 'BRQ-11 S1 (a report about Kezin itself)',
+      brq: 'BRQ-11 S1 (a report about the app itself)',
       when: signedIn,
       finder: () => _row(l10n.settingsReportProblem),
     ),

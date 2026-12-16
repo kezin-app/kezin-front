@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:brand/brand.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_constants.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
@@ -10,7 +11,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The fields of the guest complaint: the contact e-mail of Kezin, the
+/// The fields of the guest complaint: the complaint e-mail of the app, the
 /// e-mail for the reply, the category, the description and "happened
 /// offline". The widget keeps the text controllers; the bloc keeps values.
 class GuestComplaintForm extends StatefulWidget {
@@ -30,7 +31,7 @@ class GuestComplaintForm extends StatefulWidget {
 class _GuestComplaintFormState extends State<GuestComplaintForm> {
   static final _mailto = Uri(
     scheme: 'mailto',
-    path: ClientSafetyConstants.complaintEmail,
+    path: BrandConfig.complaintEmail,
   );
 
   final TextEditingController _email = TextEditingController();
@@ -70,7 +71,7 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
             ),
             KezinButton(
               label: l10n.guestComplaintWrite(
-                ClientSafetyConstants.complaintEmail,
+                BrandConfig.complaintEmail,
               ),
               type: KezinButtonType.text,
               expand: false,

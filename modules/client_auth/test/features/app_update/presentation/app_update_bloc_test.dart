@@ -19,9 +19,9 @@ class _MockOpenStore extends Mock implements OpenStoreUseCase {}
 
 const _optional = AppUpdate.optional(
   latestVersion: '1.4.0',
-  storeUrl: 'https://store.example/kezin',
+  storeUrl: 'https://store.example/app',
 );
-const _mandatory = AppUpdate.mandatory(storeUrl: 'https://store.example/kezin');
+const _mandatory = AppUpdate.mandatory(storeUrl: 'https://store.example/app');
 
 void main() {
   setUpAll(() => registerFallbackValue(const NoParams()));
@@ -140,7 +140,7 @@ void main() {
 
     await add(const AppUpdateEvent.openStoreRequested());
 
-    verify(() => openStore('https://store.example/kezin')).called(1);
+    verify(() => openStore('https://store.example/app')).called(1);
     expect(bloc.state, const AppUpdateState(update: _mandatory));
   });
 

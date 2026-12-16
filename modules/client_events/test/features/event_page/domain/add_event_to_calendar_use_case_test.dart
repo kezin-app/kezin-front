@@ -57,7 +57,7 @@ void main() {
 
   setUp(() {
     calendar = _MockCalendar();
-    useCase = AddEventToCalendarUseCase(calendar);
+    useCase = AddEventToCalendarUseCase(calendar, 'https://example.test');
     when(() => calendar.add(any())).thenAnswer((_) async => const Right(true));
   });
 
@@ -80,7 +80,7 @@ void main() {
       expect(entry.startAt, DateTime.utc(2026, 12, 10, 3));
       expect(entry.endAt, DateTime.utc(2026, 12, 10, 5));
       expect(entry.location, 'Medeu, Medeu gate');
-      expect(entry.link, 'https://kezin.kz/ru/e/e-1');
+      expect(entry.link, 'https://example.test/ru/e/e-1');
     },
   );
 

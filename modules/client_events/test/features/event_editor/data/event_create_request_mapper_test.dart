@@ -13,7 +13,7 @@ Map<String, Object?> _body(EventDraft draft) =>
     draft.toCreateRequest(cityId: 'city-1').toJson();
 
 void main() {
-  group('cost outside Kezin (BRQ-04 A4)', () {
+  group('cost outside the app (BRQ-04 A4)', () {
     test('is sent in the attributes with trimmed texts', () {
       final body = _body(
         validDraft().copyWith(

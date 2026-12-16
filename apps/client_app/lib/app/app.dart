@@ -48,8 +48,9 @@ class App extends StatelessWidget {
                       routerConfig: router.config(
                         deepLinkTransformer: (uri) async =>
                             incomingLinks.observe(uri),
-                        // A link the router cannot match (every Kezin link:
-                        // `IncomingLinks` opens it) starts the app normally.
+                        // A link the router cannot match (every link of the
+                        // app: `IncomingLinks` opens it) starts the app
+                        // normally.
                         deepLinkBuilder: (link) =>
                             link.isValid ? link : DeepLink.defaultPath,
                         // Nested navigators inherit these: each asks for its

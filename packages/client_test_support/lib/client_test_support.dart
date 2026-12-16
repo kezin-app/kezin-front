@@ -1,4 +1,4 @@
-/// Test-only fakes and helpers of the Kezin mobile app. See the README.
+/// Test-only fakes and helpers of the mobile app. See the README.
 ///
 /// A dev dependency of `apps/client_app` and the `client_*` modules; never
 /// imported from shipped code.

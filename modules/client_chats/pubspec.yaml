@@ -1,5 +1,5 @@
 name: client_chats
-description: Event chat of Kezin (BRQ-09).
+description: Event chat of the app (BRQ-09).
 publish_to: none
 version: 0.1.0
 resolution: workspace

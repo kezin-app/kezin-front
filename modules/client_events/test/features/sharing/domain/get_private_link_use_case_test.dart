@@ -14,7 +14,7 @@ void main() {
   final repository = _MockRepository();
   final useCase = GetPrivateLinkUseCase(repository);
   final link = PrivateLink(
-    url: 'https://kezin.kz/i/token',
+    url: 'https://example.test/i/token',
     usesCount: 0,
     validUntil: DateTime.utc(2026, 12, 20),
   );

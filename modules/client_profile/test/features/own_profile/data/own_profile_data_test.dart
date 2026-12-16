@@ -57,7 +57,7 @@ void main() {
       final json = newUserJson()
         ..['avatar'] = {
           'media_id': 'm-1',
-          'url': 'https://cdn.kezin.kz/a.jpg',
+          'url': 'https://cdn.example.test/a.jpg',
           'alt_text': 'Me',
           'width': 10,
           'height': 10,
@@ -83,7 +83,7 @@ void main() {
 
       final profile = _decode(json).toEntity();
 
-      expect(profile.avatar?.url, 'https://cdn.kezin.kz/a.jpg');
+      expect(profile.avatar?.url, 'https://cdn.example.test/a.jpg');
       expect(profile.avatar?.altText, 'Me');
       expect(profile.cover?.url, '/media/c.jpg');
       expect(profile.cover?.altText, isNull);

@@ -17,7 +17,7 @@ export 'package:client_auth/src/features/app_update/data/api/kezin_app_config_ap
 AppConfigResponse appConfig({
   String? update,
   String latest = '1.4.0',
-  String? storeUrl = 'https://apps.example/kezin',
+  String? storeUrl = 'https://apps.example/app',
   AppConfigMaintenance? maintenance,
 }) => AppConfigResponse(
   versionGate: update == null
