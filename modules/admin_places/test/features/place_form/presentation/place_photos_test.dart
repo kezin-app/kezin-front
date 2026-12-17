@@ -53,7 +53,7 @@ class _Drops implements PlacePhotoDropSource {
 
 const _ticket = PlaceUploadTicket(
   mediaId: 'media-9',
-  uploadUrl: 'https://storage.kezin.test/media-9',
+  uploadUrl: 'https://storage.example.test/media-9',
   headers: {},
 );
 
@@ -104,7 +104,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-1',
-        email: 'm@kezin.test',
+        email: 'm@example.test',
         displayName: 'M',
         role: AdminStaffRole.moderator,
       ),
@@ -133,7 +133,7 @@ void main() {
       (_) async => const Right(
         PlacePhoto(
           mediaId: 'media-9',
-          imageUrl: 'https://media.kezin.test/9.jpg',
+          imageUrl: 'https://media.example.test/9.jpg',
         ),
       ),
     );
@@ -147,7 +147,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       AdminCurrentStaff(
         userId: 'staff-1',
-        email: 'm@kezin.test',
+        email: 'm@example.test',
         displayName: 'M',
         role: role,
       ),

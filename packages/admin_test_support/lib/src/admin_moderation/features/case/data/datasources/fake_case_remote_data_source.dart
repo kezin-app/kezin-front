@@ -919,7 +919,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
 
   static MediaImage _image(String id, String alt) => MediaImage(
     mediaId: 'fake-media-$id',
-    url: 'https://media.kezin.test/signed/$id.jpg?signature=fake',
+    url: 'https://media.example.test/signed/$id.jpg?signature=fake',
     altText: alt,
     width: 1200,
     height: 800,

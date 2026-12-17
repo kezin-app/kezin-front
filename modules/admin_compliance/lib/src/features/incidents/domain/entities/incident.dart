@@ -421,7 +421,7 @@ final class RecordStepRequest extends Equatable {
 }
 
 /// The notice to the authorized body, prefilled by the server in Russian and
-/// Kazakh (BRQ-13 R10, doc 10). Staff send it outside Kezin.
+/// Kazakh (BRQ-13 R10, doc 10). Staff send it outside the app.
 final class AuthorityNotice extends Equatable {
   const AuthorityNotice({
     required this.incidentId,

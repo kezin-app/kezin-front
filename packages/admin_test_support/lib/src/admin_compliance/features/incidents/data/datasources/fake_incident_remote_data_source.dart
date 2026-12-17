@@ -306,7 +306,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     return AdminIncidentAuthorityNoticeResponse(
       incidentId: incidentId,
       operatorName: '[FOUNDER FULL NAME]',
-      operatorContact: 'privacy@kezin.kz',
+      operatorContact: 'privacy@example.test',
       texts: AdminIncidentAuthorityNoticeResponseTexts(
         ru:
             'Уведомление об инциденте ${incident.incidentNumber}. '

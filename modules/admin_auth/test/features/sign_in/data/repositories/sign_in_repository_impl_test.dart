@@ -62,7 +62,7 @@ void main() {
   Future<Failure> failureFor(Object error) async {
     when(() => dataSource.signIn(any())).thenThrow(error);
     final result = await repository.signIn(
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       password: 'secret',
     );
     expect(sessionStore.staff, isNull);
@@ -76,12 +76,12 @@ void main() {
     ).thenAnswer((_) async => sessionResponse(isEmergency: true));
 
     final result = await repository.signIn(
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       password: 'secret',
     );
 
     final staff = result.getOrElse(() => fail('expected success'));
-    expect(staff.email, 'admin@kezin.test');
+    expect(staff.email, 'admin@example.test');
     expect(staff.role, AdminStaffRole.admin);
     expect(staff.isEmergency, isTrue);
     expect(sessionStore.staff, staff);
@@ -89,7 +89,7 @@ void main() {
     final request =
         verify(() => dataSource.signIn(captureAny())).captured.single
             as api.AuthStaffSignInRequest;
-    expect(request.email, 'admin@kezin.test');
+    expect(request.email, 'admin@example.test');
     expect(request.password, 'secret');
   });
 

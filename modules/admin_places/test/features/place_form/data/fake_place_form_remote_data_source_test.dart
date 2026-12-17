@@ -26,7 +26,7 @@ class _Session implements AdminStaffSessionContract {
   @override
   AdminCurrentStaff? get currentStaff => const AdminCurrentStaff(
     userId: 'staff-7',
-    email: 'a@kezin.test',
+    email: 'a@example.test',
     displayName: 'Aigerim',
     role: AdminStaffRole.moderator,
   );

@@ -105,7 +105,7 @@ List<PlacePhoto> threePhotos() => [
   for (var i = 1; i <= 3; i++)
     PlacePhoto(
       mediaId: 'media-$i',
-      imageUrl: 'https://media.kezin.test/media-$i.jpg',
+      imageUrl: 'https://media.example.test/media-$i.jpg',
       altText: PlaceText(ru: 'Фото $i', kk: 'Сурет $i', en: 'Photo $i'),
     ),
 ];

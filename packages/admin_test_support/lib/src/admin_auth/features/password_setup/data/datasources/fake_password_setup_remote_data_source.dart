@@ -34,10 +34,10 @@ class FakePasswordSetupRemoteDataSource
   static const setUpPasswordOp = 'password_setup.set_up_password';
 
   static const demoTokens = [
-    'kezin-setup-demo-0000000000000000000001',
-    'kezin-setup-demo-0000000000000000000002',
+    'setup-demo-0000000000000000000001',
+    'setup-demo-0000000000000000000002',
   ];
-  static const expiredToken = 'kezin-setup-demo-expired-000000000000000';
+  static const expiredToken = 'setup-demo-expired-000000000000000';
 
   static const _commonPasswords = {
     'password1234',

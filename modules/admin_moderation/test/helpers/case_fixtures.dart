@@ -32,7 +32,7 @@ const moderatorRef = ReportStaffRef(
 );
 
 CaseImage caseImage(String id) => CaseImage(
-  url: 'https://media.kezin.test/signed/$id.jpg',
+  url: 'https://media.example.test/signed/$id.jpg',
   width: 1200,
   height: 800,
   altText: 'Image $id',

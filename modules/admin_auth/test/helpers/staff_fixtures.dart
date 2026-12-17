@@ -4,7 +4,7 @@ import 'package:shared/admin_navigation.dart';
 
 const admin = StaffMember(
   userId: 'staff-admin',
-  email: 'admin@kezin.test',
+  email: 'admin@example.test',
   displayName: 'Admin',
   role: AdminStaffRole.admin,
   isEmergency: false,
@@ -21,7 +21,7 @@ api.AuthStaffSessionResponse sessionResponse({
   idleExpiresAt: DateTime.utc(2026, 11, 27, 10, 30),
   staff: api.AuthStaffIdentity(
     userId: 'staff-admin',
-    email: 'admin@kezin.test',
+    email: 'admin@example.test',
     displayName: 'Admin',
     role: role,
     isEmergency: isEmergency,
@@ -30,7 +30,7 @@ api.AuthStaffSessionResponse sessionResponse({
 
 const moderator = StaffMember(
   userId: 'staff-moderator',
-  email: 'moderator@kezin.test',
+  email: 'moderator@example.test',
   displayName: 'Moderator',
   role: AdminStaffRole.moderator,
   isEmergency: false,

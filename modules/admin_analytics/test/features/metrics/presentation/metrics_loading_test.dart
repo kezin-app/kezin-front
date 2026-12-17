@@ -116,7 +116,7 @@ void main() {
           saved.fileName,
           matches(
             RegExp(
-              r'^kezin-metrics-weekly-\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d\.csv$',
+              r'^metrics-weekly-\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d\.csv$',
             ),
           ),
         );

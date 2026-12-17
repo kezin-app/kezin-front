@@ -70,8 +70,8 @@ void main() {
   );
 
   Future<void> fillIn(WidgetTester tester) async {
-    await tester.enterText(input(KezinTextField), ' admin@kezin.test ');
-    await tester.enterText(input(KezinPasswordField), 'kezin-admin-demo');
+    await tester.enterText(input(KezinTextField), ' admin@example.test ');
+    await tester.enterText(input(KezinPasswordField), 'admin-demo');
     await _settleBloc(tester);
   }
 
@@ -144,7 +144,7 @@ void main() {
     await _settleBloc(tester);
     expect(button(tester).onPressed, isNull);
 
-    await tester.enterText(input(KezinTextField), 'admin@kezin.test');
+    await tester.enterText(input(KezinTextField), 'admin@example.test');
     await _settleBloc(tester);
     expect(button(tester).onPressed, isNotNull);
   });
@@ -159,8 +159,8 @@ void main() {
 
     final params =
         verify(() => useCase(captureAny())).captured.single as SignInParams;
-    expect(params.email, ' admin@kezin.test ');
-    expect(params.password, 'kezin-admin-demo');
+    expect(params.email, ' admin@example.test ');
+    expect(params.password, 'admin-demo');
     expect(bloc.state.status.isSuccess, isTrue);
   });
 
@@ -212,7 +212,7 @@ void main() {
         .widget<EditableText>(find.byType(EditableText).first)
         .controller
         .text;
-    await tester.enterText(find.byType(KezinTextField), 'other@kezin.test');
+    await tester.enterText(find.byType(KezinTextField), 'other@example.test');
     await _settleBloc(tester);
     expect(find.byType(KezinBanner), findsNothing);
     expect(button(tester).onPressed, isNotNull);

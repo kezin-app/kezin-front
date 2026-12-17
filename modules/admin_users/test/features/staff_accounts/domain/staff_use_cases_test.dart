@@ -21,7 +21,7 @@ class _MockSession extends Mock implements AdminStaffSessionContract {}
 
 AdminCurrentStaff _staff(AdminStaffRole role) => AdminCurrentStaff(
   userId: 'self',
-  email: 's@kezin.test',
+  email: 's@example.test',
   displayName: 'S',
   role: role,
 );
@@ -94,7 +94,7 @@ void main() {
     test('trims, validates and sends', () async {
       final result = await CreateStaffAccountUseCase(repository, session)(
         const CreateStaffAccountParams(
-          email: '  new@kezin.test ',
+          email: '  new@example.test ',
           displayName: ' New Member ',
           role: AdminStaffRole.moderator,
         ),
@@ -103,7 +103,7 @@ void main() {
       final sent =
           verify(() => repository.create(captureAny())).captured.single
               as CreateStaffAccountParams;
-      expect(sent.email, 'new@kezin.test');
+      expect(sent.email, 'new@example.test');
       expect(sent.displayName, 'New Member');
     });
 
@@ -139,7 +139,7 @@ void main() {
       final useCase = CreateStaffAccountUseCase(repository, session);
       final refused = await useCase(
         const CreateStaffAccountParams(
-          email: 'e@kezin.test',
+          email: 'e@example.test',
           displayName: 'Emergency',
           role: AdminStaffRole.admin,
           isEmergency: true,
@@ -149,7 +149,7 @@ void main() {
       verifyNever(() => repository.create(any()));
       final allowed = await useCase(
         const CreateStaffAccountParams(
-          email: 'e@kezin.test',
+          email: 'e@example.test',
           displayName: 'Emergency',
           role: AdminStaffRole.superAdmin,
           isEmergency: true,
@@ -162,7 +162,7 @@ void main() {
       when(() => session.currentStaff).thenReturn(_staff(AdminStaffRole.admin));
       final result = await CreateStaffAccountUseCase(repository, session)(
         const CreateStaffAccountParams(
-          email: 'e@kezin.test',
+          email: 'e@example.test',
           displayName: 'Name',
           role: AdminStaffRole.support,
         ),

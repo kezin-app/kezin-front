@@ -37,7 +37,7 @@ void main() {
   }
 
   test('a seeded account signs in', () async {
-    final session = await signIn('emergency@kezin.test');
+    final session = await signIn('emergency@example.test');
 
     expect(session.accessToken, isNotEmpty);
     expect(session.staff.role, StaffRole.superAdmin);
@@ -46,11 +46,11 @@ void main() {
 
   test('a wrong password and an unknown e-mail give the same code', () async {
     expect(
-      (await errorOf('admin@kezin.test', 'wrong')).errorCode,
+      (await errorOf('admin@example.test', 'wrong')).errorCode,
       'STAFF_CREDENTIALS_INVALID',
     );
     expect(
-      (await errorOf('nobody@kezin.test')).errorCode,
+      (await errorOf('nobody@example.test')).errorCode,
       'STAFF_CREDENTIALS_INVALID',
     );
   });
@@ -58,42 +58,45 @@ void main() {
   test('the fifth failure in a row locks the e-mail for 15 minutes', () async {
     for (var i = 0; i < 4; i++) {
       expect(
-        (await errorOf('admin@kezin.test', 'wrong')).errorCode,
+        (await errorOf('admin@example.test', 'wrong')).errorCode,
         'STAFF_CREDENTIALS_INVALID',
       );
     }
-    final locked = await errorOf('admin@kezin.test', 'wrong');
+    final locked = await errorOf('admin@example.test', 'wrong');
     expect(locked.errorCode, 'STAFF_ACCOUNT_LOCKED');
     expect(locked.blockedUntil, now.add(const Duration(minutes: 15)));
 
     // Locked even with the right password, until the lock ends.
     expect(
-      (await errorOf('admin@kezin.test')).errorCode,
+      (await errorOf('admin@example.test')).errorCode,
       'STAFF_ACCOUNT_LOCKED',
     );
     now = now.add(const Duration(minutes: 15));
-    expect((await signIn('admin@kezin.test')).staff.email, 'admin@kezin.test');
+    expect(
+      (await signIn('admin@example.test')).staff.email,
+      'admin@example.test',
+    );
   });
 
   test('seeded refusals answer with their codes', () async {
     expect(
-      (await errorOf('locked@kezin.test')).errorCode,
+      (await errorOf('locked@example.test')).errorCode,
       'STAFF_ACCOUNT_LOCKED',
     );
     expect(
-      (await errorOf('disabled@kezin.test')).errorCode,
+      (await errorOf('disabled@example.test')).errorCode,
       'STAFF_ACCOUNT_DISABLED',
     );
     expect(
-      (await errorOf('suspended@kezin.test')).errorCode,
+      (await errorOf('suspended@example.test')).errorCode,
       'ACCOUNT_SUSPENDED',
     );
   });
 
   test('more than 20 attempts in a minute are rate limited', () async {
     for (var i = 0; i < 20; i++) {
-      await signIn('support@kezin.test');
+      await signIn('support@example.test');
     }
-    expect((await errorOf('support@kezin.test')).errorCode, 'RATE_LIMITED');
+    expect((await errorOf('support@example.test')).errorCode, 'RATE_LIMITED');
   });
 }

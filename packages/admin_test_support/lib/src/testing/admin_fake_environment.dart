@@ -42,7 +42,7 @@ String fakeStaffIdOf(AdminStaffRole role) => switch (role) {
 /// The staff member of [role] as the seeded fakes know them.
 AdminCurrentStaff fakeStaffOf(AdminStaffRole role) => AdminCurrentStaff(
   userId: fakeStaffIdOf(role),
-  email: '${role.name}@kezin.test',
+  email: '${role.name}@example.test',
   displayName: 'Staff ${role.name}',
   role: role,
 );

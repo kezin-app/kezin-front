@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
 /// Reads the notice to the authorized body, prefilled from the incident in
-/// Russian and Kazakh (BRQ-13 S5 step 2, R10). Staff send it outside Kezin
+/// Russian and Kazakh (BRQ-13 S5 step 2, R10). Staff send it outside the app
 /// and then record the "notify authority" step. Super admin and admin only.
 @lazySingleton
 class GetAuthorityNoticeUseCase extends UseCase<AuthorityNotice, String> {

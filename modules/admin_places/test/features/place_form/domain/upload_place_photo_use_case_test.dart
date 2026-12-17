@@ -19,7 +19,7 @@ class _MockSession extends Mock implements AdminStaffSessionContract {}
 
 const _ticket = PlaceUploadTicket(
   mediaId: 'media-9',
-  uploadUrl: 'https://storage.kezin.test/media-9',
+  uploadUrl: 'https://storage.example.test/media-9',
   headers: {'Content-Type': 'image/jpeg'},
 );
 
@@ -58,7 +58,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-1',
-        email: 'm@kezin.test',
+        email: 'm@example.test',
         displayName: 'M',
         role: AdminStaffRole.moderator,
       ),
@@ -220,7 +220,7 @@ void main() {
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-2',
-        email: 's@kezin.test',
+        email: 's@example.test',
         displayName: 'S',
         role: AdminStaffRole.support,
       ),

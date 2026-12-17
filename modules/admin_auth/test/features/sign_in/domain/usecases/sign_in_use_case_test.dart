@@ -51,12 +51,12 @@ void main() {
     answer(const Right(admin));
 
     final result = await useCase(
-      const SignInParams(email: '  admin@kezin.test ', password: ' pass '),
+      const SignInParams(email: '  admin@example.test ', password: ' pass '),
     );
 
     expect(result, const Right<Failure, StaffMember>(admin));
     verify(
-      () => repository.signIn(email: 'admin@kezin.test', password: ' pass '),
+      () => repository.signIn(email: 'admin@example.test', password: ' pass '),
     ).called(1);
   });
 
@@ -65,7 +65,7 @@ void main() {
     answer(const Left(failure));
 
     final result = await useCase(
-      const SignInParams(email: 'admin@kezin.test', password: 'x'),
+      const SignInParams(email: 'admin@example.test', password: 'x'),
     );
 
     expect(result, const Left<Failure, StaffMember>(failure));
@@ -74,7 +74,7 @@ void main() {
   test('failure analytics carry a mapped error code', () async {
     answer(const Left(StaffCredentialsInvalidFailure(source: 'test')));
 
-    await useCase(const SignInParams(email: 'a@kezin.test', password: 'x'));
+    await useCase(const SignInParams(email: 'a@example.test', password: 'x'));
 
     final properties = await trackedProperties();
     expect(
@@ -95,12 +95,12 @@ void main() {
     );
 
     await useCase(
-      const SignInParams(email: 'a@kezin.test', password: 'secret'),
+      const SignInParams(email: 'a@example.test', password: 'secret'),
     );
 
     final properties = await trackedProperties();
     expect(properties?[AnalyticsPropertyKeys.errorCode], 'SOMETHING_NEW');
     expect(properties?.values, isNot(contains('secret')));
-    expect(properties?.values, isNot(contains('a@kezin.test')));
+    expect(properties?.values, isNot(contains('a@example.test')));
   });
 }

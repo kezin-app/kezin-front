@@ -70,7 +70,7 @@ void main() {
 
   AdminCurrentStaff staff(String id, AdminStaffRole role) => AdminCurrentStaff(
     userId: id,
-    email: '$id@kezin.test',
+    email: '$id@example.test',
     displayName: id,
     role: role,
   );

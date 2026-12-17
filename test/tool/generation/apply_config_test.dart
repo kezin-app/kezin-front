@@ -94,6 +94,7 @@ void main() {
       'apps/client_app/android/app/src/main/AndroidManifest.xml',
       'apps/admin_app/web/index.html',
       'apps/admin_app/web/manifest.json',
+      'apps/admin_app/web/firebase-messaging-sw.js',
       'apps/admin_app/web/favicon.png',
       'apps/admin_app/web/icons/Icon-192.png',
       'apps/admin_app/web/icons/Icon-512.png',
@@ -194,6 +195,10 @@ void main() {
     expect(webManifest['name'], 'Acme Admin');
     expect(webManifest['short_name'], 'Acme Admin');
     expect(webManifest['description'], 'Acme & Co staff administration.');
+    expect(
+      read('apps/admin_app/web/firebase-messaging-sw.js'),
+      contains('var DEFAULT_TITLE = "Acme & Co";'),
+    );
   });
 
   test(
@@ -422,6 +427,38 @@ void main() {
     }
     expect((await run(['--check'])).exitCode, 0);
   });
+
+  test(
+    'copies the maskable admin icons byte for byte from config/brand/admin',
+    () async {
+      const copies = {
+        'config/brand/admin/Icon-maskable-192.png':
+            'apps/admin_app/web/icons/Icon-maskable-192.png',
+        'config/brand/admin/Icon-maskable-512.png':
+            'apps/admin_app/web/icons/Icon-maskable-512.png',
+      };
+      for (final entry in copies.entries) {
+        expect(
+          File('${root.path}/${entry.value}').readAsBytesSync(),
+          File('${root.path}/${entry.key}').readAsBytesSync(),
+          reason: '${entry.value} is not the copy of ${entry.key}',
+        );
+        File('${root.path}/${entry.value}').deleteSync();
+      }
+
+      expect((await run(['--check'])).exitCode, 1);
+      final result = await run();
+      expect(result.exitCode, 0, reason: result.stderr);
+
+      for (final entry in copies.entries) {
+        expect(
+          File('${root.path}/${entry.value}').readAsBytesSync(),
+          File('${root.path}/${entry.key}').readAsBytesSync(),
+        );
+      }
+      expect((await run(['--check'])).exitCode, 0);
+    },
+  );
 
   test('an unknown argument is a usage error', () async {
     final result = await run(['--nope']);

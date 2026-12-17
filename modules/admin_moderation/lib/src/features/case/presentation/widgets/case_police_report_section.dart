@@ -12,7 +12,7 @@ import 'package:shared/ui_desktop.dart';
 
 /// The police reports of the case (BRQ-13 A9, R6; BRQ-11 R5): for a
 /// reliably known crime listed in Criminal Code art. 434 the report is made
-/// outside Kezin and its reference and time are recorded here. Each record
+/// outside the app and its reference and time are recorded here. Each record
 /// shows who recorded it and when; there is no edit or delete. "Record
 /// police report" is offered to the roles that may act. A case without a
 /// record shows a short empty line.

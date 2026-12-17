@@ -65,7 +65,7 @@ void main() {
       admin,
       const StaffMember(
         userId: 'staff-admin',
-        email: 'admin@kezin.test',
+        email: 'admin@example.test',
         displayName: 'Admin',
         role: AdminStaffRole.admin,
         isEmergency: false,

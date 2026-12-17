@@ -28,7 +28,7 @@ void main() {
 
   tearDown(sl.reset);
 
-  testWidgets('App uses the light and dark Kezin themes and the system', (
+  testWidgets('App uses the light and dark themes and the system', (
     tester,
   ) async {
     await tester.pumpWidget(const App());

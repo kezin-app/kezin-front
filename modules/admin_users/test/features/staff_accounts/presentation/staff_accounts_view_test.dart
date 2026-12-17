@@ -198,7 +198,7 @@ void main() {
     await tester.tap(find.text('Create account'));
     await settle(tester);
     final fields = find.byType(EditableText);
-    await tester.enterText(fields.at(0), 'new@kezin.test');
+    await tester.enterText(fields.at(0), 'new@example.test');
     await tester.enterText(fields.at(1), 'New Member');
     await tester.tap(find.text('Create account').last);
     await settle(tester);
@@ -206,11 +206,11 @@ void main() {
     final sent =
         verify(() => create(captureAny())).captured.single
             as CreateStaffAccountParams;
-    expect(sent.email, 'new@kezin.test');
+    expect(sent.email, 'new@example.test');
     expect(sent.role, AdminStaffRole.moderator);
     expect(sent.isEmergency, isFalse);
     expect(
-      find.text('https://admin.kezin.kz/setup?token=abc123'),
+      find.text('https://admin.example.test/setup?token=abc123'),
       findsOneWidget,
     );
     expect(find.text('Shown once'), findsOneWidget);
@@ -220,19 +220,19 @@ void main() {
         (widget) =>
             widget is Semantics &&
             widget.properties.value ==
-                'https://admin.kezin.kz/setup?token=abc123',
+                'https://admin.example.test/setup?token=abc123',
       ),
       findsOneWidget,
     );
 
     await tester.tap(find.text('Copy link'));
     await settle(tester);
-    expect(copied, ['https://admin.kezin.kz/setup?token=abc123']);
+    expect(copied, ['https://admin.example.test/setup?token=abc123']);
 
     await tester.tap(find.text('Done'));
     await settle(tester);
     expect(
-      find.text('https://admin.kezin.kz/setup?token=abc123'),
+      find.text('https://admin.example.test/setup?token=abc123'),
       findsNothing,
     );
   });
@@ -277,7 +277,7 @@ void main() {
     await pump(tester);
     await tester.tap(find.text('Create account'));
     await settle(tester);
-    await tester.enterText(find.byType(EditableText).at(0), 'mod@kezin.test');
+    await tester.enterText(find.byType(EditableText).at(0), 'mod@example.test');
     await tester.enterText(find.byType(EditableText).at(1), 'Someone');
     await tester.tap(find.text('Create account').last);
     await settle(tester);
@@ -303,7 +303,7 @@ void main() {
         StaffAccountCreated(account: staffOf('new'), setupLink: setupLink),
       ),
     );
-    await tester.enterText(find.byType(EditableText).at(0), 'e@kezin.test');
+    await tester.enterText(find.byType(EditableText).at(0), 'e@example.test');
     await tester.enterText(find.byType(EditableText).at(1), 'Emergency');
     await tester.tap(find.text('Create account').last);
     await settle(tester);
@@ -364,13 +364,13 @@ void main() {
     await choose(tester, 'Issue a new setup link', 'Member mod');
     await reasonAndSubmit(tester, 'Issue link', reason: 'Forgot password');
     expect(
-      find.text('https://admin.kezin.kz/setup?token=abc123'),
+      find.text('https://admin.example.test/setup?token=abc123'),
       findsOneWidget,
     );
     await tester.tap(find.text('Done'));
     await settle(tester);
     expect(
-      find.text('https://admin.kezin.kz/setup?token=abc123'),
+      find.text('https://admin.example.test/setup?token=abc123'),
       findsNothing,
     );
   });

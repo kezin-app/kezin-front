@@ -16,7 +16,7 @@ class _Session implements AdminStaffSessionContract {
 
 AdminCurrentStaff _staff(String id) => AdminCurrentStaff(
   userId: id,
-  email: '$id@kezin.test',
+  email: '$id@example.test',
   displayName: id,
   role: AdminStaffRole.moderator,
 );

@@ -16,10 +16,10 @@ class StaffSessionInterceptor extends Interceptor {
   });
 
   /// Set on the retried request so a second `401` is not renewed again.
-  static const retriedKey = 'kezin.staffSession.retried';
+  static const retriedKey = 'staffSession.retried';
 
   /// Set by a caller whose `401` must not trigger a renewal (sign-out).
-  static const skipRenewalKey = 'kezin.staffSession.skipRenewal';
+  static const skipRenewalKey = 'staffSession.skipRenewal';
 
   static const _authorizationHeader = 'Authorization';
   static const _bearerPrefix = 'Bearer ';

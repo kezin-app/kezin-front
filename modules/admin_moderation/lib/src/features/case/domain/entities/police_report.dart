@@ -26,7 +26,7 @@ final class PoliceReport extends Equatable {
   /// The number or reference the police gave.
   final String reference;
 
-  /// When the report was made outside Kezin.
+  /// When the report was made outside the app.
   final DateTime reportedAt;
   final String? note;
   final ReportStaffRef recordedBy;

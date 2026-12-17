@@ -16,7 +16,7 @@ class KzGuestEstimate extends Equatable {
 }
 
 /// The regulator dashboard of users from Kazakhstan, as the server worked it
-/// out on Kezin's backend (BRQ-13 S4 step 2, A13, R9, AC10). The client adds
+/// out on the backend of the app (BRQ-13 S4 step 2, A13, R9, AC10). The client adds
 /// nothing up and compares nothing with the threshold.
 class KzUserCountSummary extends Equatable {
   const KzUserCountSummary({

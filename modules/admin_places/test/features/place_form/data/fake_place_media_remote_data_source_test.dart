@@ -46,7 +46,7 @@ void main() {
 
       final photo = result.getOrElse(() => throw StateError('failed'));
       expect(photo.mediaId, 'media-1');
-      expect(photo.imageUrl, 'https://media.kezin.test/media-1.jpg');
+      expect(photo.imageUrl, 'https://media.example.test/media-1.jpg');
       expect(catalog.knowsMedia('media-1'), isTrue);
     },
   );

@@ -52,7 +52,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
   static const reissueSetupLinkOp = 'staff_accounts.reissue_setup_link';
 
   /// The one-time link host of the fake.
-  static const setupUrlPrefix = 'https://admin.kezin.kz/setup?token=';
+  static const setupUrlPrefix = 'https://admin.example.test/setup?token=';
 
   @override
   Future<AdminStaffAccountPageResponse> list({
@@ -259,7 +259,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
       account(
         staff?.userId ?? 'staff-self',
         staff?.displayName ?? 'Super Admin',
-        staff?.email ?? 'super@kezin.test',
+        staff?.email ?? 'super@example.test',
         StaffRole.superAdmin,
         createdDays: 120,
         signedInHours: 0,
@@ -267,17 +267,17 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
       account(
         'staff-emergency',
         'Emergency admin',
-        'emergency@kezin.test',
+        'emergency@example.test',
         StaffRole.superAdmin,
         emergency: true,
         createdDays: 110,
         signedInHours: null,
       ),
-      account('staff-admin', 'Admin A.', 'admin@kezin.test', StaffRole.admin),
+      account('staff-admin', 'Admin A.', 'admin@example.test', StaffRole.admin),
       account(
         'staff-moderator',
         'Moderator M.',
-        'moderator@kezin.test',
+        'moderator@example.test',
         StaffRole.moderator,
         createdDays: 40,
         signedInHours: 26,
@@ -285,7 +285,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
       account(
         'staff-support',
         'Support S.',
-        'support@kezin.test',
+        'support@example.test',
         StaffRole.support,
         state: AdminStaffAccountAccountState.locked,
         createdDays: 30,
@@ -294,7 +294,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
       account(
         'staff-new-hire',
         'New hire',
-        'newhire@kezin.test',
+        'newhire@example.test',
         StaffRole.moderator,
         state: AdminStaffAccountAccountState.invited,
         createdDays: 2,
@@ -303,7 +303,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
       account(
         'staff-former',
         'Former S.',
-        'former@kezin.test',
+        'former@example.test',
         StaffRole.support,
         state: AdminStaffAccountAccountState.disabled,
         createdDays: 90,

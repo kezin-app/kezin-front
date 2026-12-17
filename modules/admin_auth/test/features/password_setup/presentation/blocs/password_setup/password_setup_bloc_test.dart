@@ -8,7 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockSetUpPasswordUseCase extends Mock implements SetUpPasswordUseCase {}
 
-const _token = 'kezin-setup-demo-0000000000000000000001';
+const _token = 'setup-demo-0000000000000000000001';
 const _password = 'correct horse battery';
 
 void main() {

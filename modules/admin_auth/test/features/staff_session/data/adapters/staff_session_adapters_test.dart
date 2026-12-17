@@ -40,7 +40,7 @@ void main() {
     final reader = AdminStaffSessionReader(store);
     const expected = AdminCurrentStaff(
       userId: 'staff-admin',
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       displayName: 'Admin',
       role: AdminStaffRole.admin,
     );

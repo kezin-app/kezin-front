@@ -1,6 +1,6 @@
-# Kezin admin app
+# Admin app
 
-Kezin web administration panel. This app is web-only and uses a persistent
+Web administration panel. This app is web-only and uses a persistent
 sidebar with nested URL navigation.
 
 ## Run against a backend
@@ -10,7 +10,7 @@ and set `API_URL` (the API host, no path: the client adds `/v1/admin`):
 
 ```sh
 cp config/env/admin/config.example.json config/env/admin/config.development.json
-# local stack of a kezin-back checkout: API_URL is http://localhost:<api port>
+# local stack of a backend checkout: API_URL is http://localhost:<api port>
 # from `make stack-info` there (the default stack uses 8000).
 flutter run -d chrome --web-port 5173 \
   --dart-define-from-file=../../config/env/admin/config.development.json \
@@ -59,13 +59,15 @@ variant of the Figma component set `Brand/AppIcon` (file
 | `web/icons/Icon-192.png`, `web/icons/Icon-maskable-192.png` | 192 x 192 |
 | `web/icons/Icon-512.png`, `web/icons/Icon-maskable-512.png` | 512 x 512 |
 
-The maskable files are the full-bleed Figma exports. `web/icons/Icon-192.png`,
+The maskable files are the full-bleed Figma exports; their sources live in
+`config/brand/admin/` and `make config` copies them here byte for byte. `web/icons/Icon-192.png`,
 `Icon-512.png` and `web/favicon.png` are the same exports with rounded corners
 (22 % radius, transparent outside; the favicon is scaled down to 32 px),
 written by `make config` (`tool/generation/apply_config.dart`) from the two
 maskable files named in the brand file (`BRAND_ADMIN_ICON_MASKABLE_192` and
-`BRAND_ADMIN_ICON_MASKABLE_512`). Do not edit the three rounded files by hand:
-change the component in Figma, export the maskable files again and run
+`BRAND_ADMIN_ICON_MASKABLE_512`). Do not edit the five generated files by hand:
+change the component in Figma, export the maskable sources in
+`config/brand/admin/` again and run
 `make config`. `web/index.html` and `web/manifest.json` also take the admin
 name from the brand file and are patched in place by the same command.
 

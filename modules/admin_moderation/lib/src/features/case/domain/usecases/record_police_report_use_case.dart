@@ -13,7 +13,7 @@ import 'package:shared/admin_navigation.dart';
 
 /// Records that a case was reported to the police (BRQ-13 A9, R6; BRQ-11
 /// R5): for a reliably known crime listed in Criminal Code art. 434 the
-/// report is made outside Kezin, and its reference and time are kept here
+/// report is made outside the app, and its reference and time are kept here
 /// with the case. The record cannot be edited or deleted. Support is
 /// read-only: with that role (or nobody signed in) it makes no request and
 /// fails as forbidden. A blank or too long reference, a time in the future

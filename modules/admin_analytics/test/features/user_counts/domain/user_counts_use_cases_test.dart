@@ -138,7 +138,7 @@ void main() {
               as AnalyticsCsv;
       expect(
         saved.fileName,
-        'kezin-users-kazakhstan-2026-10-28_2026-11-27.csv',
+        'users-kazakhstan-2026-10-28_2026-11-27.csv',
       );
       expect(saved.content.split('\n').first, 'date,count');
     });

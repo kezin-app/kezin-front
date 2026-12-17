@@ -53,7 +53,7 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
     _uploads[id] = null;
     return AdminMediaUploadResponse(
       mediaId: id,
-      uploadUrl: 'https://storage.kezin.test/uploads/$id',
+      uploadUrl: 'https://storage.example.test/uploads/$id',
       uploadMethod: AdminMediaUploadResponseUploadMethod.put,
       uploadHeaders: {'Content-Type': body.contentType.value},
       uploadExpiresAt: _catalog.now.add(const Duration(minutes: 15)),
@@ -84,7 +84,7 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
       rejectionReason: null,
       image: MediaImage(
         mediaId: mediaId,
-        url: 'https://media.kezin.test/$mediaId.jpg',
+        url: 'https://media.example.test/$mediaId.jpg',
         altText: null,
         width: 1280,
         height: 960,

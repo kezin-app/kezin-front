@@ -11,7 +11,7 @@ class _MockPasswordSetupRepository extends Mock
 
 class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}
 
-const _token = 'kezin-setup-demo-0000000000000000000001';
+const _token = 'setup-demo-0000000000000000000001';
 const _password = 'correct horse battery';
 
 void main() {

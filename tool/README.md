@@ -21,8 +21,10 @@ holds a brand value from `config/brand/brand.<flavor>.json`, and nothing else:
   missing env file gives a placeholder under the brand organization);
 - the iOS permission texts (`Info.plist`, `InfoPlist.strings` in en, ru, kk);
 - the deep-link hosts (Android manifest, iOS entitlements);
-- the admin web files (`index.html`, `manifest.json`, rounded icons and
-  favicon, derived from the maskable icons named in the brand file);
+- the admin web files (`index.html`, `manifest.json`, the default
+  notification title of `firebase-messaging-sw.js`, the two maskable icons
+  copied from `config/brand/admin/`, and the rounded icons and favicon
+  derived from them);
 - the design-system palette values (`kezin_palette.g.dart`, from the `Schemes`
   group of `config/design/Light.tokens.json` and `Dark.tokens.json`; the
   palette class itself is hand-written);

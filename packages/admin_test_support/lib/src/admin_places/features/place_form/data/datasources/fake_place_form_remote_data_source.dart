@@ -165,7 +165,7 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
           AdminPlacePhoto(
             image: MediaImage(
               mediaId: photo.mediaId,
-              url: 'https://media.kezin.test/${photo.mediaId}.jpg',
+              url: 'https://media.example.test/${photo.mediaId}.jpg',
               altText: photo.altText.ru,
               width: 1280,
               height: 960,

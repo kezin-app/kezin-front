@@ -372,7 +372,7 @@ void main() {
           saved.fileName,
           matches(
             RegExp(
-              r'^kezin-users-kazakhstan-\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d\.csv$',
+              r'^users-kazakhstan-\d{4}-\d\d-\d\d_\d{4}-\d\d-\d\d\.csv$',
             ),
           ),
         );

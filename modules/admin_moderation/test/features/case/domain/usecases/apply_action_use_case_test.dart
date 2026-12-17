@@ -21,7 +21,7 @@ class _MockSession extends Mock implements AdminStaffSessionContract {}
 
 AdminCurrentStaff _staff(AdminStaffRole role) => AdminCurrentStaff(
   userId: 'staff-1',
-  email: 'm@kezin.test',
+  email: 'm@example.test',
   displayName: 'M',
   role: role,
 );

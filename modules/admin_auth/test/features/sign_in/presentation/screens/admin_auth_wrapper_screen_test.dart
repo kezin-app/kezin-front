@@ -90,8 +90,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(input(KezinTextField), 'admin@kezin.test');
-    await tester.enterText(input(KezinPasswordField), 'kezin-admin-demo');
+    await tester.enterText(input(KezinTextField), 'admin@example.test');
+    await tester.enterText(input(KezinPasswordField), 'admin-demo');
     await tester.pump();
     await tester.pump();
     await tester.tap(find.byType(KezinButton));

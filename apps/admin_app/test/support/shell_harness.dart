@@ -57,7 +57,7 @@ String fakeStaffId(AdminStaffRole role) => switch (role) {
 
 StaffMember staffOf(AdminStaffRole role, {String? id}) => StaffMember(
   userId: id ?? 'staff-${role.name}',
-  email: '${role.name}@kezin.test',
+  email: '${role.name}@example.test',
   displayName: 'Staff ${role.name}',
   role: role,
   isEmergency: false,
