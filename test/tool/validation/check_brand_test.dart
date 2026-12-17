@@ -700,7 +700,8 @@ void main() {
     );
 
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
-    expect(result.stdout, contains('By category'));
+    // With no finding left the report has no category table.
+    expect(result.stdout, contains('Brand words (from'));
   });
 
   test('--fail on the real repository is the later failing mode: it is wired '

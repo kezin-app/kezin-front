@@ -47,6 +47,11 @@
       "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
     },
     {
+      "value": "Kezin sends nothing itself",
+      "path": "modules/client_events/lib/src/common/invitations/data/api/invitations/invitations_client.dart",
+      "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
+    },
+    {
       "value": "Cost outside Kezin (BRQ-04 A4); Kezin handles no payments.",
       "path": "modules/client_events/lib/src/features/event_editor/data/api/event_edit/events/models/cost_outside.dart",
       "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
@@ -59,6 +64,16 @@
     {
       "value": "«Kezin может связаться со мной»",
       "path": "modules/client_safety/lib/src/features/reports/data/api/reports/models/report_create_request.dart",
+      "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
+    },
+    {
+      "value": "or Kezin itself",
+      "path": "modules/client_safety/lib/src/features/reports/data/api/reports/reports_client.dart",
+      "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
+    },
+    {
+      "value": "about Kezin itself",
+      "path": "modules/client_safety/lib/src/features/reports/data/api/reports/reports_client.dart",
       "reason": "A comment copied by the generator from the backend contract of the same name (D1); the generated file is never edited by hand."
     },
     {
