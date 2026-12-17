@@ -1,6 +1,6 @@
 import 'package:flutter/animation.dart';
 
-/// Layer 2. Figma collection `Kezin — Behavior`, `motion/*`.
+/// Layer 2. Figma collection `Behavior`, `motion/*`.
 abstract final class KezinMotion {
   static const Duration durationShort = Duration(milliseconds: 100);
   static const Duration durationMedium = Duration(milliseconds: 300);

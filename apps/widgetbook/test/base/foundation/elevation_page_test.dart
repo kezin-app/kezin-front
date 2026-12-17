@@ -21,8 +21,11 @@ void main() {
     await pumpPage(tester, const ElevationPage(), KezinTheme.light());
 
     expect(find.byType(TokenTile), findsNWidgets(7));
-    expect(find.textContaining('/Elevation'), findsNWidgets(6));
-    expectToken('Kezin/Elevation/0', 'none');
+    expect(
+      find.textContaining(RegExp(r'Elevation( Light| Dark)?/')),
+      findsNWidgets(6),
+    );
+    expectToken('Elevation/0', 'none');
     expectToken(
       'M3/Elevation Light/1',
       '1 / 2 / 0 / 30 %  +  1 / 3 / 1 / 15 %',
@@ -43,7 +46,7 @@ void main() {
       'M3/Elevation Light/5',
       '4 / 4 / 0 / 30 %  +  8 / 12 / 6 / 15 %',
     );
-    expectToken('Kezin/Focus/Indicator', '2 dp ring · offset 0');
+    expectToken('Focus/Indicator', '2 dp ring · offset 0');
   });
 
   testWidgets('paints the shadows of every level', (tester) async {
@@ -58,7 +61,7 @@ void main() {
 
     await pumpPage(tester, const ElevationPage(), KezinTheme.light());
 
-    expect(shadowsOf(tester, 'Kezin/Elevation/0'), isEmpty);
+    expect(shadowsOf(tester, 'Elevation/0'), isEmpty);
     for (final MapEntry(key: name, value: shadows) in expected.entries) {
       final painted = shadowsOf(tester, name) ?? [];
       expect(painted, hasLength(2), reason: name);
@@ -81,7 +84,7 @@ void main() {
     BorderSide ring() {
       final box = tester.widget<DecoratedBox>(
         find.descendant(
-          of: tileOf('Kezin/Focus/Indicator'),
+          of: tileOf('Focus/Indicator'),
           matching: find.byType(DecoratedBox),
         ),
       );
@@ -104,7 +107,7 @@ void main() {
     await pumpPage(tester, const ElevationPage(), KezinTheme.dark());
 
     expect(find.byType(TokenTile), findsNWidgets(7));
-    expectToken('Kezin/Elevation/0', 'none');
+    expectToken('Elevation/0', 'none');
     expectToken('M3/Elevation Dark/1', '1 / 2 / 0 / 30 %  +  1 / 3 / 1 / 15 %');
     expectToken(
       'M3/Elevation Dark/5',

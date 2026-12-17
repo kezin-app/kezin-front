@@ -52,7 +52,7 @@ abstract final class DesktopShellFolder {
 
   static const String tagline = 'Less scrolling. More living.';
 
-  static const String copyright = '© 2026 Kezin · Алматы';
+  static const String copyright = '© 2026 Example · Алматы';
 
   static const List<String> footerLinks = [
     'О проекте',
@@ -64,7 +64,7 @@ abstract final class DesktopShellFolder {
 
   static const String badgeLabel = 'Есть новое';
 
-  static const String brand = 'Kezin Admin';
+  static const String brand = 'Example Admin';
 
   static const String sectionLabel = 'Разделы';
 

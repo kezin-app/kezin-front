@@ -1,5 +1,5 @@
 name: design_system
-description: Kezin design system - tokens, Material theme and theme extensions from the Kezin Figma file.
+description: Design system - tokens, Material theme and theme extensions from the Figma file.
 publish_to: none
 version: 0.1.0
 resolution: workspace

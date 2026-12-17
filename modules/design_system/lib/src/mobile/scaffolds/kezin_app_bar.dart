@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// `Mobile/AppBar/Compact` of page `03 — Base · Mobile`, for
 /// `Scaffold.appBar`: the bar of inner pages.
 ///
-/// A Material `AppBar` dressed by the Kezin theme: 52 high under the top
+/// A Material `AppBar` dressed by the theme: 52 high under the top
 /// safe area on `Surface`, turning `Surface Container` while content
 /// scrolls under it (Figma `Scroll=Scrolled`); the [title] on one line with
 /// an ellipsis, centred across the bar.
@@ -15,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 /// [showBack] is true), a close button on a full-screen dialog route and a
 /// back button elsewhere; [showBack] false hides it. Back and close call
 /// [onBack], or `Navigator.maybePop` when that is null. The title's text
-/// scale stops at 1.2, as on every Kezin app bar. Figma `Action 1` / `Action 2`:
+/// scale stops at 1.2, as on every design-system app bar. Figma `Action 1` / `Action 2`:
 /// up to two [actions], normally Text `KezinIconButton`s.
 ///
 /// For a `CustomScrollView` use `KezinSliverAppBar`.

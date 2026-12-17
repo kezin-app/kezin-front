@@ -3,18 +3,18 @@ import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
 import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Figma effect styles `Kezin/Elevation/0`, `M3/Elevation Light|Dark/1–5`
-/// and `Kezin/Focus/Indicator`, painted from the active theme.
+/// Figma effect styles `Elevation/0`, `M3/Elevation Light|Dark/1–5`
+/// and `Focus/Indicator`, painted from the active theme.
 class ElevationPage extends StatelessWidget {
   const ElevationPage({super.key});
 
   static const String name = 'Elevation';
   static const String _source =
       'Figma effect styles · y / blur / spread / shadow opacity';
-  static const String _level0Name = 'Kezin/Elevation/0';
+  static const String _level0Name = 'Elevation/0';
   static const String _lightStyles = 'M3/Elevation Light';
   static const String _darkStyles = 'M3/Elevation Dark';
-  static const String _focusName = 'Kezin/Focus/Indicator';
+  static const String _focusName = 'Focus/Indicator';
   static const String _noShadow = 'none';
 
   static String _describe(List<KezinElevationShadow> shadows) => shadows.isEmpty

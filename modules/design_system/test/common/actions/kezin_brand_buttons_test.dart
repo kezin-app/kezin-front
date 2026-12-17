@@ -14,7 +14,7 @@ void main() {
   void noop() {}
 
   group('KezinAppleButton', () {
-    testWidgets('on iOS it is the package button with the Kezin title', (
+    testWidgets('on iOS it is the package button with the given title', (
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;

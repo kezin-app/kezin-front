@@ -9,7 +9,7 @@ const longLabel =
     'Подтвердить участие во встрече и отправить уведомление организатору '
     'со всеми подробностями';
 
-/// Pumps [child] in a Kezin-themed app of [width] × 800 logical pixels,
+/// Pumps [child] in a themed app of [width] × 800 logical pixels,
 /// laid out by [layout] (centred by default).
 Future<void> pumpAction(
   WidgetTester tester,

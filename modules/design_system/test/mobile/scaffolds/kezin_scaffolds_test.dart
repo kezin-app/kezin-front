@@ -12,7 +12,7 @@ const _title = 'Активности';
 const _longTitle =
     'Очень длинный заголовок страницы, который не помещается в одну строку';
 
-/// Pumps [home] in a Kezin app of [width] × 800 with the given media.
+/// Pumps [home] in a themed app of [width] × 800 with the given media.
 Future<void> _pump(
   WidgetTester tester,
   Widget home, {
@@ -672,24 +672,27 @@ void main() {
   });
 
   group('page transitions and theme', () {
-    test('theme: app bar centring, inset, scrolled colour; Kezin builders', () {
-      final theme = KezinTheme.light();
-      expect(theme.appBarTheme.centerTitle, isTrue);
-      expect(theme.appBarTheme.titleSpacing, KezinSpacing.spacing16);
-      expect(theme.appBarTheme.toolbarHeight, KezinSize.appBarCompact);
-      expect(
-        WidgetStateProperty.resolveAs(theme.appBarTheme.backgroundColor, {
-          WidgetState.scrolledUnder,
-        }),
-        theme.colorScheme.surfaceContainer,
-      );
-      for (final platform in TargetPlatform.values) {
-        final builder = theme.pageTransitionsTheme.builders[platform];
-        expect(builder, isA<KezinPageTransitionsBuilder>());
-        expect(builder?.transitionDuration, KezinMotion.durationEnter);
-        expect(builder?.reverseTransitionDuration, KezinMotion.durationExit);
-      }
-    });
+    test(
+      'theme: app bar centring, inset, scrolled colour; design-system builders',
+      () {
+        final theme = KezinTheme.light();
+        expect(theme.appBarTheme.centerTitle, isTrue);
+        expect(theme.appBarTheme.titleSpacing, KezinSpacing.spacing16);
+        expect(theme.appBarTheme.toolbarHeight, KezinSize.appBarCompact);
+        expect(
+          WidgetStateProperty.resolveAs(theme.appBarTheme.backgroundColor, {
+            WidgetState.scrolledUnder,
+          }),
+          theme.colorScheme.surfaceContainer,
+        );
+        for (final platform in TargetPlatform.values) {
+          final builder = theme.pageTransitionsTheme.builders[platform];
+          expect(builder, isA<KezinPageTransitionsBuilder>());
+          expect(builder?.transitionDuration, KezinMotion.durationEnter);
+          expect(builder?.reverseTransitionDuration, KezinMotion.durationExit);
+        }
+      },
+    );
 
     for (final reduce in [false, true]) {
       testWidgets('push with reduced motion $reduce', (tester) async {

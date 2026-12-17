@@ -10,7 +10,7 @@ import '../actions/support/action_harness.dart';
 const _message = 'Сообщение об операции';
 const _undo = 'Отменить';
 
-/// Pumps a Kezin app of [width] whose scaffold shows a button that calls
+/// Pumps a themed app of [width] whose scaffold shows a button that calls
 /// [show] with its context.
 Future<void> _pumpHost(
   WidgetTester tester,

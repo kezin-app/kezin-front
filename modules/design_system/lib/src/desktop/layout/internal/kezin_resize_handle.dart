@@ -28,7 +28,7 @@ import 'package:material_ui/material_ui.dart';
 ///   decreased) is a plain number in one unit — percent of [percentOf] when
 ///   it is positive, dp otherwise — so web ARIA gets numeric values.
 ///
-/// Hover and drag lay `On Surface` at 8 % / 10 % over the target (the Kezin
+/// Hover and drag lay `On Surface` at 8 % / 10 % over the target (the design-system
 /// state layers; Figma draws the grip only); keyboard focus draws the 2 dp
 /// `Primary` ring. With [max] not above [min] nothing can change: the grip
 /// stays, but the handle takes no focus, input, cursor or semantics.

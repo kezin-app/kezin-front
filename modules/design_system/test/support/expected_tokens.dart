@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Expected values typed by hand from
 /// `_bmad-output/specs/spec-design-system-migration/token-mapping.md`.
-/// They are deliberately not read from the Kezin token classes.
+/// They are deliberately not read from the design-system token classes.
 
 const expectedLightColors = <String, int>{
   'primary': 0xFF181818,

@@ -51,7 +51,7 @@ enum KezinAppleButtonStyle {
 /// `Shared/Button/Apple`: "Sign in with Apple" per the Apple HIG.
 ///
 /// On iOS it is the system-styled `SignInWithAppleButton` of
-/// `sign_in_with_apple`, given the localized [title], the Kezin height and
+/// `sign_in_with_apple`, given the localized [title], the standard height and
 /// the mapped [style]. Elsewhere it is drawn from the Figma component: the
 /// official logo as tall as the button and the title at 43 % of the height.
 /// It fills the width of its parent, at least 140 wide. Sign-in itself is
@@ -89,7 +89,7 @@ class KezinAppleButton extends StatelessWidget {
       );
     }
 
-    // Apple and Google fix these colors: the light Kezin roles in both
+    // Apple and Google fix these colors: the light design-system roles in both
     // themes, as drawn in Figma.
     final scheme = KezinColorScheme.light();
     final (Color background, Color content) = switch (style) {

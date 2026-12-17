@@ -1,7 +1,7 @@
 import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Enter and exit timing of the Kezin overlay routes: Figma
+/// Enter and exit timing of the design-system overlay routes: Figma
 /// `motion/duration/enter` and `exit` with the standard easing, and no
 /// animation when the platform asks for reduced motion.
 abstract final class KezinOverlayMotion {

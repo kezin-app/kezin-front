@@ -2,7 +2,7 @@ import 'package:design_system/src/foundation/extensions/build_context_kezin_x.da
 import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The page transition of the Kezin theme for one [platform]
+/// The page transition of the design-system theme for one [platform]
 /// (`ThemeData.pageTransitionsTheme`).
 ///
 /// Delegates to the transition Material uses on [platform]

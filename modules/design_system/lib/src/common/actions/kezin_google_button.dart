@@ -47,7 +47,7 @@ class KezinGoogleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Apple and Google fix these colors: the light Kezin roles in both
+    // Apple and Google fix these colors: the light design-system roles in both
     // themes, as drawn in Figma.
     final scheme = KezinColorScheme.light();
     final outline = BorderSide(

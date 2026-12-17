@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../support/package_assets.dart';
 
-/// Pumps [home] in a Kezin app of [width] × 800 with the given media.
+/// Pumps [home] in a themed app of [width] × 800 with the given media.
 Future<void> _pump(
   WidgetTester tester,
   Widget home, {

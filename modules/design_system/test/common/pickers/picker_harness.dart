@@ -9,7 +9,7 @@ final DateTime pickerToday = DateTime(2026, 10, 30);
 final DateTime pickerFirst = DateTime(2026);
 final DateTime pickerLast = DateTime(2027, 12, 31);
 
-/// Pumps a Kezin app [width] × [height] in [locale] whose page shows
+/// Pumps a themed app [width] × [height] in [locale] whose page shows
 /// [child] at the top with the window's height as its limit, or (with
 /// [open]) an `open` button that calls [open] with its context; the button
 /// holds [openerFocus] so a test can check that focus returns to it.

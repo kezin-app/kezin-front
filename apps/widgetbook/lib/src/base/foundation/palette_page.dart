@@ -3,7 +3,7 @@ import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
 import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The 49 Figma `Schemes/*` roles and the Kezin brand pair, in the colors of
+/// The 49 Figma `Schemes/*` roles and the brand pair, in the colors of
 /// the active theme.
 class PalettePage extends StatelessWidget {
   const PalettePage({super.key});

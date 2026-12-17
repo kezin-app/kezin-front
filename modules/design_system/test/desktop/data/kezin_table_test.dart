@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../support/package_assets.dart';
 
-/// Pumps [child] in a Kezin app of [width] × [height]; with [boxHeight]
+/// Pumps [child] in a themed app of [width] × [height]; with [boxHeight]
 /// the child gets that bounded height, otherwise it sits in a vertical
 /// scroll view (unbounded height).
 Future<void> _pump(

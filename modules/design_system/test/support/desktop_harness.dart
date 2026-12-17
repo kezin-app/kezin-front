@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pumps [child] in a light Kezin app of [size] (English design-system
+/// Pumps [child] in a light themed app of [size] (English design-system
 /// strings) with the given [direction] and [textScale]. With [align] the
 /// child sits at the top start of the body (loose constraints); otherwise
 /// it gets the whole body.

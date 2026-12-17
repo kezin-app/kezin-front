@@ -92,7 +92,7 @@ abstract final class ProductFolder {
       'покажем после 3 встреч с отметкой явки';
 
   static const String headerMeta =
-      'Алматы · в Kezin 1 год 2 месяца · Русский, Қазақша';
+      'Алматы · в Example 1 год 2 месяца · Русский, Қазақша';
   static const String commercial = 'Коммерческий';
   static const String addCover = 'Добавить обложку';
   static const String changeCover = 'Изменить обложку';

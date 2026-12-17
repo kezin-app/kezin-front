@@ -7,7 +7,7 @@ import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Makes plain content (for example the city of `Product/Mobile/Header`)
-/// an action with the Kezin layers: `On Surface` state layer (hover 8 %,
+/// an action with the standard layers: `On Surface` state layer (hover 8 %,
 /// press 10 %), 2 dp `Primary` focus ring, Corner/Small, at least 48 high,
 /// padding 4 at the sides. Screen readers get a button named by the
 /// content's text, with [semanticHint] telling what it opens.
