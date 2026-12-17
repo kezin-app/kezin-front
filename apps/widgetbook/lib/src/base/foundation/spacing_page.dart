@@ -3,12 +3,12 @@ import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
 import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The 12 steps of the Figma collection `Kezin — Spacing`.
+/// The 12 steps of the Figma collection `Spacing`.
 class SpacingPage extends StatelessWidget {
   const SpacingPage({super.key});
 
   static const String name = 'Spacing';
-  static const String _source = 'Figma collection Kezin — Spacing';
+  static const String _source = 'Figma collection Spacing';
 
   static const List<(String, double)> _tokens = [
     ('spacing/0', KezinSpacing.spacing0),

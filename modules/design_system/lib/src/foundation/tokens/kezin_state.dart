@@ -1,4 +1,4 @@
-/// Layer 2. Figma collection `Kezin — Behavior`, `state/*` and
+/// Layer 2. Figma collection `Behavior`, `state/*` and
 /// `overlay/scrim`, as opacities from 0 to 1.
 abstract final class KezinState {
   static const double hover = 0.08;

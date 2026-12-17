@@ -7,7 +7,7 @@ typedef KezinElevationShadow = ({
   double opacity,
 });
 
-/// Layer 2. Figma effect styles `Kezin/Elevation/0` and
+/// Layer 2. Figma effect styles `Elevation/0` and
 /// `M3/Elevation Light|Dark/1–5`. Light and dark hold the same shadows.
 abstract final class KezinElevation {
   static const double keyOpacity = 0.30;

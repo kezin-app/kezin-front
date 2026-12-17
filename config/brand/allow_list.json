@@ -90,61 +90,6 @@
       "value": "/opt/kezin-back-development/admin",
       "path": ".github/workflows/admin-deploy-vm.yml",
       "reason": "The real server path of the deployment, set up by the backend repository."
-    },
-    {
-      "value": "Kezin/Elevation/0",
-      "path": "apps/widgetbook/lib/src/base/foundation/elevation_page.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin/Focus/Indicator",
-      "path": "apps/widgetbook/lib/src/base/foundation/elevation_page.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin — Spacing",
-      "path": "apps/widgetbook/lib/src/base/foundation/spacing_page.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin/Elevation/0",
-      "path": "apps/widgetbook/test/base/foundation/elevation_page_test.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin/Focus/Indicator",
-      "path": "apps/widgetbook/test/base/foundation/elevation_page_test.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin/Focus/Indicator",
-      "path": "modules/design_system/lib/src/foundation/theme/extensions/kezin_elevations.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin/Elevation/0",
-      "path": "modules/design_system/lib/src/foundation/tokens/kezin_elevation.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin — Behavior",
-      "path": "modules/design_system/lib/src/foundation/tokens/kezin_focus.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin — Behavior",
-      "path": "modules/design_system/lib/src/foundation/tokens/kezin_motion.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin — Behavior",
-      "path": "modules/design_system/lib/src/foundation/tokens/kezin_state.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
-    },
-    {
-      "value": "Kezin — Spacing",
-      "path": "modules/design_system/lib/src/foundation/tokens/kezin_spacing.dart",
-      "reason": "The name of a style or variable collection in the current Figma file; it changes with the neutral Figma file (D32)."
     }
   ],
   "paths": [

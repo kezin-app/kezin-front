@@ -1,4 +1,4 @@
-/// Layer 2. Figma collection `Kezin — Spacing` (`spacing/<n>`), in dp.
+/// Layer 2. Figma collection `Spacing` (`spacing/<n>`), in dp.
 abstract final class KezinSpacing {
   static const double spacing0 = 0;
   static const double spacing2 = 2;

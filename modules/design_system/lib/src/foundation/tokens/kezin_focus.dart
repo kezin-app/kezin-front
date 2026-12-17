@@ -1,4 +1,4 @@
-/// Layer 2. Figma collection `Kezin — Behavior`, `focus/*`, in dp.
+/// Layer 2. Figma collection `Behavior`, `focus/*`, in dp.
 abstract final class KezinFocus {
   /// Thickness of the focus ring.
   static const double width = 2;

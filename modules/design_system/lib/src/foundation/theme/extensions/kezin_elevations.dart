@@ -42,7 +42,7 @@ final class KezinElevations extends ThemeExtension<KezinElevations> {
   final List<BoxShadow> level4;
   final List<BoxShadow> level5;
 
-  /// Figma `Kezin/Focus/Indicator`: a ring of `KezinFocus.width` drawn
+  /// Figma `Focus/Indicator`: a ring of `KezinFocus.width` drawn
   /// inside the component bounds. Paint it as a border side of the focused
   /// component's shape.
   final BorderSide focusIndicator;
