@@ -1,8 +1,11 @@
 # Design tokens and fonts
 
 `Light.tokens.json` and `Dark.tokens.json` are Figma's variable export (Material 3
-collection, one file per mode). Only these two modes are stored; the other modes
-of the export (contrast levels and color themes) are not used.
+collection, one file per mode) from the design-system library, the Figma file
+with key `WvKpIXiBG0Nb1S8lcrXdWZ`. The product screens file
+(`7l2e5xOni22SaMrFMbhnQ5`) only uses these variables and is not an export
+source. Only these two modes are stored; the other modes of the export
+(contrast levels and color themes) are not used.
 
 The `Schemes` group holds the 51 colors of the design-system palette (the 49
 Material roles plus `Brand` and `On Brand`). `State Layers`, `Extended Colors`
@@ -17,8 +20,8 @@ The JSON does not ship in the app.
 
 `Dark.tokens.json` currently carries a provisional correction of `Brand`
 (`#B69DF8`) and `On Brand` (`#181818`), the pair the code uses for contrast on
-dark surfaces. The same two values must be set in the Dark mode of the Figma
-file; otherwise the next export reverts them.
+dark surfaces. The library sets the same two values in its Dark mode, so a
+re-export from it keeps them.
 
 ## Fonts
 

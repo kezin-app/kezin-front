@@ -197,8 +197,11 @@ against the placeholder.
 
 `images/icon.png` and `images/icon_foreground.png` come from the Figma
 component set `Brand/AppIcon` (file `7l2e5xOni22SaMrFMbhnQ5`, page
-`00 — Foundations`, section `07 · App Icon`, node `61982:65`). Never retouch
-the artwork here: change the component in Figma and export again.
+`00 — Foundations`, section `07 · App Icon`, node `61982:65`). That section is
+the only content left on that page: the base components, variables and styles
+live in the design-system library (file key `WvKpIXiBG0Nb1S8lcrXdWZ`), and the
+icon takes its colors from the library's variables. Never retouch the artwork
+here: change the component in Figma and export again.
 
 | File | Figma variant (node) | Format |
 | --- | --- | --- |

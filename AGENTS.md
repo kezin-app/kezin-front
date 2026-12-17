@@ -20,7 +20,8 @@ component registers its use case there.
   `config/env/<app>/` holds the build config passed with
   `--dart-define-from-file` (`config.example.json` is tracked,
   `config.<flavor>.json` is gitignored). `config/design/` holds the Figma
-  color export (`Light`/`Dark.tokens.json`) and the font files (`fonts/`).
+  color export (`Light`/`Dark.tokens.json`, from the design-system library,
+  Figma file key `WvKpIXiBG0Nb1S8lcrXdWZ`) and the font files (`fonts/`).
   The brand values are two hand-edited files,
   `config/brand/brand.<flavor>.json` (flat `BRAND_*` keys), read in Dart as
   `BrandConfig` (compile-time defines, like `Env`). Native files that hold a
