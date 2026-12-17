@@ -7,6 +7,7 @@ import 'package:client_notifications/src/common/presentation/extensions/client_n
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/helpers/notification_format.dart';
+import 'package:clock/clock.dart';
 import 'package:core/core.dart' show sl;
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -350,7 +351,7 @@ class _Groups extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = items.where((i) => isToday(i.createdAt, now)).toList();
     final earlier = items.where((i) => !isToday(i.createdAt, now)).toList();
     final locale = Localizations.localeOf(context).toLanguageTag();

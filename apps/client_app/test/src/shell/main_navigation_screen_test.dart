@@ -23,6 +23,7 @@ import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/testing.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
+import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -77,6 +78,11 @@ class _MockNotificationCenterBloc extends Mock
     implements NotificationCenterBloc {}
 
 const _guest = UserState(status: StateStatus.success());
+
+/// The moment the shell goldens are drawn at: the feed greeting follows the
+/// hour (15:30 in Almaty is the afternoon) and the fake events start days
+/// after it, so the images do not change with the day they are compared on.
+final _goldenTime = DateTime.utc(2026, 12, 16, 10, 30);
 
 final _signedIn = UserState(
   user: User(
@@ -1707,52 +1713,62 @@ void main() {
       final theme = dark ? 'dark' : 'light';
 
       testWidgets('guest Feed, $theme', (tester) async {
-        await pumpApp(tester, dark: dark);
-        await expectLater(
-          shell,
-          matchesGoldenFile('goldens/shell_guest_feed_$theme.png'),
-        );
+        await withClock(Clock.fixed(_goldenTime), () async {
+          await pumpApp(tester, dark: dark);
+          await expectLater(
+            shell,
+            matchesGoldenFile('goldens/shell_guest_feed_$theme.png'),
+          );
+        });
       });
 
       testWidgets('guest Profile wall, $theme', (tester) async {
-        await pumpApp(tester, dark: dark);
-        await tapTab(tester, 'Profile');
-        await expectLater(
-          shell,
-          matchesGoldenFile('goldens/shell_guest_profile_$theme.png'),
-        );
+        await withClock(Clock.fixed(_goldenTime), () async {
+          await pumpApp(tester, dark: dark);
+          await tapTab(tester, 'Profile');
+          await expectLater(
+            shell,
+            matchesGoldenFile('goldens/shell_guest_profile_$theme.png'),
+          );
+        });
       });
 
       testWidgets('signed-in My events, $theme', (tester) async {
-        await pumpApp(tester, state: _signedIn, dark: dark);
-        await tapTab(tester, 'My events');
-        await expectLater(
-          shell,
-          matchesGoldenFile('goldens/shell_my_events_$theme.png'),
-        );
+        await withClock(Clock.fixed(_goldenTime), () async {
+          await pumpApp(tester, state: _signedIn, dark: dark);
+          await tapTab(tester, 'My events');
+          await expectLater(
+            shell,
+            matchesGoldenFile('goldens/shell_my_events_$theme.png'),
+          );
+        });
       });
 
       testWidgets('signed-in Notifications, $theme', (tester) async {
-        await pumpApp(tester, state: _signedIn, dark: dark);
-        await tapTab(tester, 'Notifications');
-        await expectLater(
-          shell,
-          matchesGoldenFile('goldens/shell_notifications_$theme.png'),
-        );
+        await withClock(Clock.fixed(_goldenTime), () async {
+          await pumpApp(tester, state: _signedIn, dark: dark);
+          await tapTab(tester, 'Notifications');
+          await expectLater(
+            shell,
+            matchesGoldenFile('goldens/shell_notifications_$theme.png'),
+          );
+        });
       });
 
       testWidgets('session failure offline, $theme', (tester) async {
-        await pumpApp(tester, dark: dark);
-        userState = const UserState(
-          status: StateStatus.error(NoConnectionFailure(source: 'test')),
-        );
-        userStates.add(userState);
-        await tester.pump();
-        await tester.pump();
-        await expectLater(
-          shell,
-          matchesGoldenFile('goldens/shell_session_offline_$theme.png'),
-        );
+        await withClock(Clock.fixed(_goldenTime), () async {
+          await pumpApp(tester, dark: dark);
+          userState = const UserState(
+            status: StateStatus.error(NoConnectionFailure(source: 'test')),
+          );
+          userStates.add(userState);
+          await tester.pump();
+          await tester.pump();
+          await expectLater(
+            shell,
+            matchesGoldenFile('goldens/shell_session_offline_$theme.png'),
+          );
+        });
       });
     }
   });

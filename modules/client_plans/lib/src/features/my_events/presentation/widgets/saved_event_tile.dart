@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/saved_event.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
@@ -56,7 +57,7 @@ class SavedEventTile extends StatelessWidget {
   if (item.isHidden) {
     return (KezinEventCardStatus.full, l10n.planSavedHidden);
   }
-  if (item.isEndedAt(DateTime.now())) {
+  if (item.isEndedAt(clock.now())) {
     return (KezinEventCardStatus.full, l10n.planSavedEnded);
   }
   if (item.going) return (KezinEventCardStatus.joined, l10n.planStatusGoing);

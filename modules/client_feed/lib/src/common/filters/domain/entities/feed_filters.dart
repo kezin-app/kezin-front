@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:equatable/equatable.dart';
 
 /// The date choices of the filters (BRQ-03 S3): a preset that follows the
@@ -188,4 +189,4 @@ class FeedQuery extends Equatable {
 }
 
 /// "Now" on the wall clock of Almaty (UTC+5, no daylight saving).
-DateTime almatyNow() => DateTime.now().toUtc().add(const Duration(hours: 5));
+DateTime almatyNow() => clock.now().toUtc().add(const Duration(hours: 5));

@@ -7,6 +7,7 @@ import 'package:client_test_support/src/client_feed/fake_feed_event.dart';
 import 'package:client_test_support/src/client_feed/fake_feed_mode_remote_data_source.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:client_test_support/src/testing/fake_call_control.dart';
+import 'package:clock/clock.dart';
 
 /// The request a feed or search call carried, for a test that checks what
 /// the client sent (a guest's device choices, a signed-in user's none).
@@ -81,7 +82,7 @@ class FakeFeedRemoteDataSource implements FeedRemoteDataSource {
   /// Seeds [count] published Almaty events one hour apart, titled
   /// `'<titlePrefix> <n>'`.
   void seedMany(int count, {String titlePrefix = 'Event'}) {
-    final start = DateTime.now().toUtc().add(const Duration(days: 3));
+    final start = clock.now().toUtc().add(const Duration(days: 3));
     _events = [
       for (var i = 1; i <= count; i++)
         FakeFeedEvent(
