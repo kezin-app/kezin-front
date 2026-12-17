@@ -42,12 +42,14 @@ passed to one command and the later file wins on a shared name, so
 | `BRAND_LOGO_ICON`, `BRAND_LOGO_ICON_FOREGROUND`, `BRAND_LOGO_ICON_MONOCHROME` | Repository-relative paths of the app icon sources of the flavor. |
 | `BRAND_ADMIN_ICON_MASKABLE_192`, `BRAND_ADMIN_ICON_MASKABLE_512` | Repository-relative paths of the full-bleed admin web icons the rounded icons are derived from. |
 | `BRAND_WEB_URL` | The public web address of the product, without a trailing slash. |
+| `BRAND_COMPLAINT_EMAIL` | The address guests write to with a complaint about the app (BRQ-11 A1), shown in the complaint form. |
 | `BRAND_DEEP_LINK_HOSTS` | The hosts the app is verified for, comma separated (iOS associated domains, Android app links). |
 
 The API base URL and the Google client ids stay in the env files (`Env`). The
-support, legal and store addresses (D20) have no value in the code today and
-are not in the files yet; they are added, with a `BrandConfig` constant, when
-an owner provides them.
+complaint address is the only contact address in the code today (a placeholder
+until the owner provides the real one). The support, legal and store addresses
+(D20) have no value in the code yet; they are added, with a `BrandConfig`
+constant, when an owner provides them.
 
 The files must hold the same keys, every required key and existing logo paths;
 `apply_config.dart` fails otherwise. To add a key, add it to both files and to

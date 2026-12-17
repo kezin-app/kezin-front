@@ -1,6 +1,6 @@
 # client_chats
 
-Event chat of Kezin (BRQ-09).
+Event chat of the app (BRQ-09).
 
 The package follows `docs/architecture/feature-module-structure.md`.
 Localization and generated module assets are available internally through

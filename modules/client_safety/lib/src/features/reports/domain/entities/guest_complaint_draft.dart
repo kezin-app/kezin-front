@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// A complaint of a guest (BRQ-11 A1): about a Published Public Event
-/// ([eventId] set) or about Kezin itself ([eventId] null). The reply with the
+/// ([eventId] set) or about the app itself ([eventId] null). The reply with the
 /// case number comes to [email].
 class GuestComplaintDraft extends Equatable {
   const GuestComplaintDraft({

@@ -1,6 +1,6 @@
 // The loading-button rule on every action of the devices screen: the button
 // that started the request alone shows the loading state, a second tap sends
-// nothing, nothing else spins (Kezin design rules, "progress of an action").
+// nothing, nothing else spins (the design rules, "progress of an action").
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_profile/src/features/sessions/presentation/widgets/session_list_item.dart';

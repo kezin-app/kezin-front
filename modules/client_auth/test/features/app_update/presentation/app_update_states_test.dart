@@ -20,7 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 AppConfigVersionGate _gate(
   String update, {
   String latest = '1.4.0',
-  String? storeUrl = 'https://apps.example/kezin',
+  String? storeUrl = 'https://apps.example/app',
 }) => AppConfigVersionGate(
   latestVersion: latest,
   minimumVersion: '1.0.0',
@@ -100,7 +100,7 @@ void main() {
           bloc.state.update,
           const AppUpdate.optional(
             latestVersion: '1.4.0',
-            storeUrl: 'https://apps.example/kezin',
+            storeUrl: 'https://apps.example/app',
           ),
         );
       },
@@ -113,7 +113,7 @@ void main() {
       await settle();
       expect(
         bloc.state.update,
-        const AppUpdate.mandatory(storeUrl: 'https://apps.example/kezin'),
+        const AppUpdate.mandatory(storeUrl: 'https://apps.example/app'),
       );
     });
 
@@ -176,7 +176,7 @@ void main() {
       bloc.add(const AppUpdateEvent.openStoreRequested());
       await settle();
       expect(sl<FakeStoreOpener>().opened, [
-        Uri.parse('https://apps.example/kezin'),
+        Uri.parse('https://apps.example/app'),
       ]);
       expect(bloc.state.storeFailed, isFalse);
       expect(bloc.state.update, isA<AppUpdateMandatory>());

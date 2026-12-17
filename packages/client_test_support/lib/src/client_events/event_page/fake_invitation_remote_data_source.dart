@@ -9,7 +9,7 @@ import 'package:client_test_support/src/testing/client_api_error.dart';
 import 'package:client_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart' show DioException;
 
-/// A Kezin user the invite search can find.
+/// A user the invite search can find.
 typedef FakeInviteCandidate = ({
   String userId,
   String name,
@@ -66,7 +66,7 @@ class FakeInvitationRemoteDataSource implements InvitationRemoteDataSource {
   final Map<String, FakePrivateLink> _links = {};
   int _tokenSerial = 0;
 
-  /// Kezin users the search can find.
+  /// Users the search can find.
   List<FakeInviteCandidate> candidates = const [
     (
       userId: 'u-20',
@@ -220,12 +220,12 @@ class FakeInvitationRemoteDataSource implements InvitationRemoteDataSource {
         'event_id': eventId,
         'link_kind': 'private',
         'has_link': link != null,
-        'url': link == null ? null : 'https://kezin.kz/i/${link.token}',
+        'url': link == null ? null : 'https://example.test/i/${link.token}',
         'subject': event.title,
         // Never the address of a Private Event (BRQ-07 R4).
         'text': link == null
             ? event.title
-            : '${event.title}\nhttps://kezin.kz/i/${link.token}',
+            : '${event.title}\nhttps://example.test/i/${link.token}',
         'can_manage_link': isOrganizer,
       });
     }
@@ -233,11 +233,11 @@ class FakeInvitationRemoteDataSource implements InvitationRemoteDataSource {
       'event_id': eventId,
       'link_kind': 'public',
       'has_link': true,
-      'url': 'https://kezin.kz/en/e/$eventId',
+      'url': 'https://example.test/en/e/$eventId',
       'subject': event.title,
       'text':
           '${event.title}\n${event.locationAddress}\n'
-          'https://kezin.kz/en/e/$eventId',
+          'https://example.test/en/e/$eventId',
       'can_manage_link': false,
     });
   }
@@ -520,7 +520,7 @@ class FakeInvitationRemoteDataSource implements InvitationRemoteDataSource {
         : startAt;
     return InvitationPrivateLinkResponse.fromJson({
       'private_link_id': 'pl-$eventId',
-      'url': 'https://kezin.kz/i/${link.token}',
+      'url': 'https://example.test/i/${link.token}',
       'status': 'active',
       'expires_at': expires?.toUtc().toIso8601String(),
       'max_uses': link.maxUses,

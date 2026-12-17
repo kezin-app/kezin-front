@@ -1,4 +1,4 @@
-# Generates the slices of the Kezin `/v1` client of the feed module from the
+# Generates the slices of the `/v1` client of the feed module from the
 # architecture contract (`contracts/openapi.yaml`).
 # The districts slice (Story 103.9, D3) is `openapi/catalog_districts.yaml`,
 # the operation `catalogs_list_districts`, extracted from the contract.

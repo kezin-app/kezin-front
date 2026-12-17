@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// "Invite" of an event (BRQ-07 S4, R5, R8, A5-A7, AC7-AC9, AC16): search
-/// Kezin users by display name, tick them and send in-app invitations.
+/// Users by display name, tick them and send in-app invitations.
 /// Opened by path.
 @RoutePage()
 class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {

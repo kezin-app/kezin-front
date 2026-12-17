@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The languages offered in Settings → Apps → Kezin → Language
+<!-- The languages offered in Settings → Apps → (the app) → Language
      (Android 13 and later); the same list as the ARB files. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en"/>

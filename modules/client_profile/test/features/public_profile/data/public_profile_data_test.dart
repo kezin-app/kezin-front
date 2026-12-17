@@ -60,7 +60,7 @@ void main() {
     test('maps images, the Commercial flag and the reputation', () {
       final json = publicJson()
         ..['avatar'] = {
-          'url': 'https://cdn.kezin.kz/a.jpg',
+          'url': 'https://cdn.example.test/a.jpg',
           'alt_text': 'Me',
         }
         ..['cover'] = {'url': '/media/c.jpg', 'alt_text': null}
@@ -78,7 +78,7 @@ void main() {
 
       final profile = _decode(json).toEntity();
 
-      expect(profile.avatar?.url, 'https://cdn.kezin.kz/a.jpg');
+      expect(profile.avatar?.url, 'https://cdn.example.test/a.jpg');
       expect(profile.avatar?.altText, 'Me');
       expect(profile.cover?.url, '/media/c.jpg');
       expect(profile.cover?.altText, isNull);

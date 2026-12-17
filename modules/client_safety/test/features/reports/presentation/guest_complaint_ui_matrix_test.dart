@@ -82,7 +82,7 @@ void main() {
     },
   );
 
-  group('targets: an event or Kezin only (spec 111.2)', () {
+  group('targets: an event or the app only (spec 111.2)', () {
     for (final kind in ['event', 'platform', 'user', 'message', 'photo']) {
       testWidgets('$kind falls back correctly', (tester) async {
         await startEnv(tester, guest);
@@ -98,7 +98,7 @@ void main() {
         if (kind == 'event') {
           expect(filed.eventId, 'e-1');
         } else {
-          expect(filed.eventId, isNull, reason: 'any other target is Kezin');
+          expect(filed.eventId, isNull, reason: 'any other target is the app');
         }
       });
     }

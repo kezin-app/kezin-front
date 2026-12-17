@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
 const _locales = [Locale('en'), Locale('ru'), Locale('kk')];
-const _store = 'https://apps.example/kezin';
+const _store = 'https://apps.example/app';
 
 Future<ClientAuthLocalizations> _l10n([
   Locale locale = const Locale('en'),

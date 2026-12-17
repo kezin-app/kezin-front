@@ -31,7 +31,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- App links of Kezin event, profile and private invite links
+            <!-- App links of the event, profile and private invite links
                  (Stories 103.8, 106.3): the host serves
                  /.well-known/assetlinks.json. A path is /e/{id}, /u/{id} or
                  /i/{token}, with an optional /kk, /ru or /en. -->

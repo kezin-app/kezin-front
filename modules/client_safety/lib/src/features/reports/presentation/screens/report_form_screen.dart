@@ -18,7 +18,7 @@ import 'package:shared/shared.dart';
 
 /// The report form of a signed-in user (BRQ-11 S1): a category of the
 /// target, 20-1000 characters, up to three screenshots, "happened offline"
-/// and "Kezin may contact me". The acknowledgment with the case number and
+/// and "may contact me". The acknowledgment with the case number and
 /// the reply deadline replaces the form once the server received it; a
 /// report made without a network is saved and sent later (A4).
 @RoutePage()

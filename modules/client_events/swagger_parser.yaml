@@ -17,7 +17,7 @@
 # `openapi/event_author.yaml`: the operation `users_get_public_profile`.
 # The media slice (Story 105.3) is `openapi/event_media.yaml`: the operations
 # `media_create_upload` and `media_complete_upload` for event photos.
-# Generates the slice of the Kezin `/v1` client for the event page (Story
+# Generates the slice of the `/v1` client for the event page (Story
 # 103.2) from the architecture contract (`contracts/openapi.yaml`):
 # `openapi/event_page.yaml`, the operation `events_get_event`, flattened
 # over the five audience views (see the slice description). Keep all of it

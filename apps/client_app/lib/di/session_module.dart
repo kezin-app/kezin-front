@@ -58,7 +58,7 @@ void registerSessionObjects(GetIt sl) {
     ..registerLazySingleton<RouteEntryInputGate>(RouteEntryInputGate.new)
     ..registerLazySingleton<IncomingLinks>(
       () => IncomingLinks(
-        router: LinkRouter.kezin(),
+        router: LinkRouter.brand(),
         open: (path) => unawaited(sl<ClientAppRouter>().pushPath(path)),
         onError: (error, stackTrace) =>
             sl<Talker>().error('Link not opened', error, stackTrace),

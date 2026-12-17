@@ -1,8 +1,8 @@
+import 'package:client_events/src/common/config/constants/client_events_names.dart';
 import 'package:client_events/src/features/event_page/domain/entities/calendar_entry.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/repositories/device_calendar.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_params.dart';
-import 'package:client_events/src/features/event_page/domain/usecases/share_event_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
@@ -12,15 +12,19 @@ import 'package:injectable/injectable.dart';
 /// the OS calendar dialog. The place is the Meeting Point, otherwise the
 /// Event Location, after the catalog place name; a Private Event address
 /// goes in only for a member (R5), anyone else gets the city. Nothing is sent
-/// to Kezin servers (R6). Returns whether the entry was saved; an event
-/// without a start or end adds nothing; a calendar that cannot open is a
-/// failure.
+/// to the servers of the app (R6). Returns whether the entry was saved; an
+/// event without a start or end adds nothing; a calendar that cannot open is
+/// a failure.
 @lazySingleton
 class AddEventToCalendarUseCase
     extends UseCase<bool, AddEventToCalendarParams> {
-  AddEventToCalendarUseCase(this._calendar);
+  AddEventToCalendarUseCase(
+    this._calendar,
+    @Named(publicWebUrlName) this._publicWebUrl,
+  );
 
   final DeviceCalendar _calendar;
+  final String _publicWebUrl;
 
   @override
   FutureEither<bool> call(AddEventToCalendarParams params) async {
@@ -33,9 +37,7 @@ class AddEventToCalendarUseCase
       startAt: start,
       endAt: end,
       location: _location(event),
-      link:
-          '${ShareEventUseCase.publicHost}/${params.languageCode}'
-          '/e/${event.eventId}',
+      link: '$_publicWebUrl/${params.languageCode}/e/${event.eventId}',
     );
     return _calendar.add(entry);
   }

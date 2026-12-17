@@ -81,7 +81,10 @@ void main() {
         viewer: _signedIn,
         seed: _withLink,
       );
-      expect(find.textContaining('https://kezin.kz/i/tok-'), findsOneWidget);
+      expect(
+        find.textContaining('https://example.test/i/tok-'),
+        findsOneWidget,
+      );
       expect(buttonLabelled(l10n.privateLinkCopy), findsOneWidget);
       expect(buttonLabelled(l10n.privateLinkShare), findsOneWidget);
       expect(buttonLabelled(l10n.privateLinkRegenerate), findsOneWidget);
@@ -97,7 +100,7 @@ void main() {
         seed: _withLink,
       );
       expect(textOf(l10n.privateLinkLoadErrorTitle), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsNothing);
+      expect(find.textContaining('example.test/i/'), findsNothing);
       expect(buttonLabelled(l10n.privateLinkCreate), findsNothing);
     });
 
@@ -114,7 +117,7 @@ void main() {
         },
       );
       expect(textOf(l10n.privateLinkLoadErrorTitle), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsNothing);
+      expect(find.textContaining('example.test/i/'), findsNothing);
       expect(buttonLabelled(l10n.privateLinkRegenerate), findsNothing);
       expect(buttonLabelled(l10n.privateLinkRevoke), findsNothing);
     });
@@ -146,7 +149,7 @@ void main() {
         },
       );
       expect(textOf(l10n.privateLinkLoadErrorTitle), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsNothing);
+      expect(find.textContaining('example.test/i/'), findsNothing);
     });
   });
 
@@ -176,7 +179,7 @@ void main() {
       final link = _link();
       expect(link.expiresAt, isNull);
       expect(link.maxUses, isNull);
-      expect(find.textContaining('https://kezin.kz/i/'), findsOneWidget);
+      expect(find.textContaining('https://example.test/i/'), findsOneWidget);
       final start = almatyWall(seededEvent().startAt);
       expect(textOf(l10n.privateLinkValidUntil(start, start)), findsOneWidget);
       expect(textOf(l10n.privateLinkUses(0)), findsOneWidget);
@@ -193,7 +196,7 @@ void main() {
       );
       sl<FakeInvitationRemoteDataSource>().seedLink('e-1');
       await tapAndSettle(tester, buttonLabelled(l10n.privateLinkCreate));
-      expect(find.textContaining('https://kezin.kz/i/'), findsOneWidget);
+      expect(find.textContaining('https://example.test/i/'), findsOneWidget);
       expect(buttonLabelled(l10n.privateLinkCreate), findsNothing);
     });
 
@@ -243,7 +246,7 @@ void main() {
       );
       await tapAndSettle(tester, buttonLabelled(l10n.privateLinkCopy));
       expect(textOf(l10n.privateLinkCopied), findsOneWidget);
-      expect(_copied, 'https://kezin.kz/i/${_link().token}');
+      expect(_copied, 'https://example.test/i/${_link().token}');
     });
 
     testWidgets('Share hands the link to the OS share sheet', (tester) async {
@@ -256,7 +259,7 @@ void main() {
       await tapAndSettle(tester, buttonLabelled(l10n.privateLinkShare));
       expect(
         sl<FakeSystemShare>().shared.single.text,
-        'https://kezin.kz/i/${_link().token}',
+        'https://example.test/i/${_link().token}',
       );
     });
 
@@ -361,7 +364,7 @@ void main() {
       await tapAndSettle(tester, buttonLabelled(l10n.privateLinkRevoke).last);
       expect(sl<FakeInvitationRemoteDataSource>().linkOf('e-1'), isNull);
       expect(textOf(l10n.privateLinkEmptyTitle), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsNothing);
+      expect(find.textContaining('example.test/i/'), findsNothing);
     });
   });
 
@@ -379,13 +382,13 @@ void main() {
         ),
       );
       expect(find.byType(KezinProgress), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsNothing);
+      expect(find.textContaining('example.test/i/'), findsNothing);
       FakeCallControl.instance.release(
         FakeInvitationRemoteDataSource.getPrivateLinkOp,
       );
       await settleClient(tester);
       expect(find.byType(KezinProgress), findsNothing);
-      expect(find.textContaining('kezin.kz/i/'), findsOneWidget);
+      expect(find.textContaining('example.test/i/'), findsOneWidget);
     });
 
     testWidgets('no network: the error state with Retry, Retry recovers', (
@@ -402,7 +405,7 @@ void main() {
       );
       expect(textOf(l10n.privateLinkLoadErrorTitle), findsOneWidget);
       await tapAndSettle(tester, buttonLabelled(l10n.privateLinkRetry));
-      expect(find.textContaining('kezin.kz/i/'), findsOneWidget);
+      expect(find.textContaining('example.test/i/'), findsOneWidget);
     });
   });
 
@@ -584,7 +587,7 @@ void main() {
       );
       expect(buttonLabelled(ruL10n.privateLinkCopy), findsOneWidget);
       expect(buttonLabelled(ruL10n.privateLinkRevoke), findsOneWidget);
-      expect(find.textContaining('kezin.kz/i/'), findsOneWidget);
+      expect(find.textContaining('example.test/i/'), findsOneWidget);
     });
   });
 

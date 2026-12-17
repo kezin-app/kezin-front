@@ -9,7 +9,7 @@ import 'package:dartz/dartz.dart';
 typedef FakeSharedText = ({String text, String? subject});
 
 /// The OS share sheet (BRQ-07 S1, R1): it opens nothing, it remembers what it
-/// was given. Kezin sends nothing itself.
+/// was given. The app sends nothing itself.
 ///
 /// The plugin (`share_plus`) is not mocked; the module's own service contract
 /// is replaced.

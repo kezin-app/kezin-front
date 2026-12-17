@@ -555,7 +555,7 @@ void main() {
       expect(find.byType(EventEditorExtrasSheet), findsNothing);
     });
 
-    testWidgets('cost outside Kezin is a checkbox that asks for the amount '
+    testWidgets('cost outside the app is a checkbox that asks for the amount '
         'and what it covers (A4)', (tester) async {
       await pumpEditor(tester, viewer: member, locale: _ru);
       final l10n = await l10nFor(_ru);

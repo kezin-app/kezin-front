@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:injectable/injectable.dart';
 
 /// The language the operating system keeps for this app alone: on iOS,
-/// Settings → Kezin → Language; on Android 13 and later, Settings → Apps →
-/// Kezin → Language.
+/// Settings → (the app) → Language; on Android 13 and later, Settings → Apps
+/// → (the app) → Language.
 abstract class SystemAppLanguageDataSource {
   /// Whether the platform keeps a per-app language this app can read and
   /// write.
@@ -21,7 +21,7 @@ abstract class SystemAppLanguageDataSource {
 
 @Singleton(as: SystemAppLanguageDataSource)
 class SystemAppLanguageDataSourceImpl implements SystemAppLanguageDataSource {
-  static const _channel = MethodChannel('kezin/app_language');
+  static const _channel = MethodChannel('app/app_language');
 
   @override
   Future<bool> isSupported() async {

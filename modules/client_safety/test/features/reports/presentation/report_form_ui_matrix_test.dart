@@ -69,7 +69,7 @@ void main() {
             size: tallPhone,
           );
           // BRQ-11 S1 step 2: a category, 20-1000 characters, up to three
-          // screenshots, "happened offline", "Kezin may contact me".
+          // screenshots, "happened offline", "may contact me".
           expect(find.byType(KezinReportForm), findsOneWidget);
           expect(find.byType(KezinRadio<String>), findsWidgets);
           expect(find.byType(KezinTextArea), findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
       }
     }
 
-    testWidgets('the subject of an event, a user and Kezin', (tester) async {
+    testWidgets('the subject of an event, a user and the app', (tester) async {
       await startEnv(tester, member);
       await pumpSafety(tester, _path(ReportTargetKind.event), size: tallPhone);
       expect(

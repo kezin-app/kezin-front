@@ -15,7 +15,7 @@ EventDraft _roundTrip(EventDraft draft) {
 
 void main() {
   group('round trip', () {
-    test('the cost outside Kezin survives (BRQ-04 A4)', () {
+    test('the cost outside the app survives (BRQ-04 A4)', () {
       final draft = validDraft().copyWith(
         costOutside: const DraftCostOutside(
           amountKzt: 3000,

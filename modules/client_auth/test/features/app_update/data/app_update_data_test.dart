@@ -14,7 +14,7 @@ class _MockRemote extends Mock implements AppConfigRemoteDataSource {}
 
 class _MockStorage extends Mock implements LocalStorage {}
 
-const _storeUrl = 'https://store.example/kezin';
+const _storeUrl = 'https://store.example/app';
 
 Map<String, Object?> _gate(String update, {String? storeUrl}) => {
   'platform': 'ios',

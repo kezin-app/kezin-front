@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// A Kezin user found by display name (BRQ-07 S4 step 1, R8). Public identity
+/// A user found by display name (BRQ-07 S4 step 1, R8). Public identity
 /// only; no other identifier exists.
 class InvitationCandidate extends Equatable {
   const InvitationCandidate({

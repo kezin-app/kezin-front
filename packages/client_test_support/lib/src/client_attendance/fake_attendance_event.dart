@@ -50,7 +50,7 @@ class FakeAttendanceEvent {
   final List<FakeAttendee> attendees;
 
   /// The only code the server accepts for this event.
-  String get token => 'kezin-qr:$id';
+  String get token => 'qr-token:$id';
 
   DateTime get qrFrom => startsAt.subtract(const Duration(hours: 1));
   DateTime get qrTo => endsAt.add(const Duration(hours: 2));

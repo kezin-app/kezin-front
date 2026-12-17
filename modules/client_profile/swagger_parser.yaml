@@ -1,4 +1,4 @@
-# Generates two slices of the Kezin `/v1` client from the
+# Generates two slices of the `/v1` client from the
 # architecture contract (`contracts/openapi.yaml`) (Story 102.1, D1):
 # `openapi/own_profile.yaml`, the operation `users_get_own_profile`, narrowed
 # to what the screen reads (owner-only `gender` and `commercial.set_by` are

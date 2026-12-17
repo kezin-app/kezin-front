@@ -15,11 +15,11 @@ class MainActivity : FlutterActivity() {
 
     /**
      * Reads and writes the language Android keeps for this app alone
-     * (Settings → Apps → Kezin → Language, Android 13 and later), so the
+     * (Settings → Apps → (the app) → Language, Android 13 and later), so the
      * choice made in the app and the one made in Settings stay the same.
      */
     private fun registerAppLanguageChannel(flutterEngine: FlutterEngine) {
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kezin/app_language")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app/app_language")
             .setMethodCallHandler { call, result ->
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     when (call.method) {

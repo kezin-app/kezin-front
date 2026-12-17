@@ -1,5 +1,5 @@
 name: client_notifications
-description: Notifications of Kezin (BRQ-10).
+description: Notifications of the app (BRQ-10).
 publish_to: none
 version: 0.1.0
 resolution: workspace

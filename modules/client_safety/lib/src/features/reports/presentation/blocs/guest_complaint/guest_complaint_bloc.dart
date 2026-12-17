@@ -17,7 +17,7 @@ part 'guest_complaint_event.dart';
 part 'guest_complaint_state.dart';
 
 /// The complaint channel of a guest (BRQ-11 A1, AC3): the categories for an
-/// event or Kezin, the e-mail for the reply and the description.
+/// event or the app, the e-mail for the reply and the description.
 @injectable
 class GuestComplaintBloc
     extends Bloc<GuestComplaintEvent, GuestComplaintState> {
@@ -54,7 +54,7 @@ class GuestComplaintBloc
 
   static final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-  /// Only an event and Kezin itself can be reported by a guest.
+  /// Only an event and the app itself can be reported by a guest.
   final ReportTarget target;
   final ListGuestComplaintCategoriesUseCase _categories;
   final SubmitGuestComplaintUseCase _submit;

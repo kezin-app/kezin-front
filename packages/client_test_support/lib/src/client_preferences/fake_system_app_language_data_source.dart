@@ -5,7 +5,7 @@ import 'package:client_preferences/src/features/user_preferences/data/datasource
 import 'package:client_test_support/src/testing/fake_call_control.dart';
 
 /// The per-app language the operating system keeps, in place of the
-/// `kezin/app_language` platform channel (the real one throws
+/// `app/app_language` platform channel (the real one throws
 /// `MissingPluginException` in a widget test).
 ///
 /// By default the platform keeps no per-app language ([supported] is false),

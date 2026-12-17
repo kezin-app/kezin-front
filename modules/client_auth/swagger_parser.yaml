@@ -1,4 +1,4 @@
-# Generates three slices of the Kezin `/v1` client from the architecture
+# Generates three slices of the `/v1` client from the architecture
 # contract (`contracts/openapi.yaml`), each with the components its
 # operations reference:
 # - `auth` (Story 101.2, D1): `openapi/auth.yaml`, the `auth` tag;

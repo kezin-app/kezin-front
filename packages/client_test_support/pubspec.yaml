@@ -1,6 +1,6 @@
 name: client_test_support
 description: >-
-  Test-only fakes, fake environment and widget-test helpers of the Kezin
+  Test-only fakes, fake environment and widget-test helpers of the
   mobile app. A dev dependency of the client modules and the client app;
   never a dependency of shipped code.
 publish_to: none

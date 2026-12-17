@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_events/src/common/config/di/client_events_brand_module.dart'
+    as _i533;
 import 'package:client_events/src/common/invitation_reports/data/api/kezin_invitation_spam_report_api.dart'
     as _i139;
 import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
@@ -300,6 +302,7 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final clientEventsBrandModule = _$ClientEventsBrandModule();
     final invitationApiModule = _$InvitationApiModule();
     final eventAuthorApiModule = _$EventAuthorApiModule();
     final eventCancelApiModule = _$EventCancelApiModule();
@@ -315,6 +318,10 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i468.CheckEventSaveUseCase>(
       () => _i468.CheckEventSaveUseCase(),
+    );
+    gh.factory<String>(
+      () => clientEventsBrandModule.publicWebUrl,
+      instanceName: 'publicWebUrl',
     );
     gh.lazySingleton<_i595.CheckEventEditorConnectionUseCase>(
       () => _i595.CheckEventEditorConnectionUseCase(
@@ -409,6 +416,12 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i529.DeviceCalendar>(
       () => const _i782.Add2CalendarDeviceCalendar(),
     );
+    gh.lazySingleton<_i232.AddEventToCalendarUseCase>(
+      () => _i232.AddEventToCalendarUseCase(
+        gh<_i529.DeviceCalendar>(),
+        gh<String>(instanceName: 'publicWebUrl'),
+      ),
+    );
     gh.singleton<_i863.EventRosterRemoteDataSource>(
       () => _i863.EventRosterRemoteDataSourceImpl(
         gh<_i427.KezinEventRequestsApi>(),
@@ -464,12 +477,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i370.EventScheduleBloc>(
       () =>
           _i370.EventScheduleBloc(gh<_i376.ApplyEventScheduleChangeUseCase>()),
-    );
-    gh.lazySingleton<_i591.ShareEventUseCase>(
-      () => _i591.ShareEventUseCase(
-        gh<_i683.InvitationRepository>(),
-        gh<_i221.SystemShare>(),
-      ),
     );
     gh.singleton<_i740.EventPlaceRemoteDataSource>(
       () =>
@@ -540,17 +547,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i1073.EventCancelRemoteDataSource>(),
       ),
     );
-    gh.factoryParam<_i692.EventShareBloc, String, dynamic>(
-      (
-        eventId,
-        _,
-      ) => _i692.EventShareBloc(
-        eventId,
-        gh<_i591.ShareEventUseCase>(),
-      ),
-    );
     gh.singleton<_i71.EventMembersRepository>(
       () => _i31.EventMembersRepositoryImpl(gh<_i540.KezinParticipationApi>()),
+    );
+    gh.factory<_i254.EventCalendarBloc>(
+      () => _i254.EventCalendarBloc(gh<_i232.AddEventToCalendarUseCase>()),
     );
     gh.singleton<_i932.EventPhotoRemoteDataSource>(
       () =>
@@ -581,9 +582,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () => _i905.EventPublishRemoteDataSourceImpl(
         gh<_i209.KezinEventPublishApi>(),
       ),
-    );
-    gh.lazySingleton<_i232.AddEventToCalendarUseCase>(
-      () => _i232.AddEventToCalendarUseCase(gh<_i529.DeviceCalendar>()),
     );
     gh.factoryParam<_i734.WaitlistBloc, String, dynamic>(
       (
@@ -666,6 +664,13 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i905.EventPublishRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i591.ShareEventUseCase>(
+      () => _i591.ShareEventUseCase(
+        gh<_i683.InvitationRepository>(),
+        gh<_i221.SystemShare>(),
+        gh<String>(instanceName: 'publicWebUrl'),
+      ),
+    );
     gh.lazySingleton<_i175.PublishEventUseCase>(
       () => _i175.PublishEventUseCase(
         gh<_i811.BeforeFirstJoinGate>(),
@@ -742,6 +747,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i792.SetPlaceEventSavedUseCase>(
       () => _i792.SetPlaceEventSavedUseCase(gh<_i811.EventSaver>()),
     );
+    gh.factoryParam<_i692.EventShareBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i692.EventShareBloc(
+        eventId,
+        gh<_i591.ShareEventUseCase>(),
+      ),
+    );
     gh.singleton<_i788.EventPhotoRepository>(
       () => _i226.EventPhotoRepositoryImpl(
         gh<_i932.EventPhotoRemoteDataSource>(),
@@ -757,9 +771,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i988.LoadRosterUseCase>(),
         gh<_i502.ReleaseUnconfirmedUseCase>(),
       ),
-    );
-    gh.factory<_i254.EventCalendarBloc>(
-      () => _i254.EventCalendarBloc(gh<_i232.AddEventToCalendarUseCase>()),
     );
     gh.factoryParam<_i584.EventCancelBloc, String, dynamic>(
       (
@@ -881,6 +892,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$ClientEventsBrandModule extends _i533.ClientEventsBrandModule {}
 
 class _$InvitationApiModule extends _i990.InvitationApiModule {}
 

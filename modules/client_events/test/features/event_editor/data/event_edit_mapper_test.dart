@@ -118,7 +118,7 @@ void main() {
       );
     });
 
-    test('the cost outside Kezin is read (A4)', () {
+    test('the cost outside the app is read (A4)', () {
       final view = _view(
         more: {
           'attributes': {
@@ -316,7 +316,7 @@ void main() {
       expect(point['lng'], 77);
     });
 
-    test('the cost outside Kezin is sent with trimmed texts (A4)', () {
+    test('the cost outside the app is sent with trimmed texts (A4)', () {
       final attributes = _map(
         _update(
           validDraft().copyWith(

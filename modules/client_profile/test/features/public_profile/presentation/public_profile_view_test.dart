@@ -252,7 +252,7 @@ void main() {
         Right(
           publicProfile(
             avatar: const PublicProfileImage(
-              url: 'https://cdn.kezin.kz/a.jpg',
+              url: 'https://cdn.example.test/a.jpg',
               altText: 'Me',
             ),
           ),

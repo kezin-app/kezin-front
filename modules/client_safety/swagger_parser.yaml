@@ -1,4 +1,4 @@
-# Slices of the Kezin `/v1` client for Epic 111 (reports, blocks, appeals),
+# Slices of the `/v1` client for Epic 111 (reports, blocks, appeals),
 # extracted from the backend contract (`docs/api/openapi.yaml`):
 # `openapi/reports.yaml` (reports_*), `openapi/blocks.yaml` (blocks_*) and
 # `openapi/evidence_media.yaml` (media_create_upload, media_complete_upload for
