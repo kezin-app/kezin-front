@@ -59,6 +59,19 @@ void main() {
 
   String read(String path) => File('${root.path}/$path').readAsStringSync();
 
+  /// A value of the committed brand file of [flavor], so no expected value
+  /// names the product.
+  String brand(String flavor, String key) {
+    final file = File('${workspace.path}/config/brand/brand.$flavor.json');
+    final values = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
+    return '${values[key]}';
+  }
+
+  List<String> productionHosts() => brand(
+    'production',
+    'BRAND_DEEP_LINK_HOSTS',
+  ).split(',').map((host) => host.trim()).toList();
+
   void write(String path, String content) =>
       File('${root.path}/$path').writeAsStringSync(content);
 
@@ -89,7 +102,8 @@ void main() {
   };
 
   test(
-    'the committed native files are current (Kezin is unchanged)',
+    'the committed native files are current (the committed brand is '
+    'unchanged)',
     () async {
       // Runs on the real checkout: the committed native files must equal what
       // the committed brand files generate.
@@ -139,13 +153,15 @@ void main() {
     // The development file keeps its own name.
     expect(
       read('config/brand/client/development/app_identity.xcconfig'),
-      startsWith('APP_DISPLAY_NAME = Kezin Dev\n'),
+      startsWith(
+        'APP_DISPLAY_NAME = ${brand('development', 'BRAND_APP_NAME')}\n',
+      ),
     );
     expect(
       read('apps/client_app/ios/Runner/Info.plist'),
       allOf(
         contains('The app adds an event you join'),
-        isNot(contains('Kezin')),
+        isNot(contains(brand('production', 'BRAND_APP_NAME'))),
         isNot(contains('Acme')),
       ),
     );
@@ -162,7 +178,7 @@ void main() {
     );
     expect(manifest, contains('<data android:host="acme.example"/>'));
     expect(manifest, contains('<data android:host="www.acme.example"/>'));
-    expect(manifest, isNot(contains('kezin.kz')));
+    expect(manifest, isNot(contains(productionHosts().first)));
     final entitlements = read('apps/client_app/ios/Runner/Runner.entitlements');
     expect(entitlements, contains('<string>applinks:acme.example</string>'));
     expect(
@@ -198,7 +214,9 @@ void main() {
       // --check writes nothing.
       expect(
         read('config/brand/client/production/app_identity.xcconfig'),
-        startsWith('APP_DISPLAY_NAME = Kezin\n'),
+        startsWith(
+          'APP_DISPLAY_NAME = ${brand('production', 'BRAND_APP_NAME')}\n',
+        ),
       );
 
       await run();
@@ -212,7 +230,7 @@ void main() {
         'apps/client_app/android/app/src/main/AndroidManifest.xml';
     write(
       manifestPath,
-      read(manifestPath).replaceAll('www.kezin.kz', 'x.test'),
+      read(manifestPath).replaceAll(productionHosts().last, 'x.test'),
     );
 
     final result = await run(['--check']);
@@ -258,7 +276,7 @@ void main() {
     write(
       'config/brand/brand.development.json',
       read('config/brand/brand.production.json').replaceFirst(
-        '"BRAND_APP_NAME": "Kezin"',
+        '"BRAND_APP_NAME": "${brand('production', 'BRAND_APP_NAME')}"',
         '"BRAND_APP_NAME": 5',
       ),
     );
@@ -270,7 +288,7 @@ void main() {
     write(
       'config/brand/brand.development.json',
       read('config/brand/brand.production.json').replaceFirst(
-        '"BRAND_WEB_URL": "https://kezin.kz",',
+        '"BRAND_WEB_URL": "${brand('production', 'BRAND_WEB_URL')}",',
         '',
       ),
     );
@@ -312,7 +330,10 @@ void main() {
       // The other flavor has no env file and keeps the placeholder.
       expect(
         read('config/brand/client/development/app_identity.xcconfig'),
-        contains('GOOGLE_REVERSED_CLIENT_ID = app.kezin.google.unconfigured\n'),
+        contains(
+          'GOOGLE_REVERSED_CLIENT_ID = '
+          '${brand('development', 'BRAND_ORGANIZATION')}.google.unconfigured\n',
+        ),
       );
       expect((await run(['--check'])).exitCode, 0);
     });

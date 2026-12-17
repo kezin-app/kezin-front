@@ -17,6 +17,12 @@ case-insensitive and finds a word inside identifiers, file names, strings,
 comments, ARB messages, native files, workflows and docs. The default mode is
 a report: it prints counts by category and by package and exits 0.
 
+The allow-list `config/brand/allow_list.json` names the few brand words that
+cannot move because something outside this repository holds them (the backend
+contract and its generated clients, real repository and deployment names).
+Every entry states its reason and is an exact file path or an exact string;
+what it covers is counted as "allowed", never as a finding.
+
 Options:
   --details            List every occurrence (file, line, category).
   --fail               Exit 1 when any brand word is found.
@@ -28,6 +34,93 @@ Options:
 
 /// Paths that hold brand values by design and are never scanned.
 const _excludedPrefixes = ['config/', 'test/fixtures/brand/'];
+
+/// The allow-list: `config/brand/allow_list.json`.
+const _allowListPath = 'config/brand/allow_list.json';
+
+/// One allowed exact string (`value`), optionally only in one exact file
+/// (`path`), with the reason it cannot change.
+final class AllowedString {
+  AllowedString({required this.value, required this.reason, this.path});
+
+  final String value;
+  final String reason;
+  final String? path;
+  int uses = 0;
+}
+
+/// One allowed file (`path`, exact): every brand word in it is allowed.
+final class AllowedPath {
+  AllowedPath({required this.path, required this.reason});
+
+  final String path;
+  final String reason;
+  int uses = 0;
+}
+
+final class AllowList {
+  AllowList({this.strings = const [], this.paths = const []});
+
+  final List<AllowedString> strings;
+  final List<AllowedPath> paths;
+
+  bool get isEmpty => strings.isEmpty && paths.isEmpty;
+
+  /// Reads the list; a missing file is an empty list. Throws a
+  /// [FormatException] naming the problem for anything else that is wrong:
+  /// an entry without a reason, a glob or an empty value.
+  static AllowList read(File file) {
+    if (!file.existsSync()) return AllowList();
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(file.readAsStringSync());
+    } on FormatException {
+      throw FormatException('Allow-list is not valid JSON: ${file.path}');
+    }
+    if (decoded is! Map) {
+      throw FormatException('Allow-list is not a JSON object: ${file.path}');
+    }
+    for (final key in decoded.keys) {
+      if (key != 'strings' && key != 'paths') {
+        throw FormatException('Allow-list has an unknown key "$key".');
+      }
+    }
+    String text(Object? entry, String key, String where) {
+      final value = entry is Map ? entry[key] : null;
+      if (value is! String || value.trim().isEmpty) {
+        throw FormatException('Allow-list $where needs a non-empty "$key".');
+      }
+      return value;
+    }
+
+    final strings = <AllowedString>[];
+    for (final (index, entry)
+        in ((decoded['strings'] as List?) ?? []).indexed) {
+      final where = 'strings[$index]';
+      final path = entry is Map ? entry['path'] : null;
+      strings.add(
+        AllowedString(
+          value: text(entry, 'value', where),
+          reason: text(entry, 'reason', where),
+          path: path == null ? null : text(entry, 'path', where),
+        ),
+      );
+    }
+    final paths = <AllowedPath>[];
+    for (final (index, entry) in ((decoded['paths'] as List?) ?? []).indexed) {
+      final where = 'paths[$index]';
+      final path = text(entry, 'path', where);
+      if (RegExp(r'[*?\[\]{}]').hasMatch(path) || path.endsWith('/')) {
+        throw FormatException(
+          'Allow-list $where must be an exact file path, not a pattern or a '
+          'folder: $path',
+        );
+      }
+      paths.add(AllowedPath(path: path, reason: text(entry, 'reason', where)));
+    }
+    return AllowList(strings: strings, paths: paths);
+  }
+}
 
 /// Parts of the brand values that are not distinctive: a word like `app` in
 /// `app.acme` or `kz` in `acme.kz` must never become a brand word.
@@ -221,6 +314,14 @@ int checkBrand(
     return 1;
   }
 
+  final AllowList allowList;
+  try {
+    allowList = AllowList.read(File('${root.path}/$_allowListPath'));
+  } on FormatException catch (error) {
+    err.writeln('check_brand: ${error.message}');
+    return 1;
+  }
+
   final tracked = _trackedFiles(root);
   if (tracked == null) {
     err.writeln('check_brand: `git ls-files` failed in ${root.path}.');
@@ -231,6 +332,7 @@ int checkBrand(
     root: root,
     words: words,
     owned: _generatorOwned(root, brandValues),
+    allowList: allowList,
   );
   final result = scanner.scan(tracked);
 
@@ -338,9 +440,19 @@ _GeneratorOwned _generatorOwned(Directory root, Map<String, String> selected) {
 }
 
 final class _ScanResult {
-  _ScanResult(this.occurrences, this.scannedFiles, this.skippedFiles);
+  _ScanResult(
+    this.occurrences,
+    this.scannedFiles,
+    this.skippedFiles,
+    this.allowedOccurrences,
+    this.allowedFiles,
+  );
 
   final List<Occurrence> occurrences;
+
+  /// Brand words the allow-list covers, and the files they sit in.
+  final int allowedOccurrences;
+  final int allowedFiles;
   final int scannedFiles;
   final int skippedFiles;
 }
@@ -381,25 +493,31 @@ const _hashCommentExtensions = {
 };
 
 final class _Scanner {
-  _Scanner({required this.root, required this.words, required this.owned})
-    : _pattern = RegExp(
-        words.map(RegExp.escape).join('|'),
-        caseSensitive: false,
-      ),
-      _ownedPattern = owned.values.isEmpty
-          ? null
-          : RegExp(
-              owned.values.map(RegExp.escape).join('|'),
-              caseSensitive: false,
-            );
+  _Scanner({
+    required this.root,
+    required this.words,
+    required this.owned,
+    required this.allowList,
+  }) : _pattern = RegExp(
+         words.map(RegExp.escape).join('|'),
+         caseSensitive: false,
+       ),
+       _ownedPattern = owned.values.isEmpty
+           ? null
+           : RegExp(
+               owned.values.map(RegExp.escape).join('|'),
+               caseSensitive: false,
+             );
 
   final Directory root;
   final Set<String> words;
   final _GeneratorOwned owned;
+  final AllowList allowList;
   final RegExp _pattern;
   final RegExp? _ownedPattern;
 
   List<String> _tracked = const [];
+  int _allowedCount = 0;
   final _contentCache = <String, String?>{};
 
   _ScanResult scan(List<String> tracked) {
@@ -407,8 +525,27 @@ final class _Scanner {
     final occurrences = <Occurrence>[];
     var scanned = 0;
     var skipped = 0;
+    _allowedCount = 0;
+    final allowedFiles = <String>{};
+    final allowedPaths = {
+      for (final entry in allowList.paths) entry.path: entry,
+    };
     for (final path in tracked) {
       if (_excludedPrefixes.any(path.startsWith)) continue;
+
+      final allowedPath = allowedPaths[path];
+      if (allowedPath != null) {
+        final text = _readText(path);
+        final count =
+            _pattern.allMatches(path).length +
+            (text == null ? 0 : _pattern.allMatches(text).length);
+        allowedPath.uses++;
+        if (count > 0) {
+          _allowedCount += count;
+          allowedFiles.add(path);
+        }
+        continue;
+      }
 
       for (final match in _pattern.allMatches(path)) {
         occurrences.add(
@@ -434,9 +571,17 @@ final class _Scanner {
         continue;
       }
       scanned++;
+      final before = _allowedCount;
       _scanContent(path, text, occurrences);
+      if (_allowedCount > before) allowedFiles.add(path);
     }
-    return _ScanResult(occurrences, scanned, skipped);
+    return _ScanResult(
+      occurrences,
+      scanned,
+      skipped,
+      _allowedCount,
+      allowedFiles.length,
+    );
   }
 
   String? _readText(String path) {
@@ -471,6 +616,7 @@ final class _Scanner {
       var line = lines[index];
       // The lexer must see the original line to keep its state.
       final kinds = lexer?.lex(line);
+      line = _blankAllowed(path, line);
       if (isOwned && _ownedPattern != null && !_looksLikeComment(line)) {
         line = line.replaceAllMapped(
           _ownedPattern,
@@ -511,6 +657,23 @@ final class _Scanner {
         );
       }
     }
+  }
+
+  /// [line] with every allowed exact string of [path] blanked out, so the
+  /// brand words inside it are not matched; any other brand word on the line
+  /// stays and is reported.
+  String _blankAllowed(String path, String line) {
+    var result = line;
+    for (final entry in allowList.strings) {
+      if (entry.path != null && entry.path != path) continue;
+      if (!result.contains(entry.value)) continue;
+      result = result.replaceAllMapped(entry.value, (match) {
+        _allowedCount += _pattern.allMatches(match[0].toString()).length;
+        entry.uses++;
+        return ' ' * match[0].toString().length;
+      });
+    }
+    return result;
   }
 
   /// The category a whole file falls into, or null for source code whose
@@ -759,7 +922,25 @@ void _printSummary(
       '(${result.skippedFiles} binary or lock files skipped; config/ and '
       'test/fixtures/brand/ excluded).',
     )
-    ..writeln();
+    ..writeln(
+      'Allowed (${scanner.allowList.strings.length} string and '
+      '${scanner.allowList.paths.length} path entries of $_allowListPath): '
+      '${result.allowedOccurrences} brand word(s) in '
+      '${result.allowedFiles} file(s).',
+    );
+  final unused = [
+    for (final entry in scanner.allowList.strings)
+      if (entry.uses == 0) 'string "${entry.value}"',
+    for (final entry in scanner.allowList.paths)
+      if (entry.uses == 0) 'path ${entry.path}',
+  ];
+  if (unused.isNotEmpty) {
+    out.writeln(
+      'Allow-list entries that matched nothing (remove them): '
+      '${unused.join(', ')}',
+    );
+  }
+  out.writeln();
 
   if (occurrences.isEmpty) {
     out.writeln('No brand word found outside config/.');

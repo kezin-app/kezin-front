@@ -525,6 +525,173 @@ void main() {
     });
   });
 
+  group('the allow-list', () {
+    const listPath = 'config/brand/allow_list.json';
+
+    void writeList(Map<String, Object?> list) =>
+        write(listPath, jsonEncode(list));
+
+    Map<String, Object?> string(String value, {String? path}) => {
+      'value': value,
+      'reason': 'it lives outside this repository',
+      'path': ?path,
+    };
+
+    test('an allowed exact string is counted as allowed, not reported', () {
+      write(
+        'modules/demo/lib/api.dart',
+        "const host = 'https://api.acme.kz';\n",
+      );
+      writeList({
+        'strings': [string('https://api.acme.kz')],
+      });
+
+      final result = run();
+
+      expect(result.code, 0);
+      expect(result.out, contains('1 brand word(s) in 1 file(s)'));
+      expect(result.out, contains('No brand word found'));
+    });
+
+    test('a brand word next to an allowed string is still reported', () {
+      write(
+        'modules/demo/lib/api.dart',
+        "const host = 'https://api.acme.kz'; // acme only\n"
+            "const other = 'https://api.acme.kz/acmeThing';\n",
+      );
+      writeList({
+        'strings': [string('https://api.acme.kz')],
+      });
+
+      final lines = details();
+
+      expect(lines, hasLength(2));
+      expect(lines, contains(startsWith('modules/demo/lib/api.dart:1:')));
+      expect(lines, contains(startsWith('modules/demo/lib/api.dart:2:')));
+    });
+
+    test(
+      'a string is allowed only as a whole: a longer string is reported',
+      () {
+        write(
+          'modules/demo/lib/api.dart',
+          "const a = 'https://api.acme.kz.x';\n",
+        );
+        writeList({
+          'strings': [string('https://api.acme.kz/')],
+        });
+
+        expect(details(), hasLength(1));
+      },
+    );
+
+    test('a string entry with a path applies to that file only', () {
+      write('modules/demo/lib/a.dart', "const a = 'api.acme.kz';\n");
+      write('modules/demo/lib/b.dart', "const b = 'api.acme.kz';\n");
+      writeList({
+        'strings': [string('api.acme.kz', path: 'modules/demo/lib/a.dart')],
+      });
+
+      final lines = details();
+
+      expect(lines, hasLength(1));
+      expect(lines.single, startsWith('modules/demo/lib/b.dart:1:'));
+    });
+
+    test('a path entry allows that exact file and nothing next to it', () {
+      write('modules/demo/openapi/a.yaml', 'title: Acme API\nurl: acme.kz\n');
+      write('modules/demo/openapi/a.yaml.bak', 'title: Acme API\n');
+      write('modules/demo/openapi/b.yaml', 'title: Acme API\n');
+      writeList({
+        'paths': [
+          {
+            'path': 'modules/demo/openapi/a.yaml',
+            'reason': 'exported by the backend',
+          },
+        ],
+      });
+
+      final result = run(['--details']);
+      final lines = details();
+
+      expect(result.out, contains('2 brand word(s) in 1 file(s)'));
+      expect(lines, hasLength(2));
+      expect(
+        lines.any((line) => line.startsWith('modules/demo/openapi/a.yaml:')),
+        isFalse,
+      );
+    });
+
+    test('an entry without a reason is refused', () {
+      writeList({
+        'strings': [
+          {'value': 'api.acme.kz'},
+        ],
+      });
+
+      final result = run();
+
+      expect(result.code, 1);
+      expect(result.err, contains('needs a non-empty "reason"'));
+    });
+
+    test('a pattern or a folder is not an exact path', () {
+      for (final path in ['modules/demo/**', 'modules/demo/openapi/']) {
+        writeList({
+          'paths': [
+            {'path': path, 'reason': 'x'},
+          ],
+        });
+
+        final result = run();
+
+        expect(result.code, 1, reason: path);
+        expect(result.err, contains('exact file path'), reason: path);
+      }
+    });
+
+    test('entries that matched nothing are listed', () {
+      write('modules/demo/lib/a.dart', 'const a = 1;\n');
+      writeList({
+        'strings': [string('gone.acme.kz')],
+        'paths': [
+          {'path': 'modules/demo/lib/gone.dart', 'reason': 'x'},
+        ],
+      });
+
+      final result = run();
+
+      expect(result.out, contains('matched nothing'));
+      expect(result.out, contains('gone.acme.kz'));
+      expect(result.out, contains('modules/demo/lib/gone.dart'));
+    });
+
+    test('the allow-list of the repository is exact: every entry has a '
+        'reason and an exact path or string', () {
+      final list = jsonDecode(
+        File('${workspace.path}/$listPath').readAsStringSync(),
+      ) as Map<String, Object?>;
+
+      for (final entry
+          in (list['strings'] as List? ?? const [])
+              .cast<Map<String, Object?>>()) {
+        expect('${entry['reason']}'.trim(), isNotEmpty);
+        expect('${entry['value']}'.trim(), isNotEmpty);
+      }
+      for (final entry
+          in (list['paths'] as List? ?? const [])
+              .cast<Map<String, Object?>>()) {
+        expect('${entry['reason']}'.trim(), isNotEmpty);
+        expect('${entry['path']}', isNot(contains('*')));
+        expect(
+          File('${workspace.path}/${entry['path']}').existsSync(),
+          isTrue,
+          reason: '${entry['path']} is not a file',
+        );
+      }
+    });
+  });
+
   test('the real repository runs in report mode and exits 0', () async {
     final result = await runDartScript(
       workspace,

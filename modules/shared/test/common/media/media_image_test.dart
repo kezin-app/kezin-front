@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/src/common/media/media_image.dart';
 
 void main() {
-  const base = 'https://api.kezin.app/v1/';
+  const base = 'https://api.example.test/v1/';
 
   test('a media URL gives a disk-cached provider of the resolved URL', () {
     final image = resolveMediaImage('/media/a.png', baseUrl: base);
@@ -14,7 +14,7 @@ void main() {
       isA<CachedNetworkImageProvider>().having(
         (provider) => provider.url,
         'url',
-        'https://api.kezin.app/media/a.png',
+        'https://api.example.test/media/a.png',
       ),
     );
   });
@@ -22,7 +22,7 @@ void main() {
   test('the same URL gives equal providers, so the cache serves it again', () {
     final first = resolveMediaImage('/media/a.png', baseUrl: base);
     final second = resolveMediaImage(
-      'https://api.kezin.app/media/a.png',
+      'https://api.example.test/media/a.png',
       baseUrl: base,
     );
     expect(second, first);
@@ -47,7 +47,7 @@ void main() {
       isA<CachedNetworkImageProvider>().having(
         (provider) => provider.cacheKey,
         'cacheKey',
-        'https://api.kezin.app/media/a.png#1',
+        'https://api.example.test/media/a.png#1',
       ),
     );
     expect(updated, isNot(old));

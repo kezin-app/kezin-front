@@ -45,7 +45,7 @@ enum KezinParticipantRole {
 /// one line with ellipsis, then the trailing control of [role]: More Vert
 /// ([onMore]), `Button/Text` [declineLabel] + `Button/Primary`
 /// [approveLabel] (Small), or `Shared/Checkbox` ([attended]). With [onTap]
-/// (open the profile) the row is a button with the Kezin state layers and
+/// (open the profile) the row is a button with the standard state layers and
 /// focus ring; the trailing controls are separate Tab stops and never tap
 /// the row. Decline and Approve are announced with the person's name; when
 /// they would leave the name less than `KezinSize.participantNameMinWidth`

@@ -66,7 +66,9 @@ void main() {
     });
   }
 
-  testWidgets('alert opens a Kezin alert that OK closes', (tester) async {
+  testWidgets('alert opens a design-system alert that OK closes', (
+    tester,
+  ) async {
     await _pumpAndHandle(tester, FailureType.alert);
     await tester.pumpAndSettle();
     final sheet = find.byType(KezinBottomSheet<void>);

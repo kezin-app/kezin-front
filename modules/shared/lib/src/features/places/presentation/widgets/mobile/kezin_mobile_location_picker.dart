@@ -18,7 +18,7 @@ import 'package:shared/src/features/places/presentation/widgets/common/kezin_loc
 ///
 /// It is the body of a full-screen route the screen opens above the form
 /// (an overlay, decision L6); the route owns the safe area and the
-/// keyboard inset. Kezin computes no address here: the screen searches,
+/// keyboard inset. The app computes no address here: the screen searches,
 /// geocodes and decides the status.
 class KezinMobileLocationPicker extends StatelessWidget {
   const KezinMobileLocationPicker({
@@ -71,7 +71,7 @@ class KezinMobileLocationPicker extends StatelessWidget {
   /// The screen's place search for a typed query: an editable
   /// `KezinCombobox` («Название или адрес») whose menu is the overlay of the
   /// matching catalog places and geocoded addresses, loading, empty and
-  /// failure (decision L4). Shown in every status. Kezin geocodes nothing
+  /// failure (decision L4). Shown in every status. The app geocodes nothing
   /// here.
   final Widget search;
 

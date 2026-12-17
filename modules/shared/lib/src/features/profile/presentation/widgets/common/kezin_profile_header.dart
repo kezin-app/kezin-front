@@ -93,7 +93,7 @@ class KezinProfileHeader extends StatelessWidget {
   /// Figma `Name`.
   final String name;
 
-  /// Figma `Meta`: city, time on Kezin, languages; null hides it.
+  /// Figma `Meta`: city, time in the app, languages; null hides it.
   final String? meta;
 
   /// Figma `Show Commercial`: the Commercial badge text; null hides it.

@@ -14,7 +14,7 @@ void main() {
 
   final theme = KezinTheme.light();
   const tagline = 'Less scrolling. More living.';
-  const copyright = '© 2026 Kezin · Алматы';
+  const copyright = '© 2026 Example · Алматы';
 
   final opened = <String>[];
 

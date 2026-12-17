@@ -6,7 +6,7 @@ import 'package:shared/src/features/shell/presentation/widgets/common/kezin_foot
 /// `Product/Desktop/Footer`: the footer of the public web pages from 1024
 /// wide (landing, rules, about); not used in the app or the admin.
 ///
-/// On `Surface`, padding 32, gap 16: the wordmark «kezin»
+/// On `Surface`, padding 32, gap 16: the wordmark
 /// (`headline/medium`) with the [tagline] (`title/large`, filling the
 /// row and wrapping), then the [links] as `Shared/Link`s separated by «·»
 /// (wrapping to new lines; the separators are hidden from screen readers)
@@ -31,7 +31,7 @@ class KezinDesktopFooter extends StatelessWidget {
   /// Figma «О проекте · Правила сообщества · Поддержка».
   final List<KezinFooterLink> links;
 
-  /// Figma «© 2026 Kezin · Алматы»; null hides it.
+  /// Figma «© 2026 … · Алматы»; null hides it.
   final String? copyright;
 
   @override

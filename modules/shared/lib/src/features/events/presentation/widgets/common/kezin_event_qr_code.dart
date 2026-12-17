@@ -21,7 +21,7 @@ enum KezinQrCodeState {
 /// `Product/Shared/QRCode`: the event code the organizer shows for QR
 /// check-in (BRQ-06 S1, R2).
 ///
-/// [data] is the opaque token from the backend, readable only by the Kezin
+/// [data] is the opaque token from the backend, readable only by the app's
 /// scanner (decision Q1); the component encodes it with error correction M
 /// (once per [data]) and knows nothing about its meaning. A square plate
 /// (Corner/Large) that fills the width; the code is centred on it, its

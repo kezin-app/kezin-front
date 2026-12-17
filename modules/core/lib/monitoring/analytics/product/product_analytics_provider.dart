@@ -6,7 +6,7 @@ import 'package:core/monitoring/analytics/product/product_analytics_event.dart';
 import 'package:core/monitoring/analytics/product/product_analytics_item.dart';
 import 'package:core/monitoring/analytics/product/product_analytics_sender.dart';
 
-/// Anonymous daily counters on Kezin's own backend (Story 103.10, BRQ-14 S4).
+/// Anonymous daily counters on the app's own backend (Story 103.10, BRQ-14 S4).
 ///
 /// Counts [ProductAnalyticsEvent]s per hour and parameters, and sends at most
 /// one batch per [flushInterval] or on [flush] (the app going to the

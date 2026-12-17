@@ -5,19 +5,19 @@ void main() {
   test('two staff values with the same fields are equal', () {
     const first = AdminCurrentStaff(
       userId: 'staff-1',
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       displayName: 'Admin',
       role: AdminStaffRole.admin,
     );
     const same = AdminCurrentStaff(
       userId: 'staff-1',
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       displayName: 'Admin',
       role: AdminStaffRole.admin,
     );
     const otherRole = AdminCurrentStaff(
       userId: 'staff-1',
-      email: 'admin@kezin.test',
+      email: 'admin@example.test',
       displayName: 'Admin',
       role: AdminStaffRole.support,
     );

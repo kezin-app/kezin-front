@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Pumps [child] as the body (or with [bottom], as the bottom navigation
-/// bar of an `extendBody` scaffold) of a light Kezin app of [size] with
+/// bar of an `extendBody` scaffold) of a light themed app of [size] with
 /// English strings, the given [padding] and [viewInsets], [direction] and
 /// [textScale].
 Future<void> pumpShell(

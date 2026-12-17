@@ -4,14 +4,14 @@ import 'package:shared/src/common/branding/brand_wordmark.dart';
 import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 /// `Product/Mobile/Header`: the top of a main section of the app — the
-/// Kezin wordmark, an optional greeting, the city and actions.
+/// brand wordmark, an optional greeting, the city and actions.
 ///
 /// A row on `Surface` with padding 16 and gap 16 under the top safe area:
-/// the wordmark «kezin» (`headline/medium`, Figma `Show Logo`), [greeting]
+/// the wordmark (`headline/medium`, Figma `Show Logo`), [greeting]
 /// (`title/large-emphasized`, filling the row, two lines at most; Figma
 /// `Show Greeting` / `Greeting`), [city] (`MapPin` 20 and `body/medium`,
 /// Figma `City`, at most half the row) and [actions]. With [onCityPressed]
-/// the city is a `KezinPressable` (at least 48 high, Kezin state layers and
+/// the city is a `KezinPressable` (at least 48 high, standard state layers and
 /// focus ring) with the hint «Выбрать город». Without a width bound the
 /// header takes the Figma 440.
 /// Sections are switched only by `KezinBottomNavigation`; tabs inside a

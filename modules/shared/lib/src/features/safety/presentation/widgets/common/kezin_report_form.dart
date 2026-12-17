@@ -4,7 +4,7 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 import 'package:shared/src/features/safety/presentation/widgets/common/kezin_report_reason.dart';
 
 /// `Product/Shared/ReportForm` (`Step=Form`): the report on an event, a
-/// person, a profile photo, a chat message or Kezin itself (BRQ-11 S1;
+/// person, a profile photo, a chat message or the app itself (BRQ-11 S1;
 /// BRQ-09 S2). `Step=Sent` is `KezinReportSent`.
 ///
 /// Content only (decision C1): the screen or sheet gives the surface,
@@ -16,7 +16,7 @@ import 'package:shared/src/features/safety/presentation/widgets/common/kezin_rep
 /// `Shared/TextArea` [comment] (20–1 000 characters, the screen's limits
 /// and messages), the optional screenshots text button, the checkboxes
 /// «happened offline» (with the screen's [offlineDate] field while
-/// ticked), «Kezin may contact me» and, with [blockLabel], «Also block»
+/// ticked), «may contact me» and, with [blockLabel], «Also block»
 /// (BRQ-09 A8), the [note] (`body/small`: the identity warning of BRQ-11
 /// R4), the optional 112 hint ([emergencyTitle], BRQ-11 A5) as a Warning
 /// banner, and the full-width `Button/Primary` [submitLabel] and
@@ -100,7 +100,7 @@ class KezinReportForm extends StatelessWidget {
   /// The screen's date field, shown while [offline] is ticked.
   final Widget? offlineDate;
 
-  /// «Kezin может связаться со мной».
+  /// «может связаться со мной».
   final String contactLabel;
   final String? contactDescription;
   final bool contact;

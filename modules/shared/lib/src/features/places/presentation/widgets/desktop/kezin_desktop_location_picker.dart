@@ -69,7 +69,7 @@ class KezinDesktopLocationPicker extends StatelessWidget {
   /// The screen's place search for a typed query: an editable
   /// `KezinCombobox` («Название или адрес») whose menu is the overlay of the
   /// matching catalog places and geocoded addresses, loading, empty and
-  /// failure (decision L4). Shown in every status. Kezin geocodes nothing
+  /// failure (decision L4). Shown in every status. The app geocodes nothing
   /// here.
   final Widget search;
 

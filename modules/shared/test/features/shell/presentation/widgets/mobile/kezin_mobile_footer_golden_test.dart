@@ -1,3 +1,4 @@
+import 'package:brand/brand.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
@@ -17,7 +18,7 @@ void main() {
       for (final label in ['О проекте', 'Правила сообщества', 'Поддержка'])
         KezinFooterLink(label: label, onPressed: () {}),
     ],
-    copyright: '© 2026 Kezin · Алматы',
+    copyright: '© 2026 ${BrandConfig.appName} · Алматы',
   );
 
   group('KezinMobileFooter goldens', () {

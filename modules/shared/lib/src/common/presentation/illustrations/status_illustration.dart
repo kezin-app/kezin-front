@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/gen/assets.gen.dart';
 import 'package:shared/src/common/presentation/illustrations/illustration_colors.dart';
 
-/// The generic status scenes of the Kezin Figma file: one value per `Type`
+/// The generic status scenes of the Figma file: one value per `Type`
 /// of `Shared/Illustration/Status` (page `01 — Base · Shared`) that no single
 /// feature owns, named after it in lowerCamelCase. The scenes that one
 /// feature module shows alone (`Blocked` and `Deleting` in `client_profile`,
