@@ -871,6 +871,43 @@ void main() {
       );
     });
 
+    test('--build-root blanks the checkout path out of compiled text', () {
+      File('${built.path}/libapp.so').writeAsBytesSync([
+        0,
+        ...'file:///work/acme/acme/lib/main.dart'.codeUnits,
+        0,
+      ]);
+
+      expect(runBuilt([]).code, 1);
+      expect(runBuilt(['--build-root', '/work/acme/acme']).code, 0);
+
+      File('${built.path}/b.js').writeAsStringSync("n='Acme';");
+      expect(runBuilt(['--build-root', '/work/acme/acme']).code, 1);
+    });
+
+    test('--forbid-images finds an image copied from the real brand', () {
+      final picture = List<int>.generate(2000, (i) => i % 251);
+      File('${root.path}/real/icon.png')
+        ..parent.createSync(recursive: true)
+        ..writeAsBytesSync(picture);
+      File('${built.path}/res/ic.png')
+        ..parent.createSync(recursive: true)
+        ..writeAsBytesSync(List<int>.generate(2000, (i) => (i + 1) % 251));
+      File('${built.path}/tiny.png').writeAsBytesSync([1, 2, 3]);
+      File('${root.path}/real/tiny.png').writeAsBytesSync([1, 2, 3]);
+      final args = ['--forbid-images', '${root.path}/real'];
+
+      expect(runBuilt(args).code, 0);
+
+      File('${built.path}/res/copy.png').writeAsBytesSync(picture);
+      final result = runBuilt(args);
+
+      expect(result.code, 1);
+      expect(result.out, contains('/res/copy.png  (image identical'));
+      expect(result.out, isNot(contains('/res/ic.png')));
+      expect(result.out, isNot(contains('tiny.png')));
+    });
+
     test('--expect and --ignore need --built, and the folder must exist', () {
       expect(run(['--expect', 'x']).code, 64);
       expect(run(['--ignore', 'x']).code, 64);

@@ -105,12 +105,16 @@ logos and admin icons), runs `make DART=dart config client-identity`, runs
 `check_brand` with the real brand's words over the sources, builds the admin web
 app and the client Android debug APK, and then runs
 `check_brand --built <dir> [--ignore <suffix>] [--expect <text>]` over the web
-build and the unpacked APK. `--built` reads every file as ASCII and UTF-16 text
-runs (binary files included), applies the allow-list strings (an entry bound to a
-source file also covers the web file copied from it) and fails on any other
-hit; `--expect` fails unless the dummy name is in the output, `--ignore` skips
-`kernel_blob.bin`, the debug Dart snapshot that embeds source text and the
-absolute checkout path (the source check covers it). The job runs only when the
+build and the unpacked APK. `--built` reads every file as ASCII and UTF-16 text runs (binary files included),
+applies the allow-list strings (an entry bound to a source file also covers the
+web file copied from it) and fails on any other hit. `--build-root <dir>` blanks
+the checkout path, which compiled code embeds, out of the text. `--expect`
+fails unless the dummy name is in the output. `--forbid-images <dir>` fails when
+an image (1 KB or larger) of the build is byte for byte identical to an image of
+the real brand (the job saves them from `HEAD` before the dummy brand is
+applied); `--ignore <suffix>` skips files. The APK is a release build, so the
+compiled Dart code (`libapp.so`) is scanned; it needs no secrets because
+Gradle signs with the debug key when there is no `key.properties`. The job runs only when the
 scope job sees a change in `config/`, `tool/`, `test/fixtures/brand/`, the
 Makefile, `pubspec.*`, `.github/`, `apps/`, `modules/shared/` or an
 `android/`, `ios/` or `web/` folder; the gate accepts the skip only then.

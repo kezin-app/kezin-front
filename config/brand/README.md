@@ -283,15 +283,11 @@ Changing the name, bundle id or any other brand value needs `make config`;
 changing an icon or splash image or config needs `make client-identity`. Commit
 the generated files.
 
-`flutter_launcher_icons` does not touch the fallback icons, which are copies of
-the production icons. Copy them again after regenerating the production icon:
-
-- `ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-<size>.png` from
-  `AppIcon-production.appiconset/AppIcon-production-<size>.png`; the sizes
-  the universal set no longer has (`@1x` of 20, 29, 40 and 76) are resized
-  from `AppIcon-production-1024x1024@1x.png`;
-- `android/app/src/main/res/mipmap-<density>/ic_launcher.png` from
-  `android/app/src/production/res/mipmap-<density>/ic_launcher.png`.
+There are no fallback icons: every build has a flavor, and the plain iOS
+Debug, Release and Profile configurations include the production identity
+(`ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-production`), so the icons and
+launch screens exist per flavor only and are all written by
+`make client-identity`.
 
 ## Adding a flavor
 
@@ -322,9 +318,7 @@ relevant pull request and proves that nothing else holds the old brand.
 3. `make config`: writes the identity xcconfig, deep-link hosts, entitlements,
    permission strings and the admin web files from steps 1 and 2.
 4. `make client-identity`: regenerates the launcher icons and splash screens of
-   both flavors from the images. Then copy the production icon over the
-   fallback icons (the two folders listed under "Launcher icon"), which this
-   command does not touch.
+   both flavors from the images.
 5. `config/env/<app>/config.<flavor>.json`: the API URL and other environment
    values (not brand values).
 6. `config/design/{Light,Dark}.tokens.json` (the Figma export) and run
@@ -348,8 +342,9 @@ Stated exceptions, changed by hand outside `config/` (decisions D16, D31, D1):
 - Signing and store accounts (Fastlane, keystores, Apple team) are CI secrets,
   not files in the repository.
 
-Found while building the dummy brand: nothing outside `config/` needed a
-change beyond these exceptions, except that the debug APK embeds the source
-text and the absolute checkout path in `kernel_blob.bin`, which the job skips
-(the source check covers it), and that the fallback icons of step 4 stay the
-old brand's until copied by hand.
+Found while building the dummy brand: the old brand's launcher and launch
+images were also left in unused fallback copies (`AppIcon.appiconset`,
+`LaunchImage.imageset`, `LaunchScreen.storyboard`, `src/main/res/mipmap-*`);
+they were deleted, and the dummy-brand job now fails when an image of the built
+apps is identical to an image of the real brand. Nothing else outside `config/`
+needed a change beyond the exceptions above.

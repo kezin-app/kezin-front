@@ -44,10 +44,16 @@ jobs:
       - name: Set up Flutter workspace once
         uses: ./.github/actions/setup-flutter
 
-      - name: Keep the real brand words, then apply the dummy brand
+      - name: Keep the real brand words and images, then apply the dummy brand
         run: |
           set -euo pipefail
           cp config/brand/brand.production.json "${RUNNER_TEMP}/real-brand.json"
+          # Every image the real brand owns (sources and generated icons,
+          # logos and splash images), to find a leftover in the built apps.
+          mkdir "${RUNNER_TEMP}/real-images"
+          git archive HEAD config/brand apps/client_app/android \
+            apps/client_app/ios apps/admin_app/web |
+            tar --extract --directory "${RUNNER_TEMP}/real-images"
           # The dummy brand mirrors config/brand/: both flavors, the logos and
           # the admin icons, all neutral images of its own.
           cp -R test/fixtures/brand/config/brand/. config/brand/
@@ -80,7 +86,10 @@ jobs:
       - name: Build the client Android app with the dummy brand
         working-directory: apps/client_app
         run: |
-          flutter build apk --debug --flavor production \
+          # A release build compiles the Dart code to libapp.so, which is what
+          # ships and what the check scans. It needs no secrets: without a
+          # key.properties file the Gradle build signs with the debug key.
+          flutter build apk --release --flavor production \
             --dart-define-from-file=../../config/env/client/config.example.json \
             --dart-define-from-file=../../config/brand/brand.production.json
 
@@ -88,19 +97,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "${RUNNER_TEMP}/apk"
-          unzip -q apps/client_app/build/app/outputs/flutter-apk/app-production-debug.apk \
+          unzip -q apps/client_app/build/app/outputs/flutter-apk/app-production-release.apk \
             -d "${RUNNER_TEMP}/apk"
 
-      - name: Check the built apps hold no word of the real brand
+      - name: Check the built apps hold no word and no image of the real brand
         run: |
-          # kernel_blob.bin is the debug Dart snapshot: it embeds the source
-          # text and the absolute path of the checkout, which the source
-          # check above already covers. Every other file of the APK and of
-          # the web build is scanned, binary files included.
+          # Every file of the APK and of the web build is scanned, binary
+          # files included. The checkout path is compiled into libapp.so and
+          # names where the build ran, so it is blanked out. No image of the
+          # build may be identical to one of the real brand.
           dart run tool/validation/check_brand.dart \
             --brand-file "${RUNNER_TEMP}/real-brand.json" \
             --built "${RUNNER_TEMP}/apk" \
             --built apps/admin_app/build/web \
-            --ignore /kernel_blob.bin \
+            --build-root "${GITHUB_WORKSPACE}" \
+            --forbid-images "${RUNNER_TEMP}/real-images" \
             --expect "Example App" \
             --expect "Example Admin"

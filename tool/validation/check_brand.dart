@@ -39,6 +39,18 @@ Options:
                        snapshot that embeds the source text and the absolute
                        path of the checkout; the source scan covers it.
                        Repeatable.
+  --forbid-images <dir>
+                       With --built: fail when an image file of the build
+                       (png, jpg, webp, ico, 1 KB or larger) is byte for byte
+                       identical to an image under <dir>, a copy of the real
+                       brand's icons, logos and splash images. Images carry no
+                       searchable word, so this finds a leftover picture.
+                       Repeatable.
+  --build-root <dir>   With --built: the folder the build ran in. Its path is
+                       blanked out of the text, because compiled code embeds
+                       the absolute path of the checkout (a runner's checkout
+                       folder carries the repository name), which names where
+                       the build ran and not the app. Repeatable.
   --expect <text>      With --built: fail unless <text> appears in the output
                        (for example the name of the dummy brand). Repeatable.
   --root <path>        Repository root. Defaults to auto-detection.
@@ -276,6 +288,8 @@ int checkBrand(
   final builtDirs = <String>[];
   final expected = <String>[];
   final ignored = <String>[];
+  final forbiddenImages = <String>[];
+  final buildRoots = <String>[];
   String? brandPath;
   String? rootPath;
   for (var i = 0; i < arguments.length; i++) {
@@ -292,6 +306,16 @@ int checkBrand(
           return _usageError(err, 'Missing value after --ignore.');
         }
         ignored.add(arguments[++i]);
+      case '--build-root':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --build-root.');
+        }
+        buildRoots.add(Directory(arguments[++i]).absolute.path);
+      case '--forbid-images':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --forbid-images.');
+        }
+        forbiddenImages.add(arguments[++i]);
       case '--expect':
         if (i + 1 >= arguments.length) {
           return _usageError(err, 'Missing value after --expect.');
@@ -350,14 +374,23 @@ int checkBrand(
     return 1;
   }
 
-  if ((expected.isNotEmpty || ignored.isNotEmpty) && builtDirs.isEmpty) {
-    return _usageError(err, '--expect and --ignore need --built.');
+  if ((expected.isNotEmpty ||
+          ignored.isNotEmpty ||
+          forbiddenImages.isNotEmpty ||
+          buildRoots.isNotEmpty) &&
+      builtDirs.isEmpty) {
+    return _usageError(
+      err,
+      '--expect, --ignore, --forbid-images and --build-root need --built.',
+    );
   }
   if (builtDirs.isNotEmpty) {
     return _checkBuilt(
       builtDirs,
       expected,
       ignored,
+      forbiddenImages,
+      buildRoots,
       words: words,
       allowList: allowList,
       out: out,
@@ -454,7 +487,9 @@ List<String> _unusedEntries(AllowList list) => [
 int _checkBuilt(
   List<String> directories,
   List<String> expected,
-  List<String> ignored, {
+  List<String> ignored,
+  List<String> forbiddenImages,
+  List<String> buildRoots, {
   required Set<String> words,
   required AllowList allowList,
   required StringSink out,
@@ -468,6 +503,24 @@ int _checkBuilt(
   final found = <String>{};
   var files = 0;
   var allowed = 0;
+  final forbidden = <int, List<List<int>>>{};
+  for (final directory in forbiddenImages) {
+    final dir = Directory(directory);
+    if (!dir.existsSync()) {
+      err.writeln(
+        'check_brand: --forbid-images folder does not exist: $directory',
+      );
+      return 1;
+    }
+    for (final entity in dir.listSync(recursive: true, followLinks: false)) {
+      if (entity is! File || !_isImage(entity.path)) continue;
+      final bytes = entity.readAsBytesSync();
+      if (bytes.length >= _minImageBytes) {
+        forbidden.putIfAbsent(bytes.length, () => []).add(bytes);
+      }
+    }
+  }
+
   for (final directory in directories) {
     final dir = Directory(directory);
     if (!dir.existsSync()) {
@@ -479,6 +532,15 @@ int _checkBuilt(
       final name = entity.path.substring(dir.path.length);
       if (ignored.any(name.endsWith)) continue;
       files++;
+      if (_isImage(name)) {
+        final bytes = entity.readAsBytesSync();
+        final same = forbidden[bytes.length] ?? const <List<int>>[];
+        if (same.any((candidate) => _sameBytes(candidate, bytes))) {
+          findings.add(
+            "$name  (image identical to one of the real brand's images)",
+          );
+        }
+      }
       if (pattern.hasMatch(name)) findings.add('$name  (file name)');
       // An entry bound to a source file also covers the build output file
       // that copies it unchanged (a web file under `web/`).
@@ -491,6 +553,9 @@ int _checkBuilt(
           if (run.contains(text)) found.add(text);
         }
         var rest = run;
+        for (final buildRoot in buildRoots) {
+          rest = rest.replaceAll(buildRoot, ' ' * buildRoot.length);
+        }
         for (final entry in entries) {
           if (!rest.contains(entry.value)) continue;
           rest = rest.replaceAll(entry.value, ' ' * entry.value.length);
@@ -545,6 +610,21 @@ int _checkBuilt(
     );
   }
   return 1;
+}
+
+const _minImageBytes = 1024;
+
+bool _isImage(String path) => RegExp(
+  r'\.(png|jpe?g|webp|ico)$',
+  caseSensitive: false,
+).hasMatch(path);
+
+bool _sameBytes(List<int> first, List<int> second) {
+  if (first.length != second.length) return false;
+  for (var i = 0; i < first.length; i++) {
+    if (first[i] != second[i]) return false;
+  }
+  return true;
 }
 
 /// Printable text runs of [bytes], ASCII and UTF-16LE, at least four long.
