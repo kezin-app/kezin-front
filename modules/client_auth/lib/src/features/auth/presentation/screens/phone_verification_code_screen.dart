@@ -86,10 +86,10 @@ class _PhoneVerificationCodeScreenState
           case PhoneAlreadyVerified():
             context.finishPhoneVerification(verified: true);
           case PhoneVerified():
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: context.l10n.phoneVerificationDone,
-              tone: KezinSnackbarTone.success,
+              tone: DsSnackbarTone.success,
             );
             context.finishPhoneVerification(verified: true);
           case final PhoneLinkRequired link:
@@ -103,10 +103,10 @@ class _PhoneVerificationCodeScreenState
           case OtpCodeInvalidFailure() || OtpCodeUnusableFailure():
             _controller.clear();
           default:
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.authMessage(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
         }
       default:
@@ -135,10 +135,10 @@ class _PhoneVerificationCodeScreenState
               onBack: router.maybePop,
             );
           default:
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.authMessage(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
         }
       default:
@@ -149,8 +149,8 @@ class _PhoneVerificationCodeScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     return MultiBlocListener(
       listeners: [
         BlocListener<PhoneVerificationCodeBloc, PhoneVerificationCodeState>(
@@ -173,13 +173,13 @@ class _PhoneVerificationCodeScreenState
           final verifying = state.status.isLoading;
           final codeLength = state.request.codeLength;
           return Scaffold(
-            appBar: KezinAppBar(title: l10n.authCodeTitle),
+            appBar: DsAppBar(title: l10n.authCodeTitle),
             body: SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                padding: const EdgeInsets.all(DsSpacing.spacing16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: DsSpacing.spacing16,
                   children: [
                     Text(
                       l10n.authCodeSentTo(authPhoneText(state.phone)),
@@ -187,7 +187,7 @@ class _PhoneVerificationCodeScreenState
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
-                    KezinOtpInput(
+                    DsOtpInput(
                       length: codeLength,
                       label: l10n.authCodeLabel,
                       controller: _controller,
@@ -196,10 +196,10 @@ class _PhoneVerificationCodeScreenState
                       // The load shows on the Continue button alone; the
                       // field only stops taking digits meanwhile.
                       availability: unusable
-                          ? KezinFieldAvailability.disabled
+                          ? DsFieldAvailability.disabled
                           : verifying
-                          ? KezinFieldAvailability.readOnly
-                          : KezinFieldAvailability.enabled,
+                          ? DsFieldAvailability.readOnly
+                          : DsFieldAvailability.enabled,
                       onChanged: (_) => context
                           .read<PhoneVerificationCodeBloc>()
                           .add(const PhoneVerificationCodeEvent.edited()),
@@ -219,7 +219,7 @@ class _PhoneVerificationCodeScreenState
                     ),
                     ValueListenableBuilder<TextEditingValue>(
                       valueListenable: _controller,
-                      builder: (context, value, _) => KezinButton(
+                      builder: (context, value, _) => DsButton(
                         label: l10n.authCodeSubmit,
                         loading: verifying,
                         onPressed: value.text.length == codeLength && !unusable

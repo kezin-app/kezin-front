@@ -23,7 +23,7 @@ abstract final class AppVersionEditDialog {
   }) async {
     final bloc = context.read<AppVersionSaveBloc>()
       ..add(const SubmitResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -109,23 +109,23 @@ class _AppVersionEditDialogContentState
         final busy = state.status.isLoading;
         final failure = state.failure;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.appVersionDialogTitle(platform),
             description: l10n.appVersionDialogDescription,
-            tone: KezinOverlayTone.warning,
-            primaryAction: KezinOverlayAction<bool>(
+            tone: DsOverlayTone.warning,
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.appVersionSave,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.legalCancel,
               enabled: !busy,
               closes: false,
@@ -133,9 +133,9 @@ class _AppVersionEditDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextField(
+                DsTextField(
                   label: l10n.appVersionLatest,
                   controller: _latest,
                   helperText: l10n.appVersionFormatHelper,
@@ -144,7 +144,7 @@ class _AppVersionEditDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.appVersionMinimum,
                   controller: _minimum,
                   helperText: l10n.appVersionMinimumHelper,
@@ -153,7 +153,7 @@ class _AppVersionEditDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.appVersionStoreUrl,
                   controller: _store,
                   errorText: _invalid && _badStore
@@ -162,8 +162,8 @@ class _AppVersionEditDialogContentState
                   availability: availability,
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.legalErrorTitle,
                     message: failure.appConfigMessage(l10n),
                   ),

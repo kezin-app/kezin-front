@@ -1,5 +1,5 @@
-import 'package:client_events/src/common/invitation_reports/data/api/kezin_invitation_spam_report_api.dart';
-import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart';
+import 'package:client_events/src/common/invitation_reports/data/api/invitation_spam_report_api.dart';
+import 'package:client_events/src/common/invitations/data/api/invitations_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -8,12 +8,12 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class InvitationApiModule {
   @lazySingleton
-  KezinInvitationsApi invitationsApi(
+  InvitationsApi invitationsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinInvitationsApi.new);
+  ) => apiClient.createGeneratedClient(InvitationsApi.new);
 
   @lazySingleton
-  KezinInvitationSpamReportApi invitationSpamReportApi(
+  InvitationSpamReportApi invitationSpamReportApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinInvitationSpamReportApi.new);
+  ) => apiClient.createGeneratedClient(InvitationSpamReportApi.new);
 }

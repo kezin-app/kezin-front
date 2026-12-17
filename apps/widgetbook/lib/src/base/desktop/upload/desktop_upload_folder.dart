@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Desktop / Upload`: `Desktop/FileUpload` and
@@ -54,30 +54,30 @@ abstract final class DesktopUploadFolder {
 
   static const String cancel = 'Отмена';
 
-  static const Map<KezinPhotoUploadStatus, String> photoStatusTexts = {
-    KezinPhotoUploadStatus.selected: 'Готово к загрузке',
-    KezinPhotoUploadStatus.uploading: 'Загружаем фото…',
-    KezinPhotoUploadStatus.uploaded: 'Фото загружено',
-    KezinPhotoUploadStatus.error: 'Не удалось загрузить фото.',
+  static const Map<DsPhotoUploadStatus, String> photoStatusTexts = {
+    DsPhotoUploadStatus.selected: 'Готово к загрузке',
+    DsPhotoUploadStatus.uploading: 'Загружаем фото…',
+    DsPhotoUploadStatus.uploaded: 'Фото загружено',
+    DsPhotoUploadStatus.error: 'Не удалось загрузить фото.',
   };
 
   /// Figma `Status` × `Interaction=Drag Over` of `Desktop/FileUpload`:
   /// (status, drag over).
-  static const Map<String, (KezinFileUploadStatus, bool)> fileVariants = {
-    'Idle': (KezinFileUploadStatus.idle, false),
-    'Drag Over': (KezinFileUploadStatus.idle, true),
-    'Uploading': (KezinFileUploadStatus.uploading, false),
-    'Uploaded': (KezinFileUploadStatus.uploaded, false),
-    'Error': (KezinFileUploadStatus.error, false),
+  static const Map<String, (DsFileUploadStatus, bool)> fileVariants = {
+    'Idle': (DsFileUploadStatus.idle, false),
+    'Drag Over': (DsFileUploadStatus.idle, true),
+    'Uploading': (DsFileUploadStatus.uploading, false),
+    'Uploaded': (DsFileUploadStatus.uploaded, false),
+    'Error': (DsFileUploadStatus.error, false),
   };
 
   /// Figma `Status` of `Desktop/PhotoUpload`.
-  static const Map<String, KezinPhotoUploadStatus> photoVariants = {
-    'Empty': KezinPhotoUploadStatus.empty,
-    'Selected': KezinPhotoUploadStatus.selected,
-    'Uploading': KezinPhotoUploadStatus.uploading,
-    'Uploaded': KezinPhotoUploadStatus.uploaded,
-    'Error': KezinPhotoUploadStatus.error,
+  static const Map<String, DsPhotoUploadStatus> photoVariants = {
+    'Empty': DsPhotoUploadStatus.empty,
+    'Selected': DsPhotoUploadStatus.selected,
+    'Uploading': DsPhotoUploadStatus.uploading,
+    'Uploaded': DsPhotoUploadStatus.uploaded,
+    'Error': DsPhotoUploadStatus.error,
   };
 
   static List<WidgetbookComponent> components() => [
@@ -98,8 +98,8 @@ abstract final class DesktopUploadFolder {
           builder: (context) {
             void callback() {}
             return ActionStage(
-              width: KezinSize.fileUploadDefaultWidth,
-              child: KezinFileUpload(
+              width: DsSize.fileUploadDefaultWidth,
+              child: DsFileUpload(
                 title: fileTitle,
                 uploadedTitle: fileUploadedTitle,
                 description: filePrompt,
@@ -140,8 +140,8 @@ abstract final class DesktopUploadFolder {
           builder: (context) {
             void callback() {}
             return ActionStage(
-              width: KezinSize.desktopPhotoUploadDefaultWidth,
-              child: KezinDesktopPhotoUpload(
+              width: DsSize.desktopPhotoUploadDefaultWidth,
+              child: DsDesktopPhotoUpload(
                 label: photoLabel,
                 hint: photoHint,
                 chooseLabel: choosePhoto,
@@ -150,7 +150,7 @@ abstract final class DesktopUploadFolder {
                 filename: photoFilename,
                 statusText: photoStatusTexts[status],
                 progress: 0.5,
-                uploadLabel: status == KezinPhotoUploadStatus.error
+                uploadLabel: status == DsPhotoUploadStatus.error
                     ? retry
                     : upload,
                 removeLabel: removePhoto,

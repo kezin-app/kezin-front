@@ -23,20 +23,20 @@ FakeEventWorld get eventWorld => sl<FakeEventWorld>();
 
 /// The button of the design system labelled [label].
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 /// The settings row titled [label] (chat, calendar and the author's actions).
 Finder rowLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinSettingsRow && widget.title == label,
-  description: 'KezinSettingsRow "$label"',
+  (widget) => widget is DsSettingsRow && widget.title == label,
+  description: 'DsSettingsRow "$label"',
 );
 
 /// The icon button with the semantic label [label].
 Finder iconButtonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.semanticLabel == label,
-  description: 'KezinIconButton "$label"',
+  (widget) => widget is DsIconButton && widget.semanticLabel == label,
+  description: 'DsIconButton "$label"',
 );
 
 /// A text of the page: [value] found as a whole text.

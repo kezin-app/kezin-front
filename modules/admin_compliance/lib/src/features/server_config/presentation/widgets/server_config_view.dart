@@ -33,19 +33,19 @@ class _ServerConfigViewState extends State<ServerConfigView> {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           onBack: () => context.router.maybePop(),
           title: l10n.serverConfigTitle,
           description: l10n.complianceEntryServerConfigDescription,
         ),
-        KezinTabs(
-          layout: KezinTabsLayout.scrollable,
+        DsTabs(
+          layout: DsTabsLayout.scrollable,
           semanticLabel: l10n.serverConfigTitle,
           tabs: [
-            KezinTab(label: l10n.serverConfigTabParameters),
-            KezinTab(label: l10n.serverConfigTabCalendar),
+            DsTab(label: l10n.serverConfigTabParameters),
+            DsTab(label: l10n.serverConfigTabCalendar),
           ],
           selectedIndex: _tab,
           onChanged: (index) => setState(() => _tab = index),

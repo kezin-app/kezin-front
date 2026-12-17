@@ -44,7 +44,7 @@ Future<ClientTestRouter> _pump(
   );
 }
 
-Finder _retry() => find.widgetWithText(KezinButton, _l10n.ownProfileRetry);
+Finder _retry() => find.widgetWithText(DsButton, _l10n.ownProfileRetry);
 
 void main() {
   group('who opens the own profile', () {
@@ -55,16 +55,16 @@ void main() {
       // The Profile tab shows the registration wall to a guest before this
       // screen exists (apps/client_app); the module itself must still never
       // show a profile without a session.
-      expect(find.byType(KezinProfileHeader), findsNothing);
-      expect(find.byType(KezinReliabilityCard), findsNothing);
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsNothing);
+      expect(find.byType(ReliabilityCard), findsNothing);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
   });
 
   group('entries on the profile', () {
     testWidgets('Edit opens the profile editor', (tester) async {
       await _pump(tester);
-      await tester.tap(find.widgetWithText(KezinButton, _l10n.ownProfileEdit));
+      await tester.tap(find.widgetWithText(DsButton, _l10n.ownProfileEdit));
       await settleClient(tester);
       expect(find.text(_l10n.profileEditTitle), findsOneWidget);
     });
@@ -73,8 +73,7 @@ void main() {
       final shell = await _pump(tester);
       await tester.tap(
         find.byWidgetPredicate(
-          (widget) =>
-              widget is KezinIconButton && widget.icon == KezinIcons.settings,
+          (widget) => widget is DsIconButton && widget.icon == DsIcons.settings,
         ),
       );
       await settleClient(tester);
@@ -93,7 +92,7 @@ void main() {
         ),
       );
       await tester.tap(
-        find.widgetWithText(KezinButton, _l10n.ownReliabilityAppeal),
+        find.widgetWithText(DsButton, _l10n.ownReliabilityAppeal),
       );
       await settleClient(tester);
       expect(shell.pushedPaths, hasLength(1));
@@ -110,11 +109,11 @@ void main() {
         before: (calls) => calls.hold(FakeOwnProfileRemoteDataSource.getOp),
       );
       expect(find.byType(OwnProfileSkeleton), findsOneWidget);
-      expect(find.byType(KezinProfileHeader), findsNothing);
-      expect(find.byType(KezinReliabilityCard), findsNothing);
+      expect(find.byType(ProfileHeader), findsNothing);
+      expect(find.byType(ReliabilityCard), findsNothing);
       FakeCallControl.instance.release(FakeOwnProfileRemoteDataSource.getOp);
       await settleClient(tester);
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsOneWidget);
       expect(find.byType(OwnProfileSkeleton), findsNothing);
     });
 
@@ -128,7 +127,7 @@ void main() {
       );
       expect(find.text(_l10n.ownProfileOfflineTitle), findsOneWidget);
       expect(_retry(), findsOneWidget);
-      expect(find.byType(KezinProfileHeader), findsNothing);
+      expect(find.byType(ProfileHeader), findsNothing);
     });
 
     testWidgets('a server error shows the error state with Retry', (
@@ -140,7 +139,7 @@ void main() {
       );
       expect(find.text(_l10n.ownProfileErrorTitle), findsOneWidget);
       expect(_retry(), findsOneWidget);
-      expect(find.byType(KezinReliabilityCard), findsNothing);
+      expect(find.byType(ReliabilityCard), findsNothing);
     });
 
     testWidgets('pull to refresh that fails keeps the profile on screen', (
@@ -158,8 +157,8 @@ void main() {
         FakeCallControl.instance.calls(FakeOwnProfileRemoteDataSource.getOp),
         2,
       );
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
-      expect(find.byType(KezinAnswerPage), findsNothing);
+      expect(find.byType(ProfileHeader), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsNothing);
       expect(findSnackbar(), findsOneWidget);
     });
 
@@ -190,7 +189,7 @@ void main() {
         button: _retry(),
         operation: FakeOwnProfileRemoteDataSource.getOp,
       );
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsOneWidget);
     });
 
     testWidgets('a retry that fails again', (tester) async {
@@ -205,7 +204,7 @@ void main() {
         operation: FakeOwnProfileRemoteDataSource.getOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinProfileHeader), findsNothing);
+      expect(find.byType(ProfileHeader), findsNothing);
     });
   });
 
@@ -243,7 +242,7 @@ void main() {
         routes: [ownProfileHostRoute, profileEditorHostRoute],
         path: OwnProfileTestPaths.host,
       );
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsOneWidget);
     });
   });
 }

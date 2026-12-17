@@ -122,14 +122,14 @@ class PendingIntentCoordinator {
     final l10n = overlayContext.l10n;
     bool? confirmed;
     try {
-      confirmed = await KezinAlert.show<bool>(
+      confirmed = await DsAlert.show<bool>(
         overlayContext,
         title: l10n.pendingActionTitle(handler.label(overlayContext)),
-        primaryAction: KezinOverlayAction<bool>(
+        primaryAction: DsOverlayAction<bool>(
           label: l10n.pendingActionConfirm,
           value: true,
         ),
-        secondaryAction: KezinOverlayAction<bool>(
+        secondaryAction: DsOverlayAction<bool>(
           label: l10n.pendingActionCancel,
           value: false,
         ),
@@ -146,7 +146,7 @@ class PendingIntentCoordinator {
     } on Object {
       final errorContext = context();
       if (errorContext != null && errorContext.mounted) {
-        KezinSnackbar.show(
+        DsSnackbar.show(
           errorContext,
           message: errorContext.l10n.pendingActionFailed,
         );

@@ -38,15 +38,15 @@ class _StaffWebPushSyncState extends State<StaffWebPushSync> {
 
   Future<void> _explain(BuildContext context) async {
     final l10n = context.l10n;
-    final allow = await KezinAlert.show<bool>(
+    final allow = await DsAlert.show<bool>(
       context,
       title: l10n.webPushPromptTitle,
       description: l10n.webPushPromptDescription,
-      primaryAction: KezinOverlayAction(
+      primaryAction: DsOverlayAction(
         label: l10n.webPushAllow,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.webPushNotNow,
         value: false,
       ),

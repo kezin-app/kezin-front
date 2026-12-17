@@ -80,7 +80,7 @@ class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: KezinRefreshIndicator(
+      body: DsRefreshIndicator(
         onRefresh: () => OwnProfileView.refresh(context),
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -101,7 +101,7 @@ class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
             ),
             if (commercial)
               const SliverToBoxAdapter(
-                child: KezinListView(groups: [_CommercialGroup()]),
+                child: DsListView(groups: [_CommercialGroup()]),
               ),
           ],
         ),
@@ -111,7 +111,7 @@ class OwnProfileHost extends StatelessWidget implements AutoRouteWrapper {
 }
 
 /// The group, only once the profile is loaded.
-class _CommercialGroup extends StatelessWidget implements KezinGroupedRow {
+class _CommercialGroup extends StatelessWidget implements DsGroupedRow {
   const _CommercialGroup();
 
   @override

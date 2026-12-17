@@ -79,7 +79,7 @@ void main() {
         value: bloc,
         child: MaterialApp(
           locale: const Locale('en'),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientChatsLocalizations.delegate,
@@ -101,14 +101,14 @@ void main() {
 
     expect(find.text('Could not load the chat'), findsOneWidget);
     expect(
-      find.byWidgetPredicate((w) => w is KezinButton && w.loading),
+      find.byWidgetPredicate((w) => w is DsButton && w.loading),
       findsOneWidget,
     );
 
     reload.complete(const Left(_unknown));
     await tester.pump();
     expect(
-      find.byWidgetPredicate((w) => w is KezinButton && w.loading),
+      find.byWidgetPredicate((w) => w is DsButton && w.loading),
       findsNothing,
     );
   });

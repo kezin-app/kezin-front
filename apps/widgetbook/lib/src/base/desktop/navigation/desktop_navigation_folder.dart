@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -19,18 +19,18 @@ abstract final class DesktopNavigationFolder {
   ];
 
   /// Figma `Alignment` of `Desktop/NavigationRail`.
-  static const Map<String, KezinNavigationRailAlignment> railVariants = {
-    'Top': KezinNavigationRailAlignment.top,
-    'Center': KezinNavigationRailAlignment.center,
+  static const Map<String, DsNavigationRailAlignment> railVariants = {
+    'Top': DsNavigationRailAlignment.top,
+    'Center': DsNavigationRailAlignment.center,
   };
 
   static const List<String> railLabels = ['Лента', 'Планы', 'Чаты', 'Профиль'];
 
-  static const List<(KezinIcons, KezinIcons)> railIcons = [
-    (KezinIcons.feedOutline, KezinIcons.feedFilled),
-    (KezinIcons.plansOutline, KezinIcons.plansFilled),
-    (KezinIcons.chatsOutline, KezinIcons.chatsFilled),
-    (KezinIcons.profileOutline, KezinIcons.profileFilled),
+  static const List<(DsIcons, DsIcons)> railIcons = [
+    (DsIcons.feedOutline, DsIcons.feedFilled),
+    (DsIcons.plansOutline, DsIcons.plansFilled),
+    (DsIcons.chatsOutline, DsIcons.chatsFilled),
+    (DsIcons.profileOutline, DsIcons.profileFilled),
   ];
 
   static const String railFabLabel = 'Создать встречу';
@@ -94,18 +94,18 @@ abstract final class DesktopNavigationFolder {
                 height: 800,
                 child: SelectionValueHost<int>(
                   initialValue: 0,
-                  builder: (context, value, onChanged) => KezinNavigationRail(
+                  builder: (context, value, onChanged) => DsNavigationRail(
                     destinations: [
                       for (final (i, label)
                           in railLabels.take(fourth ? 4 : 3).indexed)
-                        KezinNavigationDestination(
+                        DsNavigationDestination(
                           label: label,
                           icon: railIcons[i].$1,
                           selectedIcon: railIcons[i].$2,
                           badge: i == 2
-                              ? const KezinBadge.dot(
-                                  size: KezinBadgeSize.small,
-                                  tone: KezinBadgeTone.error,
+                              ? const DsBadge.dot(
+                                  size: DsBadgeSize.small,
+                                  tone: DsBadgeTone.error,
                                   semanticLabel: railBadgeLabel,
                                 )
                               : null,
@@ -208,7 +208,7 @@ class _PaginationDemoState extends State<_PaginationDemo> {
   Widget build(BuildContext context) {
     final count = DesktopNavigationFolder.pagesFor(_size);
     final index = _index.clamp(0, count - 1);
-    return KezinDesktopPagination(
+    return DsDesktopPagination(
       currentIndex: index,
       pageCount: count,
       onChanged: (value) => setState(() => _index = value),

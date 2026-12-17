@@ -3,7 +3,7 @@
 // and the appeal entry (only while the 14-day window is open), on the real
 // route, bloc, use case and repository.
 import 'package:client_safety/client_safety.dart';
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart'
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart'
     as api;
 import 'package:client_test_support/client_test_support.dart';
 import 'package:flutter/widgets.dart';

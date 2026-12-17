@@ -66,31 +66,31 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
         state.draft.photos.length + state.uploads.length >=
         EventDraftRules.photoMax;
     unawaited(
-      KezinMenu.show(
+      DsMenu.show(
         context,
         title: l10n.eventEditorPhotoMenuTitle,
         useRootNavigator: true,
         items: [
-          KezinMenuItem(
+          DsMenuItem(
             label: l10n.eventEditorPhotoTake,
-            icon: KezinIcons.camera,
+            icon: DsIcons.camera,
             enabled: !full,
             onSelected: () => _bloc.add(
               const EventEditorEvent.photosRequested(PhotoSource.camera),
             ),
           ),
-          KezinMenuItem(
+          DsMenuItem(
             label: l10n.eventEditorPhotoGallery,
-            icon: KezinIcons.image,
+            icon: DsIcons.image,
             enabled: !full,
             onSelected: () => _bloc.add(
               const EventEditorEvent.photosRequested(PhotoSource.gallery),
             ),
           ),
           if (photo != null)
-            KezinMenuItem(
+            DsMenuItem(
               label: l10n.eventEditorPhotoDelete,
-              icon: KezinIcons.trash,
+              icon: DsIcons.trash,
               destructive: true,
               separated: true,
               onSelected: () => _remove(photo),
@@ -105,9 +105,9 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
   Future<void> _explain(PhotoSource source) async {
     final l10n = context.l10n;
     final camera = source == PhotoSource.camera;
-    final allowed = await KezinPermissionDialog.show(
+    final allowed = await DsPermissionDialog.show(
       context,
-      icon: camera ? KezinIcons.camera : KezinIcons.image,
+      icon: camera ? DsIcons.camera : DsIcons.image,
       title: camera
           ? l10n.eventEditorCameraAccessTitle
           : l10n.eventEditorPhotosAccessTitle,
@@ -147,16 +147,16 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
           title: l10n.eventEditorPhotosLabel,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
               EventEditorSheetNote(l10n.eventEditorPhotosRequirements),
               if (denied != null)
-                KezinBanner(
+                DsBanner(
                   title: denied == PhotoSource.camera
                       ? l10n.eventEditorCameraDenied
                       : l10n.eventEditorPhotosDenied,
                   message: l10n.eventEditorAccessDeniedMessage,
-                  tone: KezinBannerTone.warning,
+                  tone: DsBannerTone.warning,
                   primaryActionLabel: l10n.eventEditorOpenSettings,
                   onPrimaryAction: () =>
                       unawaited(launchUrl(Uri.parse('app-settings:'))),
@@ -184,12 +184,12 @@ class _EventEditorPhotosSheetState extends State<EventEditorPhotosSheet> {
                     EventEditorEvent.uploadRemoved(upload.localId),
                   ),
                 ),
-              KezinButton(
+              DsButton(
                 label: l10n.eventEditorPhotosAdd,
-                type: KezinButtonType.outlined,
+                type: DsButtonType.outlined,
                 onPressed: full ? null : _openMenu,
               ),
-              KezinTextField(
+              DsTextField(
                 label: l10n.eventEditorPhotosAltLabel,
                 controller: _alt,
                 placeholder: l10n.eventEditorPhotosAltPlaceholder,
@@ -238,9 +238,9 @@ class EventEditorPhotoRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       excludeFromSemantics: true,
       onTap: onTap,
-      child: KezinAttachmentCard(
+      child: DsAttachmentCard(
         name: l10n.eventEditorPhotoName(index + 1),
-        type: KezinAttachmentType.image,
+        type: DsAttachmentType.image,
         cover: _PhotoThumbnail(NetworkImage(photo.url)),
         details: size == null
             ? null
@@ -271,7 +271,7 @@ class _PhotoThumbnail extends StatelessWidget {
     fit: BoxFit.cover,
     excludeFromSemantics: true,
     errorBuilder: (context, error, stackTrace) =>
-        const Center(child: KezinIcon(KezinIcons.image)),
+        const Center(child: DsIcon(DsIcons.image)),
   );
 }
 
@@ -302,19 +302,19 @@ class EventEditorUploadRow extends StatelessWidget {
       MemoryImage(Uint8List.fromList(upload.file.bytes)),
     );
     if (refusal == null) {
-      return KezinAttachmentCard(
+      return DsAttachmentCard(
         name: name,
-        type: KezinAttachmentType.image,
+        type: DsAttachmentType.image,
         cover: thumbnail,
         details: l10n.eventEditorPhotoUploadingStatus,
-        status: KezinAttachmentStatus.uploading,
+        status: DsAttachmentStatus.uploading,
         removeLabel: l10n.eventEditorPhotoRemove,
         onRemove: onRemove,
       );
     }
-    return KezinAttachmentCard(
+    return DsAttachmentCard(
       name: name,
-      type: KezinAttachmentType.image,
+      type: DsAttachmentType.image,
       cover: thumbnail,
       details: switch (refusal) {
         PhotoRefusal.tooLarge => l10n.eventEditorPhotoTooLarge,
@@ -322,7 +322,7 @@ class EventEditorUploadRow extends StatelessWidget {
         PhotoRefusal.unreadable => l10n.eventEditorPhotoUnreadable,
         PhotoRefusal.failed => l10n.eventEditorPhotoFailedStatus,
       },
-      status: KezinAttachmentStatus.error,
+      status: DsAttachmentStatus.error,
       errorMessage: l10n.eventEditorPhotoFailedMessage,
       // Only a failed upload can succeed with the same file.
       retryLabel: refusal == PhotoRefusal.failed

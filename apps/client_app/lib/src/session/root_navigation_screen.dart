@@ -131,10 +131,10 @@ class _SessionLoadFailureState extends State<_SessionLoadFailure> {
   Widget build(BuildContext context) {
     final failure = _failure;
     if (failure == null) return const SizedBox.shrink();
-    return KezinAnswerPage(
+    return DsAnswerPage(
       status: failure is NoConnectionFailure
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+          ? DsAnswerPageStatus.offline
+          : DsAnswerPageStatus.error,
       illustration: failure is NoConnectionFailure
           ? StatusIllustration.offline
           : StatusIllustration.error,

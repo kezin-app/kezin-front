@@ -14,10 +14,10 @@ import '../../../support/preferences_ui_support.dart';
 
 const _member = ClientViewer.signedIn();
 
-Finder _row(String title) => find.widgetWithText(KezinSettingsRow, title).first;
+Finder _row(String title) => find.widgetWithText(DsSettingsRow, title).first;
 
 bool _selected(WidgetTester tester, Finder row) =>
-    tester.widget<KezinSettingsRow>(row).selected;
+    tester.widget<DsSettingsRow>(row).selected;
 
 Future<String?> _stored() => sl<UserPreferencesLocalDataSource>()
     .getUserPreference(key: ClientPreferencesConstants.themeModeStorageKey);
@@ -35,7 +35,7 @@ void main() {
       );
       await startTheme(tester);
       final l10n = await loadPreferencesL10n(locale);
-      expect(find.byType(KezinSettingsRow), findsNWidgets(3));
+      expect(find.byType(DsSettingsRow), findsNWidgets(3));
       expect(_row(l10n.themeSystem), findsOneWidget);
       expect(_row(l10n.themeLight), findsOneWidget);
       expect(_row(l10n.themeDark), findsOneWidget);
@@ -111,6 +111,6 @@ void main() {
       routes: preferencesTestRoutes,
       path: appearancePath,
     );
-    expect(find.byType(KezinSettingsRow), findsNWidgets(3));
+    expect(find.byType(DsSettingsRow), findsNWidgets(3));
   });
 }

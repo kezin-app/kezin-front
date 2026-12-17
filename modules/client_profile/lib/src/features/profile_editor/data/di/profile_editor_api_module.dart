@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/profile_editor/data/api/kezin_profile_editor_api.dart';
+import 'package:client_profile/src/features/profile_editor/data/api/profile_editor_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class ProfileEditorApiModule {
   @lazySingleton
-  KezinProfileEditorApi profileEditorApi(
+  ProfileEditorApi profileEditorApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinProfileEditorApi.new);
+  ) => apiClient.createGeneratedClient(ProfileEditorApi.new);
 }

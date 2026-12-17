@@ -15,7 +15,7 @@ class RegistrationStepLayout extends StatelessWidget {
     required this.children,
     required this.action,
     this.onBack,
-    this.spacing = KezinSpacing.spacing24,
+    this.spacing = DsSpacing.spacing24,
     super.key,
   });
 
@@ -39,10 +39,10 @@ class RegistrationStepLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     return Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: l10n.registrationTitle,
         showBack: onBack == null ? null : true,
         onBack: onBack,
@@ -50,21 +50,21 @@ class RegistrationStepLayout extends StatelessWidget {
       // The action sits in the bottom bar, so a Snackbar about it floats
       // above it instead of hiding the button the person taps to retry.
       bottomNavigationBar: AuthBottomAction(
-        bottomGap: KezinSpacing.spacing24,
+        bottomGap: DsSpacing.spacing24,
         child: action,
       ),
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
-            vertical: KezinSpacing.spacing24,
+            horizontal: DsSpacing.spacing16,
+            vertical: DsSpacing.spacing24,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: spacing,
             children: [
-              KezinStepIndicator(count: steps, currentIndex: step - 1),
+              DsStepIndicator(count: steps, currentIndex: step - 1),
               Semantics(
                 header: true,
                 child: Text(

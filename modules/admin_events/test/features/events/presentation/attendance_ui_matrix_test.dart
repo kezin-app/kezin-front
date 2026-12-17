@@ -138,7 +138,7 @@ void main() {
                 'the attendance table',
                 brq: 'BRQ-13 S7 step 1, 4.2',
                 when: every,
-                finder: () => find.byType(KezinAttendanceTable),
+                finder: () => find.byType(AttendanceTable),
               ),
               ShownWhen(
                 'the recording status of the event',
@@ -168,15 +168,14 @@ void main() {
                 'the Add record buttons',
                 brq: 'BRQ-13 R13, S7 step 2',
                 when: tab.withoutRecord > 0 ? correcting : const {},
-                finder: () =>
-                    find.widgetWithText(KezinButton, l10n.attendanceAdd),
+                finder: () => find.widgetWithText(DsButton, l10n.attendanceAdd),
               ),
               ShownWhen(
                 'the Remove record buttons',
                 brq: 'BRQ-13 R13, S7 step 3',
                 when: tab.withRecord > 0 ? correcting : const {},
                 finder: () =>
-                    find.widgetWithText(KezinButton, l10n.attendanceRemove),
+                    find.widgetWithText(DsButton, l10n.attendanceRemove),
               ),
               ShownWhen(
                 'the not-available state',
@@ -190,13 +189,13 @@ void main() {
             // Organizer's automatic record (A22) or a non-participant (BRQ-06
             // R3): the table lists the participants only.
             expect(
-              find.widgetWithText(KezinButton, l10n.attendanceAdd),
+              find.widgetWithText(DsButton, l10n.attendanceAdd),
               correcting.contains(role)
                   ? findsNWidgets(tab.withoutRecord)
                   : findsNothing,
             );
             expect(
-              find.widgetWithText(KezinButton, l10n.attendanceRemove),
+              find.widgetWithText(DsButton, l10n.attendanceRemove),
               correcting.contains(role)
                   ? findsNWidgets(tab.withRecord)
                   : findsNothing,
@@ -211,8 +210,8 @@ void main() {
               l10n.eventOpenReviewCase,
               l10n.eventOpenCase,
             };
-            for (final element in find.byType(KezinButton).evaluate()) {
-              final label = (element.widget as KezinButton).label;
+            for (final element in find.byType(DsButton).evaluate()) {
+              final label = (element.widget as DsButton).label;
               expect(allowed, contains(label), reason: '"$label"');
             }
             expect(FakeCallControl.instance.calls(_correct), 0);
@@ -283,10 +282,10 @@ void main() {
           await pumpAttendance(tester, role: role, id: id);
           final l10n = _l10n(const Locale('en'));
           expect(find.text(l10n.attendanceUnavailableTitle), findsOneWidget);
-          expect(find.byType(KezinAttendanceTable), findsNothing);
+          expect(find.byType(AttendanceTable), findsNothing);
           expect(find.text(l10n.eventsRetry), findsNothing);
           expect(
-            find.widgetWithText(KezinButton, l10n.attendanceAdd),
+            find.widgetWithText(DsButton, l10n.attendanceAdd),
             findsNothing,
           );
         });
@@ -310,7 +309,7 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinAttendanceTable), findsNothing);
+        expect(find.byType(AttendanceTable), findsNothing);
       });
     }
 
@@ -324,11 +323,11 @@ void main() {
       final l10n = _l10n(const Locale('en'));
       await tester.tap(find.text(l10n.eventTabAttendance));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(find.byType(KezinAttendanceTable), findsNothing);
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(AttendanceTable), findsNothing);
+      expect(find.byType(DsProgress), findsOneWidget);
       FakeCallControl.instance.release(_get);
       await settleAdmin(tester);
-      expect(find.byType(KezinAttendanceTable), findsOneWidget);
+      expect(find.byType(AttendanceTable), findsOneWidget);
     });
 
     testWidgets('an error shows a retry that loads the tab', (tester) async {
@@ -344,7 +343,7 @@ void main() {
       expect(find.text(l10n.attendanceErrorTitle), findsOneWidget);
       await tester.tap(find.text(l10n.eventsRetry));
       await settleAdmin(tester);
-      expect(find.byType(KezinAttendanceTable), findsOneWidget);
+      expect(find.byType(AttendanceTable), findsOneWidget);
     });
 
     testWidgets('the tab reads the server once and not before it opens', (
@@ -377,7 +376,7 @@ void main() {
                 id: tab.id,
                 locale: locale,
               );
-              expect(find.byType(KezinAttendanceTable), findsOneWidget);
+              expect(find.byType(AttendanceTable), findsOneWidget);
               expect(tester.takeException(), isNull);
             },
           );

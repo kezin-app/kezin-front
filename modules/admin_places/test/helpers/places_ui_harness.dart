@@ -135,16 +135,16 @@ Future<AdminTestRouter> pumpPlaceForm(
 
 /// A design-system button with [label].
 Finder buttonLabeled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
+  (widget) => widget is DsButton && widget.label == label,
 );
 
 /// A design-system button whose semantic label is [semanticLabel].
 Finder buttonSemantic(String semanticLabel) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.semanticLabel == semanticLabel,
+  (widget) => widget is DsButton && widget.semanticLabel == semanticLabel,
 );
 
 /// The archive or restore dialog of the list.
-Finder get stateChangeDialog => find.byType(KezinDialog<bool>);
+Finder get stateChangeDialog => find.byType(DsDialog<bool>);
 
 /// A button with [label] inside the open dialog.
 Finder dialogButton(String label) =>
@@ -210,8 +210,8 @@ Future<QueuedPhotoPicker> useFakePhotoPicker() async {
 /// A design-system text field or area with [label].
 Finder fieldLabeled(String label) => find.byWidgetPredicate(
   (widget) =>
-      (widget is KezinTextField && widget.label == label) ||
-      (widget is KezinTextArea && widget.label == label),
+      (widget is DsTextField && widget.label == label) ||
+      (widget is DsTextArea && widget.label == label),
 );
 
 /// Types [text] into the field with [label], after scrolling it into view.
@@ -254,13 +254,13 @@ Future<void> chooseMapPoint(
   await settleAdmin(tester);
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinDesktopLocationPicker),
+      of: find.byType(DesktopLocationPicker),
       matching: find.byType(EditableText),
     ),
     'Kok',
   );
   await settleAdmin(tester);
-  await tester.tap(find.byType(KezinLocationCard).first);
+  await tester.tap(find.byType(LocationCard).first);
   await tester.pump();
   await tester.tap(buttonLabeled(l10n.placeFormPickerChoose));
   await settleAdmin(tester);

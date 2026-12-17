@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/mobile/events/mobile_events_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/mobile/events/mobile_events_folder.dart';
 import 'package:shared/ui_mobile.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -15,7 +15,7 @@ void main() {
   folderTests(
     components: MobileEventsFolder.components,
     declared: MobileEventsFolder.families,
-    families: const {'QRScanner': KezinQrScannerFrame},
+    families: const {'QRScanner': QrScannerFrame},
     path: path,
   );
 
@@ -31,8 +31,8 @@ void main() {
   ) async {
     await pumpCatalogue(tester, '/?path=${path('QRScanner', 'Checking')}');
     expect(
-      first<KezinQrScannerFrame>(tester).state,
-      KezinQrScannerState.checking,
+      first<QrScannerFrame>(tester).state,
+      QrScannerState.checking,
     );
   });
 }

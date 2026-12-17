@@ -26,19 +26,19 @@ final _matrix = <ShownWhen<ClientViewer>>[
     'the settings list',
     brq: 'BRQ-10 R1, S2 (per-account notification settings)',
     when: {_member, _unverifiedPhone},
-    finder: () => find.byType(KezinListView),
+    finder: () => find.byType(DsListView),
   ),
   ShownWhen(
     'the load-failed state with Retry',
     brq: 'BRQ-10 R1 (nothing to show without an account)',
     when: {_guest},
-    finder: () => find.byType(KezinStateView),
+    finder: () => find.byType(DsStateView),
   ),
 ];
 
 Finder _retryButton() => find.descendant(
-  of: find.byType(KezinStateView),
-  matching: find.byType(KezinButton),
+  of: find.byType(DsStateView),
+  matching: find.byType(DsButton),
 );
 
 late ClientNotificationsLocalizations _en;
@@ -152,7 +152,7 @@ void main() {
         const Locale('en'),
       );
       expect(find.text(l10n.notificationsLoadFailedTitle), findsOneWidget);
-      expect(find.byType(KezinListView), findsNothing);
+      expect(find.byType(DsListView), findsNothing);
       expect(
         FakeCallControl.instance.calls(
           FakeNotificationSettingsRemoteDataSource.getOp,
@@ -179,7 +179,7 @@ void main() {
         button: _retryButton(),
         operation: FakeNotificationSettingsRemoteDataSource.getOp,
       );
-      expect(find.byType(KezinListView), findsOneWidget);
+      expect(find.byType(DsListView), findsOneWidget);
     });
 
     testWidgets('a retry that fails again', (tester) async {
@@ -199,7 +199,7 @@ void main() {
         operation: FakeNotificationSettingsRemoteDataSource.getOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.byType(DsStateView), findsOneWidget);
     });
   });
 
@@ -216,20 +216,20 @@ void main() {
               l10n,
               NotificationKind.fromKey(type.key),
             );
-            final row = find.widgetWithText(KezinSettingsRow, label);
+            final row = find.widgetWithText(DsSettingsRow, label);
             expect(row, findsOneWidget, reason: type.code);
-            final widget = tester.widget<KezinSettingsRow>(row);
+            final widget = tester.widget<DsSettingsRow>(row);
             if (type.canDisable) {
-              expect(widget.accessory, KezinSettingsAccessory.toggle);
+              expect(widget.accessory, DsSettingsAccessory.toggle);
               expect(
-                find.descendant(of: row, matching: find.byType(KezinSwitch)),
+                find.descendant(of: row, matching: find.byType(DsSwitch)),
                 findsOneWidget,
               );
               expect(widget.selected, _seedEnabled(type.key));
             } else {
-              expect(widget.accessory, KezinSettingsAccessory.none);
+              expect(widget.accessory, DsSettingsAccessory.none);
               expect(
-                find.descendant(of: row, matching: find.byType(KezinSwitch)),
+                find.descendant(of: row, matching: find.byType(DsSwitch)),
                 findsNothing,
                 reason: '${type.code} has no off switch (${type.brq})',
               );
@@ -246,7 +246,7 @@ void main() {
     ) async {
       await _startWithAllTypes(tester);
       expect(
-        find.byType(KezinSwitch),
+        find.byType(DsSwitch),
         findsNWidgets(_r1Types.where((t) => t.canDisable).length),
       );
     });
@@ -273,7 +273,7 @@ void main() {
 
   group('turning a type off and on (A2, AC2)', () {
     Finder row(String key) => find.widgetWithText(
-      KezinSettingsRow,
+      DsSettingsRow,
       notificationTypeLabel(_en, NotificationKind.fromKey(key)),
     );
 
@@ -287,7 +287,7 @@ void main() {
         isTrue,
       );
       expect(
-        tester.widget<KezinSettingsRow>(row('chat_message')).selected,
+        tester.widget<DsSettingsRow>(row('chat_message')).selected,
         isTrue,
       );
       await tester.tap(row('reminder_24h'));
@@ -297,7 +297,7 @@ void main() {
         isFalse,
       );
       expect(
-        tester.widget<KezinSettingsRow>(row('reminder_24h')).selected,
+        tester.widget<DsSettingsRow>(row('reminder_24h')).selected,
         isFalse,
       );
       expect(
@@ -330,7 +330,7 @@ void main() {
       await tester.tap(row('reminder_24h'));
       await settleClient(tester);
       expect(
-        tester.widget<KezinSettingsRow>(row('reminder_24h')).selected,
+        tester.widget<DsSettingsRow>(row('reminder_24h')).selected,
         isTrue,
       );
       expect(find.byType(SnackBar), findsOneWidget);
@@ -347,7 +347,7 @@ void main() {
         operation: FakeNotificationSettingsRemoteDataSource.updateOp,
       );
       expect(
-        tester.widget<KezinSettingsRow>(row('reminder_24h')).selected,
+        tester.widget<DsSettingsRow>(row('reminder_24h')).selected,
         isFalse,
       );
     });
@@ -363,14 +363,14 @@ void main() {
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
       expect(
-        tester.widget<KezinSettingsRow>(row('reminder_24h')).selected,
+        tester.widget<DsSettingsRow>(row('reminder_24h')).selected,
         isTrue,
       );
     });
   });
 
   group('consent C5 "Recommendations and news" (S2, R3, A8, AC6, AC7)', () {
-    Finder checkbox() => find.byType(KezinCheckbox);
+    Finder checkbox() => find.byType(DsCheckbox);
 
     Future<FakeMarketingConsentStore> startWithConsent(
       WidgetTester tester, {
@@ -401,13 +401,13 @@ void main() {
       await startWithConsent(tester);
       expect(checkbox(), findsOneWidget);
       expect(
-        tester.widget<KezinCheckbox>(checkbox()).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(checkbox()).selection,
+        DsCheckboxSelection.unchecked,
       );
       expect(find.text(_en.notificationSettingsMarketingLabel), findsOneWidget);
       // The switches are the optional service types only.
       expect(
-        find.byType(KezinSwitch),
+        find.byType(DsSwitch),
         findsNWidgets(
           sl<FakeNotificationSettingsRemoteDataSource>().settings
               .where((s) => s.canDisable)
@@ -444,15 +444,15 @@ void main() {
       await settleClient(tester);
       expect(store.recorded, [true]);
       expect(
-        tester.widget<KezinCheckbox>(checkbox()).selection,
-        KezinCheckboxSelection.checked,
+        tester.widget<DsCheckbox>(checkbox()).selection,
+        DsCheckboxSelection.checked,
       );
       await tester.tap(checkbox());
       await settleClient(tester);
       expect(store.recorded, [true, false]);
       expect(
-        tester.widget<KezinCheckbox>(checkbox()).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(checkbox()).selection,
+        DsCheckboxSelection.unchecked,
       );
     });
 
@@ -463,8 +463,8 @@ void main() {
       await settleClient(tester);
       expect(store.recorded, isEmpty);
       expect(
-        tester.widget<KezinCheckbox>(checkbox()).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(checkbox()).selection,
+        DsCheckboxSelection.unchecked,
       );
       expect(find.byType(SnackBar), findsOneWidget);
     });
@@ -503,8 +503,8 @@ void main() {
           findsOneWidget,
         );
         expect(
-          tester.widget<KezinCheckbox>(checkbox()).selection,
-          KezinCheckboxSelection.unchecked,
+          tester.widget<DsCheckbox>(checkbox()).selection,
+          DsCheckboxSelection.unchecked,
         );
       },
     );
@@ -520,8 +520,8 @@ void main() {
     testWidgets('a consent that is on shows ticked', (tester) async {
       await startWithConsent(tester, granted: true);
       expect(
-        tester.widget<KezinCheckbox>(checkbox()).selection,
-        KezinCheckboxSelection.checked,
+        tester.widget<DsCheckbox>(checkbox()).selection,
+        DsCheckboxSelection.checked,
       );
     });
 
@@ -537,7 +537,7 @@ void main() {
           routes: clientNotificationsRoutes,
           path: ClientNotificationsPaths.settings,
         );
-        expect(find.byType(KezinListView), findsOneWidget);
+        expect(find.byType(DsListView), findsOneWidget);
         expect(checkbox(), findsNothing);
       },
     );
@@ -557,8 +557,8 @@ void main() {
         routes: clientNotificationsRoutes,
         path: ClientNotificationsPaths.settings,
       );
-      await _scrollTo(tester, find.byType(KezinCheckbox));
-      expect(find.byType(KezinCheckbox), findsOneWidget);
+      await _scrollTo(tester, find.byType(DsCheckbox));
+      expect(find.byType(DsCheckbox), findsOneWidget);
     });
 
     testClientLayouts('notification settings', (tester, layout) async {
@@ -569,7 +569,7 @@ void main() {
         routes: clientNotificationsRoutes,
         path: ClientNotificationsPaths.settings,
       );
-      expect(find.byType(KezinListView), findsOneWidget);
+      expect(find.byType(DsListView), findsOneWidget);
     });
   });
 }

@@ -108,8 +108,8 @@ class _FeedSearchScreenState extends State<FeedSearchScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                KezinSearchHeader(
-                  bar: KezinSearchBar(
+                DsSearchHeader(
+                  bar: DsSearchBar(
                     placeholder: l10n.searchPlaceholder,
                     controller: _controller,
                     autofocus: true,
@@ -196,7 +196,7 @@ class _SearchBody extends StatelessWidget {
             onOpenOrganizer: onOpenOrganizer,
           ),
           _ => const Center(
-            child: KezinProgress(type: KezinProgressType.circular),
+            child: DsProgress(type: DsProgressType.circular),
           ),
         };
       },

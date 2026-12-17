@@ -32,7 +32,7 @@ class CommercialScreen extends StatelessWidget implements AutoRouteWrapper {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: KezinAppBar(title: context.l10n.commercialScreenTitle),
+    appBar: DsAppBar(title: context.l10n.commercialScreenTitle),
     body: SafeArea(
       child: BlocBuilder<OwnProfileBloc, OwnProfileState>(
         builder: (context, state) {
@@ -52,7 +52,7 @@ class CommercialScreen extends StatelessWidget implements AutoRouteWrapper {
             );
           }
           return SingleChildScrollView(
-            child: KezinListView(
+            child: DsListView(
               groups: [
                 CommercialStatusGroup(
                   isCommercial: profile.isCommercial,
@@ -75,8 +75,8 @@ class _CommercialSkeleton extends StatelessWidget {
     container: true,
     label: context.l10n.ownProfileLoadingTitle,
     child: const Padding(
-      padding: EdgeInsets.all(KezinSpacing.spacing16),
-      child: KezinSkeleton(shimmer: true),
+      padding: EdgeInsets.all(DsSpacing.spacing16),
+      child: DsSkeleton(shimmer: true),
     ),
   );
 }

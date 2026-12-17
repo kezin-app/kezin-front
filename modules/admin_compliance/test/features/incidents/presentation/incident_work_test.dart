@@ -119,11 +119,11 @@ void main() {
     await settle(tester);
   }
 
-  Finder button(String label) => find.widgetWithText(KezinButton, label);
+  Finder button(String label) => find.widgetWithText(DsButton, label);
 
   Finder field(Type type, String label) => find.descendant(
     of: find.widgetWithText(
-      type == KezinTextArea ? KezinTextArea : KezinTextField,
+      type == DsTextArea ? DsTextArea : DsTextField,
       label,
     ),
     matching: find.byType(EditableText),
@@ -229,7 +229,7 @@ void main() {
       await settle(tester);
       expect(find.text('Record: Contain the incident'), findsOneWidget);
       await tester.enterText(
-        field(KezinTextField, 'Evidence reference'),
+        field(DsTextField, 'Evidence reference'),
         'TICKET-9',
       );
       await tester.tap(button('Save entry'));
@@ -317,7 +317,7 @@ void main() {
       expect(find.text('Enter a note, up to 4000 characters.'), findsOneWidget);
       verifyNever(() => record(any()));
       await tester.enterText(
-        field(KezinTextArea, 'Note'),
+        field(DsTextArea, 'Note'),
         'Correction of the time',
       );
       await tester.tap(button('Save entry'));
@@ -363,15 +363,15 @@ void main() {
 
     Future<void> fillTexts(WidgetTester tester) async {
       await tester.enterText(
-        field(KezinTextArea, 'Notice text, Russian'),
+        field(DsTextArea, 'Notice text, Russian'),
         'Текст',
       );
       await tester.enterText(
-        field(KezinTextArea, 'Notice text, Kazakh'),
+        field(DsTextArea, 'Notice text, Kazakh'),
         'Мәтін',
       );
       await tester.enterText(
-        field(KezinTextArea, 'Notice text, English'),
+        field(DsTextArea, 'Notice text, English'),
         'Text',
       );
     }
@@ -545,10 +545,10 @@ void main() {
       expect(find.text('Enter 5 to 4000 characters.'), findsNWidgets(2));
       verifyNever(() => close(any()));
       await tester.enterText(
-        field(KezinTextArea, 'Root cause'),
+        field(DsTextArea, 'Root cause'),
         'A leaked access key',
       );
-      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.enterText(field(DsTextArea, 'Fix'), 'Rotated the key');
       await tester.tap(button('Close incident').last);
       await settle(tester);
       final params = closeParams();
@@ -600,11 +600,11 @@ void main() {
         findsOneWidget,
       );
       await tester.enterText(
-        field(KezinTextArea, 'Root cause'),
+        field(DsTextArea, 'Root cause'),
         'A test export',
       );
       await tester.enterText(
-        field(KezinTextArea, 'Fix'),
+        field(DsTextArea, 'Fix'),
         'Deleted the export',
       );
       // The justification is asked as well.
@@ -613,7 +613,7 @@ void main() {
       expect(find.text('Enter 5 to 4000 characters.'), findsOneWidget);
       verifyNever(() => close(any()));
       await tester.enterText(
-        field(KezinTextArea, 'Why it is not a personal-data breach'),
+        field(DsTextArea, 'Why it is not a personal-data breach'),
         'Only synthetic data was in it',
       );
       await tester.tap(button('Close incident').last);
@@ -636,10 +636,10 @@ void main() {
       await tester.tap(button('Close incident'));
       await settle(tester);
       await tester.enterText(
-        field(KezinTextArea, 'Root cause'),
+        field(DsTextArea, 'Root cause'),
         'A leaked access key',
       );
-      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.enterText(field(DsTextArea, 'Fix'), 'Rotated the key');
       await tester.tap(button('Close incident').last);
       await settle(tester);
       expect(
@@ -665,10 +665,10 @@ void main() {
       await tester.tap(button('Close incident'));
       await settle(tester);
       await tester.enterText(
-        field(KezinTextArea, 'Root cause'),
+        field(DsTextArea, 'Root cause'),
         'A leaked access key',
       );
-      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.enterText(field(DsTextArea, 'Fix'), 'Rotated the key');
       await tester.tap(button('Close incident').last);
       await settle(tester);
       expect(

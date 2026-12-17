@@ -29,7 +29,7 @@ class PlaceFormHeader extends StatelessWidget {
     final l10n = context.l10n;
     final place = this.place;
     final onConfirm = this.onConfirm;
-    return KezinAdminPageHeader(
+    return AdminPageHeader(
       onBack: onBack,
       backLabel: l10n.placeFormBack,
       title: place == null ? l10n.placeFormAddTitle : l10n.placeFormEditTitle,
@@ -38,16 +38,16 @@ class PlaceFormHeader extends StatelessWidget {
           : PlaceFormFormatter(l10n).confirmation(place),
       labels: [
         if (place?.notChecked90Days ?? false)
-          KezinStatusLabel(
+          DsStatusLabel(
             label: l10n.placeNotConfirmed90Days,
-            tone: KezinStatusTone.warning,
+            tone: DsStatusTone.warning,
           ),
       ],
       actions: [
         if (onConfirm != null)
-          KezinButton(
+          DsButton(
             label: l10n.placeFormConfirm,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             loading: confirming,
             onPressed: onConfirm,
           ),

@@ -122,7 +122,7 @@ class _ActionLogFilterPanelState extends State<ActionLogFilterPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinDesktopFilterPanel(
+    return DesktopFilterPanel(
       title: l10n.complianceFiltersTitle,
       subtitle: l10n.actionLogFiltersSubtitle,
       resetLabel: l10n.complianceFilterReset,
@@ -132,42 +132,42 @@ class _ActionLogFilterPanelState extends State<ActionLogFilterPanel> {
       onClose: widget.onClose,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinCheckbox(
+          DsCheckbox(
             selection: _emergency
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             label: l10n.actionLogFilterEmergency,
             description: l10n.actionLogFilterEmergencyDescription,
             onChanged: (value) => setState(() => _emergency = value),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterActor,
             controller: _actor,
             helperText: l10n.complianceFilterIdHelper,
             errorText: _idError(_actor),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterAction,
             controller: _action,
             helperText: l10n.actionLogFilterActionHelper,
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterModule,
             controller: _module,
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterObjectType,
             controller: _objectType,
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterObjectId,
             controller: _objectId,
             helperText: l10n.complianceFilterIdHelper,
             errorText: _idError(_objectId),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterCase,
             controller: _caseId,
             helperText: l10n.complianceFilterIdHelper,

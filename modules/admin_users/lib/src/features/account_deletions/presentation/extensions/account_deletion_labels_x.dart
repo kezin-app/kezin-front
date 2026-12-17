@@ -10,11 +10,11 @@ extension AccountDeletionStatusLabelX on AccountDeletionStatus {
     AccountDeletionStatus.partiallyHeld => l10n.deletionStatusPartiallyHeld,
   };
 
-  KezinStatusTone get tone => switch (this) {
-    AccountDeletionStatus.requested => KezinStatusTone.info,
-    AccountDeletionStatus.signInBlocked => KezinStatusTone.warning,
-    AccountDeletionStatus.completed => KezinStatusTone.success,
-    AccountDeletionStatus.partiallyHeld => KezinStatusTone.warning,
+  DsStatusTone get tone => switch (this) {
+    AccountDeletionStatus.requested => DsStatusTone.info,
+    AccountDeletionStatus.signInBlocked => DsStatusTone.warning,
+    AccountDeletionStatus.completed => DsStatusTone.success,
+    AccountDeletionStatus.partiallyHeld => DsStatusTone.warning,
   };
 }
 

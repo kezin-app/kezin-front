@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One label under the title of an event.
-typedef EventPageHeaderLabel = ({String label, KezinStatusTone tone});
+typedef EventPageHeaderLabel = ({String label, DsStatusTone tone});
 
 /// The title of an event and the labels under it (its state, category,
 /// type, restriction), then the [notes] (the reason of a cancellation, of a
@@ -32,8 +32,8 @@ class EventPageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final titleError = this.titleError;
     final trailing = this.trailing;
     final heading = Semantics(
@@ -47,17 +47,17 @@ class EventPageHeader extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing4,
+          spacing: DsSpacing.spacing4,
           children: [
             if (trailing == null)
               heading
             else
               Row(
-                spacing: KezinSpacing.spacing12,
+                spacing: DsSpacing.spacing12,
                 children: [
                   Expanded(child: heading),
                   trailing,
@@ -72,11 +72,11 @@ class EventPageHeader extends StatelessWidget {
         ),
         if (labels.isNotEmpty)
           Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
+            runSpacing: DsSpacing.spacing8,
             children: [
               for (final label in labels)
-                KezinStatusLabel(label: label.label, tone: label.tone),
+                DsStatusLabel(label: label.label, tone: label.tone),
             ],
           ),
         for (final note in notes)

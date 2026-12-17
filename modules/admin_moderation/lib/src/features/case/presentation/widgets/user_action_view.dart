@@ -59,14 +59,12 @@ class _UserActionViewState extends State<UserActionView> {
     final l10n = context.l10n;
     final applied = state.applied;
     final failure = state.failure;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: applied == null
           ? l10n.userActionNotApplied(failure?.actionMessage(l10n) ?? '')
           : l10n.caseActionApplied(applied.action.type.label(l10n)),
-      tone: applied == null
-          ? KezinSnackbarTone.error
-          : KezinSnackbarTone.success,
+      tone: applied == null ? DsSnackbarTone.error : DsSnackbarTone.success,
     );
     unawaited(context.router.replace(AdminCaseRoute(caseId: caseId)));
   }

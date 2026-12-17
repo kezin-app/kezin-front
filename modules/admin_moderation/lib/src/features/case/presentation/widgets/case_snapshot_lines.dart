@@ -17,21 +17,21 @@ class CaseSnapshotLines extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing4,
+        spacing: DsSpacing.spacing4,
         children: [
           Semantics(
             header: true,
             child: Text(
               title,
-              style: context.kezinTextEmphasized.labelLarge.copyWith(
+              style: context.dsTextEmphasized.labelLarge.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
             ),
@@ -41,7 +41,7 @@ class CaseSnapshotLines extends StatelessWidget {
               line,
               style:
                   (index < emphasized.length && emphasized[index]
-                          ? context.kezinTextEmphasized.bodyMedium
+                          ? context.dsTextEmphasized.bodyMedium
                           : text.bodyMedium)
                       ?.copyWith(color: scheme.onSurface),
             ),

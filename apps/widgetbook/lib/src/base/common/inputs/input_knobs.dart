@@ -41,11 +41,11 @@ abstract final class InputKnobs {
         labelBuilder: (value) => value == short ? 'Short' : 'Long',
       );
 
-  static KezinFieldAvailability availability(BuildContext context) =>
+  static DsFieldAvailability availability(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Availability',
-        options: KezinFieldAvailability.values,
+        options: DsFieldAvailability.values,
         labelBuilder: (value) => value.name,
       );
 

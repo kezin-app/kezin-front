@@ -13,7 +13,7 @@ import 'package:flutter/widgets.dart';
 /// - A route counts while its animation runs forward. A route that is
 ///   already in place when it is pushed (no transition, a zero duration) is
 ///   never held. A route the platform shows without motion but whose
-///   animation still runs (`KezinPageTransitionsBuilder` under reduced
+///   animation still runs (`DsPageTransitionsBuilder` under reduced
 ///   motion) is held for that time too, so double taps stay safe.
 /// - Nothing is ever held for longer than twice the route's transition
 ///   duration, so a route whose animation cannot run (a tab that is not

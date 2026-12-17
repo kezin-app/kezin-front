@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart';
+import 'package:client_attendance/src/common/attendance/data/api/attendance_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `attendances_*` operations of the generated `/v1` client.
@@ -32,7 +32,7 @@ abstract interface class AttendanceRemoteDataSource {
 class AttendanceRemoteDataSourceImpl implements AttendanceRemoteDataSource {
   AttendanceRemoteDataSourceImpl(this._api);
 
-  final KezinAttendanceApi _api;
+  final AttendanceApi _api;
 
   @override
   Future<AttendanceQrCodeResponse> getQrCode(String eventId) =>

@@ -26,7 +26,7 @@ abstract final class UserReasonDialog {
     int maxLength = AdminUsersRules.reasonMaxLength,
     Widget? note,
     bool Function()? isNoteChanged,
-  }) => KezinDialog.show<T>(
+  }) => DsDialog.show<T>(
     context,
     builder: (_) => BlocProvider<B>(
       create: (_) => sl<B>(),
@@ -115,11 +115,11 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
         final failure = state.failure;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<T>(
+          child: DsDialog<T>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: widget.title,
             description: widget.description,
-            primaryAction: KezinOverlayAction<T>(
+            primaryAction: DsOverlayAction<T>(
               label: widget.submitLabel,
               destructive: widget.destructive,
               closes: false,
@@ -127,7 +127,7 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<T>(
+            secondaryAction: DsOverlayAction<T>(
               label: l10n.dialogCancel,
               enabled: !busy,
               closes: false,
@@ -135,10 +135,10 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 ?widget.note,
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.reasonLabel,
                   controller: _reason,
                   required: true,
@@ -148,12 +148,12 @@ class _UserReasonDialogContentState<B extends UserMutationBloc<P, T>, P, T>
                       : null,
                   maxLength: widget.maxLength,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.failTitle,
                     message: failure.usersMessage(l10n),
                   ),

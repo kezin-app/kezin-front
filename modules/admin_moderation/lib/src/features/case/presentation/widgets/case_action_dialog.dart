@@ -56,7 +56,7 @@ abstract final class CaseActionDialog {
   }) async {
     final bloc = context.read<CaseActionBloc>()
       ..add(const CaseActionResetEvent());
-    final applied = await KezinDialog.show<bool>(
+    final applied = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -382,7 +382,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             : null;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: widget.lifts != null
                 ? l10n.caseAutomatedLiftTitle
@@ -404,7 +404,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                 : widget.interim
                 ? l10n.caseActionInterimDialogDescription
                 : l10n.caseActionDialogDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: widget.lifts != null
                   ? l10n.caseAutomatedLiftSubmit
                   : widget.decision != null
@@ -417,18 +417,18 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
               onPressed: () => AdminUnsavedGuard.leave(context),
             ),
-            child: KezinModerationActionForm<CaseActionType>(
+            child: ModerationActionForm<CaseActionType>(
               typeLabel: l10n.caseActionTypeLabel,
               typePlaceholder: l10n.caseActionTypePlaceholder,
               typeOptions: [
                 for (final choice in _choices)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: choice.type,
                     label: choice.type.choiceLabel(l10n),
                   ),
@@ -453,7 +453,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
               rulePlaceholder: l10n.caseActionRulePlaceholder,
               ruleOptions: [
                 for (final rule in ModerationRule.all)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: rule.code,
                     label: rule.optionLabel(l10n),
                   ),
@@ -480,7 +480,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
               restrictionOptions: type == CaseActionType.restrict
                   ? [
                       for (final kind in CaseRestrictionKind.values)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: kind.name,
                           label: kind.label(l10n),
                         ),
@@ -500,7 +500,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                   : null,
               duration: range == null
                   ? null
-                  : KezinActionTextInput(
+                  : ActionTextInput(
                       label: l10n.caseActionDurationLabel,
                       required: true,
                       controller: _days,
@@ -521,14 +521,14 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                       widget.lifts != null ||
                       widget.decision != null
                   ? null
-                  : KezinActionTextInput(
+                  : ActionTextInput(
                       label: l10n.caseActionEvidenceLabel,
                       controller: _evidence,
                       helperText: l10n.caseActionEvidenceHelper,
                       maxLength: ActionRules.evidenceMaxLength,
                     ),
               authorityOrder: type == CaseActionType.removeContent
-                  ? KezinActionTextInput(
+                  ? ActionTextInput(
                       label: l10n.caseActionAuthorityLabel,
                       controller: _authority,
                       helperText: l10n.caseActionAuthorityHelper,
@@ -536,11 +536,11 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                     )
                   : null,
               followUp: _offersFollowUp
-                  ? KezinActionFollowUp(
+                  ? ActionFollowUp(
                       label: l10n.caseActionFollowUpLabel,
                       value: _followUp,
                       onChanged: (value) => setState(() => _followUp = value),
-                      duration: KezinActionTextInput(
+                      duration: ActionTextInput(
                         label: l10n.caseActionFollowUpDurationLabel,
                         required: true,
                         controller: _followDays,
@@ -559,7 +559,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                     )
                   : null,
               flag: type == CaseActionType.suspend && !widget.interim
-                  ? KezinActionFlag(
+                  ? ActionFlag(
                       label: l10n.caseActionSuspectedMinorLabel,
                       helperText: l10n.caseActionSuspectedMinorHelper,
                       value: _suspectedMinor,

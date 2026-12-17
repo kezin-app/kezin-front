@@ -79,7 +79,7 @@ class PlaceFormBody extends StatelessWidget {
       final missing = failure.placeFormErrorCode == 'PLACE_NOT_FOUND';
       final offline = failure is NoConnectionFailure;
       return Center(
-        child: KezinStateView(
+        child: DsStateView(
           illustration: StatusIllustration.empty,
           title: missing
               ? l10n.placesErrorNotFound
@@ -101,8 +101,8 @@ class PlaceFormBody extends StatelessWidget {
       );
     }
     return Center(
-      child: KezinProgress(
-        type: KezinProgressType.circular,
+      child: DsProgress(
+        type: DsProgressType.circular,
         semanticLabel: l10n.placeFormLoading,
       ),
     );

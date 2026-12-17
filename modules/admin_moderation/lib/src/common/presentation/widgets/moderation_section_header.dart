@@ -31,17 +31,17 @@ class ModerationSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinAdminPageHeader(
+    return AdminPageHeader(
       title: title,
       description: description,
       recordCount: recordCount,
       actions: actions,
-      navigation: KezinSectionNavigation(
+      navigation: SectionNavigation(
         semanticLabel: l10n.moderationScreensLabel,
         selectedIndex: screen.index,
         links: [
           for (final item in ModerationScreen.values)
-            KezinSectionLink(
+            SectionLink(
               label: switch (item) {
                 ModerationScreen.queue => l10n.moderationLinkQueue,
                 ModerationScreen.ageReviews => l10n.queueAgeReviews,

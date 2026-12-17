@@ -43,25 +43,25 @@ class AnalyticsSectionHeader extends StatelessWidget {
       AnalyticsScreen.funnel,
       if (showUserCounts) AnalyticsScreen.userCounts,
     ];
-    return KezinAdminPageHeader(
+    return AdminPageHeader(
       title: title,
       description: description,
       note: note,
       actions: [
-        KezinButton(
+        DsButton(
           label: l10n.analyticsRefresh,
-          type: KezinButtonType.text,
+          type: DsButtonType.text,
           expand: false,
           loading: refreshing,
           onPressed: refreshing ? null : onRefresh,
         ),
       ],
-      navigation: KezinSectionNavigation(
+      navigation: SectionNavigation(
         semanticLabel: l10n.analyticsTabsLabel,
         selectedIndex: screens.indexOf(screen).clamp(0, screens.length - 1),
         links: [
           for (final target in screens)
-            KezinSectionLink(
+            SectionLink(
               label: switch (target) {
                 AnalyticsScreen.metrics => l10n.analyticsTabMetrics,
                 AnalyticsScreen.funnel => l10n.analyticsTabFunnel,

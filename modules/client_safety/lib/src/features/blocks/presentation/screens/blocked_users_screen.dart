@@ -32,38 +32,38 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final failure = state.failure;
         if (failure == null) return;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.blockMessage(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
         context.read<BlockedUsersBloc>().add(
           const BlockedUsersEvent.noticeShown(),
         );
       },
       builder: (context, state) => Scaffold(
-        appBar: KezinAppBar(title: l10n.blockedUsersTitle),
+        appBar: DsAppBar(title: l10n.blockedUsersTitle),
         body: SafeArea(
           child: switch (state.status) {
-            SuccessStateStatus() when state.users.isEmpty => KezinAnswerPage(
-              status: KezinAnswerPageStatus.empty,
+            SuccessStateStatus() when state.users.isEmpty => DsAnswerPage(
+              status: DsAnswerPageStatus.empty,
               illustration: StatusIllustration.empty,
               title: l10n.blockedUsersEmptyTitle,
               description: l10n.blockedUsersEmptyDescription,
             ),
             SuccessStateStatus() => ListView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
               children: [
                 for (final user in state.users)
                   Padding(
                     padding: const EdgeInsets.only(
-                      bottom: KezinSpacing.spacing8,
+                      bottom: DsSpacing.spacing8,
                     ),
                     child: Row(
-                      spacing: KezinSpacing.spacing12,
+                      spacing: DsSpacing.spacing12,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        KezinAvatar(
+                        DsAvatar(
                           name: user.name,
                           image: resolveMediaImage(
                             user.avatarUrl,
@@ -76,14 +76,14 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
                             user.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.kezinText.bodyLarge,
+                            style: context.dsText.bodyLarge,
                           ),
                         ),
                         Flexible(
-                          child: KezinButton(
+                          child: DsButton(
                             label: l10n.blockedUsersUnblock,
-                            type: KezinButtonType.outlined,
-                            size: KezinButtonSize.small,
+                            type: DsButtonType.outlined,
+                            size: DsButtonSize.small,
                             expand: false,
                             loading: state.unblocking == user.userId,
                             onPressed: state.unblocking == null

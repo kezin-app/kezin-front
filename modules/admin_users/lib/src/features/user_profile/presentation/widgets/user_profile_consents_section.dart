@@ -19,12 +19,12 @@ class UserProfileConsentsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = AdminUsersFormatter(l10n);
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.profileSectionConsents,
-      child: KezinCaseFacts(
+      child: CaseFacts(
         facts: [
           for (final state in states)
-            KezinCaseFact(
+            CaseFact(
               label: state.type.label(l10n),
               value: [
                 ...state.lines(l10n, format),

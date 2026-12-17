@@ -83,8 +83,8 @@ void main() {
           findsNothing,
         );
         // Own messages are outgoing with no author and no label.
-        final own = tester.widget<KezinMessageBubble>(bubbleWith('Own text'));
-        expect(own.direction, KezinMessageDirection.outgoing);
+        final own = tester.widget<MessageBubble>(bubbleWith('Own text'));
+        expect(own.direction, MessageDirection.outgoing);
         expect(own.author, isNull);
         expect(own.authorLabel, isNull);
         // R2: only the message with a link warns.
@@ -96,7 +96,7 @@ void main() {
         expect(find.text('Event cancelled'), findsOneWidget);
         expect(bubbleWith('Event cancelled'), findsNothing);
         // No reactions, edits, attachments: text-only (BRQ-09 3).
-        expect(find.byType(KezinMenu), findsNothing);
+        expect(find.byType(DsMenu), findsNothing);
         expect(shared.messageActions, isNotEmpty);
       });
 
@@ -114,7 +114,7 @@ void main() {
         };
         for (final entry in byItem.entries) {
           await longPressMessage(tester, entry.value);
-          final menuShown = find.byType(KezinMenu).evaluate().isNotEmpty;
+          final menuShown = find.byType(DsMenu).evaluate().isNotEmpty;
           expect(
             menuShown,
             _hasActions.contains(entry.key),
@@ -126,7 +126,7 @@ void main() {
             expect(menuRow(l10n.chatMessageReport), findsOneWidget);
             expect(
               find.descendant(
-                of: find.byType(KezinMenu),
+                of: find.byType(DsMenu),
                 matching: find.byType(Text),
               ),
               findsNWidgets(2),

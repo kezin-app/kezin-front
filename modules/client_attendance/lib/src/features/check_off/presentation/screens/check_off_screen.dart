@@ -41,19 +41,19 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
         final view = state.view;
         switch (state.saveStatus) {
           case SuccessStateStatus() when view != null:
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: l10n.checkOffCame(
                 view.summary.markedCount,
                 view.summary.totalCount,
               ),
-              tone: KezinSnackbarTone.success,
+              tone: DsSnackbarTone.success,
             );
           case ErrorStateStatus(:final failure):
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.messageTextOrDefault(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
               actionLabel: l10n.checkOffRetry,
               onAction: () =>
                   context.read<CheckOffBloc>().add(const CheckOffEvent.done()),
@@ -62,7 +62,7 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
         }
       },
       child: Scaffold(
-        appBar: KezinAppBar(title: l10n.checkOffTitle, onBack: back),
+        appBar: DsAppBar(title: l10n.checkOffTitle, onBack: back),
         body: BlocBuilder<CheckOffBloc, CheckOffState>(
           builder: (context, state) {
             final view = state.view;
@@ -90,8 +90,8 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
                   ),
                 ),
                 if (!view.isReadOnly)
-                  KezinBottomActionBar(
-                    primary: KezinBottomAction(
+                  DsBottomActionBar(
+                    primary: DsBottomAction(
                       label: l10n.checkOffDone,
                       loading: state.saveStatus.isLoading,
                       onPressed: () => context.read<CheckOffBloc>().add(
@@ -117,17 +117,17 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
     final bloc = context.read<CheckOffBloc>();
     if (!ticked && item.attended && item.hasQrRecord) {
       final l10n = context.l10n;
-      final confirmed = await KezinAlert.show<bool>(
+      final confirmed = await DsAlert.show<bool>(
         context,
         title: l10n.checkOffRemoveQrTitle,
         description: l10n.checkOffRemoveQrDescription,
-        tone: KezinOverlayTone.warning,
-        primaryAction: KezinOverlayAction<bool>(
+        tone: DsOverlayTone.warning,
+        primaryAction: DsOverlayAction<bool>(
           label: l10n.checkOffRemoveQrConfirm,
           value: true,
           destructive: true,
         ),
-        secondaryAction: KezinOverlayAction<bool>(
+        secondaryAction: DsOverlayAction<bool>(
           label: l10n.checkOffRemoveQrCancel,
           value: false,
         ),

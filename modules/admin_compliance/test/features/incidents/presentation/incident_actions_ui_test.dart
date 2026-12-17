@@ -136,7 +136,7 @@ void main() {
 
       await tester.tap(dialogButton(l10n.incidentStepCancel));
       await settleAdmin(tester);
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
       expect(FakeCallControl.instance.calls(_recordStep), 0);
     });
 
@@ -173,7 +173,7 @@ void main() {
       await settleAdmin(tester);
 
       expect(find.text(l10n.incidentErrorStepOrder), findsOneWidget);
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsOneWidget);
     });
   });
 
@@ -191,7 +191,7 @@ void main() {
 
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentStepNote),
+        find.widgetWithText(DsTextArea, l10n.incidentStepNote),
         'The key was found in a public repository.',
       );
       await expectActionLoadsOnItsButton(
@@ -234,8 +234,8 @@ void main() {
         findsNWidgets(2),
         reason: 'one copy action per language',
       );
-      expect(find.byType(KezinTextField), findsNothing);
-      expect(find.byType(KezinTextArea), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
+      expect(find.byType(DsTextArea), findsNothing);
 
       await tester.tap(pageButton(l10n.incidentAuthorityNoticeCopy).first);
       await settleAdmin(tester);
@@ -246,7 +246,7 @@ void main() {
       await settleAdmin(tester);
       await tester.tap(dialogButton(l10n.complianceClose));
       await settleAdmin(tester);
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     });
 
     testWidgets('a failed load shows the error in the dialog', (tester) async {
@@ -266,17 +266,17 @@ void main() {
     ) async {
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentNotifyTextRu),
+        find.widgetWithText(DsTextArea, l10n.incidentNotifyTextRu),
         'Мы обнаружили инцидент безопасности данных.',
       );
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentNotifyTextKk),
+        find.widgetWithText(DsTextArea, l10n.incidentNotifyTextKk),
         'Біз деректер инцидентін анықтадық.',
       );
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentNotifyTextEn),
+        find.widgetWithText(DsTextArea, l10n.incidentNotifyTextEn),
         'We found a data incident.',
       );
     }
@@ -333,7 +333,7 @@ void main() {
 
       calls.release(_notifyUsers);
       await settleAdmin(tester);
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
       expect(
         pageButton(l10n.incidentNotifyButton),
         findsNothing,
@@ -368,7 +368,7 @@ void main() {
       await fill(tester, l10n);
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentNotifyUserIds),
+        find.widgetWithText(DsTextArea, l10n.incidentNotifyUserIds),
         'not-an-id',
       );
 
@@ -387,12 +387,12 @@ void main() {
     ) async {
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentCloseRootCause),
+        find.widgetWithText(DsTextArea, l10n.incidentCloseRootCause),
         'A leaked access key.',
       );
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentCloseFix),
+        find.widgetWithText(DsTextArea, l10n.incidentCloseFix),
         'The key was rotated.',
       );
     }
@@ -443,7 +443,7 @@ void main() {
 
       await tester.tap(dialogButton(l10n.incidentCloseCancel));
       await settleAdmin(tester);
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
       expect(FakeCallControl.instance.calls(_close), 0);
       expect(pageButton(l10n.incidentCloseButton), findsOneWidget);
     });
@@ -467,7 +467,7 @@ void main() {
 
       await _type(
         tester,
-        find.widgetWithText(KezinTextArea, l10n.incidentCloseJustification),
+        find.widgetWithText(DsTextArea, l10n.incidentCloseJustification),
         'No personal data was reachable.',
       );
       await expectActionLoadsOnItsButton(
@@ -493,7 +493,7 @@ void main() {
         findsWidgets,
         reason: 'the dialog lists the step the close rule needs',
       );
-      expect(find.byWidgetPredicate((w) => w is KezinDialog), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is DsDialog), findsOneWidget);
       expect(find.text(l10n.incidentClosedSection), findsNothing);
     });
   });

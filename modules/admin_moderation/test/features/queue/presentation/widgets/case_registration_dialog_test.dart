@@ -69,7 +69,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: Locale(language),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -96,21 +96,21 @@ void main() {
   Finder field(String label) => find.descendant(
     of: find.ancestor(
       of: find.text(label),
-      matching: find.byType(KezinTextField),
+      matching: find.byType(DsTextField),
     ),
     matching: find.byType(EditableText),
   );
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<RegisteredCase>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<RegisteredCase>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Future<void> openCategories(WidgetTester tester) async {
     await tester.tap(
       find
           .descendant(
-            of: find.byType(KezinSelectField<String>),
+            of: find.byType(DsSelectField<String>),
             matching: find.byType(Text),
           )
           .last,
@@ -138,7 +138,7 @@ void main() {
     await enter(
       tester,
       find.descendant(
-        of: find.byType(KezinTextArea),
+        of: find.byType(DsTextArea),
         matching: find.byType(EditableText),
       ),
       'The guest could not sign in and asks why.',
@@ -164,7 +164,7 @@ void main() {
     expect(sent.targetType, ReportTargetType.event);
     expect(sent.targetId?.trim(), _targetId);
     expect(sent.categoryCode, 'R3');
-    expect(find.byType(KezinDialog<RegisteredCase>), findsNothing);
+    expect(find.byType(DsDialog<RegisteredCase>), findsNothing);
     expect(result, registered);
   });
 
@@ -208,7 +208,7 @@ void main() {
     expect(find.text('Enter the ID of the target (a UUID).'), findsOneWidget);
     expect(find.text('Choose a category.'), findsOneWidget);
     expect(find.text('Write 20 to 1000 characters.'), findsOneWidget);
-    expect(find.byType(KezinDialog<RegisteredCase>), findsOneWidget);
+    expect(find.byType(DsDialog<RegisteredCase>), findsOneWidget);
   });
 
   testWidgets('REPORT_TARGET_NOT_FOUND shows on the target field', (
@@ -225,7 +225,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('This target was not found.'), findsOneWidget);
-    expect(find.byType(KezinDialog<RegisteredCase>), findsOneWidget);
+    expect(find.byType(DsDialog<RegisteredCase>), findsOneWidget);
     expect(result, isNull);
   });
 

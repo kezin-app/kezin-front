@@ -13,30 +13,30 @@ abstract final class PhotoActionSheet {
   static Future<PhotoAction?> show(BuildContext context, PhotoKind kind) {
     final l10n = context.l10n;
     final avatar = kind == PhotoKind.avatar;
-    return KezinBottomSheet.show<PhotoAction>(
+    return DsBottomSheet.show<PhotoAction>(
       context,
       useRootNavigator: true,
-      builder: (sheetContext) => KezinBottomSheet<PhotoAction>(
+      builder: (sheetContext) => DsBottomSheet<PhotoAction>(
         title: avatar ? l10n.photoSheetAvatarTitle : l10n.photoSheetCoverTitle,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            KezinListAction(
+            DsListAction(
               title: avatar ? l10n.photoChange : l10n.coverChange,
-              icon: KezinIcons.image,
+              icon: DsIcons.image,
               onPressed: () =>
                   Navigator.of(sheetContext).pop(PhotoAction.change),
             ),
-            KezinListAction(
+            DsListAction(
               title: avatar ? l10n.photoDescribe : l10n.coverDescribe,
-              icon: KezinIcons.text,
+              icon: DsIcons.text,
               onPressed: () =>
                   Navigator.of(sheetContext).pop(PhotoAction.describe),
             ),
-            KezinListAction(
+            DsListAction(
               title: avatar ? l10n.photoRemove : l10n.coverRemove,
-              icon: KezinIcons.trash,
-              tone: KezinActionTone.destructive,
+              icon: DsIcons.trash,
+              tone: DsActionTone.destructive,
               onPressed: () =>
                   Navigator.of(sheetContext).pop(PhotoAction.remove),
             ),

@@ -27,7 +27,7 @@ class PlacePhotoRow extends StatelessWidget {
   /// The 0-based position; the photo at 0 is the cover.
   final int index;
   final int count;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
 
   /// Moves the photo to the position given.
   final ValueChanged<int> onMove;
@@ -40,9 +40,9 @@ class PlacePhotoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
-    final editable = availability == KezinFieldAvailability.enabled;
+    final text = context.dsText;
+    final scheme = context.dsColors;
+    final editable = availability == DsFieldAvailability.enabled;
     final position = index + 1;
     final url = photo.imageUrl;
     return Semantics(
@@ -51,19 +51,19 @@ class PlacePhotoRow extends StatelessWidget {
       label: l10n.placeFormPhotoPosition(position, count),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           ?dragHandle,
           SizedBox(
             width: 160,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
-                KezinImage(
+                DsImage(
                   image: resolveMediaImage(url),
                   alt: photo.altText.ru.text,
-                  ratio: KezinImageRatio.threeTwo,
+                  ratio: DsImageRatio.threeTwo,
                 ),
                 Text(
                   index == 0
@@ -92,29 +92,29 @@ class PlacePhotoRow extends StatelessWidget {
           ),
           if (editable)
             Column(
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
-                KezinIconButton(
-                  icon: KezinIcons.expandLess,
+                DsIconButton(
+                  icon: DsIcons.expandLess,
                   semanticLabel: l10n.placeFormPhotoMoveUp(position),
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   onPressed: index == 0 ? null : () => onMove(index - 1),
                 ),
-                KezinIconButton(
-                  icon: KezinIcons.expandMore,
+                DsIconButton(
+                  icon: DsIcons.expandMore,
                   semanticLabel: l10n.placeFormPhotoMoveDown(position),
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   onPressed: index == count - 1
                       ? null
                       : () => onMove(index + 1),
                 ),
-                KezinIconButton(
-                  icon: KezinIcons.trash,
+                DsIconButton(
+                  icon: DsIcons.trash,
                   semanticLabel: l10n.placeFormPhotoRemove(position),
-                  type: KezinButtonType.text,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.text,
+                  size: DsButtonSize.small,
                   onPressed: onRemove,
                 ),
               ],

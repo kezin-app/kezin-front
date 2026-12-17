@@ -47,18 +47,16 @@ enum NotificationKind {
 
   /// The glyph group of the `NotificationItem` (contract description of
   /// `NotificationKind`).
-  KezinNotificationType get glyph => switch (this) {
-    reminder24h ||
-    reminder2h ||
-    checkOffReminder => KezinNotificationType.reminder,
-    eventInvitation => KezinNotificationType.invitation,
+  NotificationType get glyph => switch (this) {
+    reminder24h || reminder2h || checkOffReminder => NotificationType.reminder,
+    eventInvitation => NotificationType.invitation,
     joinRequestReceived ||
     joinRequestDecided ||
     caseUpdate ||
     decisionApplied ||
-    dataExport => KezinNotificationType.request,
-    chatMessage => KezinNotificationType.chat,
-    accountSecurity || incidentNotice => KezinNotificationType.account,
-    _ => KezinNotificationType.update,
+    dataExport => NotificationType.request,
+    chatMessage => NotificationType.chat,
+    accountSecurity || incidentNotice => NotificationType.account,
+    _ => NotificationType.update,
   };
 }

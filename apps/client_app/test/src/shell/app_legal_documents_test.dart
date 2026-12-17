@@ -61,7 +61,7 @@ void main() {
     final position = tester.state<ScrollableState>(wall).position;
     position.jumpTo(position.maxScrollExtent);
     await tester.pump();
-    await tapClearOfDock(tester, find.widgetWithText(KezinLink, _link));
+    await tapClearOfDock(tester, find.widgetWithText(DsLink, _link));
     await app.settle();
     await _readAndReturn(tester, app);
 
@@ -75,13 +75,13 @@ void main() {
     final app = await pump(tester, ClientViewer.guest);
     await app.open(ClientAuthPaths.signIn);
 
-    await tapVisible(tester, find.widgetWithText(KezinLink, _link));
+    await tapVisible(tester, find.widgetWithText(DsLink, _link));
     await app.settle();
     expect(app.rootStack, contains(AuthWrapperRoute.name));
     await _readAndReturn(tester, app);
 
     expect(app.rootStack.last, AuthWrapperRoute.name);
-    expect(find.byType(KezinPhoneField), findsOneWidget);
+    expect(find.byType(DsPhoneField), findsOneWidget);
   });
 
   testWidgets('a user opens them above the app', (tester) async {

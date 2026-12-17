@@ -24,17 +24,15 @@ class ReportFormLoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.reportFormLoadingTitle,
         description: l10n.reportFormLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,

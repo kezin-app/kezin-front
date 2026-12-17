@@ -54,7 +54,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: Locale(locale),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientProfileLocalizations.delegate,
@@ -114,7 +114,7 @@ void main() {
   ) async {
     await pump(tester, loaded);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Delete account'));
+    await tester.tap(find.widgetWithText(DsButton, 'Delete account'));
     await tester.pumpAndSettle();
     expect(find.text('This cannot be undone.'), findsOneWidget);
     verifyNever(() => bloc.add(any()));
@@ -123,9 +123,9 @@ void main() {
     await tester.pumpAndSettle();
     verifyNever(() => bloc.add(any()));
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Delete account'));
+    await tester.tap(find.widgetWithText(DsButton, 'Delete account'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(KezinButton, 'Delete account').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Delete account').last);
     await tester.pumpAndSettle();
 
     expect(
@@ -193,7 +193,7 @@ void main() {
     );
 
     expect(find.text('No connection'), findsOneWidget);
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
     expect(page.primaryActionLoading, isTrue);
   });
 

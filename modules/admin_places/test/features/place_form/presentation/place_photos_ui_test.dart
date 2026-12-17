@@ -14,7 +14,7 @@ import '../../../helpers/places_ui_harness.dart';
 const _locale = Locale('ru');
 
 Finder _iconButton(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.semanticLabel == label,
+  (widget) => widget is DsIconButton && widget.semanticLabel == label,
 );
 
 void main() {
@@ -193,8 +193,8 @@ void main() {
     expect(find.text(l10n.placeFormPhotoPosition(2, 2)), findsWidgets);
     final up = _iconButton(l10n.placeFormPhotoMoveUp(1));
     final down = _iconButton(l10n.placeFormPhotoMoveDown(2));
-    expect(tester.widget<KezinIconButton>(up).onPressed, isNull);
-    expect(tester.widget<KezinIconButton>(down).onPressed, isNull);
+    expect(tester.widget<DsIconButton>(up).onPressed, isNull);
+    expect(tester.widget<DsIconButton>(down).onPressed, isNull);
 
     await tapVisible(tester, _iconButton(l10n.placeFormPhotoMoveUp(2)));
     await tester.pump();
@@ -206,14 +206,14 @@ void main() {
     expect(_iconButton(l10n.placeFormPhotoRemove(1)), findsOneWidget);
   });
 
-  // The upload bar of `KezinDesktopPhotoUpload` is drawn by the design system
+  // The upload bar of `DsDesktopPhotoUpload` is drawn by the design system
   // as a separate progress line, and its choose button has no loading state,
   // so the project rule (progress on the button that started the action)
   // cannot be met inside the module.
   group(
     'the photo upload shows its progress on the button that started it',
     skip:
-        'KezinDesktopPhotoUpload draws a separate progress bar and its choose '
+        'DsDesktopPhotoUpload draws a separate progress bar and its choose '
         'button has no loading state: needs modules/design_system change',
     () {
       testWidgets('loads on the Choose a file button', (tester) async {

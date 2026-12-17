@@ -72,8 +72,8 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final guidance = widget.detail.severityGuidance;
     final suggested = guidance.suggestedSeverity;
     final busy = context.select<CaseTriageBloc, bool>(
@@ -88,12 +88,12 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
         listener: (context, state) {
           if (state.status is SuccessStateStatus) _note.clear();
         },
-        child: KezinCaseSection(
+        child: CaseSection(
           title: l10n.caseSectionTriage,
           child: ModerationReadableWidth(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 Text(
                   l10n.caseTriageIntro,
@@ -118,7 +118,7 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
-                KezinRadioGroup<ReportSeverity>(
+                DsRadioGroup<ReportSeverity>(
                   groupValue: chosen,
                   semanticLabel: l10n.caseTriageGroupLabel,
                   onChanged: (value) {
@@ -128,32 +128,32 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final severity in ReportSeverity.values)
-                        KezinRadio<ReportSeverity>(
+                        DsRadio<ReportSeverity>(
                           value: severity,
                           label: severity.code,
                           description: severity.meaning(l10n),
                           availability: busy
-                              ? KezinFieldAvailability.disabled
-                              : KezinFieldAvailability.enabled,
+                              ? DsFieldAvailability.disabled
+                              : DsFieldAvailability.enabled,
                         ),
                     ],
                   ),
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.caseTriageNoteLabel,
                   helperText: l10n.caseTriageNoteHelper,
                   controller: _note,
                   maxLength: TriageCaseUseCase.noteMaxLength,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
-                KezinButton(
+                DsButton(
                   label: l10n.caseTriageSubmit,
                   type: widget.isMainStep
-                      ? KezinButtonType.primary
-                      : KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                      ? DsButtonType.primary
+                      : DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   loading: busy,
                   onPressed: busy || chosen == null

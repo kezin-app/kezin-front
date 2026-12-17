@@ -65,11 +65,11 @@ class _AppealStub extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: Column(
       children: [
-        KezinButton(
+        DsButton(
           label: 'File appeal',
           onPressed: () => unawaited(context.router.maybePop(true)),
         ),
-        KezinButton(
+        DsButton(
           label: 'Close appeal',
           onPressed: () => unawaited(context.router.maybePop()),
         ),
@@ -327,7 +327,7 @@ Future<ClientTestRouter> _openDetail(
 Finder _actionButton(
   RequestActionKind kind, [
   ClientProfileLocalizations? l10n,
-]) => find.widgetWithText(KezinButton, _label(kind, l10n ?? _en));
+]) => find.widgetWithText(DsButton, _label(kind, l10n ?? _en));
 
 void main() {
   setUpAll(() async => _en = await loadProfileL10n(const Locale('en')));
@@ -344,7 +344,7 @@ void main() {
         'the load-failed state with Retry',
         brq: 'spec-102-10 (error state with Retry; no session: nothing)',
         when: {_guest, _deletionPending, _deleted},
-        finder: () => find.byType(KezinAnswerPage),
+        finder: () => find.byType(DsAnswerPage),
       ),
     ];
     for (final locale in const [Locale('en'), Locale('ru')]) {
@@ -452,7 +452,7 @@ void main() {
           actions: [(kind: 'withdraw_everything', availableUntil: null)],
         ),
       ]);
-      expect(find.byType(KezinButton), findsNothing);
+      expect(find.byType(DsButton), findsNothing);
     });
 
     testWidgets('the availability of an action is shown as a date', (
@@ -558,7 +558,7 @@ void main() {
       expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
       await tester.tap(_actionButton(RequestActionKind.appeal));
       await settleClient(tester);
-      await tester.tap(find.widgetWithText(KezinButton, 'File appeal'));
+      await tester.tap(find.widgetWithText(DsButton, 'File appeal'));
       await settleClient(tester);
       expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
     });
@@ -569,7 +569,7 @@ void main() {
       await _openDetail(tester, _member, [_toRequest(_cases[15])]);
       await tester.tap(_actionButton(RequestActionKind.appeal));
       await settleClient(tester);
-      await tester.tap(find.widgetWithText(KezinButton, 'Close appeal'));
+      await tester.tap(find.widgetWithText(DsButton, 'Close appeal'));
       await settleClient(tester);
       expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
     });

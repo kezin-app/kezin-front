@@ -17,8 +17,8 @@ import 'package:shared/shared.dart';
 const _en = Locale('en');
 
 Finder _button(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 void main() {

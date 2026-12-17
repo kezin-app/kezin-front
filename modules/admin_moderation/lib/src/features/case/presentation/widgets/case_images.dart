@@ -23,12 +23,12 @@ class CaseImages extends StatelessWidget {
     final photos = [
       for (final image in images)
         if (resolveMediaImage(image.url) case final provider?)
-          KezinGalleryImage(image: provider, alt: image.altText),
+          DsGalleryImage(image: provider, alt: image.altText),
     ];
     return ModerationReadableWidth(
-      child: KezinGallery(
+      child: DsGallery(
         images: photos,
-        onImageTap: (index) => KezinImageViewer.show(
+        onImageTap: (index) => DsImageViewer.show(
           context,
           errorIllustration: StatusIllustration.serverError,
           images: photos,

@@ -62,18 +62,18 @@ class _ChatBody extends StatelessWidget {
         ChatNoticeKind.notSent => context.l10n.chatNotSent,
       };
       if (text != null) {
-        KezinSnackbar.show(context, message: text);
+        DsSnackbar.show(context, message: text);
         context.read<ChatBloc>().add(const ChatNoticeShown());
       }
     },
     builder: (context, state) => Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: state.chat?.eventTitle ?? context.l10n.chatTitle,
         onBack: () => unawaited(context.router.maybePop()),
       ),
       body: switch (state.status) {
         ChatLoadStatus.loading => const Center(
-          child: KezinProgress(type: KezinProgressType.circular),
+          child: DsProgress(type: DsProgressType.circular),
         ),
         ChatLoadStatus.failed => _ChatFailureView(
           failure: state.failure,
@@ -82,10 +82,10 @@ class _ChatBody extends StatelessWidget {
         ChatLoadStatus.ready => Column(
           children: [
             if (state.chat?.organizerBlocked ?? false)
-              KezinBanner(
+              DsBanner(
                 title: context.l10n.chatOrganizerBlockedBanner,
-                tone: KezinBannerTone.warning,
-                layout: KezinBannerLayout.fullWidth,
+                tone: DsBannerTone.warning,
+                layout: DsBannerLayout.fullWidth,
               ),
             Expanded(child: ChatMessageList(state: state)),
             SafeArea(top: false, child: ChatComposerBar(state: state)),
@@ -107,17 +107,17 @@ class _ChatFailureView extends StatelessWidget {
     final current = failure;
     final reason = current is ChatFailure ? current.reason : null;
     return switch (reason) {
-      ChatFailureReason.membersOnly => KezinStateView(
+      ChatFailureReason.membersOnly => DsStateView(
         illustration: StatusIllustration.locationOff,
         title: context.l10n.chatMembersOnlyTitle,
         description: context.l10n.chatMembersOnlyDescription,
       ),
-      ChatFailureReason.notFound => KezinStateView(
+      ChatFailureReason.notFound => DsStateView(
         illustration: StatusIllustration.empty,
         title: context.l10n.chatNotFoundTitle,
         description: context.l10n.chatNotFoundDescription,
       ),
-      _ => KezinStateView(
+      _ => DsStateView(
         illustration: StatusIllustration.serverError,
         title: context.l10n.chatLoadFailedTitle,
         description: context.l10n.chatLoadFailedDescription,

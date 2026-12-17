@@ -37,13 +37,13 @@ const List<Locale> adminTestLocales = [
 ];
 
 /// The content area of the shell on a 1280 px desktop window: the window
-/// less the expanded sidebar (`KezinSize.sidebarExpandedWidth`). Screens
+/// less the expanded sidebar (`DsSize.sidebarExpandedWidth`). Screens
 /// must lay out here without overflow in every interface language.
-const Size adminContentSize = Size(1280 - KezinSize.sidebarExpandedWidth, 900);
+const Size adminContentSize = Size(1280 - DsSize.sidebarExpandedWidth, 900);
 
 /// The content area of a 1440 page, where the tables show all row buttons.
 const Size adminWideContentSize = Size(
-  1440 - KezinSize.sidebarExpandedWidth,
+  1440 - DsSize.sidebarExpandedWidth,
   900,
 );
 
@@ -83,7 +83,7 @@ Future<AdminTestRouter> pumpAdminRoutes(
       RepositoryProvider.value(value: badges),
     ],
     child: MaterialApp.router(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: locale,
       localizationsDelegates: adminTestLocalizationsDelegates,
       supportedLocales: adminTestLocales,

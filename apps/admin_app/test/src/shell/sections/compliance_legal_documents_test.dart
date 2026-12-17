@@ -44,7 +44,7 @@ void main() {
   ) async {
     await open(tester, AdminStaffRole.admin);
     expect(find.text('Privacy policy'), findsWidgets);
-    expect(find.widgetWithText(KezinButton, 'New version'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'New version'), findsOneWidget);
   });
 
   for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
@@ -53,7 +53,7 @@ void main() {
     ) async {
       await open(tester, role);
       expect(find.text('Terms of service'), findsWidgets);
-      expect(find.widgetWithText(KezinButton, 'New version'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'New version'), findsNothing);
     });
   }
 
@@ -69,23 +69,23 @@ void main() {
     );
     expect(find.text('Terms of service 1.1'), findsOneWidget);
     expect(find.text('Draft'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await ShellHarness.settle(tester);
     final later = DateTime.now().add(const Duration(days: 30));
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       ),
       '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Announce').last);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Announced'), findsWidgets);
     expect(find.text('Draft'), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Announce'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Announce'), findsNothing);
   });
 
   testWidgets('a draft with no text cannot be announced', (tester) async {
@@ -96,18 +96,18 @@ void main() {
           '/home/compliance/legal-documents/'
           '70000000-0000-4000-8000-000000000006',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await ShellHarness.settle(tester);
     final later = DateTime.now().add(const Duration(days: 30));
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       ),
       '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Announce').last);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(
@@ -126,12 +126,12 @@ void main() {
           '/home/compliance/legal-documents/'
           '70000000-0000-4000-8000-000000000005',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Publish now'));
+    await tester.tap(find.widgetWithText(DsButton, 'Publish now'));
     await ShellHarness.settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Publish now').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Publish now').last);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Effective'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Publish now'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Publish now'), findsNothing);
   });
 }

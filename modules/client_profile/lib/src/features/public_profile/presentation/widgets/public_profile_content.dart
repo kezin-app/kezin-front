@@ -33,7 +33,7 @@ class PublicProfileContent extends StatelessWidget {
     final router = context.router;
     final l10n = context.l10n;
     final items = [
-      KezinMenuItem(
+      DsMenuItem(
         label: l10n.publicProfileReport,
         onSelected: () => unawaited(
           router.pushPath(
@@ -45,7 +45,7 @@ class PublicProfileContent extends StatelessWidget {
           ),
         ),
       ),
-      KezinMenuItem(
+      DsMenuItem(
         label: l10n.publicProfileBlock(profile.displayName),
         destructive: true,
         onSelected: () => unawaited(
@@ -59,7 +59,7 @@ class PublicProfileContent extends StatelessWidget {
         ),
       ),
     ];
-    unawaited(KezinMenu.show(context, items: items));
+    unawaited(DsMenu.show(context, items: items));
   }
 
   @override
@@ -81,9 +81,9 @@ class PublicProfileContent extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinProfileHeader(
+        ProfileHeader(
           name: profile.displayName,
           meta: profileMetaText(
             l10n,
@@ -109,13 +109,13 @@ class PublicProfileContent extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
+            horizontal: DsSpacing.spacing16,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
-              KezinProfileStats(
+              ProfileStats(
                 created: '${profile.eventsCreated}',
                 createdLabel: l10n.ownProfileEventsCreated,
                 attended: '${profile.eventsAttended}',

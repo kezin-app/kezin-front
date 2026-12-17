@@ -34,14 +34,14 @@ class DataExportScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final failure = state.actionFailure;
         if (failure == null) return;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.messageTextOrDefault(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       },
       builder: (context, state) => Scaffold(
-        appBar: KezinAppBar(title: l10n.dataExportTitle),
+        appBar: DsAppBar(title: l10n.dataExportTitle),
         bottomNavigationBar: state.loadStatus.isSuccess
             ? _ExportAction(state: state)
             : null,
@@ -76,17 +76,15 @@ class _LoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.dataExportLoadingTitle,
         description: l10n.ownProfileLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,
@@ -109,8 +107,8 @@ class _ExportBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final export = state.export;
     final locale = Localizations.localeOf(context).toLanguageTag();
     String when(DateTime value) =>
@@ -134,18 +132,18 @@ class _ExportBody extends StatelessWidget {
         l10n.dataExportNextRequest(when(export.nextRequestAvailableAt)),
     ];
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         for (final line in lines)
           Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+            padding: const EdgeInsets.only(bottom: DsSpacing.spacing12),
             child: Text(
               line,
               style: text.bodyLarge?.copyWith(color: scheme.onSurface),
             ),
           ),
-        const SizedBox(height: KezinSpacing.spacing8),
-        KezinListGroup(
+        const SizedBox(height: DsSpacing.spacing8),
+        DsListGroup(
           header: l10n.dataExportContentsHeader,
           footer: l10n.dataExportContentsFooter,
           children: [
@@ -155,9 +153,9 @@ class _ExportBody extends StatelessWidget {
               l10n.dataExportContentMessages,
               l10n.dataExportContentReports,
             ])
-              KezinSettingsRow(
+              DsSettingsRow(
                 title: title,
-                accessory: KezinSettingsAccessory.none,
+                accessory: DsSettingsAccessory.none,
               ),
           ],
         ),
@@ -182,32 +180,32 @@ class _ExportAction extends StatelessWidget {
         ? null
         : () => bloc.add(const DataExportEvent.requested());
     final action = export == null
-        ? KezinBottomAction(
+        ? DsBottomAction(
             label: l10n.dataExportRequest,
             loading: state.working,
             onPressed: request,
           )
         : switch (export.status) {
-            DataExportStatus.preparing => KezinBottomAction(
+            DataExportStatus.preparing => DsBottomAction(
               label: l10n.dataExportRefresh,
               loading: state.working,
               onPressed: state.working
                   ? null
                   : () => bloc.add(const DataExportEvent.refreshed()),
             ),
-            DataExportStatus.ready => KezinBottomAction(
+            DataExportStatus.ready => DsBottomAction(
               label: l10n.dataExportDownload,
               loading: state.working,
               onPressed: state.working
                   ? null
                   : () => bloc.add(const DataExportEvent.downloadRequested()),
             ),
-            DataExportStatus.expired => KezinBottomAction(
+            DataExportStatus.expired => DsBottomAction(
               label: l10n.dataExportRequestNew,
               loading: state.working,
               onPressed: export.canRequestAgain(clock.now()) ? request : null,
             ),
           };
-    return KezinBottomActionBar(primary: action);
+    return DsBottomActionBar(primary: action);
   }
 }

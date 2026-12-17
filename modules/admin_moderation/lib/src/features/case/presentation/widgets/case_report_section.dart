@@ -26,16 +26,16 @@ class CaseReportSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final description = detail.description;
     final email = detail.reporterEmail;
     final offlineDate = detail.offlineDate;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionReport,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (showDescription)
             Text(
@@ -46,32 +46,32 @@ class CaseReportSection extends StatelessWidget {
                     : scheme.onSurface,
               ),
             ),
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactReporter,
                 value: detail.reporter?.displayName ?? l10n.caseReporterGuest,
               ),
               if (email != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactReporterEmail,
                   value: email,
                 ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactHappenedOffline,
                 value: detail.happenedOffline ? l10n.caseYes : l10n.caseNo,
               ),
               if (offlineDate != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactOfflineDate,
                   value: formatter.day(offlineDate),
                 ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactContactAllowed,
                 value: detail.contactAllowed ? l10n.caseYes : l10n.caseNo,
               ),
               if (detail.isDepictedPerson)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactDepicted,
                   value: l10n.caseYes,
                 ),
@@ -81,7 +81,7 @@ class CaseReportSection extends StatelessWidget {
             header: true,
             child: Text(
               l10n.caseSectionEvidence,
-              style: context.kezinTextEmphasized.labelLarge.copyWith(
+              style: context.dsTextEmphasized.labelLarge.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
             ),

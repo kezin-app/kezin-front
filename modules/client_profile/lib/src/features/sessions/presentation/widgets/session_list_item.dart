@@ -3,9 +3,9 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One session in the devices `KezinListGroup`: a static row with the device
+/// One session in the devices `DsListGroup`: a static row with the device
 /// and the last activity; swiping reveals the revoke action.
-class SessionListItem extends StatelessWidget implements KezinGroupedRow {
+class SessionListItem extends StatelessWidget implements DsGroupedRow {
   const SessionListItem({
     required this.title,
     required this.subtitle,
@@ -29,13 +29,13 @@ class SessionListItem extends StatelessWidget implements KezinGroupedRow {
         children: [
           CustomSlidableAction(
             onPressed: onRevoke == null ? null : (_) => onRevoke?.call(),
-            backgroundColor: context.kezinColors.error,
-            foregroundColor: context.kezinColors.onError,
+            backgroundColor: context.dsColors.error,
+            foregroundColor: context.dsColors.onError,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                KezinIcon(KezinIcons.close, color: context.kezinColors.onError),
-                const SizedBox(height: KezinSpacing.spacing4),
+                DsIcon(DsIcons.close, color: context.dsColors.onError),
+                const SizedBox(height: DsSpacing.spacing4),
                 Text(
                   context.l10n.revokeSession,
                   maxLines: 1,
@@ -46,10 +46,10 @@ class SessionListItem extends StatelessWidget implements KezinGroupedRow {
           ),
         ],
       ),
-      child: KezinSettingsRow(
+      child: DsSettingsRow(
         title: title,
         description: subtitle,
-        accessory: KezinSettingsAccessory.none,
+        accessory: DsSettingsAccessory.none,
       ),
     );
   }

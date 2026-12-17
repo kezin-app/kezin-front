@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart';
+import 'package:client_feed/src/common/popular_places/data/api/popular_places_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `places_list_places` operation of the generated `/v1` client.
@@ -14,7 +14,7 @@ class PopularPlacesRemoteDataSourceImpl
     implements PopularPlacesRemoteDataSource {
   PopularPlacesRemoteDataSourceImpl(this._api);
 
-  final KezinPopularPlacesApi _api;
+  final PopularPlacesApi _api;
 
   @override
   Future<PlaceCardPageResponse> listPlaces({

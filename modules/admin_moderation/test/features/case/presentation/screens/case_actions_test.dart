@@ -149,7 +149,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -196,26 +196,26 @@ void main() {
 
   Finder input(String label) => find
       .descendant(
-        of: find.widgetWithText(KezinTextField, label),
+        of: find.widgetWithText(DsTextField, label),
         matching: find.byType(EditableText),
       )
       .first;
 
-  Finder typeField() => find.byType(KezinSelectField<CaseActionType>);
+  Finder typeField() => find.byType(DsSelectField<CaseActionType>);
 
   // The rule is the last string select; the restriction kind comes first.
-  Finder ruleField() => find.byType(KezinSelectField<String>).last;
+  Finder ruleField() => find.byType(DsSelectField<String>).last;
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   // The triage note of the page is a text area as well: stay in the dialog.
   Finder reasonField() => find.descendant(
     of: find.descendant(
-      of: find.byType(KezinDialog<bool>),
-      matching: find.byType(KezinTextArea),
+      of: find.byType(DsDialog<bool>),
+      matching: find.byType(DsTextArea),
     ),
     matching: find.byType(EditableText),
   );
@@ -338,8 +338,8 @@ void main() {
         tester,
         find
             .descendant(
-              of: find.byType(KezinDialog<bool>),
-              matching: find.byType(KezinSelectField<String>),
+              of: find.byType(DsDialog<bool>),
+              matching: find.byType(DsSelectField<String>),
             )
             .first,
         'Approval-only joining',
@@ -398,14 +398,14 @@ void main() {
       await openDialog(tester);
       await choose(tester, typeField(), 'Suspend the account');
       expect(
-        find.widgetWithText(KezinTextField, 'Duration, days'),
+        find.widgetWithText(DsTextField, 'Duration, days'),
         findsOneWidget,
       );
       await tester.tap(find.text('Suspected minor'));
       await _settle(tester);
       // The age check decides how long it lasts (BRQ-13 A7).
       expect(
-        find.widgetWithText(KezinTextField, 'Duration, days'),
+        find.widgetWithText(DsTextField, 'Duration, days'),
         findsNothing,
       );
       await choose(tester, ruleField(), 'P15 · Spam');

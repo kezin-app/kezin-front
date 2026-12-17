@@ -46,61 +46,58 @@ class EventAuthorActionsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final inviteLink = onInviteLink;
-    final rows =
-        <(EventAuthorAction, KezinIcons, String, String, VoidCallback)>[
-          for (final action in event.authorActions)
-            if (action == EventAuthorAction.edit)
-              (
-                action,
-                KezinIcons.pencil,
-                l10n.eventActionEdit,
-                l10n.eventActionEditDescription,
-                onEdit,
-              )
-            else if (action == EventAuthorAction.duplicate &&
-                onDuplicate != null)
-              (
-                action,
-                KezinIcons.add,
-                l10n.eventActionDuplicate,
-                l10n.eventActionDuplicateDescription,
-                onDuplicate ?? onEdit,
-              )
-            else if (action == EventAuthorAction.inviteLink &&
-                inviteLink != null)
-              (
-                action,
-                KezinIcons.openInNew,
-                l10n.privateLinkTitle,
-                l10n.eventActionInviteLinkDescription,
-                inviteLink,
-              ),
-        ];
+    final rows = <(EventAuthorAction, DsIcons, String, String, VoidCallback)>[
+      for (final action in event.authorActions)
+        if (action == EventAuthorAction.edit)
+          (
+            action,
+            DsIcons.pencil,
+            l10n.eventActionEdit,
+            l10n.eventActionEditDescription,
+            onEdit,
+          )
+        else if (action == EventAuthorAction.duplicate && onDuplicate != null)
+          (
+            action,
+            DsIcons.add,
+            l10n.eventActionDuplicate,
+            l10n.eventActionDuplicateDescription,
+            onDuplicate ?? onEdit,
+          )
+        else if (action == EventAuthorAction.inviteLink && inviteLink != null)
+          (
+            action,
+            DsIcons.openInNew,
+            l10n.privateLinkTitle,
+            l10n.eventActionInviteLinkDescription,
+            inviteLink,
+          ),
+    ];
     if (rows.isEmpty) return const SizedBox.shrink();
     return DecoratedBox(
-      decoration: BoxDecoration(color: context.kezinColors.surface),
+      decoration: BoxDecoration(color: context.dsColors.surface),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          padding: const EdgeInsets.all(DsSpacing.spacing16),
           child: Row(
-            spacing: KezinSpacing.spacing12,
+            spacing: DsSpacing.spacing12,
             children: [
               Expanded(
-                child: KezinButton(
+                child: DsButton(
                   label: l10n.eventOrganizerButton,
-                  type: KezinButtonType.secondary,
+                  type: DsButtonType.secondary,
                   onPressed: onParticipants,
                 ),
               ),
               Expanded(
-                child: KezinButton(
+                child: DsButton(
                   label: l10n.eventActionsButton,
-                  type: KezinButtonType.secondary,
-                  onPressed: () => KezinBottomSheet.show<void>(
+                  type: DsButtonType.secondary,
+                  onPressed: () => DsBottomSheet.show<void>(
                     context,
                     useRootNavigator: true,
-                    builder: (sheetContext) => KezinBottomSheet<void>(
+                    builder: (sheetContext) => DsBottomSheet<void>(
                       title: l10n.eventActionsTitle,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -113,7 +110,7 @@ class EventAuthorActionsBar extends StatelessWidget {
                                 callback,
                               )
                               in rows)
-                            KezinSettingsRow(
+                            DsSettingsRow(
                               key: ValueKey(action),
                               title: label,
                               description: description,
@@ -126,13 +123,13 @@ class EventAuthorActionsBar extends StatelessWidget {
                           if (event.authorActions.contains(
                             EventAuthorAction.cancel,
                           )) ...[
-                            const KezinDivider(),
-                            KezinSettingsRow(
+                            const DsDivider(),
+                            DsSettingsRow(
                               title: l10n.eventCancelAction,
                               description: l10n.eventCancelActionDescription,
-                              leadingIcon: KezinIcons.close,
-                              accessory: KezinSettingsAccessory.none,
-                              tone: KezinActionTone.destructive,
+                              leadingIcon: DsIcons.close,
+                              accessory: DsSettingsAccessory.none,
+                              tone: DsActionTone.destructive,
                               onTap: () {
                                 Navigator.of(sheetContext).pop();
                                 onCancel();

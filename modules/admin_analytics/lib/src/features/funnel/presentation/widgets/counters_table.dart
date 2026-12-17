@@ -34,16 +34,16 @@ class CountersTable extends StatelessWidget {
       container: true,
       explicitChildNodes: true,
       label: l10n.countersTableLabel,
-      child: KezinTable<Counter>(
+      child: DsTable<Counter>(
         rows: state.items,
         loading: loading,
-        empty: KezinTableMessage(
+        empty: DsTableMessage(
           title: l10n.countersEmptyTitle,
           description: l10n.analyticsEmptyDescription,
         ),
         error: failure == null
             ? null
-            : KezinTableMessage(
+            : DsTableMessage(
                 title: failure.title(l10n),
                 description: failure.message(l10n),
                 actionLabel: l10n.analyticsRetry,
@@ -58,19 +58,19 @@ class CountersTable extends StatelessWidget {
                 totalPages: state.totalPages,
                 onChanged: (page) => bloc.add(CountersPageChangedEvent(page)),
               ),
-        header: KezinTableHeader(
+        header: DsTableHeader(
           title: l10n.countersTitle,
           description: l10n.countersDescription,
           recordCount: failure == null ? state.totalItems : null,
           filters: [
-            KezinSelectField<CounterName>(
+            DsSelectField<CounterName>(
               label: l10n.countersFilterName,
               placeholder: l10n.analyticsFilterAll,
               clearable: true,
               value: state.filters.name,
               options: [
                 for (final name in CounterName.values)
-                  KezinSelectOption(value: name, label: name.label(l10n)),
+                  DsSelectOption(value: name, label: name.label(l10n)),
               ],
               onChanged: (value) => bloc.add(
                 CountersFiltersChangedEvent(
@@ -81,14 +81,14 @@ class CountersTable extends StatelessWidget {
                 ),
               ),
             ),
-            KezinSelectField<AnalyticsPlatform>(
+            DsSelectField<AnalyticsPlatform>(
               label: l10n.analyticsFilterPlatform,
               placeholder: l10n.analyticsFilterAll,
               clearable: true,
               value: state.filters.platform,
               options: [
                 for (final platform in AnalyticsPlatform.values)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: platform,
                     label: platform.label(l10n),
                   ),
@@ -105,65 +105,65 @@ class CountersTable extends StatelessWidget {
           ],
         ),
         columns: [
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.analyticsColumnDay,
             width: 152,
             flex: 1,
             onSort: () =>
                 bloc.add(const CountersSortChangedEvent(CounterSortKey.day)),
             cellBuilder: (context, row) =>
-                KezinTableCell.text(format.dateString(row.day)),
+                DsTableCell.text(format.dateString(row.day)),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnName,
             width: 168,
             flex: 1,
             cellBuilder: (context, row) =>
-                KezinTableCell.text(row.name.label(l10n)),
+                DsTableCell.text(row.name.label(l10n)),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnPlatform,
             width: 128,
-            cellBuilder: (context, row) => KezinTableCell.text(
+            cellBuilder: (context, row) => DsTableCell.text(
               row.platform?.label(l10n) ?? l10n.analyticsNone,
             ),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnAppVersion,
             width: 128,
             cellBuilder: (context, row) =>
-                KezinTableCell.text(row.appVersion ?? l10n.analyticsNone),
+                DsTableCell.text(row.appVersion ?? l10n.analyticsNone),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnScreen,
             width: 136,
             cellBuilder: (context, row) =>
-                KezinTableCell.text(row.screen ?? l10n.analyticsNone),
+                DsTableCell.text(row.screen ?? l10n.analyticsNone),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnCategory,
             width: 128,
-            cellBuilder: (context, row) => KezinTableCell.text(
+            cellBuilder: (context, row) => DsTableCell.text(
               categories.nameOf(row.categoryId) ??
                   row.categoryId ??
                   l10n.analyticsNone,
             ),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnEventType,
             width: 128,
-            cellBuilder: (context, row) => KezinTableCell.text(
+            cellBuilder: (context, row) => DsTableCell.text(
               row.eventType?.label(l10n) ?? l10n.analyticsNone,
             ),
           ),
-          KezinTableColumn<Counter>(
+          DsTableColumn<Counter>(
             label: l10n.countersColumnCount,
             width: 128,
-            alignment: KezinTableAlignment.end,
+            alignment: DsTableAlignment.end,
             onSort: () =>
                 bloc.add(const CountersSortChangedEvent(CounterSortKey.count)),
             cellBuilder: (context, row) =>
-                KezinTableCell.text(format.count(row.count)),
+                DsTableCell.text(format.count(row.count)),
           ),
         ],
       ),

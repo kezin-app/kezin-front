@@ -16,19 +16,19 @@ final _viewerMatrix = <ShownWhen<ClientViewer>>[
     'the code',
     brq: 'BRQ-06 S1 step 1, 4.2',
     when: {organizer},
-    finder: () => find.byType(KezinEventQrCode),
+    finder: () => find.byType(EventQrCode),
   ),
   ShownWhen(
     'the counter «Marked N of M»',
     brq: 'BRQ-06 S1 step 3, R11',
     when: {organizer},
-    finder: () => find.byType(KezinAttendanceSummary),
+    finder: () => find.byType(AttendanceSummary),
   ),
   ShownWhen(
     'the "Mark manually" action',
     brq: 'BRQ-06 S2, A4',
     when: {organizer},
-    finder: () => find.byType(KezinBottomActionBar),
+    finder: () => find.byType(DsBottomActionBar),
   ),
 ];
 
@@ -87,8 +87,8 @@ void main() {
             if (viewer != organizer) {
               // A guest is kept out by the router guard (tested in the app);
               // reaching the path anyway never shows the code.
-              expect(find.byType(KezinEventQrCode), findsNothing);
-              expect(find.byType(KezinAttendanceSummary), findsNothing);
+              expect(find.byType(EventQrCode), findsNothing);
+              expect(find.byType(AttendanceSummary), findsNothing);
             }
           },
         );
@@ -131,14 +131,12 @@ void main() {
           tester,
         ) async {
           await pump(tester, organizer, time: entry.key);
-          final code = tester.widget<KezinEventQrCode>(
-            find.byType(KezinEventQrCode),
+          final code = tester.widget<EventQrCode>(
+            find.byType(EventQrCode),
           );
           expect(
             code.state,
-            entry.value.active
-                ? KezinQrCodeState.active
-                : KezinQrCodeState.inactive,
+            entry.value.active ? QrCodeState.active : QrCodeState.inactive,
           );
           expect(find.text(entry.value.hint(l10n)), findsOneWidget);
           // The window is always explained (S1, R2) with the Almaty times.
@@ -158,7 +156,7 @@ void main() {
 
     testWidgets('a cancelled event offers no code (A9)', (tester) async {
       await pump(tester, organizer, cancelled: true);
-      expect(find.byType(KezinEventQrCode), findsNothing);
+      expect(find.byType(EventQrCode), findsNothing);
       expect(find.text(l10n.eventQrUnavailableTitle), findsOneWidget);
     });
   });
@@ -195,7 +193,7 @@ void main() {
         routes: clientAttendanceRoutes,
         path: ClientAttendancePaths.eventQrOf('e-1'),
       );
-      expect(find.byType(KezinEventQrCode), findsOneWidget);
+      expect(find.byType(EventQrCode), findsOneWidget);
     });
   });
 
@@ -220,7 +218,7 @@ void main() {
         FakeAttendanceRemoteDataSource.qrOp,
       );
       await pumpFor(tester, const Duration(seconds: 11));
-      expect(find.byType(KezinEventQrCode), findsOneWidget);
+      expect(find.byType(EventQrCode), findsOneWidget);
       expect(find.text(l10n.eventQrMarked(2, 3)), findsOneWidget);
     });
 
@@ -231,10 +229,10 @@ void main() {
       sl<ClientViewerSession>().now = () =>
           DateTime.now().add(const Duration(hours: 10));
       await pumpFor(tester, const Duration(seconds: 11));
-      final code = tester.widget<KezinEventQrCode>(
-        find.byType(KezinEventQrCode),
+      final code = tester.widget<EventQrCode>(
+        find.byType(EventQrCode),
       );
-      expect(code.state, KezinQrCodeState.inactive);
+      expect(code.state, QrCodeState.inactive);
       expect(find.text(l10n.eventQrExpired), findsOneWidget);
     });
   });
@@ -254,7 +252,7 @@ void main() {
         path: ClientAttendancePaths.eventQrOf('e-1'),
       );
       expect(find.text(l10n.eventQrOfflineTitle), findsOneWidget);
-      expect(find.byType(KezinEventQrCode), findsNothing);
+      expect(find.byType(EventQrCode), findsNothing);
     });
 
     testWidgets('a counter that cannot be read leaves the code alone', (
@@ -272,7 +270,7 @@ void main() {
         routes: clientAttendanceRoutes,
         path: ClientAttendancePaths.eventQrOf('e-1'),
       );
-      expect(find.byType(KezinEventQrCode), findsOneWidget);
+      expect(find.byType(EventQrCode), findsOneWidget);
       expect(find.text(l10n.eventQrMarked(1, 1)), findsNothing);
     });
 
@@ -310,7 +308,7 @@ void main() {
         button: buttonLabelled(l10n.eventQrRetry),
         operation: FakeAttendanceRemoteDataSource.qrOp,
       );
-      expect(find.byType(KezinEventQrCode), findsOneWidget);
+      expect(find.byType(EventQrCode), findsOneWidget);
     });
 
     testWidgets('a retry that fails again', (tester) async {
@@ -321,7 +319,7 @@ void main() {
         operation: FakeAttendanceRemoteDataSource.qrOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinEventQrCode), findsNothing);
+      expect(find.byType(EventQrCode), findsNothing);
     });
   });
 
@@ -336,7 +334,7 @@ void main() {
         routes: clientAttendanceRoutes,
         path: ClientAttendancePaths.eventQrOf('e-1'),
       );
-      expect(find.byType(KezinEventQrCode), findsOneWidget);
+      expect(find.byType(EventQrCode), findsOneWidget);
     });
   });
 }

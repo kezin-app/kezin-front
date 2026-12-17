@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_publish/kezin_event_publish_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_publish/event_publish_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EventPublishApiModule {
   @lazySingleton
-  KezinEventPublishApi eventPublishApi(
+  EventPublishApi eventPublishApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEventPublishApi.new);
+  ) => apiClient.createGeneratedClient(EventPublishApi.new);
 }

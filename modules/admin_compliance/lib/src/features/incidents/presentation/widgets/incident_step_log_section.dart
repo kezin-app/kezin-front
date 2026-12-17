@@ -25,14 +25,14 @@ class IncidentStepLogSection extends StatelessWidget {
     final l10n = context.l10n;
     final format = ComplianceFormatter(l10n);
     final closed = incident.summary.status == IncidentStatus.closed;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.incidentLogTitle,
       trailing: closed
           ? null
-          : KezinButton(
+          : DsButton(
               label: l10n.incidentLogAddNote,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: onAddNote,
             ),
@@ -42,18 +42,18 @@ class IncidentStepLogSection extends StatelessWidget {
         label: l10n.incidentLogTitle,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing12,
+          spacing: DsSpacing.spacing12,
           children: [
             Text(
               closed
                   ? l10n.incidentLogDescriptionClosed
                   : l10n.incidentLogDescription,
-              style: context.kezinText.bodySmall?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodySmall?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
             if (incident.steps.isEmpty)
-              Text(l10n.incidentLogEmpty, style: context.kezinText.bodyMedium),
+              Text(l10n.incidentLogEmpty, style: context.dsText.bodyMedium),
             for (final step in incident.steps)
               _StepEntry(
                 title: l10n.incidentLogEntry(
@@ -86,10 +86,10 @@ class _StepEntry extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(title, style: context.kezinText.titleSmall),
+      Text(title, style: context.dsText.titleSmall),
       for (final line in lines)
         SelectionArea(
-          child: Text(line, style: context.kezinText.bodyMedium),
+          child: Text(line, style: context.dsText.bodyMedium),
         ),
     ],
   );

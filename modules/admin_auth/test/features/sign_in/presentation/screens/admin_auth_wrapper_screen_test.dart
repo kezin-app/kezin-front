@@ -75,7 +75,7 @@ void main() {
       BlocProvider<CoreNavigationBloc>.value(
         value: navigationBloc,
         child: MaterialApp.router(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -90,11 +90,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(input(KezinTextField), 'admin@example.test');
-    await tester.enterText(input(KezinPasswordField), 'admin-demo');
+    await tester.enterText(input(DsTextField), 'admin@example.test');
+    await tester.enterText(input(DsPasswordField), 'admin-demo');
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.byType(KezinButton));
+    await tester.tap(find.byType(DsButton));
     await tester.pumpAndSettle();
 
     verify(

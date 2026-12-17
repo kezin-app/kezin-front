@@ -25,15 +25,15 @@ void main() {
   testWidgets('an admin ends the pilot review with a reason', (tester) async {
     await open(tester, AdminStaffRole.admin);
     expect(find.text('On'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').at(1));
+    await tester.tap(find.widgetWithText(DsButton, 'Change').at(1));
     await ShellHarness.settle(tester);
     await tester.tap(find.text('Enabled'));
     await tester.pump();
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Reason'),
+      find.widgetWithText(DsTextArea, 'Reason'),
       'Pilot is over',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save value'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save value'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Off'), findsOneWidget);
@@ -48,14 +48,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Independence Day'), findsNWidgets(2));
-    expect(find.widgetWithText(KezinButton, 'Mark a day'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Mark a day'), findsOneWidget);
   });
 
   for (final role in [AdminStaffRole.moderator, AdminStaffRole.support]) {
     testWidgets('${role.name} reads without edit controls', (tester) async {
       await open(tester, role);
       expect(find.text('events.pilot_pre_review_enabled'), findsOneWidget);
-      expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Change'), findsNothing);
     });
   }
 }

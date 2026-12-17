@@ -98,7 +98,7 @@ class RecordingAccountDeletionHandler implements AccountDeletionHandler {
 ///
 /// ```dart
 /// final shell = await pumpClientRoutes(tester, routes: ..., path: ...);
-/// await tester.tap(find.byType(KezinButton));
+/// await tester.tap(find.byType(DsButton));
 /// await tester.pump();
 /// expect(shell.signInRequested, isTrue);
 /// expect(shell.pendingIntents.single, isA<PendingAction>());

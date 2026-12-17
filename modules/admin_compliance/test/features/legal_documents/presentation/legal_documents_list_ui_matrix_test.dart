@@ -25,7 +25,7 @@ List<ShownWhen<AdminStaffRole>> _matrix(AdminComplianceLocalizations l10n) => [
     'the versions table',
     brq: 'BRQ-14 S2, 4.6; decision 207-2',
     when: const {...AdminStaffRole.values},
-    finder: () => find.byType(KezinTable<LegalDocumentVersion>),
+    finder: () => find.byType(DsTable<LegalDocumentVersion>),
   ),
   ShownWhen(
     'the New version button',
@@ -89,7 +89,7 @@ void main() {
     await tester.tap(
       find
           .widgetWithText(
-            KezinSelectField<LegalDocumentType>,
+            DsSelectField<LegalDocumentType>,
             l10n.legalFilterType,
           )
           .last,
@@ -100,7 +100,7 @@ void main() {
     );
     await settleAdmin(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.legalCreateVersionLabel),
+      find.widgetWithText(DsTextField, l10n.legalCreateVersionLabel),
       '2.1',
     );
     await tester.pump();
@@ -144,7 +144,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.legalCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_create), 0);
   });
 
@@ -158,9 +158,9 @@ void main() {
         ..failNext(_list),
     );
     final l10n = textsOf(const Locale('en'));
-    final table = find.byType(KezinTable<LegalDocumentVersion>);
+    final table = find.byType(DsTable<LegalDocumentVersion>);
     expect(
-      tester.widget<KezinTable<LegalDocumentVersion>>(table).loading,
+      tester.widget<DsTable<LegalDocumentVersion>>(table).loading,
       isTrue,
     );
 
@@ -172,7 +172,7 @@ void main() {
     await settleAdmin(tester);
     expect(find.text(l10n.complianceErrorTitle), findsNothing);
     expect(
-      tester.widget<KezinTable<LegalDocumentVersion>>(table).rows,
+      tester.widget<DsTable<LegalDocumentVersion>>(table).rows,
       isNotEmpty,
     );
 
@@ -180,7 +180,7 @@ void main() {
     await tester.tap(find.text(l10n.complianceRefresh));
     await settleAdmin(tester);
     expect(
-      tester.widget<KezinTable<LegalDocumentVersion>>(table).rows,
+      tester.widget<DsTable<LegalDocumentVersion>>(table).rows,
       isNotEmpty,
       reason: 'a failed reload keeps the versions',
     );

@@ -16,9 +16,9 @@ class ProfileGuestWall extends StatelessWidget {
       title: l10n.profileWallTitle,
       description: l10n.profileWallDescription,
       benefits: [
-        (icon: KezinIcons.person, label: l10n.profileWallBenefitProfile),
-        (icon: KezinIcons.add, label: l10n.profileWallBenefitEvents),
-        (icon: KezinIcons.settings, label: l10n.profileWallBenefitSettings),
+        (icon: DsIcons.person, label: l10n.profileWallBenefitProfile),
+        (icon: DsIcons.add, label: l10n.profileWallBenefitEvents),
+        (icon: DsIcons.settings, label: l10n.profileWallBenefitSettings),
       ],
       destination: const PendingDestination.tab(ClientMainTab.profile),
     );

@@ -39,12 +39,12 @@ class AppVersionsSection extends StatelessWidget {
       label: l10n.appVersionsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           const AppVersionsRule(),
           if (failure != null)
-            KezinBanner(
-              tone: KezinBannerTone.error,
+            DsBanner(
+              tone: DsBannerTone.error,
               title: l10n.complianceErrorTitle,
               message: failure.complianceMessage(l10n),
               primaryActionLabel: l10n.complianceRetry,
@@ -54,15 +54,15 @@ class AppVersionsSection extends StatelessWidget {
             )
           else if (versions.items.isEmpty &&
               (state.status.isInitial || state.status.isLoading))
-            KezinProgress(semanticLabel: l10n.complianceLoading),
+            DsProgress(semanticLabel: l10n.complianceLoading),
           for (final config in versions.items)
-            KezinCaseSection(
+            CaseSection(
               title: config.platform.label(l10n),
               trailing: versions.canWrite
-                  ? KezinButton(
+                  ? DsButton(
                       label: l10n.appVersionEdit,
-                      type: KezinButtonType.outlined,
-                      size: KezinButtonSize.small,
+                      type: DsButtonType.outlined,
+                      size: DsButtonSize.small,
                       expand: false,
                       semanticLabel: l10n.appVersionEditSemantics(
                         config.platform.label(l10n),
@@ -70,23 +70,23 @@ class AppVersionsSection extends StatelessWidget {
                       onPressed: () => unawaited(_edit(context, config)),
                     )
                   : null,
-              child: KezinCaseFacts(
+              child: CaseFacts(
                 // Four facts stay in one row from 1024 px.
                 minColumnWidth: 200,
                 facts: [
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.appVersionLatest,
                     value: config.latestVersion,
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.appVersionMinimum,
                     value: config.minimumVersion,
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.appVersionStoreUrl,
                     value: config.storeUrl ?? l10n.complianceNone,
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.appConfigUpdated,
                     value: format.dateTime(config.updatedAt),
                   ),

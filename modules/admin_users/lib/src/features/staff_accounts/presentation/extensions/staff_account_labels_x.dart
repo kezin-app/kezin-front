@@ -20,10 +20,10 @@ extension StaffAccountStateLabelX on StaffAccountState {
     StaffAccountState.disabled => l10n.staffStateDisabled,
   };
 
-  KezinStatusTone get tone => switch (this) {
-    StaffAccountState.invited => KezinStatusTone.info,
-    StaffAccountState.active => KezinStatusTone.success,
-    StaffAccountState.locked => KezinStatusTone.warning,
-    StaffAccountState.disabled => KezinStatusTone.neutral,
+  DsStatusTone get tone => switch (this) {
+    StaffAccountState.invited => DsStatusTone.info,
+    StaffAccountState.active => DsStatusTone.success,
+    StaffAccountState.locked => DsStatusTone.warning,
+    StaffAccountState.disabled => DsStatusTone.neutral,
   };
 }

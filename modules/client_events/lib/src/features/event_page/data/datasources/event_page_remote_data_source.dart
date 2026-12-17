@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart';
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `events_get_event` operation of the generated `/v1` client.
@@ -10,7 +10,7 @@ abstract interface class EventPageRemoteDataSource {
 class EventPageRemoteDataSourceImpl implements EventPageRemoteDataSource {
   EventPageRemoteDataSourceImpl(this._api);
 
-  final KezinEventPageApi _api;
+  final EventPageApi _api;
 
   @override
   Future<EventDetailResponse> getEvent(String eventId) =>

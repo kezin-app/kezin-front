@@ -75,7 +75,7 @@ void main() {
       tester.pumpWidget(
         MaterialApp(
           navigatorKey: navigatorKey,
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,

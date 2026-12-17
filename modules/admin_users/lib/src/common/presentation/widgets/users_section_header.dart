@@ -47,17 +47,17 @@ class UsersSectionHeader extends StatelessWidget {
               })
             item,
       ];
-      return KezinAdminPageHeader(
+      return AdminPageHeader(
         title: title,
         description: description,
         recordCount: recordCount,
         actions: actions,
-        navigation: KezinSectionNavigation(
+        navigation: SectionNavigation(
           semanticLabel: l10n.usersScreensLabel,
           selectedIndex: screens.indexOf(screen),
           links: [
             for (final item in screens)
-              KezinSectionLink(
+              SectionLink(
                 label: switch (item) {
                   UsersSectionScreen.users => l10n.usersTitle,
                   UsersSectionScreen.deletions => l10n.usersLinkDeletions,

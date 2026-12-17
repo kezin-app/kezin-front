@@ -23,7 +23,7 @@ class FeedNearYouSection extends StatelessWidget {
         : district != null
         ? l10n.feedNearYouDistrict(district.name)
         : l10n.feedNearYouNothing;
-    return KezinSectionHeader(
+    return DsSectionHeader(
       title: l10n.feedNearYouTitle,
       description: subtitle,
       actionLabel: hasSelection ? l10n.feedNearYouChange : l10n.feedNearYouShow,

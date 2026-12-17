@@ -34,12 +34,12 @@ class PlaceFormActions extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
-            const KezinDivider(),
+            const DsDivider(),
             if (refused || save.issues.isNotEmpty)
-              KezinBanner(
-                tone: KezinBannerTone.error,
+              DsBanner(
+                tone: DsBannerTone.error,
                 title: l10n.placeFormSaveErrorTitle,
                 message: refused
                     ? failure.placeFormMessage(l10n)
@@ -47,16 +47,16 @@ class PlaceFormActions extends StatelessWidget {
               ),
             Wrap(
               alignment: WrapAlignment.end,
-              spacing: KezinSpacing.spacing8,
-              runSpacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
+              runSpacing: DsSpacing.spacing8,
               children: [
-                KezinButton(
+                DsButton(
                   label: l10n.placesCancel,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   expand: false,
                   onPressed: onCancel,
                 ),
-                KezinButton(
+                DsButton(
                   label: l10n.placeFormSave,
                   expand: false,
                   loading: save.status.isLoading,

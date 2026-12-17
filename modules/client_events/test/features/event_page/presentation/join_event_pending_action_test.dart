@@ -57,7 +57,7 @@ void main() {
         child: RepositoryProvider<BeforeFirstJoinGate>.value(
           value: gate,
           child: MaterialApp(
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientEventsLocalizations.delegate,

@@ -28,10 +28,10 @@ class EventView extends StatelessWidget {
         previous.status != current.status &&
         current.failure != null &&
         current.event != null,
-    listener: (context, state) => KezinSnackbar.show(
+    listener: (context, state) => DsSnackbar.show(
       context,
       message: state.failure?.eventMessage(context.l10n) ?? '',
-      tone: KezinSnackbarTone.error,
+      tone: DsSnackbarTone.error,
     ),
     builder: (context, state) {
       final l10n = context.l10n;
@@ -47,8 +47,8 @@ class EventView extends StatelessWidget {
       }
       if (failure == null) {
         return Center(
-          child: KezinProgress(
-            type: KezinProgressType.circular,
+          child: DsProgress(
+            type: DsProgressType.circular,
             semanticLabel: l10n.eventLoading,
           ),
         );
@@ -62,7 +62,7 @@ class EventView extends StatelessWidget {
           failure.eventErrorCode == 'VALIDATION_FAILED';
       final offline = failure is NoConnectionFailure;
       return Center(
-        child: KezinStateView(
+        child: DsStateView(
           illustration: missing
               ? StatusIllustration.empty
               : offline

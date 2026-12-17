@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
+import 'package:client_events/src/common/invitations/data/api/invitations_api.dart'
     as api;
 import 'package:client_events/src/common/invitations/data/datasources/invitation_remote_data_source.dart';
 import 'package:client_events/src/common/invitations/data/mappers/invitation_failure_mapper.dart';

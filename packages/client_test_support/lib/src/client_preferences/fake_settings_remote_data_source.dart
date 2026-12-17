@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';

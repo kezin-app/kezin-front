@@ -38,12 +38,12 @@ abstract final class DataDisplayKnobs {
   ];
 
   /// Figma `Shared/ListGroup` rows: title and leading icon.
-  static const List<(String, KezinIcons)> rows = [
-    ('Мой профиль', KezinIcons.person),
-    ('Мои планы', KezinIcons.plansOutline),
-    ('Сообщения', KezinIcons.chatsOutline),
-    ('Категории', KezinIcons.menu),
-    ('Настройки', KezinIcons.settings),
+  static const List<(String, DsIcons)> rows = [
+    ('Мой профиль', DsIcons.person),
+    ('Мои планы', DsIcons.plansOutline),
+    ('Сообщения', DsIcons.chatsOutline),
+    ('Категории', DsIcons.menu),
+    ('Настройки', DsIcons.settings),
   ];
 
   /// A 16 × 16 gradient PNG standing in for a profile photo.
@@ -88,16 +88,16 @@ abstract final class DataDisplayKnobs {
   ];
 
   /// Figma `Ratio` of `Shared/Image`.
-  static KezinImageRatio imageRatio(BuildContext context) =>
+  static DsImageRatio imageRatio(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Ratio',
-        options: KezinImageRatio.values,
+        options: DsImageRatio.values,
         labelBuilder: (value) => switch (value) {
-          KezinImageRatio.square => '1:1',
-          KezinImageRatio.fourThree => '4:3',
-          KezinImageRatio.sixteenNine => '16:9',
-          KezinImageRatio.threeTwo => '3:2',
+          DsImageRatio.square => '1:1',
+          DsImageRatio.fourThree => '4:3',
+          DsImageRatio.sixteenNine => '16:9',
+          DsImageRatio.threeTwo => '3:2',
         },
       );
 
@@ -126,32 +126,32 @@ abstract final class DataDisplayKnobs {
   }) => context.knobs.boolean(label: label, initialValue: initialValue);
 
   /// Figma `Size` of `Shared/Avatar`.
-  static KezinAvatarSize avatarSize(BuildContext context) =>
+  static DsAvatarSize avatarSize(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Size',
-        options: KezinAvatarSize.values,
-        initialOption: KezinAvatarSize.extraLarge,
+        options: DsAvatarSize.values,
+        initialOption: DsAvatarSize.extraLarge,
         labelBuilder: (value) => value.name,
       );
 
   /// Figma `Size` of `Shared/Badge`.
-  static KezinBadgeSize badgeSize(BuildContext context) =>
+  static DsBadgeSize badgeSize(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Size',
-        options: KezinBadgeSize.values,
-        initialOption: KezinBadgeSize.medium,
+        options: DsBadgeSize.values,
+        initialOption: DsBadgeSize.medium,
         labelBuilder: (value) => value.name,
       );
 
   /// Figma `Tone` of `Shared/Badge`.
-  static KezinBadgeTone badgeTone(BuildContext context) =>
+  static DsBadgeTone badgeTone(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Tone',
-        options: KezinBadgeTone.values,
-        initialOption: KezinBadgeTone.error,
+        options: DsBadgeTone.values,
+        initialOption: DsBadgeTone.error,
         labelBuilder: (value) => value.name,
       );
 
@@ -164,11 +164,11 @@ abstract final class DataDisplayKnobs {
   );
 
   /// Figma `Tone` of `Shared/ListItem/Settings` and `Shared/ListAction`.
-  static KezinActionTone tone(BuildContext context) =>
+  static DsActionTone tone(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Tone',
-        options: KezinActionTone.values,
+        options: DsActionTone.values,
         labelBuilder: (value) => value.name,
       );
 

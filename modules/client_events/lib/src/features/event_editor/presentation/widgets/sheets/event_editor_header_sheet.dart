@@ -72,18 +72,18 @@ class _EventEditorHeaderSheetState extends State<EventEditorHeaderSheet> {
       title: l10n.eventEditorSheetHeaderTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               EventEditorSheetLabel(l10n.eventEditorTypeLabel),
               Wrap(
-                spacing: KezinSpacing.spacing8,
-                runSpacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
+                runSpacing: DsSpacing.spacing8,
                 children: [
-                  KezinChoiceChip(
+                  DsChoiceChip(
                     label: l10n.eventEditorVisibilityPublic,
                     selected: draft.visibility == DraftVisibility.public,
                     enabled: !state.isEdit,
@@ -92,7 +92,7 @@ class _EventEditorHeaderSheetState extends State<EventEditorHeaderSheet> {
                           draft.copyWith(visibility: DraftVisibility.public),
                     ),
                   ),
-                  KezinChoiceChip(
+                  DsChoiceChip(
                     label: l10n.eventEditorVisibilityPrivate,
                     selected: draft.visibility == DraftVisibility.private,
                     enabled: !state.isEdit,
@@ -109,7 +109,7 @@ class _EventEditorHeaderSheetState extends State<EventEditorHeaderSheet> {
                 EventEditorSheetNote(typeError, error: true),
             ],
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.eventEditorTitleLabel,
             controller: _title,
             required: true,
@@ -126,7 +126,7 @@ class _EventEditorHeaderSheetState extends State<EventEditorHeaderSheet> {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               EventEditorSheetLabel(l10n.eventEditorCategoryLabel),
               if (state.categories.isEmpty)
@@ -137,11 +137,11 @@ class _EventEditorHeaderSheetState extends State<EventEditorHeaderSheet> {
                 )
               else
                 Wrap(
-                  spacing: KezinSpacing.spacing8,
-                  runSpacing: KezinSpacing.spacing8,
+                  spacing: DsSpacing.spacing8,
+                  runSpacing: DsSpacing.spacing8,
                   children: [
                     for (final category in shown)
-                      KezinChoiceChip(
+                      DsChoiceChip(
                         label: category.name,
                         selected: category.id == draft.categoryId,
                         onSelected: () => _change(
@@ -182,17 +182,17 @@ class EventEditorCategoryMoreChip extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   @override
-  Widget build(BuildContext context) => KezinAssistChip(
+  Widget build(BuildContext context) => DsAssistChip(
     label: context.l10n.eventEditorCategoryMore,
     onPressed: () => unawaited(
-      KezinMenu.show(
+      DsMenu.show(
         context,
         title: context.l10n.eventEditorCategoriesTitle,
         selection: true,
         useRootNavigator: true,
         items: [
           for (final category in categories)
-            KezinMenuItem(
+            DsMenuItem(
               label: category.name,
               selected: category.id == selectedId,
               onSelected: () => onSelected(category.id),

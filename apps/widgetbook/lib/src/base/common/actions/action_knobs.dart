@@ -14,8 +14,8 @@ abstract final class ActionKnobs {
   /// desktop reference.
   static const List<double> widths = [
     320,
-    KezinSize.referenceWidthMobile,
-    KezinSize.referenceWidthDesktop,
+    DsSize.referenceWidthMobile,
+    DsSize.referenceWidthDesktop,
   ];
 
   static String label(BuildContext context) => context.knobs.object.segmented(
@@ -29,7 +29,7 @@ abstract final class ActionKnobs {
     // Widgetbook knob name. hardcoded-ui-text: allow
     label: 'Container width',
     options: widths,
-    initialOption: KezinSize.referenceWidthMobile,
+    initialOption: DsSize.referenceWidthMobile,
     labelBuilder: (value) => value.toStringAsFixed(0),
   );
 
@@ -48,51 +48,51 @@ abstract final class ActionKnobs {
       // Widgetbook knob name. hardcoded-ui-text: allow
       context.knobs.boolean(label: 'Loading');
 
-  /// `KezinButton.expand`: fill the stage width.
+  /// `DsButton.expand`: fill the stage width.
   static bool expand(BuildContext context) =>
       // Widgetbook knob name. hardcoded-ui-text: allow
       context.knobs.boolean(label: 'Expand', initialValue: true);
 
   /// Figma `Tone`.
-  static KezinActionTone tone(BuildContext context) =>
+  static DsActionTone tone(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Tone',
-        options: KezinActionTone.values,
+        options: DsActionTone.values,
         labelBuilder: (value) => value.name,
       );
 
   /// Figma `Size` of `Shared/Button/*`.
-  static KezinButtonSize size(BuildContext context) =>
+  static DsButtonSize size(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Size',
-        options: KezinButtonSize.values,
-        initialOption: KezinButtonSize.medium,
+        options: DsButtonSize.values,
+        initialOption: DsButtonSize.medium,
         labelBuilder: (value) => value.name,
       );
 
   /// An icon knob that may be off, for `Show Leading/Trailing Icon`.
-  static KezinIcons? optionalIcon(BuildContext context, String label) =>
+  static DsIcons? optionalIcon(BuildContext context, String label) =>
       context.knobs.objectOrNull.dropdown(
         label: label,
-        options: KezinIcons.values,
+        options: DsIcons.values,
         labelBuilder: (value) => value.name,
       );
 
-  static KezinIcons icon(BuildContext context) => context.knobs.object.dropdown(
+  static DsIcons icon(BuildContext context) => context.knobs.object.dropdown(
     // Widgetbook knob name. hardcoded-ui-text: allow
     label: 'Icon',
-    options: KezinIcons.values,
+    options: DsIcons.values,
     labelBuilder: (value) => value.name,
   );
 
-  static KezinSignInTitle signInTitle(BuildContext context) =>
+  static DsSignInTitle signInTitle(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Title',
-        options: KezinSignInTitle.values,
-        initialOption: KezinSignInTitle.continueWith,
+        options: DsSignInTitle.values,
+        initialOption: DsSignInTitle.continueWith,
         labelBuilder: (value) => value.name,
       );
 

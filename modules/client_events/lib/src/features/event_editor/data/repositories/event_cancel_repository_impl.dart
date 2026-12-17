@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_cancel/kezin_event_cancel_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_cancel/event_cancel_api.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_cancel_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/cancel_reason.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_cancel_result.dart';

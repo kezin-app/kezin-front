@@ -274,7 +274,7 @@ Map<String, TextStyle?> textThemeSlots(TextTheme theme) => {
   'labelSmall': theme.labelSmall,
 };
 
-/// `KezinSize` values read from the base Figma components.
+/// `DsSize` values read from the base Figma components.
 const expectedComponentSizes = <String, double>{
   'textFieldMedium': 48,
   'chip': 32,
@@ -307,7 +307,7 @@ const expectedComponentSizes = <String, double>{
   'otpCell': 64,
 };
 
-/// `KezinElevation.materialLevel*` arguments for Material `elevation`.
+/// `DsElevation.materialLevel*` arguments for Material `elevation`.
 const expectedMaterialLevels = <String, double>{
   'materialLevel0': 0,
   'materialLevel1': 1,

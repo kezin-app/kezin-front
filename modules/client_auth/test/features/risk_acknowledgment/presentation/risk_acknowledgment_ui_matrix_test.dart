@@ -5,7 +5,7 @@
 // and pops with true once accepted and with false when declined.
 import 'package:brand/brand_config.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart'
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart'
     show UserAcknowledgmentType;
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
@@ -69,12 +69,12 @@ void main() {
       buttonLabelled(l10n.riskAckContinue);
   Finder declineButton(ClientAuthLocalizations l10n) =>
       buttonLabelled(l10n.riskAckDecline);
-  Finder tickBox() => find.byType(KezinCheckbox);
+  Finder tickBox() => find.byType(DsCheckbox);
 
   /// The legal-document link with the wire [type].
   Finder linkOf(ClientAuthLocalizations l10n, String type) =>
       find.widgetWithText(
-        KezinLink,
+        DsLink,
         switch (type) {
           'terms_of_service' => l10n.registrationTermsLink,
           'community_rules' => l10n.riskAckCommunityRulesLink,
@@ -136,15 +136,15 @@ void main() {
         expect(tickBox(), findsOneWidget);
         expect(
           selectionOf(tester, tickBox()),
-          KezinCheckboxSelection.unchecked,
+          DsCheckboxSelection.unchecked,
         );
-        expect(find.byType(KezinSwitch), findsNothing);
+        expect(find.byType(DsSwitch), findsNothing);
         expect(find.byType(Switch), findsNothing);
         expect(find.text(l10n.riskAckCheckboxLabel), findsOneWidget);
         expect(find.text(l10n.riskAckCheckboxDescription), findsOneWidget);
         expect(isEnabled(tester, continueButton(l10n)), isFalse);
         await tapAndSettle(tester, tickBox());
-        expect(selectionOf(tester, tickBox()), KezinCheckboxSelection.checked);
+        expect(selectionOf(tester, tickBox()), DsCheckboxSelection.checked);
         expect(isEnabled(tester, continueButton(l10n)), isTrue);
         await tapAndSettle(tester, tickBox());
         expect(isEnabled(tester, continueButton(l10n)), isFalse);
@@ -209,7 +209,7 @@ void main() {
         await open(tester, kind: AcknowledgmentKind.organizer);
         final l10n = await l10nOf(const Locale('en'));
         await tapAndSettle(tester, linkOf(l10n, type));
-        expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
+        expect(find.byType(DsBottomSheet<void>), findsOneWidget);
         expect(
           find.textContaining(
             FakeLegalDocumentTextRemoteDataSource.bodyOf(type, 'en'),
@@ -225,7 +225,7 @@ void main() {
         'closes with true and stores nothing (AC15)', (tester) async {
       final flow = await open(tester, viewer: _acknowledged);
       expect(await flow.result, isTrue);
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(calls(FakeRiskAcknowledgmentRemoteDataSource.acceptOp), 0);
     });
 
@@ -354,7 +354,7 @@ void main() {
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
       expect(find.text(l10n.riskAckSaveFailed), findsOneWidget);
-      expect(selectionOf(tester, tickBox()), KezinCheckboxSelection.checked);
+      expect(selectionOf(tester, tickBox()), DsCheckboxSelection.checked);
       expect(isEnabled(tester, continueButton(l10n)), isTrue);
       // The message does not hide the buttons.
       expectSnackbarClearOf(tester, continueButton(l10n));
@@ -373,8 +373,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       expect(isEnabled(tester, declineButton(l10n)), isFalse);
       expect(
-        tester.widget<KezinCheckbox>(tickBox()).availability,
-        KezinFieldAvailability.disabled,
+        tester.widget<DsCheckbox>(tickBox()).availability,
+        DsFieldAvailability.disabled,
       );
       await tester.tap(continueButton(l10n), warnIfMissed: false);
       await tester.pump();
@@ -402,7 +402,7 @@ void main() {
         calls(FakeRiskAcknowledgmentRemoteDataSource.getStateOp),
         greaterThan(reads),
       );
-      expect(selectionOf(tester, tickBox()), KezinCheckboxSelection.unchecked);
+      expect(selectionOf(tester, tickBox()), DsCheckboxSelection.unchecked);
       expect(isEnabled(tester, continueButton(l10n)), isFalse);
     });
   });

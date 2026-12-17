@@ -24,7 +24,7 @@ class PlaceTextTrio extends StatelessWidget {
   final String label;
   final PlaceTextControllers controllers;
   final int maxLength;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
 
   /// A multi-line field instead of a single line.
   final bool area;
@@ -41,8 +41,8 @@ class PlaceTextTrio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final helper = helperText;
     final error = errorText;
     final fields = <(String, TextEditingController)>[
@@ -56,7 +56,7 @@ class PlaceTextTrio extends StatelessWidget {
       label: label,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           if (helper != null)
             Text(
@@ -68,7 +68,7 @@ class PlaceTextTrio extends StatelessWidget {
             children: [
               for (final (language, controller) in fields)
                 if (area)
-                  KezinTextArea(
+                  DsTextArea(
                     label: '$label · $language',
                     controller: controller,
                     maxLength: maxLength,
@@ -76,7 +76,7 @@ class PlaceTextTrio extends StatelessWidget {
                     availability: availability,
                   )
                 else
-                  KezinTextField(
+                  DsTextField(
                     label: '$label · $language',
                     controller: controller,
                     maxLength: maxLength,

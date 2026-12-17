@@ -59,7 +59,7 @@ class FeedEnd extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (showModeSwitch) const FeedModeSwitch(),
         if (fewEvents)

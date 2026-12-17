@@ -23,7 +23,7 @@ abstract final class IncidentAuthorityNoticeDialog {
     final bloc = sl<AuthorityNoticeBloc>()
       ..add(AuthorityNoticeOpenedEvent(incidentId));
     try {
-      await KezinDialog.show<void>(
+      await DsDialog.show<void>(
         context,
         builder: (_) => BlocProvider.value(
           value: bloc,
@@ -46,29 +46,29 @@ class IncidentAuthorityNoticeDialogContent extends StatelessWidget {
       builder: (context, state) {
         final notice = state.notice;
         final failure = state.failure;
-        return KezinDialog<void>(
+        return DsDialog<void>(
           title: l10n.incidentAuthorityNoticeTitle,
           description: l10n.incidentAuthorityNoticeDescription,
-          primaryAction: KezinOverlayAction<void>(label: l10n.complianceClose),
+          primaryAction: DsOverlayAction<void>(label: l10n.complianceClose),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
               if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
+                DsBanner(
+                  tone: DsBannerTone.error,
                   title: l10n.complianceErrorTitle,
                   message: failure.incidentMessage(l10n),
                 )
               else if (notice == null)
-                KezinProgress(semanticLabel: l10n.complianceLoading)
+                DsProgress(semanticLabel: l10n.complianceLoading)
               else ...[
                 Text(
                   l10n.incidentAuthorityNoticeOperator(
                     notice.operatorName,
                     notice.operatorContact,
                   ),
-                  style: context.kezinText.bodyMedium,
+                  style: context.dsText.bodyMedium,
                 ),
                 IncidentNoticeText(
                   language: l10n.incidentAuthorityNoticeRu,
@@ -101,23 +101,23 @@ class IncidentNoticeText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinCaseSection(
+    return CaseSection(
       title: language,
-      trailing: KezinButton(
+      trailing: DsButton(
         label: l10n.incidentAuthorityNoticeCopy,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
+        type: DsButtonType.outlined,
+        size: DsButtonSize.small,
         expand: false,
         semanticLabel: l10n.incidentAuthorityNoticeCopySemantics(language),
         onPressed: () {
           unawaited(Clipboard.setData(ClipboardData(text: text)));
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.incidentAuthorityNoticeCopied,
           );
         },
       ),
-      child: SelectableText(text, style: context.kezinText.bodyMedium),
+      child: SelectableText(text, style: context.dsText.bodyMedium),
     );
   }
 }

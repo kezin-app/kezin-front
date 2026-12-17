@@ -22,9 +22,9 @@ class AppConfigView extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinAdminPageHeader(
+          AdminPageHeader(
             onBack: () => context.router.maybePop(),
             title: l10n.appVersionsTitle,
           ),

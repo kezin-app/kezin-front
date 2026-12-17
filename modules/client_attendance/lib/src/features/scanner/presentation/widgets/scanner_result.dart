@@ -28,8 +28,8 @@ class ScannerResult extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure is AttendanceFailure) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.empty,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.empty,
         illustration: StatusIllustration.empty,
         title: failure.scanTitle(context),
         description: failure.scanDescription(context),
@@ -40,8 +40,8 @@ class ScannerResult extends StatelessWidget {
       );
     }
     if (failure != null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.error,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.error,
         illustration: StatusIllustration.error,
         title: l10n.scannerErrorTitle,
         description: failure.messageTextOrDefault(context),
@@ -53,29 +53,29 @@ class ScannerResult extends StatelessWidget {
     }
     final (status, title, description) = switch (outcome) {
       ScanOutcome.alreadyRecorded => (
-        KezinAnswerPageStatus.success,
+        DsAnswerPageStatus.success,
         l10n.scannerAlreadyTitle,
         l10n.scannerAlreadyDescription,
       ),
       ScanOutcome.queued => (
-        KezinAnswerPageStatus.offline,
+        DsAnswerPageStatus.offline,
         l10n.scannerQueuedTitle,
         l10n.scannerQueuedDescription,
       ),
       ScanOutcome.joinedAndCheckedIn => (
-        KezinAnswerPageStatus.success,
+        DsAnswerPageStatus.success,
         l10n.scannerJoinedTitle,
         l10n.scannerJoinedDescription,
       ),
       _ => (
-        KezinAnswerPageStatus.success,
+        DsAnswerPageStatus.success,
         l10n.scannerDoneTitle,
         l10n.scannerDoneDescription,
       ),
     };
-    return KezinAnswerPage(
+    return DsAnswerPage(
       status: status,
-      illustration: status == KezinAnswerPageStatus.offline
+      illustration: status == DsAnswerPageStatus.offline
           ? StatusIllustration.offline
           : StatusIllustration.success,
       title: title,

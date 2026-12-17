@@ -24,8 +24,8 @@ class CaseSnapshotDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final facts = _facts(l10n);
     final photoType =
         type == ReportTargetType.avatar ||
@@ -39,9 +39,9 @@ class CaseSnapshotDetailsView extends StatelessWidget {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        if (facts.isNotEmpty) KezinCaseFacts(facts: facts),
+        if (facts.isNotEmpty) CaseFacts(facts: facts),
         if (details.history.isNotEmpty)
           CaseSnapshotLines(
             title: l10n.caseSnapshotHistory,
@@ -82,7 +82,7 @@ class CaseSnapshotDetailsView extends StatelessWidget {
         : line;
   }
 
-  List<KezinCaseFact> _facts(AdminModerationLocalizations l10n) {
+  List<CaseFact> _facts(AdminModerationLocalizations l10n) {
     final description = details.description;
     final startsAt = details.startsAt;
     final place = details.placeName;
@@ -93,33 +93,29 @@ class CaseSnapshotDetailsView extends StatelessWidget {
     return switch (type) {
       ReportTargetType.event => [
         if (description != null)
-          KezinCaseFact(label: l10n.caseFactDescription, value: description),
+          CaseFact(label: l10n.caseFactDescription, value: description),
         if (startsAt != null)
-          KezinCaseFact(
+          CaseFact(
             label: l10n.caseFactStartsAt,
             value: formatter.dateTime(startsAt),
           ),
-        if (place != null)
-          KezinCaseFact(label: l10n.caseFactPlace, value: place),
+        if (place != null) CaseFact(label: l10n.caseFactPlace, value: place),
       ],
       ReportTargetType.user ||
       ReportTargetType.avatar ||
       ReportTargetType.coverPhoto ||
       ReportTargetType.photo => [
-        if (about != null)
-          KezinCaseFact(label: l10n.caseFactAbout, value: about),
+        if (about != null) CaseFact(label: l10n.caseFactAbout, value: about),
       ],
       ReportTargetType.message => [
-        if (text != null)
-          KezinCaseFact(label: l10n.caseFactMessage, value: text),
+        if (text != null) CaseFact(label: l10n.caseFactMessage, value: text),
       ],
       ReportTargetType.invitation => [
         if (text != null)
-          KezinCaseFact(label: l10n.caseFactInvitationText, value: text),
-        if (sender != null)
-          KezinCaseFact(label: l10n.caseFactSender, value: sender),
+          CaseFact(label: l10n.caseFactInvitationText, value: text),
+        if (sender != null) CaseFact(label: l10n.caseFactSender, value: sender),
         if (eventTitle != null)
-          KezinCaseFact(label: l10n.caseFactEvent, value: eventTitle),
+          CaseFact(label: l10n.caseFactEvent, value: eventTitle),
       ],
       ReportTargetType.platform => const [],
     };

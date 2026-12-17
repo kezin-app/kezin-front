@@ -1,9 +1,9 @@
 import 'package:design_system/ui_desktop.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/desktop/navigation/desktop_navigation_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/desktop/navigation/desktop_navigation_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,15 +17,15 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   Type family(String component) => switch (component) {
-    'NavigationRail' => KezinNavigationRail,
-    _ => KezinDesktopPagination,
+    'NavigationRail' => DsNavigationRail,
+    _ => DsDesktopPagination,
   };
 
   List<WidgetbookComponent> components() => [
@@ -67,7 +67,7 @@ void main() {
     for (final MapEntry(key: name, value: alignment)
         in DesktopNavigationFolder.railVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('NavigationRail', name)}');
-      final rail = first<KezinNavigationRail>(tester);
+      final rail = first<DsNavigationRail>(tester);
       expect(rail.alignment, alignment, reason: name);
       expect(rail.destinations, hasLength(4), reason: name);
       expect(rail.fabLabel, DesktopNavigationFolder.railFabLabel, reason: name);
@@ -77,7 +77,7 @@ void main() {
     await pumpCatalogue(tester, '/?path=${path('NavigationRail', 'Top')}');
     await tester.tap(find.text('Профиль'));
     await tester.pump();
-    expect(first<KezinNavigationRail>(tester).selectedIndex, 3);
+    expect(first<DsNavigationRail>(tester).selectedIndex, 3);
   });
 
   test('range and page count follow the page size', () {
@@ -91,7 +91,7 @@ void main() {
     await pumpCatalogue(tester, '/?path=${path('Pagination', 'Last')}');
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinDesktopPagination),
+        of: find.byType(DsDesktopPagination),
         matching: find.text('4'),
       ),
     );
@@ -99,7 +99,7 @@ void main() {
     await tester.tap(find.text('100').last);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    final pagination = first<KezinDesktopPagination>(tester);
+    final pagination = first<DsDesktopPagination>(tester);
     expect(pagination.pageCount, 1);
     expect(pagination.currentIndex, 0);
   });
@@ -127,7 +127,7 @@ void main() {
     for (final MapEntry(key: name, value: (index, loading))
         in DesktopNavigationFolder.paginationVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('Pagination', name)}');
-      final pagination = first<KezinDesktopPagination>(tester);
+      final pagination = first<DsDesktopPagination>(tester);
       expect(pagination.currentIndex, index, reason: name);
       expect(pagination.loading, loading, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -138,11 +138,11 @@ void main() {
     await pumpCatalogue(tester, '/?path=${path('Pagination', 'First')}');
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinDesktopPagination),
+        of: find.byType(DsDesktopPagination),
         matching: find.text('2'),
       ),
     );
     await tester.pump();
-    expect(first<KezinDesktopPagination>(tester).currentIndex, 1);
+    expect(first<DsDesktopPagination>(tester).currentIndex, 1);
   });
 }

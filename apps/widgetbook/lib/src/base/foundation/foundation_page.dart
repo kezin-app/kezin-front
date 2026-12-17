@@ -17,19 +17,19 @@ class FoundationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.all(KezinSpacing.spacing24),
+    padding: const EdgeInsets.all(DsSpacing.spacing24),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(heading, style: context.kezinTextEmphasized.headlineSmall),
-        const SizedBox(height: KezinSpacing.spacing4),
+        Text(heading, style: context.dsTextEmphasized.headlineSmall),
+        const SizedBox(height: DsSpacing.spacing4),
         Text(
           source,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: KezinSpacing.spacing16),
+        const SizedBox(height: DsSpacing.spacing16),
         ...tiles,
       ],
     ),

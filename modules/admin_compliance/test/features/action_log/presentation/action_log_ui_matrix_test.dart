@@ -42,14 +42,14 @@ void main() {
 
         if (!_readers.contains(role)) {
           expect(find.byType(AdminNotAvailableState), findsOneWidget);
-          expect(find.byType(KezinTable<ActionLogEntry>), findsNothing);
+          expect(find.byType(DsTable<ActionLogEntry>), findsNothing);
           expect(find.text(l10n.actionLogImmutableTitle), findsNothing);
           expect(calls.calls(_list), 0, reason: 'refused without a request');
           return;
         }
 
         expect(find.byType(AdminNotAvailableState), findsNothing);
-        expect(find.byType(KezinTable<ActionLogEntry>), findsOneWidget);
+        expect(find.byType(DsTable<ActionLogEntry>), findsOneWidget);
         expect(find.text(l10n.actionLogTitle), findsWidgets);
         // R6, AC6: the screen says the log cannot be changed.
         expect(find.text(l10n.actionLogImmutableTitle), findsOneWidget);
@@ -88,8 +88,8 @@ void main() {
     // The details action sits in the last column, which a 1016 px content
     // area scrolls to; a row opens the same dialog.
     final first = tester
-        .widget<KezinTable<ActionLogEntry>>(
-          find.byType(KezinTable<ActionLogEntry>),
+        .widget<DsTable<ActionLogEntry>>(
+          find.byType(DsTable<ActionLogEntry>),
         )
         .rows
         .first;
@@ -135,17 +135,17 @@ void main() {
     await settleAdmin(tester);
     // A17, AC13: the emergency option comes first in the panel.
     final emergency = find.widgetWithText(
-      KezinCheckbox,
+      DsCheckbox,
       l10n.actionLogFilterEmergency,
     );
     expect(emergency, findsOneWidget);
     final panelFields = find.descendant(
-      of: find.byType(KezinDesktopFilterPanel),
+      of: find.byType(DesktopFilterPanel),
       matching: find.byWidgetPredicate(
-        (widget) => widget is KezinCheckbox || widget is KezinTextField,
+        (widget) => widget is DsCheckbox || widget is DsTextField,
       ),
     );
-    expect(tester.widget(panelFields.first), isA<KezinCheckbox>());
+    expect(tester.widget(panelFields.first), isA<DsCheckbox>());
 
     await tester.tap(emergency);
     await tester.pump();
@@ -153,8 +153,8 @@ void main() {
     await settleAdmin(tester);
 
     final rows = tester
-        .widget<KezinTable<ActionLogEntry>>(
-          find.byType(KezinTable<ActionLogEntry>),
+        .widget<DsTable<ActionLogEntry>>(
+          find.byType(DsTable<ActionLogEntry>),
         )
         .rows;
     expect(rows, isNotEmpty);
@@ -175,7 +175,7 @@ void main() {
     await tester.tap(find.text(l10n.complianceFiltersTitle));
     await settleAdmin(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.actionLogFilterAction),
+      find.widgetWithText(DsTextField, l10n.actionLogFilterAction),
       'no.such.action',
     );
     await tester.tap(find.text(l10n.complianceFilterApply));
@@ -195,14 +195,14 @@ void main() {
       prepare: (_) => FakeCallControl.instance.hold(_list),
     );
 
-    final table = find.byType(KezinTable<ActionLogEntry>);
-    expect(tester.widget<KezinTable<ActionLogEntry>>(table).loading, isTrue);
-    expect(tester.widget<KezinTable<ActionLogEntry>>(table).rows, isEmpty);
+    final table = find.byType(DsTable<ActionLogEntry>);
+    expect(tester.widget<DsTable<ActionLogEntry>>(table).loading, isTrue);
+    expect(tester.widget<DsTable<ActionLogEntry>>(table).rows, isEmpty);
 
     FakeCallControl.instance.release(_list);
     await settleAdmin(tester);
-    expect(tester.widget<KezinTable<ActionLogEntry>>(table).loading, isFalse);
-    expect(tester.widget<KezinTable<ActionLogEntry>>(table).rows, isNotEmpty);
+    expect(tester.widget<DsTable<ActionLogEntry>>(table).loading, isFalse);
+    expect(tester.widget<DsTable<ActionLogEntry>>(table).rows, isNotEmpty);
   });
 
   testWidgets('a failed first load shows the error with a retry', (
@@ -260,7 +260,7 @@ void main() {
     );
 
     expect(find.byType(AdminNotAvailableState), findsOneWidget);
-    expect(find.byType(KezinTable<ActionLogEntry>), findsNothing);
+    expect(find.byType(DsTable<ActionLogEntry>), findsNothing);
   });
 
   testWidgets('Refresh loads on its own button, success and failure', (

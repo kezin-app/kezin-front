@@ -68,9 +68,9 @@ class _PlaceDetailViewState extends State<PlaceDetailView> {
       topInset: topInset,
       hasPhotos: photos.isNotEmpty,
     );
-    final sheetTop = heroHeight - KezinShape.extraLarge;
+    final sheetTop = heroHeight - DsShape.extraLarge;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: context.kezinColors.brightness == Brightness.dark
+      value: context.dsColors.brightness == Brightness.dark
           ? SystemUiOverlayStyle.light
           : SystemUiOverlayStyle.dark,
       child: Column(
@@ -109,15 +109,15 @@ class _PlaceDetailViewState extends State<PlaceDetailView> {
                   child: PlaceTopBar(
                     title: summary.name,
                     scroll: _scroll,
-                    solidAt: sheetTop - topInset - KezinSize.appBarCompact,
+                    solidAt: sheetTop - topInset - DsSize.appBarCompact,
                     onBack: widget.onBack,
                   ),
                 ),
               ],
             ),
           ),
-          KezinBottomActionBar(
-            primary: KezinBottomAction(
+          DsBottomActionBar(
+            primary: DsBottomAction(
               label: widget.actionLabel,
               onPressed: widget.onAction,
             ),
@@ -154,41 +154,41 @@ class _Sheet extends StatelessWidget {
           );
     return DecoratedBox(
       decoration: ShapeDecoration(
-        color: context.kezinColors.surface,
-        shape: KezinShape.shapeExtraLargeTop,
+        color: context.dsColors.surface,
+        shape: DsShape.shapeExtraLargeTop,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: KezinSpacing.spacing16,
-          vertical: KezinSpacing.spacing24,
+          horizontal: DsSpacing.spacing16,
+          vertical: DsSpacing.spacing24,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing24,
+              spacing: DsSpacing.spacing24,
               children: [
                 _Heading(summary: summary),
                 if (summary.isClosedForEvent)
-                  KezinBanner(
+                  DsBanner(
                     title: l10n.eventPlaceClosedAtTime,
                     message: placeHoursText(context, summary),
-                    tone: KezinBannerTone.warning,
+                    tone: DsBannerTone.warning,
                   ),
                 if (description != null && description.isNotEmpty)
                   _Body(description),
                 PlaceFacts(place: place),
                 if (point != null || howToGet != null)
-                  KezinSectionHeader(title: l10n.eventPlaceHowToGet),
+                  DsSectionHeader(title: l10n.eventPlaceHowToGet),
                 if (point != null)
-                  KezinPlaceRoute(
+                  PlaceRoute(
                     routeLabel: l10n.eventPageRoute,
                     onRoute: () => unawaited(openRoute(point)),
                   ),
                 if (howToGet != null) _Body(howToGet),
                 if (tips != null) ...[
-                  KezinSectionHeader(title: l10n.eventPlaceTips),
+                  DsSectionHeader(title: l10n.eventPlaceTips),
                   _Body(tips),
                 ],
               ],
@@ -210,13 +210,13 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
-    final brand = context.kezinBrand.brand;
+    final scheme = context.dsColors;
+    final text = context.dsText;
+    final brand = context.dsBrand.brand;
     final district = summary.district;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         Semantics(
           header: true,
@@ -226,7 +226,7 @@ class _Heading extends StatelessWidget {
           ),
         ),
         _IconLine(
-          icon: KezinIcons.mapPin,
+          icon: DsIcons.mapPin,
           text: [
             if (district != null && district.isNotEmpty) district,
             summary.addressText,
@@ -236,13 +236,13 @@ class _Heading extends StatelessWidget {
         ),
         if (summary.hours != null && !summary.isClosedForEvent)
           _IconLine(
-            icon: KezinIcons.clock,
+            icon: DsIcons.clock,
             text: placeHoursText(context, summary),
             style: text.bodyMedium,
             color: scheme.onSurfaceVariant,
           ),
         _IconLine(
-          icon: KezinIcons.plansOutline,
+          icon: DsIcons.plansOutline,
           text: context.l10n.eventPlaceUpcoming(summary.upcomingEvents),
           style: text.labelLarge,
           color: brand,
@@ -260,7 +260,7 @@ class _IconLine extends StatelessWidget {
     required this.color,
   });
 
-  final KezinIcons icon;
+  final DsIcons icon;
   final String text;
   final TextStyle? style;
   final Color color;
@@ -268,9 +268,9 @@ class _IconLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: KezinSpacing.spacing8,
+    spacing: DsSpacing.spacing8,
     children: [
-      KezinIcon(icon, size: KezinSize.settingsLeadingIcon, color: color),
+      DsIcon(icon, size: DsSize.settingsLeadingIcon, color: color),
       Expanded(
         child: Text(text, style: style?.copyWith(color: color)),
       ),
@@ -286,8 +286,8 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: context.kezinText.bodyMedium?.copyWith(
-      color: context.kezinColors.onSurface,
+    style: context.dsText.bodyMedium?.copyWith(
+      color: context.dsColors.onSurface,
     ),
   );
 }

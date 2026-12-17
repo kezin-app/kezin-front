@@ -11,13 +11,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// tested in `client_auth`.
 Future<void> fillRegistrationThroughTheApp(WidgetTester tester) async {
   final l10n = await ClientAuthLocalizations.delegate.load(const Locale('en'));
-  final next = find.widgetWithText(KezinButton, l10n.registrationContinue);
+  final next = find.widgetWithText(DsButton, l10n.registrationContinue);
 
   await tapVisible(tester, find.text(l10n.registrationC1Label));
   await tapVisible(tester, next);
 
   tester
-      .widget<KezinDateField>(find.byType(KezinDateField))
+      .widget<DsDateField>(find.byType(DsDateField))
       .onChanged
       ?.call(DateTime(1990, 5, 17));
   await settleApp(tester);
@@ -25,7 +25,7 @@ Future<void> fillRegistrationThroughTheApp(WidgetTester tester) async {
 
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinTextField),
+      of: find.byType(DsTextField),
       matching: find.byType(EditableText),
     ),
     'Aigerim',
@@ -38,7 +38,7 @@ Future<void> submitRegistrationThroughTheApp(WidgetTester tester) async {
   final l10n = await ClientAuthLocalizations.delegate.load(const Locale('en'));
   await tapVisible(
     tester,
-    find.widgetWithText(KezinButton, l10n.registrationSubmit),
+    find.widgetWithText(DsButton, l10n.registrationSubmit),
   );
   await settleApp(tester, seconds: 3);
 }

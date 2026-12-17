@@ -23,12 +23,12 @@ class StopWordActionsCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (compact) {
-      return KezinTableCell.actions([
-        KezinTableRowMenu(
+      return DsTableCell.actions([
+        DsTableRowMenu(
           semanticLabel: l10n.stopWordActionsSemantics(term),
           items: [
-            KezinMenuItem(label: l10n.stopWordEdit, onSelected: onEdit),
-            KezinMenuItem(
+            DsMenuItem(label: l10n.stopWordEdit, onSelected: onEdit),
+            DsMenuItem(
               label: l10n.stopWordRemove,
               destructive: true,
               separated: true,
@@ -38,19 +38,19 @@ class StopWordActionsCell extends StatelessWidget {
         ),
       ]);
     }
-    return KezinTableCell.actions([
-      KezinButton(
+    return DsTableCell.actions([
+      DsButton(
         label: l10n.stopWordEdit,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
+        type: DsButtonType.outlined,
+        size: DsButtonSize.small,
         expand: false,
         semanticLabel: l10n.stopWordEditSemantics(term),
         onPressed: onEdit,
       ),
-      KezinButton(
+      DsButton(
         label: l10n.stopWordRemove,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
+        type: DsButtonType.outlined,
+        size: DsButtonSize.small,
         expand: false,
         semanticLabel: l10n.stopWordRemoveSemantics(term),
         onPressed: onRemove,

@@ -26,12 +26,12 @@ abstract final class SelectionKnobs {
     'Неделя',
     'Месяц',
   ];
-  static const List<KezinIcons> segmentIcons = [
-    KezinIcons.menu,
-    KezinIcons.mapPin,
-    KezinIcons.plansOutline,
-    KezinIcons.clock,
-    KezinIcons.chart,
+  static const List<DsIcons> segmentIcons = [
+    DsIcons.menu,
+    DsIcons.mapPin,
+    DsIcons.plansOutline,
+    DsIcons.clock,
+    DsIcons.chart,
   ];
 
   /// Figma `Label` of Checkbox, Radio and Switch: short, long or off.
@@ -59,11 +59,11 @@ abstract final class SelectionKnobs {
       );
 
   /// Figma `Availability` of Checkbox, Radio and Switch.
-  static KezinFieldAvailability availability(BuildContext context) =>
+  static DsFieldAvailability availability(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Availability',
-        options: KezinFieldAvailability.values,
+        options: DsFieldAvailability.values,
         labelBuilder: (value) => value.name,
       );
 

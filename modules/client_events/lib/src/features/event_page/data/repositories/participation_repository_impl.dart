@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
+import 'package:client_events/src/common/participation/data/api/participation_api.dart'
     as api;
 import 'package:client_events/src/features/event_page/data/datasources/participation_remote_data_source.dart';
 import 'package:client_events/src/features/event_page/data/mappers/participation_failure_mapper.dart';

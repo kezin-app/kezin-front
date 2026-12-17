@@ -23,7 +23,7 @@ class EventEditorBlockSheet extends StatelessWidget {
   static Future<void> show(BuildContext context, EventEditorBlock block) {
     final editor = context.read<EventEditorBloc>();
     final hours = context.read<PlaceHoursBloc>();
-    return KezinBottomSheet.show<void>(
+    return DsBottomSheet.show<void>(
       context,
       builder: (_) => MultiBlocProvider(
         providers: [

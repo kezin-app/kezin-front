@@ -42,11 +42,11 @@ class CaseHeader extends StatelessWidget {
     final decisionTimes = detail.isAppeal;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           title: l10n.caseTitle(detail.caseNumber),
-          labels: [KezinStatusLabel(label: detail.status.label(l10n))],
+          labels: [DsStatusLabel(label: detail.status.label(l10n))],
           onBack: () => unawaited(context.router.maybePop()),
           actions: actions,
         ),

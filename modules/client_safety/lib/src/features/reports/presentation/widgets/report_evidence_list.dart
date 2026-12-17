@@ -19,9 +19,9 @@ class ReportEvidenceList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (files.isEmpty) return const SizedBox.shrink();
-    final text = context.kezinText;
+    final text = context.dsText;
     return Padding(
-      padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
+      padding: const EdgeInsets.only(bottom: DsSpacing.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -36,10 +36,10 @@ class ReportEvidenceList extends StatelessWidget {
                     style: text.bodyMedium,
                   ),
                 ),
-                KezinButton(
+                DsButton(
                   label: context.l10n.reportFormScreenshotRemove(i + 1),
-                  type: KezinButtonType.text,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.text,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: enabled ? () => onRemove(i) : null,
                 ),

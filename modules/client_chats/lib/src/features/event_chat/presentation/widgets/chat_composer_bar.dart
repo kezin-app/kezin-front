@@ -52,7 +52,7 @@ class _ChatComposerBarState extends State<ChatComposerBar> {
         final text = _controller.text;
         final length = ChatTextRules.normalize(text).length;
         final sendable = ChatTextRules.isSendable(text);
-        return KezinMessageComposer(
+        return MessageComposer(
           controller: _controller,
           placeholder: context.l10n.chatComposerPlaceholder,
           onSend: enabled && sendable ? _send : null,

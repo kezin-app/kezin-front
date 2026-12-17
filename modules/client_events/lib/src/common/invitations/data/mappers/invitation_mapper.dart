@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
+import 'package:client_events/src/common/invitations/data/api/invitations_api.dart'
     as api;
 import 'package:client_events/src/common/invitations/domain/entities/invitation_candidate.dart';
 import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';

@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/commercial/data/api/kezin_commercial_api.dart';
+import 'package:client_profile/src/features/commercial/data/api/commercial_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class CommercialApiModule {
   @lazySingleton
-  KezinCommercialApi commercialApi(
+  CommercialApi commercialApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinCommercialApi.new);
+  ) => apiClient.createGeneratedClient(CommercialApi.new);
 }

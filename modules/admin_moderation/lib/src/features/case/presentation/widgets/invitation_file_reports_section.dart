@@ -29,7 +29,7 @@ class InvitationFileReportsSection extends StatefulWidget {
 
 class _InvitationFileReportsSectionState
     extends State<InvitationFileReportsSection> {
-  List<KezinCaseListRow> _rows = const [];
+  List<CaseListRow> _rows = const [];
   Object? _builtFrom;
   Locale? _builtLocale;
 
@@ -45,7 +45,7 @@ class _InvitationFileReportsSectionState
       final time = ReportTimeFormatter(l10n: l10n, now: widget.now);
       _rows = [
         for (final report in widget.reports)
-          KezinCaseListRow(
+          CaseListRow(
             id: report.caseId,
             caseNumberLabel: report.caseNumber,
             caseKindLabel: ReportCaseKind.report.label(l10n),
@@ -58,16 +58,16 @@ class _InvitationFileReportsSectionState
           ),
       ];
     }
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.inviteFileSectionReports,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinBanner(title: l10n.inviteFileReportsNote),
-          KezinCaseListTable(
+          DsBanner(title: l10n.inviteFileReportsNote),
+          CaseListTable(
             rows: _rows,
-            labels: KezinCaseListTableLabels(
+            labels: CaseListTableLabels(
               tableLabel: l10n.inviteFileReportsTableLabel,
               caseColumn: l10n.queueColumnCase,
               receivedColumn: l10n.inviteFileFactOpened,
@@ -79,7 +79,7 @@ class _InvitationFileReportsSectionState
               statusColumn: l10n.queueColumnStatus,
               deadlineColumn: l10n.queueColumnLegalDeadline,
             ),
-            empty: KezinTableMessage(
+            empty: DsTableMessage(
               title: l10n.inviteFileReportsEmptyTitle,
               description: l10n.inviteFileReportsEmptyDescription,
             ),

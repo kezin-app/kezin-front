@@ -18,7 +18,7 @@ class AnalyticsFiguresSection extends StatelessWidget {
 
   /// How the figures were made, when it matters.
   final String? description;
-  final List<KezinCaseFact> facts;
+  final List<CaseFact> facts;
   final double minColumnWidth;
 
   @override
@@ -28,10 +28,10 @@ class AnalyticsFiguresSection extends StatelessWidget {
     label: title,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinTableHeader(title: title, description: description),
-        KezinCaseFacts(
+        DsTableHeader(title: title, description: description),
+        CaseFacts(
           emphasized: true,
           minColumnWidth: minColumnWidth,
           facts: facts,

@@ -4,7 +4,7 @@ import 'package:admin_moderation/src/features/staff_alerts/web_push/data/gateway
 
 /// `window.staffPush` of `apps/admin_app/web/staff_push.js`.
 @JS()
-extension type _KezinPush._(JSObject _) implements JSObject {
+extension type _PushGlobal._(JSObject _) implements JSObject {
   external String permission();
 
   external JSPromise<JSString> requestPermission();
@@ -19,14 +19,14 @@ extension type _KezinPush._(JSObject _) implements JSObject {
 }
 
 @JS('staffPush')
-external _KezinPush? get _kezinPush;
+external _PushGlobal? get _pushGlobal;
 
 /// The bridge of a browser. A page without `staff_push.js` (a blocked
 /// script, an old cache) reports "unsupported".
 BrowserPushBridge createBrowserPushBridge() => _WebBridge();
 
 class _WebBridge implements BrowserPushBridge {
-  _KezinPush? get _push => _kezinPush;
+  _PushGlobal? get _push => _pushGlobal;
 
   @override
   String permission() => _push?.permission() ?? 'unsupported';

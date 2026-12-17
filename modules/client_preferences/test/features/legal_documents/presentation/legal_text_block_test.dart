@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   Future<void> pump(WidgetTester tester, String source) => tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       home: Scaffold(
         body: ListView(
           children: [

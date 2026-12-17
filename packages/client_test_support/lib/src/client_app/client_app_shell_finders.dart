@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// The bottom bar item labelled [label].
 Finder mainTabItem(String label) =>
-    find.widgetWithText(KezinNavigationItem, label);
+    find.widgetWithText(DsNavigationItem, label);
 
 /// Every item of the bottom bar, left to right.
-Finder get mainTabItems => find.byType(KezinNavigationItem);
+Finder get mainTabItems => find.byType(DsNavigationItem);
 
 /// The ⊕ action of the bottom bar.
-Finder get createAction => find.byType(KezinCreateDestination);
+Finder get createAction => find.byType(DsCreateDestination);
 
 /// Taps [target] on its upper part. The debug build of the app floats an
 /// "Open Talker" button over the bottom end of the bar; a person taps the icon,
@@ -48,17 +48,17 @@ Future<void> tapVisible(WidgetTester tester, Finder target) async {
 Future<void> tapClearOfDock(WidgetTester tester, Finder target) async {
   final rect = tester.getRect(target);
   final dock = find.byWidgetPredicate(
-    (widget) => widget is KezinButton && widget.label.contains('Talker'),
+    (widget) => widget is DsButton && widget.label.contains('Talker'),
   );
   final covered =
       dock.evaluate().isNotEmpty &&
       tester.getRect(dock).overlaps(rect.inflate(16));
-  final isButton = target.evaluate().first.widget is KezinButton;
+  final isButton = target.evaluate().first.widget is DsButton;
   final button = isButton
       ? target
-      : find.ancestor(of: target, matching: find.byType(KezinButton));
+      : find.ancestor(of: target, matching: find.byType(DsButton));
   if (covered && button.evaluate().isNotEmpty) {
-    tester.widget<KezinButton>(button.first).onPressed?.call();
+    tester.widget<DsButton>(button.first).onPressed?.call();
   } else {
     await tester.tapAt(rect.center);
   }
@@ -71,6 +71,6 @@ Future<void> tapAlertAction(WidgetTester tester, String label) =>
 
 /// The button [label] of the alert (dialog or bottom sheet) that is open.
 Finder alertAction(String label) => find.descendant(
-  of: find.byWidgetPredicate((widget) => widget is KezinBottomSheet),
+  of: find.byWidgetPredicate((widget) => widget is DsBottomSheet),
   matching: find.text(label),
 );

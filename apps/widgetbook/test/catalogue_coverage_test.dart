@@ -6,31 +6,31 @@ import 'package:flutter_test/flutter_test.dart';
 /// with the reason. Every other public widget (see [_unprefixedWidgets]) must
 /// be named in a `.dart` file under `apps/widgetbook/lib` (CAP-14).
 const _notInCatalogue = <String, String>{
-  'KezinArrowFocusGroup':
+  'DsArrowFocusGroup':
       'Keyboard-focus helper without a look of its own; shown through the '
       'shell use cases.',
-  'KezinAuthHeroArt': 'Art of the AuthHero; shown in the AuthHero use case.',
-  'KezinCoverArt':
+  'DsAuthHeroArt': 'Art of the AuthHero; shown in the AuthHero use case.',
+  'DsCoverArt':
       'Default profile cover art; shown in the ProfileHeader use case.',
-  'KezinRecoloredSvg':
-      'Recolouring picture inside KezinIllustration, KezinAuthHeroArt and '
-      'KezinCoverArt; shown through them.',
-  'KezinFieldInput':
+  'DsRecoloredSvg':
+      'Recolouring picture inside DsIllustration, DsAuthHeroArt and '
+      'DsCoverArt; shown through them.',
+  'DsFieldInput':
       'Bare input inside the fields and the message composer; shown '
       'through them.',
-  'KezinOverscrollPin':
+  'OverscrollPin':
       'Scroll helper without a look of its own; holds the top of a screen '
       'in place while the page is pulled.',
-  'KezinPressable':
+  'DsPressable':
       'Interaction frame without a look of its own; shown in every product '
       'row use case.',
-  'KezinRefreshIndicator':
+  'DsRefreshIndicator':
       'Pull-to-refresh wrapper around a scroll view; its spinner shows in '
       'the screens that refresh.',
-  'KezinSkeletonBone':
+  'DsSkeletonBone':
       'Building block of custom skeleton layouts, sized by the real content '
       'it stands in for; its look is the Skeleton use case.',
-  'KezinShimmerScope':
+  'DsShimmerScope':
       'Animation scope of the skeletons; shown in the Skeleton use case.',
 };
 

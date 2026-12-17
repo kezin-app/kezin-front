@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/feed_mode/data/api/kezin_feed_mode_api.dart';
+import 'package:client_feed/src/common/feed_mode/data/api/feed_mode_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class FeedModeApiModule {
   @lazySingleton
-  KezinFeedModeApi feedModeApi(
+  FeedModeApi feedModeApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinFeedModeApi.new);
+  ) => apiClient.createGeneratedClient(FeedModeApi.new);
 }

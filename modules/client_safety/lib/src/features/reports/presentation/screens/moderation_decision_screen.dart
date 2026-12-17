@@ -36,7 +36,7 @@ class ModerationDecisionScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: KezinAppBar(title: context.l10n.decisionTitle),
+    appBar: DsAppBar(title: context.l10n.decisionTitle),
     body: SafeArea(
       child: BlocBuilder<ModerationDecisionBloc, ModerationDecisionState>(
         builder: (context, state) {
@@ -78,15 +78,15 @@ class _DecisionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final locale = Localizations.localeOf(context).toLanguageTag();
     String day(DateTime date) =>
         DateFormat.yMMMd(locale).format(date.toLocal());
     final ends = value.endsAt;
     final appealUntil = value.appealUntil;
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Text(
           value.title,
@@ -101,7 +101,7 @@ class _DecisionView extends StatelessWidget {
             l10n.decisionEndsOn(day(ends)),
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
-        const SizedBox(height: KezinSpacing.spacing16),
+        const SizedBox(height: DsSpacing.spacing16),
         Text(
           l10n.decisionRule,
           style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -110,7 +110,7 @@ class _DecisionView extends StatelessWidget {
           '${value.ruleCode} · ${value.ruleTitle}',
           style: text.bodyLarge?.copyWith(color: scheme.onSurface),
         ),
-        const SizedBox(height: KezinSpacing.spacing16),
+        const SizedBox(height: DsSpacing.spacing16),
         Text(
           l10n.decisionFacts,
           style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -121,12 +121,12 @@ class _DecisionView extends StatelessWidget {
         ),
         if (value.canAppeal)
           Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
+            padding: const EdgeInsets.only(top: DsSpacing.spacing24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
-                KezinButton(
+                DsButton(
                   label: l10n.caseAppeal,
                   onPressed: () => unawaited(_appeal(context)),
                 ),

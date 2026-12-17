@@ -29,15 +29,15 @@ class FrequentSearches extends StatelessWidget {
       label: l10n.searchFrequentTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
-          Text(l10n.searchFrequentTitle, style: context.kezinText.titleMedium),
+          Text(l10n.searchFrequentTitle, style: context.dsText.titleMedium),
           Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
+            runSpacing: DsSpacing.spacing8,
             children: [
               for (final query in queries)
-                KezinAssistChip(
+                DsAssistChip(
                   label: query,
                   onPressed: () => onSelected(query),
                 ),

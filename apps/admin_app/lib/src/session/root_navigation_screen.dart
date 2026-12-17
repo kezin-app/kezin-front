@@ -78,7 +78,7 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
   @override
   Widget build(BuildContext context) =>
       // Everything of the admin, sign-in included, and the overlays it opens.
-      KezinDesktopTheme(
+      DsDesktopTheme(
         child: BlocConsumer<StaffSessionBloc, StaffSessionState>(
           listener: _onSessionChanged,
           builder: (context, state) => Stack(

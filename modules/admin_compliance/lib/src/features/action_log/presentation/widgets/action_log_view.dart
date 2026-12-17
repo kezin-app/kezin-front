@@ -28,7 +28,7 @@ class ActionLogView extends StatelessWidget {
 
   Future<void> _openFilters(BuildContext context) {
     final bloc = context.read<ActionLogBloc>();
-    return KezinDesktopFilterPanel.show(
+    return DesktopFilterPanel.show(
       context,
       semanticLabel: context.l10n.complianceFiltersTitle,
       builder: (context, close) => ActionLogFilterPanel(
@@ -94,33 +94,33 @@ class _ActionLogTable extends StatelessWidget {
     final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           onBack: () => context.router.maybePop(),
           title: l10n.actionLogTitle,
           description: l10n.actionLogDescription,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.complianceRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               loading: loading && state.refreshing,
               onPressed: loading
                   ? null
                   : () => bloc.add(const ActionLogRefreshedEvent()),
             ),
-            KezinButton(
+            DsButton(
               label: state.filter.isActive
                   ? l10n.complianceFiltersActive
                   : l10n.complianceFiltersTitle,
-              type: KezinButtonType.outlined,
+              type: DsButtonType.outlined,
               expand: false,
               onPressed: onOpenFilters,
             ),
           ],
         ),
-        KezinBanner(
+        DsBanner(
           title: l10n.actionLogImmutableTitle,
           message: l10n.actionLogImmutableMessage,
         ),
@@ -129,11 +129,11 @@ class _ActionLogTable extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.actionLogTableLabel,
-            child: KezinTable<ActionLogEntry>(
+            child: DsTable<ActionLogEntry>(
               rows: state.items,
               loading: loading && !state.refreshing,
               onRowTap: onOpen,
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: state.filter.isActive
                     ? l10n.actionLogEmptyFilteredTitle
                     : l10n.actionLogEmptyTitle,
@@ -143,7 +143,7 @@ class _ActionLogTable extends StatelessWidget {
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -154,50 +154,50 @@ class _ActionLogTable extends StatelessWidget {
                       onAction: () => bloc.add(const ActionLogRefreshedEvent()),
                     ),
               columns: [
-                KezinTableColumn<ActionLogEntry>(
+                DsTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnTime,
                   width: 184,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.occurredAt)),
+                      DsTableCell.text(format.dateTime(row.occurredAt)),
                 ),
-                KezinTableColumn<ActionLogEntry>(
+                DsTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActor,
                   width: 232,
                   flex: 1,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     row.actor.name(l10n),
                     secondary: row.actor.roleUnderName(l10n),
                     status: row.actor.isEmergency
-                        ? KezinStatusLabel(
+                        ? DsStatusLabel(
                             label: l10n.actionLogSessionEmergency,
-                            tone: KezinStatusTone.warning,
+                            tone: DsStatusTone.warning,
                           )
                         : null,
                   ),
                 ),
-                KezinTableColumn<ActionLogEntry>(
+                DsTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnAction,
                   width: 280,
                   flex: 1,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     l10n.logActionName(row.action),
                     secondary: l10n.logModuleName(row.module),
                   ),
                 ),
-                KezinTableColumn<ActionLogEntry>(
+                DsTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnObject,
                   width: 168,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(l10n.logObjectName(row.objectType)),
+                      DsTableCell.text(l10n.logObjectName(row.objectType)),
                 ),
-                KezinTableColumn<ActionLogEntry>(
+                DsTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActions,
                   width: 136,
-                  cellBuilder: (context, row) => KezinTableCell.actions([
-                    KezinButton(
+                  cellBuilder: (context, row) => DsTableCell.actions([
+                    DsButton(
                       label: l10n.actionLogOpen,
-                      type: KezinButtonType.text,
-                      size: KezinButtonSize.small,
+                      type: DsButtonType.text,
+                      size: DsButtonSize.small,
                       expand: false,
                       semanticLabel: l10n.actionLogOpenSemantics(
                         l10n.logActionName(row.action),
@@ -209,7 +209,7 @@ class _ActionLogTable extends StatelessWidget {
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,

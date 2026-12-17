@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/my_requests/data/api/kezin_requests_api.dart';
+import 'package:client_profile/src/features/my_requests/data/api/requests_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class RequestsApiModule {
   @lazySingleton
-  KezinRequestsApi requestsApi(
+  RequestsApi requestsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinRequestsApi.new);
+  ) => apiClient.createGeneratedClient(RequestsApi.new);
 }

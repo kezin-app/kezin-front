@@ -17,14 +17,14 @@ class PlaceExceptionsEditor extends StatelessWidget {
   });
 
   final PlaceFormController controller;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final String? errorText;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final error = errorText;
     return Semantics(
       container: true,
@@ -32,14 +32,14 @@ class PlaceExceptionsEditor extends StatelessWidget {
       label: l10n.placeFormExceptionsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           PlaceFormSubheading(
             title: l10n.placeFormExceptionsTitle,
             description: l10n.placeFormExceptionsHelper,
           ),
           for (final (index, exception) in controller.exceptions.indexed) ...[
-            if (index > 0) const KezinDivider(),
+            if (index > 0) const DsDivider(),
             PlaceExceptionRow(
               key: ObjectKey(exception),
               exception: exception,
@@ -50,13 +50,13 @@ class PlaceExceptionsEditor extends StatelessWidget {
           ],
           if (error != null)
             Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
-          if (availability == KezinFieldAvailability.enabled)
+          if (availability == DsFieldAvailability.enabled)
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.placeFormAddException,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
+                type: DsButtonType.outlined,
+                size: DsButtonSize.small,
                 expand: false,
                 onPressed: controller.addException,
               ),
@@ -79,7 +79,7 @@ class PlaceExceptionRow extends StatelessWidget {
   });
 
   final PlaceExceptionEdit exception;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final VoidCallback onChanged;
   final VoidCallback onRemove;
 
@@ -88,10 +88,10 @@ class PlaceExceptionRow extends StatelessWidget {
     final l10n = context.l10n;
     final now = DateTime.now();
     final date = exception.date;
-    final addInterval = availability == KezinFieldAvailability.enabled
-        ? KezinButton(
+    final addInterval = availability == DsFieldAvailability.enabled
+        ? DsButton(
             label: l10n.placeFormAddInterval,
-            type: KezinButtonType.text,
+            type: DsButtonType.text,
             expand: false,
             onPressed: () {
               exception.intervals = [
@@ -104,16 +104,16 @@ class PlaceExceptionRow extends StatelessWidget {
         : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.end,
-          spacing: KezinSpacing.spacing16,
-          runSpacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing16,
+          runSpacing: DsSpacing.spacing8,
           children: [
             SizedBox(
               width: PlaceIntervalRow.dateWidth,
-              child: KezinDateField(
+              child: DsDateField(
                 label: l10n.placeFormExceptionDate,
                 value: date,
                 firstDate: DateTime(now.year - 1),
@@ -127,12 +127,12 @@ class PlaceExceptionRow extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: KezinSize.segmentedControlMinWidth,
-              child: KezinCheckbox(
+              width: DsSize.segmentedControlMinWidth,
+              child: DsCheckbox(
                 label: l10n.placeFormExceptionClosed,
                 selection: exception.isClosed
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
+                    ? DsCheckboxSelection.checked
+                    : DsCheckboxSelection.unchecked,
                 availability: availability,
                 onChanged: (closed) {
                   exception.isClosed = closed;
@@ -143,10 +143,10 @@ class PlaceExceptionRow extends StatelessWidget {
                 },
               ),
             ),
-            if (availability == KezinFieldAvailability.enabled)
-              KezinButton(
+            if (availability == DsFieldAvailability.enabled)
+              DsButton(
                 label: l10n.placeFormRemoveException,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 onPressed: onRemove,
               ),

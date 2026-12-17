@@ -127,11 +127,11 @@ void main() {
       find.text('The English text is a courtesy translation.'),
       findsOneWidget,
     );
-    expect(find.widgetWithText(KezinTextField, 'Title'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Save text (KK)'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Announce'), findsOneWidget);
+    expect(find.widgetWithText(DsTextField, 'Title'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Save text (KK)'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Announce'), findsOneWidget);
     // Not the first version of its type: no Publish now.
-    expect(find.widgetWithText(KezinButton, 'Publish now'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Publish now'), findsNothing);
   });
 
   testWidgets('saves the text of one language', (tester) async {
@@ -139,18 +139,18 @@ void main() {
     await tester.tap(find.text('English (EN)'));
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Title'),
+      find.widgetWithText(DsTextField, 'Title'),
       'Terms',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Short summary of the key terms'),
+      find.widgetWithText(DsTextArea, 'Short summary of the key terms'),
       'Key terms',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Full text'),
+      find.widgetWithText(DsTextArea, 'Full text'),
       '# Terms',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save text (EN)'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save text (EN)'));
     await settle(tester);
     verify(
       () => save(
@@ -172,7 +172,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    final title = find.widgetWithText(KezinTextField, 'Title');
+    final title = find.widgetWithText(DsTextField, 'Title');
     String typed() => tester
         .widget<EditableText>(
           find.descendant(of: title, matching: find.byType(EditableText)),
@@ -205,21 +205,21 @@ void main() {
       ),
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Title'),
+      find.widgetWithText(DsTextField, 'Title'),
       'Typed',
     );
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await settle(tester);
 
     expect(asked, [AdminLeaveKind.discard]);
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
 
     discard = true;
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
   });
 
   testWidgets('saved text is no longer unsaved', (tester) async {
@@ -245,20 +245,20 @@ void main() {
     await pump(tester, unsaved: unsaved);
     expect(unsaved.hasUnsaved, isFalse);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Title'),
+      find.widgetWithText(DsTextField, 'Title'),
       'Terms',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Short summary of the key terms'),
+      find.widgetWithText(DsTextArea, 'Short summary of the key terms'),
       'Sum',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Full text'),
+      find.widgetWithText(DsTextArea, 'Full text'),
       'Body',
     );
     expect(unsaved.hasUnsaved, isTrue);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Save text (KK)'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save text (KK)'));
     await settle(tester);
 
     expect(unsaved.hasUnsaved, isFalse);
@@ -268,7 +268,7 @@ void main() {
     await pump(tester);
     await tester.tap(find.text('English (EN)'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Save text (EN)'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save text (EN)'));
     await settle(tester);
     expect(find.text('This field is required.'), findsNWidgets(3));
     verifyNever(() => save(any()));
@@ -279,7 +279,7 @@ void main() {
       (_) async => Left(_failure(409, 'LEGAL_DOCUMENT_NOT_DRAFT')),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Save text (KK)'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save text (KK)'));
     await settle(tester);
     expect(
       find.text(
@@ -296,11 +296,11 @@ void main() {
       (_) async => Left(_failure(422, 'LEGAL_DOCUMENT_TEXTS_MISSING')),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await settle(tester);
     expect(find.text('Announce Terms of service 1.1'), findsOneWidget);
     // No date yet: refused before any request.
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Announce').last);
     await settle(tester);
     expect(
       find.text('Choose a date at least 10 calendar days from now.'),
@@ -310,13 +310,13 @@ void main() {
     final later = DateTime.now().add(const Duration(days: 30));
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       ),
       '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Announce').last);
     await settle(tester);
     final sent =
         verify(() => announce(captureAny())).captured.single
@@ -333,18 +333,18 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce'));
+    await tester.tap(find.widgetWithText(DsButton, 'Announce'));
     await settle(tester);
     final later = DateTime.now().add(const Duration(days: 30));
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       ),
       '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Announce').last);
     await settle(tester);
     expect(find.text('Announce Terms of service 1.1'), findsNothing);
     verify(() => get('version-1')).called(2);
@@ -357,11 +357,11 @@ void main() {
       (_) async => Right(legalDocument(canPublishNow: true)),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Publish now'));
+    await tester.tap(find.widgetWithText(DsButton, 'Publish now'));
     await settle(tester);
     expect(find.text('Publish Terms of service 1.1 now'), findsOneWidget);
     verifyNever(() => publish(any()));
-    await tester.tap(find.widgetWithText(KezinButton, 'Publish now').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Publish now').last);
     await settle(tester);
     verify(() => publish('version-1')).called(1);
   });
@@ -371,9 +371,9 @@ void main() {
       (_) async => Right(legalDocument(canWrite: false)),
     );
     await pump(tester);
-    expect(find.byType(KezinTextField), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Announce'), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Save text (KK)'), findsNothing);
+    expect(find.byType(DsTextField), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Announce'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Save text (KK)'), findsNothing);
     expect(find.text('Title kk'), findsOneWidget);
     await tester.tap(find.text('English (EN)'));
     await settle(tester);
@@ -391,8 +391,8 @@ void main() {
       ),
     );
     await pump(tester);
-    expect(find.byType(KezinTextField), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Announce'), findsNothing);
+    expect(find.byType(DsTextField), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Announce'), findsNothing);
     expect(find.text('Announced'), findsWidgets);
   });
 
@@ -410,10 +410,10 @@ void main() {
       await pump(tester);
       expect(find.text('Version not found'), findsOneWidget);
       expect(
-        find.widgetWithText(KezinButton, 'Back to documents'),
+        find.widgetWithText(DsButton, 'Back to documents'),
         findsOneWidget,
       );
-      expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Try again'), findsNothing);
     });
   }
 

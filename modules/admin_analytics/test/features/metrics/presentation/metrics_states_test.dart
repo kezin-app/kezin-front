@@ -78,7 +78,7 @@ void main() {
         expect(find.text(l10n.metricsWeeklyEmptyTitle), findsOneWidget);
         // One empty state for each per-event table.
         expect(find.text(l10n.metricsEventsEmptyTitle), findsNWidgets(2));
-        expect(find.byType(KezinBanner), findsNothing);
+        expect(find.byType(DsBanner), findsNothing);
         expect(find.text(_eventId(1)), findsNothing);
         expect(findTextLike(l10n.metricsLastRecalculated), findsNothing);
       });
@@ -100,8 +100,8 @@ void main() {
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsErrorTitle), findsOneWidget);
         expect(find.text(l10n.analyticsErrorRange), findsOneWidget);
-        expect(find.byType(KezinTable<EventMetric>), findsNothing);
-        expect(find.byType(KezinTable<WeeklyMetric>), findsNothing);
+        expect(find.byType(DsTable<EventMetric>), findsNothing);
+        expect(find.byType(DsTable<WeeklyMetric>), findsNothing);
       });
 
       testWidgets('a period that starts after it ends sends no request', (
@@ -138,7 +138,7 @@ void main() {
           ),
         );
         expect(find.text(l10n.analyticsErrorTitle), findsOneWidget);
-        expect(find.byType(KezinTable<EventMetric>), findsNothing);
+        expect(find.byType(DsTable<EventMetric>), findsNothing);
         await tester.tap(find.text(l10n.analyticsRetry));
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsErrorTitle), findsNothing);
@@ -164,7 +164,7 @@ void main() {
           findsWidgets,
           reason: 'the figures already on screen stay',
         );
-        expect(find.byType(KezinTable<WeeklyMetric>), findsOneWidget);
+        expect(find.byType(DsTable<WeeklyMetric>), findsOneWidget);
         await tester.tap(find.text(l10n.analyticsRetry));
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsErrorTitle), findsNothing);
@@ -185,8 +185,8 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinTable<EventMetric>), findsNothing);
-        expect(find.byType(KezinBanner), findsNothing);
+        expect(find.byType(DsTable<EventMetric>), findsNothing);
+        expect(find.byType(DsBanner), findsNothing);
       });
     });
   }

@@ -23,10 +23,10 @@ void main() {
     ),
   );
 
-  Finder searchButton() => find.widgetWithText(KezinButton, 'Search');
+  Finder searchButton() => find.widgetWithText(DsButton, 'Search');
 
   bool disabled(WidgetTester tester) =>
-      tester.widget<KezinButton>(searchButton()).onPressed == null;
+      tester.widget<DsButton>(searchButton()).onPressed == null;
 
   testWidgets('Search is disabled for an empty text', (tester) async {
     await pumpBar(tester);

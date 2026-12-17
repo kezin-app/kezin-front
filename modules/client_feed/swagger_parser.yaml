@@ -35,24 +35,24 @@ swagger_parser:
       schema_path: openapi/catalog_districts.yaml
       output_directory: lib/src/common/location/data/api
       generation:
-        root_api_class_name: KezinCatalogDistrictsApi
+        root_api_class_name: CatalogDistrictsApi
     feed_mode:
       schema_path: openapi/feed_mode.yaml
       output_directory: lib/src/common/feed_mode/data/api
       generation:
-        root_api_class_name: KezinFeedModeApi
+        root_api_class_name: FeedModeApi
     places:
       schema_path: openapi/places.yaml
       output_directory: lib/src/common/popular_places/data/api
       generation:
-        root_api_class_name: KezinPopularPlacesApi
+        root_api_class_name: PopularPlacesApi
     feed_count:
       schema_path: openapi/feed_count.yaml
       output_directory: lib/src/common/filters/data/api
       generation:
-        root_api_class_name: KezinFeedCountApi
+        root_api_class_name: FeedCountApi
     feed:
       schema_path: openapi/feed.yaml
       output_directory: lib/src/features/feed/data/api
       generation:
-        root_api_class_name: KezinFeedApi
+        root_api_class_name: FeedApi

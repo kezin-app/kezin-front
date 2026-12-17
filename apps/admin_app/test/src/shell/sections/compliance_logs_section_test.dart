@@ -64,12 +64,12 @@ void main() {
       AdminStaffRole.superAdmin,
       path: '/home/compliance/action-log',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     // The filters slide in over the page.
     await ShellHarness.settle(tester);
     await tester.tap(find.text('Emergency admin only'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     // Apply closes them, so the result is in view.
@@ -87,7 +87,7 @@ void main() {
       AdminStaffRole.moderator,
       path: '/home/compliance/access-log',
     );
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(find.text('Full profile view'), findsNothing);
   });
 

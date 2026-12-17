@@ -36,7 +36,7 @@ abstract final class InvitationFileDecisionDialog {
       ..add(const InvitationFileDecisionResetEvent());
     final templates = context.read<InvitationFileTemplatesBloc>()
       ..add(const InvitationFileTemplatesRequestedEvent());
-    final decided = await KezinDialog.show<bool>(
+    final decided = await DsDialog.show<bool>(
       context,
       builder: (_) => MultiBlocProvider(
         providers: [
@@ -193,25 +193,25 @@ class _InvitationFileDecisionDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         final errors = _submitted
             ? _errors
             : const <InvitationFileFieldError>{};
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.inviteFileDialogTitle,
             description: l10n.inviteFileDialogDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.inviteFileSubmit,
               closes: false,
               enabled: _decision != null && !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -219,15 +219,15 @@ class _InvitationFileDecisionDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_failureMessage case final message?)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.inviteFileErrorTitle,
                     message: message,
                   ),
-                KezinRadioGroup<InvitationFileDecision>(
+                DsRadioGroup<InvitationFileDecision>(
                   groupValue: _decision,
                   semanticLabel: l10n.inviteFileDecisionGroup,
                   onChanged: (value) {
@@ -237,7 +237,7 @@ class _InvitationFileDecisionDialogContentState
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final option in InvitationFileDecision.values)
-                        KezinRadio<InvitationFileDecision>(
+                        DsRadio<InvitationFileDecision>(
                           value: option,
                           label: option.label(l10n),
                           description: option.hint(l10n),
@@ -247,11 +247,11 @@ class _InvitationFileDecisionDialogContentState
                   ),
                 ),
                 if (_isMeasure) ...[
-                  KezinSelectField<String>(
+                  DsSelectField<String>(
                     label: l10n.caseActionRuleLabel,
                     options: [
                       for (final rule in ModerationRule.all)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: rule.code,
                           label: rule.optionLabel(l10n),
                         ),
@@ -272,7 +272,7 @@ class _InvitationFileDecisionDialogContentState
                           }),
                     availability: availability,
                   ),
-                  KezinTextArea(
+                  DsTextArea(
                     label: l10n.caseActionReasonLabel,
                     controller: _reason,
                     required: true,
@@ -287,9 +287,9 @@ class _InvitationFileDecisionDialogContentState
                 ],
                 if (decision == InvitationFileDecision.invitationCooldown)
                   if (_confirmsAutomated)
-                    KezinBanner(title: l10n.inviteFileConfirmAutomated)
+                    DsBanner(title: l10n.inviteFileConfirmAutomated)
                   else
-                    KezinTextField(
+                    DsTextField(
                       label: l10n.inviteFileDaysLabel,
                       controller: _days,
                       required: true,
@@ -306,10 +306,10 @@ class _InvitationFileDecisionDialogContentState
                       availability: availability,
                     ),
                 if (templatesState.status.isLoading)
-                  KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+                  DsProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
                 else if (templatesState.failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.caseReplyTemplatesError,
                     primaryActionLabel: l10n.caseReplyTemplatesRetry,
                     onPrimaryAction: () =>
@@ -318,12 +318,12 @@ class _InvitationFileDecisionDialogContentState
                         ),
                   )
                 else
-                  KezinSelectField<String>(
+                  DsSelectField<String>(
                     label: l10n.caseReplyTemplateLabel,
                     placeholder: l10n.caseReplyTemplatePlaceholder,
                     options: [
                       for (final template in offered)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: template.id,
                           label: template.title,
                         ),
@@ -346,7 +346,7 @@ class _InvitationFileDecisionDialogContentState
                     availability: availability,
                   ),
                 if (chosen != null)
-                  KezinBanner(
+                  DsBanner(
                     title: l10n.inviteFileTemplatePreview,
                     // Every reporter gets their own case number here.
                     message: chosen.textFor(l10n.inviteFilePreviewCaseNumber),

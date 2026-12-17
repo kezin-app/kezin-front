@@ -80,7 +80,7 @@ void main() {
         value: bloc,
         child: MaterialApp(
           locale: const Locale('en'),
-          theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+          theme: dark ? DsTheme.dark() : DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientChatsLocalizations.delegate,
@@ -135,7 +135,7 @@ void main() {
       await pump(tester, ready);
 
       expect(find.text('We meet at the entrance at seven.'), findsOneWidget);
-      expect(find.byType(KezinMessageComposer), findsOneWidget);
+      expect(find.byType(MessageComposer), findsOneWidget);
     });
 
     testWidgets('reflows without clipping at 200 % text on a phone width', (

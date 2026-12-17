@@ -25,7 +25,7 @@ class SavedEventTile extends StatelessWidget {
     final wall = item.startAt.toUtc().add(_almatyOffset);
     final coverUrl = item.coverUrl;
     final (status, label) = _status(context, item);
-    return KezinEventCard(
+    return EventCard(
       title: item.title,
       dateTime: l10n.planDateTime(wall, wall),
       day: l10n.planDay(wall),
@@ -49,21 +49,21 @@ class SavedEventTile extends StatelessWidget {
   }
 }
 
-(KezinEventCardStatus, String) _status(BuildContext context, SavedEvent item) {
+(EventCardStatus, String) _status(BuildContext context, SavedEvent item) {
   final l10n = context.l10n;
   if (item.isCancelled) {
-    return (KezinEventCardStatus.cancelled, l10n.planStatusCancelled);
+    return (EventCardStatus.cancelled, l10n.planStatusCancelled);
   }
   if (item.isHidden) {
-    return (KezinEventCardStatus.full, l10n.planSavedHidden);
+    return (EventCardStatus.full, l10n.planSavedHidden);
   }
   if (item.isEndedAt(clock.now())) {
-    return (KezinEventCardStatus.full, l10n.planSavedEnded);
+    return (EventCardStatus.full, l10n.planSavedEnded);
   }
-  if (item.going) return (KezinEventCardStatus.joined, l10n.planStatusGoing);
-  if (item.isFull) return (KezinEventCardStatus.full, l10n.planSavedFull);
+  if (item.going) return (EventCardStatus.joined, l10n.planStatusGoing);
+  if (item.isFull) return (EventCardStatus.full, l10n.planSavedFull);
   return (
-    KezinEventCardStatus.available,
+    EventCardStatus.available,
     l10n.planSavedSeatsLeft(item.seatsLeft),
   );
 }

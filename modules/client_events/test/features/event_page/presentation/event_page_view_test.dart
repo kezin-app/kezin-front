@@ -65,7 +65,7 @@ void main() {
         value: bloc,
         child: MaterialApp(
           locale: Locale(locale),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientEventsLocalizations.delegate,
@@ -163,21 +163,21 @@ void main() {
       answer(Right(eventDetail()));
       await pump(tester);
 
-      expect(find.byType(KezinParticipantRow), findsNothing);
-      expect(find.byType(KezinAvatarStack), findsNothing);
+      expect(find.byType(ParticipantRow), findsNothing);
+      expect(find.byType(DsAvatarStack), findsNothing);
       // One avatar only: the organizer's, inside the one organizer action.
-      expect(find.byType(KezinAvatar), findsOneWidget);
+      expect(find.byType(DsAvatar), findsOneWidget);
       expect(
         find.ancestor(
-          of: find.byType(KezinAvatar),
-          matching: find.byType(KezinPressable),
+          of: find.byType(DsAvatar),
+          matching: find.byType(DsPressable),
         ),
         findsOneWidget,
       );
       expect(
         find.ancestor(
           of: text('Aida Nur · event author'),
-          matching: find.byType(KezinPressable),
+          matching: find.byType(DsPressable),
         ),
         findsOneWidget,
       );
@@ -193,8 +193,8 @@ void main() {
 
       expect(
         find.ancestor(
-          of: find.byType(KezinAvatar),
-          matching: find.byType(KezinPressable),
+          of: find.byType(DsAvatar),
+          matching: find.byType(DsPressable),
         ),
         findsNothing,
       );
@@ -204,7 +204,7 @@ void main() {
       answer(Right(eventDetail()));
       await pump(tester);
 
-      expect(find.byType(KezinButton), findsOneWidget); // only "Route"
+      expect(find.byType(DsButton), findsOneWidget); // only "Route"
       expect(text('Route'), findsOneWidget);
     });
 
@@ -356,8 +356,8 @@ void main() {
       // 24:00 reads as 00:00.
       expect(text('Open 10:00–00:00'), findsOneWidget);
       // The shared place card; the page has no count of upcoming events.
-      final card = tester.widget<KezinLocationCard>(
-        find.byType(KezinLocationCard),
+      final card = tester.widget<LocationCard>(
+        find.byType(LocationCard),
       );
       expect(card.activityLabel, isNull);
     });
@@ -424,7 +424,7 @@ void main() {
         expect(text('No connection'), findsOneWidget);
         expect(text('Loading the event'), findsNothing);
         expect(
-          find.byWidgetPredicate((w) => w is KezinButton && w.loading),
+          find.byWidgetPredicate((w) => w is DsButton && w.loading),
           findsOneWidget,
         );
 

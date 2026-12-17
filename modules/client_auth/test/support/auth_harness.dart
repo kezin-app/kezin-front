@@ -174,7 +174,7 @@ class AuthHarness {
             deepLinkBuilder: (_) =>
                 DeepLink([AuthWrapperRoute(children: routes)]),
           ),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,

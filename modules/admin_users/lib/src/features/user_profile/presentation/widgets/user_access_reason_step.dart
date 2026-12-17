@@ -39,26 +39,26 @@ class _UserAccessReasonStepState extends State<UserAccessReasonStep> {
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
-            KezinAdminPageHeader(
+            AdminPageHeader(
               title: l10n.profileReasonTitle,
               description: l10n.profileReasonDescription,
               onBack: widget.onBack,
             ),
             Wrap(
-              spacing: KezinSpacing.spacing8,
-              runSpacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
+              runSpacing: DsSpacing.spacing8,
               children: [
                 for (final reason in UserAccessReason.values)
-                  KezinChoiceChip(
+                  DsChoiceChip(
                     label: reason.label(l10n),
                     selected: reason == _reason,
                     onSelected: () => setState(() => _reason = reason),
                   ),
               ],
             ),
-            KezinButton(
+            DsButton(
               label: l10n.profileReasonOpen,
               expand: false,
               onPressed: reason == null ? null : () => widget.onChosen(reason),

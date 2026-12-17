@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The guest-callable `auth` operations of the generated `/v1` client
@@ -19,7 +19,7 @@ abstract interface class AuthRemoteDataSource {
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this._api);
 
-  final KezinAuthApi _api;
+  final AuthApi _api;
 
   @override
   Future<AuthSmsCodeResponse> requestSmsCode(AuthSmsCodeRequest body) =>

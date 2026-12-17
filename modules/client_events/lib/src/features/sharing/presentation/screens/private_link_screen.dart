@@ -36,14 +36,14 @@ class PrivateLinkScreen extends StatelessWidget implements AutoRouteWrapper {
         listener: (context, state) {
           final failure = state.failure;
           if (failure != null) {
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.invitationMessage(context),
             );
           }
         },
         child: Scaffold(
-          appBar: KezinAppBar(
+          appBar: DsAppBar(
             title: context.l10n.privateLinkTitle,
             onBack: () => unawaited(context.router.maybePop()),
           ),

@@ -36,7 +36,7 @@ class GuestWallHarness {
         value: writer,
         child: MaterialApp(
           locale: Locale(locale),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientProfileLocalizations.delegate,

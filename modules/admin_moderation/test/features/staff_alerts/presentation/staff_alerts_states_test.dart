@@ -35,7 +35,7 @@ Future<AdminTestRouter> _pump(
 /// role), found by its semantics label: the row it sits in changes.
 Finder _openDeadlineAlert() => find.byWidgetPredicate(
   (widget) =>
-      widget is KezinButton &&
+      widget is DsButton &&
       widget.semanticLabel ==
           _l10n.staffAlertOpenSemantics(
             'Case C-2026-0412 is at 80 % of its legal deadline',
@@ -73,7 +73,7 @@ void main() {
       beforePump: () => FakeCallControl.instance.failNext(_list),
     );
     expect(find.text(_l10n.staffAlertsErrorTitle), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.caseRetry));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.caseRetry));
     await settleAdmin(tester);
     expect(find.text(_l10n.staffAlertsErrorTitle), findsNothing);
     expect(find.text(_l10n.staffAlertUnread), findsNWidgets(5));
@@ -95,7 +95,7 @@ void main() {
   testWidgets('a failed reload keeps the alerts on the screen', (tester) async {
     await _pump(tester);
     FakeCallControl.instance.failNext(_list);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.queueRefresh));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.queueRefresh));
     await settleAdmin(tester);
     expect(find.text(_l10n.staffAlertUnread), findsNWidgets(5));
     expect(find.text(_l10n.staffAlertsErrorTitle), findsNothing);
@@ -117,17 +117,17 @@ void main() {
     await _pump(tester);
     await _reveal(
       tester,
-      find.widgetWithText(KezinButton, _l10n.staffAlertMarkRead),
+      find.widgetWithText(DsButton, _l10n.staffAlertMarkRead),
     );
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.staffAlertMarkRead),
+      button: find.widgetWithText(DsButton, _l10n.staffAlertMarkRead),
       operation: _markRead,
     );
     // Four unread are left and nothing offers "Mark as read" any more.
     expect(find.text(_l10n.staffAlertUnread), findsNWidgets(4));
     expect(
-      find.widgetWithText(KezinButton, _l10n.staffAlertMarkRead),
+      find.widgetWithText(DsButton, _l10n.staffAlertMarkRead),
       findsNothing,
     );
     expect(find.text(_l10n.staffAlertsFilterUnread(4)), findsOneWidget);
@@ -139,11 +139,11 @@ void main() {
     await _pump(tester);
     await _reveal(
       tester,
-      find.widgetWithText(KezinButton, _l10n.staffAlertMarkRead),
+      find.widgetWithText(DsButton, _l10n.staffAlertMarkRead),
     );
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.staffAlertMarkRead),
+      button: find.widgetWithText(DsButton, _l10n.staffAlertMarkRead),
       operation: _markRead,
       failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
     );
@@ -275,7 +275,7 @@ void main() {
         final action = state.action();
         for (final label in [_l10n.webPushAllow, _l10n.webPushTryAgain]) {
           expect(
-            find.widgetWithText(KezinButton, label),
+            find.widgetWithText(DsButton, label),
             label == action ? findsOneWidget : findsNothing,
             reason: '"$label" in ${state.name}',
           );
@@ -298,7 +298,7 @@ void main() {
     await settleAdmin(tester);
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.webPushAllow),
+      button: find.widgetWithText(DsButton, _l10n.webPushAllow),
       operation: 'staff_push_token.register',
     );
   });
@@ -307,7 +307,7 @@ void main() {
     await _pump(tester);
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, _l10n.queueRefresh),
       operation: _list,
     );
   });
@@ -316,7 +316,7 @@ void main() {
     await _pump(tester);
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, _l10n.queueRefresh),
       operation: _list,
       failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
     );

@@ -16,18 +16,18 @@ class PlaceFormSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: KezinSpacing.spacing16,
+    spacing: DsSpacing.spacing16,
     children: [
       const Padding(
-        padding: EdgeInsets.only(bottom: KezinSpacing.spacing8),
-        child: KezinDivider(),
+        padding: EdgeInsets.only(bottom: DsSpacing.spacing8),
+        child: DsDivider(),
       ),
       Semantics(
         header: true,
         child: Text(
           title,
-          style: context.kezinText.titleLarge?.copyWith(
-            color: context.kezinColors.onSurface,
+          style: context.dsText.titleLarge?.copyWith(
+            color: context.dsColors.onSurface,
           ),
         ),
       ),
@@ -49,13 +49,13 @@ class PlaceFormSubheading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     return Padding(
-      padding: const EdgeInsets.only(top: KezinSpacing.spacing8),
+      padding: const EdgeInsets.only(top: DsSpacing.spacing8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing4,
+        spacing: DsSpacing.spacing4,
         children: [
           Text(
             title,

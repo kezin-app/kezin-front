@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/actions/internal/kezin_action_frame.dart';
+import 'package:design_system/src/common/actions/internal/ds_action_frame.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +25,7 @@ Future<void> pumpAction(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: theme ?? KezinTheme.light(),
+      theme: theme ?? DsTheme.light(),
       locale: locale,
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -46,29 +46,29 @@ Future<void> pumpAction(
 }
 
 /// The frame of the only action under [of], or of the only action.
-KezinActionFrame frameOf(WidgetTester tester, [Finder? of]) =>
-    tester.widget<KezinActionFrame>(
+DsActionFrame frameOf(WidgetTester tester, [Finder? of]) =>
+    tester.widget<DsActionFrame>(
       of == null
-          ? find.byType(KezinActionFrame)
-          : find.descendant(of: of, matching: find.byType(KezinActionFrame)),
+          ? find.byType(DsActionFrame)
+          : find.descendant(of: of, matching: find.byType(DsActionFrame)),
     );
 
 /// Size of the visual box of the only action under [of].
 Size visualSize(WidgetTester tester, [Finder? of]) => tester.getSize(
   of == null
-      ? find.byType(KezinActionFrame)
-      : find.descendant(of: of, matching: find.byType(KezinActionFrame)),
+      ? find.byType(DsActionFrame)
+      : find.descendant(of: of, matching: find.byType(DsActionFrame)),
 );
 
 /// The color scheme of the pumped app.
 ColorScheme schemeOf(WidgetTester tester) =>
-    tester.element(find.byType(KezinActionFrame).first).kezinColors;
+    tester.element(find.byType(DsActionFrame).first).dsColors;
 
 /// The focus ring decoration currently painted by the only action, or null.
 ShapeDecoration? focusRingOf(WidgetTester tester) {
   final boxes = tester.widgetList<DecoratedBox>(
     find.descendant(
-      of: find.byType(KezinActionFrame),
+      of: find.byType(DsActionFrame),
       matching: find.byType(DecoratedBox),
     ),
   );
@@ -93,4 +93,4 @@ Finder semanticsOf(Type type) =>
     find.descendant(of: find.byType(type), matching: find.byType(InkWell));
 
 /// Every action frame in the tree.
-final Finder actionFrame = find.byType(KezinActionFrame);
+final Finder actionFrame = find.byType(DsActionFrame);

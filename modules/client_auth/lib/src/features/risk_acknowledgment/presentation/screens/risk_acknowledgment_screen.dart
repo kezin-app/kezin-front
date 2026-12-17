@@ -55,11 +55,11 @@ class RiskAcknowledgmentScreen extends StatelessWidget
           if (state.accepted) {
             context.router.pop(true);
           } else {
-            KezinSnackbar.show(context, message: l10n.riskAckSaveFailed);
+            DsSnackbar.show(context, message: l10n.riskAckSaveFailed);
           }
         },
         builder: (context, state) => Scaffold(
-          appBar: KezinAppBar(
+          appBar: DsAppBar(
             title: switch (_kind) {
               AcknowledgmentKind.participant => l10n.riskAckTitle,
               AcknowledgmentKind.organizer => l10n.riskAckOrganizerTitle,
@@ -94,10 +94,10 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                       RiskAcknowledgmentEvent.checkChanged(checked: checked),
                     ),
               ),
-              ErrorStateStatus(:final failure) => KezinAnswerPage(
+              ErrorStateStatus(:final failure) => DsAnswerPage(
                 status: failure is NoConnectionFailure
-                    ? KezinAnswerPageStatus.offline
-                    : KezinAnswerPageStatus.error,
+                    ? DsAnswerPageStatus.offline
+                    : DsAnswerPageStatus.error,
                 illustration: failure is NoConnectionFailure
                     ? StatusIllustration.offline
                     : StatusIllustration.error,
@@ -109,8 +109,8 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                     .read<RiskAcknowledgmentBloc>()
                     .add(const RiskAcknowledgmentEvent.retried()),
               ),
-              _ => KezinAnswerPage(
-                status: KezinAnswerPageStatus.loading,
+              _ => DsAnswerPage(
+                status: DsAnswerPageStatus.loading,
                 title: l10n.riskAckLoadingTitle,
                 description: '',
               ),

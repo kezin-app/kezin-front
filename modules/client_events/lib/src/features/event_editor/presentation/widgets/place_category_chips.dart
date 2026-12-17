@@ -26,17 +26,17 @@ class PlaceCategoryChips extends StatelessWidget {
     }
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
+      padding: const EdgeInsets.symmetric(horizontal: DsSpacing.spacing16),
       child: Row(
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
-          KezinChoiceChip(
+          DsChoiceChip(
             label: l10n.eventPlaceAllCategories,
             selected: selected == null,
             onSelected: () => select(null),
           ),
           if (eventCategory != null && !known)
-            KezinChoiceChip(
+            DsChoiceChip(
               label: l10n.eventPlaceFitsCategory,
               selected: selected == eventCategory,
               onSelected: () => select(eventCategory),
@@ -45,7 +45,7 @@ class PlaceCategoryChips extends StatelessWidget {
             ...categories.where((item) => item.id == eventCategory),
             ...categories.where((item) => item.id != eventCategory),
           ])
-            KezinChoiceChip(
+            DsChoiceChip(
               label: category.name,
               selected: selected == category.id,
               onSelected: () => select(category.id),

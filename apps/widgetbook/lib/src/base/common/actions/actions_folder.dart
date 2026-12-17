@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Actions`: one component per action family of page
@@ -43,12 +43,12 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _button() => WidgetbookComponent(
     name: 'Button',
     useCases: [
-      for (final type in KezinButtonType.values)
+      for (final type in DsButtonType.values)
         WidgetbookUseCase(
           name: _title(type.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinButton(
+            child: DsButton(
               type: type,
               label: ActionKnobs.label(context),
               size: ActionKnobs.size(context),
@@ -67,12 +67,12 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _iconButton() => WidgetbookComponent(
     name: 'IconButton',
     useCases: [
-      for (final type in KezinButtonType.values)
+      for (final type in DsButtonType.values)
         WidgetbookUseCase(
           name: _title(type.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinIconButton(
+            child: DsIconButton(
               type: type,
               icon: ActionKnobs.icon(context),
               semanticLabel: ActionKnobs.label(context),
@@ -86,9 +86,9 @@ abstract final class ActionsFolder {
   );
 
   /// Sample rows of the SplitButton menu (catalogue content).
-  static const List<(String, KezinIcons)> splitMenuItems = [
-    ('Сохранить как черновик', KezinIcons.pencil),
-    ('Запланировать', KezinIcons.clock),
+  static const List<(String, DsIcons)> splitMenuItems = [
+    ('Сохранить как черновик', DsIcons.pencil),
+    ('Запланировать', DsIcons.clock),
   ];
 
   static WidgetbookComponent _splitButton() => WidgetbookComponent(
@@ -99,14 +99,14 @@ abstract final class ActionsFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinSplitButton(
+            child: DsSplitButton(
               label: ActionKnobs.label(context),
               menuSemanticLabel: ActionKnobs.menuSemanticLabel(context),
               loading: loading,
               onPressed: ActionKnobs.onPressed(context),
               menuItems: [
                 for (final (label, icon) in splitMenuItems)
-                  KezinMenuItem(label: label, icon: icon, onSelected: () {}),
+                  DsMenuItem(label: label, icon: icon, onSelected: () {}),
               ],
             ),
           ),
@@ -117,7 +117,7 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _buttonGroup() => WidgetbookComponent(
     name: 'ButtonGroup',
     useCases: [
-      for (final orientation in KezinButtonGroupOrientation.values)
+      for (final orientation in DsButtonGroupOrientation.values)
         WidgetbookUseCase(
           name: _title(orientation.name),
           builder: (context) {
@@ -125,12 +125,12 @@ abstract final class ActionsFolder {
             final onPressed = ActionKnobs.onPressed(context);
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinButtonGroup(
+              child: DsButtonGroup(
                 orientation: orientation,
                 children: [
                   for (var index = 0; index < 3; index++)
-                    KezinButton(
-                      type: KezinButtonType.outlined,
+                    DsButton(
+                      type: DsButtonType.outlined,
                       label: label,
                       onPressed: onPressed,
                     ),
@@ -145,12 +145,12 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _link() => WidgetbookComponent(
     name: 'Link',
     useCases: [
-      for (final size in KezinLinkSize.values)
+      for (final size in DsLinkSize.values)
         WidgetbookUseCase(
           name: _title(size.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinLink(
+            child: DsLink(
               size: size,
               label: ActionKnobs.label(context),
               showExternalIcon: context.knobs.boolean(
@@ -168,21 +168,21 @@ abstract final class ActionsFolder {
     name: 'Link/Inline',
     useCases: [
       // `Layout & Resizing`: inside a paragraph the link is an inline span
-      // that wraps by words (KezinLinkText).
-      for (final size in KezinLinkSize.values)
+      // that wraps by words (DsLinkText).
+      for (final size in DsLinkSize.values)
         WidgetbookUseCase(
           name: _title(size.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinLinkText(
+            child: DsLinkText(
               size: size,
               parts: [
-                const KezinPlainPart(inlineBefore),
-                KezinLinkPart(
+                const DsPlainPart(inlineBefore),
+                DsLinkPart(
                   label: ActionKnobs.label(context),
                   onPressed: ActionKnobs.onPressed(context),
                 ),
-                const KezinPlainPart(inlineAfter),
+                const DsPlainPart(inlineAfter),
               ],
             ),
           ),
@@ -202,10 +202,10 @@ abstract final class ActionsFolder {
           name: selected ? 'Selected' : 'Unselected',
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinToggleIconButton(
+            child: DsToggleIconButton(
               selected: selected,
-              unselectedIcon: KezinIcons.bookmark,
-              selectedIcon: KezinIcons.bookmarkFilled,
+              unselectedIcon: DsIcons.bookmark,
+              selectedIcon: DsIcons.bookmarkFilled,
               semanticLabel: ActionKnobs.label(context),
               onChanged: ActionKnobs.enabled(context) ? (_) {} : null,
             ),
@@ -217,12 +217,12 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _fab() => WidgetbookComponent(
     name: 'FAB',
     useCases: [
-      for (final type in KezinFabType.values)
+      for (final type in DsFabType.values)
         WidgetbookUseCase(
           name: _title(type.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinFab(
+            child: DsFab(
               type: type,
               icon: ActionKnobs.icon(context),
               label: ActionKnobs.label(context),
@@ -236,16 +236,16 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _apple() => WidgetbookComponent(
     name: 'Button/Apple',
     useCases: [
-      for (final style in KezinAppleButtonStyle.values)
+      for (final style in DsAppleButtonStyle.values)
         WidgetbookUseCase(
           name: switch (style) {
-            KezinAppleButtonStyle.whiteOutline => 'White Outline',
-            KezinAppleButtonStyle.black => 'Black',
-            KezinAppleButtonStyle.white => 'White',
+            DsAppleButtonStyle.whiteOutline => 'White Outline',
+            DsAppleButtonStyle.black => 'Black',
+            DsAppleButtonStyle.white => 'White',
           },
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinAppleButton(
+            child: DsAppleButton(
               style: style,
               title: ActionKnobs.signInTitle(context),
               onPressed: ActionKnobs.onPressed(context),
@@ -258,12 +258,12 @@ abstract final class ActionsFolder {
   static WidgetbookComponent _google() => WidgetbookComponent(
     name: 'Button/Google',
     useCases: [
-      for (final theme in KezinGoogleButtonTheme.values)
+      for (final theme in DsGoogleButtonTheme.values)
         WidgetbookUseCase(
           name: _title(theme.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinGoogleButton(
+            child: DsGoogleButton(
               theme: theme,
               title: ActionKnobs.signInTitle(context),
               onPressed: ActionKnobs.onPressed(context),

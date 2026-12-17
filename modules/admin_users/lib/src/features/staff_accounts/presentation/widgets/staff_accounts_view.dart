@@ -68,7 +68,7 @@ class StaffAccountsView extends StatelessWidget {
         );
     role.dispose();
     if (done == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: l10n.staffRoleChanged);
+    DsSnackbar.show(context, message: l10n.staffRoleChanged);
     _reload(context);
   }
 
@@ -127,7 +127,7 @@ class StaffAccountsView extends StatelessWidget {
           ),
         );
     if (outcome == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: done);
+    DsSnackbar.show(context, message: done);
     _reload(context);
     final link = outcome.setupLink;
     if (link != null) {
@@ -155,7 +155,7 @@ class StaffAccountsView extends StatelessWidget {
         final format = AdminUsersFormatter(l10n);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
             UsersSectionHeader(
               screen: UsersSectionScreen.staff,
@@ -163,9 +163,9 @@ class StaffAccountsView extends StatelessWidget {
               description: l10n.staffSubtitle,
               recordCount: opened?.totalItems,
               actions: [
-                KezinButton(
+                DsButton(
                   label: l10n.usersRefresh,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   loading: loading && state.refreshing,
                   onPressed: loading && !state.refreshing
                       ? null
@@ -173,23 +173,23 @@ class StaffAccountsView extends StatelessWidget {
                           const UserListRefreshedEvent(fromButton: true),
                         ),
                 ),
-                KezinButton(
+                DsButton(
                   label: l10n.staffCreate,
                   onPressed: () => _create(context),
                 ),
               ],
             ),
             Expanded(
-              child: KezinTable<StaffAccount>(
+              child: DsTable<StaffAccount>(
                 rows: opened?.accounts ?? const [],
                 loading: loading && !state.refreshing,
-                empty: KezinTableMessage(
+                empty: DsTableMessage(
                   title: l10n.staffEmptyTitle,
                   description: l10n.staffEmptyDescription,
                 ),
                 error: failure == null || opened != null
                     ? null
-                    : KezinTableMessage(
+                    : DsTableMessage(
                         title: failure is NoConnectionFailure
                             ? l10n.usersOfflineTitle
                             : l10n.usersErrorTitle,
@@ -199,68 +199,68 @@ class StaffAccountsView extends StatelessWidget {
                             bloc.add(const UserListRefreshedEvent()),
                       ),
                 columns: [
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.staffColumnName,
                     width: 240,
                     flex: 2,
-                    cellBuilder: (context, account) => KezinTableCell.text(
+                    cellBuilder: (context, account) => DsTableCell.text(
                       account.displayName,
                       secondary: account.email,
                       status: account.isEmergency
-                          ? KezinStatusLabel(
+                          ? DsStatusLabel(
                               label: l10n.staffEmergencyMarker,
-                              tone: KezinStatusTone.warning,
+                              tone: DsStatusTone.warning,
                             )
                           : null,
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.staffColumnRole,
                     width: 190,
                     flex: 1,
                     cellBuilder: (context, account) =>
-                        KezinTableCell.text(account.role.label(l10n)),
+                        DsTableCell.text(account.role.label(l10n)),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.staffColumnState,
                     width: 150,
-                    cellBuilder: (context, account) => KezinTableCell.status(
-                      KezinStatusLabel(
+                    cellBuilder: (context, account) => DsTableCell.status(
+                      DsStatusLabel(
                         label: account.state.label(l10n),
                         tone: account.state.tone,
                       ),
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.staffColumnLastSignIn,
                     width: 180,
-                    cellBuilder: (context, account) => KezinTableCell.date(
+                    cellBuilder: (context, account) => DsTableCell.date(
                       switch (account.lastSignInAt) {
                         final at? => format.dateTime(at),
                         _ => l10n.staffNeverSignedIn,
                       },
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.staffColumnActions,
                     width: 110,
                     cellBuilder: (context, account) {
                       final own = account.userId == opened?.selfUserId;
                       final disabled =
                           account.state == StaffAccountState.disabled;
-                      return KezinTableCell.actions([
-                        KezinTableRowMenu(
+                      return DsTableCell.actions([
+                        DsTableRowMenu(
                           semanticLabel: l10n.staffActionSemantics(
                             l10n.staffColumnActions,
                             account.displayName,
                           ),
                           items: [
                             if (!own)
-                              KezinMenuItem(
+                              DsMenuItem(
                                 label: l10n.staffRoleChangeTitle,
                                 onSelected: () => _changeRole(context, account),
                               ),
-                            KezinMenuItem(
+                            DsMenuItem(
                               label: l10n.staffReissueTitle,
                               onSelected: () => _simple(
                                 context,
@@ -268,7 +268,7 @@ class StaffAccountsView extends StatelessWidget {
                                 StaffAccountActionKind.reissueSetupLink,
                               ),
                             ),
-                            KezinMenuItem(
+                            DsMenuItem(
                               label: l10n.staffRevokeTitle,
                               onSelected: () => _simple(
                                 context,
@@ -277,7 +277,7 @@ class StaffAccountsView extends StatelessWidget {
                               ),
                             ),
                             if (disabled)
-                              KezinMenuItem(
+                              DsMenuItem(
                                 label: l10n.staffEnableAction,
                                 onSelected: () => _simple(
                                   context,
@@ -286,7 +286,7 @@ class StaffAccountsView extends StatelessWidget {
                                 ),
                               )
                             else if (!own)
-                              KezinMenuItem(
+                              DsMenuItem(
                                 label: l10n.staffDisableAction,
                                 destructive: true,
                                 separated: true,
@@ -304,7 +304,7 @@ class StaffAccountsView extends StatelessWidget {
                 ],
                 pagination: opened == null || opened.totalPages <= 1
                     ? null
-                    : KezinDesktopPagination(
+                    : DsDesktopPagination(
                         currentIndex: (opened.page - 1).clamp(
                           0,
                           opened.totalPages - 1,

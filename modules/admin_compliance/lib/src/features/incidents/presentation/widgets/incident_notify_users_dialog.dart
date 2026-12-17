@@ -26,7 +26,7 @@ abstract final class IncidentNotifyUsersDialog {
   }) async {
     final bloc = sl<NotifyUsersBloc>();
     try {
-      return await KezinDialog.show<Incident>(
+      return await DsDialog.show<Incident>(
         context,
         builder: (_) => BlocProvider.value(
           value: bloc,
@@ -152,23 +152,23 @@ class _IncidentNotifyUsersDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<Incident>(
+          child: DsDialog<Incident>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.incidentNotifyTitle,
             description: l10n.incidentNotifyDescription,
-            length: KezinDialogLength.long,
-            primaryAction: KezinOverlayAction<Incident>(
+            length: DsDialogLength.long,
+            primaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentNotifyReview,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: () => unawaited(_review()),
             ),
-            secondaryAction: KezinOverlayAction<Incident>(
+            secondaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentStepCancel,
               enabled: !busy,
               closes: false,
@@ -176,9 +176,9 @@ class _IncidentNotifyUsersDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinRadioGroup<IncidentNoticeAudience>(
+                DsRadioGroup<IncidentNoticeAudience>(
                   groupValue: _audience,
                   semanticLabel: l10n.incidentNotifyAudienceLabel,
                   onChanged: (value) {
@@ -186,14 +186,14 @@ class _IncidentNotifyUsersDialogContentState
                   },
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing8,
+                    spacing: DsSpacing.spacing8,
                     children: [
-                      KezinRadio<IncidentNoticeAudience>(
+                      DsRadio<IncidentNoticeAudience>(
                         value: IncidentNoticeAudience.allActiveUsers,
                         label: l10n.incidentNotifyAudienceAll,
                         availability: availability,
                       ),
-                      KezinRadio<IncidentNoticeAudience>(
+                      DsRadio<IncidentNoticeAudience>(
                         value: IncidentNoticeAudience.listedUsers,
                         label: l10n.incidentNotifyAudienceListed,
                         availability: availability,
@@ -202,7 +202,7 @@ class _IncidentNotifyUsersDialogContentState
                   ),
                 ),
                 if (_listed)
-                  KezinTextArea(
+                  DsTextArea(
                     label: l10n.incidentNotifyUserIds,
                     controller: _userIds,
                     required: true,
@@ -212,17 +212,17 @@ class _IncidentNotifyUsersDialogContentState
                         : null,
                     availability: availability,
                   ),
-                KezinCheckbox(
+                DsCheckbox(
                   label: l10n.incidentNotifySms,
                   description: l10n.incidentNotifySmsHelper,
                   selection: _sms
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
+                      ? DsCheckboxSelection.checked
+                      : DsCheckboxSelection.unchecked,
                   onChanged: (value) {
                     if (!busy) setState(() => _sms = value);
                   },
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentNotifyTextRu,
                   controller: _textRu,
                   required: true,
@@ -232,7 +232,7 @@ class _IncidentNotifyUsersDialogContentState
                   maxLength: IncidentStepRules.noticeTextMax,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentNotifyTextKk,
                   controller: _textKk,
                   required: true,
@@ -242,7 +242,7 @@ class _IncidentNotifyUsersDialogContentState
                   maxLength: IncidentStepRules.noticeTextMax,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentNotifyTextEn,
                   controller: _textEn,
                   required: true,
@@ -253,8 +253,8 @@ class _IncidentNotifyUsersDialogContentState
                   availability: availability,
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.incidentStepErrorTitle,
                     message: _failureMessage,
                   ),
@@ -281,17 +281,17 @@ abstract final class _IncidentNotifyConfirmDialog {
     final channels = request.sms
         ? l10n.incidentNotifyChannelsWithSms
         : l10n.incidentNotifyChannelsInAppPush;
-    final confirmed = await KezinDialog.show<bool>(
+    final confirmed = await DsDialog.show<bool>(
       context,
-      builder: (_) => KezinDialog<bool>(
+      builder: (_) => DsDialog<bool>(
         title: l10n.incidentNotifyConfirmTitle,
         description: l10n.incidentNotifyConfirmMessage(audience, channels),
-        primaryAction: KezinOverlayAction<bool>(
+        primaryAction: DsOverlayAction<bool>(
           label: l10n.incidentNotifySend,
           value: true,
           destructive: true,
         ),
-        secondaryAction: KezinOverlayAction<bool>(
+        secondaryAction: DsOverlayAction<bool>(
           label: l10n.incidentNotifyBack,
           value: false,
         ),

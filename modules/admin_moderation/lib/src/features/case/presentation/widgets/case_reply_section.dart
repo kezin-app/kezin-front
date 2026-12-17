@@ -29,14 +29,14 @@ class CaseReplySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final detail = opened.detail;
     final reply = detail.reply;
     final appealUntil = reply?.appealUntil;
     final email = detail.reporterEmail;
     final byEmail = detail.kind == ReportCaseKind.guestComplaint;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionReply,
       child: ModerationReadableWidth(
         child: reply == null
@@ -50,7 +50,7 @@ class CaseReplySection extends StatelessWidget {
                     )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
                 children: [
                   Text(
                     reply.text,

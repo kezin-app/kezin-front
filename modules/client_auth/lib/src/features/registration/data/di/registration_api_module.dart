@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart';
+import 'package:client_auth/src/features/registration/data/api/registration_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class RegistrationApiModule {
   @lazySingleton
-  KezinRegistrationApi registrationApi(
+  RegistrationApi registrationApi(
     @Named('publicApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinRegistrationApi.new);
+  ) => apiClient.createGeneratedClient(RegistrationApi.new);
 }

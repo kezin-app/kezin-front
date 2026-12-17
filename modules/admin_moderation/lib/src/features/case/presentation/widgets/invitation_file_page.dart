@@ -37,15 +37,15 @@ class InvitationFilePage extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           InvitationFileHeader(
             file: file,
             formatter: formatter,
             actions: [
-              KezinButton(
+              DsButton(
                 label: l10n.caseRefresh,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 loading: refreshing,
                 onPressed: refreshing

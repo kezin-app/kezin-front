@@ -34,17 +34,17 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     child: this,
   );
 
-  Future<bool?> _confirmDiscard(BuildContext context) => KezinAlert.show<bool>(
+  Future<bool?> _confirmDiscard(BuildContext context) => DsAlert.show<bool>(
     context,
     title: context.l10n.profileEditDiscardChangesTitle,
     description: context.l10n.profileEditDiscardChangesMessage,
-    tone: KezinOverlayTone.error,
-    primaryAction: KezinOverlayAction(
+    tone: DsOverlayTone.error,
+    primaryAction: DsOverlayAction(
       label: context.l10n.profileEditDiscardChanges,
       value: true,
       destructive: true,
     ),
-    secondaryAction: KezinOverlayAction(
+    secondaryAction: DsOverlayAction(
       label: context.l10n.dismiss,
       value: false,
     ),
@@ -55,20 +55,20 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     final l10n = context.l10n;
     switch (status) {
       case SuccessStateStatus():
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.profileEditorSaved,
-          tone: KezinSnackbarTone.success,
+          tone: DsSnackbarTone.success,
         );
         unawaited(context.router.maybePop(true));
       case ErrorStateStatus(:final failure):
         // A name problem shows under the field, nothing else to say.
         if (failure.displayNameMessage(context) != null) return;
         if (failure is CatalogItemInvalidFailure) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.profileEditorCatalogInvalid,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
           // Choose again from the reloaded catalog.
           context.read<ProfileEditorBloc>().add(
@@ -78,10 +78,10 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
           );
           return;
         }
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.messageTextOrDefault(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       default:
         break;
@@ -109,7 +109,7 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
             }
           },
           child: Scaffold(
-            appBar: KezinModalAppBar(
+            appBar: DsModalAppBar(
               title: l10n.profileEditTitle,
               cancelLabel: l10n.profileEditorCancel,
               confirmLabel: l10n.profileEditorDone,

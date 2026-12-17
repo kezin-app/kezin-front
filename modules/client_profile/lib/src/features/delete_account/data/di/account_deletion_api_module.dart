@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/delete_account/data/api/kezin_account_deletion_api.dart';
+import 'package:client_profile/src/features/delete_account/data/api/account_deletion_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class AccountDeletionApiModule {
   @lazySingleton
-  KezinAccountDeletionApi accountDeletionApi(
+  AccountDeletionApi accountDeletionApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinAccountDeletionApi.new);
+  ) => apiClient.createGeneratedClient(AccountDeletionApi.new);
 }

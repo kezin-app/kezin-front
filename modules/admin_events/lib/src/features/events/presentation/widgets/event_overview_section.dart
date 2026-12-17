@@ -31,53 +31,53 @@ class EventOverviewSection extends StatelessWidget {
     final l10n = context.l10n;
     final restriction = event.restriction;
     final district = event.districtName;
-    return KezinCaseSection(
+    return CaseSection(
       divider: divider,
       title: l10n.eventSectionOverview,
-      trailing: KezinButton(
+      trailing: DsButton(
         label: l10n.eventOpenOrganizer,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
+        type: DsButtonType.outlined,
+        size: DsButtonSize.small,
         expand: false,
         onPressed: () => context.openAdminPath(
           AdminUsersPaths.profileOf(event.organizerId),
         ),
       ),
-      child: KezinCaseFacts(
+      child: CaseFacts(
         facts: [
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactOrganizer,
             value: event.organizerDeleted
                 ? l10n.eventsDeletedUser
                 : event.organizerName,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactCategory,
             value: event.categoryName,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactLanguages,
             value: event.languages.isEmpty
                 ? l10n.eventsEmptyValue
                 : event.languages.map((item) => item.label(l10n)).join(', '),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactWhen,
             value: formatter.range(event.startAt, event.endAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactCity,
             value: district == null
                 ? event.cityName
                 : '${event.cityName}, $district',
           ),
-          KezinCaseFact(
+          CaseFact(
             label: event.kind == EventKind.private
                 ? l10n.eventFactPrivateAddress
                 : l10n.eventFactAddress,
             value: event.address,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactMeetingPoint,
             value:
                 [
@@ -90,15 +90,15 @@ class EventOverviewSection extends StatelessWidget {
                     ?event.meetingPointNote,
                   ].join(' - '),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactCapacity,
             value: formatter.count(event.capacity),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactJoinPolicy,
             value: event.joinPolicy.label(l10n),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactCounts,
             value: l10n.eventCountsValue(
               event.counts.going,
@@ -107,20 +107,20 @@ class EventOverviewSection extends StatelessWidget {
               event.counts.pending,
             ),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactRecording,
             value: event.recordingStatus.label(l10n),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactCreated,
             value: formatter.dateTime(event.createdAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventFactFirstPublished,
             value: formatter.dateTimeOrDash(event.firstPublishedAt),
           ),
           if (restriction != null)
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventFactRestriction,
               value: restriction.label(l10n),
             ),

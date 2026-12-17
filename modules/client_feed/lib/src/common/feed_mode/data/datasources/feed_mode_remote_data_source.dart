@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/feed_mode/data/api/kezin_feed_mode_api.dart';
+import 'package:client_feed/src/common/feed_mode/data/api/feed_mode_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// `users_get_settings` and `users_update_settings`, reduced to `feed_mode`.
@@ -12,7 +12,7 @@ abstract interface class FeedModeRemoteDataSource {
 class FeedModeRemoteDataSourceImpl implements FeedModeRemoteDataSource {
   FeedModeRemoteDataSourceImpl(this._api);
 
-  final KezinFeedModeApi _api;
+  final FeedModeApi _api;
 
   @override
   Future<String> readFeedMode() async =>

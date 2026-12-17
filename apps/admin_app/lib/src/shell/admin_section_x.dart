@@ -13,17 +13,17 @@ extension AdminSectionPresentationX on AdminSection {
     AdminSection.compliance => l10n.sectionCompliance,
   };
 
-  KezinIcons get icon => switch (this) {
-    AdminSection.moderation => KezinIcons.warning,
-    AdminSection.users => KezinIcons.person,
-    AdminSection.events => KezinIcons.plansOutline,
-    AdminSection.places => KezinIcons.mapPin,
-    AdminSection.metrics => KezinIcons.chart,
-    AdminSection.compliance => KezinIcons.settings,
+  DsIcons get icon => switch (this) {
+    AdminSection.moderation => DsIcons.warning,
+    AdminSection.users => DsIcons.person,
+    AdminSection.events => DsIcons.plansOutline,
+    AdminSection.places => DsIcons.mapPin,
+    AdminSection.metrics => DsIcons.chart,
+    AdminSection.compliance => DsIcons.settings,
   };
 
-  KezinIcons get selectedIcon => switch (this) {
-    AdminSection.events => KezinIcons.plansFilled,
+  DsIcons get selectedIcon => switch (this) {
+    AdminSection.events => DsIcons.plansFilled,
     _ => icon,
   };
 }

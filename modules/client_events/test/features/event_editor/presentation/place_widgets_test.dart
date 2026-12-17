@@ -37,7 +37,7 @@ void main() {
 
   Widget app(Widget child, {String locale = 'en'}) => MaterialApp(
     locale: Locale(locale),
-    theme: KezinTheme.light(),
+    theme: DsTheme.light(),
     localizationsDelegates: const [
       ...GlobalMaterialLocalizations.delegates,
       ClientEventsLocalizations.delegate,
@@ -191,8 +191,8 @@ void main() {
       return bloc;
     }
 
-    KezinChoiceChip chip(WidgetTester tester, String label) =>
-        tester.widget(find.widgetWithText(KezinChoiceChip, label));
+    DsChoiceChip chip(WidgetTester tester, String label) =>
+        tester.widget(find.widgetWithText(DsChoiceChip, label));
 
     testWidgets('groups the places Nature and Venues', (tester) async {
       when(() => list(any())).thenAnswer(
@@ -287,9 +287,9 @@ void main() {
       await pumpList(tester);
 
       expect(find.text('The place catalog did not load'), findsOneWidget);
-      expect(find.byType(KezinChoiceChip), findsNothing);
+      expect(find.byType(DsChoiceChip), findsNothing);
       expect(
-        tester.widget<KezinSearchBar>(find.byType(KezinSearchBar)).enabled,
+        tester.widget<DsSearchBar>(find.byType(DsSearchBar)).enabled,
         isFalse,
       );
 
@@ -442,7 +442,7 @@ void main() {
       var left = 0;
       await pump(tester, view(onBack: () => left++));
 
-      await tester.tap(find.byType(KezinIconButton).first);
+      await tester.tap(find.byType(DsIconButton).first);
       expect(left, 1);
     });
 

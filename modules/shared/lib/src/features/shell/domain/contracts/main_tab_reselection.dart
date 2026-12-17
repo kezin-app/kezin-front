@@ -94,8 +94,8 @@ class _MainTabScrollToTopState extends State<MainTabScrollToTop> {
       // Each attached view goes back to its start.
       position.animateTo(
         position.minScrollExtent,
-        duration: KezinMotion.durationMedium,
-        curve: KezinMotion.easingStandard,
+        duration: DsMotion.durationMedium,
+        curve: DsMotion.easingStandard,
       );
     }
   }

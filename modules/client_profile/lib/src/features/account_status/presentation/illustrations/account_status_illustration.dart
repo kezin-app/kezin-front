@@ -7,7 +7,7 @@ import 'package:shared/shared.dart';
 /// `Deleting` of `Shared/Illustration/Status` (Figma page `01 — Base ·
 /// Shared`). Unmodified Figma exports; their colours are the Figma variables
 /// they are bound to ([IllustrationColors]), repainted in the current theme.
-enum AccountStatusIllustration implements KezinIllustrationArt {
+enum AccountStatusIllustration implements DsIllustrationArt {
   blocked('Blocked'),
   deleting('Deleting');
 

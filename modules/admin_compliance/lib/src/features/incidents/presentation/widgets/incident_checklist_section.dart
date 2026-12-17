@@ -31,7 +31,7 @@ class IncidentChecklistSection extends StatelessWidget {
     final l10n = context.l10n;
     final format = ComplianceFormatter(l10n);
     final closed = incident.summary.status == IncidentStatus.closed;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.incidentChecklistTitle,
       child: Semantics(
         container: true,
@@ -39,7 +39,7 @@ class IncidentChecklistSection extends StatelessWidget {
         label: l10n.incidentChecklistTitle,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             for (final item in incident.checklist)
               _ChecklistLine(
@@ -86,19 +86,19 @@ class _ChecklistLine extends StatelessWidget {
     final canAct = !closed && !item.done;
     // Three columns, so the states line up whatever buttons a step has.
     return Row(
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
         Expanded(
           flex: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: context.kezinText.titleSmall),
+              Text(label, style: context.dsText.titleSmall),
               if (doneText case final text?)
                 Text(
                   text,
-                  style: context.kezinText.bodySmall?.copyWith(
-                    color: context.kezinColors.onSurfaceVariant,
+                  style: context.dsText.bodySmall?.copyWith(
+                    color: context.dsColors.onSurfaceVariant,
                   ),
                 ),
             ],
@@ -107,13 +107,11 @@ class _ChecklistLine extends StatelessWidget {
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: KezinStatusLabel(
+            child: DsStatusLabel(
               label: item.done
                   ? l10n.incidentChecklistDone
                   : l10n.incidentChecklistNotDone,
-              tone: item.done
-                  ? KezinStatusTone.success
-                  : KezinStatusTone.neutral,
+              tone: item.done ? DsStatusTone.success : DsStatusTone.neutral,
             ),
           ),
         ),
@@ -121,30 +119,30 @@ class _ChecklistLine extends StatelessWidget {
           flex: 2,
           child: Wrap(
             alignment: WrapAlignment.end,
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
+            runSpacing: DsSpacing.spacing8,
             children: [
               if (item.kind == IncidentStepKind.notifyAuthority && !closed)
-                KezinButton(
+                DsButton(
                   label: l10n.incidentAuthorityNoticeButton,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: onAuthorityNotice,
                 ),
               if (canAct && item.kind == IncidentStepKind.notifyUsers)
-                KezinButton(
+                DsButton(
                   label: l10n.incidentNotifyButton,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: onNotifyUsers,
                 )
               else if (canAct)
-                KezinButton(
+                DsButton(
                   label: l10n.incidentStepRecord,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   semanticLabel: l10n.incidentStepRecordSemantics(label),
                   onPressed: () => onRecord(item.kind),

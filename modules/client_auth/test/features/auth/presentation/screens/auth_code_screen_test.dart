@@ -32,7 +32,7 @@ void main() {
   tearDown(() => harness.dispose());
 
   final codeInput = find.descendant(
-    of: find.byType(KezinOtpInput),
+    of: find.byType(DsOtpInput),
     matching: find.byType(EditableText),
   );
 
@@ -67,8 +67,8 @@ void main() {
     await settle(tester);
   }
 
-  KezinOtpResend resend(WidgetTester tester) =>
-      tester.widget<KezinOtpResend>(find.byType(KezinOtpResend));
+  DsOtpResend resend(WidgetTester tester) =>
+      tester.widget<DsOtpResend>(find.byType(DsOtpResend));
 
   String codeText(WidgetTester tester) =>
       tester.widget<EditableText>(codeInput).controller.text;
@@ -79,12 +79,12 @@ void main() {
     answerRequest(() => Right(smsCodeRequest(clock.now(), id: 'otp-2')));
     await pumpCode(tester);
 
-    expect(resend(tester).status, KezinOtpResendStatus.cooldown);
+    expect(resend(tester).status, DsOtpResendStatus.cooldown);
     expect(find.text('Send again in 01:00'), findsOneWidget);
     expect(
       tester
-          .widget<KezinButton>(
-            find.widgetWithText(KezinButton, 'Send again in 01:00'),
+          .widget<DsButton>(
+            find.widgetWithText(DsButton, 'Send again in 01:00'),
           )
           .onPressed,
       isNull,
@@ -94,13 +94,13 @@ void main() {
     expect(find.text('Send again in 00:45'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 45));
-    expect(resend(tester).status, KezinOtpResendStatus.ready);
+    expect(resend(tester).status, DsOtpResendStatus.ready);
     await tester.tap(find.text('Send the code again'));
     await settle(tester);
 
     verify(() => harness.repository.requestSmsCode(kzPhone)).called(1);
     // The new code starts a new countdown.
-    expect(resend(tester).status, KezinOtpResendStatus.cooldown);
+    expect(resend(tester).status, DsOtpResendStatus.cooldown);
     expect(find.text('Send again in 01:00'), findsOneWidget);
 
     // The new code is the one verified.
@@ -191,10 +191,10 @@ void main() {
       findsOneWidget,
     );
     // Within the 60 s, but the old code is of no use any more.
-    expect(resend(tester).status, KezinOtpResendStatus.ready);
+    expect(resend(tester).status, DsOtpResendStatus.ready);
     expect(
-      tester.widget<KezinOtpInput>(find.byType(KezinOtpInput)).availability,
-      KezinFieldAvailability.disabled,
+      tester.widget<DsOtpInput>(find.byType(DsOtpInput)).availability,
+      DsFieldAvailability.disabled,
     );
   });
 
@@ -208,7 +208,7 @@ void main() {
       find.text('The code has expired. Request a new one.'),
       findsOneWidget,
     );
-    expect(resend(tester).status, KezinOtpResendStatus.ready);
+    expect(resend(tester).status, DsOtpResendStatus.ready);
   });
 
   testWidgets('an existing account signs in (D6)', (tester) async {
@@ -280,7 +280,7 @@ void main() {
     await tester.tap(find.text('Send the code again'));
     await settle(tester);
 
-    expect(resend(tester).status, KezinOtpResendStatus.error);
+    expect(resend(tester).status, DsOtpResendStatus.error);
     expect(
       find.text('We could not send the code. Try again later.'),
       findsOneWidget,

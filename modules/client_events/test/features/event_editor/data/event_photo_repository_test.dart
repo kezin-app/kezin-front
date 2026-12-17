@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_media/kezin_event_media_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_media/event_media_api.dart'
     as api;
 import 'package:client_events/src/features/event_editor/data/datasources/event_photo_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/repositories/event_photo_repository_impl.dart';

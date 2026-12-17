@@ -9,7 +9,7 @@ import 'package:shared/shared.dart';
 /// The photos of a place edge to edge at the top of its page: swiped one at
 /// a time, with the [kindLabel] pill at the start and the "1 of 5" counter
 /// at the end, both above the sheet that covers the bottom
-/// [KezinShape.extraLarge] of the hero. A tap opens the photo full screen.
+/// [DsShape.extraLarge] of the hero. A tap opens the photo full screen.
 /// A place without photos shows the mountain art.
 class PlaceHero extends StatefulWidget {
   const PlaceHero({
@@ -34,8 +34,8 @@ class PlaceHero extends StatefulWidget {
     required bool hasPhotos,
   }) =>
       topInset +
-      (hasPhotos ? KezinSize.galleryCarouselImage : KezinSize.coverArt.height) +
-      KezinShape.extraLarge;
+      (hasPhotos ? DsSize.galleryCarouselImage : DsSize.coverArt.height) +
+      DsShape.extraLarge;
 
   @override
   State<PlaceHero> createState() => _PlaceHeroState();
@@ -48,12 +48,12 @@ class _PlaceHeroState extends State<PlaceHero> {
   Widget build(BuildContext context) {
     final kindLabel = widget.kindLabel;
     final width = MediaQuery.sizeOf(context).width;
-    final images = <KezinGalleryImage>[];
+    final images = <DsGalleryImage>[];
     for (final photo in widget.photos) {
       final provider = placeImage(context, photo.url, logicalWidth: width);
       if (provider != null) {
         images.add(
-          KezinGalleryImage(
+          DsGalleryImage(
             image: provider,
             alt: photo.altText ?? widget.title,
           ),
@@ -64,7 +64,7 @@ class _PlaceHeroState extends State<PlaceHero> {
       fit: StackFit.expand,
       children: [
         if (images.isEmpty)
-          const KezinCoverArt(CoverArtIllustration())
+          const DsCoverArt(CoverArtIllustration())
         else
           PageView.builder(
             itemCount: images.length,
@@ -72,7 +72,7 @@ class _PlaceHeroState extends State<PlaceHero> {
             itemBuilder: (context, index) => _HeroPhoto(
               photo: images[index],
               onTap: () => unawaited(
-                KezinImageViewer.show(
+                DsImageViewer.show(
                   context,
                   title: widget.title,
                   errorIllustration: StatusIllustration.serverError,
@@ -84,13 +84,13 @@ class _PlaceHeroState extends State<PlaceHero> {
           ),
         const _StatusBarHaze(),
         PositionedDirectional(
-          start: KezinSpacing.spacing16,
-          end: KezinSpacing.spacing16,
-          bottom: KezinShape.extraLarge + KezinSpacing.spacing16,
+          start: DsSpacing.spacing16,
+          end: DsSpacing.spacing16,
+          bottom: DsShape.extraLarge + DsSpacing.spacing16,
           child: IgnorePointer(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
                 Flexible(
                   child: kindLabel == null || kindLabel.isEmpty
@@ -120,17 +120,17 @@ class _PlaceHeroState extends State<PlaceHero> {
 class _HeroPhoto extends StatelessWidget {
   const _HeroPhoto({required this.photo, required this.onTap});
 
-  final KezinGalleryImage photo;
+  final DsGalleryImage photo;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => KezinPressable(
+  Widget build(BuildContext context) => DsPressable(
     onPressed: onTap,
-    shape: KezinShape.shapeNone,
+    shape: DsShape.shapeNone,
     padding: EdgeInsets.zero,
     child: SizedBox.expand(
       child: ColoredBox(
-        color: context.kezinColors.surfaceContainerHigh,
+        color: context.dsColors.surfaceContainerHigh,
         child: Image(
           image: photo.image,
           fit: BoxFit.cover,
@@ -139,7 +139,7 @@ class _HeroPhoto extends StatelessWidget {
             image: true,
             label: photo.alt,
             excludeSemantics: true,
-            child: const KezinCoverArt(CoverArtIllustration()),
+            child: const DsCoverArt(CoverArtIllustration()),
           ),
         ),
       ),
@@ -157,13 +157,13 @@ class _StatusBarHaze extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final surface = context.kezinColors.surface;
+    final surface = context.dsColors.surface;
     return Align(
       alignment: Alignment.topCenter,
       child: IgnorePointer(
         child: SizedBox(
           width: double.infinity,
-          height: MediaQuery.paddingOf(context).top + KezinSize.appBarCompact,
+          height: MediaQuery.paddingOf(context).top + DsSize.appBarCompact,
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -191,20 +191,20 @@ class _HeroPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: ShapeDecoration(
-      color: context.kezinColors.surface,
-      shape: KezinShape.shapeFull,
+      color: context.dsColors.surface,
+      shape: DsShape.shapeFull,
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: KezinSpacing.spacing12,
-        vertical: KezinSpacing.spacing4,
+        horizontal: DsSpacing.spacing12,
+        vertical: DsSpacing.spacing4,
       ),
       child: Text(
         label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: context.kezinText.labelMedium?.copyWith(
-          color: context.kezinColors.onSurface,
+        style: context.dsText.labelMedium?.copyWith(
+          color: context.dsColors.onSurface,
         ),
       ),
     ),

@@ -18,12 +18,12 @@ class SessionErrorPage extends StatelessWidget {
   Widget build(BuildContext context) => AdminPageTitle(
     title: context.l10n.sessionLoadFailureTitle,
     child: ColoredBox(
-      color: context.kezinColors.surface,
+      color: context.dsColors.surface,
       child: AdminAnswerPageFrame(
-        child: KezinAnswerPage(
+        child: DsAnswerPage(
           status: failure is NoConnectionFailure
-              ? KezinAnswerPageStatus.offline
-              : KezinAnswerPageStatus.error,
+              ? DsAnswerPageStatus.offline
+              : DsAnswerPageStatus.error,
           illustration: failure is NoConnectionFailure
               ? StatusIllustration.offline
               : StatusIllustration.error,

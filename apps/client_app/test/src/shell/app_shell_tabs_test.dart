@@ -145,7 +145,7 @@ void main() {
         'MainNavigationRoute',
         'FeedTabRoute',
       ]);
-      final feed = tester.widget<KezinNavigationItem>(
+      final feed = tester.widget<DsNavigationItem>(
         mainTabItem(
           (await _l10n(const Locale('en'))).mainNavigationFeed,
         ),
@@ -305,7 +305,7 @@ void main() {
             findsNothing,
           );
           expect(_bar(), findsOneWidget);
-          final item = tester.widget<KezinNavigationItem>(
+          final item = tester.widget<DsNavigationItem>(
             mainTabItem(tab.label(l10n)),
           );
           expect(item.selected, isTrue);
@@ -425,14 +425,14 @@ void main() {
       expect(
         find.descendant(
           of: mainTabItem(l10n.mainNavigationNotifications),
-          matching: find.byType(KezinBadge),
+          matching: find.byType(DsBadge),
         ),
         findsNothing,
       );
       expect(
         find.descendant(
           of: mainTabItem(l10n.mainNavigationMyEvents),
-          matching: find.byType(KezinBadge),
+          matching: find.byType(DsBadge),
         ),
         findsNothing,
       );
@@ -456,7 +456,7 @@ void main() {
       expect(
         find.descendant(
           of: mainTabItem(l10n.mainNavigationMyEvents),
-          matching: find.byType(KezinBadge),
+          matching: find.byType(DsBadge),
         ),
         findsOneWidget,
       );
@@ -470,7 +470,7 @@ void main() {
         registerApp: registerSessionObjects,
       );
 
-      expect(find.byType(KezinBadge), findsNothing);
+      expect(find.byType(DsBadge), findsNothing);
       expect(l10n.mainNavigationNotifications, isNotEmpty);
       expect(
         FakeCallControl.instance.calls(

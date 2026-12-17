@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/desktop/moderation/desktop_moderation_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/desktop/moderation/desktop_moderation_folder.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -16,14 +16,14 @@ void main() {
     components: DesktopModerationFolder.components,
     declared: DesktopModerationFolder.families,
     families: const {
-      'DeadlineBadge': KezinDeadlineBadge,
-      'QueueTable': KezinQueueTable,
-      'QueueFilterContent': KezinQueueFilterContent,
-      'CaseSection': KezinCaseSection,
-      'CaseFacts': KezinCaseFacts,
-      'CaseTimeline': KezinCaseTimeline,
-      'CaseListTable': KezinCaseListTable,
-      'ActionForm': KezinModerationActionForm<Object>,
+      'DeadlineBadge': DeadlineBadge,
+      'QueueTable': QueueTable,
+      'QueueFilterContent': QueueFilterContent,
+      'CaseSection': CaseSection,
+      'CaseFacts': CaseFacts,
+      'CaseTimeline': CaseTimeline,
+      'CaseListTable': CaseListTable,
+      'ActionForm': ModerationActionForm<Object>,
     },
     path: path,
   );
@@ -46,7 +46,7 @@ void main() {
   testWidgets('the default table lists overdue first', (tester) async {
     await pumpCatalogue(tester, '/?path=${path('QueueTable', 'Default')}');
     expect(
-      first<KezinQueueTable>(tester).rows.first.isOverdue,
+      first<QueueTable>(tester).rows.first.isOverdue,
       isTrue,
     );
   });

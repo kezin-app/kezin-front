@@ -110,8 +110,8 @@ void main() {
   ) async {
     await pump(tester);
     final labels = tester
-        .widgetList<KezinStatusLabel>(find.byType(KezinStatusLabel))
-        .where((label) => label.tone == KezinStatusTone.error)
+        .widgetList<DsStatusLabel>(find.byType(DsStatusLabel))
+        .where((label) => label.tone == DsStatusTone.error)
         .toList();
     expect(labels.length, 1);
     expect(labels.single.label, 'Overdue');
@@ -130,7 +130,7 @@ void main() {
     await pump(tester);
     expect(find.text('Incident entries cannot be changed'), findsOneWidget);
     for (final label in ['Edit', 'Delete', 'Remove', 'Reopen']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
   });
 
@@ -159,7 +159,7 @@ void main() {
   testWidgets('a status filter narrows the list', (tester) async {
     await pump(tester);
     await tester.tap(
-      find.widgetWithText(KezinSelectField<int>, 'Status'),
+      find.widgetWithText(DsSelectField<int>, 'Status'),
     );
     await settle(tester);
     await tester.tap(find.text('Closed').last);
@@ -203,22 +203,22 @@ void main() {
       ),
     );
     await pump(tester);
-    expect(find.byType(KezinTable<IncidentSummary>), findsNothing);
+    expect(find.byType(DsTable<IncidentSummary>), findsNothing);
   });
 
   group('registration', () {
     Future<void> openDialog(WidgetTester tester) async {
-      await tester.tap(find.widgetWithText(KezinButton, 'Register incident'));
+      await tester.tap(find.widgetWithText(DsButton, 'Register incident'));
       await settle(tester);
     }
 
     Finder field(String label) => find.descendant(
-      of: find.widgetWithText(KezinTextField, label),
+      of: find.widgetWithText(DsTextField, label),
       matching: find.byType(EditableText),
     );
 
     Finder area(String label) => find.descendant(
-      of: find.widgetWithText(KezinTextArea, label),
+      of: find.widgetWithText(DsTextArea, label),
       matching: find.byType(EditableText),
     );
 
@@ -238,7 +238,7 @@ void main() {
     testWidgets('refuses an empty form before any request', (tester) async {
       await pump(tester);
       await openDialog(tester);
-      await tester.tap(find.widgetWithText(KezinButton, 'Register'));
+      await tester.tap(find.widgetWithText(DsButton, 'Register'));
       await settle(tester);
       expect(find.text('Enter 3 to 200 characters.'), findsOneWidget);
       expect(find.text('Enter 10 to 4000 characters.'), findsOneWidget);
@@ -266,7 +266,7 @@ void main() {
       await pump(tester);
       await openDialog(tester);
       await fillValid(tester);
-      await tester.tap(find.widgetWithText(KezinButton, 'Register'));
+      await tester.tap(find.widgetWithText(DsButton, 'Register'));
       await settle(tester);
       final sent =
           verify(() => register(captureAny())).captured.single
@@ -301,7 +301,7 @@ void main() {
       await pump(tester);
       await openDialog(tester);
       await fillValid(tester);
-      await tester.tap(find.widgetWithText(KezinButton, 'Register'));
+      await tester.tap(find.widgetWithText(DsButton, 'Register'));
       await settle(tester);
       expect(
         find.text('The discovery time cannot be in the future.'),

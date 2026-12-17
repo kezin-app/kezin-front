@@ -17,13 +17,13 @@ class IncidentNoticesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = ComplianceFormatter(l10n);
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.incidentNoticesTitle,
       child: incident.userNotices.isEmpty
-          ? Text(l10n.incidentNoticesEmpty, style: context.kezinText.bodyMedium)
+          ? Text(l10n.incidentNoticesEmpty, style: context.dsText.bodyMedium)
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
                 for (final notice in incident.userNotices)
                   Text(
@@ -37,7 +37,7 @@ class IncidentNoticesSection extends StatelessWidget {
                       ].join(', '),
                       notice.sentBy.displayName,
                     ),
-                    style: context.kezinText.bodyMedium,
+                    style: context.dsText.bodyMedium,
                   ),
               ],
             ),

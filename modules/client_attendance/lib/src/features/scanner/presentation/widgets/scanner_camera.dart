@@ -54,10 +54,10 @@ class _ScannerCameraState extends State<ScannerCamera> {
         builder: (context, camera, _) =>
             camera.error?.errorCode == MobileScannerErrorCode.permissionDenied
             ? widget.permissionDeniedBuilder(context)
-            : KezinQrScannerFrame(
+            : QrScannerFrame(
                 state: widget.checking
-                    ? KezinQrScannerState.checking
-                    : KezinQrScannerState.scanning,
+                    ? QrScannerState.checking
+                    : QrScannerState.scanning,
                 hint: widget.checking
                     ? context.l10n.scannerChecking
                     : context.l10n.scannerHint,
@@ -65,7 +65,7 @@ class _ScannerCameraState extends State<ScannerCamera> {
                   controller: _controller,
                   onDetect: _onDetect,
                   errorBuilder: (context, error) =>
-                      ColoredBox(color: context.kezinColors.scrim),
+                      ColoredBox(color: context.dsColors.scrim),
                 ),
               ),
       );

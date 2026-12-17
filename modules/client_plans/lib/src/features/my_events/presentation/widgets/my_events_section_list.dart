@@ -33,12 +33,12 @@ class MyEventsSectionList extends StatelessWidget {
     return BlocConsumer<MyEventsListBloc, MyEventsListState>(
       listenWhen: (previous, current) =>
           previous.refreshFailureSerial != current.refreshFailureSerial,
-      listener: (context, state) => KezinSnackbar.show(
+      listener: (context, state) => DsSnackbar.show(
         context,
         message: state.refreshFailure is NoConnectionFailure
             ? l10n.planOfflineDescription
             : l10n.planLoadErrorTitle,
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       ),
       builder: (context, state) {
         void retry() => context.read<MyEventsListBloc>().add(
@@ -47,12 +47,12 @@ class MyEventsSectionList extends StatelessWidget {
         final failure = state.failure;
         if (state.loading && state.items.isEmpty && failure == null) {
           return const Center(
-            child: KezinProgress(type: KezinProgressType.circular),
+            child: DsProgress(type: DsProgressType.circular),
           );
         }
         if (failure != null) {
           return Center(
-            child: KezinStateView(
+            child: DsStateView(
               illustration: failure is NoConnectionFailure
                   ? StatusIllustration.offline
                   : StatusIllustration.serverError,
@@ -75,16 +75,16 @@ class MyEventsSectionList extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  KezinStateView(
+                  DsStateView(
                     illustration: StatusIllustration.empty,
                     title: emptyTitle,
                     description: emptyDescription,
                     actionLabel: l10n.planFindEvent,
                     onAction: onFindEvent,
                   ),
-                  KezinButton(
+                  DsButton(
                     label: l10n.planCreateEvent,
-                    type: KezinButtonType.text,
+                    type: DsButtonType.text,
                     expand: false,
                     onPressed: onCreateEvent,
                   ),
@@ -96,9 +96,9 @@ class MyEventsSectionList extends StatelessWidget {
         return Column(
           children: [
             if (state.fromCache)
-              KezinBanner(
+              DsBanner(
                 title: l10n.planOfflineBanner,
-                tone: KezinBannerTone.warning,
+                tone: DsBannerTone.warning,
                 primaryActionLabel: l10n.planRetry,
                 onPrimaryAction: retry,
               ),
@@ -110,15 +110,14 @@ class MyEventsSectionList extends StatelessWidget {
                   physics: physics,
                   // The list runs under the floating main navigation; the
                   // inset lets its end scroll above the bar.
-                  padding: const EdgeInsets.all(KezinSpacing.spacing16)
-                      .copyWith(
-                        bottom:
-                            KezinSpacing.spacing16 +
-                            MediaQuery.paddingOf(context).bottom,
-                      ),
+                  padding: const EdgeInsets.all(DsSpacing.spacing16).copyWith(
+                    bottom:
+                        DsSpacing.spacing16 +
+                        MediaQuery.paddingOf(context).bottom,
+                  ),
                   itemCount: state.items.length,
                   separatorBuilder: (_, _) =>
-                      const SizedBox(height: KezinSpacing.spacing16),
+                      const SizedBox(height: DsSpacing.spacing16),
                   itemBuilder: (context, index) =>
                       PlanEventTile(item: state.items[index]),
                 ),

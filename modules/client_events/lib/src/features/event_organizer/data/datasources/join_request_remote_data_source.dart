@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart';
+import 'package:client_events/src/features/event_organizer/data/api/event_requests/event_requests_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The join request operations of the generated `/v1` client.
@@ -14,7 +14,7 @@ abstract interface class JoinRequestRemoteDataSource {
 class JoinRequestRemoteDataSourceImpl implements JoinRequestRemoteDataSource {
   JoinRequestRemoteDataSourceImpl(this._api);
 
-  final KezinEventRequestsApi _api;
+  final EventRequestsApi _api;
 
   @override
   Future<JoinRequestPage> list(String eventId) => _api.participations

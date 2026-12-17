@@ -25,7 +25,7 @@ final _matrix = <ShownWhen<_Step>>[
     'the code field',
     brq: 'BRQ-01 S3.3, R7 (6 digits)',
     when: {_Step.fresh, _Step.wrongCode, _Step.codeUnusable},
-    finder: () => find.byType(KezinOtpInput),
+    finder: () => find.byType(DsOtpInput),
   ),
   ShownWhen(
     'the resend control',
@@ -42,12 +42,12 @@ void main() {
       buttonLabelled(l10n.authCodeSubmit);
   Finder resendButton() => find.descendant(
     of: find.byType(AuthResendCountdown),
-    matching: find.byType(KezinButton),
+    matching: find.byType(DsButton),
   );
 
   /// The `mm:ss` of the resend button while it counts down, in seconds.
   int resendCountdownSeconds(WidgetTester tester) {
-    final label = tester.widget<KezinButton>(resendButton()).label;
+    final label = tester.widget<DsButton>(resendButton()).label;
     final match = RegExp(r'(\d\d):(\d\d)').firstMatch(label);
     expect(match, isNotNull, reason: 'the countdown in "$label"');
     return int.parse(match?.group(1) ?? '0') * 60 +
@@ -74,7 +74,7 @@ void main() {
     final l10n = await l10nOf(locale);
     await typeInto(tester, phoneInput(), kzDigits);
     await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
-    expect(find.byType(KezinOtpInput), findsOneWidget);
+    expect(find.byType(DsOtpInput), findsOneWidget);
     return shell;
   }
 
@@ -122,7 +122,7 @@ void main() {
       await reachCodeStep(tester);
       expect(sl<FakeAuthRemoteDataSource>().requestedPhones, [kzE164]);
       expect(
-        tester.widget<KezinOtpInput>(find.byType(KezinOtpInput)).length,
+        tester.widget<DsOtpInput>(find.byType(DsOtpInput)).length,
         6,
       );
     });
@@ -133,13 +133,13 @@ void main() {
       await reachCodeStep(tester);
       final l10n = await l10nOf(const Locale('en'));
       expect(
-        tester.widget<KezinButton>(verifyButton(l10n)).onPressed,
+        tester.widget<DsButton>(verifyButton(l10n)).onPressed,
         isNull,
       );
       await tester.enterText(codeInput(), '12345');
       await tester.pump();
       expect(
-        tester.widget<KezinButton>(verifyButton(l10n)).onPressed,
+        tester.widget<DsButton>(verifyButton(l10n)).onPressed,
         isNull,
       );
       expect(verifications(), 0);
@@ -152,14 +152,14 @@ void main() {
     ) async {
       await reachCodeStep(tester);
       final l10n = await l10nOf(const Locale('en'));
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNull);
       expect(resendCountdownSeconds(tester), inInclusiveRange(58, 60));
       await tester.pump(const Duration(seconds: 30));
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNull);
       expect(resendCountdownSeconds(tester), inInclusiveRange(28, 30));
       await tester.pump(const Duration(seconds: 31));
       expect(find.text(l10n.authResend), findsOneWidget);
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNotNull);
     });
 
     testWidgets('a tap in the countdown sends nothing', (tester) async {
@@ -176,7 +176,7 @@ void main() {
       await tester.pump(const Duration(seconds: 61));
       await tapAndSettle(tester, resendButton());
       expect(sl<FakeAuthRemoteDataSource>().requestedPhones.length, 2);
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNull);
       final l10n = await l10nOf(const Locale('en'));
       // The old code's error does not apply to the new one.
       expect(find.text(l10n.authCodeWrong(2)), findsNothing);
@@ -203,7 +203,7 @@ void main() {
         operation: FakeAuthRemoteDataSource.requestSmsCodeOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNotNull);
     });
 
     testWidgets('the SMS provider is down: the message shows above the '
@@ -224,7 +224,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNotNull);
     });
 
     testWidgets('a limit on resend opens the sheet; Back leaves the code '
@@ -242,8 +242,8 @@ void main() {
       expect(find.byType(AuthOtpLimitSheet), findsOneWidget);
       await tapAndSettle(tester, buttonLabelled(l10n.authLimitBack));
       expect(find.byType(AuthOtpLimitSheet), findsNothing);
-      expect(find.byType(KezinOtpInput), findsNothing);
-      expect(find.byType(KezinPhoneField), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsNothing);
+      expect(find.byType(DsPhoneField), findsOneWidget);
     });
   });
 
@@ -275,13 +275,13 @@ void main() {
       }
       expect(find.text(l10n.authCodeInvalidated), findsOneWidget);
       expect(
-        tester.widget<KezinOtpInput>(find.byType(KezinOtpInput)).availability,
-        KezinFieldAvailability.disabled,
+        tester.widget<DsOtpInput>(find.byType(DsOtpInput)).availability,
+        DsFieldAvailability.disabled,
       );
-      expect(tester.widget<KezinButton>(verifyButton(l10n)).onPressed, isNull);
+      expect(tester.widget<DsButton>(verifyButton(l10n)).onPressed, isNull);
       // No wait for the 60 s: a code that cannot be used asks for a new one.
       expect(find.text(l10n.authResend), findsOneWidget);
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNotNull);
       // Even the right code is not sent any more.
       final before = verifications();
       await tester.enterText(codeInput(), _goodCode);
@@ -290,8 +290,8 @@ void main() {
       // A new code makes the field usable again.
       await tapAndSettle(tester, resendButton());
       expect(
-        tester.widget<KezinOtpInput>(find.byType(KezinOtpInput)).availability,
-        KezinFieldAvailability.enabled,
+        tester.widget<DsOtpInput>(find.byType(DsOtpInput)).availability,
+        DsFieldAvailability.enabled,
       );
       expect(find.text(l10n.authCodeInvalidated), findsNothing);
     });
@@ -303,7 +303,7 @@ void main() {
       await tester.pump(const Duration(minutes: 5, seconds: 1));
       await enterCode(tester, _goodCode);
       expect(find.text(l10n.authCodeExpired), findsOneWidget);
-      expect(tester.widget<KezinButton>(resendButton()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(resendButton()).onPressed, isNotNull);
     });
 
     testWidgets('a code the server does not know is handled like an expired '
@@ -461,7 +461,7 @@ void main() {
       );
       await enterCode(tester, _goodCode);
       expect(authenticatedCommands(shell), 0);
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
   });
 
@@ -471,8 +471,8 @@ void main() {
     ) async {
       await reachCodeStep(tester);
       await tapAndSettle(tester, await appBarBackButton(const Locale('en')));
-      expect(find.byType(KezinOtpInput), findsNothing);
-      expect(find.byType(KezinPhoneField), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsNothing);
+      expect(find.byType(DsPhoneField), findsOneWidget);
       expect(verifications(), 0);
       expect(sl<FakeAuthRemoteDataSource>().requestedPhones.length, 1);
     });
@@ -486,7 +486,7 @@ void main() {
       await typeInto(tester, phoneInput(), kzDigits);
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
       await enterCode(tester, _badCode);
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
 
     testClientLayouts('the code step with the code used up', (

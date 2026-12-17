@@ -50,14 +50,14 @@ final _preview = PrivateLinkPreviewActive(
 );
 
 final Finder _loadingButton = find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.loading,
+  (widget) => widget is DsButton && widget.loading,
 );
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('en'),
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         ClientEventsLocalizations.delegate,

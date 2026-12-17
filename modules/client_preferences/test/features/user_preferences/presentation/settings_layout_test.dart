@@ -26,7 +26,7 @@ void main() {
       routes: preferencesTestRoutes,
       path: settingsPath,
     );
-    expect(find.byType(KezinSettingsRow), findsWidgets);
+    expect(find.byType(DsSettingsRow), findsWidgets);
   });
 
   testClientLayouts('settings load failure with Retry', (tester, layout) async {
@@ -40,7 +40,7 @@ void main() {
       routes: preferencesTestRoutes,
       path: settingsPath,
     );
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
   });
 
   testClientLayouts('settings for a guest', (tester, layout) async {
@@ -51,6 +51,6 @@ void main() {
       routes: preferencesTestRoutes,
       path: settingsPath,
     );
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
   });
 }

@@ -36,7 +36,7 @@ class ScannerScreen extends StatelessWidget implements AutoRouteWrapper {
   Widget build(BuildContext context) {
     void back() => unawaited(context.router.maybePop());
     return Scaffold(
-      appBar: KezinAppBar(title: context.l10n.scannerTitle, onBack: back),
+      appBar: DsAppBar(title: context.l10n.scannerTitle, onBack: back),
       body: BlocBuilder<ScannerBloc, ScannerState>(
         builder: (context, state) => switch (state.phase) {
           ScannerPhase.checking when state.token != null => ScannerJoinOffer(

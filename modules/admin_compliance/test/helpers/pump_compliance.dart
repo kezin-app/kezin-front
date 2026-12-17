@@ -29,7 +29,7 @@ Future<void> pumpCompliance(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: locale,
       localizationsDelegates: complianceDelegates,
       supportedLocales: AdminComplianceLocalizations.supportedLocales,

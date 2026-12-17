@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// A `KezinCaseListTable` fed by the `CaseListBloc` above it: the members
+/// A `CaseListTable` fed by the `CaseListBloc` above it: the members
 /// of a case group or the earlier cases of a party, with the table's own
 /// loading, empty, error and no-network states (retry) and its pagination.
 /// A `403` shows "Not available for your role". A row calls [onOpen] with
@@ -32,7 +32,7 @@ class CaseListView extends StatefulWidget {
 }
 
 class _CaseListViewState extends State<CaseListView> {
-  List<KezinCaseListRow> _rows = const [];
+  List<CaseListRow> _rows = const [];
   Object? _builtFrom;
   Locale? _builtLocale;
 
@@ -60,10 +60,10 @@ class _CaseListViewState extends State<CaseListView> {
     // Only the first load fills the table with its loading rows; a reload
     // shows on the button that asked for it.
     final loading = state.status.isLoading && state.items.isEmpty;
-    return KezinCaseListTable(
+    return CaseListTable(
       rows: _rows,
       loading: loading,
-      labels: KezinCaseListTableLabels(
+      labels: CaseListTableLabels(
         tableLabel: widget.tableLabel,
         caseColumn: l10n.queueColumnCase,
         targetColumn: l10n.queueColumnTarget,
@@ -72,13 +72,13 @@ class _CaseListViewState extends State<CaseListView> {
         severityColumn: l10n.queueColumnSeverity,
         deadlineColumn: l10n.queueColumnLegalDeadline,
       ),
-      empty: KezinTableMessage(
+      empty: DsTableMessage(
         title: widget.emptyTitle,
         description: widget.emptyDescription,
       ),
       error: failure == null
           ? null
-          : KezinTableMessage(
+          : DsTableMessage(
               title: offline ? l10n.caseOfflineTitle : l10n.caseListErrorTitle,
               description: offline
                   ? l10n.caseOfflineDescription
@@ -89,7 +89,7 @@ class _CaseListViewState extends State<CaseListView> {
       onRowTap: (row) => widget.onOpen(row.id),
       pagination: state.totalPages <= 1
           ? null
-          : KezinDesktopPagination(
+          : DsDesktopPagination(
               currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
               pageCount: state.totalPages,
               rangeLabel: l10n.caseGroupPagination(

@@ -40,17 +40,17 @@ class CheckOffContent extends StatelessWidget {
       _ => l10n.checkOffMarked(ticked.length, total),
     };
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
-        KezinAttendanceSummary(
+        AttendanceSummary(
           title: title,
           hint: readOnly ? l10n.checkOffReadOnlyHint : null,
         ),
-        const SizedBox(height: KezinSpacing.spacing8),
+        const SizedBox(height: DsSpacing.spacing8),
         for (final item in view.items)
-          KezinParticipantRow(
+          ParticipantRow(
             key: ValueKey(item.userId),
-            role: KezinParticipantRole.attendance,
+            role: ParticipantRole.attendance,
             name: item.displayName,
             caption: item.isOrganizer ? l10n.checkOffOrganizer : null,
             avatar: resolveMediaImage(
@@ -59,7 +59,7 @@ class CheckOffContent extends StatelessWidget {
               version: item.avatarUrl,
               maxWidth: mediaDecodeSize(
                 context,
-                KezinAvatarSize.medium.dimension,
+                DsAvatarSize.medium.dimension,
               ),
             ),
             attended: ticked.contains(item.userId),

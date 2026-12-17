@@ -119,8 +119,8 @@ void main() {
     answer(Right(opened(UserPrivacyLevel.full)));
     await pump(tester, caseId: 'c');
 
-    final header = tester.widget<KezinAdminPageHeader>(
-      find.byType(KezinAdminPageHeader),
+    final header = tester.widget<AdminPageHeader>(
+      find.byType(AdminPageHeader),
     );
     final name = profileOf(UserPrivacyLevel.full).displayName ?? '';
     expect(header.title, name);

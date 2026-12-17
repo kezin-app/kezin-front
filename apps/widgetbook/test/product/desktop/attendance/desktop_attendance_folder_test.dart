@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/desktop/attendance/desktop_attendance_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/desktop/attendance/desktop_attendance_folder.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -15,7 +15,7 @@ void main() {
   folderTests(
     components: DesktopAttendanceFolder.components,
     declared: DesktopAttendanceFolder.families,
-    families: const {'AttendanceTable': KezinAttendanceTable},
+    families: const {'AttendanceTable': AttendanceTable},
     path: path,
   );
 
@@ -41,7 +41,7 @@ void main() {
       '/?path=${path('AttendanceTable', 'Editable')}',
     );
 
-    final table = first<KezinAttendanceTable>(tester);
+    final table = first<AttendanceTable>(tester);
     expect(table.rows.first.lockedLabel, isNotNull);
     expect(table.rows.first.actions, isEmpty);
     expect(table.labels.actionsColumn, isNotNull);
@@ -53,6 +53,6 @@ void main() {
       '/?path=${path('AttendanceTable', 'ReadOnly')}',
     );
 
-    expect(first<KezinAttendanceTable>(tester).labels.actionsColumn, isNull);
+    expect(first<AttendanceTable>(tester).labels.actionsColumn, isNull);
   });
 }

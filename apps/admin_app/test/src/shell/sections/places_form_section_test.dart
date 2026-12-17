@@ -19,7 +19,7 @@ void main() {
 
   Finder nameRu() => find.descendant(
     of: find.byWidgetPredicate(
-      (widget) => widget is KezinTextField && widget.label == 'Name · RU',
+      (widget) => widget is DsTextField && widget.label == 'Name · RU',
     ),
     matching: find.byType(EditableText),
   );
@@ -29,8 +29,8 @@ void main() {
     Finder field(String label) => find.descendant(
       of: find.byWidgetPredicate(
         (widget) =>
-            (widget is KezinTextField && widget.label == label) ||
-            (widget is KezinTextArea && widget.label == label),
+            (widget is DsTextField && widget.label == label) ||
+            (widget is DsTextArea && widget.label == label),
       ),
       matching: find.byType(EditableText),
     );
@@ -44,11 +44,11 @@ void main() {
     await ShellHarness.settle(tester);
     await tester.enterText(field('Name or address'), 'ko');
     await ShellHarness.settle(tester);
-    await tester.tap(find.byType(KezinLocationCard).first);
+    await tester.tap(find.byType(LocationCard).first);
     await ShellHarness.settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Choose this place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Choose this place'));
     await ShellHarness.settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Save'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
   }
@@ -64,7 +64,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Add place'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Add a place'), findsOneWidget);
@@ -83,7 +83,7 @@ void main() {
     await harness.signIn(tester, AdminStaffRole.moderator);
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Add place'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
@@ -146,7 +146,7 @@ void main() {
         shellOwnerId: 'staff-admin',
       ),
     );
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
     await harness.emit(
       tester,
       StaffSessionState(
@@ -155,7 +155,7 @@ void main() {
       ),
     );
 
-    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.byType(DsPasswordField), findsNothing);
     expect(
       tester.widget<EditableText>(nameRu()).controller.text,
       'Новое место',

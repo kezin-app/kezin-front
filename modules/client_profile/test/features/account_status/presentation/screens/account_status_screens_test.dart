@@ -45,7 +45,7 @@ void main() {
           value: navigation,
           child: MaterialApp(
             locale: locale,
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientProfileLocalizations.delegate,
@@ -112,7 +112,7 @@ void main() {
       expect(find.textContaining('until'), findsNothing);
       expect(find.text('Appeal'), findsNothing);
       expect(find.text('Sign out'), findsOneWidget);
-      expect(find.byType(KezinButton), findsNWidgets(2));
+      expect(find.byType(DsButton), findsNWidgets(2));
     });
 
     testWidgets('Appeal opens the appeal path with the decision id', (

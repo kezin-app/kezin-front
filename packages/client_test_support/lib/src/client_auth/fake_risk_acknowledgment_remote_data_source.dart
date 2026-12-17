@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/data/datasources/risk_acknowledgment_remote_data_source.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';

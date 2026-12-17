@@ -224,7 +224,7 @@ void main() {
     FakeCallControl.instance.failNextOffline(
       FakeLegalDocumentTextRemoteDataSource.listCurrentOp,
     );
-    await tapAndSettle(tester, find.widgetWithText(KezinLink, link));
+    await tapAndSettle(tester, find.widgetWithText(DsLink, link));
     expect(find.text(summary), findsOneWidget);
   }
 

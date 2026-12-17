@@ -17,7 +17,7 @@ const _home = '/home/compliance';
 List<ShownWhen<AdminStaffRole>> _matrix(AdminComplianceLocalizations l10n) {
   const all = AdminStaffRole.values;
   Finder card(String title) =>
-      find.widgetWithText(KezinCard, title, skipOffstage: false);
+      find.widgetWithText(DsCard, title, skipOffstage: false);
   return [
     ShownWhen(
       'Action log card',

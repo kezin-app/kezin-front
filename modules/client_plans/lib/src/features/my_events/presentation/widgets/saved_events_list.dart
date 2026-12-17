@@ -26,7 +26,7 @@ class SavedEventsList extends StatelessWidget {
         BlocListener<SavedEventsBloc, SavedEventsState>(
           listenWhen: (previous, current) =>
               previous.removedSerial != current.removedSerial,
-          listener: (context, state) => KezinSnackbar.show(
+          listener: (context, state) => DsSnackbar.show(
             context,
             message: l10n.planSavedRemoved,
             actionLabel: l10n.planSavedUndo,
@@ -39,23 +39,23 @@ class SavedEventsList extends StatelessWidget {
         BlocListener<SavedEventsBloc, SavedEventsState>(
           listenWhen: (previous, current) =>
               previous.refreshFailureSerial != current.refreshFailureSerial,
-          listener: (context, state) => KezinSnackbar.show(
+          listener: (context, state) => DsSnackbar.show(
             context,
             message: state.refreshFailure is NoConnectionFailure
                 ? l10n.planOfflineDescription
                 : l10n.planLoadErrorTitle,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           ),
         ),
         BlocListener<SavedEventsBloc, SavedEventsState>(
           listenWhen: (previous, current) =>
               previous.actionFailureSerial != current.actionFailureSerial,
-          listener: (context, state) => KezinSnackbar.show(
+          listener: (context, state) => DsSnackbar.show(
             context,
             message: state.actionFailure is NoConnectionFailure
                 ? l10n.planOfflineDescription
                 : l10n.planSavedUpdateFailed,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           ),
         ),
       ],
@@ -67,12 +67,12 @@ class SavedEventsList extends StatelessWidget {
           final failure = state.failure;
           if (state.loading && state.items.isEmpty && failure == null) {
             return const Center(
-              child: KezinProgress(type: KezinProgressType.circular),
+              child: DsProgress(type: DsProgressType.circular),
             );
           }
           if (failure != null) {
             return Center(
-              child: KezinStateView(
+              child: DsStateView(
                 illustration: failure is NoConnectionFailure
                     ? StatusIllustration.offline
                     : StatusIllustration.serverError,
@@ -92,7 +92,7 @@ class SavedEventsList extends StatelessWidget {
               isLoading: (state) => state.loading,
               builder: (physics) => PullableCenter(
                 physics: physics,
-                child: KezinStateView(
+                child: DsStateView(
                   illustration: StatusIllustration.empty,
                   title: l10n.planSavedEmptyTitle,
                   description: l10n.planSavedEmptyDescription,
@@ -109,14 +109,13 @@ class SavedEventsList extends StatelessWidget {
               physics: physics,
               // The list runs under the floating main navigation; the inset
               // lets its end scroll above the bar.
-              padding: const EdgeInsets.all(KezinSpacing.spacing16).copyWith(
+              padding: const EdgeInsets.all(DsSpacing.spacing16).copyWith(
                 bottom:
-                    KezinSpacing.spacing16 +
-                    MediaQuery.paddingOf(context).bottom,
+                    DsSpacing.spacing16 + MediaQuery.paddingOf(context).bottom,
               ),
               itemCount: state.items.length,
               separatorBuilder: (_, _) =>
-                  const SizedBox(height: KezinSpacing.spacing16),
+                  const SizedBox(height: DsSpacing.spacing16),
               itemBuilder: (context, index) => SavedEventTile(
                 key: ValueKey(state.items[index].eventId),
                 item: state.items[index],

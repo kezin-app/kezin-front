@@ -50,7 +50,7 @@ In `client_app` each area with startup or cleanup has a scope: a widget that cre
 
 Tests mirror `lib/`. Tests that open module screens inside the admin shell are in `test/src/shell/sections/`.
 
-`apps/widgetbook` (package `kezin_widgetbook`) is the web-only Widgetbook catalogue of the design system. It depends on `design_system` only, has no localization, and shows the palette, type scale, spacing, shape and elevation tokens and the icon set in the light and the dark theme; the size, state and motion tokens have no page yet. The spacing page is tested against the design system's own list (`KezinSpacing.values`) and the Icons page is built from `KezinIcons.values`; the other pages are hand-maintained lists. Each component story registers its use case in `apps/widgetbook/lib/src/kezin_widgetbook.dart`.
+`apps/widgetbook` (package `design_system_widgetbook`) is the web-only Widgetbook catalogue of the design system. It depends on `design_system` only, has no localization, and shows the palette, type scale, spacing, shape and elevation tokens and the icon set in the light and the dark theme; the size, state and motion tokens have no page yet. The spacing page is tested against the design system's own list (`DsSpacing.values`) and the Icons page is built from `DsIcons.values`; the other pages are hand-maintained lists. Each component story registers its use case in `apps/widgetbook/lib/src/design_system_widgetbook.dart`.
 
 ## config/
 
@@ -66,7 +66,7 @@ Configuration of the apps, kept outside the packages.
 
 Business and platform modules.
 
-Contains reusable application modules such as `core`, `design_system`, `shared`, and feature modules. Icons live in `design_system`: SVG exports of the Figma `Shared/Icon/*` components under `assets/icons/kezin/`, rendered with `KezinIcon(KezinIcons.x)`; Material `Icons` are not used. Modules implement business logic and UI, and can be shared across multiple applications.
+Contains reusable application modules such as `core`, `design_system`, `shared`, and feature modules. Icons live in `design_system`: SVG exports of the Figma `Shared/Icon/*` components under `assets/icons/ds/`, rendered with `DsIcon(DsIcons.x)`; Material `Icons` are not used. Modules implement business logic and UI, and can be shared across multiple applications.
 
 The module dependencies you can watch on 
 

@@ -21,7 +21,7 @@ void main() {
 
   Finder nameRu() => find.descendant(
     of: find.byWidgetPredicate(
-      (widget) => widget is KezinTextField && widget.label == 'Name · RU',
+      (widget) => widget is DsTextField && widget.label == 'Name · RU',
     ),
     matching: find.byType(EditableText),
   );
@@ -61,7 +61,7 @@ void main() {
     await harness.pump(tester, initialPath: sectionPath(AdminSection.places));
     await harness.signIn(tester, AdminStaffRole.moderator);
     await wait(tester);
-    await tap(tester, find.widgetWithText(KezinButton, 'Add place'));
+    await tap(tester, find.widgetWithText(DsButton, 'Add place'));
   }
 
   testWidgets('Back leaves a form with no changes without a question', (
@@ -83,13 +83,13 @@ void main() {
 
     await back(tester);
     expect(find.text(discardTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Keep editing'));
+    await tap(tester, find.widgetWithText(DsButton, 'Keep editing'));
 
     expect(find.text('Add a place'), findsOneWidget);
     expect(find.text('Новое место'), findsOneWidget);
 
     await back(tester);
-    await tap(tester, find.widgetWithText(KezinButton, 'Discard changes'));
+    await tap(tester, find.widgetWithText(DsButton, 'Discard changes'));
 
     expect(find.text('Add a place'), findsNothing);
     expect(harness.unsaved.hasUnsaved, isFalse);
@@ -101,11 +101,11 @@ void main() {
 
     await tap(tester, find.text('Users'));
     expect(find.text(switchTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Keep editing'));
+    await tap(tester, find.widgetWithText(DsButton, 'Keep editing'));
     expect(find.text('Add a place'), findsOneWidget);
 
     await tap(tester, find.text('Users'));
-    await tap(tester, find.widgetWithText(KezinButton, 'Switch section'));
+    await tap(tester, find.widgetWithText(DsButton, 'Switch section'));
     expect(find.text('Add a place'), findsNothing);
 
     // The draft is hidden now, so other sections are not held up by it.
@@ -124,11 +124,11 @@ void main() {
 
     await tap(tester, find.text('Places'));
     expect(find.text(discardTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Keep editing'));
+    await tap(tester, find.widgetWithText(DsButton, 'Keep editing'));
     expect(find.text('Новое место'), findsOneWidget);
 
     await tap(tester, find.text('Places'));
-    await tap(tester, find.widgetWithText(KezinButton, 'Discard changes'));
+    await tap(tester, find.widgetWithText(DsButton, 'Discard changes'));
     expect(find.text('Add a place'), findsNothing);
   });
 
@@ -137,26 +137,26 @@ void main() {
     await harness.signIn(tester, AdminStaffRole.admin);
     await wait(tester);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Add a term'));
-    await tap(tester, find.widgetWithText(KezinButton, 'Cancel'));
+    await tap(tester, find.widgetWithText(DsButton, 'Add a term'));
+    await tap(tester, find.widgetWithText(DsButton, 'Cancel'));
     expect(find.text(discardTitle), findsNothing);
-    expect(find.byType(KezinTextField), findsNothing);
+    expect(find.byType(DsTextField), findsNothing);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Add a term'));
+    await tap(tester, find.widgetWithText(DsButton, 'Add a term'));
     await tester.enterText(find.byType(EditableText).last, 'слово');
-    await tap(tester, find.widgetWithText(KezinButton, 'Cancel'));
+    await tap(tester, find.widgetWithText(DsButton, 'Cancel'));
     expect(find.text(discardTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Keep editing'));
+    await tap(tester, find.widgetWithText(DsButton, 'Keep editing'));
     expect(find.text('слово'), findsOneWidget);
 
     await tap(tester, find.bySemanticsLabel('Close'));
     expect(find.text(discardTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Keep editing'));
+    await tap(tester, find.widgetWithText(DsButton, 'Keep editing'));
 
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await wait(tester);
     expect(find.text(discardTitle), findsOneWidget);
-    await tap(tester, find.widgetWithText(KezinButton, 'Discard changes'));
+    await tap(tester, find.widgetWithText(DsButton, 'Discard changes'));
     expect(find.text('слово'), findsNothing);
   });
 

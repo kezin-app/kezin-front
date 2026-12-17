@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart';
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart';
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart';
 import 'package:client_events/src/features/event_page/data/mappers/event_page_mapper.dart';
 import 'package:client_events/src/features/event_page/data/repositories/event_page_repository_impl.dart';

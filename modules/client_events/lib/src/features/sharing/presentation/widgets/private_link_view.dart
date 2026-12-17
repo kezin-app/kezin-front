@@ -28,7 +28,7 @@ class PrivateLinkView extends StatelessWidget {
       builder: (context, state) {
         if (state.loading && state.loadFailure == null) {
           return const Center(
-            child: KezinProgress(type: KezinProgressType.circular),
+            child: DsProgress(type: DsProgressType.circular),
           );
         }
         if (state.loadFailure != null) {
@@ -73,14 +73,14 @@ class _LinkBody extends StatelessWidget {
     final l10n = context.l10n;
     final bloc = context.read<PrivateLinkBloc>();
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         PrivateLinkCard(
           link: link,
           onCopy: () => unawaited(_copy(context)),
           onShare: () => unawaited(_share(context)),
         ),
-        const SizedBox(height: KezinSpacing.spacing24),
+        const SizedBox(height: DsSpacing.spacing24),
         PrivateLinkLimitsForm(
           // A new link or saved limits rebuild the fields.
           key: ValueKey(link),
@@ -88,10 +88,10 @@ class _LinkBody extends StatelessWidget {
           saving: state.running == PrivateLinkAction.saveLimits,
           onSave: (limits) => bloc.add(PrivateLinkEvent.limitsSaved(limits)),
         ),
-        const SizedBox(height: KezinSpacing.spacing24),
-        KezinButton(
+        const SizedBox(height: DsSpacing.spacing24),
+        DsButton(
           label: l10n.privateLinkRegenerate,
-          type: KezinButtonType.outlined,
+          type: DsButtonType.outlined,
           loading: state.running == PrivateLinkAction.regenerate,
           onPressed: () => unawaited(
             _confirm(
@@ -103,11 +103,11 @@ class _LinkBody extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: KezinSpacing.spacing12),
-        KezinButton(
+        const SizedBox(height: DsSpacing.spacing12),
+        DsButton(
           label: l10n.privateLinkRevoke,
-          type: KezinButtonType.text,
-          tone: KezinActionTone.destructive,
+          type: DsButtonType.text,
+          tone: DsActionTone.destructive,
           loading: state.running == PrivateLinkAction.revoke,
           onPressed: () => unawaited(
             _confirm(
@@ -127,7 +127,7 @@ class _LinkBody extends StatelessWidget {
     final message = context.l10n.privateLinkCopied;
     await Clipboard.setData(ClipboardData(text: link.url));
     if (!context.mounted) return;
-    KezinSnackbar.show(context, message: message);
+    DsSnackbar.show(context, message: message);
   }
 
   Future<void> _share(BuildContext context) =>
@@ -143,16 +143,16 @@ class _LinkBody extends StatelessWidget {
     required PrivateLinkEvent event,
   }) async {
     final bloc = context.read<PrivateLinkBloc>();
-    final confirmed = await KezinAlert.show<bool>(
+    final confirmed = await DsAlert.show<bool>(
       context,
       title: title,
       description: description,
-      tone: KezinOverlayTone.warning,
-      primaryAction: KezinOverlayAction<bool>(
+      tone: DsOverlayTone.warning,
+      primaryAction: DsOverlayAction<bool>(
         label: confirmLabel,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction<bool>(
+      secondaryAction: DsOverlayAction<bool>(
         label: context.l10n.privateLinkCancel,
         value: false,
       ),

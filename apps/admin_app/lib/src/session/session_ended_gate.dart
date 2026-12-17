@@ -45,7 +45,7 @@ class SessionEndedGate extends StatelessWidget {
               ),
             ),
             if (state.keepsShell)
-              const KezinDesktopTheme(child: AdminSessionEndedSignIn()),
+              const DsDesktopTheme(child: AdminSessionEndedSignIn()),
           ],
         ),
       );

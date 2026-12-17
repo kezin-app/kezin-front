@@ -29,7 +29,7 @@ const _generatorInputs = [
   'config/design',
   'modules/design_system/pubspec.yaml',
   'modules/design_system/assets/fonts',
-  'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart',
+  'modules/design_system/lib/src/foundation/tokens/ds_palette.g.dart',
 ];
 
 const _acmeBrand = {

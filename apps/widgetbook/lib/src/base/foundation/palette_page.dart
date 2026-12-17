@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:design_system_widgetbook/src/base/foundation/foundation_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 49 Figma `Schemes/*` roles and the brand pair, in the colors of
@@ -12,86 +12,86 @@ class PalettePage extends StatelessWidget {
   static const String _source = 'Figma collection M3 · Schemes/*';
 
   static final List<(String, Color Function(BuildContext))> _tokens = [
-    ('Schemes/Primary', (c) => c.kezinColors.primary),
-    ('Schemes/On Primary', (c) => c.kezinColors.onPrimary),
-    ('Schemes/Primary Container', (c) => c.kezinColors.primaryContainer),
-    ('Schemes/On Primary Container', (c) => c.kezinColors.onPrimaryContainer),
-    ('Schemes/Secondary', (c) => c.kezinColors.secondary),
-    ('Schemes/On Secondary', (c) => c.kezinColors.onSecondary),
-    ('Schemes/Secondary Container', (c) => c.kezinColors.secondaryContainer),
+    ('Schemes/Primary', (c) => c.dsColors.primary),
+    ('Schemes/On Primary', (c) => c.dsColors.onPrimary),
+    ('Schemes/Primary Container', (c) => c.dsColors.primaryContainer),
+    ('Schemes/On Primary Container', (c) => c.dsColors.onPrimaryContainer),
+    ('Schemes/Secondary', (c) => c.dsColors.secondary),
+    ('Schemes/On Secondary', (c) => c.dsColors.onSecondary),
+    ('Schemes/Secondary Container', (c) => c.dsColors.secondaryContainer),
     (
       'Schemes/On Secondary Container',
-      (c) => c.kezinColors.onSecondaryContainer,
+      (c) => c.dsColors.onSecondaryContainer,
     ),
-    ('Schemes/Tertiary', (c) => c.kezinColors.tertiary),
-    ('Schemes/On Tertiary', (c) => c.kezinColors.onTertiary),
-    ('Schemes/Tertiary Container', (c) => c.kezinColors.tertiaryContainer),
-    ('Schemes/On Tertiary Container', (c) => c.kezinColors.onTertiaryContainer),
-    ('Schemes/Error', (c) => c.kezinColors.error),
-    ('Schemes/On Error', (c) => c.kezinColors.onError),
-    ('Schemes/Error Container', (c) => c.kezinColors.errorContainer),
-    ('Schemes/On Error Container', (c) => c.kezinColors.onErrorContainer),
+    ('Schemes/Tertiary', (c) => c.dsColors.tertiary),
+    ('Schemes/On Tertiary', (c) => c.dsColors.onTertiary),
+    ('Schemes/Tertiary Container', (c) => c.dsColors.tertiaryContainer),
+    ('Schemes/On Tertiary Container', (c) => c.dsColors.onTertiaryContainer),
+    ('Schemes/Error', (c) => c.dsColors.error),
+    ('Schemes/On Error', (c) => c.dsColors.onError),
+    ('Schemes/Error Container', (c) => c.dsColors.errorContainer),
+    ('Schemes/On Error Container', (c) => c.dsColors.onErrorContainer),
     // Material deprecated the next two roles and Surface Variant, so the
     // scheme does not carry them; they are read from the palette.
     ('Schemes/Background', (c) => _palette(c).background),
     ('Schemes/On Background', (c) => _palette(c).onBackground),
-    ('Schemes/Surface', (c) => c.kezinColors.surface),
-    ('Schemes/On Surface', (c) => c.kezinColors.onSurface),
+    ('Schemes/Surface', (c) => c.dsColors.surface),
+    ('Schemes/On Surface', (c) => c.dsColors.onSurface),
     ('Schemes/Surface Variant', (c) => _palette(c).surfaceVariant),
-    ('Schemes/On Surface Variant', (c) => c.kezinColors.onSurfaceVariant),
-    ('Schemes/Outline', (c) => c.kezinColors.outline),
-    ('Schemes/Outline Variant', (c) => c.kezinColors.outlineVariant),
-    ('Schemes/Inverse Surface', (c) => c.kezinColors.inverseSurface),
-    ('Schemes/Inverse On Surface', (c) => c.kezinColors.onInverseSurface),
-    ('Schemes/Inverse Primary', (c) => c.kezinColors.inversePrimary),
-    ('Schemes/Surface Tint', (c) => c.kezinColors.surfaceTint),
-    ('Schemes/Shadow', (c) => c.kezinColors.shadow),
-    ('Schemes/Scrim', (c) => c.kezinColors.scrim),
-    ('Schemes/Surface Dim', (c) => c.kezinColors.surfaceDim),
-    ('Schemes/Surface Bright', (c) => c.kezinColors.surfaceBright),
+    ('Schemes/On Surface Variant', (c) => c.dsColors.onSurfaceVariant),
+    ('Schemes/Outline', (c) => c.dsColors.outline),
+    ('Schemes/Outline Variant', (c) => c.dsColors.outlineVariant),
+    ('Schemes/Inverse Surface', (c) => c.dsColors.inverseSurface),
+    ('Schemes/Inverse On Surface', (c) => c.dsColors.onInverseSurface),
+    ('Schemes/Inverse Primary', (c) => c.dsColors.inversePrimary),
+    ('Schemes/Surface Tint', (c) => c.dsColors.surfaceTint),
+    ('Schemes/Shadow', (c) => c.dsColors.shadow),
+    ('Schemes/Scrim', (c) => c.dsColors.scrim),
+    ('Schemes/Surface Dim', (c) => c.dsColors.surfaceDim),
+    ('Schemes/Surface Bright', (c) => c.dsColors.surfaceBright),
     (
       'Schemes/Surface Container Lowest',
-      (c) => c.kezinColors.surfaceContainerLowest,
+      (c) => c.dsColors.surfaceContainerLowest,
     ),
-    ('Schemes/Surface Container Low', (c) => c.kezinColors.surfaceContainerLow),
-    ('Schemes/Surface Container', (c) => c.kezinColors.surfaceContainer),
+    ('Schemes/Surface Container Low', (c) => c.dsColors.surfaceContainerLow),
+    ('Schemes/Surface Container', (c) => c.dsColors.surfaceContainer),
     (
       'Schemes/Surface Container High',
-      (c) => c.kezinColors.surfaceContainerHigh,
+      (c) => c.dsColors.surfaceContainerHigh,
     ),
     (
       'Schemes/Surface Container Highest',
-      (c) => c.kezinColors.surfaceContainerHighest,
+      (c) => c.dsColors.surfaceContainerHighest,
     ),
-    ('Schemes/Primary Fixed', (c) => c.kezinColors.primaryFixed),
-    ('Schemes/Primary Fixed Dim', (c) => c.kezinColors.primaryFixedDim),
-    ('Schemes/On Primary Fixed', (c) => c.kezinColors.onPrimaryFixed),
+    ('Schemes/Primary Fixed', (c) => c.dsColors.primaryFixed),
+    ('Schemes/Primary Fixed Dim', (c) => c.dsColors.primaryFixedDim),
+    ('Schemes/On Primary Fixed', (c) => c.dsColors.onPrimaryFixed),
     (
       'Schemes/On Primary Fixed Variant',
-      (c) => c.kezinColors.onPrimaryFixedVariant,
+      (c) => c.dsColors.onPrimaryFixedVariant,
     ),
-    ('Schemes/Secondary Fixed', (c) => c.kezinColors.secondaryFixed),
-    ('Schemes/Secondary Fixed Dim', (c) => c.kezinColors.secondaryFixedDim),
-    ('Schemes/On Secondary Fixed', (c) => c.kezinColors.onSecondaryFixed),
+    ('Schemes/Secondary Fixed', (c) => c.dsColors.secondaryFixed),
+    ('Schemes/Secondary Fixed Dim', (c) => c.dsColors.secondaryFixedDim),
+    ('Schemes/On Secondary Fixed', (c) => c.dsColors.onSecondaryFixed),
     (
       'Schemes/On Secondary Fixed Variant',
-      (c) => c.kezinColors.onSecondaryFixedVariant,
+      (c) => c.dsColors.onSecondaryFixedVariant,
     ),
-    ('Schemes/Tertiary Fixed', (c) => c.kezinColors.tertiaryFixed),
-    ('Schemes/Tertiary Fixed Dim', (c) => c.kezinColors.tertiaryFixedDim),
-    ('Schemes/On Tertiary Fixed', (c) => c.kezinColors.onTertiaryFixed),
+    ('Schemes/Tertiary Fixed', (c) => c.dsColors.tertiaryFixed),
+    ('Schemes/Tertiary Fixed Dim', (c) => c.dsColors.tertiaryFixedDim),
+    ('Schemes/On Tertiary Fixed', (c) => c.dsColors.onTertiaryFixed),
     (
       'Schemes/On Tertiary Fixed Variant',
-      (c) => c.kezinColors.onTertiaryFixedVariant,
+      (c) => c.dsColors.onTertiaryFixedVariant,
     ),
-    ('Schemes/Brand', (c) => c.kezinBrand.brand),
-    ('Schemes/On Brand', (c) => c.kezinBrand.onBrand),
+    ('Schemes/Brand', (c) => c.dsBrand.brand),
+    ('Schemes/On Brand', (c) => c.dsBrand.onBrand),
   ];
 
-  static KezinPalette _palette(BuildContext context) =>
-      context.kezinColors.brightness == Brightness.dark
-      ? KezinPalette.dark
-      : KezinPalette.light;
+  static DsPalette _palette(BuildContext context) =>
+      context.dsColors.brightness == Brightness.dark
+      ? DsPalette.dark
+      : DsPalette.light;
 
   static String _hex(Color color) {
     final rgb = color.toARGB32() & 0xFFFFFF;
@@ -120,17 +120,17 @@ class _Swatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: KezinSpacing.spacing64,
-    height: KezinSpacing.spacing48,
+    width: DsSpacing.spacing64,
+    height: DsSpacing.spacing48,
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: color,
-        borderRadius: KezinShape.radiusSmall,
+        borderRadius: DsShape.radiusSmall,
         border: Border.all(
-          color: context.kezinColors.outlineVariant,
+          color: context.dsColors.outlineVariant,
           // Stated on purpose: the outline is a token, not a default.
           // ignore: avoid_redundant_argument_values
-          width: KezinSize.strokeDefault,
+          width: DsSize.strokeDefault,
         ),
       ),
     ),

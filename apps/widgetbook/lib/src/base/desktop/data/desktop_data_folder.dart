@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -199,9 +199,9 @@ abstract final class DesktopDataFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: width(context),
-            child: KezinFilterRow(
+            child: DsFilterRow(
               search: search
-                  ? const KezinSearchBar(placeholder: searchField)
+                  ? const DsSearchBar(placeholder: searchField)
                   : null,
               filters: const [
                 _SamplePeriod(),
@@ -210,9 +210,9 @@ abstract final class DesktopDataFolder {
                 _SampleLanguage(),
               ],
               toggles: [
-                KezinCheckbox(
+                DsCheckbox(
                   label: toggleLabel,
-                  selection: KezinCheckboxSelection.unchecked,
+                  selection: DsCheckboxSelection.unchecked,
                   onChanged: (_) {},
                 ),
               ],
@@ -231,7 +231,7 @@ abstract final class DesktopDataFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: widths.last,
-            child: KezinTableRowMenu(
+            child: DsTableRowMenu(
               semanticLabel: moreLabel,
               loading: loading,
               items: sampleActions(),
@@ -241,10 +241,10 @@ abstract final class DesktopDataFolder {
     ],
   );
 
-  static List<KezinMenuItem> sampleActions() => [
-    KezinMenuItem(label: openLabel, onSelected: () {}),
-    KezinMenuItem(label: blockLabel, onSelected: () {}),
-    KezinMenuItem(
+  static List<DsMenuItem> sampleActions() => [
+    DsMenuItem(label: openLabel, onSelected: () {}),
+    DsMenuItem(label: blockLabel, onSelected: () {}),
+    DsMenuItem(
       label: deleteLabel,
       destructive: true,
       separated: true,
@@ -291,29 +291,29 @@ class _SampleHeader extends StatelessWidget {
   const _SampleHeader();
 
   @override
-  Widget build(BuildContext context) => KezinTableHeader(
+  Widget build(BuildContext context) => DsTableHeader(
     title: DesktopDataFolder.title,
     description: DesktopDataFolder.description,
     recordCount: DesktopDataFolder.recordCount,
     actions: [
-      KezinButton(
+      DsButton(
         label: DesktopDataFolder.exportLabel,
-        type: KezinButtonType.outlined,
+        type: DsButtonType.outlined,
         onPressed: () {},
       ),
-      KezinButton(
+      DsButton(
         label: DesktopDataFolder.addLabel,
-        leadingIcon: KezinIcons.add,
+        leadingIcon: DsIcons.add,
         onPressed: () {},
       ),
     ],
     searchLabel: DesktopDataFolder.searchLabel,
-    search: const KezinSearchBar(placeholder: DesktopDataFolder.searchField),
+    search: const DsSearchBar(placeholder: DesktopDataFolder.searchField),
     filters: const [_SamplePeriod()],
-    filtersAction: KezinButton(
+    filtersAction: DsButton(
       label: DesktopDataFolder.filtersLabel,
-      type: KezinButtonType.outlined,
-      leadingIcon: KezinIcons.filter,
+      type: DsButtonType.outlined,
+      leadingIcon: DsIcons.filter,
       onPressed: () {},
     ),
   );
@@ -324,7 +324,7 @@ class _SamplePeriod extends StatelessWidget {
   const _SamplePeriod();
 
   @override
-  Widget build(BuildContext context) => KezinDateRangeField(
+  Widget build(BuildContext context) => DsDateRangeField(
     label: DesktopDataFolder.periodLabel,
     applyLabel: DesktopDataFolder.applyLabel,
     cancelLabel: DesktopDataFolder.cancelLabel,
@@ -345,12 +345,12 @@ class _SampleSelect extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => KezinSelectField<int>(
+  Widget build(BuildContext context) => DsSelectField<int>(
     label: label,
     value: 0,
     options: const [
-      KezinSelectOption(value: 0, label: DesktopDataFolder.allValue),
-      KezinSelectOption(value: 1, label: DesktopDataFolder.activeStatus),
+      DsSelectOption(value: 0, label: DesktopDataFolder.allValue),
+      DsSelectOption(value: 1, label: DesktopDataFolder.activeStatus),
     ],
     onChanged: (_) {},
   );
@@ -361,13 +361,13 @@ class _SampleLanguage extends StatelessWidget {
   const _SampleLanguage();
 
   @override
-  Widget build(BuildContext context) => KezinFilterField(
+  Widget build(BuildContext context) => DsFilterField(
     label: DesktopDataFolder.languageLabel,
-    child: KezinSegmentedControl(
+    child: DsSegmentedControl(
       semanticLabel: DesktopDataFolder.languageLabel,
       segments: [
         for (final language in DesktopDataFolder.languages)
-          KezinSegment(label: language),
+          DsSegment(label: language),
       ],
       selectedIndex: 0,
       onChanged: (_) {},
@@ -420,16 +420,16 @@ class _TableDemoState extends State<_TableDemo> {
                 ? a.name.compareTo(b.name)
                 : b.name.compareTo(a.name),
           ));
-    return KezinTable<DesktopSampleRow>(
+    return DsTable<DesktopSampleRow>(
       header: widget.showHeader ? const _SampleHeader() : null,
       rows: rows,
       loading: widget.loading,
-      empty: const KezinTableMessage(
+      empty: const DsTableMessage(
         title: DesktopDataFolder.emptyTitle,
         description: DesktopDataFolder.emptyDescription,
       ),
       error: widget.error
-          ? KezinTableMessage(
+          ? DsTableMessage(
               title: DesktopDataFolder.errorTitle,
               description: DesktopDataFolder.errorDescription,
               actionLabel: DesktopDataFolder.retryLabel,
@@ -440,19 +440,19 @@ class _TableDemoState extends State<_TableDemo> {
       onSelectionChanged: (value) => setState(() => _selected = value),
       bulkLabel: DesktopDataFolder.selectedLabel(_selected.length),
       bulkActions: [
-        KezinButton(
+        DsButton(
           label: DesktopDataFolder.blockLabel,
-          type: KezinButtonType.outlined,
-          size: KezinButtonSize.small,
+          type: DsButtonType.outlined,
+          size: DsButtonSize.small,
           expand: false,
           onPressed: () {},
         ),
-        KezinButton(
+        DsButton(
           label: DesktopDataFolder.deleteLabel,
-          type: KezinButtonType.outlined,
-          size: KezinButtonSize.small,
-          tone: KezinActionTone.destructive,
-          leadingIcon: KezinIcons.trash,
+          type: DsButtonType.outlined,
+          size: DsButtonSize.small,
+          tone: DsActionTone.destructive,
+          leadingIcon: DsIcons.trash,
           expand: false,
           onPressed: () {},
         ),
@@ -461,45 +461,45 @@ class _TableDemoState extends State<_TableDemo> {
       sortColumnIndex: 0,
       sortAscending: _ascending,
       columns: [
-        KezinTableColumn(
+        DsTableColumn(
           label: DesktopDataFolder.participantColumn,
           width: 320,
           onSort: () => setState(() => _ascending = !_ascending),
           cellBuilder: (context, row) =>
-              KezinTableCell.user(row.name, secondary: row.id),
+              DsTableCell.user(row.name, secondary: row.id),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: DesktopDataFolder.statusColumn,
           width: 160,
-          cellBuilder: (context, row) => const KezinTableCell.status(
-            KezinStatusLabel(
+          cellBuilder: (context, row) => const DsTableCell.status(
+            DsStatusLabel(
               label: DesktopDataFolder.activeStatus,
-              tone: KezinStatusTone.success,
+              tone: DsStatusTone.success,
             ),
           ),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: DesktopDataFolder.dateColumn,
-          cellBuilder: (context, row) => KezinTableCell.date(row.date),
+          cellBuilder: (context, row) => DsTableCell.date(row.date),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: DesktopDataFolder.cityColumn,
           width: 256,
           flex: 1,
-          cellBuilder: (context, row) => KezinTableCell.text(row.city),
+          cellBuilder: (context, row) => DsTableCell.text(row.city),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: DesktopDataFolder.actionsColumn,
           width: 128,
-          cellBuilder: (context, row) => KezinTableCell.actions([
-            KezinTableRowMenu(
+          cellBuilder: (context, row) => DsTableCell.actions([
+            DsTableRowMenu(
               semanticLabel: DesktopDataFolder.moreLabel,
               items: DesktopDataFolder.sampleActions(),
             ),
           ]),
         ),
       ],
-      pagination: KezinDesktopPagination(
+      pagination: DsDesktopPagination(
         currentIndex: _page,
         pageCount: DesktopDataFolder.pageCount,
         onChanged: (value) => setState(() => _page = value),

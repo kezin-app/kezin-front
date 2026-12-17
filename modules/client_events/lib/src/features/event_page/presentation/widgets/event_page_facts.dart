@@ -35,31 +35,30 @@ class EventPageFacts extends StatelessWidget {
         event.state == EventLifecycle.other;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
-        if (when.isNotEmpty)
-          EventPageFactRow(icon: KezinIcons.clock, text: when),
+        if (when.isNotEmpty) EventPageFactRow(icon: DsIcons.clock, text: when),
         if (place.isNotEmpty)
-          EventPageFactRow(icon: KezinIcons.mapPin, text: place),
+          EventPageFactRow(icon: DsIcons.mapPin, text: place),
         if (open) _SeatsRow(event: event),
         if (languages.isNotEmpty)
           EventPageFactRow(
-            icon: KezinIcons.info,
+            icon: DsIcons.info,
             text: l10n.eventPageLanguages(languages.join(', ')),
           ),
         if (skill != null)
           EventPageFactRow(
-            icon: KezinIcons.info,
+            icon: DsIcons.info,
             text: l10n.eventPageSkillLevel(skillLevelName(context, skill)),
           ),
         if (equipment != null && equipment.isNotEmpty)
           EventPageFactRow(
-            icon: KezinIcons.info,
+            icon: DsIcons.info,
             text: l10n.eventPageEquipment(equipment),
           ),
         if (cost != null)
           EventPageFactRow(
-            icon: KezinIcons.info,
+            icon: DsIcons.info,
             text: [
               l10n.eventPageCostOutside(cost.amountKzt, cost.covers),
               if (howPaid != null && howPaid.isNotEmpty)
@@ -88,7 +87,7 @@ class _SeatsRow extends StatelessWidget {
     }
     final full = event.isFull || seatsLeft == 0;
     return EventPageFactRow(
-      icon: KezinIcons.person,
+      icon: DsIcons.person,
       text: [
         l10n.eventPageParticipants(participants, capacity),
         if (!full) l10n.eventPageSeatsLeft(seatsLeft),

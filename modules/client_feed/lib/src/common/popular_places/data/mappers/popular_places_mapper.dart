@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart'
+import 'package:client_feed/src/common/popular_places/data/api/popular_places_api.dart'
     as api;
 import 'package:client_feed/src/common/popular_places/domain/entities/popular_place.dart';
 

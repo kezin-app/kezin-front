@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_places/event_places_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The place, place events and address operations of the generated `/v1` client.
@@ -29,7 +29,7 @@ abstract interface class EventPlaceRemoteDataSource {
 class EventPlaceRemoteDataSourceImpl implements EventPlaceRemoteDataSource {
   EventPlaceRemoteDataSourceImpl(this._api);
 
-  final KezinEventPlacesApi _api;
+  final EventPlacesApi _api;
 
   @override
   Future<PlaceCardPage> listPlaces({

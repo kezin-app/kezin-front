@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart';
+import 'package:client_profile/src/features/public_profile/data/api/public_profile_api.dart';
 import 'package:client_profile/src/features/public_profile/domain/entities/public_profile.dart';
 import 'package:client_profile/src/features/public_profile/domain/entities/public_profile_image.dart';
 import 'package:client_profile/src/features/public_profile/domain/entities/public_reputation.dart';

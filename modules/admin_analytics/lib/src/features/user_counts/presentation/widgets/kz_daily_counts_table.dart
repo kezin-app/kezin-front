@@ -35,16 +35,16 @@ class KzDailyCountsTable extends StatelessWidget {
         container: true,
         explicitChildNodes: true,
         label: l10n.userCountsTableLabel,
-        child: KezinTable<KzDailyCount>(
+        child: DsTable<KzDailyCount>(
           rows: state.items,
           loading: state.status.isInitial || state.status.isLoading,
-          empty: KezinTableMessage(
+          empty: DsTableMessage(
             title: l10n.userCountsEmptyTitle,
             description: l10n.analyticsEmptyDescription,
           ),
           error: failure == null
               ? null
-              : KezinTableMessage(
+              : DsTableMessage(
                   title: failure.title(l10n),
                   description: failure.message(l10n),
                   actionLabel: l10n.analyticsRetry,
@@ -58,15 +58,15 @@ class KzDailyCountsTable extends StatelessWidget {
                   onChanged: (page) =>
                       bloc.add(KzDailyCountsPageChangedEvent(page)),
                 ),
-          header: KezinTableHeader(
+          header: DsTableHeader(
             title: l10n.userCountsDailyTitle,
             description: l10n.userCountsDailyDescription,
             recordCount: failure == null ? state.totalItems : null,
             actions: [
-              KezinButton(
+              DsButton(
                 label: l10n.metricsExportCsv,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
+                type: DsButtonType.outlined,
+                size: DsButtonSize.small,
                 expand: false,
                 loading: exporting,
                 semanticLabel: l10n.userCountsExportSemantics,
@@ -86,19 +86,19 @@ class KzDailyCountsTable extends StatelessWidget {
             ],
           ),
           columns: [
-            KezinTableColumn<KzDailyCount>(
+            DsTableColumn<KzDailyCount>(
               label: l10n.analyticsColumnDay,
               width: 240,
               flex: 1,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.day(row.day)),
+                  DsTableCell.text(format.day(row.day)),
             ),
-            KezinTableColumn<KzDailyCount>(
+            DsTableColumn<KzDailyCount>(
               label: l10n.userCountsColumnCount,
               width: 200,
-              alignment: KezinTableAlignment.end,
+              alignment: DsTableAlignment.end,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.count(row.count)),
+                  DsTableCell.text(format.count(row.count)),
             ),
           ],
         ),

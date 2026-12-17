@@ -61,8 +61,8 @@ Future<ClientTestRouter> pumpSafety(
 
 /// The button whose label is [label].
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 /// Types [text] into the only widget of [type] (a text field or area).

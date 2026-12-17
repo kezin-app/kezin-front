@@ -4,7 +4,7 @@ import 'package:design_system/design_system.dart';
 /// [phone] grouped as the phone field shows it, for example
 /// `+7 701 123 45 67`.
 String authPhoneText(PhoneNumber phone) {
-  final country = KezinCountry.fromDialCode(phone.dialCode);
+  final country = DsCountry.fromDialCode(phone.dialCode);
   final national = country == null
       ? phone.nationalNumber
       : country.formatNational(phone.nationalNumber);

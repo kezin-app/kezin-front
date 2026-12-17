@@ -42,7 +42,7 @@ Future<void> pumpProduct(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+      theme: dark ? DsTheme.dark() : DsTheme.light(),
       locale: locale,
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -57,15 +57,15 @@ Future<void> pumpProduct(
           child: Directionality(
             textDirection: direction ?? Directionality.of(context),
             child: Material(
-              color: context.kezinColors.surface,
+              color: context.dsColors.surface,
               child: Align(
                 alignment: AlignmentDirectional.topStart,
                 child: RepaintBoundary(
                   key: productStage,
                   child: ColoredBox(
-                    color: context.kezinColors.surface,
+                    color: context.dsColors.surface,
                     child: Padding(
-                      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                      padding: const EdgeInsets.all(DsSpacing.spacing16),
                       // No height bound: the stage hugs the component.
                       child: UnconstrainedBox(
                         alignment: AlignmentDirectional.topStart,

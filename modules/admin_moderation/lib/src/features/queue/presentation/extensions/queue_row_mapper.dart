@@ -8,7 +8,7 @@ import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.d
 import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_labels_x.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// Turns queue items into the texts of `KezinQueueRow`s. Deadlines come
+/// Turns queue items into the texts of `QueueRow`s. Deadlines come
 /// from the server: this only writes them as a local date and time and as
 /// a distance from [now] (when the page loaded), and picks the markers from
 /// the server's flags `is_overdue` and `deadline_alerted_at`. It computes
@@ -19,16 +19,16 @@ class QueueRowMapper {
   final AdminModerationLocalizations l10n;
   final DateTime now;
 
-  List<KezinQueueRow> rows(List<QueueItem> items) => [
+  List<QueueRow> rows(List<QueueItem> items) => [
     for (final item in items) row(item),
   ];
 
-  KezinQueueRow row(QueueItem item) {
+  QueueRow row(QueueItem item) {
     final deadlines = item.deadlines;
     final category = item.categoryCode;
     final severity = item.severity;
     final nearTerm = deadlines.nearTermDueAt;
-    return KezinQueueRow(
+    return QueueRow(
       id: item.id,
       itemKindLabel: item.itemKind.label(l10n),
       caseNumberLabel: item.caseNumber ?? l10n.queueNoCaseNumber,
@@ -65,7 +65,7 @@ class QueueRowMapper {
       ? null
       : reasons.map((reason) => reason.label(l10n)).join(', ');
 
-  KezinQueueDeadline deadline(
+  QueueDeadline deadline(
     DateTime dueAt, {
     bool overdue = false,
     bool alerted = false,

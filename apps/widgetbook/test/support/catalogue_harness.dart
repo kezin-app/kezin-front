@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -10,7 +10,7 @@ Future<void> pumpCatalogue(WidgetTester tester, String initialRoute) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+    DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
   );
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));

@@ -33,7 +33,7 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('en'),
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         ClientPlansLocalizations.delegate,
@@ -47,8 +47,8 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pump();
 }
 
-KezinButton _retryButton(WidgetTester tester) =>
-    tester.widget<KezinButton>(find.widgetWithText(KezinButton, 'Retry'));
+DsButton _retryButton(WidgetTester tester) =>
+    tester.widget<DsButton>(find.widgetWithText(DsButton, 'Retry'));
 
 void main() {
   usePackageAssets();
@@ -107,7 +107,7 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pump();
 
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(_retryButton(tester).loading, isTrue);
 
     reload.complete(const Right([]));
@@ -142,7 +142,7 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pump();
 
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(_retryButton(tester).loading, isTrue);
 
     reload.complete(const Right(MyEventsList(items: [])));

@@ -1,12 +1,12 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
+import 'package:design_system_widgetbook/src/product/common/product_events_places.dart';
+import 'package:design_system_widgetbook/src/product/common/product_filters_pickers.dart';
+import 'package:design_system_widgetbook/src/product/common/product_folder.dart';
+import 'package:design_system_widgetbook/src/product/common/product_messaging_account.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
-import 'package:kezin_widgetbook/src/product/common/product_events_places.dart';
-import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
-import 'package:kezin_widgetbook/src/product/common/product_folder.dart';
-import 'package:kezin_widgetbook/src/product/common/product_messaging_account.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -21,40 +21,40 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   const families = {
-    'ParticipantRow': KezinParticipantRow,
-    'RequestRow': KezinRequestRow,
-    'ProfileHeader': KezinProfileHeader,
-    'ProfileStats': KezinProfileStats,
-    'ReliabilityCard': KezinReliabilityCard,
-    'AttendanceSummary': KezinAttendanceSummary,
-    'EventCard': KezinEventCard,
-    'AttendanceConfirmation': KezinAttendanceConfirmation,
-    'QRCode': KezinEventQrCode,
-    'LocationCard': KezinLocationCard,
-    'PlaceRoute': KezinPlaceRoute,
-    'NotificationItem': KezinNotificationItem,
-    'MessageBubble': KezinMessageBubble,
-    'MessageComposer': KezinMessageComposer,
-    'AccountMenu': KezinAccountMenu,
-    'OTPLimitDialog': KezinOtpLimitDialog,
-    'AuthHero': KezinAuthHero,
-    'LogoutOptions': KezinLogoutOptions,
-    'RegistrationWall': KezinRegistrationWall,
+    'ParticipantRow': ParticipantRow,
+    'RequestRow': RequestRow,
+    'ProfileHeader': ProfileHeader,
+    'ProfileStats': ProfileStats,
+    'ReliabilityCard': ReliabilityCard,
+    'AttendanceSummary': AttendanceSummary,
+    'EventCard': EventCard,
+    'AttendanceConfirmation': AttendanceConfirmation,
+    'QRCode': EventQrCode,
+    'LocationCard': LocationCard,
+    'PlaceRoute': PlaceRoute,
+    'NotificationItem': NotificationItem,
+    'MessageBubble': MessageBubble,
+    'MessageComposer': MessageComposer,
+    'AccountMenu': AccountMenu,
+    'OTPLimitDialog': OtpLimitDialog,
+    'AuthHero': AuthHero,
+    'LogoutOptions': LogoutOptions,
+    'RegistrationWall': RegistrationWall,
     'GuestWall': GuestWall,
-    'ReportForm': KezinReportForm,
-    'BlockConfirmation': KezinBlockConfirmation,
-    'EventFilterContent': KezinEventFilterContent,
+    'ReportForm': ReportForm,
+    'BlockConfirmation': BlockConfirmation,
+    'EventFilterContent': EventFilterContent,
   };
 
   /// Use cases that show another public widget of the family.
-  const useCaseTypes = {'ReportForm/Sent': KezinReportSent};
+  const useCaseTypes = {'ReportForm/Sent': ReportSent};
 
   List<WidgetbookComponent> components() => [
     ...ProductFolder.components(),
@@ -166,10 +166,10 @@ void main() {
   });
 
   testWidgets('variants map to the component properties', (tester) async {
-    for (final role in KezinParticipantRole.values) {
+    for (final role in ParticipantRole.values) {
       final name = role.name[0].toUpperCase() + role.name.substring(1);
       await pumpCatalogue(tester, '/?path=${path('ParticipantRow', name)}');
-      expect(first<KezinParticipantRow>(tester).role, role, reason: name);
+      expect(first<ParticipantRow>(tester).role, role, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     await pumpCatalogue(
@@ -177,12 +177,12 @@ void main() {
       '/?path=${path('ReliabilityCard', 'Restricted')}',
     );
     expect(
-      first<KezinReliabilityCard>(tester).state,
-      KezinReliabilityState.restricted,
+      first<ReliabilityCard>(tester).state,
+      ReliabilityState.restricted,
     );
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('ProfileHeader', 'Own')}');
-    expect(first<KezinProfileHeader>(tester).view, KezinProfileView.own);
+    expect(first<ProfileHeader>(tester).view, ProfileView.own);
   });
 
   testWidgets('the attendance checkbox reacts to taps', (tester) async {
@@ -190,33 +190,33 @@ void main() {
       tester,
       '/?path=${path('ParticipantRow', 'Attendance')}',
     );
-    expect(first<KezinParticipantRow>(tester).attended, isFalse);
-    first<KezinParticipantRow>(tester).onAttendedChanged?.call(true);
+    expect(first<ParticipantRow>(tester).attended, isFalse);
+    first<ParticipantRow>(tester).onAttendedChanged?.call(true);
     await tester.pump();
-    expect(first<KezinParticipantRow>(tester).attended, isTrue);
+    expect(first<ParticipantRow>(tester).attended, isTrue);
   });
 
   testWidgets('events and places variants map to their properties', (
     tester,
   ) async {
-    for (final status in KezinEventCardStatus.values) {
+    for (final status in EventCardStatus.values) {
       final name = status.name[0].toUpperCase() + status.name.substring(1);
       await pumpCatalogue(tester, '/?path=${path('EventCard', name)}');
-      expect(first<KezinEventCard>(tester).status, status, reason: name);
+      expect(first<EventCard>(tester).status, status, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     await pumpCatalogue(tester, '/?path=${path('LocationCard', 'Selected')}');
-    expect(first<KezinLocationCard>(tester).selected, isTrue);
+    expect(first<LocationCard>(tester).selected, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('PlaceRoute', 'Both')}');
-    final both = first<KezinPlaceRoute>(tester);
+    final both = first<PlaceRoute>(tester);
     expect(both.meetLabel, ProductEventsPlaces.meetLabel);
     expect(both.visitLabel, ProductEventsPlaces.visitLabel);
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('QRCode', 'Inactive')}');
     expect(
-      first<KezinEventQrCode>(tester).state,
-      KezinQrCodeState.inactive,
+      first<EventQrCode>(tester).state,
+      QrCodeState.inactive,
     );
   });
 
@@ -224,19 +224,19 @@ void main() {
     tester,
   ) async {
     await pumpCatalogue(tester, '/?path=${path('EventCard', 'Available')}');
-    expect(first<KezinEventCard>(tester).saved, isFalse);
-    await tester.tap(find.byType(KezinToggleIconButton));
+    expect(first<EventCard>(tester).saved, isFalse);
+    await tester.tap(find.byType(DsToggleIconButton));
     await tester.pump();
-    expect(first<KezinEventCard>(tester).saved, isTrue);
+    expect(first<EventCard>(tester).saved, isTrue);
   });
 
   testWidgets('messaging and account variants map to their properties', (
     tester,
   ) async {
-    for (final type in KezinNotificationType.values) {
+    for (final type in NotificationType.values) {
       final name = type.name[0].toUpperCase() + type.name.substring(1);
       await pumpCatalogue(tester, '/?path=${path('NotificationItem', name)}');
-      expect(first<KezinNotificationItem>(tester).type, type, reason: name);
+      expect(first<NotificationItem>(tester).type, type, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     await pumpCatalogue(
@@ -244,23 +244,23 @@ void main() {
       '/?path=${path('MessageBubble', 'Outgoing Failed')}',
     );
     expect(
-      first<KezinMessageBubble>(tester).delivery,
-      KezinMessageDelivery.failed,
+      first<MessageBubble>(tester).delivery,
+      MessageDelivery.failed,
     );
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(
       tester,
       '/?path=${path('MessageComposer', 'Disabled')}',
     );
-    expect(first<KezinMessageComposer>(tester).enabled, isFalse);
+    expect(first<MessageComposer>(tester).enabled, isFalse);
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('AccountMenu', 'Signed Out')}');
-    expect(first<KezinAccountMenu>(tester).signedIn, isFalse);
+    expect(first<AccountMenu>(tester).signedIn, isFalse);
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(tester, '/?path=${path('OTPLimitDialog', 'Content')}');
     expect(
-      first<KezinOtpLimitDialog>(tester).layout,
-      KezinOtpLimitLayout.content,
+      first<OtpLimitDialog>(tester).layout,
+      OtpLimitLayout.content,
     );
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(
@@ -268,17 +268,17 @@ void main() {
       '/?path=${path('BlockConfirmation', 'Blocked')}',
     );
     expect(
-      first<KezinBlockConfirmation>(tester).status,
-      KezinBlockStatus.blocked,
+      first<BlockConfirmation>(tester).status,
+      BlockStatus.blocked,
     );
   });
 
   testWidgets('the report form keeps the chosen reason', (tester) async {
     await pumpCatalogue(tester, '/?path=${path('ReportForm', 'Form')}');
-    expect(first<KezinReportForm>(tester).selectedReasonId, isNull);
-    first<KezinReportForm>(tester).onReasonChanged('R1');
+    expect(first<ReportForm>(tester).selectedReasonId, isNull);
+    first<ReportForm>(tester).onReasonChanged('R1');
     await tester.pump();
-    expect(first<KezinReportForm>(tester).selectedReasonId, 'R1');
+    expect(first<ReportForm>(tester).selectedReasonId, 'R1');
   });
 
   testWidgets('the event filter content reacts to taps', (tester) async {
@@ -286,9 +286,9 @@ void main() {
       tester,
       '/?path=${path('EventFilterContent', 'Default')}',
     );
-    expect(first<KezinEventFilterContent>(tester).selectedDateId, 'today');
+    expect(first<EventFilterContent>(tester).selectedDateId, 'today');
     await tester.tap(find.text('Завтра'));
     await tester.pump();
-    expect(first<KezinEventFilterContent>(tester).selectedDateId, 'tomorrow');
+    expect(first<EventFilterContent>(tester).selectedDateId, 'tomorrow');
   });
 }

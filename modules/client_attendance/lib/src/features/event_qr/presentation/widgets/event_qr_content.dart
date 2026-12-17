@@ -22,19 +22,19 @@ class EventQrContent extends StatelessWidget {
     final active = code.state == EventQrState.active;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
-        horizontal: KezinSpacing.spacing16,
-        vertical: KezinSpacing.spacing24,
+        horizontal: DsSpacing.spacing16,
+        vertical: DsSpacing.spacing24,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinEventQrCode(
+          EventQrCode(
             data: code.token,
-            state: active ? KezinQrCodeState.active : KezinQrCodeState.inactive,
+            state: active ? QrCodeState.active : QrCodeState.inactive,
           ),
           if (summary != null)
-            KezinAttendanceSummary(
+            AttendanceSummary(
               title: l10n.eventQrMarked(
                 summary.markedCount,
                 summary.totalCount,
@@ -47,7 +47,7 @@ class EventQrContent extends StatelessWidget {
                     },
             )
           else
-            KezinAttendanceSummary(title: l10n.eventQrHint),
+            AttendanceSummary(title: l10n.eventQrHint),
           _WindowText(code: code),
         ],
       ),
@@ -67,8 +67,8 @@ class _WindowText extends StatelessWidget {
       almatyTime(code.validTo),
     ),
     textAlign: TextAlign.center,
-    style: context.kezinText.bodyMedium?.copyWith(
-      color: context.kezinColors.onSurfaceVariant,
+    style: context.dsText.bodyMedium?.copyWith(
+      color: context.dsColors.onSurfaceVariant,
     ),
   );
 }

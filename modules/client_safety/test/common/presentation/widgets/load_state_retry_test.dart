@@ -92,7 +92,7 @@ void main() {
   group('load states', () {
     Future<void> pump(WidgetTester tester, Widget child) => tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -105,8 +105,8 @@ void main() {
       ),
     );
 
-    KezinButton retryButton(WidgetTester tester) =>
-        tester.widget<KezinButton>(find.byType(KezinButton));
+    DsButton retryButton(WidgetTester tester) =>
+        tester.widget<DsButton>(find.byType(DsButton));
 
     for (final (name, build) in [
       (
@@ -139,7 +139,7 @@ void main() {
 
         expect(find.text('No connection'), findsOneWidget);
         expect(retryButton(tester).loading, isTrue);
-        await tester.tap(find.byType(KezinButton), warnIfMissed: false);
+        await tester.tap(find.byType(DsButton), warnIfMissed: false);
         expect(taps, 0);
       });
     }

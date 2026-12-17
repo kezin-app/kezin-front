@@ -38,10 +38,10 @@ class AgeReviewsView extends StatelessWidget {
     );
     bloc.add(const AgeReviewsRefreshedEvent());
     if (decided && context.mounted) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: decision.decidedMessage(context.l10n),
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
       return;
     }
@@ -49,10 +49,10 @@ class AgeReviewsView extends StatelessWidget {
     final failure = decisionBloc.state.failure;
     if (!decided && failure != null && failure.isAgeReviewStale) {
       if (!context.mounted) return;
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.ageReviewMessage(context.l10n),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
     }
   }
@@ -74,7 +74,7 @@ class AgeReviewsView extends StatelessWidget {
     final format = AgeReviewFormatter(l10n);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         ModerationSectionHeader(
           screen: ModerationScreen.ageReviews,
@@ -82,23 +82,23 @@ class AgeReviewsView extends StatelessWidget {
           description: l10n.ageReviewsDescription,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.queueRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               expand: false,
               loading: refreshing,
               onPressed: () => bloc.add(const AgeReviewsRefreshedEvent()),
             ),
           ],
         ),
-        KezinFilterRow(
+        DsFilterRow(
           filters: [
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.ageReviewsColumnStatus,
               options: [
-                KezinSelectOption(value: _all, label: l10n.ageReviewsFilterAll),
+                DsSelectOption(value: _all, label: l10n.ageReviewsFilterAll),
                 for (final status in AgeReviewStatus.values)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: status.name,
                     label: status.label(l10n),
                   ),
@@ -117,10 +117,10 @@ class AgeReviewsView extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.ageReviewsTableLabel,
-            child: KezinTable<AgeReview>(
+            child: DsTable<AgeReview>(
               rows: state.items,
               loading: loading && !refreshing,
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: l10n.ageReviewsEmptyTitle,
                 description: state.filter == null
                     ? l10n.ageReviewsEmptyDescription
@@ -128,7 +128,7 @@ class AgeReviewsView extends StatelessWidget {
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.caseOfflineTitle
                           : l10n.ageReviewsErrorTitle,
@@ -140,60 +140,60 @@ class AgeReviewsView extends StatelessWidget {
                           bloc.add(const AgeReviewsRefreshedEvent()),
                     ),
               columns: [
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnAttempted,
                   width: 136,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     format.birthDate(row.attemptedDateOfBirth),
                   ),
                 ),
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnFirst,
                   width: 136,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     format.birthDate(row.firstDateOfBirth),
                   ),
                 ),
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnReceived,
                   width: 144,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.createdAt)),
+                      DsTableCell.text(format.dateTime(row.createdAt)),
                 ),
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnFlaggedUntil,
                   width: 136,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.date(row.flaggedUntil)),
+                      DsTableCell.text(format.date(row.flaggedUntil)),
                 ),
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnStatus,
                   width: 144,
                   // Text, not a status label: the long statuses wrap instead of
                   // being cut.
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.status.label(l10n)),
+                      DsTableCell.text(row.status.label(l10n)),
                 ),
                 // An open review offers the decisions where a decided one shows
                 // what was decided.
-                KezinTableColumn<AgeReview>(
+                DsTableColumn<AgeReview>(
                   label: l10n.ageReviewsColumnDecision,
                   width: 416,
                   flex: 1,
                   cellBuilder: (context, row) => row.isOpen && state.canDecide
-                      ? KezinTableCell.custom(
+                      ? DsTableCell.custom(
                           _DecisionButtons(
                             receivedAt: format.dateTime(row.createdAt),
                             onDecide: (decision) =>
                                 _decide(context, row, decision),
                           ),
                         )
-                      : KezinTableCell.text(format.decision(row)),
+                      : DsTableCell.text(format.decision(row)),
                 ),
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,
@@ -228,14 +228,14 @@ class _DecisionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Wrap(
-      spacing: KezinSpacing.spacing8,
-      runSpacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
+      runSpacing: DsSpacing.spacing8,
       children: [
         for (final decision in AgeReviewDecision.values)
-          KezinButton(
+          DsButton(
             label: decision.label(l10n),
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
+            type: DsButtonType.outlined,
+            size: DsButtonSize.small,
             expand: false,
             semanticLabel: decision.semantics(l10n, receivedAt),
             onPressed: () => onDecide(decision),

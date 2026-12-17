@@ -88,7 +88,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     final bloc = context.read<EventEditorBloc>();
     final title = kept.title.trim();
     final savedAt = kept.savedAt;
-    final proceed = await KezinAlert.show<bool>(
+    final proceed = await DsAlert.show<bool>(
       context,
       title: l10n.eventEditorDraftOfferTitle,
       description: title.isEmpty || savedAt == null
@@ -100,11 +100,11 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 Localizations.localeOf(context).toLanguageTag(),
               ).format(almatyWallTime(savedAt)),
             ),
-      primaryAction: KezinOverlayAction(
+      primaryAction: DsOverlayAction(
         label: l10n.eventEditorContinueDraft,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.eventEditorNewEvent,
         value: false,
       ),
@@ -124,10 +124,10 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   /// Draft once the Organizer confirmed (4.6 Draft → Deleted).
   void _sayDraftRestored(BuildContext context) {
     final l10n = context.l10n;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: l10n.eventEditorDraftRestored,
-      tone: KezinSnackbarTone.info,
+      tone: DsSnackbarTone.info,
       actionLabel: l10n.eventEditorStartOver,
       onAction: () => unawaited(_confirmStartOver(context)),
     );
@@ -137,17 +137,17 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     final l10n = context.l10n;
     final bloc = context.read<EventEditorBloc>();
     final languageCode = _language(context);
-    final confirmed = await KezinAlert.show<bool>(
+    final confirmed = await DsAlert.show<bool>(
       context,
       title: l10n.eventEditorDeleteDraftTitle,
       description: l10n.eventEditorDeleteDraftDescription,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
+      tone: DsOverlayTone.error,
+      primaryAction: DsOverlayAction(
         label: l10n.eventEditorDeleteDraftConfirm,
         value: true,
         destructive: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.eventEditorCancel,
         value: false,
       ),
@@ -175,16 +175,16 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
       case OrganizingRestrictedFailure(:final reason, :final appealCaseId):
         unawaited(_showRestricted(context, reason, appealCaseId));
       case EventPhotoInvalidFailure():
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.eventEditorPhotoInvalid,
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       default:
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.eventEditorPublishFailed,
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
           actionLabel: l10n.eventEditLoadRetry,
           onAction: () => _publish(context),
         );
@@ -199,14 +199,14 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
       case SuccessStateStatus():
         final saved = state.saved;
         final joined = state.review.joinedCount;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: (saved?.hiddenPendingReview ?? false)
               ? l10n.eventEditorSavedHidden
               : (saved?.participantsNotified ?? false) && joined > 0
               ? l10n.eventEditorSavedNotified(joined)
               : l10n.eventEditorSaved,
-          tone: KezinSnackbarTone.success,
+          tone: DsSnackbarTone.success,
         );
         unawaited(context.router.maybePop(true));
       case ErrorStateStatus(:final failure):
@@ -226,10 +226,10 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
           _ => l10n.eventEditorSaveFailed,
         };
         if (message != null) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: message,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       default:
@@ -243,16 +243,16 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     final l10n = context.l10n;
     final bloc = context.read<EventEditorBloc>();
     if (check.withinTwoHours) {
-      final proceed = await KezinAlert.show<bool>(
+      final proceed = await DsAlert.show<bool>(
         context,
         title: l10n.eventEditLateTitle,
         description: l10n.eventEditLateDescription,
-        tone: KezinOverlayTone.warning,
-        primaryAction: KezinOverlayAction(
+        tone: DsOverlayTone.warning,
+        primaryAction: DsOverlayAction(
           label: l10n.eventEditLateConfirm,
           value: true,
         ),
-        secondaryAction: KezinOverlayAction(
+        secondaryAction: DsOverlayAction(
           label: l10n.eventEditorCancel,
           value: false,
         ),
@@ -263,16 +263,16 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
       }
     }
     if (check.notifiesParticipants && context.mounted) {
-      final proceed = await KezinAlert.show<bool>(
+      final proceed = await DsAlert.show<bool>(
         context,
         title: l10n.eventEditNoticeTitle,
         description: l10n.eventEditNoticeDescription(check.joinedCount),
-        tone: KezinOverlayTone.warning,
-        primaryAction: KezinOverlayAction(
+        tone: DsOverlayTone.warning,
+        primaryAction: DsOverlayAction(
           label: l10n.eventEditNoticeConfirm,
           value: true,
         ),
-        secondaryAction: KezinOverlayAction(
+        secondaryAction: DsOverlayAction(
           label: l10n.eventEditorCancel,
           value: false,
         ),
@@ -291,23 +291,23 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     String? appealCaseId,
   ) async {
     final l10n = context.l10n;
-    final appeal = await KezinAlert.show<bool>(
+    final appeal = await DsAlert.show<bool>(
       context,
       title: l10n.eventEditorRestrictedTitle,
       description: reason ?? l10n.eventEditorRestrictedDescription,
-      tone: KezinOverlayTone.error,
+      tone: DsOverlayTone.error,
       primaryAction: appealCaseId == null
-          ? KezinOverlayAction(
+          ? DsOverlayAction(
               label: l10n.eventEditorRestrictedClose,
               value: false,
             )
-          : KezinOverlayAction(
+          : DsOverlayAction(
               label: l10n.eventEditorRestrictedAppeal,
               value: true,
             ),
       secondaryAction: appealCaseId == null
           ? null
-          : KezinOverlayAction(
+          : DsOverlayAction(
               label: l10n.eventEditorRestrictedClose,
               value: false,
             ),
@@ -398,7 +398,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
           final editing =
               state.phase == EventEditorPhase.editing && published == null;
           return Scaffold(
-            appBar: KezinModalAppBar(
+            appBar: DsModalAppBar(
               title: eventId == null
                   ? l10n.eventEditorTitle
                   : l10n.eventEditTitle,
@@ -432,13 +432,13 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                   : switch (state.phase) {
                       // Nothing loads while the alert waits for an answer.
                       EventEditorPhase.draftOffer => const SizedBox.shrink(),
-                      EventEditorPhase.loading => KezinAnswerPage(
-                        status: KezinAnswerPageStatus.loading,
+                      EventEditorPhase.loading => DsAnswerPage(
+                        status: DsAnswerPageStatus.loading,
                         title: l10n.eventEditorLoadingTitle,
                         description: '',
                       ),
-                      EventEditorPhase.failed => KezinAnswerPage(
-                        status: KezinAnswerPageStatus.error,
+                      EventEditorPhase.failed => DsAnswerPage(
+                        status: DsAnswerPageStatus.error,
                         illustration: StatusIllustration.error,
                         title: l10n.eventEditLoadErrorTitle,
                         description:

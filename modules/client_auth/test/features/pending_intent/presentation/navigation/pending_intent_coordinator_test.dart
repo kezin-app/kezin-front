@@ -79,7 +79,7 @@ void main() {
   Future<void> pumpHost(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
       navigatorKey: navigatorKey,
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,

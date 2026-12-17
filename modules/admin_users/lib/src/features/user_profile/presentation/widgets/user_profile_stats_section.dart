@@ -15,34 +15,34 @@ class UserProfileStatsSection extends StatelessWidget {
     final l10n = context.l10n;
     final attendance = stats.attendanceRatePercent;
     final reliability = stats.reliabilityPercent;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.profileSectionStats,
-      child: KezinCaseFacts(
+      child: CaseFacts(
         minColumnWidth: 200,
         facts: [
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatCreated,
             value: context.formatCount(stats.eventsCreated),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatHeld,
             value: context.formatCount(stats.eventsHeld),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatAttended,
             value: context.formatCount(stats.eventsAttended),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatCancellations,
             value: context.formatCount(stats.cancellations90d),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatAttendance,
             value: attendance == null
                 ? l10n.profileStatNoData
                 : l10n.profileStatPercent(attendance),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileStatReliability,
             value: reliability == null
                 ? l10n.profileStatNoData

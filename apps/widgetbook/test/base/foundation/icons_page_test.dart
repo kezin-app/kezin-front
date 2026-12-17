@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/foundation/icons_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/icons_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../modules/design_system/test/support/package_assets.dart';
@@ -21,14 +21,14 @@ void main() {
       )
       .colorFilter;
 
-  testWidgets('shows one tile per KezinIcons value with its Figma name', (
+  testWidgets('shows one tile per DsIcons value with its Figma name', (
     tester,
   ) async {
-    await pumpPage(tester, const IconsPage(), KezinTheme.light());
+    await pumpPage(tester, const IconsPage(), DsTheme.light());
 
     expect(
       find.byType(TokenTile, skipOffstage: false),
-      findsNWidgets(KezinIcons.values.length),
+      findsNWidgets(DsIcons.values.length),
     );
     expect(
       [
@@ -37,32 +37,32 @@ void main() {
         ))
           tile.figmaName,
       ],
-      [for (final icon in KezinIcons.values) icon.figmaName],
+      [for (final icon in DsIcons.values) icon.figmaName],
     );
-    expectToken('Shared/Icon/Add', 'KezinIcons.add');
-    expectToken('Shared/Icon/Arrow Back', 'KezinIcons.arrowBack');
-    expectToken('Shared/Icon/Feed/Outline', 'KezinIcons.feedOutline');
+    expectToken('Shared/Icon/Add', 'DsIcons.add');
+    expectToken('Shared/Icon/Arrow Back', 'DsIcons.arrowBack');
+    expectToken('Shared/Icon/Feed/Outline', 'DsIcons.feedOutline');
 
-    final icon = tester.widget<KezinIcon>(
+    final icon = tester.widget<DsIcon>(
       find.descendant(
         of: tileOf('Shared/Icon/Arrow Back'),
-        matching: find.byType(KezinIcon),
+        matching: find.byType(DsIcon),
       ),
     );
-    expect(icon.icon, KezinIcons.arrowBack);
+    expect(icon.icon, DsIcons.arrowBack);
     expect(tester.getSize(find.byWidget(icon)), const Size(24, 24));
   });
 
   testWidgets('the glyphs take the on-surface color of the theme', (
     tester,
   ) async {
-    await pumpPage(tester, const IconsPage(), KezinTheme.light());
+    await pumpPage(tester, const IconsPage(), DsTheme.light());
     expect(
       filterOf(tester, 'Shared/Icon/Add'),
       const ColorFilter.mode(Color(0xFF1D1D1D), BlendMode.srcIn),
     );
 
-    await pumpPage(tester, const IconsPage(), KezinTheme.dark());
+    await pumpPage(tester, const IconsPage(), DsTheme.dark());
     await tester.pumpAndSettle();
     expect(
       filterOf(tester, 'Shared/Icon/Add'),
@@ -73,17 +73,17 @@ void main() {
   testWidgets('a glyph loads from the design system package and paints', (
     tester,
   ) async {
-    const icon = KezinIcons.bookmarkFilled;
+    const icon = DsIcons.bookmarkFilled;
     final boundaryKey = GlobalKey();
     await pumpPage(
       tester,
       RepaintBoundary(key: boundaryKey, child: const IconsPage()),
-      KezinTheme.light(),
+      DsTheme.light(),
     );
     await tester.runAsync(
       () => SvgAssetLoader(
         icon.assetPath,
-        packageName: KezinIcons.package,
+        packageName: DsIcons.package,
       ).loadBytes(null),
     );
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
@@ -92,7 +92,7 @@ void main() {
 
     final glyph = find.descendant(
       of: tileOf(icon.figmaName),
-      matching: find.byType(KezinIcon),
+      matching: find.byType(DsIcon),
     );
     await tester.ensureVisible(glyph);
     await tester.pumpAndSettle();

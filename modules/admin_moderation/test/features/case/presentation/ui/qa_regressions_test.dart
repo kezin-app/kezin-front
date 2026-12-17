@@ -16,7 +16,7 @@ final _l10n = l10nOf(const Locale('en'));
 const _queueList = FakeQueueRemoteDataSource.listOp;
 
 Finder _section(String title) => find.byWidgetPredicate(
-  (widget) => widget is KezinCaseSection && widget.title == title,
+  (widget) => widget is CaseSection && widget.title == title,
   description: 'the section "$title"',
 );
 
@@ -33,7 +33,7 @@ Future<AdminTestRouter> _openQueue(WidgetTester tester) async {
 Future<void> _search(WidgetTester tester, String number) async {
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinSearchBar),
+      of: find.byType(DsSearchBar),
       matching: find.byType(EditableText),
     ),
     number,
@@ -170,7 +170,7 @@ void main() {
     await startAs(AdminStaffRole.moderator);
     await _openQueue(tester);
 
-    final table = tester.widget<KezinQueueTable>(find.byType(KezinQueueTable));
+    final table = tester.widget<QueueTable>(find.byType(QueueTable));
     final review = table.rows.firstWhere(
       (row) => row.caseNumberLabel == 'C-2026-0448',
     );

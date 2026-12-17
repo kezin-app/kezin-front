@@ -1,6 +1,6 @@
 import 'package:client_events/src/common/event_view/domain/entities/event_image.dart';
 import 'package:client_events/src/common/event_view/domain/entities/event_organizer_info.dart';
-import 'package:client_events/src/features/event_editor/data/api/event_author/kezin_event_author_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_author/event_author_api.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_author_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/repositories/event_author_repository_impl.dart';
 import 'package:core/core.dart';

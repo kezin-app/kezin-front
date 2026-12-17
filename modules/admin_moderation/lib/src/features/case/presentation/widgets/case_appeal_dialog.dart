@@ -38,7 +38,7 @@ abstract final class CaseAppealDialog {
       ..add(const AppealDecisionResetEvent());
     final templates = context.read<AppealTemplatesBloc>()
       ..add(const AppealTemplatesRequestedEvent());
-    final decided = await KezinDialog.show<bool>(
+    final decided = await DsDialog.show<bool>(
       context,
       builder: (_) => MultiBlocProvider(
         providers: [
@@ -187,23 +187,23 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         final errors = _submitted ? _errors : const <AppealFieldError>{};
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.caseAppealDialogTitle,
             description: l10n.caseAppealDialogDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.caseAppealSubmit,
               closes: false,
               enabled: _outcome != null && !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -211,15 +211,15 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_failureMessage case final message?)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.caseAppealErrorTitle,
                     message: message,
                   ),
-                KezinRadioGroup<AppealOutcome>(
+                DsRadioGroup<AppealOutcome>(
                   groupValue: _outcome,
                   semanticLabel: l10n.caseAppealOutcomeGroup,
                   onChanged: (value) {
@@ -228,13 +228,13 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      KezinRadio<AppealOutcome>(
+                      DsRadio<AppealOutcome>(
                         value: AppealOutcome.upheld,
                         label: AppealOutcome.upheld.label(l10n),
                         description: l10n.caseAppealOutcomeUpheldHint,
                         availability: availability,
                       ),
-                      KezinRadio<AppealOutcome>(
+                      DsRadio<AppealOutcome>(
                         value: AppealOutcome.rejected,
                         label: AppealOutcome.rejected.label(l10n),
                         description: l10n.caseAppealOutcomeRejectedHint,
@@ -243,12 +243,12 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                     ],
                   ),
                 ),
-                KezinSelectField<String>(
+                DsSelectField<String>(
                   label: l10n.caseActionRuleLabel,
                   placeholder: l10n.caseActionRulePlaceholder,
                   options: [
                     for (final rule in ModerationRule.all)
-                      KezinSelectOption(
+                      DsSelectOption(
                         value: rule.code,
                         label: rule.optionLabel(l10n),
                       ),
@@ -269,7 +269,7 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                         }),
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.caseActionReasonLabel,
                   controller: _reason,
                   required: true,
@@ -281,10 +281,10 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                   availability: availability,
                 ),
                 if (templatesState.status.isLoading)
-                  KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+                  DsProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
                 else if (templatesState.failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.caseReplyTemplatesError,
                     primaryActionLabel: l10n.caseReplyTemplatesRetry,
                     onPrimaryAction: () =>
@@ -293,12 +293,12 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                         ),
                   )
                 else
-                  KezinSelectField<String>(
+                  DsSelectField<String>(
                     label: l10n.caseReplyTemplateLabel,
                     placeholder: l10n.caseReplyTemplatePlaceholder,
                     options: [
                       for (final template in offered)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: template.id,
                           label: template.title,
                         ),
@@ -315,7 +315,7 @@ class _CaseAppealDialogContentState extends State<CaseAppealDialogContent> {
                         : (id) => _chooseTemplate(id, templates),
                     availability: availability,
                   ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.caseReplyTextLabel,
                   controller: _text,
                   required: true,

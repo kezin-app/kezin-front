@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_edit/kezin_event_edit_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_edit/event_edit_api.dart'
     as api;
 import 'package:client_events/src/features/event_editor/data/mappers/event_edit_mapper.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';

@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_profile/src/features/profile_photos/data/api/kezin_profile_photos_api.dart';
+import 'package:client_profile/src/features/profile_photos/data/api/profile_photos_api.dart';
 import 'package:client_profile/src/features/profile_photos/data/datasources/profile_photos_remote_data_source.dart';
 import 'package:client_profile/src/features/profile_photos/domain/entities/photo_kind.dart';
 import 'package:client_test_support/src/client_profile/profile/fake_profile_server.dart';

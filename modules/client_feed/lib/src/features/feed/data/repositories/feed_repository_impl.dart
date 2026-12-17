@@ -4,7 +4,7 @@ import 'package:client_feed/src/common/feed_mode/domain/entities/feed_cache_key.
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
-import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
+import 'package:client_feed/src/features/feed/data/api/feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_failure_mapper.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_mapper.dart';

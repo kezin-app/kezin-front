@@ -75,14 +75,14 @@ class _DebugOverlayState extends State<DebugOverlay> {
           widget.child,
         if (widget.talkerEnabled && !_talkerOpen)
           PositionedDirectional(
-            bottom: KezinSpacing.spacing20,
-            end: KezinSpacing.spacing20,
+            bottom: DsSpacing.spacing20,
+            end: DsSpacing.spacing20,
             child: ExcludeFocus(
               excluding: !_laidOut,
-              child: KezinButton(
+              child: DsButton(
                 label: context.l10n.debugTalkerOpen,
                 onPressed: _openTalker,
-                size: KezinButtonSize.small,
+                size: DsButtonSize.small,
                 expand: false,
               ),
             ),

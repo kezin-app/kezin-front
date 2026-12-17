@@ -227,14 +227,14 @@ void main() {
       await startPlacesEnvironment(role);
       await pumpPlaceForm(tester, placeId: placeId, locale: _locale);
 
-      final fields = tester.widgetList<KezinTextField>(
-        find.byType(KezinTextField),
+      final fields = tester.widgetList<DsTextField>(
+        find.byType(DsTextField),
       );
       expect(fields, isNotEmpty);
       for (final field in fields) {
         expect(
           field.availability,
-          KezinFieldAvailability.readOnly,
+          DsFieldAvailability.readOnly,
           reason: field.label,
         );
       }

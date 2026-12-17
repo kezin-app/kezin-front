@@ -19,11 +19,11 @@ const _archive = FakeStopWordRemoteDataSource.archiveOp;
 
 final _l10n = moderationL10n(const Locale('en'));
 
-Finder _dialog() => find.byType(KezinDialog<bool>);
+Finder _dialog() => find.byType(DsDialog<bool>);
 
 Finder _dialogButton(String label) => find.descendant(
   of: _dialog(),
-  matching: find.widgetWithText(KezinButton, label),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Finder _dialogField(int index) => find
@@ -35,7 +35,7 @@ Future<void> _tapRowButton(
   String label, {
   int row = 0,
 }) async {
-  final button = find.widgetWithText(KezinButton, label).at(row);
+  final button = find.widgetWithText(DsButton, label).at(row);
   await tester.ensureVisible(button);
   await tester.pump();
   await tester.tap(button);
@@ -43,7 +43,7 @@ Future<void> _tapRowButton(
 }
 
 Future<void> _openAdd(WidgetTester tester, {String term = 'new term'}) async {
-  await tester.tap(find.widgetWithText(KezinButton, _l10n.stopWordsAdd));
+  await tester.tap(find.widgetWithText(DsButton, _l10n.stopWordsAdd));
   await settleAdmin(tester);
   await tester.enterText(_dialogField(0), term);
   await tester.pump();
@@ -92,7 +92,7 @@ void main() {
         size: adminWideContentSize,
         locale: locale,
       );
-      final edits = find.widgetWithText(KezinButton, l10n.stopWordEdit);
+      final edits = find.widgetWithText(DsButton, l10n.stopWordEdit);
       expect(edits, findsNWidgets(8));
       await chooseFilter(
         tester,
@@ -132,12 +132,12 @@ void main() {
       settle: false,
     );
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.widgetWithText(KezinButton, _l10n.stopWordEdit), findsNothing);
+    expect(find.widgetWithText(DsButton, _l10n.stopWordEdit), findsNothing);
     expect(find.text(_l10n.stopWordsEmptyTitle), findsNothing);
     FakeCallControl.instance.release(_list);
     await settleAdmin(tester);
     expect(
-      find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+      find.widgetWithText(DsButton, _l10n.stopWordEdit),
       findsNWidgets(8),
     );
   });
@@ -150,11 +150,11 @@ void main() {
       beforePump: () => FakeCallControl.instance.failNext(_list),
     );
     expect(find.text(_l10n.stopWordsErrorTitle), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.caseRetry));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.caseRetry));
     await settleAdmin(tester);
     expect(find.text(_l10n.stopWordsErrorTitle), findsNothing);
     expect(
-      find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+      find.widgetWithText(DsButton, _l10n.stopWordEdit),
       findsNWidgets(8),
     );
   });
@@ -175,10 +175,10 @@ void main() {
   testWidgets('a failed reload keeps the terms on the screen', (tester) async {
     await _pump(tester);
     FakeCallControl.instance.failNext(_list);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.queueRefresh));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.queueRefresh));
     await settleAdmin(tester);
     expect(
-      find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+      find.widgetWithText(DsButton, _l10n.stopWordEdit),
       findsNWidgets(8),
     );
     expect(find.text(_l10n.stopWordsErrorTitle), findsNothing);
@@ -204,7 +204,7 @@ void main() {
       expect(_dialog(), findsNothing);
       expect(find.text(_l10n.stopWordAdded), findsOneWidget);
       expect(
-        find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+        find.widgetWithText(DsButton, _l10n.stopWordEdit),
         findsNWidgets(9),
       );
     });
@@ -235,7 +235,7 @@ void main() {
       expect(_dialog(), findsNothing);
       expect(FakeCallControl.instance.calls(_create), 0);
       expect(
-        find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+        find.widgetWithText(DsButton, _l10n.stopWordEdit),
         findsNWidgets(8),
       );
     });
@@ -323,7 +323,7 @@ void main() {
       expect(_dialog(), findsNothing);
       expect(find.text(_l10n.stopWordRemoved), findsOneWidget);
       expect(
-        find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+        find.widgetWithText(DsButton, _l10n.stopWordEdit),
         findsNWidgets(7),
       );
     });
@@ -355,7 +355,7 @@ void main() {
       expect(_dialog(), findsNothing);
       expect(FakeCallControl.instance.calls(_archive), 0);
       expect(
-        find.widgetWithText(KezinButton, _l10n.stopWordEdit),
+        find.widgetWithText(DsButton, _l10n.stopWordEdit),
         findsNWidgets(8),
       );
     });
@@ -370,7 +370,7 @@ void main() {
       expect(find.text(_l10n.stopWordRemoved), findsOneWidget);
       // Removed terms leave the list: nothing to edit or delete again.
       expect(
-        find.widgetWithText(KezinButton, _l10n.stopWordRemove),
+        find.widgetWithText(DsButton, _l10n.stopWordRemove),
         findsNWidgets(7),
       );
     });
@@ -380,7 +380,7 @@ void main() {
     await _pump(tester);
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, _l10n.queueRefresh),
       operation: _list,
     );
   });
@@ -389,7 +389,7 @@ void main() {
     await _pump(tester);
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, _l10n.queueRefresh),
       operation: _list,
       failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
     );

@@ -1,4 +1,4 @@
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_document.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_state.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/settings_data.dart';

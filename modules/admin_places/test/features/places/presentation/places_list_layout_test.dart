@@ -37,7 +37,7 @@ void main() {
       await tester.pump();
 
       final scrollables = find.descendant(
-        of: find.byWidgetPredicate((widget) => widget is KezinTable),
+        of: find.byWidgetPredicate((widget) => widget is DsTable),
         matching: find.byWidgetPredicate(
           (widget) =>
               widget is Scrollable &&
@@ -55,12 +55,12 @@ void main() {
     ) async {
       await startPlacesEnvironment(AdminStaffRole.moderator);
       await pumpPlaceList(tester, locale: locale);
-      expect(find.byType(KezinTableRowMenu), findsNothing);
+      expect(find.byType(DsTableRowMenu), findsNothing);
       // The content area of the 1280 page with the sidebar open.
       tester.view.physicalSize = const Size(952, 900);
       await tester.pump();
 
-      final table = find.byWidgetPredicate((widget) => widget is KezinTable);
+      final table = find.byWidgetPredicate((widget) => widget is DsTable);
       for (final state in tester.stateList<ScrollableState>(
         find.descendant(
           of: table,
@@ -76,7 +76,7 @@ void main() {
       await tester.tap(
         find.byWidgetPredicate(
           (widget) =>
-              widget is KezinIconButton &&
+              widget is DsIconButton &&
               widget.semanticLabel ==
                   l10n.placesActionsSemantics(SeededPlaces.lake),
         ),

@@ -23,7 +23,7 @@ abstract final class AgeReviewDecisionDialog {
   }) async {
     final bloc = context.read<AgeReviewDecisionBloc>()
       ..add(const AgeReviewDecisionResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -116,18 +116,18 @@ class _AgeReviewDecisionDialogContentState
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: decision.title(l10n),
             description: decision.description(l10n),
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: decision.label(l10n),
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -135,9 +135,9 @@ class _AgeReviewDecisionDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.ageReviewNoteLabel,
                   controller: _note,
                   required: true,
@@ -145,12 +145,12 @@ class _AgeReviewDecisionDialogContentState
                   errorText: _noteInvalid ? l10n.ageReviewNoteError : null,
                   maxLength: AgeReviewRules.noteMaxLength,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.ageReviewErrorTitle,
                     message: _failureMessage,
                   ),

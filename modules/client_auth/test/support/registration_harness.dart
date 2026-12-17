@@ -200,7 +200,7 @@ class RegistrationHarness {
               RegistrationRoute(),
             ]),
           ),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,

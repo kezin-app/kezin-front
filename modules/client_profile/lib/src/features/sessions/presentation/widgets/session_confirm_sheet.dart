@@ -21,7 +21,7 @@ abstract final class SessionConfirmSheet {
     required SessionsEvent event,
   }) {
     final bloc = context.read<SessionsBloc>();
-    return KezinBottomSheet.show<void>(
+    return DsBottomSheet.show<void>(
       context,
       useRootNavigator: true,
       builder: (_) => BlocProvider.value(
@@ -61,12 +61,12 @@ class _Content extends StatelessWidget {
           Navigator.of(context).pop();
         }
       },
-      builder: (context, state) => KezinBottomSheet<void>(
-        type: KezinBottomSheetType.alert,
+      builder: (context, state) => DsBottomSheet<void>(
+        type: DsBottomSheetType.alert,
         title: title,
         content: message,
-        tone: KezinOverlayTone.error,
-        primaryAction: KezinOverlayAction<void>(
+        tone: DsOverlayTone.error,
+        primaryAction: DsOverlayAction<void>(
           label: action,
           destructive: true,
           closes: false,
@@ -74,7 +74,7 @@ class _Content extends StatelessWidget {
           enabled: !state.busy,
           onPressed: () => bloc.add(event),
         ),
-        secondaryAction: KezinOverlayAction<void>(
+        secondaryAction: DsOverlayAction<void>(
           label: context.l10n.dismiss,
           enabled: !state.busy,
         ),

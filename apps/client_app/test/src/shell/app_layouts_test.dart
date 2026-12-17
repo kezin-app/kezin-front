@@ -193,7 +193,7 @@ void main() {
 
     await tapVisible(
       tester,
-      find.widgetWithText(KezinButton, l10n.appUpdateAction),
+      find.widgetWithText(DsButton, l10n.appUpdateAction),
     );
 
     expect(find.text(l10n.appUpdateStoreFailedDescription), findsOneWidget);

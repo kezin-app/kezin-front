@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -58,17 +58,16 @@ abstract final class NavigationFolder {
   };
 
   /// Figma `Appearance` × `Layout` of `Shared/Tabs`.
-  static const Map<String, (KezinTabsAppearance, KezinTabsLayout)>
-  tabsAppearances = {
-    'Primary Fixed': (KezinTabsAppearance.primary, KezinTabsLayout.fixed),
+  static const Map<String, (DsTabsAppearance, DsTabsLayout)> tabsAppearances = {
+    'Primary Fixed': (DsTabsAppearance.primary, DsTabsLayout.fixed),
     'Primary Scrollable': (
-      KezinTabsAppearance.primary,
-      KezinTabsLayout.scrollable,
+      DsTabsAppearance.primary,
+      DsTabsLayout.scrollable,
     ),
-    'Filled Fixed': (KezinTabsAppearance.filled, KezinTabsLayout.fixed),
+    'Filled Fixed': (DsTabsAppearance.filled, DsTabsLayout.fixed),
     'Filled Scrollable': (
-      KezinTabsAppearance.filled,
-      KezinTabsLayout.scrollable,
+      DsTabsAppearance.filled,
+      DsTabsLayout.scrollable,
     ),
   };
 
@@ -82,30 +81,30 @@ abstract final class NavigationFolder {
   };
 
   /// Figma `Layout` × `Selection` of `Shared/NavigationItem`.
-  static const Map<String, (KezinNavigationItemLayout, bool)> itemVariants = {
-    'Horizontal Unselected': (KezinNavigationItemLayout.horizontal, false),
-    'Horizontal Selected': (KezinNavigationItemLayout.horizontal, true),
-    'Vertical Unselected': (KezinNavigationItemLayout.vertical, false),
-    'Vertical Selected': (KezinNavigationItemLayout.vertical, true),
+  static const Map<String, (DsNavigationItemLayout, bool)> itemVariants = {
+    'Horizontal Unselected': (DsNavigationItemLayout.horizontal, false),
+    'Horizontal Selected': (DsNavigationItemLayout.horizontal, true),
+    'Vertical Unselected': (DsNavigationItemLayout.vertical, false),
+    'Vertical Selected': (DsNavigationItemLayout.vertical, true),
   };
 
   /// Figma `Layout` of `Shared/Breadcrumbs`.
-  static const Map<String, KezinBreadcrumbsLayout> breadcrumbsVariants = {
-    'Full': KezinBreadcrumbsLayout.full,
-    'Collapsed': KezinBreadcrumbsLayout.collapsed,
+  static const Map<String, DsBreadcrumbsLayout> breadcrumbsVariants = {
+    'Full': DsBreadcrumbsLayout.full,
+    'Collapsed': DsBreadcrumbsLayout.collapsed,
   };
 
   /// Figma `Orientation` × `Current` × `Validation` of `Shared/Stepper`.
-  static const Map<String, (KezinStepperOrientation, int, bool)>
-  stepperVariants = {
-    'Horizontal 1': (KezinStepperOrientation.horizontal, 0, false),
-    'Horizontal 2': (KezinStepperOrientation.horizontal, 1, false),
-    'Horizontal 3': (KezinStepperOrientation.horizontal, 2, false),
-    'Horizontal 2 Error': (KezinStepperOrientation.horizontal, 1, true),
-    'Vertical 1': (KezinStepperOrientation.vertical, 0, false),
-    'Vertical 2': (KezinStepperOrientation.vertical, 1, false),
-    'Vertical 3': (KezinStepperOrientation.vertical, 2, false),
-  };
+  static const Map<String, (DsStepperOrientation, int, bool)> stepperVariants =
+      {
+        'Horizontal 1': (DsStepperOrientation.horizontal, 0, false),
+        'Horizontal 2': (DsStepperOrientation.horizontal, 1, false),
+        'Horizontal 3': (DsStepperOrientation.horizontal, 2, false),
+        'Horizontal 2 Error': (DsStepperOrientation.horizontal, 1, true),
+        'Vertical 1': (DsStepperOrientation.vertical, 0, false),
+        'Vertical 2': (DsStepperOrientation.vertical, 1, false),
+        'Vertical 3': (DsStepperOrientation.vertical, 2, false),
+      };
 
   /// Figma `Current` of `Shared/StepIndicator` (0-based).
   static const Map<String, int> indicatorVariants = {'1': 0, '2': 1, '3': 2};
@@ -167,16 +166,16 @@ abstract final class NavigationFolder {
                 width: ActionKnobs.width(context),
                 child: SelectionValueHost<int>(
                   initialValue: index,
-                  builder: (context, value, onChanged) => KezinTabs(
+                  builder: (context, value, onChanged) => DsTabs(
                     tabs: [
                       for (var i = 0; i < count; i++)
-                        KezinTab(
+                        DsTab(
                           label: long ? '$longTabLabel ${i + 1}' : tabLabels[i],
-                          icon: icons ? KezinIcons.feedOutline : null,
+                          icon: icons ? DsIcons.feedOutline : null,
                           badge: badge && i == 1
-                              ? const KezinBadge.dot(
-                                  size: KezinBadgeSize.small,
-                                  tone: KezinBadgeTone.error,
+                              ? const DsBadge.dot(
+                                  size: DsBadgeSize.small,
+                                  tone: DsBadgeTone.error,
                                   semanticLabel: badgeLabel,
                                 )
                               : null,
@@ -205,28 +204,28 @@ abstract final class NavigationFolder {
           builder: (context) {
             final enabled = ActionKnobs.enabled(context);
             final badge = _badge(context);
-            final vertical = layout == KezinNavigationItemLayout.vertical;
+            final vertical = layout == DsNavigationItemLayout.vertical;
             return ActionStage(
               width: ActionKnobs.width(context),
               child: SelectionValueHost<bool>(
                 initialValue: selected,
                 builder: (context, value, onChanged) => SizedBox(
-                  width: vertical ? KezinSize.navigationRail : null,
-                  child: KezinNavigationItem(
+                  width: vertical ? DsSize.navigationRail : null,
+                  child: DsNavigationItem(
                     label: itemLabel,
-                    icon: KezinIcons.feedOutline,
-                    selectedIcon: KezinIcons.feedFilled,
+                    icon: DsIcons.feedOutline,
+                    selectedIcon: DsIcons.feedFilled,
                     selected: value,
                     layout: layout,
                     badge: !badge
                         ? null
                         : vertical
-                        ? const KezinBadge.dot(
-                            size: KezinBadgeSize.small,
-                            tone: KezinBadgeTone.error,
+                        ? const DsBadge.dot(
+                            size: DsBadgeSize.small,
+                            tone: DsBadgeTone.error,
                             semanticLabel: badgeLabel,
                           )
-                        : const KezinBadge.count(3),
+                        : const DsBadge.count(3),
                     onPressed: enabled ? () => onChanged(!value) : null,
                   ),
                 ),
@@ -246,10 +245,10 @@ abstract final class NavigationFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinBreadcrumbs(
+            child: DsBreadcrumbs(
               items: [
                 for (final label in breadcrumbLabels)
-                  KezinBreadcrumb(label: label, onPressed: () {}),
+                  DsBreadcrumb(label: label, onPressed: () {}),
               ],
               current: context.knobs.string(
                 // Widgetbook knob name. hardcoded-ui-text: allow
@@ -278,10 +277,9 @@ abstract final class NavigationFolder {
             );
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinStepper(
+              child: DsStepper(
                 steps: [
-                  for (var i = 0; i < count; i++)
-                    KezinStep(title: stepTitles[i]),
+                  for (var i = 0; i < count; i++) DsStep(title: stepTitles[i]),
                 ],
                 currentIndex: current,
                 orientation: orientation,
@@ -303,7 +301,7 @@ abstract final class NavigationFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinStepIndicator(
+            child: DsStepIndicator(
               count: _count(context, current),
               currentIndex: current,
             ),
@@ -326,10 +324,10 @@ abstract final class NavigationFolder {
               width: ActionKnobs.width(context),
               child: SelectionValueHost<bool>(
                 initialValue: selected,
-                builder: (context, value, onChanged) => KezinNavigationTab(
+                builder: (context, value, onChanged) => DsNavigationTab(
                   label: itemLabel,
                   selected: value,
-                  badge: badge ? const KezinBadge.count(3) : null,
+                  badge: badge ? const DsBadge.count(3) : null,
                   onPressed: enabled ? () => onChanged(!value) : null,
                 ),
               ),

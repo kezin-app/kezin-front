@@ -42,10 +42,10 @@ class StopWordsView extends StatelessWidget {
     if (!added) return;
     bloc.add(const StopWordsRefreshedEvent());
     if (context.mounted) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: context.l10n.stopWordAdded,
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
     }
   }
@@ -57,20 +57,20 @@ class StopWordsView extends StatelessWidget {
     bloc.add(const StopWordsRefreshedEvent());
     if (!context.mounted) return;
     if (edited) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: context.l10n.stopWordSaved,
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
       return;
     }
     // Removed meanwhile: the list reloaded, and says why.
     final failure = updateBloc.state.failure;
     if (failure != null && failure.isStopWordStale) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.stopWordMessage(context.l10n),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
     }
   }
@@ -82,19 +82,19 @@ class StopWordsView extends StatelessWidget {
     bloc.add(const StopWordsRefreshedEvent());
     if (!context.mounted) return;
     if (removed) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: context.l10n.stopWordRemoved,
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
       return;
     }
     final failure = archiveBloc.state.failure;
     if (failure != null && failure.isStopWordStale) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.stopWordMessage(context.l10n),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
     }
   }
@@ -121,7 +121,7 @@ class StopWordsView extends StatelessWidget {
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         ModerationSectionHeader(
           screen: ModerationScreen.stopWords,
@@ -129,29 +129,29 @@ class StopWordsView extends StatelessWidget {
           description: l10n.stopWordsDescription,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.queueRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               expand: false,
               loading: refreshing,
               onPressed: () => bloc.add(const StopWordsRefreshedEvent()),
             ),
             if (state.canEdit)
-              KezinButton(
+              DsButton(
                 label: l10n.stopWordsAdd,
                 expand: false,
                 onPressed: () => _add(context),
               ),
           ],
         ),
-        KezinFilterRow(
+        DsFilterRow(
           filters: [
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.stopWordsColumnLanguage,
               options: [
-                KezinSelectOption(value: _all, label: l10n.stopWordsFilterAll),
+                DsSelectOption(value: _all, label: l10n.stopWordsFilterAll),
                 for (final language in StopWordLanguage.values)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: language.name,
                     label: language.label(l10n),
                   ),
@@ -164,12 +164,12 @@ class StopWordsView extends StatelessWidget {
                 ),
               ),
             ),
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.stopWordsColumnSeverity,
               options: [
-                KezinSelectOption(value: _all, label: l10n.stopWordsFilterAll),
+                DsSelectOption(value: _all, label: l10n.stopWordsFilterAll),
                 for (final severity in StopWordSeverity.values)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: severity.name,
                     label: severity.label(l10n),
                   ),
@@ -193,12 +193,12 @@ class StopWordsView extends StatelessWidget {
               builder: (context, constraints) {
                 final compact =
                     constraints.maxWidth < _dataWidth + _buttonsWidth;
-                return KezinTable<StopWord>(
+                return DsTable<StopWord>(
                   rows: state.items,
                   loading: loading && !refreshing,
                   sortColumnIndex: sorted,
                   sortAscending: state.ascending,
-                  empty: KezinTableMessage(
+                  empty: DsTableMessage(
                     title: l10n.stopWordsEmptyTitle,
                     description:
                         state.language == null && state.severity == null
@@ -207,7 +207,7 @@ class StopWordsView extends StatelessWidget {
                   ),
                   error: failure == null
                       ? null
-                      : KezinTableMessage(
+                      : DsTableMessage(
                           title: offline
                               ? l10n.caseOfflineTitle
                               : l10n.stopWordsErrorTitle,
@@ -219,33 +219,32 @@ class StopWordsView extends StatelessWidget {
                               bloc.add(const StopWordsRefreshedEvent()),
                         ),
                   columns: [
-                    KezinTableColumn<StopWord>(
+                    DsTableColumn<StopWord>(
                       label: l10n.stopWordsColumnTerm,
                       width: 152,
                       flex: 1,
                       onSort: () => bloc.add(
                         const StopWordsSortChangedEvent(StopWordSortKey.term),
                       ),
-                      cellBuilder: (context, row) =>
-                          KezinTableCell.text(row.term),
+                      cellBuilder: (context, row) => DsTableCell.text(row.term),
                     ),
-                    KezinTableColumn<StopWord>(
+                    DsTableColumn<StopWord>(
                       label: l10n.stopWordsColumnLanguage,
                       width: 128,
                       cellBuilder: (context, row) =>
-                          KezinTableCell.text(row.language.label(l10n)),
+                          DsTableCell.text(row.language.label(l10n)),
                     ),
-                    KezinTableColumn<StopWord>(
+                    DsTableColumn<StopWord>(
                       label: l10n.stopWordsColumnSeverity,
                       width: 160,
-                      cellBuilder: (context, row) => KezinTableCell.status(
-                        KezinStatusLabel(
+                      cellBuilder: (context, row) => DsTableCell.status(
+                        DsStatusLabel(
                           label: row.severity.label(l10n),
                           tone: row.severity.tone,
                         ),
                       ),
                     ),
-                    KezinTableColumn<StopWord>(
+                    DsTableColumn<StopWord>(
                       label: l10n.stopWordsColumnAdded,
                       width: 200,
                       onSort: () => bloc.add(
@@ -254,9 +253,9 @@ class StopWordsView extends StatelessWidget {
                         ),
                       ),
                       cellBuilder: (context, row) =>
-                          KezinTableCell.text(format.added(row)),
+                          DsTableCell.text(format.added(row)),
                     ),
-                    KezinTableColumn<StopWord>(
+                    DsTableColumn<StopWord>(
                       label: l10n.stopWordsColumnUpdated,
                       width: 200,
                       onSort: () => bloc.add(
@@ -265,10 +264,10 @@ class StopWordsView extends StatelessWidget {
                         ),
                       ),
                       cellBuilder: (context, row) =>
-                          KezinTableCell.text(format.updated(row)),
+                          DsTableCell.text(format.updated(row)),
                     ),
                     if (state.canEdit)
-                      KezinTableColumn<StopWord>(
+                      DsTableColumn<StopWord>(
                         label: l10n.stopWordsColumnActions,
                         width: compact ? _menuWidth : _buttonsWidth,
                         cellBuilder: (context, row) => StopWordActionsCell(
@@ -281,7 +280,7 @@ class StopWordsView extends StatelessWidget {
                   ],
                   pagination: state.totalPages <= 1
                       ? null
-                      : KezinDesktopPagination(
+                      : DsDesktopPagination(
                           currentIndex: (state.page - 1).clamp(
                             0,
                             state.totalPages - 1,

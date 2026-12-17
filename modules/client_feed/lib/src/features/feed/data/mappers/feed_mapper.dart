@@ -1,5 +1,4 @@
-import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart'
-    as api;
+import 'package:client_feed/src/features/feed/data/api/feed_api.dart' as api;
 import 'package:client_feed/src/features/feed/domain/entities/feed_card.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_image.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_organizer.dart';

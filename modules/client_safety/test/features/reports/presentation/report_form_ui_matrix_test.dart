@@ -37,7 +37,7 @@ Future<void> _choose(WidgetTester tester, String label) async {
 }
 
 bool _submitEnabled(WidgetTester tester, ClientSafetyLocalizations l10n) =>
-    tester.widget<KezinButton>(_submit(l10n)).onPressed != null;
+    tester.widget<DsButton>(_submit(l10n)).onPressed != null;
 
 Future<void> _fillValid(
   WidgetTester tester,
@@ -45,7 +45,7 @@ Future<void> _fillValid(
   String category = 'Spam',
 }) async {
   await _choose(tester, category);
-  await enterIn(tester, KezinTextArea, _longEnough);
+  await enterIn(tester, DsTextArea, _longEnough);
 }
 
 void main() {
@@ -70,21 +70,21 @@ void main() {
           );
           // BRQ-11 S1 step 2: a category, 20-1000 characters, up to three
           // screenshots, "happened offline", "may contact me".
-          expect(find.byType(KezinReportForm), findsOneWidget);
-          expect(find.byType(KezinRadio<String>), findsWidgets);
-          expect(find.byType(KezinTextArea), findsOneWidget);
+          expect(find.byType(ReportForm), findsOneWidget);
+          expect(find.byType(DsRadio<String>), findsWidgets);
+          expect(find.byType(DsTextArea), findsOneWidget);
           expect(find.text(l.reportFormScreenshots), findsOneWidget);
           expect(find.text(l.reportFormOffline), findsOneWidget);
           expect(find.text(l.reportFormContact), findsOneWidget);
           // The offline date field only after the box is ticked (A4 of the
           // form: "happened offline (with date)").
-          expect(find.byType(KezinDateField), findsNothing);
+          expect(find.byType(DsDateField), findsNothing);
           // Consents are checkboxes, never switches (project design rule).
-          expect(find.byType(KezinCheckbox), findsNWidgets(2));
-          expect(find.byType(KezinSwitch), findsNothing);
+          expect(find.byType(DsCheckbox), findsNWidgets(2));
+          expect(find.byType(DsSwitch), findsNothing);
           // Nothing is chosen yet: submit disabled (A2).
           expect(
-            tester.widget<KezinButton>(_submit(l)).onPressed,
+            tester.widget<DsButton>(_submit(l)).onPressed,
             isNull,
           );
           // "Also block" is only for a message with an author (BRQ-09 A8).
@@ -128,7 +128,7 @@ void main() {
       );
       expect(find.text(l10n.reportFormAlsoBlock), findsOneWidget);
       expect(find.text('Aigerim'), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNWidgets(3));
+      expect(find.byType(DsCheckbox), findsNWidgets(3));
     });
   });
 
@@ -145,7 +145,7 @@ void main() {
       await _choose(tester, 'Spam');
       expect(find.text(l10n.reportFormEmergencyTitle), findsNothing);
       await _choose(tester, 'Threat or dangerous behavior');
-      await enterIn(tester, KezinTextArea, _longEnough);
+      await enterIn(tester, DsTextArea, _longEnough);
       expect(_submitEnabled(tester, l10n), isTrue);
     });
 
@@ -182,7 +182,7 @@ void main() {
           find.text(l10n.reportFormDepicted),
           isImage ? findsOneWidget : findsNothing,
         );
-        expect(find.byType(KezinSwitch), findsNothing);
+        expect(find.byType(DsSwitch), findsNothing);
       });
     }
 
@@ -196,7 +196,7 @@ void main() {
       );
       await _choose(tester, 'My image is published without consent');
       await tester.tap(find.text(l10n.reportFormDepicted));
-      await enterIn(tester, KezinTextArea, _longEnough);
+      await enterIn(tester, DsTextArea, _longEnough);
       await tester.tap(_submit(l10n));
       await settleClient(tester);
       expect(server.reportsFiled.single.isDepictedPerson, isTrue);
@@ -212,7 +212,7 @@ void main() {
         size: tallPhone,
       );
       await _choose(tester, 'My image is published without consent');
-      await enterIn(tester, KezinTextArea, _longEnough);
+      await enterIn(tester, DsTextArea, _longEnough);
       await tester.tap(_submit(l10n));
       await settleClient(tester);
       expect(server.reportsFiled.single.isDepictedPerson, isFalse);
@@ -227,16 +227,16 @@ void main() {
       await startEnv(tester, member);
       await pumpSafety(tester, _path(ReportTargetKind.event), size: tallPhone);
       expect(_submitEnabled(tester, l10n), isFalse);
-      await enterIn(tester, KezinTextArea, _longEnough);
+      await enterIn(tester, DsTextArea, _longEnough);
       expect(_submitEnabled(tester, l10n), isFalse, reason: 'no category');
       await _choose(tester, 'Spam');
       expect(_submitEnabled(tester, l10n), isTrue);
-      await enterIn(tester, KezinTextArea, 'too short');
+      await enterIn(tester, DsTextArea, 'too short');
       expect(_submitEnabled(tester, l10n), isFalse);
       expect(find.text(l10n.reportFormCommentTooShort), findsOneWidget);
-      await enterIn(tester, KezinTextArea, '   ${' ' * 30}x   ');
+      await enterIn(tester, DsTextArea, '   ${' ' * 30}x   ');
       expect(_submitEnabled(tester, l10n), isFalse, reason: 'only spaces');
-      await enterIn(tester, KezinTextArea, longText('word ', 1000));
+      await enterIn(tester, DsTextArea, longText('word ', 1000));
       expect(_submitEnabled(tester, l10n), isTrue);
     });
 
@@ -248,12 +248,12 @@ void main() {
       await _fillValid(tester, l10n);
       await tester.tap(find.text(l10n.reportFormOffline));
       await tester.pump();
-      expect(find.byType(KezinDateField), findsOneWidget);
+      expect(find.byType(DsDateField), findsOneWidget);
       expect(find.text(l10n.reportFormNoteOffline), findsOneWidget);
       expect(_submitEnabled(tester, l10n), isFalse);
       await tester.tap(find.text(l10n.reportFormOffline));
       await tester.pump();
-      expect(find.byType(KezinDateField), findsNothing);
+      expect(find.byType(DsDateField), findsNothing);
       expect(_submitEnabled(tester, l10n), isTrue);
     });
 
@@ -284,7 +284,7 @@ void main() {
       await tester.tap(find.text(l10n.reportFormContact));
       await tester.tap(_submit(l10n));
       await settleClient(tester);
-      expect(find.byType(KezinReportForm), findsNothing);
+      expect(find.byType(ReportForm), findsNothing);
       expect(find.text(l10n.reportSentTitle), findsOneWidget);
       final due = server.cases.values.last.dueAt;
       expect(
@@ -402,7 +402,7 @@ void main() {
           _ => l10n.reportFormErrorGeneric,
         };
         expect(find.text(expected), findsOneWidget);
-        expect(find.byType(KezinReportForm), findsOneWidget);
+        expect(find.byType(ReportForm), findsOneWidget);
         expect(find.text(l10n.reportSentTitle), findsNothing);
       });
     }
@@ -511,7 +511,7 @@ void main() {
         operation: FakeReportsRemoteDataSource.createOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinReportForm), findsOneWidget);
+      expect(find.byType(ReportForm), findsOneWidget);
     });
 
     testWidgets('evidence upload progress is the loading of submit: success', (
@@ -536,7 +536,7 @@ void main() {
         operation: FakeEvidenceRemoteDataSource.createUploadOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinReportForm), findsOneWidget);
+      expect(find.byType(ReportForm), findsOneWidget);
     });
 
     testWidgets('add screenshots shows no spinner and no request', (
@@ -563,13 +563,13 @@ void main() {
         );
         await pumpSafety(tester, _path(ReportTargetKind.event));
         expect(find.text(l10n.reportFormOfflineTitle), findsOneWidget);
-        expect(find.byType(KezinReportForm), findsNothing);
+        expect(find.byType(ReportForm), findsNothing);
         await expectActionLoadsOnItsButton(
           tester,
           button: buttonLabelled(l10n.reportFormRetry),
           operation: FakeReportsRemoteDataSource.categoriesOp,
         );
-        expect(find.byType(KezinReportForm), findsOneWidget);
+        expect(find.byType(ReportForm), findsOneWidget);
       },
     );
 
@@ -595,7 +595,7 @@ void main() {
     ) async {
       await startEnv(tester, guest);
       await pumpSafety(tester, _path(ReportTargetKind.event));
-      expect(find.byType(KezinReportForm), findsNothing);
+      expect(find.byType(ReportForm), findsNothing);
     });
   });
 
@@ -613,7 +613,7 @@ void main() {
           authorName: longText('Aigerim-Zhumabekova ', 60),
         ),
       );
-      expect(find.byType(KezinReportForm), findsOneWidget);
+      expect(find.byType(ReportForm), findsOneWidget);
     });
   });
 }

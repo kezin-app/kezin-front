@@ -1,8 +1,7 @@
 // The contract lives in the module's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart'
-    as api;
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart' as api;
 
 /// One saved event as the fake server returns it (Q-SAVE).
 class FakeSavedEvent {

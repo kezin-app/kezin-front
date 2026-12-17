@@ -30,8 +30,8 @@ class EventEditorHeaderBlock extends StatelessWidget {
         ?.name;
     final categoryError = state.issueOf(EventDraftField.category) != null;
     final typeError = state.issueOf(EventDraftField.visibility) != null;
-    const neutral = KezinStatusTone.neutral;
-    const error = KezinStatusTone.error;
+    const neutral = DsStatusTone.neutral;
+    const error = DsStatusTone.error;
     return EventEditorBlockTap(
       onTap: onOpen,
       child: EventPageHeader(

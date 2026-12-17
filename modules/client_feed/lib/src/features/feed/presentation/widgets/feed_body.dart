@@ -106,16 +106,16 @@ class FeedBody extends StatelessWidget {
               listener: (context, state) {
                 final failure = state.failure;
                 if (failure != null) {
-                  KezinSnackbar.show(
+                  DsSnackbar.show(
                     context,
                     message: failure.messageTextOrDefault(context),
-                    tone: KezinSnackbarTone.error,
+                    tone: DsSnackbarTone.error,
                   );
                   return;
                 }
                 reload();
                 if (state.mode == FeedMode.nonPersonalized) {
-                  KezinSnackbar.show(
+                  DsSnackbar.show(
                     context,
                     message: context.l10n.feedModeEnabled,
                   );
@@ -137,7 +137,7 @@ class FeedBody extends StatelessWidget {
               listenWhen: (previous, current) =>
                   previous.selection != current.selection &&
                   (previous.working || previous.prompt != NearYouPrompt.none),
-              listener: (context, state) => KezinSnackbar.show(
+              listener: (context, state) => DsSnackbar.show(
                 context,
                 message: context.l10n.feedNearYouApplied,
               ),

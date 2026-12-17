@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Mobile / Upload`: `Mobile/PhotoUpload` of page
@@ -32,11 +32,11 @@ abstract final class MobileUploadFolder {
 
   static const String cancelUploadLabel = 'Отменить';
 
-  static const Map<KezinPhotoUploadStatus, String> statusTexts = {
-    KezinPhotoUploadStatus.selected: 'Готово к загрузке',
-    KezinPhotoUploadStatus.uploading: 'Загружаем фото…',
-    KezinPhotoUploadStatus.uploaded: 'Фото загружено',
-    KezinPhotoUploadStatus.error: 'Не удалось загрузить фото.',
+  static const Map<DsPhotoUploadStatus, String> statusTexts = {
+    DsPhotoUploadStatus.selected: 'Готово к загрузке',
+    DsPhotoUploadStatus.uploading: 'Загружаем фото…',
+    DsPhotoUploadStatus.uploaded: 'Фото загружено',
+    DsPhotoUploadStatus.error: 'Не удалось загрузить фото.',
   };
 
   /// The PhotoUpload use case with a preview image.
@@ -53,8 +53,8 @@ abstract final class MobileUploadFolder {
     name: 'PhotoUpload',
     useCases: [
       for (final (status, withPreview) in [
-        for (final status in KezinPhotoUploadStatus.values) (status, false),
-        (KezinPhotoUploadStatus.uploaded, true),
+        for (final status in DsPhotoUploadStatus.values) (status, false),
+        (DsPhotoUploadStatus.uploaded, true),
       ])
         WidgetbookUseCase(
           name: withPreview
@@ -62,7 +62,7 @@ abstract final class MobileUploadFolder {
               : '${status.name[0].toUpperCase()}${status.name.substring(1)}',
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinPhotoUpload(
+            child: DsPhotoUpload(
               label: photoLabel,
               hint: photoHint,
               chooseLabel: chooseLabel,

@@ -30,7 +30,7 @@ extension AdminPathContextX on BuildContext {
   void openAdminPath(String path) =>
       RepositoryProvider.of<AdminPathOpener>(this).open(path);
 
-  /// Switches to [path], a sibling in the `KezinSectionNavigation` of the
+  /// Switches to [path], a sibling in the `SectionNavigation` of the
   /// page: a screen of the section that is already open comes back as it was
   /// left (its search and filters), any other one opens over it. Unlike
   /// [openAdminPath] it never stacks the same screen twice.

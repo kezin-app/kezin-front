@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
+import 'package:client_events/src/common/participation/data/api/participation_api.dart'
     as api;
 import 'package:client_events/src/features/event_page/domain/entities/my_participation.dart';
 import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';

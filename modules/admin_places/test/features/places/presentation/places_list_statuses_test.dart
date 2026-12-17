@@ -14,7 +14,7 @@ Finder _row(String name) => find.ancestor(
   of: find.text(name),
   // The row widget is internal to the design system.
   matching: find.byWidgetPredicate(
-    (widget) => widget.runtimeType.toString() == 'KezinTableRow',
+    (widget) => widget.runtimeType.toString() == 'DsTableRow',
   ),
 );
 
@@ -112,7 +112,7 @@ void main() {
           inRow(
             find.byWidgetPredicate(
               (w) =>
-                  w is KezinButton &&
+                  w is DsButton &&
                   w.semanticLabel == l10n.placesArchiveSemantics(status.name),
             ),
           ),
@@ -123,7 +123,7 @@ void main() {
           inRow(
             find.byWidgetPredicate(
               (w) =>
-                  w is KezinButton &&
+                  w is DsButton &&
                   w.semanticLabel == l10n.placesRestoreSemantics(status.name),
             ),
           ),

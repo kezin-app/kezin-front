@@ -13,12 +13,12 @@ class ActionStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.all(KezinSpacing.spacing24),
+    padding: const EdgeInsets.all(DsSpacing.spacing24),
     child: Align(
       alignment: Alignment.topLeft,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          border: Border.all(color: context.kezinColors.outlineVariant),
+          border: Border.all(color: context.dsColors.outlineVariant),
         ),
         child: SizedBox(
           width: width,

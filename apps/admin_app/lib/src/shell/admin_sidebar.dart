@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The admin navigation: `KezinSidebar` with the sections the role can
+/// The admin navigation: `Sidebar` with the sections the role can
 /// use, a count badge on a section that has one, and the account menu in
 /// its footer. Compact below 1200 unless the user chose a layout with the
 /// collapse / expand button.
@@ -45,20 +45,20 @@ class AdminSidebar extends StatelessWidget {
       final l10n = context.l10n;
       final selected = this.selected;
       final index = selected == null ? -1 : sections.indexOf(selected);
-      // KezinPageLayout makes its navigation slot the landmark; it gets the
+      // DsPageLayout makes its navigation slot the landmark; it gets the
       // name here, so the sidebar is not a second one.
       return Semantics(
         label: l10n.adminNavigation,
-        child: KezinSidebar(
+        child: Sidebar(
           landmark: false,
           destinations: [
             for (final section in sections)
-              KezinNavigationDestination(
+              DsNavigationDestination(
                 label: section.label(l10n),
                 icon: section.icon,
                 selectedIcon: section.selectedIcon,
                 badge: switch (badges.countOf(section)) {
-                  final count? => KezinBadge.count(
+                  final count? => DsBadge.count(
                     count,
                     semanticLabel: l10n.sidebarBadgeLabel(count),
                   ),

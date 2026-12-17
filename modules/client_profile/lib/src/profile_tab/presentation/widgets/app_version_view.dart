@@ -20,7 +20,7 @@ class AppVersionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = context.kezinText.bodyMedium;
+    final textStyle = context.dsText.bodyMedium;
     final version = this.version;
     final buildNumber = this.buildNumber;
     final appName = this.appName;
@@ -30,14 +30,14 @@ class AppVersionView extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          const SizedBox(height: KezinSpacing.spacing24),
+          const SizedBox(height: DsSpacing.spacing24),
           if (version != null && buildNumber != null)
             SelectableText(
               context.l10n.appVersionWithBuild(version, buildNumber),
               style: textStyle,
             ),
           if (showBuildDetails) ...[
-            const SizedBox(height: KezinSpacing.spacing12),
+            const SizedBox(height: DsSpacing.spacing12),
             if (appName != null)
               SelectableText(
                 context.l10n.appNameValue(appName),
@@ -57,8 +57,7 @@ class AppVersionView extends StatelessWidget {
           // The page runs under the floating main navigation: the text stays
           // above the bar.
           SizedBox(
-            height:
-                KezinSpacing.spacing16 + MediaQuery.paddingOf(context).bottom,
+            height: DsSpacing.spacing16 + MediaQuery.paddingOf(context).bottom,
           ),
         ],
       ),

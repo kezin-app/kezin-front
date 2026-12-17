@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/data_export/data/api/kezin_data_export_api.dart';
+import 'package:client_profile/src/features/data_export/data/api/data_export_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class DataExportApiModule {
   @lazySingleton
-  KezinDataExportApi dataExportApi(
+  DataExportApi dataExportApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinDataExportApi.new);
+  ) => apiClient.createGeneratedClient(DataExportApi.new);
 }

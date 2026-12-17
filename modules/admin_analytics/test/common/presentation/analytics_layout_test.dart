@@ -30,7 +30,7 @@ void main() {
         await tester.pump();
 
         final scrollables = find.descendant(
-          of: find.byWidgetPredicate((widget) => widget is KezinTable),
+          of: find.byWidgetPredicate((widget) => widget is DsTable),
           matching: find.byWidgetPredicate(
             (widget) =>
                 widget is Scrollable &&

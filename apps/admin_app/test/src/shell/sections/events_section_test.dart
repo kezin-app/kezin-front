@@ -82,19 +82,19 @@ void main() {
 
     expect(find.text('Opened from a dispute case'), findsOneWidget);
     expect(find.text('Not recorded'), findsWidgets);
-    await tester.tap(find.widgetWithText(KezinButton, 'Add record').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Add record').first);
     await ShellHarness.settle(tester);
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDialog<bool>),
+        of: find.byType(DsDialog<bool>),
         matching: find.byType(EditableText),
       ),
       'The Organizer confirmed by message.',
     );
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinDialog<bool>),
-        matching: find.widgetWithText(KezinButton, 'Add record'),
+        of: find.byType(DsDialog<bool>),
+        matching: find.widgetWithText(DsButton, 'Add record'),
       ),
     );
     await tester.pump(const Duration(seconds: 1));

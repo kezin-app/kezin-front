@@ -25,11 +25,11 @@ extension LegalDocumentStatusLabelX on LegalDocumentStatus {
     LegalDocumentStatus.superseded => l10n.legalStatusSuperseded,
   };
 
-  KezinStatusTone get tone => switch (this) {
-    LegalDocumentStatus.draft => KezinStatusTone.neutral,
-    LegalDocumentStatus.announced => KezinStatusTone.warning,
-    LegalDocumentStatus.effective => KezinStatusTone.success,
-    LegalDocumentStatus.superseded => KezinStatusTone.neutral,
+  DsStatusTone get tone => switch (this) {
+    LegalDocumentStatus.draft => DsStatusTone.neutral,
+    LegalDocumentStatus.announced => DsStatusTone.warning,
+    LegalDocumentStatus.effective => DsStatusTone.success,
+    LegalDocumentStatus.superseded => DsStatusTone.neutral,
   };
 }
 

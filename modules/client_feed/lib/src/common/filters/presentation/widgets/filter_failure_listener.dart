@@ -19,10 +19,10 @@ class FilterFailureListener extends StatelessWidget {
         listener: (context, state) {
           final failure = state.failure;
           if (failure == null) return;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.messageTextOrDefault(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         },
         child: child,

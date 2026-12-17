@@ -47,7 +47,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, l10n.sessionsRetry),
+        button: find.widgetWithText(DsButton, l10n.sessionsRetry),
         operation: FakeRequestsRemoteDataSource.listOp,
         failWith: failWith,
       );
@@ -70,7 +70,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, l10n.sessionsRetry),
+        button: find.widgetWithText(DsButton, l10n.sessionsRetry),
         operation: FakeRequestsRemoteDataSource.detailOp,
         failWith: failWith,
       );
@@ -100,7 +100,7 @@ void main() {
       await expectActionLoadsOnItsButton(
         tester,
         button: find.widgetWithText(
-          KezinButton,
+          DsButton,
           l10n.requestActionCancelRequest,
         ),
         operation: _actionOp,

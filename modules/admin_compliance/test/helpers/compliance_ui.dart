@@ -39,7 +39,7 @@ Future<AdminTestRouter> pumpComplianceScreen(
     // The shell's page background, which gives the text fields of a page
     // their Material ancestor.
     wrap: (app) =>
-        Material(color: KezinTheme.light().colorScheme.surface, child: app),
+        Material(color: DsTheme.light().colorScheme.surface, child: app),
   );
   installSnackbarHost(tester);
   if (settle) await settleAdmin(tester);
@@ -49,19 +49,19 @@ Future<AdminTestRouter> pumpComplianceScreen(
 /// The labels of every text button on the screen: what a staff member can
 /// press besides the icon buttons of the table pagination.
 List<String> actionLabels(WidgetTester tester) => [
-  for (final button in tester.widgetList<KezinButton>(find.byType(KezinButton)))
+  for (final button in tester.widgetList<DsButton>(find.byType(DsButton)))
     button.label,
 ];
 
 /// A text button inside the open dialog, not the one of the same name on the
 /// page behind it.
 Finder dialogButton(String label) => find.descendant(
-  of: find.byWidgetPredicate((widget) => widget is KezinDialog),
-  matching: find.widgetWithText(KezinButton, label),
+  of: find.byWidgetPredicate((widget) => widget is DsDialog),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 /// A text button on the page itself.
-Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
+Finder pageButton(String label) => find.widgetWithText(DsButton, label);
 
 /// `pumpAdminRoutes` pumps a page without the shell's Scaffold, so a
 /// snackbar raised by a page would have no Scaffold to show in. This adds an

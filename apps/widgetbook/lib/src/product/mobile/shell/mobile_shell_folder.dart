@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
@@ -70,37 +70,37 @@ abstract final class MobileShellFolder {
   /// `Product/Desktop/Footer` and `Product/Mobile/Footer` have no variants.
   static const List<String> footerVariants = ['Default'];
 
-  static const KezinBadge _dot = KezinBadge.dot(
-    size: KezinBadgeSize.small,
-    tone: KezinBadgeTone.error,
+  static const DsBadge _dot = DsBadge.dot(
+    size: DsBadgeSize.small,
+    tone: DsBadgeTone.error,
     semanticLabel: badgeLabel,
   );
 
   /// Feed · My events · Notifications · Profile with the Figma icons.
-  static List<KezinNavigationDestination> mainDestinations({
+  static List<DsNavigationDestination> mainDestinations({
     required bool badges,
   }) => [
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[0],
-      icon: KezinIcons.feedOutline,
-      selectedIcon: KezinIcons.feedFilled,
+      icon: DsIcons.feedOutline,
+      selectedIcon: DsIcons.feedFilled,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[1],
-      icon: KezinIcons.plansOutline,
-      selectedIcon: KezinIcons.plansFilled,
+      icon: DsIcons.plansOutline,
+      selectedIcon: DsIcons.plansFilled,
       badge: badges ? _dot : null,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[2],
-      icon: KezinIcons.bell,
-      selectedIcon: KezinIcons.bell,
+      icon: DsIcons.bell,
+      selectedIcon: DsIcons.bell,
       badge: badges ? _dot : null,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[3],
-      icon: KezinIcons.profileOutline,
-      selectedIcon: KezinIcons.profileFilled,
+      icon: DsIcons.profileOutline,
+      selectedIcon: DsIcons.profileFilled,
     ),
   ];
 
@@ -144,7 +144,7 @@ abstract final class MobileShellFolder {
               child: SelectionValueHost<int>(
                 key: ValueKey(variant),
                 initialValue: index,
-                builder: (context, value, onChanged) => KezinBottomNavigation(
+                builder: (context, value, onChanged) => BottomNavigation(
                   destinations: mainDestinations(badges: badges),
                   selectedIndex: value,
                   onSelected: onChanged,
@@ -187,16 +187,16 @@ abstract final class MobileShellFolder {
             );
             return ActionStage(
               width: _width(context, mobileWidths),
-              child: KezinMobileHeader(
+              child: MobileHeader(
                 showLogo: showLogo,
                 greeting: showGreeting ? greetingText : null,
                 city: cityText.isEmpty ? null : cityText,
                 onCityPressed: () {},
                 actions: [
                   if (action)
-                    KezinIconButton(
-                      icon: KezinIcons.search,
-                      type: KezinButtonType.text,
+                    DsIconButton(
+                      icon: DsIcons.search,
+                      type: DsButtonType.text,
                       semanticLabel: searchLabel,
                       onPressed: () {},
                     ),
@@ -208,9 +208,8 @@ abstract final class MobileShellFolder {
     ],
   );
 
-  static List<KezinFooterLink> _footerLinks() => [
-    for (final label in footerLinks)
-      KezinFooterLink(label: label, onPressed: () {}),
+  static List<FooterLink> _footerLinks() => [
+    for (final label in footerLinks) FooterLink(label: label, onPressed: () {}),
   ];
 
   static WidgetbookComponent _mobileFooter() => WidgetbookComponent(
@@ -221,7 +220,7 @@ abstract final class MobileShellFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: _width(context, mobileWidths),
-            child: KezinMobileFooter(
+            child: MobileFooter(
               tagline: tagline,
               links: _footerLinks(),
               copyright: copyright,

@@ -39,7 +39,7 @@ class IncidentListView extends StatelessWidget {
     bloc.add(const IncidentListRefreshedEvent());
     if (!context.mounted) return;
     final format = ComplianceFormatter(l10n);
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: l10n.incidentRegisteredMessage(
         incident.summary.number,
@@ -90,30 +90,30 @@ class _IncidentsTable extends StatelessWidget {
     final sorted = query.sortKey == IncidentSortKey.discoveredAt ? 3 : 4;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           onBack: () => context.router.maybePop(),
           title: l10n.incidentsTitle,
           description: l10n.incidentsDescription,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.complianceRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               loading: loading && state.refreshing,
               onPressed: loading
                   ? null
                   : () => bloc.add(const IncidentListRefreshedEvent()),
             ),
-            KezinButton(
+            DsButton(
               label: l10n.incidentsRegister,
               expand: false,
               onPressed: onRegister,
             ),
           ],
         ),
-        KezinBanner(
+        DsBanner(
           title: l10n.incidentsImmutableTitle,
           message: l10n.incidentsImmutableMessage,
         ),
@@ -122,13 +122,13 @@ class _IncidentsTable extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.incidentsTableLabel,
-            child: KezinTable<IncidentSummary>(
+            child: DsTable<IncidentSummary>(
               rows: state.items,
               loading: loading && !state.refreshing,
               sortColumnIndex: sorted,
               sortAscending: query.ascending,
               onRowTap: (row) => onOpen(row.incidentId),
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: filtered
                     ? l10n.incidentsEmptyFilteredTitle
                     : l10n.incidentsEmptyTitle,
@@ -138,7 +138,7 @@ class _IncidentsTable extends StatelessWidget {
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -149,18 +149,18 @@ class _IncidentsTable extends StatelessWidget {
                       onAction: () =>
                           bloc.add(const IncidentListRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
+              header: DsTableHeader(
                 filters: [
                   // Index 0 is "All"; index n is the status n - 1.
-                  KezinSelectField<int>(
+                  DsSelectField<int>(
                     label: l10n.incidentsColumnStatus,
                     options: [
-                      KezinSelectOption(
+                      DsSelectOption(
                         value: 0,
                         label: l10n.incidentsFilterAll,
                       ),
                       for (final status in IncidentStatus.values)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: status.index + 1,
                           label: status.label(l10n),
                         ),
@@ -177,29 +177,28 @@ class _IncidentsTable extends StatelessWidget {
                 ],
               ),
               columns: [
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnNumber,
                   width: 128,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.number),
+                  cellBuilder: (context, row) => DsTableCell.text(row.number),
                 ),
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnTitle,
                   width: 224,
                   flex: 1,
-                  cellBuilder: (context, row) => KezinTableCell.text(row.title),
+                  cellBuilder: (context, row) => DsTableCell.text(row.title),
                 ),
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnStatus,
                   width: 200,
-                  cellBuilder: (context, row) => KezinTableCell.status(
-                    KezinStatusLabel(
+                  cellBuilder: (context, row) => DsTableCell.status(
+                    DsStatusLabel(
                       label: row.status.label(l10n),
                       tone: row.status.tone,
                     ),
                   ),
                 ),
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnDiscovered,
                   width: 184,
                   onSort: () => bloc.add(
@@ -208,9 +207,9 @@ class _IncidentsTable extends StatelessWidget {
                     ),
                   ),
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.discoveredAt)),
+                      DsTableCell.text(format.dateTime(row.discoveredAt)),
                 ),
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnDeadline,
                   width: 272,
                   onSort: () => bloc.add(
@@ -218,24 +217,24 @@ class _IncidentsTable extends StatelessWidget {
                       IncidentSortKey.authorityDueAt,
                     ),
                   ),
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     format.dateTime(row.authorityDueAt),
                     status: row.isAuthorityOverdue
-                        ? KezinStatusLabel(
+                        ? DsStatusLabel(
                             label: l10n.incidentsOverdue,
-                            tone: KezinStatusTone.error,
+                            tone: DsStatusTone.error,
                           )
                         : null,
                   ),
                 ),
-                KezinTableColumn<IncidentSummary>(
+                DsTableColumn<IncidentSummary>(
                   label: l10n.incidentsColumnActions,
                   width: 104,
-                  cellBuilder: (context, row) => KezinTableCell.actions([
-                    KezinButton(
+                  cellBuilder: (context, row) => DsTableCell.actions([
+                    DsButton(
                       label: l10n.incidentsOpen,
-                      type: KezinButtonType.text,
-                      size: KezinButtonSize.small,
+                      type: DsButtonType.text,
+                      size: DsButtonSize.small,
                       expand: false,
                       semanticLabel: l10n.incidentsOpenSemantics(row.number),
                       onPressed: () => onOpen(row.incidentId),
@@ -245,7 +244,7 @@ class _IncidentsTable extends StatelessWidget {
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (query.page - 1).clamp(
                         0,
                         state.totalPages - 1,

@@ -391,4 +391,4 @@ void main() {
 
 /// Taps the button [label] of a full-screen state, clear of the debug dock.
 Future<void> tapAlertFreeButton(WidgetTester tester, String label) =>
-    tapClearOfDock(tester, find.widgetWithText(KezinButton, label));
+    tapClearOfDock(tester, find.widgetWithText(DsButton, label));

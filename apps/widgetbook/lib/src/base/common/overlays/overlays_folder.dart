@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/pending_image.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/pending_image.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -49,21 +49,21 @@ abstract final class OverlaysFolder {
   static const String showArrowKnob = 'Show Arrow';
 
   /// Sample menu rows: two actions and a separated destructive one.
-  static List<KezinMenuItem> menuItems({bool selection = false}) => [
-    KezinMenuItem(
+  static List<DsMenuItem> menuItems({bool selection = false}) => [
+    DsMenuItem(
       label: edit,
-      icon: KezinIcons.pencil,
+      icon: DsIcons.pencil,
       selected: selection,
       onSelected: () {},
     ),
-    KezinMenuItem(
+    DsMenuItem(
       label: share,
-      icon: KezinIcons.openInNew,
+      icon: DsIcons.openInNew,
       onSelected: () {},
     ),
-    KezinMenuItem(
+    DsMenuItem(
       label: destructive,
-      icon: KezinIcons.trash,
+      icon: DsIcons.trash,
       destructive: true,
       separated: true,
       onSelected: () {},
@@ -73,18 +73,18 @@ abstract final class OverlaysFolder {
   /// Figma `Type` of `Shared/Menu`.
   /// Named `Type …` so the use cases do not repeat the folder name
   /// `Actions` in the navigation tree.
-  static const Map<String, KezinMenuType> menuVariants = {
-    'Type Actions': KezinMenuType.actions,
-    'Type Selection': KezinMenuType.selection,
-    'Type Sheet': KezinMenuType.sheet,
+  static const Map<String, DsMenuType> menuVariants = {
+    'Type Actions': DsMenuType.actions,
+    'Type Selection': DsMenuType.selection,
+    'Type Sheet': DsMenuType.sheet,
   };
 
   /// Figma `Placement` of `Shared/Popover`.
-  static const Map<String, KezinPopoverPlacement> popoverVariants = {
-    'Top': KezinPopoverPlacement.top,
-    'Bottom': KezinPopoverPlacement.bottom,
-    'Start': KezinPopoverPlacement.start,
-    'End': KezinPopoverPlacement.end,
+  static const Map<String, DsPopoverPlacement> popoverVariants = {
+    'Top': DsPopoverPlacement.top,
+    'Bottom': DsPopoverPlacement.bottom,
+    'Start': DsPopoverPlacement.start,
+    'End': DsPopoverPlacement.end,
   };
 
   static List<WidgetbookComponent> components() => [
@@ -104,20 +104,20 @@ abstract final class OverlaysFolder {
         WidgetbookUseCase(
           name: variant,
           builder: (context) => ActionStage(
-            width: KezinSize.referenceWidthMobile,
-            child: type == KezinMenuType.sheet
-                ? KezinMenu(
+            width: DsSize.referenceWidthMobile,
+            child: type == DsMenuType.sheet
+                ? DsMenu(
                     type: type,
                     items: menuItems(),
                   )
                 // The desktop menu sits in a popover surface.
-                : KezinPopover(
+                : DsPopover(
                     padded: false,
-                    child: KezinMenu(
+                    child: DsMenu(
                       type: type,
                       title: menuTitle,
                       items: menuItems(
-                        selection: type == KezinMenuType.selection,
+                        selection: type == DsMenuType.selection,
                       ),
                     ),
                   ),
@@ -128,7 +128,7 @@ abstract final class OverlaysFolder {
         builder: (context) => OverlayLauncher(
           label: open,
           onOpen: (anchor) =>
-              KezinMenu.show(anchor, title: menuTitle, items: menuItems()),
+              DsMenu.show(anchor, title: menuTitle, items: menuItems()),
         ),
       ),
     ],
@@ -149,7 +149,7 @@ abstract final class OverlaysFolder {
             );
             return OverlayLauncher(
               label: open,
-              onOpen: (anchor) => KezinPopover.show<void>(
+              onOpen: (anchor) => DsPopover.show<void>(
                 anchor,
                 title: title,
                 placement: placement,
@@ -169,17 +169,17 @@ abstract final class OverlaysFolder {
         name: 'Adaptive',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinAlert.show<bool>(
+          onOpen: (anchor) => DsAlert.show<bool>(
             anchor,
             title: alertTitle,
             description: alertText,
-            tone: KezinOverlayTone.error,
-            primaryAction: const KezinOverlayAction(
+            tone: DsOverlayTone.error,
+            primaryAction: const DsOverlayAction(
               label: destructive,
               value: true,
               destructive: true,
             ),
-            secondaryAction: const KezinOverlayAction(
+            secondaryAction: const DsOverlayAction(
               label: secondary,
               value: false,
             ),
@@ -195,20 +195,19 @@ abstract final class OverlaysFolder {
 
   /// Figma families × `Status` of the image viewer, and whether it has a
   /// title.
-  static const Map<String, (KezinImageViewerType, String, bool)>
-  viewerVariants = {
-    'Mobile Loaded': (KezinImageViewerType.mobile, 'loaded', true),
-    'Mobile Loading': (KezinImageViewerType.mobile, 'loading', true),
-    'Mobile Error': (KezinImageViewerType.mobile, 'error', true),
-    'Mobile No Title': (KezinImageViewerType.mobile, 'loaded', false),
-    'Desktop Loaded': (KezinImageViewerType.desktop, 'loaded', true),
-    'Desktop Loading': (KezinImageViewerType.desktop, 'loading', true),
-    'Desktop Error': (KezinImageViewerType.desktop, 'error', true),
+  static const Map<String, (DsImageViewerType, String, bool)> viewerVariants = {
+    'Mobile Loaded': (DsImageViewerType.mobile, 'loaded', true),
+    'Mobile Loading': (DsImageViewerType.mobile, 'loading', true),
+    'Mobile Error': (DsImageViewerType.mobile, 'error', true),
+    'Mobile No Title': (DsImageViewerType.mobile, 'loaded', false),
+    'Desktop Loaded': (DsImageViewerType.desktop, 'loaded', true),
+    'Desktop Loading': (DsImageViewerType.desktop, 'loading', true),
+    'Desktop Error': (DsImageViewerType.desktop, 'error', true),
   };
 
-  static List<KezinGalleryImage> photos(String status) => [
+  static List<DsGalleryImage> photos(String status) => [
     for (var i = 0; i < 4; i++)
-      KezinGalleryImage(
+      DsGalleryImage(
         image: switch (status) {
           'loading' => const PendingImage(),
           'error' => DataDisplayKnobs.broken,
@@ -227,11 +226,11 @@ abstract final class OverlaysFolder {
         WidgetbookUseCase(
           name: variant,
           builder: (context) => SizedBox(
-            width: type == KezinImageViewerType.desktop
-                ? KezinSize.imageViewerMaxWidth
-                : KezinSize.referenceWidthMobile,
-            height: KezinSize.referenceWidthMobile * 2,
-            child: KezinImageViewer(
+            width: type == DsImageViewerType.desktop
+                ? DsSize.imageViewerMaxWidth
+                : DsSize.referenceWidthMobile,
+            height: DsSize.referenceWidthMobile * 2,
+            child: DsImageViewer(
               title: titled ? viewerTitle : null,
               type: type,
               images: photos(status),
@@ -244,7 +243,7 @@ abstract final class OverlaysFolder {
         name: 'Adaptive',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinImageViewer.show(
+          onOpen: (anchor) => DsImageViewer.show(
             anchor,
             title: viewerTitle,
             images: photos('loaded'),

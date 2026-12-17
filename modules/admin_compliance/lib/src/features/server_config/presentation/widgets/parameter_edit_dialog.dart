@@ -22,7 +22,7 @@ abstract final class ParameterEditDialog {
   }) async {
     final bloc = context.read<ParameterSaveBloc>()
       ..add(const SubmitResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -106,23 +106,23 @@ class _ParameterEditDialogContentState
         final busy = state.status.isLoading;
         final failure = state.failure;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.parameterDialogTitle(widget.parameter.key),
             description: widget.parameter.description,
-            tone: KezinOverlayTone.warning,
-            primaryAction: KezinOverlayAction<bool>(
+            tone: DsOverlayTone.warning,
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.parameterSave,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.legalCancel,
               enabled: !busy,
               closes: false,
@@ -130,18 +130,18 @@ class _ParameterEditDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_isBool)
-                  KezinCheckbox(
+                  DsCheckbox(
                     selection: _enabled
-                        ? KezinCheckboxSelection.checked
-                        : KezinCheckboxSelection.unchecked,
+                        ? DsCheckboxSelection.checked
+                        : DsCheckboxSelection.unchecked,
                     label: l10n.parameterEnabled,
                     onChanged: (value) => setState(() => _enabled = value),
                   )
                 else
-                  KezinTextField(
+                  DsTextField(
                     label: l10n.parameterValue,
                     controller: _number,
                     errorText: _invalid && _int == null
@@ -149,7 +149,7 @@ class _ParameterEditDialogContentState
                         : null,
                     availability: availability,
                   ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.parameterReason,
                   controller: _reason,
                   helperText: l10n.parameterReasonHelper,
@@ -160,8 +160,8 @@ class _ParameterEditDialogContentState
                   availability: availability,
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.legalErrorTitle,
                     message: failure.serverConfigMessage(l10n),
                   ),

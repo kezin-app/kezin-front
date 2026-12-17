@@ -52,51 +52,51 @@ class CaseOverviewSection extends StatelessWidget {
             CaseGroupKind.invitationSender =>
               AdminModerationNavigationPaths.fileOf(group.groupId),
           };
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionOverview,
       divider: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactKind,
                 value: detail.kind.label(l10n),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactSource,
                 value: detail.source.label(l10n),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactSeverity,
                 value: severity == null
                     ? l10n.caseSeverityNotSet
                     : severity.name.toUpperCase(),
               ),
               if (suggested != null && suggested != severity)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactSuggestedSeverity,
                   value: suggested.name.toUpperCase(),
                 ),
               if (!isReview)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactCategory,
                   value: category == null
                       ? l10n.queueNoCategory
                       : reportCategoryLabel(l10n, category.code),
                 ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactAssignee,
                 value: detail.assignee?.displayName ?? l10n.queueUnassigned,
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactReceived,
                 value: formatter.dateTime(deadlines.createdAt),
               ),
               if (detail.isFinished)
-                KezinCaseFact(
+                CaseFact(
                   label: detail.isAppeal
                       ? l10n.caseAppealFactMaximum
                       : l10n.caseFactLegalDeadline,
@@ -105,22 +105,22 @@ class CaseOverviewSection extends StatelessWidget {
               if (!detail.isFinished &&
                   review != null &&
                   review != deadlines.legalDueAt)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactReviewDue,
                   value: formatter.deadline(review),
                 ),
               if (outcome != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactOutcome,
                   value: outcome.label(l10n),
                 ),
               if (detail.isBadFaith)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactBadFaith,
                   value: l10n.caseYes,
                 ),
               if (group != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactGroup,
                   value: group.kind == CaseGroupKind.target
                       ? l10n.caseGroupValue(group.memberCount)
@@ -129,18 +129,18 @@ class CaseOverviewSection extends StatelessWidget {
             ],
           ),
           Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
+            runSpacing: DsSpacing.spacing8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               CaseAssignmentBar(opened: opened),
               if (groupPath != null)
-                KezinButton(
+                DsButton(
                   label: group?.kind == CaseGroupKind.target
                       ? l10n.caseOpenGroup
                       : l10n.caseOpenInvitationFile,
-                  type: KezinButtonType.text,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.text,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: () => context.openAdminPath(groupPath),
                 ),

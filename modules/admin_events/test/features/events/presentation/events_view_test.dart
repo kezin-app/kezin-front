@@ -144,16 +144,16 @@ void main() {
   ) async {
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
-    expect(find.byType(KezinDesktopFilterPanel), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinChoiceChip, 'Hidden'));
+    expect(find.byType(DesktopFilterPanel), findsOneWidget);
+    await tester.tap(find.widgetWithText(DsChoiceChip, 'Hidden'));
     await tester.tap(find.text('Flagged after publication').last);
     await settle(tester);
     // Nothing is sent before Apply.
     verify(() => list(any())).called(1);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
 
     verify(
@@ -176,7 +176,7 @@ void main() {
     await pump(tester);
 
     expect(find.byType(AdminNotAvailableState), findsOneWidget);
-    expect(find.byType(KezinTable<EventSummary>), findsNothing);
+    expect(find.byType(DsTable<EventSummary>), findsNothing);
   });
 
   testWidgets('a failure shows the table error with a retry', (tester) async {
@@ -188,7 +188,7 @@ void main() {
     expect(find.text('Events did not load'), findsOneWidget);
     when(() => list(any()))
         .thenAnswer((_) async => Right(eventPage([eventSummary()])));
-    await tester.tap(find.widgetWithText(KezinButton, 'Try again'));
+    await tester.tap(find.widgetWithText(DsButton, 'Try again'));
     await settle(tester);
 
     expect(find.text('Board games at the cafe'), findsOneWidget);

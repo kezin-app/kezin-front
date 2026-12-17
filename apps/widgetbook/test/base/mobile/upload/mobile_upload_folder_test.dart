@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/mobile/upload/mobile_upload_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/mobile/upload/mobile_upload_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -17,7 +17,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -53,10 +53,10 @@ void main() {
       final route = path(useCase.name);
       await pumpCatalogue(tester, '/?path=$route');
       expect(tester.takeException(), isNull, reason: route);
-      expect(find.byType(KezinPhotoUpload), findsWidgets, reason: route);
+      expect(find.byType(DsPhotoUpload), findsWidgets, reason: route);
       expect(
         tester.widget<ActionStage>(find.byType(ActionStage)).width,
-        KezinSize.referenceWidthMobile,
+        DsSize.referenceWidthMobile,
         reason: route,
       );
       await tester.pumpWidget(const SizedBox.shrink());
@@ -64,17 +64,17 @@ void main() {
   });
 
   testWidgets('variants map to the component properties', (tester) async {
-    for (final status in KezinPhotoUploadStatus.values) {
+    for (final status in DsPhotoUploadStatus.values) {
       final name = '${status.name[0].toUpperCase()}${status.name.substring(1)}';
       await pumpCatalogue(tester, '/?path=${path(name)}');
-      expect(first<KezinPhotoUpload>(tester).status, status, reason: name);
-      expect(first<KezinPhotoUpload>(tester).preview, isNull, reason: name);
+      expect(first<DsPhotoUpload>(tester).status, status, reason: name);
+      expect(first<DsPhotoUpload>(tester).preview, isNull, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     await pumpCatalogue(
       tester,
       '/?path=${path(MobileUploadFolder.previewUseCase)}',
     );
-    expect(first<KezinPhotoUpload>(tester).preview, isNotNull);
+    expect(first<DsPhotoUpload>(tester).preview, isNotNull);
   });
 }

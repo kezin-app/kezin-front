@@ -22,22 +22,22 @@ Future<AdminFakeEnvironment> startUsersEnvironment(AdminStaffRole role) async {
   return environment;
 }
 
-/// A button (any `KezinButton`) by its label; stays findable while it shows
+/// A button (any `DsButton`) by its label; stays findable while it shows
 /// its loading state because it reads the widget, not the painted text.
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 /// A button by its semantic label (the row buttons name their row).
 Finder buttonNamed(String semanticLabel) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.semanticLabel == semanticLabel,
-  description: 'KezinButton named "$semanticLabel"',
+  (widget) => widget is DsButton && widget.semanticLabel == semanticLabel,
+  description: 'DsButton named "$semanticLabel"',
 );
 
 /// A link of the section navigation by its label.
 Finder sectionLink(String label) => find.descendant(
-  of: find.byType(KezinSectionNavigation),
+  of: find.byType(SectionNavigation),
   matching: find.text(label),
 );
 
@@ -46,16 +46,16 @@ Finder sectionLink(String label) => find.descendant(
 Finder rowMenuWith(String semanticLabel, String action) =>
     find.byWidgetPredicate(
       (widget) =>
-          widget is KezinTableRowMenu &&
+          widget is DsTableRowMenu &&
           widget.semanticLabel == semanticLabel &&
           widget.items.any((item) => item.label == action),
-      description: 'KezinTableRowMenu "$semanticLabel" with "$action"',
+      description: 'DsTableRowMenu "$semanticLabel" with "$action"',
     );
 
 /// The dialog that is open, whatever its result type.
 Finder get openDialog => find.byWidgetPredicate(
-  (widget) => widget.runtimeType.toString().startsWith('KezinDialog<'),
-  description: 'KezinDialog',
+  (widget) => widget.runtimeType.toString().startsWith('DsDialog<'),
+  description: 'DsDialog',
 );
 
 /// A button inside the open dialog.
@@ -88,7 +88,7 @@ List<String> openedPathsOf(AdminTestRouter router) => router.openedPaths;
 
 /// The skeleton rows a table shows while it loads without rows.
 Finder get tableSkeletonRows => find.byWidgetPredicate(
-  (widget) => widget.runtimeType.toString() == 'KezinTableSkeletonRow',
+  (widget) => widget.runtimeType.toString() == 'DsTableSkeletonRow',
   description: 'table skeleton rows',
 );
 

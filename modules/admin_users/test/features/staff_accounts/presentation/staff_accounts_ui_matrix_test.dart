@@ -122,7 +122,7 @@ void main() {
                 'the staff table',
                 brq: 'BRQ-13 4.2 Admin: staff accounts; R11',
                 when: {AdminStaffRole.superAdmin},
-                finder: () => find.byType(KezinTable<StaffAccount>),
+                finder: () => find.byType(DsTable<StaffAccount>),
               ),
               ShownWhen<AdminStaffRole>(
                 'the create button',
@@ -144,7 +144,7 @@ void main() {
                 'the row actions',
                 brq: 'BRQ-13 4.3, A17',
                 when: {AdminStaffRole.superAdmin},
-                finder: () => find.byType(KezinTableRowMenu),
+                finder: () => find.byType(DsTableRowMenu),
               ),
             ];
             expectShownWhen(rules, role);
@@ -169,7 +169,7 @@ void main() {
           '${locale.languageCode}', (tester) async {
         tester.view.physicalSize = const Size(1016, 900);
         await _open(tester, locale: locale);
-        expect(find.byType(KezinTable<StaffAccount>), findsOneWidget);
+        expect(find.byType(DsTable<StaffAccount>), findsOneWidget);
         for (final row in _rows) {
           final shown = [
             ShownWhen<_Row>(
@@ -298,7 +298,7 @@ void main() {
       await pumpUsersRoutes(tester, path: _path);
       await settleAdmin(tester);
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
-      expect(find.byType(KezinTable<StaffAccount>), findsNothing);
+      expect(find.byType(DsTable<StaffAccount>), findsNothing);
     });
   });
 
@@ -319,7 +319,7 @@ void main() {
       expect(find.text(l10n.staffEmailInvalid), findsOneWidget);
       expect(find.text(l10n.staffNameInvalid), findsOneWidget);
       expect(
-        find.descendant(of: openDialog, matching: find.byType(KezinBanner)),
+        find.descendant(of: openDialog, matching: find.byType(DsBanner)),
         findsNothing,
       );
     });
@@ -332,16 +332,16 @@ void main() {
       await tapAndSettle(tester, buttonLabelled(l10n.staffCreate));
       final checkbox = find.descendant(
         of: openDialog,
-        matching: find.byType(KezinCheckbox),
+        matching: find.byType(DsCheckbox),
       );
       expect(checkbox, findsOneWidget);
       expect(
-        tester.widget<KezinCheckbox>(checkbox).availability,
-        KezinFieldAvailability.disabled,
+        tester.widget<DsCheckbox>(checkbox).availability,
+        DsFieldAvailability.disabled,
         reason: 'the default role is moderator (203-6)',
       );
       expect(
-        find.byType(KezinSwitch),
+        find.byType(DsSwitch),
         findsNothing,
         reason: 'consents are checkboxes',
       );
@@ -515,7 +515,7 @@ void main() {
         tester,
       ) async {
         await _open(tester, locale: locale);
-        expect(find.byType(KezinTable<StaffAccount>), findsOneWidget);
+        expect(find.byType(DsTable<StaffAccount>), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

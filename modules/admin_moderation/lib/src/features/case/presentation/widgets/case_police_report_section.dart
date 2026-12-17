@@ -30,23 +30,23 @@ class CasePoliceReportSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final detail = opened.detail;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.casePoliceSection,
       trailing: opened.canAct
-          ? KezinButton(
+          ? DsButton(
               label: l10n.casePoliceRecordButton,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: () => unawaited(_record(context, detail.caseId)),
             )
           : null,
-      child: KezinCaseTimeline(
+      child: CaseTimeline(
         label: l10n.casePoliceLabel,
         emptyLabel: l10n.casePoliceNone,
         entries: [
           for (final report in detail.policeReports)
-            KezinCaseTimelineEntry(
+            CaseTimelineEntry(
               statusLabel: l10n.casePoliceEntry(report.reference),
               timeLabel: formatter.dateTime(report.recordedAt),
               actorLabel: report.recordedBy.displayName,
@@ -73,10 +73,10 @@ class CasePoliceReportSection extends StatelessWidget {
     context.read<CaseBloc>().add(
       detail == null ? const CaseRefreshedEvent() : CaseReplacedEvent(detail),
     );
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: context.l10n.casePoliceRecorded,
-      tone: KezinSnackbarTone.success,
+      tone: DsSnackbarTone.success,
     );
   }
 }

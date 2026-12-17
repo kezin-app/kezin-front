@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/foundation/elevation_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/elevation_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_page.dart';
@@ -18,7 +18,7 @@ void main() {
   }
 
   testWidgets('lists levels 0-5 and the focus indicator', (tester) async {
-    await pumpPage(tester, const ElevationPage(), KezinTheme.light());
+    await pumpPage(tester, const ElevationPage(), DsTheme.light());
 
     expect(find.byType(TokenTile), findsNWidgets(7));
     expect(
@@ -59,7 +59,7 @@ void main() {
       'M3/Elevation Light/5': [(4, 4, 0, 0.30), (8, 12, 6, 0.15)],
     };
 
-    await pumpPage(tester, const ElevationPage(), KezinTheme.light());
+    await pumpPage(tester, const ElevationPage(), DsTheme.light());
 
     expect(shadowsOf(tester, 'Elevation/0'), isEmpty);
     for (final MapEntry(key: name, value: shadows) in expected.entries) {
@@ -92,11 +92,11 @@ void main() {
       return (shape as RoundedRectangleBorder).side;
     }
 
-    await pumpPage(tester, const ElevationPage(), KezinTheme.light());
+    await pumpPage(tester, const ElevationPage(), DsTheme.light());
     expect(ring().width, 2);
     expect(ring().color, const Color(0xFF181818));
 
-    await pumpPage(tester, const ElevationPage(), KezinTheme.dark());
+    await pumpPage(tester, const ElevationPage(), DsTheme.dark());
     await tester.pumpAndSettle();
     expect(ring().color, const Color(0xFFF5F5F5));
   });
@@ -104,7 +104,7 @@ void main() {
   testWidgets('names the dark effect styles under the dark theme', (
     tester,
   ) async {
-    await pumpPage(tester, const ElevationPage(), KezinTheme.dark());
+    await pumpPage(tester, const ElevationPage(), DsTheme.dark());
 
     expect(find.byType(TokenTile), findsNWidgets(7));
     expectToken('Elevation/0', 'none');

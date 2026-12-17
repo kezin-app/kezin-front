@@ -183,12 +183,12 @@ void main() {
     await pump(tester);
 
     final labels = [
-      for (final table in tester.widgetList<KezinTable<EventMetric>>(
-        find.byType(KezinTable<EventMetric>),
+      for (final table in tester.widgetList<DsTable<EventMetric>>(
+        find.byType(DsTable<EventMetric>),
       ))
         for (final column in table.columns) column.label,
-      for (final table in tester.widgetList<KezinTable<WeeklyMetric>>(
-        find.byType(KezinTable<WeeklyMetric>),
+      for (final table in tester.widgetList<DsTable<WeeklyMetric>>(
+        find.byType(DsTable<WeeklyMetric>),
       ))
         for (final column in table.columns) column.label,
     ];
@@ -211,7 +211,7 @@ void main() {
     await pump(tester);
     clearInteractions(get);
 
-    await tester.tap(find.byType(KezinSelectField<AnalyticsEventType>));
+    await tester.tap(find.byType(DsSelectField<AnalyticsEventType>));
     await settle(tester);
     await tester.tap(find.text('Private').last);
     await settle(tester);

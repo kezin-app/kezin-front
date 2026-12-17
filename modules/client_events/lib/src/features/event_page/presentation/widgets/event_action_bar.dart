@@ -69,14 +69,14 @@ class EventActionBar extends StatelessWidget {
         return const SizedBox.shrink();
       }
       return DecoratedBox(
-        decoration: BoxDecoration(color: context.kezinColors.surface),
+        decoration: BoxDecoration(color: context.dsColors.surface),
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
+            padding: const EdgeInsets.all(DsSpacing.spacing16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing12,
+              spacing: DsSpacing.spacing12,
               children: [
                 switch (action) {
                   EventActionJoin(:final isGuest, :final restriction) =>
@@ -154,9 +154,9 @@ class EventActionBar extends StatelessWidget {
                   EventActionNone() => const SizedBox.shrink(),
                 },
                 if (scanOffered)
-                  KezinButton(
+                  DsButton(
                     label: context.l10n.eventActionScanQr,
-                    type: KezinButtonType.secondary,
+                    type: DsButtonType.secondary,
                     onPressed: onScanQr,
                   ),
               ],
@@ -183,8 +183,8 @@ class _StatusText extends StatelessWidget {
     child: Text(
       text,
       textAlign: TextAlign.center,
-      style: context.kezinTextEmphasized.titleMedium.copyWith(
-        color: context.kezinColors.onSurface,
+      style: context.dsTextEmphasized.titleMedium.copyWith(
+        color: context.dsColors.onSurface,
       ),
     ),
   );
@@ -203,18 +203,18 @@ class _RestrictionNotice extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Text(
           l10n.eventActionRestrictionNotice(restriction.reason),
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         if (restriction.appealable)
-          KezinButton(
+          DsButton(
             label: l10n.eventActionAppeal,
-            type: KezinButtonType.text,
+            type: DsButtonType.text,
             onPressed: () => onAppeal(restriction.decisionId),
           ),
       ],
@@ -243,14 +243,14 @@ class _RequestedArea extends StatelessWidget {
     final restriction = this.restriction;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         _StatusText(text: l10n.eventActionRequested),
         if (restriction != null)
           _RestrictionNotice(restriction: restriction, onAppeal: onAppeal),
-        KezinButton(
+        DsButton(
           label: l10n.eventActionCancelRequest,
-          type: KezinButtonType.outlined,
+          type: DsButtonType.outlined,
           loading: loading,
           onPressed: onCancel,
         ),
@@ -278,11 +278,11 @@ class _JoinArea extends StatelessWidget {
     final restriction = this.restriction;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         if (restriction != null)
           _RestrictionNotice(restriction: restriction, onAppeal: onAppeal),
-        KezinButton(
+        DsButton(
           label: l10n.eventActionJoin,
           loading: loading,
           onPressed: onPressed,
@@ -322,7 +322,7 @@ class _GoingArea extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         _StatusText(
           text: isConfirmed
@@ -333,12 +333,12 @@ class _GoingArea extends StatelessWidget {
           Text(
             l10n.eventActionReconfirmHint,
             textAlign: TextAlign.center,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodyMedium?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
         if (canConfirm)
-          KezinButton(
+          DsButton(
             label: needsReconfirm
                 ? l10n.eventActionReconfirm
                 : l10n.eventActionConfirm,
@@ -346,9 +346,9 @@ class _GoingArea extends StatelessWidget {
             onPressed: onConfirm,
           ),
         if (canLeave)
-          KezinButton(
+          DsButton(
             label: l10n.eventActionLeave,
-            type: KezinButtonType.text,
+            type: DsButtonType.text,
             loading: leaving,
             onPressed: onLeave,
           ),
@@ -374,16 +374,16 @@ class _WaitlistedArea extends StatelessWidget {
     final position = this.position;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         _StatusText(
           text: position == null
               ? l10n.eventActionWaitlisted
               : l10n.eventActionWaitlistedPosition(position),
         ),
-        KezinButton(
+        DsButton(
           label: l10n.eventActionLeaveWaitlist,
-          type: KezinButtonType.outlined,
+          type: DsButtonType.outlined,
           loading: loading,
           onPressed: onLeave,
         ),
@@ -403,15 +403,15 @@ class _WaitlistArea extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Text(
           l10n.eventActionFullHint,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
-        KezinButton(
+        DsButton(
           label: l10n.eventActionJoinWaitlist,
           loading: loading,
           onPressed: onPressed,
@@ -446,7 +446,7 @@ class _OrganizerArea extends StatelessWidget {
     final checkOffOpen = attendance.checkOff != CheckOffAvailability.notYet;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         if (checkOffOpen && onCheckOff != null)
           BlocProvider(
@@ -458,21 +458,21 @@ class _OrganizerArea extends StatelessWidget {
           ),
         if (attendance.qr == QrAvailability.offered)
           if (onShowQr != null)
-            KezinButton(label: l10n.eventActionShowQr, onPressed: onShowQr)
+            DsButton(label: l10n.eventActionShowQr, onPressed: onShowQr)
           else
             const SizedBox.shrink()
         else
           Text(
             l10n.eventActionQrWindow,
             textAlign: TextAlign.center,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodyMedium?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
         if (checkOffOpen && onCheckOff != null)
-          KezinButton(
+          DsButton(
             label: l10n.eventActionCheckOff,
-            type: KezinButtonType.secondary,
+            type: DsButtonType.secondary,
             onPressed: onCheckOff,
           ),
       ],
@@ -492,7 +492,7 @@ class _AttendanceCountLine extends StatelessWidget {
       builder: (context, state) {
         final count = state.count;
         if (count == null) return const SizedBox.shrink();
-        return KezinAttendanceSummary(
+        return AttendanceSummary(
           title: count.isNotRecorded
               ? l10n.eventAttendanceNotRecorded
               : count.isClosed

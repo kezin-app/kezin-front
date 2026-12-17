@@ -390,7 +390,7 @@ void main() {
                 child: child ?? const SizedBox.shrink(),
               ),
             ),
-            theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+            theme: dark ? DsTheme.dark() : DsTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates:
                 AppLocalizationConfig.appLocalizationsDelegates,
@@ -411,7 +411,7 @@ void main() {
     await emitUser(tester, result);
   }
 
-  Finder item(String label) => find.widgetWithText(KezinNavigationItem, label);
+  Finder item(String label) => find.widgetWithText(DsNavigationItem, label);
 
   Future<void> tapTab(WidgetTester tester, String label) async {
     await tester.tap(item(label));
@@ -435,7 +435,7 @@ void main() {
     testWidgets('nothing is shown without a window', (tester) async {
       await pumpApp(tester);
 
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       expect(find.textContaining('under maintenance'), findsNothing);
     });
 
@@ -458,8 +458,8 @@ void main() {
       // The banner's close button (the feed has its own filter button).
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinBanner),
-          matching: find.byType(KezinIconButton),
+          of: find.byType(DsBanner),
+          matching: find.byType(DsIconButton),
         ),
       );
 
@@ -518,9 +518,9 @@ void main() {
       );
       final retry = find.ancestor(
         of: find.text('Try again'),
-        matching: find.byType(KezinButton),
+        matching: find.byType(DsButton),
       );
-      expect(tester.widget<KezinButton>(retry).loading, isTrue);
+      expect(tester.widget<DsButton>(retry).loading, isTrue);
       await tester.tap(retry, warnIfMissed: false);
       verifyNever(
         () => maintenanceBloc.add(const MaintenanceEvent.retryRequested()),
@@ -563,7 +563,7 @@ void main() {
 
     Finder retry() => find.ancestor(
       of: find.text('Try again'),
-      matching: find.byType(KezinButton),
+      matching: find.byType(DsButton),
     );
 
     Future<void> emit(WidgetTester tester, UserState state) async {
@@ -579,27 +579,27 @@ void main() {
       await pumpApp(tester);
       await emit(tester, failed);
       expect(find.text('Unable to load your session'), findsOneWidget);
-      expect(tester.widget<KezinButton>(retry()).loading, isFalse);
+      expect(tester.widget<DsButton>(retry()).loading, isFalse);
       await tester.tap(retry());
       verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
 
       await emit(tester, loading);
       expect(find.text('Unable to load your session'), findsOneWidget);
-      expect(tester.widget<KezinButton>(retry()).loading, isTrue);
+      expect(tester.widget<DsButton>(retry()).loading, isTrue);
 
       await emit(tester, failed);
       expect(find.text('Unable to load your session'), findsOneWidget);
-      expect(tester.widget<KezinButton>(retry()).loading, isFalse);
+      expect(tester.widget<DsButton>(retry()).loading, isFalse);
 
       await emit(tester, loading);
       await emit(tester, _signedIn);
       expect(find.text('Unable to load your session'), findsNothing);
     });
 
-    KezinAnswerPage page(WidgetTester tester) => tester.widget<KezinAnswerPage>(
+    DsAnswerPage page(WidgetTester tester) => tester.widget<DsAnswerPage>(
       find.ancestor(
         of: find.text('Unable to load your session'),
-        matching: find.byType(KezinAnswerPage),
+        matching: find.byType(DsAnswerPage),
       ),
     );
 
@@ -607,7 +607,7 @@ void main() {
       await pumpApp(tester);
       await emit(tester, failed);
 
-      expect(page(tester).status, KezinAnswerPageStatus.error);
+      expect(page(tester).status, DsAnswerPageStatus.error);
       expect(page(tester).primaryActionLabel, 'Try again');
     });
 
@@ -623,7 +623,7 @@ void main() {
       );
 
       expect(find.text('Unable to load your session'), findsOneWidget);
-      expect(page(tester).status, KezinAnswerPageStatus.offline);
+      expect(page(tester).status, DsAnswerPageStatus.offline);
       await tester.tap(retry());
       verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
     });
@@ -644,17 +644,17 @@ void main() {
       await tapTab(tester, 'Notifications');
 
       await emit(tester, loading);
-      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.byType(DsNavigationItem), findsWidgets);
       expectRouteGone(appRouter, SplashRoute.name);
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
 
       await emit(tester, _guest);
       expectRouteGone(appRouter, SplashRoute.name);
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
     });
@@ -667,12 +667,12 @@ void main() {
       // The splash animates for ever, so the shell leaves by time.
       await tester.pump(const Duration(seconds: 1));
       expectRouteShown(appRouter, SplashRoute.name);
-      expect(find.byType(KezinNavigationItem), findsNothing);
+      expect(find.byType(DsNavigationItem), findsNothing);
 
       await emit(tester, loading);
       await tester.pump(const Duration(seconds: 1));
       expectRouteShown(appRouter, SplashRoute.name);
-      expect(find.byType(KezinNavigationItem), findsNothing);
+      expect(find.byType(DsNavigationItem), findsNothing);
 
       await emit(tester, _guest);
       expectRouteGone(appRouter, SplashRoute.name);
@@ -699,7 +699,7 @@ void main() {
     testWidgets('nothing is shown when the app is up to date', (tester) async {
       await pumpApp(tester);
 
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       expect(find.text('Update the app'), findsNothing);
     });
 
@@ -709,7 +709,7 @@ void main() {
       await pumpApp(tester);
       await emitAppUpdate(tester, optional);
 
-      expect(find.byType(KezinBanner), findsOneWidget);
+      expect(find.byType(DsBanner), findsOneWidget);
       expect(find.text('A new version is available'), findsOneWidget);
       expect(item('Feed'), findsOneWidget);
       expect(find.text('Update the app'), findsNothing);
@@ -720,15 +720,15 @@ void main() {
     ) async {
       await pumpApp(tester, appUpdate: optional);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Update'));
+      await tester.tap(find.widgetWithText(DsButton, 'Update'));
       verify(() => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()))
           .called(1);
 
       // The banner's close button (the feed has its own filter button).
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinBanner),
-          matching: find.byType(KezinIconButton),
+          of: find.byType(DsBanner),
+          matching: find.byType(DsIconButton),
         ),
       );
       verify(() => appUpdateBloc.add(const AppUpdateEvent.dismissed()))
@@ -740,7 +740,7 @@ void main() {
     ) async {
       await pumpApp(tester, appUpdate: optional.copyWith(storeFailed: true));
 
-      expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
+      expect(find.widgetWithText(DsButton, 'Try again'), findsOneWidget);
     });
 
     testWidgets('the tabs keep their state while the banner comes and goes', (
@@ -751,14 +751,14 @@ void main() {
       final before = tester.state<State>(find.byType(GuestWall).first);
 
       await emitAppUpdate(tester, optional);
-      expect(find.byType(KezinBanner), findsOneWidget);
+      expect(find.byType(DsBanner), findsOneWidget);
       expect(
         tester.state<State>(find.byType(GuestWall).first),
         same(before),
       );
 
       await emitAppUpdate(tester, const AppUpdateState());
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       expect(
         tester.state<State>(find.byType(GuestWall).first),
         same(before),
@@ -770,7 +770,7 @@ void main() {
 
       await emitAppUpdate(tester, const AppUpdateState());
 
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
     });
 
     testWidgets('a mandatory update blocks with only "Update" (AC17, R15)', (
@@ -780,10 +780,10 @@ void main() {
       await emitAppUpdate(tester, mandatory);
 
       expect(find.text('Update the app'), findsOneWidget);
-      expect(find.widgetWithText(KezinButton, 'Update'), findsOneWidget);
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Update'), findsOneWidget);
+      expect(find.byType(DsBanner), findsNothing);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Update'));
+      await tester.tap(find.widgetWithText(DsButton, 'Update'));
       verify(() => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()))
           .called(1);
     });
@@ -855,7 +855,7 @@ void main() {
 
     testWidgets('Back does not pop what is beneath', (tester) async {
       await pumpApp(tester);
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
       expectRouteShown(appRouter, AuthWrapperRoute.name);
 
@@ -878,7 +878,7 @@ void main() {
       await tester.tapAt(tester.getCenter(item('Profile')));
       await tester.pumpAndSettle();
 
-      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.byType(RegistrationWall), findsNothing);
       expect(find.text('Update the app'), findsOneWidget);
     });
 
@@ -887,8 +887,8 @@ void main() {
     ) async {
       await pumpApp(tester, appUpdate: mandatory.copyWith(storeFailed: true));
 
-      expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
-      expect(find.widgetWithText(KezinButton, 'Update'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Try again'), findsOneWidget);
+      expect(find.widgetWithText(DsButton, 'Update'), findsNothing);
       expect(find.textContaining("couldn't open the store"), findsOneWidget);
     });
 
@@ -910,14 +910,14 @@ void main() {
       await pumpApp(tester);
 
       expect(find.byType(ClientMainNavigationBar), findsOneWidget);
-      expect(find.byType(KezinCreateDestination), findsOneWidget);
+      expect(find.byType(DsCreateDestination), findsOneWidget);
       final labels = ['Feed', 'My events', 'Notifications', 'Profile'];
       final xs = [for (final label in labels) tester.getCenter(item(label)).dx];
-      final create = tester.getCenter(find.byType(KezinCreateDestination)).dx;
+      final create = tester.getCenter(find.byType(DsCreateDestination)).dx;
       expect(xs[0] < xs[1] && xs[1] < create, isTrue);
       expect(create < xs[2] && xs[2] < xs[3], isTrue);
       expect(find.text('Loading events'), findsOneWidget);
-      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.byType(RegistrationWall), findsNothing);
       expectRouteGone(appRouter, AuthWrapperRoute.name);
     });
 
@@ -962,7 +962,7 @@ void main() {
         await tapTab(tester, tab);
 
         expect(find.text(title), findsOneWidget);
-        expect(find.byType(KezinRegistrationWall), findsOneWidget);
+        expect(find.byType(RegistrationWall), findsOneWidget);
         expect(find.byType(ClientMainNavigationBar), findsOneWidget);
         // The profile shell (and its UserProfileBloc from DI) is never
         // built: building it without DI would throw.
@@ -998,7 +998,7 @@ void main() {
     testWidgets('⊕ asks for sign-in', (tester) async {
       await pumpApp(tester);
 
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pump();
       await tester.pump();
 
@@ -1050,7 +1050,7 @@ void main() {
         'for sign-in', (tester) async {
       await pumpApp(tester);
 
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
 
       expect(written, [
@@ -1071,7 +1071,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
       expect(pendingTabs.requested.value, isNull);
@@ -1089,7 +1089,7 @@ void main() {
       await authenticate(tester, _signedIn);
 
       expect(
-        tester.widget<KezinNavigationItem>(item('My events')).selected,
+        tester.widget<DsNavigationItem>(item('My events')).selected,
         isTrue,
       );
     });
@@ -1125,7 +1125,7 @@ void main() {
   });
 
   group('sign-in flow', () {
-    final authScreen = find.widgetWithText(KezinAppBar, 'Sign in');
+    final authScreen = find.widgetWithText(DsAppBar, 'Sign in');
 
     testWidgets('⊕ stacks sign-in over the shell; close returns to the tab', (
       tester,
@@ -1133,24 +1133,24 @@ void main() {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
 
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
       expect(authScreen, findsOneWidget);
 
       await tester.tap(
-        find.descendant(of: authScreen, matching: find.byType(KezinIconButton)),
+        find.descendant(of: authScreen, matching: find.byType(DsIconButton)),
       );
       await tester.pumpAndSettle();
 
       expect(authScreen, findsNothing);
       expect(find.text('Your notifications will be here'), findsOneWidget);
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
 
       // The request was cleared, so asking again opens the flow again.
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
       expect(authScreen, findsOneWidget);
     });
@@ -1175,7 +1175,7 @@ void main() {
     ) async {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
       expect(authScreen, findsOneWidget);
 
@@ -1187,7 +1187,7 @@ void main() {
 
       expect(authScreen, findsNothing);
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
       expectRouteGone(appRouter, AuthWrapperRoute.name);
@@ -1197,7 +1197,7 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
 
       await authenticate(tester, _signedIn);
@@ -1228,14 +1228,14 @@ void main() {
       await pumpApp(tester, state: _signedIn);
       await tapTab(tester, 'Notifications');
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
 
       await emitUser(tester, other());
 
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isFalse,
       );
       expect(find.text('Loading events'), findsOneWidget);
@@ -1248,17 +1248,17 @@ void main() {
       await emitUser(tester, _signedIn);
 
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
     });
   });
 
   group('registration (Story 101.3)', () {
-    final registration = find.widgetWithText(KezinAppBar, 'Registration');
+    final registration = find.widgetWithText(DsAppBar, 'Registration');
     final back = find.descendant(
-      of: find.byType(KezinAppBar),
-      matching: find.byType(KezinIconButton),
+      of: find.byType(DsAppBar),
+      matching: find.byType(DsIconButton),
     );
 
     testWidgets('replaces the flow; back returns to the same tab', (
@@ -1266,14 +1266,14 @@ void main() {
     ) async {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pumpAndSettle();
 
       unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
 
       expect(registration, findsOneWidget);
-      expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
+      expect(find.widgetWithText(DsAppBar, 'Sign in'), findsNothing);
 
       await tester.tap(back);
       await tester.pumpAndSettle();
@@ -1282,7 +1282,7 @@ void main() {
       expectRouteGone(appRouter, RegistrationRoute.name);
       expect(find.text('Your notifications will be here'), findsOneWidget);
       expect(
-        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        tester.widget<DsNavigationItem>(item('Notifications')).selected,
         isTrue,
       );
     });
@@ -1300,7 +1300,7 @@ void main() {
 
       expect(registration, findsNothing);
       expectRouteGone(appRouter, RegistrationRoute.name);
-      expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
+      expect(find.widgetWithText(DsAppBar, 'Sign in'), findsOneWidget);
     });
 
     testWidgets('the registered user lands on the Feed (D6)', (tester) async {
@@ -1318,7 +1318,7 @@ void main() {
       await emitUser(tester, _signedIn);
       expectRouteGone(appRouter, RegistrationRoute.name);
       expect(registration, findsNothing);
-      expect(tester.widget<KezinNavigationItem>(item('Feed')).selected, isTrue);
+      expect(tester.widget<DsNavigationItem>(item('Feed')).selected, isTrue);
 
       // Signing out later lands on the guest Feed without the flow.
       await emitUser(tester, _guest);
@@ -1334,18 +1334,18 @@ void main() {
       await pumpApp(tester, state: _signedIn);
 
       await tapTab(tester, 'My events');
-      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.byType(RegistrationWall), findsNothing);
       expect(find.byType(MyEventsView), findsOneWidget);
 
       await tapTab(tester, 'Notifications');
-      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.byType(RegistrationWall), findsNothing);
       expect(find.byType(NotificationCenterView), findsOneWidget);
     });
 
     testWidgets('⊕ opens the event form path (Story 105.1)', (tester) async {
       await pumpApp(tester, state: _signedIn, capturePushes: true);
 
-      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.tap(find.byType(DsCreateDestination));
       await tester.pump();
 
       expect(pushed.map((route) => route.name), [EventEditorRoute.name]);
@@ -1361,7 +1361,7 @@ void main() {
       await emitUser(tester, _guest);
 
       expect(find.text('Loading events'), findsOneWidget);
-      final feed = tester.widget<KezinNavigationItem>(item('Feed'));
+      final feed = tester.widget<DsNavigationItem>(item('Feed'));
       expect(feed.selected, isTrue);
     });
   });
@@ -1373,7 +1373,7 @@ void main() {
       int? notifications,
     }) => tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
         supportedLocales: AppLocalizationConfig.supportedLocales,
@@ -1393,7 +1393,7 @@ void main() {
       await pumpBar(tester, notifications: 0);
       await tester.pumpAndSettle();
 
-      expect(find.byType(KezinBadge), findsNothing);
+      expect(find.byType(DsBadge), findsNothing);
     });
 
     testWidgets('show the count on My events and Notifications', (
@@ -1403,20 +1403,20 @@ void main() {
       await tester.pumpAndSettle();
 
       final badges = tester
-          .widgetList<KezinBadge>(find.byType(KezinBadge))
+          .widgetList<DsBadge>(find.byType(DsBadge))
           .map((badge) => badge.count);
       expect(badges, [3, 12]);
       expect(
         find.descendant(
           of: item('My events'),
-          matching: find.byType(KezinBadge),
+          matching: find.byType(DsBadge),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
           of: item('Notifications'),
-          matching: find.byType(KezinBadge),
+          matching: find.byType(DsBadge),
         ),
         findsOneWidget,
       );
@@ -1479,7 +1479,7 @@ void main() {
       expect(find.text('Your account is suspended'), findsOneWidget);
       expect(find.text('Repeated no-shows'), findsOneWidget);
       expect(find.text('Suspended until December 12, 2099'), findsOneWidget);
-      expect(find.byType(KezinNavigationItem), findsNothing);
+      expect(find.byType(DsNavigationItem), findsNothing);
 
       // Appeal opens the appeal path of the case (D5).
       await tester.tap(find.text('Appeal'));
@@ -1512,7 +1512,7 @@ void main() {
     ) async {
       await pumpApp(tester, state: _signedIn);
 
-      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.byType(DsNavigationItem), findsWidgets);
       expect(find.text('Your account is suspended'), findsNothing);
     });
 
@@ -1544,7 +1544,7 @@ void main() {
 
       expectRouteGone(appRouter, DeletionNoticeRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
-      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.byType(DsNavigationItem), findsWidgets);
     });
 
     testWidgets('a leftover deletion notice is cleared when a user signs in', (
@@ -1563,7 +1563,7 @@ void main() {
 
       expectRouteGone(appRouter, DeletionNoticeRoute.name);
       expect(find.text('Account deletion is pending'), findsNothing);
-      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.byType(DsNavigationItem), findsWidgets);
     });
 
     testWidgets('the notice opens above a page pushed over the shell, and '
@@ -1617,7 +1617,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expectRouteGone(appRouter, DeletionNoticeRoute.name);
-      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.byType(DsNavigationItem), findsWidgets);
     });
 
     group('reported by the server', () {
@@ -1651,7 +1651,7 @@ void main() {
 
         // The user is still signed in: the app shows no notice.
         expectRouteGone(appRouter, DeletionNoticeRoute.name);
-        expect(find.byType(KezinNavigationItem), findsWidgets);
+        expect(find.byType(DsNavigationItem), findsWidgets);
 
         await emitUser(tester, _guest);
 
@@ -1697,7 +1697,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expectRouteGone(appRouter, DeletionNoticeRoute.name);
-        expect(find.byType(KezinNavigationItem), findsWidgets);
+        expect(find.byType(DsNavigationItem), findsWidgets);
       });
     });
   });

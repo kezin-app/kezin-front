@@ -6,8 +6,8 @@
 
 import 'dart:async' as _i687;
 
-import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart'
-    as _i626;
+import 'package:client_attendance/src/common/attendance/data/api/attendance_api.dart'
+    as _i363;
 import 'package:client_attendance/src/common/data/datasources/attendance_remote_data_source.dart'
     as _i813;
 import 'package:client_attendance/src/common/data/di/attendance_api_module.dart'
@@ -54,7 +54,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final attendanceApiModule = _$AttendanceApiModule();
     gh.singleton<_i885.IdGenerator>(() => const _i895.UuidIdGenerator());
-    gh.lazySingleton<_i626.KezinAttendanceApi>(
+    gh.lazySingleton<_i363.AttendanceApi>(
       () => attendanceApiModule.attendanceApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
@@ -63,8 +63,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
       () => _i874.LocalPendingScanRepository(gh<_i494.LocalStorage>()),
     );
     gh.singleton<_i813.AttendanceRemoteDataSource>(
-      () =>
-          _i813.AttendanceRemoteDataSourceImpl(gh<_i626.KezinAttendanceApi>()),
+      () => _i813.AttendanceRemoteDataSourceImpl(gh<_i363.AttendanceApi>()),
     );
     gh.singleton<_i998.AttendanceRepository>(
       () => _i715.AttendanceRepositoryImpl(

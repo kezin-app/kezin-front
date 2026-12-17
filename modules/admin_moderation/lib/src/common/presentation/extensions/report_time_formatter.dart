@@ -23,33 +23,33 @@ class ReportTimeFormatter {
 
   /// The deadline of a case that is over: its date, with no countdown and no
   /// marker. "Was due" only once the date has passed.
-  KezinQueueDeadline pastDeadline(DateTime dueAt) => KezinQueueDeadline(
+  QueueDeadline pastDeadline(DateTime dueAt) => QueueDeadline(
     relativeLabel: dueAt.isAfter(now)
         ? l10n.caseDeadlineClosed
         : l10n.caseDeadlineWasDue,
     absoluteLabel: dateTime(dueAt),
   );
 
-  /// One deadline as the texts of a `KezinDeadlineBadge`: [overdue] and
+  /// One deadline as the texts of a `DeadlineBadge`: [overdue] and
   /// [alerted] are the server's flags and pick the marker.
-  KezinQueueDeadline deadline(
+  QueueDeadline deadline(
     DateTime dueAt, {
     bool overdue = false,
     bool alerted = false,
   }) {
     final tone = overdue
-        ? KezinDeadlineTone.overdue
+        ? DeadlineTone.overdue
         : alerted
-        ? KezinDeadlineTone.alerted
-        : KezinDeadlineTone.normal;
-    return KezinQueueDeadline(
+        ? DeadlineTone.alerted
+        : DeadlineTone.normal;
+    return QueueDeadline(
       relativeLabel: relative(dueAt),
       absoluteLabel: dateTime(dueAt),
       tone: tone,
       markerLabel: switch (tone) {
-        KezinDeadlineTone.overdue => l10n.queueDeadlineOverdue,
-        KezinDeadlineTone.alerted => l10n.queueDeadlineAlerted,
-        KezinDeadlineTone.normal => null,
+        DeadlineTone.overdue => l10n.queueDeadlineOverdue,
+        DeadlineTone.alerted => l10n.queueDeadlineAlerted,
+        DeadlineTone.normal => null,
       },
     );
   }

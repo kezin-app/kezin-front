@@ -21,4 +21,4 @@ swagger_parser:
       schema_path: openapi/plans.yaml
       output_directory: lib/src/common/plans/data/api
       generation:
-        root_api_class_name: KezinPlansApi
+        root_api_class_name: PlansApi

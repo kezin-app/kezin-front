@@ -40,28 +40,28 @@ class _PlaceLocationPickerState extends State<_PlaceLocationPicker> {
     // The picker is the dialog surface itself, so no other card wraps it.
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
+        padding: const EdgeInsets.all(DsSpacing.spacing24),
         child: ConstrainedBox(
           constraints: const BoxConstraints(
-            maxWidth: KezinSize.productPanelWidth,
+            maxWidth: DsSize.productPanelWidth,
           ),
           child: BlocBuilder<PlaceLocationSearchBloc, PlaceLocationSearchState>(
             builder: (context, state) {
               final selected = _selected;
               final failure = state.failure;
               final status = failure != null
-                  ? KezinLocationPickerStatus.error
+                  ? LocationPickerStatus.error
                   : selected != null
-                  ? KezinLocationPickerStatus.selected
-                  : KezinLocationPickerStatus.search;
-              return KezinDesktopLocationPicker(
+                  ? LocationPickerStatus.selected
+                  : LocationPickerStatus.search;
+              return DesktopLocationPicker(
                 title: l10n.placeFormPickerTitle,
-                target: KezinLocationPickerTarget.visit,
+                target: LocationPickerTarget.visit,
                 status: status,
-                search: KezinTextField(
+                search: DsTextField(
                   label: l10n.placeFormPickerSearch,
                   placeholder: l10n.placeFormPickerSearchHint,
-                  leadingIcon: KezinIcons.search,
+                  leadingIcon: DsIcons.search,
                   onChanged: (query) => context
                       .read<PlaceLocationSearchBloc>()
                       .add(PlaceLocationSearchSubmittedEvent(query)),
@@ -74,10 +74,10 @@ class _PlaceLocationPickerState extends State<_PlaceLocationPicker> {
                           : null)
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: KezinSpacing.spacing8,
+                        spacing: DsSpacing.spacing8,
                         children: [
                           for (final location in state.results)
-                            KezinLocationCard(
+                            LocationCard(
                               title: location.name,
                               activityLabel: l10n.placeFormPickerCoordinates(
                                 location.latitude.toStringAsFixed(4),

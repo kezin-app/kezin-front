@@ -12,7 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// The fields of the report form around `KezinReportForm`: the screen keeps
+/// The fields of the report form around `ReportForm`: the screen keeps
 /// the text controller, the bloc keeps the values.
 class ReportFormBody extends StatefulWidget {
   const ReportFormBody({
@@ -65,7 +65,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
     final today = DateTime.now();
     final tooShort = _touched && !state.descriptionValid;
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         ReportEvidenceList(
           files: state.files,
@@ -73,18 +73,18 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           onRemove: (index) =>
               bloc.add(ReportFormEvent.screenshotRemoved(index)),
         ),
-        KezinReportForm(
+        ReportForm(
           title: l10n.reportFormTitle,
           subject: _subject(),
           reasonsTitle: l10n.reportFormReasonsTitle,
           reasons: [
             for (final item in state.categories)
-              KezinReportReason(id: item.code, label: item.label),
+              ReportReason(id: item.code, label: item.label),
           ],
           selectedReasonId: state.categoryCode,
           onReasonChanged: (code) =>
               bloc.add(ReportFormEvent.categoryChosen(code)),
-          comment: KezinTextArea(
+          comment: DsTextArea(
             label: l10n.reportFormCommentLabel,
             controller: _comment,
             helperText: l10n.reportFormCommentHelper,
@@ -92,8 +92,8 @@ class _ReportFormBodyState extends State<ReportFormBody> {
             maxLength: ReportFormBloc.maxLength,
             required: true,
             availability: submitting
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
+                ? DsFieldAvailability.disabled
+                : DsFieldAvailability.enabled,
             onChanged: (text) {
               setState(() => _touched = true);
               bloc.add(ReportFormEvent.descriptionChanged(text));
@@ -108,7 +108,7 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           offline: state.offline,
           onOfflineChanged: (value) =>
               bloc.add(ReportFormEvent.offlineChanged(value: value)),
-          offlineDate: KezinDateField(
+          offlineDate: DsDateField(
             label: l10n.reportFormOfflineDate,
             pickerTitle: l10n.reportFormOfflineDate,
             confirmLabel: l10n.reportFormOfflineDateConfirm,
@@ -118,8 +118,8 @@ class _ReportFormBodyState extends State<ReportFormBody> {
             required: true,
             useRootNavigator: true,
             availability: submitting
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
+                ? DsFieldAvailability.disabled
+                : DsFieldAvailability.enabled,
             onChanged: (date) =>
                 bloc.add(ReportFormEvent.offlineDateChanged(date)),
           ),

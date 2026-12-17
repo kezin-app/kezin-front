@@ -72,7 +72,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
     child: ParticipationEffects(
       child: EventShareEffects(
         child: Scaffold(
-          appBar: KezinAppBar(
+          appBar: DsAppBar(
             title: context.l10n.eventPageTitle,
             onBack: () => unawaited(context.router.maybePop()),
             actions: [
@@ -203,12 +203,12 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       EventCancelRoute(eventId: eventId),
     );
     if (counted == null || !context.mounted) return;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: counted
           ? context.l10n.eventCancelDone
           : context.l10n.eventCancelNotCounted,
-      tone: KezinSnackbarTone.success,
+      tone: DsSnackbarTone.success,
     );
     bloc.add(const EventPageEvent.retried());
   }

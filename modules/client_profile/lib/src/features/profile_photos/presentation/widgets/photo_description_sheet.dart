@@ -18,7 +18,7 @@ abstract final class PhotoDescriptionSheet {
     required String mediaId,
     required String? current,
     required String title,
-  }) => KezinBottomSheet.show<void>(
+  }) => DsBottomSheet.show<void>(
     context,
     useRootNavigator: true,
     builder: (sheetContext) => BlocProvider.value(
@@ -66,9 +66,9 @@ class _DescriptionContentState extends State<_DescriptionContent> {
           previous.outcomeSerial != current.outcomeSerial &&
           current.outcome is PhotoDescribed,
       listener: (context, state) => Navigator.of(context).pop(),
-      builder: (context, state) => KezinBottomSheet<void>(
+      builder: (context, state) => DsBottomSheet<void>(
         title: widget.title,
-        primaryAction: KezinOverlayAction<void>(
+        primaryAction: DsOverlayAction<void>(
           label: l10n.photoDescriptionSave,
           // The sheet closes when the description is saved.
           closes: false,
@@ -80,7 +80,7 @@ class _DescriptionContentState extends State<_DescriptionContent> {
             ),
           ),
         ),
-        child: KezinTextField(
+        child: DsTextField(
           label: l10n.photoDescriptionLabel,
           controller: _controller,
           helperText: l10n.photoDescriptionHelper(
@@ -90,8 +90,8 @@ class _DescriptionContentState extends State<_DescriptionContent> {
           showCounter: true,
           autofocus: true,
           availability: state.describing
-              ? KezinFieldAvailability.disabled
-              : KezinFieldAvailability.enabled,
+              ? DsFieldAvailability.disabled
+              : DsFieldAvailability.enabled,
           textInputAction: TextInputAction.done,
         ),
       ),

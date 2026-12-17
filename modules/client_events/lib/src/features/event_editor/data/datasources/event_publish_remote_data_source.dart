@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_publish/kezin_event_publish_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_publish/event_publish_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `events_create_event` operation of the generated `/v1` client.
@@ -10,7 +10,7 @@ abstract interface class EventPublishRemoteDataSource {
 class EventPublishRemoteDataSourceImpl implements EventPublishRemoteDataSource {
   EventPublishRemoteDataSourceImpl(this._api);
 
-  final KezinEventPublishApi _api;
+  final EventPublishApi _api;
 
   @override
   Future<EventPublishResponse> create(EventCreateRequest request) =>

@@ -30,7 +30,7 @@ abstract final class IncidentCloseDialog {
   }) async {
     final bloc = sl<CloseIncidentBloc>();
     try {
-      return await KezinDialog.show<Incident>(
+      return await DsDialog.show<Incident>(
         context,
         builder: (_) => BlocProvider.value(
           value: bloc,
@@ -144,15 +144,15 @@ class _IncidentCloseDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<Incident>(
+          child: DsDialog<Incident>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.incidentCloseTitle,
             description: l10n.incidentCloseDescription,
-            primaryAction: KezinOverlayAction<Incident>(
+            primaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentCloseSubmit,
               closes: false,
               destructive: true,
@@ -160,7 +160,7 @@ class _IncidentCloseDialogContentState
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<Incident>(
+            secondaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentCloseCancel,
               enabled: !busy,
               closes: false,
@@ -168,11 +168,11 @@ class _IncidentCloseDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_notBreach)
-                  KezinBanner(title: l10n.incidentCloseNotBreachNote),
-                KezinTextArea(
+                  DsBanner(title: l10n.incidentCloseNotBreachNote),
+                DsTextArea(
                   label: l10n.incidentCloseRootCause,
                   controller: _rootCause,
                   required: true,
@@ -183,7 +183,7 @@ class _IncidentCloseDialogContentState
                   maxLength: IncidentCloseRules.textMax,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentCloseFix,
                   controller: _fix,
                   required: true,
@@ -195,7 +195,7 @@ class _IncidentCloseDialogContentState
                   availability: availability,
                 ),
                 if (_notBreach)
-                  KezinTextArea(
+                  DsTextArea(
                     label: l10n.incidentCloseJustification,
                     controller: _justification,
                     required: true,
@@ -207,8 +207,8 @@ class _IncidentCloseDialogContentState
                     availability: availability,
                   ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.incidentCloseErrorTitle,
                     message: _failureMessage,
                   ),

@@ -23,7 +23,7 @@ class EventAddressSearchScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => context.di<AddressSearchBloc>(),
       child: Scaffold(
-        appBar: KezinModalAppBar(
+        appBar: DsModalAppBar(
           title: l10n.eventPlaceAddressTitle,
           cancelLabel: l10n.eventEditorCancel,
           onCancel: () => unawaited(context.router.maybePop()),

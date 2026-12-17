@@ -25,10 +25,10 @@ Future<void> _fill(
   String category = 'Spam',
   String text = _text,
 }) async {
-  await enterIn(tester, KezinTextField, email);
+  await enterIn(tester, DsTextField, email);
   await tester.tap(find.text(category));
   await tester.pump();
-  await enterIn(tester, KezinTextArea, text);
+  await enterIn(tester, DsTextArea, text);
 }
 
 void main() {
@@ -37,7 +37,7 @@ void main() {
 
   Finder submit() => buttonLabelled(l10n.guestComplaintSubmit);
   bool enabled(WidgetTester tester) =>
-      tester.widget<KezinButton>(submit()).onPressed != null;
+      tester.widget<DsButton>(submit()).onPressed != null;
 
   group(
     'who may open it (BRQ-11 A1, AC3: the guest channel needs no sign-in)',
@@ -61,17 +61,17 @@ void main() {
               findsWidgets,
               reason: 'contact e-mail',
             );
-            expect(find.byType(KezinTextField), findsOneWidget);
-            expect(find.byType(KezinTextArea), findsOneWidget);
-            expect(find.byType(KezinRadio<String>), findsWidgets);
+            expect(find.byType(DsTextField), findsOneWidget);
+            expect(find.byType(DsTextArea), findsOneWidget);
+            expect(find.byType(DsRadio<String>), findsWidgets);
             // Consents are checkboxes (here: "happened offline") and there is
             // no screenshot or contact-consent control (spec 111.2 Never).
-            expect(find.byType(KezinCheckbox), findsOneWidget);
-            expect(find.byType(KezinSwitch), findsNothing);
+            expect(find.byType(DsCheckbox), findsOneWidget);
+            expect(find.byType(DsSwitch), findsNothing);
             expect(find.text(l.reportFormScreenshots), findsNothing);
             expect(find.text(l.reportFormContact), findsNothing);
             expect(find.text(l.reportFormAlsoBlock), findsNothing);
-            expect(find.byType(KezinDateField), findsNothing);
+            expect(find.byType(DsDateField), findsNothing);
             expect(
               allText(tester),
               isNot(matches(forbiddenFor(locale.languageCode))),
@@ -114,20 +114,20 @@ void main() {
       await _fill(tester, email: 'not-an-email');
       expect(enabled(tester), isFalse);
       expect(find.text(l10n.guestComplaintEmailInvalid), findsOneWidget);
-      await enterIn(tester, KezinTextField, 'guest@example.com');
+      await enterIn(tester, DsTextField, 'guest@example.com');
       expect(enabled(tester), isTrue);
-      await enterIn(tester, KezinTextArea, 'short');
+      await enterIn(tester, DsTextArea, 'short');
       expect(enabled(tester), isFalse);
       expect(find.text(l10n.reportFormCommentTooShort), findsOneWidget);
-      await enterIn(tester, KezinTextArea, longText('word ', 1000));
+      await enterIn(tester, DsTextArea, longText('word ', 1000));
       expect(enabled(tester), isTrue);
     });
 
     testWidgets('a category is required', (tester) async {
       await startEnv(tester, guest);
       await pumpSafety(tester, _path('platform'), size: tallPhone);
-      await enterIn(tester, KezinTextField, 'guest@example.com');
-      await enterIn(tester, KezinTextArea, _text);
+      await enterIn(tester, DsTextField, 'guest@example.com');
+      await enterIn(tester, DsTextArea, _text);
       expect(enabled(tester), isFalse);
     });
 
@@ -137,11 +137,11 @@ void main() {
       await _fill(tester);
       await tester.tap(find.text(l10n.reportFormOffline));
       await tester.pump();
-      expect(find.byType(KezinDateField), findsOneWidget);
+      expect(find.byType(DsDateField), findsOneWidget);
       expect(enabled(tester), isFalse);
       await tester.tap(find.text(l10n.reportFormOffline));
       await tester.pump();
-      expect(find.byType(KezinDateField), findsNothing);
+      expect(find.byType(DsDateField), findsNothing);
       expect(enabled(tester), isTrue);
     });
   });
@@ -158,7 +158,7 @@ void main() {
       await _fill(tester);
       await tester.tap(submit());
       await settleClient(tester);
-      expect(find.byType(KezinTextArea), findsNothing);
+      expect(find.byType(DsTextArea), findsNothing);
       expect(find.text(l10n.guestComplaintSentTitle), findsOneWidget);
       expect(
         find.text(l10n.guestComplaintSentBody('guest@example.com')),
@@ -182,7 +182,7 @@ void main() {
       await tester.tap(submit());
       await settleClient(tester);
       expect(find.text(l10n.guestComplaintOffline), findsOneWidget);
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
       expect(server.guestComplaintsFiled, isEmpty);
       expect(enabled(tester), isTrue);
     });
@@ -201,7 +201,7 @@ void main() {
       await tester.tap(submit());
       await settleClient(tester);
       expect(find.text(l10n.reportFormErrorGeneric), findsOneWidget);
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
   });
 
@@ -228,7 +228,7 @@ void main() {
         operation: FakeGuestComplaintsRemoteDataSource.submitOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
   });
 
@@ -242,13 +242,13 @@ void main() {
       );
       await pumpSafety(tester, _path('platform'));
       expect(find.text(l10n.reportFormOfflineTitle), findsOneWidget);
-      expect(find.byType(KezinTextArea), findsNothing);
+      expect(find.byType(DsTextArea), findsNothing);
       await expectActionLoadsOnItsButton(
         tester,
         button: buttonLabelled(l10n.reportFormRetry),
         operation: FakeGuestComplaintsRemoteDataSource.categoriesOp,
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
 
     testWidgets('a failed retry keeps the error', (tester) async {
@@ -275,7 +275,7 @@ void main() {
         routes: clientSafetyRoutes,
         path: _path('event', targetId: 'e-1'),
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
   });
 }

@@ -28,13 +28,13 @@ class PopularPlacesSection extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
+            horizontal: DsSpacing.spacing16,
           ),
-          child: KezinSectionHeader(
+          child: DsSectionHeader(
             title: l10n.popularPlacesTitle,
             description: l10n.popularPlacesSubtitle,
             actionLabel: onOpenAll == null ? null : l10n.feedAll,
@@ -44,15 +44,15 @@ class PopularPlacesSection extends StatelessWidget {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
+            horizontal: DsSpacing.spacing16,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing12,
+            spacing: DsSpacing.spacing12,
             children: [
               for (final place in places)
                 SizedBox(
-                  width: KezinSize.locationCardTileWidth,
+                  width: DsSize.locationCardTileWidth,
                   child: _PlaceTile(place: place, onOpenPlace: onOpenPlace),
                 ),
             ],
@@ -74,7 +74,7 @@ class _PlaceTile extends StatelessWidget {
     final l10n = context.l10n;
     final onOpenPlace = this.onOpenPlace;
     final count = place.upcomingEventsCount ?? 0;
-    return KezinLocationCard(
+    return LocationCard(
       title: place.name,
       activityLabel: count > 0
           ? l10n.popularPlacesEventsCount(count)
@@ -93,7 +93,7 @@ class _PlaceTile extends StatelessWidget {
       url,
       baseUrl: Env.api.url,
       version: url,
-      maxWidth: mediaDecodeSize(context, KezinSize.locationCardTileWidth),
+      maxWidth: mediaDecodeSize(context, DsSize.locationCardTileWidth),
     );
   }
 }

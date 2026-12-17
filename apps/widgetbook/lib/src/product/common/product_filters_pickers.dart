@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
@@ -43,46 +43,46 @@ abstract final class ProductFiltersPickers {
   static const String seatsDescription = 'Скроем встречи без свободных мест';
 
   /// Catalogue samples. hardcoded-ui-text: allow
-  static const List<KezinFilterOption> cities = [
+  static const List<FilterOption> cities = [
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'almaty', label: 'Алматы'),
+    FilterOption(id: 'almaty', label: 'Алматы'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'astana', label: 'Астана'),
+    FilterOption(id: 'astana', label: 'Астана'),
   ];
 
-  static const List<KezinFilterOption> interests = [
+  static const List<FilterOption> interests = [
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'run', label: 'Бег'),
+    FilterOption(id: 'run', label: 'Бег'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'hike', label: 'Походы'),
+    FilterOption(id: 'hike', label: 'Походы'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'board', label: 'Настолки'),
+    FilterOption(id: 'board', label: 'Настолки'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'yoga', label: 'Йога'),
+    FilterOption(id: 'yoga', label: 'Йога'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'photo', label: 'Фото'),
+    FilterOption(id: 'photo', label: 'Фото'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'other', label: 'Другое'),
+    FilterOption(id: 'other', label: 'Другое'),
   ];
 
-  static const List<KezinFilterOption> dates = [
+  static const List<FilterOption> dates = [
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'today', label: 'Сегодня'),
+    FilterOption(id: 'today', label: 'Сегодня'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'tomorrow', label: 'Завтра'),
+    FilterOption(id: 'tomorrow', label: 'Завтра'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'weekend', label: 'Выходные'),
+    FilterOption(id: 'weekend', label: 'Выходные'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'range', label: 'Свои даты'),
+    FilterOption(id: 'range', label: 'Свои даты'),
   ];
 
-  static const List<KezinFilterOption> languages = [
+  static const List<FilterOption> languages = [
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'kk', label: 'Қазақша'),
+    FilterOption(id: 'kk', label: 'Қазақша'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'ru', label: 'Русский'),
+    FilterOption(id: 'ru', label: 'Русский'),
     // hardcoded-ui-text: allow
-    KezinFilterOption(id: 'en', label: 'English'),
+    FilterOption(id: 'en', label: 'English'),
   ];
 
   static const String pickerTitle = 'Выбрать место';
@@ -170,8 +170,8 @@ abstract final class ProductFiltersPickers {
       WidgetbookComponent(
         name: desktop ? 'DesktopLocationPicker' : 'MobileLocationPicker',
         useCases: [
-          for (final target in KezinLocationPickerTarget.values)
-            for (final status in KezinLocationPickerStatus.values)
+          for (final target in LocationPickerTarget.values)
+            for (final status in LocationPickerStatus.values)
               WidgetbookUseCase(
                 name: '${_variant(target)} ${_variant(status)}',
                 builder: (context) => ActionStage(
@@ -212,7 +212,7 @@ class _EventFilterHostState extends State<EventFilterHost> {
   );
 
   @override
-  Widget build(BuildContext context) => KezinEventFilterContent(
+  Widget build(BuildContext context) => EventFilterContent(
     cityTitle: ProductFiltersPickers.cityTitle,
     cityOptions: ProductFiltersPickers.cities,
     selectedCityId: _city,
@@ -225,7 +225,7 @@ class _EventFilterHostState extends State<EventFilterHost> {
     dateOptions: ProductFiltersPickers.dates,
     selectedDateId: _date,
     onDateChanged: (id) => setState(() => _date = id),
-    // The screen opens `KezinDateRangePicker` here; the catalogue selects
+    // The screen opens `DsDateRangePicker` here; the catalogue selects
     // the option directly.
     customDateId: 'range',
     onCustomDateTap: () => setState(() => _date = 'range'),
@@ -253,44 +253,44 @@ class _PickerHost extends StatefulWidget {
   });
 
   final bool desktop;
-  final KezinLocationPickerTarget target;
-  final KezinLocationPickerStatus status;
+  final LocationPickerTarget target;
+  final LocationPickerStatus status;
 
   @override
   State<_PickerHost> createState() => _PickerHostState();
 }
 
 class _PickerHostState extends State<_PickerHost> {
-  late KezinLocationPickerTarget _target = widget.target;
-  late KezinLocationPickerStatus _status = widget.status;
-  late String? _place = widget.status == KezinLocationPickerStatus.selected
+  late LocationPickerTarget _target = widget.target;
+  late LocationPickerStatus _status = widget.status;
+  late String? _place = widget.status == LocationPickerStatus.selected
       ? _defaultPlace
       : null;
 
-  String get _defaultPlace => _target == KezinLocationPickerTarget.visit
+  String get _defaultPlace => _target == LocationPickerTarget.visit
       ? ProductFiltersPickers.visitPlace
       : ProductFiltersPickers.meetPlace;
 
   void _select(String place) => setState(() {
     _place = place;
-    _status = KezinLocationPickerStatus.selected;
+    _status = LocationPickerStatus.selected;
   });
 
   void _reset() => setState(() {
     _place = null;
-    _status = KezinLocationPickerStatus.search;
+    _status = LocationPickerStatus.search;
   });
 
   @override
   Widget build(BuildContext context) {
-    final visit = _target == KezinLocationPickerTarget.visit;
+    final visit = _target == LocationPickerTarget.visit;
     final place = _place;
-    final search = KezinCombobox<String>(
+    final search = DsCombobox<String>(
       label: ProductFiltersPickers.searchLabel,
       placeholder: ProductFiltersPickers.searchPlaceholder,
       options: [
         for (final address in ProductFiltersPickers.addressMatches)
-          KezinSelectOption(value: address, label: address),
+          DsSelectOption(value: address, label: address),
       ],
       value: place,
       valueLabel: place,
@@ -303,17 +303,17 @@ class _PickerHostState extends State<_PickerHost> {
             in visit
                 ? ProductFiltersPickers.visitResults
                 : ProductFiltersPickers.meetResults)
-          KezinSettingsRow(title: result, onTap: () => _select(result)),
+          DsSettingsRow(title: result, onTap: () => _select(result)),
       ],
     );
-    final error = _status == KezinLocationPickerStatus.error;
-    void onTargetChanged(KezinLocationPickerTarget target) => setState(() {
+    final error = _status == LocationPickerStatus.error;
+    void onTargetChanged(LocationPickerTarget target) => setState(() {
       _target = target;
       _place = null;
-      if (!error) _status = KezinLocationPickerStatus.search;
+      if (!error) _status = LocationPickerStatus.search;
     });
     return widget.desktop
-        ? KezinDesktopLocationPicker(
+        ? DesktopLocationPicker(
             title: ProductFiltersPickers.pickerTitle,
             target: _target,
             status: _status,
@@ -334,7 +334,7 @@ class _PickerHostState extends State<_PickerHost> {
             retryLabel: ProductFiltersPickers.retry,
             onRetry: _reset,
           )
-        : KezinMobileLocationPicker(
+        : MobileLocationPicker(
             title: ProductFiltersPickers.pickerTitle,
             target: _target,
             status: _status,

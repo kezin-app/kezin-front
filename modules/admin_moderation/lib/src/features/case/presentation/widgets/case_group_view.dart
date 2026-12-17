@@ -27,16 +27,16 @@ class CaseGroupView extends StatelessWidget {
     final state = context.watch<CaseListBloc>().state;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           title: title,
           recordCount: state.failure == null ? state.totalItems : null,
           onBack: () => unawaited(context.router.maybePop()),
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.caseRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               expand: false,
               loading: state.status.isLoading,
               onPressed: state.status.isLoading
@@ -47,7 +47,7 @@ class CaseGroupView extends StatelessWidget {
             ),
           ],
         ),
-        KezinBanner(title: l10n.caseGroupNote),
+        DsBanner(title: l10n.caseGroupNote),
         Expanded(
           child: CaseListView(
             tableLabel: l10n.caseGroupTableLabel,

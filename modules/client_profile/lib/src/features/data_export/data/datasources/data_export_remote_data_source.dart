@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/data_export/data/api/kezin_data_export_api.dart';
+import 'package:client_profile/src/features/data_export/data/api/data_export_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -23,7 +23,7 @@ class DataExportRemoteDataSourceImpl implements DataExportRemoteDataSource {
   static const requestPath = '/v1/users/me/data-exports';
 
   final ApiClient _apiClient;
-  final KezinDataExportApi _api;
+  final DataExportApi _api;
 
   @override
   Future<UserDataExportResponse> request() async {

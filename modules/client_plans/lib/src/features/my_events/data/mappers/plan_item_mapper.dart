@@ -1,5 +1,4 @@
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart'
-    as api;
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart' as api;
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 
 extension PlanItemMapper on api.PlanItem {

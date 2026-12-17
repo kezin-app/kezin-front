@@ -24,20 +24,20 @@ String timeGroupTitle(BuildContext context, FeedTimeGroup group) {
 
 /// The status of a card and the text of its label (BRQ-03 S1.4, A1): what
 /// the viewer is first, then cancelled, full ("Waitlist") and seats left.
-(KezinEventCardStatus, String) cardStatus(BuildContext context, FeedCard card) {
+(EventCardStatus, String) cardStatus(BuildContext context, FeedCard card) {
   final l10n = context.l10n;
   if (card.isCancelled) {
-    return (KezinEventCardStatus.cancelled, l10n.feedCardCancelled);
+    return (EventCardStatus.cancelled, l10n.feedCardCancelled);
   }
   switch (card.viewerStatus) {
     case FeedViewerStatus.going:
-      return (KezinEventCardStatus.joined, l10n.feedCardGoing);
+      return (EventCardStatus.joined, l10n.feedCardGoing);
     case FeedViewerStatus.pending:
-      return (KezinEventCardStatus.requested, l10n.feedCardRequested);
+      return (EventCardStatus.requested, l10n.feedCardRequested);
     case FeedViewerStatus.waitlisted:
       final position = card.waitlistPosition;
       return (
-        KezinEventCardStatus.waitlisted,
+        EventCardStatus.waitlisted,
         position == null
             ? l10n.feedCardWaitlist
             : l10n.feedCardWaitlistPosition(position),
@@ -47,10 +47,10 @@ String timeGroupTitle(BuildContext context, FeedTimeGroup group) {
   }
   final seatsLeft = card.seatsLeft;
   if (card.isFull || seatsLeft == 0) {
-    return (KezinEventCardStatus.full, l10n.feedCardWaitlist);
+    return (EventCardStatus.full, l10n.feedCardWaitlist);
   }
   return (
-    KezinEventCardStatus.available,
+    EventCardStatus.available,
     seatsLeft == null
         ? l10n.feedCardWaitlist
         : l10n.feedCardSeatsLeft(seatsLeft),

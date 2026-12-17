@@ -15,20 +15,20 @@ import 'package:material_ui/material_ui.dart';
 abstract final class CaseInterimDialog {
   /// Completes with true when the moderator chose to apply the measure now.
   static Future<bool> show(BuildContext context) async {
-    final apply = await KezinDialog.show<bool>(
+    final apply = await DsDialog.show<bool>(
       context,
       dismissible: false,
       builder: (context) {
         final l10n = context.l10n;
-        return KezinDialog<bool>(
+        return DsDialog<bool>(
           title: l10n.caseInterimDialogTitle,
           description: l10n.caseInterimDialogDescription,
           showClose: false,
-          primaryAction: KezinOverlayAction<bool>(
+          primaryAction: DsOverlayAction<bool>(
             label: l10n.caseInterimDialogApply,
             value: true,
           ),
-          secondaryAction: KezinOverlayAction<bool>(
+          secondaryAction: DsOverlayAction<bool>(
             label: l10n.caseInterimDialogLater,
             value: false,
           ),

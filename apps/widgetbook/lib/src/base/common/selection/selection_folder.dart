@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -27,10 +27,10 @@ abstract final class SelectionFolder {
   ];
 
   /// Figma `Selection` of `Shared/Checkbox`.
-  static const Map<String, KezinCheckboxSelection> checkboxVariants = {
-    'Unchecked': KezinCheckboxSelection.unchecked,
-    'Checked': KezinCheckboxSelection.checked,
-    'Indeterminate': KezinCheckboxSelection.indeterminate,
+  static const Map<String, DsCheckboxSelection> checkboxVariants = {
+    'Unchecked': DsCheckboxSelection.unchecked,
+    'Checked': DsCheckboxSelection.checked,
+    'Indeterminate': DsCheckboxSelection.indeterminate,
   };
 
   /// Figma `Selection` of Radio, Switch and the selectable chips.
@@ -82,9 +82,9 @@ abstract final class SelectionFolder {
             final label = SelectionKnobs.controlLabel(context);
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: SelectionValueHost<KezinCheckboxSelection>(
+              child: SelectionValueHost<DsCheckboxSelection>(
                 initialValue: selection,
-                builder: (context, value, onChanged) => KezinCheckbox(
+                builder: (context, value, onChanged) => DsCheckbox(
                   selection: value,
                   availability: SelectionKnobs.availability(context),
                   label: label,
@@ -94,8 +94,8 @@ abstract final class SelectionFolder {
                   semanticLabel: SelectionKnobs.semanticLabel,
                   onChanged: (checked) => onChanged(
                     checked
-                        ? KezinCheckboxSelection.checked
-                        : KezinCheckboxSelection.unchecked,
+                        ? DsCheckboxSelection.checked
+                        : DsCheckboxSelection.unchecked,
                   ),
                 ),
               ),
@@ -122,7 +122,7 @@ abstract final class SelectionFolder {
                 // The first radio shows the variant; the second makes the
                 // group, so arrow keys and taps can be tried.
                 initialValue: selected ? 0 : 1,
-                builder: (context, value, onChanged) => KezinRadioGroup<int?>(
+                builder: (context, value, onChanged) => DsRadioGroup<int?>(
                   groupValue: value,
                   onChanged: onChanged,
                   semanticLabel: SelectionKnobs.groupTitle,
@@ -131,7 +131,7 @@ abstract final class SelectionFolder {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       for (var i = 0; i < 2; i++)
-                        KezinRadio<int?>(
+                        DsRadio<int?>(
                           value: i,
                           availability: availability,
                           label: label,
@@ -160,7 +160,7 @@ abstract final class SelectionFolder {
               width: ActionKnobs.width(context),
               child: SelectionValueHost<bool>(
                 initialValue: on,
-                builder: (context, value, onChanged) => KezinSwitch(
+                builder: (context, value, onChanged) => DsSwitch(
                   selected: value,
                   availability: SelectionKnobs.availability(context),
                   label: label,
@@ -193,7 +193,7 @@ abstract final class SelectionFolder {
               width: ActionKnobs.width(context),
               child: SelectionValueHost<bool>(
                 initialValue: selected,
-                builder: (context, value, onChanged) => KezinFilterChip(
+                builder: (context, value, onChanged) => DsFilterChip(
                   label: label,
                   selected: value,
                   enabled: SelectionKnobs.enabled(context),
@@ -226,11 +226,11 @@ abstract final class SelectionFolder {
                 // set's one selection.
                 initialValue: selected ? 0 : 1,
                 builder: (context, value, onChanged) => Wrap(
-                  spacing: KezinSpacing.spacing8,
-                  runSpacing: KezinSpacing.spacing8,
+                  spacing: DsSpacing.spacing8,
+                  runSpacing: DsSpacing.spacing8,
                   children: [
                     for (var i = 0; i < 2; i++)
-                      KezinChoiceChip(
+                      DsChoiceChip(
                         label: i == 0 ? label : SelectionKnobs.chipLabel,
                         selected: value == i,
                         enabled: enabled,
@@ -254,7 +254,7 @@ abstract final class SelectionFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinAssistChip(
+            child: DsAssistChip(
               label: SelectionKnobs.chipText(
                 context,
                 SelectionKnobs.assistLabel,
@@ -262,7 +262,7 @@ abstract final class SelectionFolder {
               // Widgetbook knob name. hardcoded-ui-text: allow
               icon: SelectionKnobs.flag(context, 'Hide icon')
                   ? null
-                  : KezinIcons.add,
+                  : DsIcons.add,
               enabled: enabled,
               onPressed: () {},
             ),
@@ -280,7 +280,7 @@ abstract final class SelectionFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinInputChip(
+            child: DsInputChip(
               label: SelectionKnobs.chipText(
                 context,
                 SelectionKnobs.inputLabel,
@@ -316,10 +316,10 @@ abstract final class SelectionFolder {
               width: ActionKnobs.width(context),
               child: SelectionValueHost<int>(
                 initialValue: active,
-                builder: (context, value, onChanged) => KezinSegmentedControl(
+                builder: (context, value, onChanged) => DsSegmentedControl(
                   segments: [
                     for (var i = 0; i < count; i++)
-                      KezinSegment(
+                      DsSegment(
                         label: i == 0 ? long : SelectionKnobs.segmentLabels[i],
                         icon: icons ? SelectionKnobs.segmentIcons[i] : null,
                       ),
@@ -342,7 +342,7 @@ abstract final class SelectionFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinFilterGroup(
+          child: DsFilterGroup(
             title: SelectionKnobs.chipText(context, SelectionKnobs.groupTitle),
             // Widgetbook knob name. hardcoded-ui-text: allow
             helper: SelectionKnobs.flag(context, 'Show helper')
@@ -354,10 +354,10 @@ abstract final class SelectionFolder {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (var i = 0; i < SelectionKnobs.groupOptions.length; i++)
-                    KezinCheckbox(
+                    DsCheckbox(
                       selection: value.contains(i)
-                          ? KezinCheckboxSelection.checked
-                          : KezinCheckboxSelection.unchecked,
+                          ? DsCheckboxSelection.checked
+                          : DsCheckboxSelection.unchecked,
                       label: SelectionKnobs.groupOptions[i],
                       onChanged: (checked) => onChanged(
                         checked ? {...value, i} : ({...value}..remove(i)),

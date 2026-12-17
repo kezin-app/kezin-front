@@ -45,14 +45,14 @@ class EventPageMenu extends StatelessWidget {
         mine.mine?.relation == ParticipationRelation.organizer;
     final l10n = context.l10n;
     return Builder(
-      builder: (anchor) => KezinIconButton(
-        icon: KezinIcons.moreVert,
+      builder: (anchor) => DsIconButton(
+        icon: DsIcons.moreVert,
         semanticLabel: l10n.eventPageMenu,
-        type: KezinButtonType.text,
-        onPressed: () => KezinMenu.show(
+        type: DsButtonType.text,
+        onPressed: () => DsMenu.show(
           anchor,
           items: [
-            KezinMenuItem(
+            DsMenuItem(
               label: l10n.eventShare,
               onSelected: () => anchor.read<EventShareBloc>().add(
                 EventShareEvent.pressed(
@@ -67,7 +67,7 @@ class EventPageMenu extends StatelessWidget {
               ),
             ),
             if (canInviteToEvent(event: event, mine: mine.mine, now: clock()))
-              KezinMenuItem(
+              DsMenuItem(
                 label: l10n.eventInvite,
                 onSelected: () => unawaited(
                   anchor.router.pushPath(
@@ -76,7 +76,7 @@ class EventPageMenu extends StatelessWidget {
                 ),
               ),
             if (!isOrganizer)
-              KezinMenuItem(
+              DsMenuItem(
                 label: l10n.eventPageReport,
                 onSelected: () => unawaited(
                   anchor.router.pushPath(

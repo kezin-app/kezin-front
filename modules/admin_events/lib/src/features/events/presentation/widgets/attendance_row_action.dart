@@ -26,10 +26,10 @@ class AttendanceRowAction extends StatelessWidget {
     final action = adding
         ? AttendanceCorrectionAction.add
         : AttendanceCorrectionAction.remove;
-    return KezinButton(
+    return DsButton(
       label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
-      type: KezinButtonType.outlined,
-      size: KezinButtonSize.small,
+      type: DsButtonType.outlined,
+      size: DsButtonSize.small,
       expand: false,
       semanticLabel: adding
           ? l10n.attendanceAddSemantics(name)

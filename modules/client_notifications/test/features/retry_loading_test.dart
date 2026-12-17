@@ -44,7 +44,7 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('en'),
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         ClientNotificationsLocalizations.delegate,
@@ -58,8 +58,8 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pump();
 }
 
-KezinButton _retryButton(WidgetTester tester) =>
-    tester.widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'));
+DsButton _retryButton(WidgetTester tester) =>
+    tester.widget<DsButton>(find.widgetWithText(DsButton, 'Try again'));
 
 void main() {
   usePackageAssets();
@@ -118,7 +118,7 @@ void main() {
       await tester.tap(find.text('Try again'));
       await tester.pump();
 
-      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.byType(DsStateView), findsOneWidget);
       expect(_retryButton(tester).loading, isTrue);
 
       reload.complete(const Right(NotificationList(items: [])));
@@ -184,7 +184,7 @@ void main() {
       await tester.tap(find.text('Try again'));
       await tester.pump();
 
-      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.byType(DsStateView), findsOneWidget);
       expect(_retryButton(tester).loading, isTrue);
 
       reload.complete(const Right(NotificationSettingsData(settings: [])));

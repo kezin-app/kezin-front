@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
-import 'package:client_feed/src/common/location/data/api/kezin_catalog_districts_api.dart';
+import 'package:client_feed/src/common/location/data/api/catalog_districts_api.dart';
 import 'package:client_feed/src/common/location/data/datasources/districts_remote_data_source.dart';
 import 'package:client_feed/src/common/location/data/repositories/districts_repository_impl.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
@@ -134,7 +134,7 @@ void main() {
       var closed = false;
       await tester.pumpWidget(
         MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientFeedLocalizations.delegate,
@@ -179,7 +179,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientFeedLocalizations.delegate,

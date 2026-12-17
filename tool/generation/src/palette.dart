@@ -6,9 +6,9 @@ import 'outputs.dart';
 
 const _designDirectory = 'config/design';
 
-/// The generated constants file; `kezin_palette.dart` declares it as a part.
+/// The generated constants file; `ds_palette.dart` declares it as a part.
 const _outputPath =
-    'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart';
+    'modules/design_system/lib/src/foundation/tokens/ds_palette.g.dart';
 
 /// The only group of the Figma export that is read (D37).
 const _schemesGroup = 'Schemes';
@@ -17,7 +17,7 @@ const _schemesGroup = 'Schemes';
 /// that is in neither list fails the run, so a new group is a decision.
 const _ignoredGroups = {'State Layers', 'Extended Colors', 'Add-ons'};
 
-/// The variables of `Schemes`, in the field order of `KezinPalette`: the 49
+/// The variables of `Schemes`, in the field order of `DsPalette`: the 49
 /// Material 3 roles plus the brand pair. A variable that is missing, renamed
 /// or extra in the export fails the run; a new role needs a field in the class
 /// first.
@@ -91,7 +91,7 @@ List<Output> paletteOutputs(Directory root, List<BrandFile> brands) {
     ..writeln('// The two palettes are different objects with the same type.')
     ..writeln('// ignore_for_file: use_named_constants')
     ..writeln()
-    ..writeln("part of 'kezin_palette.dart';")
+    ..writeln("part of 'ds_palette.dart';")
     ..writeln();
   _writePalette(buffer, '_lightPalette', light);
   buffer.writeln();
@@ -104,7 +104,7 @@ void _writePalette(
   String name,
   Map<String, String> colors,
 ) {
-  buffer.writeln('const $name = KezinPalette(');
+  buffer.writeln('const $name = DsPalette(');
   for (final variable in _variables) {
     buffer.writeln('  ${_fieldName(variable)}: Color(${colors[variable]}),');
   }

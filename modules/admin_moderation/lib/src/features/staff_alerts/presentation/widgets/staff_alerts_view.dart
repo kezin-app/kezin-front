@@ -47,10 +47,10 @@ class StaffAlertsView extends StatelessWidget {
       final failure = done.failure;
       if (failure != null) {
         if (context.mounted) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.staffAlertMessage(l10n),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
         // Gone meanwhile: the list reloaded; do not open a stale link.
@@ -89,7 +89,7 @@ class StaffAlertsView extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           ModerationSectionHeader(
             screen: ModerationScreen.alerts,
@@ -97,9 +97,9 @@ class StaffAlertsView extends StatelessWidget {
             description: l10n.staffAlertsDescription,
             recordCount: failure == null ? state.totalItems : null,
             actions: [
-              KezinButton(
+              DsButton(
                 label: l10n.queueRefresh,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 loading: refreshing,
                 onPressed: () => bloc.add(const StaffAlertsRefreshedEvent()),
@@ -110,16 +110,16 @@ class StaffAlertsView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ?notice,
-              KezinFilterRow(
+              DsFilterRow(
                 // A toggle hugs its label, so the count is never cut.
                 toggles: [
-                  KezinFilterField(
+                  DsFilterField(
                     label: l10n.staffAlertsColumnStatus,
-                    child: KezinSegmentedControl(
+                    child: DsSegmentedControl(
                       semanticLabel: l10n.staffAlertsColumnStatus,
                       segments: [
-                        KezinSegment(label: l10n.staffAlertsFilterAll),
-                        KezinSegment(
+                        DsSegment(label: l10n.staffAlertsFilterAll),
+                        DsSegment(
                           label: l10n.staffAlertsFilterUnread(
                             state.unreadCount,
                           ),
@@ -140,10 +140,10 @@ class StaffAlertsView extends StatelessWidget {
               container: true,
               explicitChildNodes: true,
               label: l10n.staffAlertsTableLabel,
-              child: KezinTable<StaffAlert>(
+              child: DsTable<StaffAlert>(
                 rows: state.items,
                 loading: loading && !refreshing,
-                empty: KezinTableMessage(
+                empty: DsTableMessage(
                   title: state.unreadOnly
                       ? l10n.staffAlertsEmptyUnreadTitle
                       : l10n.staffAlertsEmptyTitle,
@@ -151,7 +151,7 @@ class StaffAlertsView extends StatelessWidget {
                 ),
                 error: failure == null
                     ? null
-                    : KezinTableMessage(
+                    : DsTableMessage(
                         title: offline
                             ? l10n.caseOfflineTitle
                             : l10n.staffAlertsErrorTitle,
@@ -164,48 +164,48 @@ class StaffAlertsView extends StatelessWidget {
                       ),
                 onRowTap: (row) => unawaited(_open(context, row, _target(row))),
                 columns: [
-                  KezinTableColumn<StaffAlert>(
+                  DsTableColumn<StaffAlert>(
                     label: l10n.staffAlertsColumnType,
                     width: 176,
                     cellBuilder: (context, row) =>
-                        KezinTableCell.text(row.type.label(l10n)),
+                        DsTableCell.text(row.type.label(l10n)),
                   ),
-                  KezinTableColumn<StaffAlert>(
+                  DsTableColumn<StaffAlert>(
                     label: l10n.staffAlertsColumnAlert,
                     width: 288,
                     flex: 1,
                     cellBuilder: (context, row) =>
-                        KezinTableCell.custom(_AlertText(alert: row)),
+                        DsTableCell.custom(_AlertText(alert: row)),
                   ),
-                  KezinTableColumn<StaffAlert>(
+                  DsTableColumn<StaffAlert>(
                     label: l10n.staffAlertsColumnReceived,
                     width: 176,
                     cellBuilder: (context, row) =>
-                        KezinTableCell.text(format.dateTime(row.createdAt)),
+                        DsTableCell.text(format.dateTime(row.createdAt)),
                   ),
-                  KezinTableColumn<StaffAlert>(
+                  DsTableColumn<StaffAlert>(
                     label: l10n.staffAlertsColumnStatus,
                     width: 152,
-                    cellBuilder: (context, row) => KezinTableCell.status(
-                      KezinStatusLabel(
+                    cellBuilder: (context, row) => DsTableCell.status(
+                      DsStatusLabel(
                         label: row.isUnread
                             ? l10n.staffAlertUnread
                             : l10n.staffAlertRead,
                       ),
                     ),
                   ),
-                  KezinTableColumn<StaffAlert>(
+                  DsTableColumn<StaffAlert>(
                     label: l10n.staffAlertsColumnActions,
                     width: 304,
                     cellBuilder: (context, row) {
                       final target = _target(row);
                       final link = row.link;
                       if (target != null && link != null) {
-                        return KezinTableCell.actions([
-                          KezinButton(
+                        return DsTableCell.actions([
+                          DsButton(
                             label: link.label(l10n),
-                            type: KezinButtonType.outlined,
-                            size: KezinButtonSize.small,
+                            type: DsButtonType.outlined,
+                            size: DsButtonSize.small,
                             expand: false,
                             semanticLabel: l10n.staffAlertOpenSemantics(
                               row.title,
@@ -216,12 +216,12 @@ class StaffAlertsView extends StatelessWidget {
                           ),
                         ]);
                       }
-                      if (!row.isUnread) return const KezinTableCell.text('');
-                      return KezinTableCell.actions([
-                        KezinButton(
+                      if (!row.isUnread) return const DsTableCell.text('');
+                      return DsTableCell.actions([
+                        DsButton(
                           label: l10n.staffAlertMarkRead,
-                          type: KezinButtonType.text,
-                          size: KezinButtonSize.small,
+                          type: DsButtonType.text,
+                          size: DsButtonSize.small,
                           expand: false,
                           semanticLabel: l10n.staffAlertMarkReadSemantics(
                             row.title,
@@ -235,7 +235,7 @@ class StaffAlertsView extends StatelessWidget {
                 ],
                 pagination: state.totalPages <= 1
                     ? null
-                    : KezinDesktopPagination(
+                    : DsDesktopPagination(
                         currentIndex: (state.page - 1).clamp(
                           0,
                           state.totalPages - 1,
@@ -266,18 +266,18 @@ class _AlertText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing2,
+      spacing: DsSpacing.spacing2,
       children: [
         Text(
           alert.title,
           style:
               (alert.isUnread
-                      ? context.kezinTextEmphasized.bodyMedium
+                      ? context.dsTextEmphasized.bodyMedium
                       : text.bodyMedium)
                   ?.copyWith(color: scheme.onSurface),
         ),

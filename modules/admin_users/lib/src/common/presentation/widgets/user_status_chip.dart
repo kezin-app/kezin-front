@@ -4,7 +4,7 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The status of an account as a `KezinStatusLabel`: the tone and icon come
+/// The status of an account as a `DsStatusLabel`: the tone and icon come
 /// from [AdminUserStatusLabelX.tone] (UX-DR12).
 class UserStatusChip extends StatelessWidget {
   const UserStatusChip({required this.status, super.key});
@@ -12,7 +12,7 @@ class UserStatusChip extends StatelessWidget {
   final AdminUserStatus status;
 
   @override
-  Widget build(BuildContext context) => KezinStatusLabel(
+  Widget build(BuildContext context) => DsStatusLabel(
     label: status.label(context.l10n),
     tone: status.tone,
     icon: status.icon,

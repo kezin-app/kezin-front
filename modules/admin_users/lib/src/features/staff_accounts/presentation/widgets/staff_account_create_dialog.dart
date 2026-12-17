@@ -20,7 +20,7 @@ import 'package:shared/ui_desktop.dart';
 /// setup link, or null when cancelled.
 abstract final class StaffAccountCreateDialog {
   static Future<StaffAccountCreated?> show(BuildContext context) =>
-      KezinDialog.show<StaffAccountCreated>(
+      DsDialog.show<StaffAccountCreated>(
         context,
         builder: (_) => BlocProvider(
           create: (_) => sl<StaffAccountCreateBloc>(),
@@ -86,23 +86,23 @@ class _StaffAccountCreateDialogContentState
         final failure = state.failure;
         final input = failure is StaffAccountInputFailure ? failure : null;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         final canBeEmergency = _role == AdminStaffRole.superAdmin;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<StaffAccountCreated>(
+          child: DsDialog<StaffAccountCreated>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.staffCreateTitle,
             description: l10n.staffCreateDescription,
-            primaryAction: KezinOverlayAction<StaffAccountCreated>(
+            primaryAction: DsOverlayAction<StaffAccountCreated>(
               label: l10n.staffCreateSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<StaffAccountCreated>(
+            secondaryAction: DsOverlayAction<StaffAccountCreated>(
               label: l10n.dialogCancel,
               enabled: !busy,
               closes: false,
@@ -110,9 +110,9 @@ class _StaffAccountCreateDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextField(
+                DsTextField(
                   label: l10n.staffEmailLabel,
                   controller: _email,
                   required: true,
@@ -124,7 +124,7 @@ class _StaffAccountCreateDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.staffNameLabel,
                   controller: _name,
                   required: true,
@@ -134,11 +134,11 @@ class _StaffAccountCreateDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinSelectField<AdminStaffRole>(
+                DsSelectField<AdminStaffRole>(
                   label: l10n.staffRoleLabel,
                   options: [
                     for (final role in AdminStaffRole.values)
-                      KezinSelectOption(value: role, label: role.label(l10n)),
+                      DsSelectOption(value: role, label: role.label(l10n)),
                   ],
                   value: _role,
                   required: true,
@@ -154,20 +154,20 @@ class _StaffAccountCreateDialogContentState
                           });
                         },
                 ),
-                KezinCheckbox(
+                DsCheckbox(
                   selection: _emergency
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
+                      ? DsCheckboxSelection.checked
+                      : DsCheckboxSelection.unchecked,
                   label: l10n.staffEmergencyLabel,
                   description: l10n.staffEmergencyDescription,
                   availability: busy || !canBeEmergency
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                   onChanged: (value) => setState(() => _emergency = value),
                 ),
                 if (failure != null && input == null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.failTitle,
                     message: failure.usersMessage(l10n),
                   ),

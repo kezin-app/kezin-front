@@ -13,7 +13,7 @@ enum AuthHeroRole {
 
 /// The colours of the Figma SVG export of `Product/Shared/AuthHero`
 /// (`61509:1649`, read 2026-11-20; the frame background removed): the
-/// `Light` mode values of its five bound roles. `KezinAuthHeroArt` paints
+/// `Light` mode values of its five bound roles. `DsAuthHeroArt` paints
 /// each in the colour of the current theme.
 abstract final class AuthHeroColors {
   /// Opaque ARGB of an exported `Light` colour → its theme role.
@@ -27,8 +27,8 @@ abstract final class AuthHeroColors {
 
   /// The colour each exported colour is painted in under [context].
   static Map<int, Color> resolve(BuildContext context) {
-    final scheme = context.kezinColors;
-    final brand = context.kezinBrand.brand;
+    final scheme = context.dsColors;
+    final brand = context.dsBrand.brand;
     Color paint(AuthHeroRole role) => switch (role) {
       AuthHeroRole.brand => brand,
       AuthHeroRole.tertiaryContainer => scheme.tertiaryContainer,

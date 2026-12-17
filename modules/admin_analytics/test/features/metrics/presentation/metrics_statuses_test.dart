@@ -157,8 +157,8 @@ void main() {
         List<String> labels<T>() => [
           for (final column
               in tester
-                  .widget<KezinTable<T>>(
-                    find.byType(KezinTable<T>).first,
+                  .widget<DsTable<T>>(
+                    find.byType(DsTable<T>).first,
                   )
                   .columns)
             column.label,
@@ -168,8 +168,8 @@ void main() {
           l10n.metricsColumnAttended,
         ]);
         final tables = tester
-            .widgetList<KezinTable<EventMetric>>(
-              find.byType(KezinTable<EventMetric>),
+            .widgetList<DsTable<EventMetric>>(
+              find.byType(DsTable<EventMetric>),
             )
             .toList();
         expect(tables, hasLength(2));
@@ -215,20 +215,20 @@ void main() {
             reason: '"$text" looks like a phone, an address or a link',
           );
         }
-        final tables = find.byType(KezinTable<EventMetric>);
+        final tables = find.byType(DsTable<EventMetric>);
         // The event ID is plain text: no link, no row action to a profile.
         final l10n = analyticsL10n(const Locale('en'));
         final actions = find.descendant(
           of: tables,
           matching: find.byWidgetPredicate(
             (w) =>
-                w is KezinButton &&
+                w is DsButton &&
                 w.semanticLabel != l10n.metricsExportEventsSemantics,
           ),
         );
         expect(actions, findsNothing);
         expect(
-          find.descendant(of: tables, matching: find.byType(KezinIconButton)),
+          find.descendant(of: tables, matching: find.byType(DsIconButton)),
           findsNothing,
         );
         expect(

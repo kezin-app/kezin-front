@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:design_system_widgetbook/src/base/foundation/type_scale_page.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
-import 'package:kezin_widgetbook/src/base/foundation/type_scale_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_page.dart';
@@ -248,7 +248,7 @@ void main() {
   });
 
   testWidgets('lists the 30 names in order', (tester) async {
-    await pumpPage(tester, const TypeScalePage(), KezinTheme.light());
+    await pumpPage(tester, const TypeScalePage(), DsTheme.light());
 
     final names = tester
         .widgetList<TokenTile>(find.byType(TokenTile))
@@ -258,8 +258,8 @@ void main() {
   });
 
   for (final (mode, theme, color) in [
-    ('light', KezinTheme.light(), const Color(0xFF1D1D1D)),
-    ('dark', KezinTheme.dark(), const Color(0xFFE6E6E6)),
+    ('light', DsTheme.light(), const Color(0xFF1D1D1D)),
+    ('dark', DsTheme.dark(), const Color(0xFFE6E6E6)),
   ]) {
     testWidgets('every row shows its value and renders its own style, $mode', (
       tester,

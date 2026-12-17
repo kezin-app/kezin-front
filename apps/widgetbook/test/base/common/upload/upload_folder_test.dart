@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/upload/upload_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/upload/upload_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -15,7 +15,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -46,8 +46,8 @@ void main() {
         in UploadFolder.attachmentVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path(name)}');
       expect(tester.takeException(), isNull, reason: name);
-      final card = tester.widget<KezinAttachmentCard>(
-        find.byType(KezinAttachmentCard).first,
+      final card = tester.widget<DsAttachmentCard>(
+        find.byType(DsAttachmentCard).first,
       );
       expect(card.type, type, reason: name);
       expect(card.status, status, reason: name);

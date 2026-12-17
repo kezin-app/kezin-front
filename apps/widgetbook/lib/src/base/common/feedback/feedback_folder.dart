@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/feedback/snackbar_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/feedback/status_use_cases.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/feedback/snackbar_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/feedback/status_use_cases.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Feedback`: progress, skeleton, banner and the status
@@ -43,36 +43,36 @@ abstract final class FeedbackFolder {
   static const List<double> snackbarWidths = [390, 1280];
 
   /// Figma `Type` × `Mode` of `Shared/Progress`: type, determinate.
-  static const Map<String, (KezinProgressType, bool)> progressVariants = {
-    'Linear Determinate': (KezinProgressType.linear, true),
-    'Linear Indeterminate': (KezinProgressType.linear, false),
-    'Circular Determinate': (KezinProgressType.circular, true),
-    'Circular Indeterminate': (KezinProgressType.circular, false),
+  static const Map<String, (DsProgressType, bool)> progressVariants = {
+    'Linear Determinate': (DsProgressType.linear, true),
+    'Linear Indeterminate': (DsProgressType.linear, false),
+    'Circular Determinate': (DsProgressType.circular, true),
+    'Circular Indeterminate': (DsProgressType.circular, false),
   };
 
   /// Figma `Type` of `Shared/Skeleton`.
-  static const Map<String, KezinSkeletonType> skeletonVariants = {
-    'Text': KezinSkeletonType.text,
-    'Avatar': KezinSkeletonType.avatar,
-    'Card': KezinSkeletonType.card,
+  static const Map<String, DsSkeletonType> skeletonVariants = {
+    'Text': DsSkeletonType.text,
+    'Avatar': DsSkeletonType.avatar,
+    'Card': DsSkeletonType.card,
   };
 
   /// Figma `Tone` of `Shared/Banner`.
-  static const Map<String, KezinBannerTone> bannerVariants = {
-    'Info': KezinBannerTone.info,
-    'Warning': KezinBannerTone.warning,
-    'Error': KezinBannerTone.error,
-    'Success': KezinBannerTone.success,
-    'Offline': KezinBannerTone.offline,
+  static const Map<String, DsBannerTone> bannerVariants = {
+    'Info': DsBannerTone.info,
+    'Warning': DsBannerTone.warning,
+    'Error': DsBannerTone.error,
+    'Success': DsBannerTone.success,
+    'Offline': DsBannerTone.offline,
   };
 
   /// Figma `Tone` of `Mobile/Snackbar` and `Desktop/Snackbar`.
-  static const Map<String, KezinSnackbarTone> snackbarVariants = {
-    'Neutral': KezinSnackbarTone.neutral,
-    'Info': KezinSnackbarTone.info,
-    'Success': KezinSnackbarTone.success,
-    'Warning': KezinSnackbarTone.warning,
-    'Error': KezinSnackbarTone.error,
+  static const Map<String, DsSnackbarTone> snackbarVariants = {
+    'Neutral': DsSnackbarTone.neutral,
+    'Info': DsSnackbarTone.info,
+    'Success': DsSnackbarTone.success,
+    'Warning': DsSnackbarTone.warning,
+    'Error': DsSnackbarTone.error,
   };
 
   static WidgetbookFolder folder() => WidgetbookFolder(
@@ -112,7 +112,7 @@ abstract final class FeedbackFolder {
             );
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinProgress(
+              child: DsProgress(
                 type: type,
                 value: determinate ? value : null,
                 valueLabel: showPercent
@@ -136,7 +136,7 @@ abstract final class FeedbackFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinSkeleton(
+            child: DsSkeleton(
               type: type,
               // Widgetbook knob name. hardcoded-ui-text: allow
               shimmer: DataDisplayKnobs.flag(context, 'Shimmer'),
@@ -154,12 +154,12 @@ abstract final class FeedbackFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinBanner(
+            child: DsBanner(
               tone: tone,
               layout: context.knobs.object.segmented(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Layout',
-                options: KezinBannerLayout.values,
+                options: DsBannerLayout.values,
                 labelBuilder: (value) => value.name,
               ),
               title: DataDisplayKnobs.text(context, bannerTitle, longText),
@@ -226,7 +226,7 @@ abstract final class FeedbackFolder {
                 width: width,
                 showLabel: showSnackbar,
                 inputs: (tone, message, showAction, showTimer),
-                onShow: (context) => KezinSnackbar.show(
+                onShow: (context) => DsSnackbar.show(
                   context,
                   message: message,
                   tone: tone,

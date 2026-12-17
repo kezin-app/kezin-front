@@ -30,17 +30,17 @@ Future<AdminTestRouter> _pump(
 );
 
 Finder _inTable(Finder finder) =>
-    find.descendant(of: find.byType(KezinQueueTable), matching: finder);
+    find.descendant(of: find.byType(QueueTable), matching: finder);
 
 Future<void> _openFilters(WidgetTester tester, {String? label}) async {
   await tester.tap(
-    find.widgetWithText(KezinButton, label ?? _l10n.queueFilters),
+    find.widgetWithText(DsButton, label ?? _l10n.queueFilters),
   );
   await settleAdmin(tester);
 }
 
 Future<void> _chooseAndApply(WidgetTester tester, String chip) async {
-  final panel = find.byType(KezinDesktopFilterPanel);
+  final panel = find.byType(DesktopFilterPanel);
   final target = find.descendant(of: panel, matching: find.text(chip));
   await tester.ensureVisible(target.first);
   await tester.pump();
@@ -49,7 +49,7 @@ Future<void> _chooseAndApply(WidgetTester tester, String chip) async {
   await tester.tap(
     find.descendant(
       of: panel,
-      matching: find.widgetWithText(KezinButton, _l10n.queueFiltersApply),
+      matching: find.widgetWithText(DsButton, _l10n.queueFiltersApply),
     ),
   );
   await settleAdmin(tester);
@@ -76,7 +76,7 @@ void main() {
           AdminStaffRole.admin,
           AdminStaffRole.moderator,
         },
-        finder: () => find.widgetWithText(KezinButton, l10n.queueRegisterCase),
+        finder: () => find.widgetWithText(DsButton, l10n.queueRegisterCase),
       ),
       ShownWhen(
         'the Age reviews entry',
@@ -100,7 +100,7 @@ void main() {
         'the Filters button',
         brq: 'BRQ-13 S1 step 2',
         when: AdminStaffRole.values.toSet(),
-        finder: () => find.widgetWithText(KezinButton, l10n.queueFilters),
+        finder: () => find.widgetWithText(DsButton, l10n.queueFilters),
       ),
     ];
     for (final role in AdminStaffRole.values) {
@@ -153,7 +153,7 @@ void main() {
     await _pump(tester);
     await _openFilters(tester);
     Finder chip(String label) => find.descendant(
-      of: find.byType(KezinDesktopFilterPanel),
+      of: find.byType(DesktopFilterPanel),
       matching: find.text(label),
     );
     expect(chip(_l10n.queueStatusReceived), findsOneWidget);
@@ -186,7 +186,7 @@ void main() {
       beforePump: () => FakeCallControl.instance.failNext(_list),
     );
     expect(find.text(_l10n.queueErrorTitle), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.queueRetry));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.queueRetry));
     await settleAdmin(tester);
     expect(find.text(_l10n.queueErrorTitle), findsNothing);
     expect(_inTable(find.text(_l10n.queueStatusTriaged)), findsWidgets);
@@ -210,7 +210,7 @@ void main() {
   ) async {
     await _pump(tester);
     FakeCallControl.instance.failNext(_list);
-    await tester.tap(find.widgetWithText(KezinButton, _l10n.queueRefresh));
+    await tester.tap(find.widgetWithText(DsButton, _l10n.queueRefresh));
     await settleAdmin(tester);
     expect(_inTable(find.text(_l10n.queueStatusTriaged)), findsWidgets);
     expect(find.text(_l10n.queueErrorTitle), findsNothing);
@@ -280,7 +280,7 @@ void main() {
       await _pump(tester);
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+        button: find.widgetWithText(DsButton, _l10n.queueRefresh),
         operation: _list,
         failWith: failure
             ? (statusCode: 500, errorCode: 'INTERNAL_ERROR')

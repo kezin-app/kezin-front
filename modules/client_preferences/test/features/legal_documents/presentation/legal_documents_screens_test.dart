@@ -117,7 +117,7 @@ void main() {
   ) async {
     await _start();
     await _pump(tester, path: _documentPath);
-    expect(find.byType(KezinFilterChip), findsNWidgets(3));
+    expect(find.byType(DsFilterChip), findsNWidgets(3));
 
     await _tap(tester, find.text('Қазақша'));
 
@@ -144,7 +144,7 @@ void main() {
 
     expect(
       tester
-          .widgetList<KezinFilterChip>(find.byType(KezinFilterChip))
+          .widgetList<DsFilterChip>(find.byType(DsFilterChip))
           .map((chip) => (chip.label, chip.selected)),
       [('Русский', true), ('Қазақша', false)],
     );
@@ -162,7 +162,7 @@ void main() {
     await tester.tap(find.text('Қазақша'));
     await tester.pump();
     expect(find.text(_body('1.0')), findsNothing);
-    expect(find.byType(KezinSkeleton), findsOneWidget);
+    expect(find.byType(DsSkeleton), findsOneWidget);
 
     FakeCallControl.instance.release(_get);
     await tester.pump();
@@ -216,13 +216,13 @@ void main() {
       FakeCallControl.instance.failNextOffline(op);
       await _pump(tester, path: path);
       expect(
-        tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage)).status,
-        KezinAnswerPageStatus.offline,
+        tester.widget<DsAnswerPage>(find.byType(DsAnswerPage)).status,
+        DsAnswerPageStatus.offline,
       );
 
-      await _tap(tester, find.byType(KezinButton));
+      await _tap(tester, find.byType(DsButton));
 
-      expect(find.byType(KezinAnswerPage), findsNothing);
+      expect(find.byType(DsAnswerPage), findsNothing);
     });
 
     testWidgets('a server error: $screen says so', (tester) async {
@@ -231,8 +231,8 @@ void main() {
       await _pump(tester, path: path);
 
       expect(
-        tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage)).status,
-        KezinAnswerPageStatus.error,
+        tester.widget<DsAnswerPage>(find.byType(DsAnswerPage)).status,
+        DsAnswerPageStatus.error,
       );
     });
   }
@@ -292,7 +292,7 @@ void main() {
       routes: clientPreferencesLegalRoutes,
       path: ClientPreferencesPaths.legalDocuments,
     );
-    expect(find.byType(KezinSettingsRow), findsWidgets);
+    expect(find.byType(DsSettingsRow), findsWidgets);
   });
 
   testClientLayouts('the document with a notice and a table', (
@@ -312,6 +312,6 @@ void main() {
       routes: clientPreferencesLegalRoutes,
       path: _documentPath,
     );
-    expect(find.byType(KezinBanner), findsOneWidget);
+    expect(find.byType(DsBanner), findsOneWidget);
   });
 }

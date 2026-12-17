@@ -25,7 +25,7 @@ class PlaceIntervalRow extends StatefulWidget {
   /// What the row is for, for example the day: the name of the
   /// group for a screen reader.
   final String label;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final ValueChanged<PlaceIntervalEdit> onChanged;
   final VoidCallback onRemove;
 
@@ -59,12 +59,12 @@ class _PlaceIntervalRowState extends State<PlaceIntervalRow> {
       label: widget.label,
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.end,
-        spacing: KezinSpacing.spacing12,
-        runSpacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing12,
+        runSpacing: DsSpacing.spacing8,
         children: [
           SizedBox(
             width: PlaceIntervalRow.timeWidth,
-            child: KezinTimeField(
+            child: DsTimeField(
               label: l10n.placeFormOpens,
               confirmLabel: l10n.placeFormPickerConfirm,
               value: interval.opens,
@@ -76,7 +76,7 @@ class _PlaceIntervalRowState extends State<PlaceIntervalRow> {
           ),
           SizedBox(
             width: PlaceIntervalRow.timeWidth,
-            child: KezinTimeField(
+            child: DsTimeField(
               label: l10n.placeFormCloses,
               confirmLabel: l10n.placeFormPickerConfirm,
               value: interval.closes,
@@ -86,11 +86,11 @@ class _PlaceIntervalRowState extends State<PlaceIntervalRow> {
                   _change(opens: interval.opens, closes: value),
             ),
           ),
-          if (availability == KezinFieldAvailability.enabled)
-            KezinIconButton(
-              icon: KezinIcons.trash,
+          if (availability == DsFieldAvailability.enabled)
+            DsIconButton(
+              icon: DsIcons.trash,
               semanticLabel: l10n.placeFormRemoveInterval(widget.label),
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               onPressed: widget.onRemove,
             ),
           ?widget.trailing,

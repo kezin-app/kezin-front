@@ -164,7 +164,7 @@ void main() {
           final l10n = await feedL10n(locale);
           expect(
             find.descendant(
-              of: find.byType(KezinEventCard),
+              of: find.byType(EventCard),
               matching: find.text('Sport'),
             ),
             findsOneWidget,
@@ -327,7 +327,7 @@ void main() {
           greaterThan(ys[0]),
           reason: 'a header sits above the first card of its group',
         );
-        expect(find.byType(KezinEventCard), findsNWidgets(6));
+        expect(find.byType(EventCard), findsNWidgets(6));
       });
     }
   });

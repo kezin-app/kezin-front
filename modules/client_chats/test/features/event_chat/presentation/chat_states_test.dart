@@ -47,7 +47,7 @@ void main() {
           );
           expect(
             find.byWidgetPredicate(
-              (w) => w is KezinProgress && w.type == KezinProgressType.circular,
+              (w) => w is DsProgress && w.type == DsProgressType.circular,
             ),
             findsOneWidget,
           );
@@ -247,7 +247,7 @@ void main() {
           expect(
             find.descendant(
               of: find.byType(ListView),
-              matching: find.byType(KezinProgress),
+              matching: find.byType(DsProgress),
             ),
             findsOneWidget,
           );

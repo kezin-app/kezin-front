@@ -30,26 +30,26 @@ class FunnelSummary extends StatelessWidget {
     final totals = this.totals;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (totals != null && days.isNotEmpty)
           AnalyticsFiguresSection(
             title: l10n.funnelTotalsTitle,
             minColumnWidth: 180,
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.funnelStepView,
                 value: format.count(totals.view),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.funnelStepJoin,
                 value: format.count(totals.join),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.funnelStepConfirm,
                 value: format.count(totals.confirm),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.funnelStepAttend,
                 value: format.count(totals.attend),
               ),
@@ -59,52 +59,52 @@ class FunnelSummary extends StatelessWidget {
           container: true,
           explicitChildNodes: true,
           label: l10n.funnelTableLabel,
-          child: KezinTable<FunnelDay>(
+          child: DsTable<FunnelDay>(
             rows: days,
             loading: loading,
-            empty: KezinTableMessage(
+            empty: DsTableMessage(
               title: l10n.funnelEmptyTitle,
               description: l10n.analyticsEmptyDescription,
             ),
-            header: KezinTableHeader(
+            header: DsTableHeader(
               title: l10n.funnelDaysTitle,
               description: l10n.funnelDaysDescription,
             ),
             columns: [
-              KezinTableColumn<FunnelDay>(
+              DsTableColumn<FunnelDay>(
                 label: l10n.analyticsColumnDay,
                 width: 200,
                 flex: 1,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.day(row.day)),
+                    DsTableCell.text(format.day(row.day)),
               ),
-              KezinTableColumn<FunnelDay>(
+              DsTableColumn<FunnelDay>(
                 label: l10n.funnelStepView,
                 width: 160,
-                alignment: KezinTableAlignment.end,
+                alignment: DsTableAlignment.end,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.count(row.steps.view)),
+                    DsTableCell.text(format.count(row.steps.view)),
               ),
-              KezinTableColumn<FunnelDay>(
+              DsTableColumn<FunnelDay>(
                 label: l10n.funnelStepJoin,
                 width: 160,
-                alignment: KezinTableAlignment.end,
+                alignment: DsTableAlignment.end,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.count(row.steps.join)),
+                    DsTableCell.text(format.count(row.steps.join)),
               ),
-              KezinTableColumn<FunnelDay>(
+              DsTableColumn<FunnelDay>(
                 label: l10n.funnelStepConfirm,
                 width: 160,
-                alignment: KezinTableAlignment.end,
+                alignment: DsTableAlignment.end,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.count(row.steps.confirm)),
+                    DsTableCell.text(format.count(row.steps.confirm)),
               ),
-              KezinTableColumn<FunnelDay>(
+              DsTableColumn<FunnelDay>(
                 label: l10n.funnelStepAttend,
                 width: 160,
-                alignment: KezinTableAlignment.end,
+                alignment: DsTableAlignment.end,
                 cellBuilder: (context, row) =>
-                    KezinTableCell.text(format.count(row.steps.attend)),
+                    DsTableCell.text(format.count(row.steps.attend)),
               ),
             ],
           ),

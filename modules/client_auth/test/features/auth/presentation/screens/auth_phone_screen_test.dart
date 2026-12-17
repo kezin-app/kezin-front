@@ -25,7 +25,7 @@ void main() {
   tearDown(() => harness.dispose());
 
   final phoneInput = find.descendant(
-    of: find.byType(KezinPhoneField),
+    of: find.byType(DsPhoneField),
     matching: find.byType(EditableText),
   );
 
@@ -36,7 +36,7 @@ void main() {
 
   /// Not pumpAndSettle: a snackbar's countdown would run out first.
   Future<void> tapGetCode(WidgetTester tester) async {
-    await tester.tap(find.widgetWithText(KezinButton, 'Get code'));
+    await tester.tap(find.widgetWithText(DsButton, 'Get code'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
   }
@@ -80,7 +80,7 @@ void main() {
     await tester.showKeyboard(phoneInput);
     await openKeyboard(tester);
 
-    final button = find.widgetWithText(KezinButton, 'Get code');
+    final button = find.widgetWithText(DsButton, 'Get code');
     expect(gapAboveKeyboard(tester, button), greaterThanOrEqualTo(0));
     expect(button.hitTestable(), findsOneWidget);
   });
@@ -192,7 +192,7 @@ void main() {
       findsOneWidget,
     );
     await tester.pump(const Duration(seconds: 4));
-    await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+    await tester.tap(find.widgetWithText(DsButton, 'Retry'));
     await tester.pumpAndSettle();
 
     expect(calls, 2);
@@ -225,8 +225,8 @@ void main() {
   });
 }
 
-KezinButton _button(WidgetTester tester, String label) =>
-    tester.widget<KezinButton>(find.widgetWithText(KezinButton, label));
+DsButton _button(WidgetTester tester, String label) =>
+    tester.widget<DsButton>(find.widgetWithText(DsButton, label));
 
 /// [time] as the English Material localizations show it (12-hour clock).
 String _clockTime(DateTime time) {

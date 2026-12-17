@@ -90,7 +90,7 @@ class EventOrganizerScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
     ],
     child: Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: context.l10n.eventOrganizerTitle,
         onBack: () => unawaited(context.router.maybePop()),
       ),
@@ -142,11 +142,11 @@ class _PeopleTabsState extends State<_PeopleTabs> {
           _select(state.requests.isEmpty ? _tab : _requestsTab),
       child: Column(
         children: [
-          KezinTabs(
+          DsTabs(
             tabs: [
-              KezinTab(label: _counted(l10n.eventRequestsTab, requests)),
-              KezinTab(label: _counted(l10n.eventRosterTab, participants)),
-              KezinTab(label: _counted(l10n.eventWaitlistTab, waitlist)),
+              DsTab(label: _counted(l10n.eventRequestsTab, requests)),
+              DsTab(label: _counted(l10n.eventRosterTab, participants)),
+              DsTab(label: _counted(l10n.eventWaitlistTab, waitlist)),
             ],
             selectedIndex: _tab,
             onChanged: _select,
@@ -179,7 +179,7 @@ class _TabPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.all(KezinSpacing.spacing16),
+    padding: const EdgeInsets.all(DsSpacing.spacing16),
     child: child,
   );
 }

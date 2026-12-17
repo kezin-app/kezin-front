@@ -19,7 +19,7 @@ void main() {
       ),
     );
     return [
-      for (final card in find.byType(KezinCard).evaluate())
+      for (final card in find.byType(DsCard).evaluate())
         tester.getRect(find.byWidget(card.widget)),
     ];
   }
@@ -46,8 +46,7 @@ void main() {
     final cards = await cardsAt(tester, 1112);
     expect(
       find.byWidgetPredicate(
-        (widget) =>
-            widget is KezinIcon && widget.icon == KezinIcons.arrowForward,
+        (widget) => widget is DsIcon && widget.icon == DsIcons.arrowForward,
       ),
       findsNWidgets(cards.length),
     );

@@ -74,23 +74,23 @@ class _LegalTextEditorState extends State<LegalTextEditor> {
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         final failure = state.failure;
         String? requiredError(TextEditingController controller) =>
             _invalid && _missing(controller) ? l10n.legalTextRequired : null;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
-            KezinTextField(
+            DsTextField(
               label: l10n.legalTextTitle,
               controller: _title,
               maxLength: LegalDocumentRules.titleMaxLength,
               errorText: requiredError(_title),
               availability: availability,
             ),
-            KezinTextArea(
+            DsTextArea(
               label: l10n.legalTextSummary,
               controller: _summary,
               helperText: l10n.legalTextSummaryHelper,
@@ -98,7 +98,7 @@ class _LegalTextEditorState extends State<LegalTextEditor> {
               errorText: requiredError(_summary),
               availability: availability,
             ),
-            KezinTextArea(
+            DsTextArea(
               label: l10n.legalTextBody,
               controller: _body,
               helperText: l10n.legalTextBodyHelper,
@@ -107,16 +107,16 @@ class _LegalTextEditorState extends State<LegalTextEditor> {
               availability: availability,
             ),
             if (failure != null)
-              KezinBanner(
-                tone: KezinBannerTone.error,
+              DsBanner(
+                tone: DsBannerTone.error,
                 title: l10n.legalErrorTitle,
                 message: failure.legalMessage(l10n),
               ),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.legalTextSave(widget.language.code),
-                type: KezinButtonType.outlined,
+                type: DsButtonType.outlined,
                 expand: false,
                 loading: busy,
                 onPressed: _save,
@@ -139,8 +139,8 @@ class LegalTextReader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final styles = context.kezinText;
-    final scheme = context.kezinColors;
+    final styles = context.dsText;
+    final scheme = context.dsColors;
     final text = this.text;
     if (text == null) {
       return Text(
@@ -150,7 +150,7 @@ class LegalTextReader extends StatelessWidget {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         SelectableText(text.title, style: styles.titleMedium),
         SelectableText(text.summary, style: styles.bodyMedium),

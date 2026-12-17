@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/inputs/internal/kezin_field_control.dart';
+import 'package:design_system/src/common/inputs/internal/ds_field_control.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +20,7 @@ Future<void> pumpField(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: theme ?? KezinTheme.light(),
+      theme: theme ?? DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -46,7 +46,7 @@ Future<void> pumpField(
 }
 
 /// The `Control` frame of the only field.
-final Finder control = find.byType(KezinFieldControl);
+final Finder control = find.byType(DsFieldControl);
 
 /// The fill and stroke of the only control.
 ShapeDecoration controlDecoration(WidgetTester tester) {
@@ -72,7 +72,7 @@ BorderSide? focusIndicatorOf(WidgetTester tester) {
 
 /// The color scheme of the pumped app.
 ColorScheme schemeIn(WidgetTester tester) =>
-    tester.element(find.byType(Material).first).kezinColors;
+    tester.element(find.byType(Material).first).dsColors;
 
 /// The semantics data of the editable text of the only field.
 SemanticsData inputSemantics(WidgetTester tester, [Finder? editable]) => tester

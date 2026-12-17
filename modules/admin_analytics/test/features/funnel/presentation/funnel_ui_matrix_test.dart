@@ -34,13 +34,13 @@ void main() {
           'funnel by day table',
           brq: 'BRQ-14 S4 step 1, decision 206-4',
           when: analyticsReaders,
-          finder: () => find.byType(KezinTable<FunnelDay>),
+          finder: () => find.byType(DsTable<FunnelDay>),
         ),
         ShownWhen(
           'daily counters table',
           brq: 'BRQ-14 S4 step 3, decision 206-4',
           when: analyticsReaders,
-          finder: () => find.byType(KezinTable<Counter>),
+          finder: () => find.byType(DsTable<Counter>),
         ),
         ShownWhen(
           'the note "Counters, not people"',
@@ -52,7 +52,7 @@ void main() {
           'period field',
           brq: 'BRQ-14 S4 step 1',
           when: analyticsReaders,
-          finder: () => find.byType(KezinDateRangeField),
+          finder: () => find.byType(DsDateRangeField),
         ),
         ShownWhen(
           'platform, category and event type filters',
@@ -180,7 +180,7 @@ void main() {
         );
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsErrorRange), findsOneWidget);
-        expect(find.byType(KezinTable<FunnelDay>), findsNothing);
+        expect(find.byType(DsTable<FunnelDay>), findsNothing);
         expect(find.text(l10n.funnelTotalsTitle), findsNothing);
       });
 
@@ -218,7 +218,7 @@ void main() {
         await settleAdmin(tester);
         expect(find.text(l10n.analyticsErrorTitle), findsOneWidget);
         expect(find.text(l10n.funnelTotalsTitle), findsOneWidget);
-        expect(find.byType(KezinTable<FunnelDay>), findsOneWidget);
+        expect(find.byType(DsTable<FunnelDay>), findsOneWidget);
       });
 
       testWidgets('the counters table has its own error with a retry', (
@@ -257,7 +257,7 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinTable<FunnelDay>), findsNothing);
+        expect(find.byType(DsTable<FunnelDay>), findsNothing);
       });
 
       testWidgets('Refresh loads on its button', (tester) async {
@@ -269,7 +269,7 @@ void main() {
         );
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.analyticsRefresh),
+          button: find.widgetWithText(DsButton, l10n.analyticsRefresh),
           operation: FakeFunnelRemoteDataSource.funnelOp,
         );
       });
@@ -287,8 +287,8 @@ void main() {
           [
             for (final column
                 in tester
-                    .widget<KezinTable<Counter>>(
-                      find.byType(KezinTable<Counter>),
+                    .widget<DsTable<Counter>>(
+                      find.byType(DsTable<Counter>),
                     )
                     .columns)
               column.label,
@@ -308,8 +308,8 @@ void main() {
           [
             for (final column
                 in tester
-                    .widget<KezinTable<FunnelDay>>(
-                      find.byType(KezinTable<FunnelDay>),
+                    .widget<DsTable<FunnelDay>>(
+                      find.byType(DsTable<FunnelDay>),
                     )
                     .columns)
               column.label,
@@ -332,8 +332,8 @@ void main() {
         }
         expect(
           find.descendant(
-            of: find.byType(KezinTable<Counter>),
-            matching: find.byType(KezinButton),
+            of: find.byType(DsTable<Counter>),
+            matching: find.byType(DsButton),
           ),
           findsNothing,
         );

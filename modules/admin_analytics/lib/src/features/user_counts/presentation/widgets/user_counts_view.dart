@@ -40,7 +40,7 @@ class UserCountsView extends StatelessWidget {
           previous.status != current.status && !current.status.isLoading,
       listener: (context, exportState) {
         final exportFailure = exportState.failure;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: exportFailure == null
               ? l10n.analyticsExported
@@ -50,14 +50,14 @@ class UserCountsView extends StatelessWidget {
               ? l10n.analyticsErrorRange
               : l10n.analyticsExportFailed,
           tone: exportFailure == null
-              ? KezinSnackbarTone.success
-              : KezinSnackbarTone.error,
+              ? DsSnackbarTone.success
+              : DsSnackbarTone.error,
         );
       },
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
             AnalyticsSectionHeader(
               title: l10n.userCountsTitle,

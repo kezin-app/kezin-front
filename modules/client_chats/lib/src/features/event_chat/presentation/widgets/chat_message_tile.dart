@@ -9,7 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// One item of the chat list: a [KezinMessageBubble], the "Check links
+/// One item of the chat list: a [MessageBubble], the "Check links
 /// before opening" hint under a message with a link (BRQ-09 R2), or the
 /// muted line of a system message (A3).
 class ChatMessageTile extends StatelessWidget {
@@ -58,7 +58,7 @@ class _UserTile extends StatelessWidget {
     final authorId = message.authorId;
     if (message.isOwn || authorId == null) return null;
     final items = [
-      KezinMenuItem(
+      DsMenuItem(
         label: context.l10n.chatMessageReport,
         onSelected: () => unawaited(
           context.router.pushPath(
@@ -72,7 +72,7 @@ class _UserTile extends StatelessWidget {
           ),
         ),
       ),
-      KezinMenuItem(
+      DsMenuItem(
         label: context.l10n.chatMessageBlock(message.authorName),
         destructive: true,
         onSelected: () => unawaited(
@@ -85,7 +85,7 @@ class _UserTile extends StatelessWidget {
         ),
       ),
     ];
-    return () => unawaited(KezinMenu.show(context, items: items));
+    return () => unawaited(DsMenu.show(context, items: items));
   }
 
   @override
@@ -97,12 +97,12 @@ class _UserTile extends StatelessWidget {
       crossAxisAlignment: outgoing
           ? CrossAxisAlignment.end
           : CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing4,
+      spacing: DsSpacing.spacing4,
       children: [
-        KezinMessageBubble(
+        MessageBubble(
           direction: outgoing
-              ? KezinMessageDirection.outgoing
-              : KezinMessageDirection.incoming,
+              ? MessageDirection.outgoing
+              : MessageDirection.incoming,
           message: message.text,
           time: chatTimeLabel(message.createdAt),
           author: outgoing ? null : message.authorName,
@@ -110,9 +110,9 @@ class _UserTile extends StatelessWidget {
               ? context.l10n.chatOrganizerLabel
               : null,
           delivery: switch (message.delivery) {
-            ChatDelivery.sending => KezinMessageDelivery.sending,
-            ChatDelivery.sent => KezinMessageDelivery.sent,
-            ChatDelivery.failed => KezinMessageDelivery.failed,
+            ChatDelivery.sending => MessageDelivery.sending,
+            ChatDelivery.sent => MessageDelivery.sent,
+            ChatDelivery.failed => MessageDelivery.failed,
           },
           retryLabel: context.l10n.chatRetry,
           onRetry: key == null || retry == null ? null : () => retry(key),
@@ -122,8 +122,8 @@ class _UserTile extends StatelessWidget {
         if (message.containsLink)
           Text(
             context.l10n.chatLinkWarning,
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodySmall?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
       ],
@@ -141,10 +141,10 @@ class _RemovedTile extends StatelessWidget {
     alignment: message.isOwn
         ? AlignmentDirectional.centerEnd
         : AlignmentDirectional.centerStart,
-    child: KezinMessageBubble(
+    child: MessageBubble(
       direction: message.isOwn
-          ? KezinMessageDirection.outgoing
-          : KezinMessageDirection.incoming,
+          ? MessageDirection.outgoing
+          : MessageDirection.incoming,
       message: context.l10n.chatRemovedMessage,
       time: chatTimeLabel(message.createdAt),
       removed: true,
@@ -162,8 +162,8 @@ class _SystemTile extends StatelessWidget {
     child: Text(
       message.text,
       textAlign: TextAlign.center,
-      style: context.kezinText.bodyMedium?.copyWith(
-        color: context.kezinColors.onSurfaceVariant,
+      style: context.dsText.bodyMedium?.copyWith(
+        color: context.dsColors.onSurfaceVariant,
       ),
     ),
   );

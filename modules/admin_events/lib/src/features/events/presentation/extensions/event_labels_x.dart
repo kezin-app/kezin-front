@@ -22,12 +22,11 @@ extension EventLifecycleLabelX on EventLifecycle {
   };
 
   /// The tone of the state's label; the label text always says the state.
-  KezinStatusTone get tone => switch (this) {
-    EventLifecycle.published => KezinStatusTone.success,
-    EventLifecycle.underReview => KezinStatusTone.info,
-    EventLifecycle.hidden ||
-    EventLifecycle.cancelled => KezinStatusTone.warning,
-    EventLifecycle.draft || EventLifecycle.completed => KezinStatusTone.neutral,
+  DsStatusTone get tone => switch (this) {
+    EventLifecycle.published => DsStatusTone.success,
+    EventLifecycle.underReview => DsStatusTone.info,
+    EventLifecycle.hidden || EventLifecycle.cancelled => DsStatusTone.warning,
+    EventLifecycle.draft || EventLifecycle.completed => DsStatusTone.neutral,
   };
 }
 

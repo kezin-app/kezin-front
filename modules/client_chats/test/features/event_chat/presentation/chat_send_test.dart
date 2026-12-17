@@ -26,8 +26,8 @@ void main() {
         arrange: arrange,
       );
 
-      KezinIconButton send(WidgetTester tester) =>
-          tester.widget<KezinIconButton>(sendButton(locale));
+      DsIconButton send(WidgetTester tester) =>
+          tester.widget<DsIconButton>(sendButton(locale));
 
       group('the text rules (A5, R2)', () {
         testWidgets('nothing typed: send is off', (tester) async {
@@ -67,7 +67,7 @@ void main() {
           expect(find.text(l10n.chatCounter(1800, 2000)), findsOneWidget);
           expect(send(tester).onPressed, isNotNull);
           expect(
-            tester.widget<KezinMessageComposer>(composer).counterError,
+            tester.widget<MessageComposer>(composer).counterError,
             isFalse,
           );
         });
@@ -87,7 +87,7 @@ void main() {
           await typeMessage(tester, 'a' * 2001);
           expect(find.text(l10n.chatCounter(2001, 2000)), findsOneWidget);
           expect(
-            tester.widget<KezinMessageComposer>(composer).counterError,
+            tester.widget<MessageComposer>(composer).counterError,
             isTrue,
           );
           expect(send(tester).onPressed, isNull);
@@ -111,7 +111,7 @@ void main() {
           await tester.tap(sendButton(locale));
           await settle(tester);
           expect(find.text('I am late'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.sent), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.sent), findsOneWidget);
           expect(
             tester.widget<EditableText>(composerInput).controller.text,
             isEmpty,
@@ -162,7 +162,7 @@ void main() {
             ),
           );
           expect(find.text('Waiting for you'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
           expect(buttonLabelled(l10n.chatRetry), findsOneWidget);
           expect(chatWorld.chat().messages, isEmpty);
         });
@@ -174,7 +174,7 @@ void main() {
               FakeChatRemoteDataSource.sendMessageOp,
             ),
           );
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
           expect(buttonLabelled(l10n.chatRetry), findsOneWidget);
         });
 
@@ -190,7 +190,7 @@ void main() {
           await tester.tap(buttonLabelled(l10n.chatRetry));
           await settle(tester);
           expect(find.text('Waiting for you'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.sent), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.sent), findsOneWidget);
           expect(buttonLabelled(l10n.chatRetry), findsNothing);
           expect(chatWorld.chat().messages, hasLength(1));
           expect(callsOf(FakeChatRemoteDataSource.sendMessageOp), 2);
@@ -224,10 +224,10 @@ void main() {
           await tester.pump(const Duration(seconds: 1));
           await reopenChat(tester, locale: locale);
           expect(find.text('Waiting for you'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
           await tester.tap(buttonLabelled(l10n.chatRetry));
           await settle(tester);
-          expect(deliveredBubbles(KezinMessageDelivery.sent), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.sent), findsOneWidget);
           expect(chatWorld.chat().messages, hasLength(1));
         });
 
@@ -242,7 +242,7 @@ void main() {
             expect(find.text('Waiting for you'), findsNothing);
             expect(find.text(l10n.chatClosed), findsOneWidget);
             expect(
-              tester.widget<KezinMessageComposer>(composer).enabled,
+              tester.widget<MessageComposer>(composer).enabled,
               isFalse,
             );
           },
@@ -290,10 +290,10 @@ void main() {
           await settle(tester);
           expect(find.text(l10n.chatRateLimited), findsOneWidget);
           expect(
-            tester.widget<KezinMessageComposer>(composer).enabled,
+            tester.widget<MessageComposer>(composer).enabled,
             isFalse,
           );
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
           expect(chatWorld.chat().messages, isEmpty);
         });
       });
@@ -315,7 +315,7 @@ void main() {
             final date = chatDateLabel(until, locale.toLanguageTag());
             expect(find.text(l10n.chatRestrictedUntil(date)), findsOneWidget);
             expect(
-              tester.widget<KezinMessageComposer>(composer).enabled,
+              tester.widget<MessageComposer>(composer).enabled,
               isFalse,
             );
             expect(find.text('Let me in'), findsNothing);

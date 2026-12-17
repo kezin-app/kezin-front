@@ -1,11 +1,11 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/inputs_folder.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/selection_field_use_cases.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/slider_use_cases.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/inputs_folder.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/selection_field_use_cases.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/slider_use_cases.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -19,7 +19,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -27,25 +27,25 @@ void main() {
 
   /// The family components with the widget type each use case shows.
   const families = {
-    'TextField': KezinTextField,
-    'PhoneField': KezinPhoneField,
-    'PasswordField': KezinPasswordField,
-    'NumberField': KezinNumberField,
-    'TextArea': KezinTextArea,
-    'OTP/Input': KezinOtpInput,
-    'OTP/Resend': KezinOtpResend,
-    'FormField': KezinFormField,
-    'FormGroup': KezinFormGroup,
-    'CountryList': KezinCountryList,
-    'SelectField': KezinSelectField<String>,
-    'Combobox': KezinCombobox<String>,
-    'MultiSelect': KezinMultiSelect<String>,
-    'DateField': KezinDateField,
-    'DateRangeField': KezinDateRangeField,
-    'TimeField': KezinTimeField,
-    'Slider': KezinSlider,
-    'RangeSlider': KezinRangeSlider,
-    'RangeField': KezinRangeField,
+    'TextField': DsTextField,
+    'PhoneField': DsPhoneField,
+    'PasswordField': DsPasswordField,
+    'NumberField': DsNumberField,
+    'TextArea': DsTextArea,
+    'OTP/Input': DsOtpInput,
+    'OTP/Resend': DsOtpResend,
+    'FormField': DsFormField,
+    'FormGroup': DsFormGroup,
+    'CountryList': DsCountryList,
+    'SelectField': DsSelectField<String>,
+    'Combobox': DsCombobox<String>,
+    'MultiSelect': DsMultiSelect<String>,
+    'DateField': DsDateField,
+    'DateRangeField': DsDateRangeField,
+    'TimeField': DsTimeField,
+    'Slider': DsSlider,
+    'RangeSlider': DsRangeSlider,
+    'RangeField': DsRangeField,
   };
 
   List<WidgetbookComponent> components() => [
@@ -94,34 +94,34 @@ void main() {
     for (final MapEntry(key: name, value: (appearance, size))
         in InputsFolder.textFieldVariants.entries)
       'TextField/$name': (tester, reason) {
-        final field = first<KezinTextField>(tester);
+        final field = first<DsTextField>(tester);
         expect(field.appearance, appearance, reason: reason);
         expect(field.size, size, reason: reason);
       },
     for (final length in [4, 6])
       'OTP/Input/Length $length': (tester, reason) =>
-          expect(first<KezinOtpInput>(tester).length, length, reason: reason),
-    for (final status in KezinOtpResendStatus.values)
+          expect(first<DsOtpInput>(tester).length, length, reason: reason),
+    for (final status in DsOtpResendStatus.values)
       'OTP/Resend/${status.name[0].toUpperCase()}${status.name.substring(1)}':
           (tester, reason) => expect(
-            first<KezinOtpResend>(tester).status,
+            first<DsOtpResend>(tester).status,
             status,
             reason: reason,
           ),
     for (final MapEntry(key: name, value: (mode, filled))
         in SelectionFieldUseCases.variants.entries) ...{
       'SelectField/$name': (tester, reason) {
-        final field = first<KezinSelectField<String>>(tester);
+        final field = first<DsSelectField<String>>(tester);
         expect(field.inputMode, mode, reason: reason);
         expect(field.value != null, filled, reason: reason);
       },
       'MultiSelect/$name': (tester, reason) {
-        final field = first<KezinMultiSelect<String>>(tester);
+        final field = first<DsMultiSelect<String>>(tester);
         expect(field.inputMode, mode, reason: reason);
         expect(field.values.isNotEmpty, filled, reason: reason);
       },
       'Combobox/$name': (tester, reason) {
-        final field = first<KezinCombobox<String>>(tester);
+        final field = first<DsCombobox<String>>(tester);
         expect(field.inputMode, mode, reason: reason);
         expect(field.value != null, filled, reason: reason);
       },
@@ -129,17 +129,17 @@ void main() {
     for (final MapEntry(key: name, value: filled)
         in SelectionFieldUseCases.maskedVariants.entries) ...{
       'DateField/$name': (tester, reason) => expect(
-        first<KezinDateField>(tester).value != null,
+        first<DsDateField>(tester).value != null,
         filled,
         reason: reason,
       ),
       'DateRangeField/$name': (tester, reason) => expect(
-        first<KezinDateRangeField>(tester).value != null,
+        first<DsDateRangeField>(tester).value != null,
         filled,
         reason: reason,
       ),
       'TimeField/$name': (tester, reason) => expect(
-        first<KezinTimeField>(tester).value != null,
+        first<DsTimeField>(tester).value != null,
         filled,
         reason: reason,
       ),
@@ -147,12 +147,12 @@ void main() {
     for (final MapEntry(key: name, value: divisions)
         in SliderUseCases.sliderVariants.entries) ...{
       'Slider/$name': (tester, reason) => expect(
-        first<KezinSlider>(tester).divisions,
+        first<DsSlider>(tester).divisions,
         divisions,
         reason: reason,
       ),
       'RangeSlider/$name': (tester, reason) => expect(
-        first<KezinRangeSlider>(tester).divisions,
+        first<DsRangeSlider>(tester).divisions,
         divisions,
         reason: reason,
       ),
@@ -160,7 +160,7 @@ void main() {
     for (final MapEntry(key: name, value: (initial, min, max))
         in SliderUseCases.fieldVariants.entries)
       'RangeField/$name': (tester, reason) {
-        final field = first<KezinRangeField>(tester);
+        final field = first<DsRangeField>(tester);
         expect(field.value, initial, reason: reason);
         expect((field.min, field.max), (min, max), reason: reason);
       },
@@ -174,7 +174,7 @@ void main() {
       '/?path=${CatalogueTree.route('RangeField', 'Error')}',
     );
     final l10n = DesignSystemLocalizations.of(
-      tester.element(find.byType(KezinRangeField)),
+      tester.element(find.byType(DsRangeField)),
     );
     expect(find.text(l10n.rangeFieldOrder), findsOneWidget);
   });
@@ -188,10 +188,10 @@ void main() {
     );
     await tester.tap(find.text('Походы'));
     await tester.pumpAndSettle();
-    expect(find.byType(KezinPopover), findsOneWidget);
+    expect(find.byType(DsPopover), findsOneWidget);
     await tester.tap(find.text('Бег'));
     await tester.pumpAndSettle();
-    expect(find.byType(KezinPopover), findsNothing);
+    expect(find.byType(DsPopover), findsNothing);
     expect(find.text('Бег'), findsOneWidget);
   });
 
@@ -203,7 +203,7 @@ void main() {
       '/?path=${CatalogueTree.route('Combobox', 'Editable Empty')}',
     );
     final input = find.descendant(
-      of: find.byType(KezinCombobox<String>),
+      of: find.byType(DsCombobox<String>),
       matching: find.byType(EditableText),
     );
     await tester.tap(input);
@@ -233,7 +233,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: path,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, path);

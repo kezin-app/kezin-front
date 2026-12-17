@@ -12,8 +12,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
-/// The filter sheet (BRQ-03 S3, UX-DR3): `KezinMobileFilterPanel` in an
-/// expanded `KezinBottomSheet`. Completes with the filters the person
+/// The filter sheet (BRQ-03 S3, UX-DR3): `MobileFilterPanel` in an
+/// expanded `DsBottomSheet`. Completes with the filters the person
 /// applied, or null when the sheet was closed. Needs a [FilterOptionsBloc]
 /// above the opener; `create` builds the bloc of the draft.
 abstract final class FeedFilterSheet {
@@ -37,7 +37,7 @@ abstract final class FeedFilterSheet {
     required FilterPanelBloc Function() create,
   }) {
     final options = context.read<FilterOptionsBloc>();
-    return KezinBottomSheet.show<FeedFilters>(
+    return DsBottomSheet.show<FeedFilters>(
       context,
       useRootNavigator: true,
       builder: (sheetContext) => MultiBlocProvider(
@@ -59,8 +59,8 @@ class _FeedFilterSheetBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBottomSheet<FeedFilters>(
-      size: KezinBottomSheetSize.expanded,
+    return DsBottomSheet<FeedFilters>(
+      size: DsBottomSheetSize.expanded,
       scrollable: false,
       showClose: false,
       child: BlocBuilder<FilterOptionsBloc, FilterOptionsState>(
@@ -89,7 +89,7 @@ class _FeedFilterSheetBody extends StatelessWidget {
                 FeedDatePreset.custom,
                 draft.customSpan,
               );
-              return KezinMobileFilterPanel(
+              return MobileFilterPanel(
                 title: l10n.filtersSheetTitle,
                 resetLabel: l10n.filtersReset,
                 onReset: draft.isEmpty ? null : () => change(FeedFilters.empty),
@@ -98,11 +98,11 @@ class _FeedFilterSheetBody extends StatelessWidget {
                     : l10n.filtersApplyCount(count),
                 onApply: () => Navigator.of(context).pop(draft),
                 onClose: () => Navigator.of(context).pop(),
-                content: KezinEventFilterContent(
+                content: EventFilterContent(
                   cityTitle: l10n.filtersCityTitle,
                   cityOptions: [
                     for (final city in options.cities)
-                      KezinFilterOption(id: city.id, label: city.name),
+                      FilterOption(id: city.id, label: city.name),
                   ],
                   selectedCityId: draft.cityId ?? options.baseCityId,
                   onCityChanged: (id) => change(
@@ -111,26 +111,26 @@ class _FeedFilterSheetBody extends StatelessWidget {
                   interestsTitle: l10n.filtersInterestsTitle,
                   interestOptions: [
                     for (final category in options.categories)
-                      KezinFilterOption(id: category.id, label: category.name),
+                      FilterOption(id: category.id, label: category.name),
                   ],
                   selectedInterestIds: draft.categoryIds.toSet(),
                   onInterestChanged: (id, selected) =>
                       change(draft.withCategory(id, selected: selected)),
                   dateTitle: l10n.filtersDateTitle,
                   dateOptions: [
-                    KezinFilterOption(
+                    FilterOption(
                       id: FeedDatePreset.today.name,
                       label: l10n.filtersDateToday,
                     ),
-                    KezinFilterOption(
+                    FilterOption(
                       id: FeedDatePreset.tomorrow.name,
                       label: l10n.filtersDateTomorrow,
                     ),
-                    KezinFilterOption(
+                    FilterOption(
                       id: FeedDatePreset.weekend.name,
                       label: l10n.filtersDateWeekend,
                     ),
-                    KezinFilterOption(
+                    FilterOption(
                       id: FeedDatePreset.custom.name,
                       label: customLabel,
                     ),
@@ -147,7 +147,7 @@ class _FeedFilterSheetBody extends StatelessWidget {
                   languageHelper: l10n.filtersLanguageHelper,
                   languageOptions: [
                     for (final code in FeedFilters.languageCodes)
-                      KezinFilterOption(
+                      FilterOption(
                         id: code,
                         label: feedLanguageLabel(l10n, code),
                       ),
@@ -179,7 +179,7 @@ class _FeedFilterSheetBody extends StatelessWidget {
     final today = almatyNow();
     final first = DateTime.utc(today.year, today.month, today.day);
     final span = draft.customSpan;
-    final range = await KezinDateRangePicker.show(
+    final range = await DsDateRangePicker.show(
       context,
       title: l10n.filtersDateRangeTitle,
       applyLabel: l10n.filtersDateRangeApply,
@@ -222,11 +222,11 @@ class _OptionsState extends StatelessWidget {
     final failure = this.failure;
     if (failure == null) {
       return const Center(
-        child: KezinProgress(type: KezinProgressType.circular),
+        child: DsProgress(type: DsProgressType.circular),
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinStateView(
+    return DsStateView(
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.serverError,

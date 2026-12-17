@@ -24,7 +24,7 @@ Future<void> _pump(WidgetTester tester, Widget child) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -76,22 +76,22 @@ void main() {
     testWidgets('compact shows the icon without text', (tester) async {
       await _pump(tester, host(menu(staff: _staff, compact: true)));
       expect(find.text('Aigul'), findsNothing);
-      expect(find.byType(KezinNavigationItem), findsOneWidget);
+      expect(find.byType(DsNavigationItem), findsOneWidget);
     });
 
     testWidgets('the popover shows the identity and Sign out', (tester) async {
       await _pump(tester, host(menu(staff: _staff)));
-      await tester.tap(find.byType(KezinNavigationItem));
+      await tester.tap(find.byType(DsNavigationItem));
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.byType(KezinAccountMenu), findsOneWidget);
+      expect(find.byType(AccountMenu), findsOneWidget);
       expect(find.textContaining('a@k.kz'), findsOneWidget);
       expect(find.textContaining('Moderator'), findsOneWidget);
 
       await tester.tap(find.text('Sign out'));
       await tester.pump(const Duration(milliseconds: 400));
       expect(signOuts, 1);
-      expect(find.byType(KezinAccountMenu), findsNothing);
+      expect(find.byType(AccountMenu), findsNothing);
     });
   });
 
@@ -117,7 +117,7 @@ void main() {
     ) async {
       await _pump(tester, sidebar());
       expect(find.text('${BrandConfig.appName} Admin'), findsOneWidget);
-      final shown = tester.widget<KezinSidebar>(find.byType(KezinSidebar));
+      final shown = tester.widget<Sidebar>(find.byType(Sidebar));
       expect(shown.destinations, hasLength(5));
       expect(shown.selectedIndex, 1);
       expect(shown.landmark, isFalse);
@@ -136,12 +136,12 @@ void main() {
     testWidgets('a badge shows while a count is provided', (tester) async {
       final badges = AdminSectionBadges();
       await _pump(tester, sidebar(badges: badges));
-      expect(find.byType(KezinBadge), findsNothing);
+      expect(find.byType(DsBadge), findsNothing);
 
       badges.setCount(AdminSection.moderation, 5);
       await tester.pump();
 
-      expect(find.byType(KezinBadge), findsOneWidget);
+      expect(find.byType(DsBadge), findsOneWidget);
     });
 
     testWidgets('toggle 264 and 88; the footer follows compact', (
@@ -149,11 +149,11 @@ void main() {
     ) async {
       final changes = <bool>[];
       await _pump(tester, sidebar(onCollapsedChanged: changes.add));
-      expect(tester.getSize(find.byType(KezinSidebar)).width, 264);
+      expect(tester.getSize(find.byType(Sidebar)).width, 264);
       await tester.tap(find.bySemanticsLabel('Collapse menu'));
       expect(changes, [true]);
       await _pump(tester, sidebar(collapsed: true));
-      expect(tester.getSize(find.byType(KezinSidebar)).width, 88);
+      expect(tester.getSize(find.byType(Sidebar)).width, 88);
       expect(
         tester
             .widget<SidebarAccountMenu>(find.byType(SidebarAccountMenu))

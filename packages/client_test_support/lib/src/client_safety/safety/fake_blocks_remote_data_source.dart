@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_safety/src/features/blocks/data/api/kezin_blocks_api.dart';
+import 'package:client_safety/src/features/blocks/data/api/blocks_api.dart';
 import 'package:client_safety/src/features/blocks/data/datasources/blocks_remote_data_source.dart';
 import 'package:client_test_support/src/client_safety/safety/fake_safety_server.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';

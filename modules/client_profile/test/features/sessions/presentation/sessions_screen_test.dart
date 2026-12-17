@@ -45,7 +45,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: Locale(locale),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientProfileLocalizations.delegate,
@@ -68,7 +68,7 @@ void main() {
   );
 
   Finder revokeOthers() =>
-      find.widgetWithText(KezinListAction, 'Sign out all other devices');
+      find.widgetWithText(DsListAction, 'Sign out all other devices');
 
   testWidgets('lists the devices and marks this one', (tester) async {
     await pump(tester, loaded([thisDevice, tablet, browser]));
@@ -87,21 +87,21 @@ void main() {
     await pump(tester, loaded([thisDevice]));
 
     expect(find.text('No other devices'), findsOneWidget);
-    expect(tester.widget<KezinListAction>(revokeOthers()).onPressed, isNull);
+    expect(tester.widget<DsListAction>(revokeOthers()).onPressed, isNull);
   });
 
   testWidgets('Sign out all other devices asks first, then revokes', (
     tester,
   ) async {
     await pump(tester, loaded([thisDevice, tablet]));
-    expect(tester.widget<KezinListAction>(revokeOthers()).onPressed, isNotNull);
+    expect(tester.widget<DsListAction>(revokeOthers()).onPressed, isNotNull);
 
     await tester.tap(revokeOthers());
     await tester.pumpAndSettle();
     expect(find.text('Sign out all other devices?'), findsOneWidget);
     verifyNever(() => bloc.add(any()));
     await tester.tap(
-      find.widgetWithText(KezinButton, 'Sign out all other devices'),
+      find.widgetWithText(DsButton, 'Sign out all other devices'),
     );
     await tester.pumpAndSettle();
 
@@ -117,7 +117,7 @@ void main() {
       loaded([thisDevice, tablet]).copyWith(revokingSessionId: 's-2'),
     );
 
-    expect(tester.widget<KezinListAction>(revokeOthers()).onPressed, isNull);
+    expect(tester.widget<DsListAction>(revokeOthers()).onPressed, isNull);
   });
 
   testWidgets('offline shows the state with Retry', (tester) async {
@@ -150,7 +150,7 @@ void main() {
     );
 
     expect(find.text('No connection'), findsOneWidget);
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
     expect(page.primaryActionLoading, isTrue);
   });
 

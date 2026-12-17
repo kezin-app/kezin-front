@@ -30,12 +30,12 @@ class EventPagePhotos extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final images = <KezinGalleryImage>[];
+    final images = <DsGalleryImage>[];
     final mediaIds = <String?>[];
     for (final photo in photos) {
       final provider = eventImageProvider(context, photo, logicalWidth: width);
       if (provider != null) {
-        images.add(KezinGalleryImage(image: provider, alt: photo.altText));
+        images.add(DsGalleryImage(image: provider, alt: photo.altText));
         mediaIds.add(photo.mediaId);
       }
     }
@@ -53,11 +53,11 @@ class EventPagePhotos extends StatelessWidget {
     }
 
     final anyReportable = mediaIds.indexed.any((e) => reportOf(e.$1) != null);
-    return KezinGallery(
+    return DsGallery(
       images: images,
-      layout: KezinGalleryLayout.carousel,
+      layout: DsGalleryLayout.carousel,
       onImageTap: (index) => unawaited(
-        KezinImageViewer.show(
+        DsImageViewer.show(
           context,
           title: title,
           errorIllustration: StatusIllustration.serverError,
@@ -69,10 +69,10 @@ class EventPagePhotos extends StatelessWidget {
                   final path = reportOf(current);
                   if (path == null) return;
                   unawaited(
-                    KezinMenu.show(
+                    DsMenu.show(
                       viewer,
                       items: [
-                        KezinMenuItem(
+                        DsMenuItem(
                           label: l10n.eventPageReportPhoto,
                           onSelected: () => unawaited(router.pushPath(path)),
                         ),

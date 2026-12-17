@@ -100,31 +100,31 @@ class _EventEditorWhereSheetState extends State<EventEditorWhereSheet> {
       title: l10n.eventEditorSectionWhere,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing12,
+            spacing: DsSpacing.spacing12,
             children: [
               EventEditorSheetLabel(l10n.eventPagePlaceTitle),
               if (location == null) ...[
                 EventEditorSheetNote(l10n.eventEditorWhereHint),
-                KezinButton(
+                DsButton(
                   label: l10n.eventEditorWherePopular,
-                  type: KezinButtonType.outlined,
+                  type: DsButtonType.outlined,
                   onPressed: () => unawaited(_pick(address: false)),
                 ),
-                KezinButton(
+                DsButton(
                   label: l10n.eventEditorWhereAddress,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   onPressed: () => unawaited(_pick(address: true)),
                 ),
               ] else ...[
                 const EventEditorPlaceClosedBanner(),
                 EventEditorChosenPlace(location: location, place: place),
-                KezinButton(
+                DsButton(
                   label: l10n.eventEditorWhereChange,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   onPressed: () => unawaited(_pick(address: false)),
                 ),
               ],
@@ -132,7 +132,7 @@ class _EventEditorWhereSheetState extends State<EventEditorWhereSheet> {
                 EventEditorSheetNote(locationError, error: true),
             ],
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.eventEditorMeetingPointLabel,
             controller: _meeting,
             placeholder: l10n.eventEditorMeetingPointPlaceholder,
@@ -169,12 +169,12 @@ class EventEditorChosenPlace extends StatelessWidget {
     if (place != null && place.id == location.placeId) {
       return PlaceTile(place: place, selected: true);
     }
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final name = location.placeName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing4,
+      spacing: DsSpacing.spacing4,
       children: [
         if (name != null)
           Text(

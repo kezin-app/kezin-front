@@ -46,7 +46,7 @@ void main() {
   }) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: theme ?? KezinTheme.light(),
+        theme: theme ?? DsTheme.light(),
         home: Center(
           child: RepaintBoundary(key: boundaryKey, child: illustration),
         ),
@@ -136,13 +136,13 @@ void main() {
       return colors;
     }
 
-    final light = KezinTheme.light();
-    final dark = KezinTheme.dark();
+    final light = DsTheme.light();
+    final dark = DsTheme.dark();
     final inLight = await colorsIn(light);
     final inDark = await colorsIn(dark);
     expect(inLight[0xFF1D1D1D], light.colorScheme.onSurface);
     expect(inDark[0xFF1D1D1D], dark.colorScheme.onSurface);
-    expect(inLight[0xFF5726D2], light.extension<KezinBrandColors>()?.brand);
+    expect(inLight[0xFF5726D2], light.extension<DsBrandColors>()?.brand);
     // A pinned-palette colour stays in light, takes its DT value in dark.
     expect(inLight.containsKey(0xFFB7F1B9), isFalse);
     expect(inDark[0xFFB7F1B9], const Color(0xFF1D5128));
@@ -152,12 +152,12 @@ void main() {
     testWidgets('${scene.name} loads from the bundle and paints 240 x 180', (
       tester,
     ) async {
-      await pumpIllustration(tester, KezinIllustration(scene));
+      await pumpIllustration(tester, DsIllustration(scene));
       await settleSvg(tester);
 
       expect(tester.takeException(), isNull);
       expect(
-        tester.getSize(find.byType(KezinIllustration)),
+        tester.getSize(find.byType(DsIllustration)),
         const Size(240, 180),
       );
       expect(await paintedColors(tester, boundaryKey), isNotEmpty);
@@ -165,13 +165,13 @@ void main() {
   }
 
   for (final (name, theme) in [
-    ('light', KezinTheme.light()),
-    ('dark', KezinTheme.dark()),
+    ('light', DsTheme.light()),
+    ('dark', DsTheme.dark()),
   ]) {
     testWidgets('colours follow the $name theme', (tester) async {
       await pumpIllustration(
         tester,
-        const KezinIllustration(StatusIllustration.empty),
+        const DsIllustration(StatusIllustration.empty),
         theme: theme,
       );
       await settleSvg(tester);
@@ -200,13 +200,13 @@ void main() {
     (StatusIllustration.info, 0xADC3FE, 0x2E4578),
   ]) {
     for (final (name, theme) in [
-      ('light', KezinTheme.light()),
-      ('dark', KezinTheme.dark()),
+      ('light', DsTheme.light()),
+      ('dark', DsTheme.dark()),
     ]) {
       testWidgets('${scene.name} keeps its Figma palette in $name', (
         tester,
       ) async {
-        await pumpIllustration(tester, KezinIllustration(scene), theme: theme);
+        await pumpIllustration(tester, DsIllustration(scene), theme: theme);
         await settleSvg(tester);
 
         final colors = await paintedColors(tester, boundaryKey);

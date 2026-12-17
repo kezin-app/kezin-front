@@ -27,14 +27,14 @@ void main() {
   tearDown(() => environment.dispose());
 
   Finder inputs() => find.descendant(
-    of: find.byType(KezinPasswordField),
+    of: find.byType(DsPasswordField),
     matching: find.byType(EditableText),
   );
 
-  Finder submit() => find.byType(KezinButton);
+  Finder submit() => find.byType(DsButton);
 
   Finder errorBanner() => find.byWidgetPredicate(
-    (widget) => widget is KezinBanner && widget.tone == KezinBannerTone.error,
+    (widget) => widget is DsBanner && widget.tone == DsBannerTone.error,
   );
 
   Future<void> fillIn(WidgetTester tester, {String? confirmation}) async {
@@ -55,13 +55,13 @@ void main() {
       final l10n = lookupAdminAuthLocalizations(locale);
 
       expect(find.text(l10n.passwordSetupTitle), findsOneWidget);
-      expect(find.byType(KezinPasswordField), findsNWidgets(2));
+      expect(find.byType(DsPasswordField), findsNWidgets(2));
       expect(
-        find.widgetWithText(KezinButton, l10n.passwordSetupSubmit),
+        find.widgetWithText(DsButton, l10n.passwordSetupSubmit),
         findsOneWidget,
       );
-      expect(tester.widget<KezinButton>(submit()).onPressed, isNull);
-      expect(find.byType(KezinAnswerPage), findsNothing);
+      expect(tester.widget<DsButton>(submit()).onPressed, isNull);
+      expect(find.byType(DsAnswerPage), findsNothing);
     });
 
     testWidgets('$locale: a link without a token is the full-screen '
@@ -74,9 +74,9 @@ void main() {
       );
       final l10n = lookupAdminAuthLocalizations(locale);
 
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
       expect(find.text(l10n.passwordSetupLinkInvalidTitle), findsOneWidget);
-      expect(find.byType(KezinPasswordField), findsNothing);
+      expect(find.byType(DsPasswordField), findsNothing);
       expect(FakeCallControl.instance.calls(operation), 0);
     });
 
@@ -115,7 +115,7 @@ void main() {
 
     final l10n = lookupAdminAuthLocalizations(const Locale('en'));
     // The sign-in form took the place of the setup form.
-    expect(find.byType(KezinTextField), findsOneWidget);
+    expect(find.byType(DsTextField), findsOneWidget);
     expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text(l10n.passwordSetupSuccess), findsOneWidget);
   });
@@ -133,7 +133,7 @@ void main() {
     );
 
     expect(errorBanner(), findsOneWidget);
-    expect(find.byType(KezinAnswerPage), findsNothing);
+    expect(find.byType(DsAnswerPage), findsNothing);
   });
 
   testWidgets('a used link turns the screen into the invalid-link state', (
@@ -149,7 +149,7 @@ void main() {
       failWith: (statusCode: 410, errorCode: 'SETUP_TOKEN_INVALID'),
     );
 
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
-    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsNothing);
   });
 }

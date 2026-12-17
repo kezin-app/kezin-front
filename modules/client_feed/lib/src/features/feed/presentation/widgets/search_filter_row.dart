@@ -28,10 +28,10 @@ class SearchFilterRow extends StatelessWidget {
     return FilterFailureListener(
       child: ActiveFilterChipsRow(
         padding: const EdgeInsets.symmetric(
-          horizontal: KezinSpacing.spacing16,
+          horizontal: DsSpacing.spacing16,
         ),
-        leading: KezinAssistChip(
-          icon: KezinIcons.filter,
+        leading: DsAssistChip(
+          icon: DsIcons.filter,
           label: count == 0
               ? l10n.filtersButton
               : l10n.filtersButtonCount(count),

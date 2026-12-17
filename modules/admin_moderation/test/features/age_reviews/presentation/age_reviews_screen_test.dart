@@ -85,7 +85,7 @@ void main() {
     addTearDown(decision.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -109,17 +109,17 @@ void main() {
   }
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Finder noteField() => find.descendant(
-    of: find.byType(KezinDialog<bool>),
+    of: find.byType(DsDialog<bool>),
     matching: find.byType(EditableText),
   );
 
   Future<void> open(WidgetTester tester, String label) async {
-    await tester.tap(find.widgetWithText(KezinButton, label).first);
+    await tester.tap(find.widgetWithText(DsButton, label).first);
     await _settle(tester);
   }
 
@@ -186,7 +186,7 @@ void main() {
     expect(request.decision, AgeReviewDecision.refused);
     expect(request.reviewId, 'age-review-1');
     expect(request.note, 'Same phone and the same birthday.');
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text('Refusal kept.'), findsOneWidget);
     // The list is read again after the decision.
     verify(() => list(any())).called(2);
@@ -227,7 +227,7 @@ void main() {
 
     verifyNever(() => decide(any()));
     expect(find.text('Write a note of 5 to 500 characters.'), findsOneWidget);
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
   });
 
   testWidgets('cancel closes the dialog with no request', (tester) async {
@@ -238,7 +238,7 @@ void main() {
     await _settle(tester);
 
     verifyNever(() => decide(any()));
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
   });
 
   testWidgets('a review decided meanwhile shows its message and reloads', (
@@ -254,7 +254,7 @@ void main() {
     await tester.tap(dialogButton('Keep refusal'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(
       find.text('This review was already decided. The list is reloaded.'),
       findsOneWidget,
@@ -273,7 +273,7 @@ void main() {
     await tester.tap(dialogButton('Keep refusal'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     expect(find.text('The decision was not saved'), findsOneWidget);
   });
 

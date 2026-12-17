@@ -18,8 +18,8 @@ class EventEditorAboutBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final state = context.watch<EventEditorBloc>().state;
     final description = state.draft.description.trim();
     final error = editorIssueText(context, state, EventDraftField.description);
@@ -28,16 +28,16 @@ class EventEditorAboutBlock extends StatelessWidget {
       onTap: onOpen,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPageAboutTitle,
             actionLabel: filled ? l10n.eventEditorChange : l10n.eventEditorAdd,
             onAction: onOpen,
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing4,
+            spacing: DsSpacing.spacing4,
             children: [
               Text(
                 description.isEmpty

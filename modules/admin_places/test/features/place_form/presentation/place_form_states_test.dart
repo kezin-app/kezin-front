@@ -31,7 +31,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 20));
       }
 
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(buttonLabeled(l10n.placeFormSave), findsNothing);
 
       FakeCallControl.instance.release(PlaceOps.get);
@@ -117,7 +117,7 @@ void main() {
       await startPlacesEnvironment(AdminStaffRole.moderator);
       await pumpPlaceForm(tester, placeId: 'new', locale: _locale);
 
-      expect(find.byType(KezinCheckbox), findsOneWidget);
+      expect(find.byType(DsCheckbox), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
     });
 
@@ -147,7 +147,7 @@ void main() {
       await tapVisible(tester, buttonLabeled(l10n.placeFormAddException));
       await tester.pump();
 
-      expect(find.byType(KezinDateField), findsWidgets);
+      expect(find.byType(DsDateField), findsWidgets);
       expect(
         find.bySemanticsLabel(l10n.placeFormRemoveException),
         findsWidgets,

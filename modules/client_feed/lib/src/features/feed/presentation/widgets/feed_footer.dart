@@ -29,28 +29,28 @@ class FeedFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (!hasNext) {
-      return KezinCallout(
+      return DsCallout(
         title: l10n.feedEnd,
         description: l10n.feedEndDescription,
-        appearance: KezinCalloutAppearance.outlined,
+        appearance: DsCalloutAppearance.outlined,
         primaryActionLabel: onCreateEvent == null ? null : l10n.feedCreateEvent,
         onPrimaryAction: onCreateEvent,
       );
     }
     if (loadMoreFailed) {
       return Column(
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           Text(
             l10n.feedLoadMoreFailed,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodyMedium?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
-          KezinButton(
+          DsButton(
             label: l10n.feedRetry,
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
+            type: DsButtonType.outlined,
+            size: DsButtonSize.small,
             expand: false,
             onPressed: onLoadMore,
           ),
@@ -60,7 +60,7 @@ class FeedFooter extends StatelessWidget {
     return _LoadMoreTrigger(
       onLoadMore: isLoadingMore ? null : onLoadMore,
       child: const Center(
-        child: KezinProgress(type: KezinProgressType.circular),
+        child: DsProgress(type: DsProgressType.circular),
       ),
     );
   }

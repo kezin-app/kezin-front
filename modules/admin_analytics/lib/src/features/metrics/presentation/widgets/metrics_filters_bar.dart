@@ -36,43 +36,43 @@ class MetricsFiltersBar extends StatelessWidget {
         .select<AnalyticsCategoriesBloc, List<AnalyticsCategory>>(
           (bloc) => bloc.state.categories,
         );
-    return KezinFilterRow(
+    return DsFilterRow(
       filters: [
         AnalyticsPeriodField(period: period, onChanged: onPeriodChanged),
-        KezinSelectField<AnalyticsEventType>(
+        DsSelectField<AnalyticsEventType>(
           label: l10n.metricsFilterType,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.eventType,
           options: [
             for (final type in AnalyticsEventType.values)
-              KezinSelectOption(value: type, label: type.label(l10n)),
+              DsSelectOption(value: type, label: type.label(l10n)),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(eventType: value, clearEventType: value == null),
           ),
         ),
-        KezinSelectField<String>(
+        DsSelectField<String>(
           label: l10n.analyticsFilterCategory,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.categoryId,
           options: [
             for (final category in categories)
-              KezinSelectOption(value: category.id, label: category.name),
+              DsSelectOption(value: category.id, label: category.name),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(categoryId: value, clearCategory: value == null),
           ),
         ),
-        KezinSelectField<MetricsRecordingStatus>(
+        DsSelectField<MetricsRecordingStatus>(
           label: l10n.metricsFilterRecording,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.recordingStatus,
           options: [
             for (final status in MetricsRecordingStatus.values)
-              KezinSelectOption(value: status, label: status.label(l10n)),
+              DsSelectOption(value: status, label: status.label(l10n)),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(

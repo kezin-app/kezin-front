@@ -232,7 +232,7 @@ void main() {
     expect(find.text('Within two hours of the start'), findsOneWidget);
     expect(find.text('Counted as a cancellation'), findsOneWidget);
     for (final label in ['Edit', 'Delete', 'Remove']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
   });
 
@@ -297,7 +297,7 @@ void main() {
     await pump(tester);
 
     expect(find.text('Event not found'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Try again'), findsNothing);
   });
 
   testWidgets('a recording status changed by a correction reads the card '
@@ -342,7 +342,7 @@ void main() {
     expect(find.text('Events did not load'), findsOneWidget);
 
     when(() => get(any())).thenAnswer((_) async => Right(staffEvent()));
-    await tester.tap(find.widgetWithText(KezinButton, 'Try again'));
+    await tester.tap(find.widgetWithText(DsButton, 'Try again'));
     await settle(tester);
 
     expect(find.text('State history'), findsOneWidget);

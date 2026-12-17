@@ -36,8 +36,8 @@ FakeOrganizerEvent _own(
 Finder _publish(ClientEventsLocalizations l10n) =>
     buttonLabelled(l10n.eventEditorPublish);
 
-KezinButton _button(WidgetTester tester, Finder finder) =>
-    tester.widget<KezinButton>(finder);
+DsButton _button(WidgetTester tester, Finder finder) =>
+    tester.widget<DsButton>(finder);
 
 void main() {
   group('a new event (S1, R21, R22)', () {
@@ -268,7 +268,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       final button = find.byWidgetPredicate(
-        (widget) => widget is KezinButton && widget.loading,
+        (widget) => widget is DsButton && widget.loading,
       );
       expect(button, findsOneWidget);
       expect(_button(tester, button).onPressed, isNull);
@@ -476,7 +476,7 @@ void main() {
       );
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(KezinBottomActionBar), findsOneWidget);
+      expect(find.byType(DsBottomActionBar), findsOneWidget);
     });
   });
 }

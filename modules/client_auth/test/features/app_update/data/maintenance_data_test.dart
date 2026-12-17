@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart';
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart';
 import 'package:client_auth/src/features/app_update/data/repositories/maintenance_repository_impl.dart';
 import 'package:client_auth/src/features/app_update/data/storage/local_maintenance_dismissal_store.dart';
@@ -55,7 +55,7 @@ void main() {
       adapter = _CountingAdapter();
       final dio = Dio(BaseOptions(baseUrl: 'http://x'))
         ..httpClientAdapter = adapter;
-      source = AppConfigRemoteDataSourceImpl(KezinAppConfigApi(dio));
+      source = AppConfigRemoteDataSourceImpl(AppConfigApi(dio));
     });
 
     test('reuses an answer for 5 min, force and expiry read again', () async {

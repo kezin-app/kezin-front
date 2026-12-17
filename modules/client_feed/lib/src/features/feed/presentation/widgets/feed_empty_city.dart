@@ -36,7 +36,7 @@ class FeedEmptyCity extends StatelessWidget {
     final places = context.watch<PopularPlacesBloc>().state.places;
     if (places.isEmpty && onCreateEvent == null) {
       return FeedCenteredState(
-        child: KezinStateView(
+        child: DsStateView(
           illustration: StatusIllustration.empty,
           title: l10n.feedEmptyTitle,
           description: l10n.feedEmptyDescription,
@@ -47,7 +47,7 @@ class FeedEmptyCity extends StatelessWidget {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         FeedDiscovery(
           onOpenPlace: onOpenPlace,
@@ -57,7 +57,7 @@ class FeedEmptyCity extends StatelessWidget {
         if (onCreateEvent != null)
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: KezinSpacing.spacing16,
+              horizontal: DsSpacing.spacing16,
             ),
             child: _BeFirstCard(onCreateEvent: onCreateEvent),
           ),
@@ -75,34 +75,34 @@ class _BeFirstCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
-        borderRadius: KezinShape.radiusLarge,
+        borderRadius: DsShape.radiusLarge,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.all(DsSpacing.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing12,
+          spacing: DsSpacing.spacing12,
           children: [
             Semantics(
               header: true,
               child: Text(
                 l10n.feedBeFirstTitle,
-                style: context.kezinText.titleLarge?.copyWith(
+                style: context.dsText.titleLarge?.copyWith(
                   color: scheme.onSurface,
                 ),
               ),
             ),
             Text(
               l10n.feedBeFirstDescription,
-              style: context.kezinText.bodyLarge?.copyWith(
+              style: context.dsText.bodyLarge?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
             ),
-            KezinButton(
+            DsButton(
               label: l10n.feedCreateEvent,
               onPressed: onCreateEvent,
             ),

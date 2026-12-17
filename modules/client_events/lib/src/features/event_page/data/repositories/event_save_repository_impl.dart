@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart';
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart';
 import 'package:client_events/src/features/event_page/domain/repositories/event_save_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 class EventSaveRepositoryImpl implements EventSaveRepository {
   EventSaveRepositoryImpl(this._api);
 
-  final KezinEventPageApi _api;
+  final EventPageApi _api;
 
   @override
   FutureEither<bool> setSaved(String eventId, {required bool saved}) async {

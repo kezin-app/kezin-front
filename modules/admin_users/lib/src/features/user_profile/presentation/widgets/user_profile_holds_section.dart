@@ -27,26 +27,26 @@ class UserProfileHoldsSection extends StatelessWidget {
     final l10n = context.l10n;
     final format = AdminUsersFormatter(l10n);
     final onRelease = this.onRelease;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.profileSectionHolds,
       trailing: onPlace == null
           ? null
-          : KezinButton(
+          : DsButton(
               label: l10n.profileHoldPlace,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: onPlace,
             ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           if (holds.isEmpty)
-            Text(l10n.profileNoHolds, style: context.kezinText.bodyMedium),
+            Text(l10n.profileNoHolds, style: context.dsText.bodyMedium),
           for (final hold in holds)
             Row(
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 Expanded(
                   child: Text(
@@ -63,14 +63,14 @@ class UserProfileHoldsSection extends StatelessWidget {
                       else
                         l10n.profileHoldActive,
                     ].join(' · '),
-                    style: context.kezinText.bodyMedium,
+                    style: context.dsText.bodyMedium,
                   ),
                 ),
                 if (onRelease != null && hold.isActive)
-                  KezinButton(
+                  DsButton(
                     label: l10n.profileHoldRelease,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
+                    type: DsButtonType.outlined,
+                    size: DsButtonSize.small,
                     expand: false,
                     semanticLabel: l10n.profileHoldReleaseSemantics(
                       hold.reason,

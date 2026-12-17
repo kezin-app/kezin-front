@@ -88,10 +88,10 @@ Future<ClientAttendanceLocalizations> l10nFor(Locale locale) =>
 /// The button of an answer page or bottom bar with [label].
 Finder buttonLabelled(String label) => find.ancestor(
   of: find.text(label),
-  matching: find.byType(KezinButton),
+  matching: find.byType(DsButton),
 );
 
-Finder get anyAnswerPage => find.byType(KezinAnswerPage);
+Finder get anyAnswerPage => find.byType(DsAnswerPage);
 
 Future<void> pumpFor(WidgetTester tester, Duration duration) async {
   for (

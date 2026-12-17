@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/datasources/phone_verification_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/repositories/auth_repository_impl.dart';

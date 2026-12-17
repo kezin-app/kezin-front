@@ -49,12 +49,12 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
   /// Keeps "Get code", right under the field, above the open keyboard: the
   /// supporting text of the field, the gaps and the button.
   static const _getCodeVisible = EdgeInsets.only(
-    top: KezinSpacing.spacing20,
-    bottom: KezinSpacing.spacing64 + KezinSize.buttonMedium,
+    top: DsSpacing.spacing20,
+    bottom: DsSpacing.spacing64 + DsSize.buttonMedium,
   );
 
   final TextEditingController _controller = TextEditingController();
-  KezinCountry _country = KezinCountry.fallback;
+  DsCountry _country = DsCountry.fallback;
 
   @override
   void dispose() {
@@ -96,13 +96,13 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
         }
       case ErrorStateStatus(:final failure):
         if (context.openDeletionPending(failure)) return;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.authMessage(context),
           // Closing the provider's sheet is not an error.
           tone: failure is ProviderSignInCancelledFailure
-              ? KezinSnackbarTone.neutral
-              : KezinSnackbarTone.error,
+              ? DsSnackbarTone.neutral
+              : DsSnackbarTone.error,
         );
       default:
         break;
@@ -138,10 +138,10 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
               onBack: () {},
             );
           default:
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.authMessage(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
         }
       default:
@@ -152,8 +152,8 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     // The flow opens over the guest shell (BRQ-01 R18, AC22): closing its
     // first screen pops the whole flow from the root router.
     final flowRouter = context.router.parent<StackRouter>();
@@ -176,17 +176,17 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
             _ => false,
           };
           return Scaffold(
-            appBar: KezinAppBar(
+            appBar: DsAppBar(
               title: l10n.authTitle,
               showBack: close != null,
               onBack: close,
             ),
             body: SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                padding: const EdgeInsets.all(DsSpacing.spacing16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: DsSpacing.spacing16,
                   children: [
                     const AuthHeroAnimation(),
                     Semantics(
@@ -204,7 +204,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
-                    KezinPhoneField(
+                    DsPhoneField(
                       label: l10n.authPhoneLabel,
                       country: _country,
                       onCountryPressed: () => unawaited(_pickCountry()),
@@ -215,7 +215,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       onChanged: (_) => _edited(),
                       scrollPadding: _getCodeVisible,
                     ),
-                    KezinButton(
+                    DsButton(
                       label: l10n.authGetCode,
                       loading: state.status.isLoading,
                       onPressed: providerRunning ? null : _submit,
@@ -232,7 +232,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       ),
                     ),
                     Center(
-                      child: KezinLink(
+                      child: DsLink(
                         label: l10n.authDocuments,
                         onPressed: () => unawaited(
                           context.router.pushPath(

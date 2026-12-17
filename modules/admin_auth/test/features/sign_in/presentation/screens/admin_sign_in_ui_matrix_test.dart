@@ -30,10 +30,10 @@ void main() {
     matching: find.byType(EditableText),
   );
 
-  Finder submit() => find.byType(KezinButton);
+  Finder submit() => find.byType(DsButton);
 
   Finder errorBanner() => find.byWidgetPredicate(
-    (widget) => widget is KezinBanner && widget.tone == KezinBannerTone.error,
+    (widget) => widget is DsBanner && widget.tone == DsBannerTone.error,
   );
 
   Future<void> fillIn(
@@ -41,8 +41,8 @@ void main() {
     String email = 'admin@example.test',
     String password = FakeSignInRemoteDataSource.password,
   }) async {
-    await tester.enterText(input(KezinTextField), email);
-    await tester.enterText(input(KezinPasswordField), password);
+    await tester.enterText(input(DsTextField), email);
+    await tester.enterText(input(DsPasswordField), password);
     await tester.pump();
   }
 
@@ -58,12 +58,12 @@ void main() {
       final l10n = lookupAdminAuthLocalizations(locale);
 
       expect(find.text(l10n.authTitle), findsWidgets);
-      expect(find.byType(KezinTextField), findsOneWidget);
-      expect(find.byType(KezinPasswordField), findsOneWidget);
-      expect(find.byType(KezinOtpInput), findsNothing);
-      expect(find.widgetWithText(KezinButton, l10n.authSubmit), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
+      expect(find.byType(DsPasswordField), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsNothing);
+      expect(find.widgetWithText(DsButton, l10n.authSubmit), findsOneWidget);
       expect(submit(), findsOneWidget);
-      expect(tester.widget<KezinButton>(submit()).onPressed, isNull);
+      expect(tester.widget<DsButton>(submit()).onPressed, isNull);
       expect(errorBanner(), findsNothing);
     });
 
@@ -81,11 +81,11 @@ void main() {
 
       expect(errorBanner(), findsOneWidget);
       expect(
-        tester.widget<KezinBanner>(errorBanner()).title,
+        tester.widget<DsBanner>(errorBanner()).title,
         lookupAdminAuthLocalizations(locale).authErrorCredentialsInvalid,
       );
-      expect(tester.widget<KezinButton>(submit()).onPressed, isNotNull);
-      expect(tester.widget<KezinButton>(submit()).loading, isFalse);
+      expect(tester.widget<DsButton>(submit()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(submit()).loading, isFalse);
       verifyNever(() => navigation.add(any()));
     });
   }
@@ -119,7 +119,7 @@ void main() {
     );
 
     expect(errorBanner(), findsOneWidget);
-    expect(tester.widget<KezinButton>(submit()).onPressed, isNotNull);
+    expect(tester.widget<DsButton>(submit()).onPressed, isNotNull);
     verifyNever(() => navigation.add(any()));
   });
 
@@ -128,7 +128,7 @@ void main() {
     await pumpAuth(tester, path: signIn, navigation: navigation);
     await fillIn(tester, email: '   ');
 
-    expect(tester.widget<KezinButton>(submit()).onPressed, isNull);
+    expect(tester.widget<DsButton>(submit()).onPressed, isNull);
     await tester.tap(submit(), warnIfMissed: false);
     await settleAdmin(tester);
     expect(FakeCallControl.instance.calls(operation), 0);

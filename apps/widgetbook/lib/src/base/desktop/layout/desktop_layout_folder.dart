@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -32,25 +32,25 @@ abstract final class DesktopLayoutFolder {
       'Здесь можно разместить пояснение, список или произвольный контент.';
 
   /// Figma `Container` of `Desktop/PageLayout`.
-  static const Map<String, KezinPageContainer> pageVariants = {
-    'Reading': KezinPageContainer.reading,
-    'Standard': KezinPageContainer.standard,
-    'Wide': KezinPageContainer.wide,
+  static const Map<String, DsPageContainer> pageVariants = {
+    'Reading': DsPageContainer.reading,
+    'Standard': DsPageContainer.standard,
+    'Wide': DsPageContainer.wide,
   };
 
   /// Figma `Ratio` of `Desktop/SplitPane`.
-  static const Map<String, KezinSplitPaneRatio> splitVariants = {
-    'Left Wide': KezinSplitPaneRatio.leftWide,
-    'Balanced': KezinSplitPaneRatio.balanced,
-    'Right Wide': KezinSplitPaneRatio.rightWide,
+  static const Map<String, DsSplitPaneRatio> splitVariants = {
+    'Left Wide': DsSplitPaneRatio.leftWide,
+    'Balanced': DsSplitPaneRatio.balanced,
+    'Right Wide': DsSplitPaneRatio.rightWide,
   };
 
   /// `Desktop/ResizablePanel` use cases: (expanded, resize edge).
-  static const Map<String, (bool, KezinPanelResizeEdge)> panelVariants = {
-    'Expanded': (true, KezinPanelResizeEdge.none),
-    'Collapsed': (false, KezinPanelResizeEdge.none),
-    'Resizable': (true, KezinPanelResizeEdge.end),
-    'Resizable Start': (true, KezinPanelResizeEdge.start),
+  static const Map<String, (bool, DsPanelResizeEdge)> panelVariants = {
+    'Expanded': (true, DsPanelResizeEdge.none),
+    'Collapsed': (false, DsPanelResizeEdge.none),
+    'Resizable': (true, DsPanelResizeEdge.end),
+    'Resizable Start': (true, DsPanelResizeEdge.start),
   };
 
   /// Page widths of the PageLayout stage: Figma 1440, tablet, compact.
@@ -111,7 +111,7 @@ abstract final class DesktopLayoutFolder {
               width: width,
               child: SizedBox(
                 height: pageHeight,
-                child: KezinPageLayout(
+                child: DsPageLayout(
                   container: container,
                   scrollable: scrollable,
                   navigation: showNavigation
@@ -129,7 +129,7 @@ abstract final class DesktopLayoutFolder {
                   header: showHeader
                       ? const _Slot(
                           label: headerSlot,
-                          height: KezinSpacing.spacing64,
+                          height: DsSpacing.spacing64,
                         )
                       : null,
                   body: _Slot(
@@ -154,7 +154,7 @@ abstract final class DesktopLayoutFolder {
             width: splitWidth,
             child: SizedBox(
               height: splitHeight,
-              child: KezinSplitPane(
+              child: DsSplitPane(
                 ratio: ratio,
                 leading: const _PanelDemo(
                   title: leadingTitle,
@@ -179,8 +179,8 @@ abstract final class DesktopLayoutFolder {
         WidgetbookUseCase(
           name: name,
           builder: (context) => ActionStage(
-            width: edge == KezinPanelResizeEdge.none
-                ? KezinSize.resizablePanelDefaultWidth
+            width: edge == DsPanelResizeEdge.none
+                ? DsSize.resizablePanelDefaultWidth
                 : panelStageWidth,
             child: _PanelDemo(
               title: panelTitle,
@@ -209,7 +209,7 @@ class _Slot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.kezinColors;
+    final colors = context.dsColors;
     return SizedBox(
       width: width,
       height: height,
@@ -217,12 +217,12 @@ class _Slot extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surfaceContainerLow,
           border: Border.all(color: colors.outlineVariant),
-          borderRadius: KezinShape.radiusMedium,
+          borderRadius: DsShape.radiusMedium,
         ),
         child: Center(
           child: Text(
             label,
-            style: context.kezinText.labelLarge?.copyWith(
+            style: context.dsText.labelLarge?.copyWith(
               color: colors.onSurfaceVariant,
             ),
           ),
@@ -238,13 +238,13 @@ class _PanelDemo extends StatefulWidget {
   const _PanelDemo({
     required this.title,
     required this.initiallyExpanded,
-    this.resizeEdge = KezinPanelResizeEdge.none,
+    this.resizeEdge = DsPanelResizeEdge.none,
     this.interactive = true,
   });
 
   final String title;
   final bool initiallyExpanded;
-  final KezinPanelResizeEdge resizeEdge;
+  final DsPanelResizeEdge resizeEdge;
 
   /// False leaves the header inert (no `onExpandedChanged`).
   final bool interactive;
@@ -265,7 +265,7 @@ class _PanelDemoState extends State<_PanelDemo> {
   }
 
   @override
-  Widget build(BuildContext context) => KezinResizablePanel(
+  Widget build(BuildContext context) => DsResizablePanel(
     title: widget.title,
     expanded: _expanded,
     onExpandedChanged: widget.interactive

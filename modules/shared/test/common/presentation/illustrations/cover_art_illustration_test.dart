@@ -35,8 +35,8 @@ void main() {
   });
 
   for (final (name, theme) in [
-    ('light', KezinTheme.light()),
-    ('dark', KezinTheme.dark()),
+    ('light', DsTheme.light()),
+    ('dark', DsTheme.dark()),
   ]) {
     testWidgets('maps every role to the $name theme and paints it', (
       tester,
@@ -56,7 +56,7 @@ void main() {
                 child: Builder(
                   builder: (context) {
                     mapped = const CoverArtIllustration().colorsOf(context);
-                    return const KezinCoverArt(CoverArtIllustration());
+                    return const DsCoverArt(CoverArtIllustration());
                   },
                 ),
               ),
@@ -65,7 +65,7 @@ void main() {
         ),
       );
       final scheme = theme.colorScheme;
-      final brand = theme.extension<KezinBrandColors>()?.brand;
+      final brand = theme.extension<DsBrandColors>()?.brand;
       expect(mapped, {
         0xFFC8C8C8: scheme.outlineVariant,
         0xFF5726D2: brand,

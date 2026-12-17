@@ -26,8 +26,8 @@ class RegistrationStopScreen extends StatelessWidget {
     // The only page of the flow: system back also leaves the registration.
     return Scaffold(
       body: SafeArea(
-        child: KezinAnswerPage(
-          status: KezinAnswerPageStatus.error,
+        child: DsAnswerPage(
+          status: DsAnswerPageStatus.error,
           illustration: StatusIllustration.error,
           title: switch (failure) {
             UnderMinimumAgeFailure() => l10n.registrationUnderAgeTitle,

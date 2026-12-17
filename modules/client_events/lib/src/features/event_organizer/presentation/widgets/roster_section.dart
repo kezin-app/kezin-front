@@ -20,17 +20,17 @@ class RosterSection extends StatelessWidget {
   Future<void> _release(BuildContext context) async {
     final l10n = context.l10n;
     final bloc = context.read<RosterBloc>();
-    final confirmed = await KezinAlert.show<bool>(
+    final confirmed = await DsAlert.show<bool>(
       context,
       title: l10n.eventReleaseTitle,
       description: l10n.eventReleaseDescription,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
+      tone: DsOverlayTone.error,
+      primaryAction: DsOverlayAction(
         label: l10n.eventReleaseConfirm,
         value: true,
         destructive: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.eventReleaseCancel,
         value: false,
       ),
@@ -47,18 +47,18 @@ class RosterSection extends StatelessWidget {
       listener: (context, state) {
         final status = state.releaseStatus;
         if (status is SuccessStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.eventReleaseDone(state.released?.released ?? 0),
-            tone: KezinSnackbarTone.success,
+            tone: DsSnackbarTone.success,
           );
         } else if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: status.failure is ReleaseNotYetAllowedFailure
                 ? l10n.eventReleaseNotYet
                 : status.failure.messageTextOrDefault(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       },
@@ -69,17 +69,17 @@ class RosterSection extends StatelessWidget {
             state.unconfirmedCount > 0;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             switch (state.status) {
-              ErrorStateStatus() => KezinCallout(
+              ErrorStateStatus() => DsCallout(
                 title: l10n.eventRosterLoadError,
                 primaryActionLabel: l10n.eventRosterRetry,
                 onPrimaryAction: () => bloc.add(const RosterEvent.started()),
               ),
               SuccessStateStatus() when state.entries.isEmpty => Text(
                 l10n.eventRosterEmpty,
-                style: context.kezinText.bodyMedium,
+                style: context.dsText.bodyMedium,
               ),
               SuccessStateStatus() => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,14 +89,14 @@ class RosterSection extends StatelessWidget {
                       state.confirmedCount,
                       state.unconfirmedCount,
                     ),
-                    style: context.kezinText.bodyMedium,
+                    style: context.dsText.bodyMedium,
                   ),
                   for (final entry in state.entries)
-                    KezinParticipantRow(
+                    ParticipantRow(
                       key: ValueKey(entry.participationId),
                       role: entry.confirmed
-                          ? KezinParticipantRole.confirmed
-                          : KezinParticipantRole.joined,
+                          ? ParticipantRole.confirmed
+                          : ParticipantRole.joined,
                       name: entry.name,
                       caption: entry.confirmed
                           ? l10n.eventRosterConfirmedCaption
@@ -106,12 +106,12 @@ class RosterSection extends StatelessWidget {
                   if (canRelease)
                     Padding(
                       padding: const EdgeInsets.only(
-                        top: KezinSpacing.spacing12,
+                        top: DsSpacing.spacing12,
                       ),
-                      child: KezinButton(
+                      child: DsButton(
                         label: l10n.eventReleaseAction,
-                        type: KezinButtonType.outlined,
-                        tone: KezinActionTone.destructive,
+                        type: DsButtonType.outlined,
+                        tone: DsActionTone.destructive,
                         loading: state.releaseStatus.isLoading,
                         onPressed: state.releaseStatus.isLoading
                             ? null
@@ -120,7 +120,7 @@ class RosterSection extends StatelessWidget {
                     ),
                 ],
               ),
-              _ => const KezinSkeleton(),
+              _ => const DsSkeleton(),
             },
           ],
         );

@@ -147,7 +147,7 @@ void main() {
     addTearDown(search.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -179,8 +179,8 @@ void main() {
   Finder fieldOf(String label) => find.descendant(
     of: find.byWidgetPredicate(
       (widget) =>
-          (widget is KezinTextField && widget.label == label) ||
-          (widget is KezinTextArea && widget.label == label),
+          (widget is DsTextField && widget.label == label) ||
+          (widget is DsTextArea && widget.label == label),
     ),
     matching: find.byType(EditableText),
   );
@@ -190,7 +190,7 @@ void main() {
   }
 
   Future<void> tapButton(WidgetTester tester, String label) async {
-    await tester.tap(find.widgetWithText(KezinButton, label).first);
+    await tester.tap(find.widgetWithText(DsButton, label).first);
     await _settle(tester);
   }
 
@@ -265,7 +265,7 @@ void main() {
     await tapButton(tester, 'Choose on the map');
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDesktopLocationPicker),
+        of: find.byType(DesktopLocationPicker),
         matching: find.byType(EditableText),
       ),
       'kok',
@@ -273,7 +273,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Kok-Tobe').last);
     await _settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Choose this place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Choose this place'));
     await _settle(tester);
 
     expect(find.text('Map point: 43.23090, 76.97330'), findsOneWidget);

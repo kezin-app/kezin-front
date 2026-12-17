@@ -89,7 +89,7 @@ class _AdminPageTitleState extends State<AdminPageTitle> {
         this,
         depth: (context as Element).depth,
         page: page,
-        color: context.kezinColors.primary,
+        color: context.dsColors.primary,
       );
     } else {
       documentTitle.release(this);

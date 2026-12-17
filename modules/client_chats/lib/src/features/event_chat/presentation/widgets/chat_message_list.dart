@@ -32,18 +32,18 @@ class ChatMessageList extends StatelessWidget {
       child: ListView.separated(
         reverse: true,
         padding: const EdgeInsets.fromLTRB(
-          KezinSpacing.spacing16,
-          KezinSpacing.spacing16,
-          KezinSpacing.spacing16,
-          KezinSpacing.spacing24,
+          DsSpacing.spacing16,
+          DsSpacing.spacing16,
+          DsSpacing.spacing16,
+          DsSpacing.spacing24,
         ),
         itemCount: messages.length + (state.loadingOlder ? 1 : 0),
         separatorBuilder: (context, index) =>
-            const SizedBox(height: KezinSpacing.spacing12),
+            const SizedBox(height: DsSpacing.spacing12),
         itemBuilder: (context, index) {
           if (index >= messages.length) {
             return const Center(
-              child: KezinProgress(type: KezinProgressType.circular),
+              child: DsProgress(type: DsProgressType.circular),
             );
           }
           final message = messages[messages.length - 1 - index];
@@ -73,7 +73,7 @@ class _EmptyChat extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: constraints.maxHeight),
         child: Center(
-          child: KezinStateView(
+          child: DsStateView(
             illustration: StatusIllustration.empty,
             title: context.l10n.chatEmptyTitle,
             description: context.l10n.chatEmptyDescription,

@@ -27,13 +27,13 @@ void main() {
   ) async {
     await open(tester, AdminStaffRole.admin);
     expect(find.text('iOS'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await ShellHarness.settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Minimum version'),
+      find.widgetWithText(DsTextField, 'Minimum version'),
       '1.4.0',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save versions'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save versions'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
     expect(find.text('Versions of iOS'), findsNothing);
@@ -42,13 +42,13 @@ void main() {
 
   testWidgets('a minimum above the latest is refused', (tester) async {
     await open(tester, AdminStaffRole.superAdmin);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await ShellHarness.settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Minimum version'),
+      find.widgetWithText(DsTextField, 'Minimum version'),
       '9.0.0',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save versions'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save versions'));
     await ShellHarness.settle(tester);
     expect(
       find.text('The minimum version cannot be above the latest version.'),
@@ -62,7 +62,7 @@ void main() {
     ) async {
       await open(tester, role);
       expect(find.text('iOS'), findsOneWidget);
-      expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Change'), findsNothing);
     });
   }
 

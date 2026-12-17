@@ -34,8 +34,8 @@ class StaffWebPushNotice extends StatelessWidget {
         };
         if (message == null) return const SizedBox.shrink();
         return Padding(
-          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
-          child: KezinBanner(
+          padding: const EdgeInsets.only(bottom: DsSpacing.spacing24),
+          child: DsBanner(
             title: l10n.webPushOffTitle,
             message: message,
             // While the prompt or the registration runs the button stays

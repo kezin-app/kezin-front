@@ -22,7 +22,7 @@ class PlaceTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     return ListenableBuilder(
       listenable: scroll,
       builder: (context, back) {
@@ -30,17 +30,17 @@ class PlaceTopBar extends StatelessWidget {
         return AnimatedContainer(
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
-              : KezinMotion.durationMedium,
-          curve: KezinMotion.easingStandard,
+              : DsMotion.durationMedium,
+          curve: DsMotion.easingStandard,
           color: scheme.surface.withValues(alpha: solid ? 1 : 0),
           padding: EdgeInsets.only(
-            top: MediaQuery.paddingOf(context).top + KezinSpacing.spacing4,
-            bottom: KezinSpacing.spacing4,
-            left: KezinSpacing.spacing16,
-            right: KezinSpacing.spacing16,
+            top: MediaQuery.paddingOf(context).top + DsSpacing.spacing4,
+            bottom: DsSpacing.spacing4,
+            left: DsSpacing.spacing16,
+            right: DsSpacing.spacing16,
           ),
           child: Row(
-            spacing: KezinSpacing.spacing12,
+            spacing: DsSpacing.spacing12,
             children: [
               ?back,
               Expanded(
@@ -48,12 +48,12 @@ class PlaceTopBar extends StatelessWidget {
                     // The name in the sheet is the heading of the page.
                     ? ExcludeSemantics(
                         child: MediaQuery.withClampedTextScaling(
-                          maxScaleFactor: KezinSize.appBarMaxTextScale,
+                          maxScaleFactor: DsSize.appBarMaxTextScale,
                           child: Text(
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.kezinText.titleMedium?.copyWith(
+                            style: context.dsText.titleMedium?.copyWith(
                               color: scheme.onSurface,
                             ),
                           ),
@@ -65,10 +65,10 @@ class PlaceTopBar extends StatelessWidget {
           ),
         );
       },
-      child: KezinIconButton(
-        icon: KezinIcons.arrowBack,
+      child: DsIconButton(
+        icon: DsIcons.arrowBack,
         semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
-        type: KezinButtonType.secondary,
+        type: DsButtonType.secondary,
         onPressed: onBack,
       ),
     );

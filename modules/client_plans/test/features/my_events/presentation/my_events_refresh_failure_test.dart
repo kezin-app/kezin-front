@@ -53,7 +53,7 @@ void main() {
       FakeCallControl.instance.failNext(FakePlansRemoteDataSource.listOp);
       await _pull(tester);
       expect(find.text('Board games'), findsOneWidget);
-      expect(find.byType(KezinStateView), findsNothing);
+      expect(find.byType(DsStateView), findsNothing);
       expect(find.text(l10n.planLoadErrorTitle), findsOneWidget);
     });
   }
@@ -71,7 +71,7 @@ void main() {
     FakeCallControl.instance.failNext(FakeSavedEventsRemoteDataSource.listOp);
     await _pull(tester);
     expect(find.text('Photo walk'), findsOneWidget);
-    expect(find.byType(KezinStateView), findsNothing);
+    expect(find.byType(DsStateView), findsNothing);
     expect(find.text(l10n.planLoadErrorTitle), findsOneWidget);
   });
 

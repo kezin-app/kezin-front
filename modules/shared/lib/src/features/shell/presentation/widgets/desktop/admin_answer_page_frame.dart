@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-/// Places a full-window `KezinAnswerPage` of the Web Admin: the page stays
+/// Places a full-window `DsAnswerPage` of the Web Admin: the page stays
 /// in the middle of the window with its actions right under the text.
 /// On a phone the same page keeps its actions at the bottom edge, which in
 /// a desktop window is far from the text they belong to.
 class AdminAnswerPageFrame extends StatelessWidget {
   const AdminAnswerPageFrame({required this.child, super.key});
 
-  /// A `KezinAnswerPage`.
+  /// A `DsAnswerPage`.
   final Widget child;
 
   @override

@@ -25,7 +25,7 @@ abstract final class PlaceStateChangeDialog {
   }) async {
     final bloc = context.read<PlaceStateChangeBloc>()
       ..add(const PlaceStateChangeResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -114,20 +114,20 @@ class _PlaceStateChangeDialogContentState
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: _archive ? l10n.placesArchiveTitle : l10n.placesRestoreTitle,
             description: _archive
                 ? l10n.placesArchiveDescription
                 : l10n.placesRestoreDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: _archive ? l10n.placesArchive : l10n.placesRestore,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.placesCancel,
               enabled: !busy,
               closes: false,
@@ -135,21 +135,21 @@ class _PlaceStateChangeDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextField(
+                DsTextField(
                   label: l10n.placesReasonLabel,
                   controller: _reason,
                   helperText: l10n.placesReasonHelper,
                   errorText: _reasonInvalid ? l10n.placesReasonError : null,
                   maxLength: PlaceRules.reasonMaxLength,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.placesActionErrorTitle,
                     message: _failureMessage,
                   ),

@@ -35,7 +35,7 @@ class IncidentView extends StatelessWidget {
           }
           if (failure != null && failure.isIncidentMissing) {
             return Center(
-              child: KezinStateView(
+              child: DsStateView(
                 illustration: StatusIllustration.empty,
                 title: l10n.incidentNotFoundTitle,
                 description: l10n.incidentNotFoundDescription,
@@ -50,9 +50,9 @@ class IncidentView extends StatelessWidget {
           }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
+            spacing: DsSpacing.spacing24,
             children: [
-              KezinAdminPageHeader(
+              AdminPageHeader(
                 onBack: () => context.router.maybePop(),
                 backLabel: l10n.incidentsTitle,
                 title: l10n.incidentsTitle,
@@ -60,11 +60,11 @@ class IncidentView extends StatelessWidget {
               Expanded(
                 child: failure == null
                     ? Center(
-                        child: KezinProgress(
+                        child: DsProgress(
                           semanticLabel: l10n.incidentLoading,
                         ),
                       )
-                    : KezinStateView(
+                    : DsStateView(
                         illustration: StatusIllustration.empty,
                         title: failure is NoConnectionFailure
                             ? l10n.complianceOfflineTitle
@@ -82,15 +82,15 @@ class IncidentView extends StatelessWidget {
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
+            spacing: DsSpacing.spacing24,
             children: [
-              KezinAdminPageHeader(
+              AdminPageHeader(
                 onBack: () => context.router.maybePop(),
                 backLabel: l10n.incidentsTitle,
                 title: '${incident.summary.number}: ${incident.summary.title}',
                 documentTitle: incident.summary.number,
                 labels: [
-                  KezinStatusLabel(
+                  DsStatusLabel(
                     label: incident.summary.status.label(l10n),
                     tone: incident.summary.status.tone,
                   ),
@@ -128,15 +128,15 @@ class IncidentDeadlineBanner extends StatelessWidget {
     ).dateTime(incident.summary.authorityDueAt);
     final notified = incident.authorityNotifiedAt != null;
     if (incident.summary.isAuthorityOverdue && !notified) {
-      return KezinBanner(
-        tone: KezinBannerTone.error,
+      return DsBanner(
+        tone: DsBannerTone.error,
         title: l10n.incidentDeadlineOverdueTitle,
         message: l10n.incidentDeadlineOverdueMessage(deadline),
       );
     }
     if (incident.alerted75At != null && !notified) {
-      return KezinBanner(
-        tone: KezinBannerTone.warning,
+      return DsBanner(
+        tone: DsBannerTone.warning,
         title: l10n.incidentDeadlineAlertTitle,
         message: l10n.incidentDeadlineAlertMessage(deadline),
       );
@@ -162,77 +162,77 @@ class IncidentFacts extends StatelessWidget {
         value == null ? l10n.incidentFactNotYet : format.dateTime(value);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinCaseFacts(
+        CaseFacts(
           facts: [
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactClassification,
               value: summary.classification.label(l10n),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactDiscovered,
               value: format.dateTime(summary.discoveredAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactAuthorityDeadline,
               value: format.dateTime(summary.authorityDueAt),
               isAlert: summary.isAuthorityOverdue,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactAuthorityNotified,
               value: time(incident.authorityNotifiedAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactUsersNotified,
               value: time(incident.usersNotifiedAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactAlert,
               value: time(incident.alerted75At),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactRegistered,
               value: format.dateTime(incident.registeredAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactRegisteredBy,
               value: incident.registeredBy.displayName,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactResponsible,
               value: incident.responsiblePerson,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactSystems,
               value: incident.systems.join(', '),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactCategories,
               value: incident.dataCategories.isEmpty
                   ? dash
                   : incident.dataCategories.join(', '),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.incidentFactSubjects,
               value: incident.subjectsCountEstimate?.toString() ?? dash,
             ),
           ],
         ),
-        KezinCaseSection(
+        CaseSection(
           title: l10n.incidentFactDescription,
           child: SelectionArea(
             child: Text(
               incident.description,
-              style: context.kezinText.bodyMedium,
+              style: context.dsText.bodyMedium,
             ),
           ),
         ),
         if (consequences != null)
-          KezinCaseSection(
+          CaseSection(
             title: l10n.incidentFactConsequences,
             child: SelectionArea(
-              child: Text(consequences, style: context.kezinText.bodyMedium),
+              child: Text(consequences, style: context.dsText.bodyMedium),
             ),
           ),
       ],

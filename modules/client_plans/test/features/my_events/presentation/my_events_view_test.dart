@@ -125,7 +125,7 @@ void main() {
         stateHash: 0,
         child: MaterialApp(
           locale: const Locale('en'),
-          theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+          theme: dark ? DsTheme.dark() : DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientPlansLocalizations.delegate,

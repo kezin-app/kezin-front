@@ -35,7 +35,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: Locale(entry.key),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,

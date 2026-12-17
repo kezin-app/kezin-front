@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The `KezinSnackbar` on screen (it shows through the messenger's
-/// `SnackBar`); `KezinSnackbarView` is internal to the design system.
+/// The `DsSnackbar` on screen (it shows through the messenger's
+/// `SnackBar`); `DsSnackbarView` is internal to the design system.
 Finder findSnackbar() => find.byType(SnackBar);
 
 /// The text [message] inside the snackbar on screen.

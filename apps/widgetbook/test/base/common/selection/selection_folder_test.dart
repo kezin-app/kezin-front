@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_folder.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_folder.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -18,7 +18,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -26,15 +26,15 @@ void main() {
 
   /// The family components with the widget type each use case shows.
   const families = {
-    'Checkbox': KezinCheckbox,
-    'Radio': KezinRadio<int?>,
-    'Switch': KezinSwitch,
-    'Chip/Filter': KezinFilterChip,
-    'Chip/Choice': KezinChoiceChip,
-    'Chip/Assist': KezinAssistChip,
-    'Chip/Input': KezinInputChip,
-    'SegmentedControl': KezinSegmentedControl,
-    'FilterGroup': KezinFilterGroup,
+    'Checkbox': DsCheckbox,
+    'Radio': DsRadio<int?>,
+    'Switch': DsSwitch,
+    'Chip/Filter': DsFilterChip,
+    'Chip/Choice': DsChoiceChip,
+    'Chip/Assist': DsAssistChip,
+    'Chip/Input': DsInputChip,
+    'SegmentedControl': DsSegmentedControl,
+    'FilterGroup': DsFilterGroup,
   };
 
   List<WidgetbookComponent> components() => [
@@ -74,24 +74,24 @@ void main() {
     for (final MapEntry(key: name, value: selection)
         in SelectionFolder.checkboxVariants.entries)
       'Checkbox/$name': (tester, reason) => expect(
-        first<KezinCheckbox>(tester).selection,
+        first<DsCheckbox>(tester).selection,
         selection,
         reason: reason,
       ),
     for (final MapEntry(key: name, value: selected)
         in SelectionFolder.selectionVariants.entries) ...{
       'Radio/$name': (tester, reason) => expect(
-        first<KezinRadioGroup<int?>>(tester).groupValue == 0,
+        first<DsRadioGroup<int?>>(tester).groupValue == 0,
         selected,
         reason: reason,
       ),
       'Chip/Filter/$name': (tester, reason) => expect(
-        first<KezinFilterChip>(tester).selected,
+        first<DsFilterChip>(tester).selected,
         selected,
         reason: reason,
       ),
       'Chip/Choice/$name': (tester, reason) => expect(
-        first<KezinChoiceChip>(tester).selected,
+        first<DsChoiceChip>(tester).selected,
         selected,
         reason: reason,
       ),
@@ -99,16 +99,16 @@ void main() {
     for (final MapEntry(key: name, value: on)
         in SelectionFolder.switchVariants.entries)
       'Switch/$name': (tester, reason) =>
-          expect(first<KezinSwitch>(tester).selected, on, reason: reason),
+          expect(first<DsSwitch>(tester).selected, on, reason: reason),
     for (final MapEntry(key: name, value: enabled)
         in SelectionFolder.availabilityVariants.entries) ...{
       'Chip/Assist/$name': (tester, reason) => expect(
-        first<KezinAssistChip>(tester).enabled,
+        first<DsAssistChip>(tester).enabled,
         enabled,
         reason: reason,
       ),
       'Chip/Input/$name': (tester, reason) => expect(
-        first<KezinInputChip>(tester).enabled,
+        first<DsInputChip>(tester).enabled,
         enabled,
         reason: reason,
       ),
@@ -116,7 +116,7 @@ void main() {
     for (final MapEntry(key: name, value: active)
         in SelectionFolder.segmentedVariants.entries)
       'SegmentedControl/$name': (tester, reason) {
-        final control = first<KezinSegmentedControl>(tester);
+        final control = first<DsSegmentedControl>(tester);
         expect(control.selectedIndex, active, reason: reason);
         expect(control.segments.length, greaterThan(active), reason: reason);
       },
@@ -138,7 +138,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: path,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, path);
@@ -152,11 +152,11 @@ void main() {
     tester,
   ) async {
     Widget host(bool initial) => MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       home: Material(
         child: SelectionValueHost<bool>(
           initialValue: initial,
-          builder: (context, value, onChanged) => KezinSwitch(
+          builder: (context, value, onChanged) => DsSwitch(
             selected: value,
             semanticLabel: 'Switch',
             onChanged: onChanged,
@@ -165,13 +165,13 @@ void main() {
       ),
     );
     await tester.pumpWidget(host(false));
-    await tester.tap(find.byType(KezinSwitch));
+    await tester.tap(find.byType(DsSwitch));
     await tester.pump();
-    expect(tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected, true);
+    expect(tester.widget<DsSwitch>(find.byType(DsSwitch)).selected, true);
     await tester.pumpWidget(host(true));
     await tester.pumpWidget(host(false));
     expect(
-      tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected,
+      tester.widget<DsSwitch>(find.byType(DsSwitch)).selected,
       false,
     );
   });

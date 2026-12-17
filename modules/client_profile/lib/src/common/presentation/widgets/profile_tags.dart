@@ -14,21 +14,21 @@ class ProfileTags extends StatelessWidget {
     if (tags.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         Semantics(
           header: true,
           child: Text(
             title,
-            style: context.kezinText.titleMedium?.copyWith(
-              color: context.kezinColors.onSurface,
+            style: context.dsText.titleMedium?.copyWith(
+              color: context.dsColors.onSurface,
             ),
           ),
         ),
         Wrap(
-          spacing: KezinSpacing.spacing8,
-          runSpacing: KezinSpacing.spacing8,
-          children: [for (final tag in tags) KezinStatusLabel(label: tag)],
+          spacing: DsSpacing.spacing8,
+          runSpacing: DsSpacing.spacing8,
+          children: [for (final tag in tags) DsStatusLabel(label: tag)],
         ),
       ],
     );

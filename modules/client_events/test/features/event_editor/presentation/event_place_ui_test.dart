@@ -5,7 +5,7 @@
 import 'dart:async';
 
 import 'package:client_events/client_events.dart';
-import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_places/event_places_api.dart'
     show EventCardViewer, PlaceEventCardResponse;
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
@@ -157,10 +157,10 @@ void main() {
     testWidgets('a name search narrows the list after a pause', (tester) async {
       await _openPicker(tester);
       final l10n = await l10nFor(const Locale('en'));
-      await _typeSearch(tester, find.byType(KezinSearchBar), 'tea');
+      await _typeSearch(tester, find.byType(DsSearchBar), 'tea');
       expect(find.text('Tea House'), findsOneWidget);
       expect(find.text('Kok-Zhailau'), findsNothing);
-      await _typeSearch(tester, find.byType(KezinSearchBar), 'nothing like it');
+      await _typeSearch(tester, find.byType(DsSearchBar), 'nothing like it');
       expect(find.text(l10n.eventPlaceEmptyTitle), findsOneWidget);
       expect(
         buttonLabelled(l10n.eventPlaceEnterAddress),
@@ -234,10 +234,10 @@ void main() {
     testWidgets('a search never points to an address', (tester) async {
       await openPlaces(tester);
       final l10n = await l10nFor(const Locale('en'));
-      await _typeSearch(tester, find.byType(KezinSearchBar), 'tea');
+      await _typeSearch(tester, find.byType(DsSearchBar), 'tea');
       expect(find.text(l10n.eventPlaceFound(1)), findsOneWidget);
       expect(find.text(l10n.eventPlaceNotInCatalog), findsNothing);
-      await _typeSearch(tester, find.byType(KezinSearchBar), 'nothing like it');
+      await _typeSearch(tester, find.byType(DsSearchBar), 'nothing like it');
       expect(
         find.text(l10n.eventPlaceBrowseEmptyDescription),
         findsOneWidget,
@@ -442,7 +442,7 @@ void main() {
           final l10n = await l10nFor(locale);
           expect(find.text(l10n.eventPlaceEventsTitle), findsOneWidget);
           expect(find.text(l10n.eventPlaceUpcoming(2)), findsOneWidget);
-          expect(find.byType(KezinEventCard), findsNWidgets(2));
+          expect(find.byType(EventCard), findsNWidgets(2));
           expect(find.text('Hike 1'), findsOneWidget);
           expect(find.text(l10n.eventPageSeatsLeft(8)), findsNWidgets(2));
         });
@@ -468,22 +468,21 @@ void main() {
         await openPage(tester, seed: (places) => seedEvents(places, 1));
         final l10n = await l10nFor(const Locale('en'));
         await scrollToEnd(tester);
-        KezinEventCard card() =>
-            tester.widget<KezinEventCard>(find.byType(KezinEventCard));
-        await tapAndSettle(tester, find.byType(KezinToggleIconButton));
+        EventCard card() => tester.widget<EventCard>(find.byType(EventCard));
+        await tapAndSettle(tester, find.byType(DsToggleIconButton));
         expect(card().saved, isTrue);
 
         FakeCallControl.instance.failNextOffline(FakeEventSaver.saveOp);
-        await tapAndSettle(tester, find.byType(KezinToggleIconButton));
+        await tapAndSettle(tester, find.byType(DsToggleIconButton));
         expect(card().saved, isTrue);
         expect(find.text(l10n.eventSaveFailedRemove), findsOneWidget);
       });
 
       testWidgets('the next page loads at the end of the page', (tester) async {
         await openPage(tester, seed: (places) => seedEvents(places, 21));
-        expect(find.byType(KezinEventCard), findsNWidgets(20));
+        expect(find.byType(EventCard), findsNWidgets(20));
         await scrollToEnd(tester);
-        expect(find.byType(KezinEventCard), findsNWidgets(21));
+        expect(find.byType(EventCard), findsNWidgets(21));
       });
 
       testWidgets('a place without events has no section (AC32)', (
@@ -523,7 +522,7 @@ void main() {
         );
         final l10n = await l10nFor(const Locale('en'));
         await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceRetry));
-        expect(find.byType(KezinEventCard), findsOneWidget);
+        expect(find.byType(EventCard), findsOneWidget);
       });
 
       testWidgets('the place details of the event form never ask for them '
@@ -827,7 +826,7 @@ void main() {
       );
       unawaited(shell.root.push<DraftLocation>(EventPlacePickerRoute()));
       await settleClient(tester);
-      expect(find.byType(KezinLocationCard), findsWidgets);
+      expect(find.byType(LocationCard), findsWidgets);
     });
 
     testClientLayouts('the place details', (tester, layout) async {
@@ -861,7 +860,7 @@ void main() {
       );
       unawaited(shell.root.push(PlacePageRoute(placeId: 'place-kz')));
       await settleClient(tester);
-      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(find.byType(EventCard), findsNWidgets(2));
     });
 
     testClientLayouts('the address entry', (tester, layout) async {

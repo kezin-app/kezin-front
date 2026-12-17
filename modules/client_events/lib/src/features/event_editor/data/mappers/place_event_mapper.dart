@@ -1,5 +1,5 @@
 import 'package:client_events/src/common/event_view/domain/entities/event_image.dart';
-import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_places/event_places_api.dart'
     as api;
 import 'package:client_events/src/features/event_editor/domain/entities/place_event.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_events_page.dart';

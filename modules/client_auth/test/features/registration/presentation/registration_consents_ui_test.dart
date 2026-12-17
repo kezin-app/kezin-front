@@ -3,7 +3,7 @@
 // 101.3 D3, D4) on the real screen, bloc, use cases and repositories.
 import 'package:brand/brand_config.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
+import 'package:client_auth/src/features/registration/data/api/registration_api.dart'
     show LegalDocumentType;
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
@@ -42,22 +42,22 @@ void main() {
         expect(checkboxes(), findsNWidgets(2));
         expect(
           selectionOf(tester, consentC1()),
-          KezinCheckboxSelection.unchecked,
+          DsCheckboxSelection.unchecked,
         );
         expect(
           selectionOf(tester, consentC5()),
-          KezinCheckboxSelection.unchecked,
+          DsCheckboxSelection.unchecked,
         );
         expect(find.text(l10n.registrationC1Label), findsOneWidget);
         expect(
           find.text(l10n.registrationC5Label(BrandConfig.appName)),
           findsOneWidget,
         );
-        expect(find.byType(KezinSwitch), findsNothing);
+        expect(find.byType(DsSwitch), findsNothing);
         expect(find.byType(Switch), findsNothing);
         for (final document in _documents(l10n)) {
           expect(
-            find.widgetWithText(KezinLink, document.link),
+            find.widgetWithText(DsLink, document.link),
             findsOneWidget,
             reason: document.link,
           );
@@ -93,7 +93,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
       await tapAndSettle(tester, consentC5());
-      expect(selectionOf(tester, consentC5()), KezinCheckboxSelection.checked);
+      expect(selectionOf(tester, consentC5()), DsCheckboxSelection.checked);
       expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
       await tapAndSettle(tester, consentC1());
       expect(isEnabled(tester, registrationContinue(l10n)), isTrue);
@@ -119,7 +119,7 @@ void main() {
       await openRegistration(tester);
       final l10n = await l10nOf(const Locale('en'));
       await goToBirthDate(tester, l10n);
-      expect(find.byType(KezinDateField), findsOneWidget);
+      expect(find.byType(DsDateField), findsOneWidget);
     });
   });
 
@@ -133,10 +133,10 @@ void main() {
           final document = _documents(l10n)[index];
           await tapAndSettle(
             tester,
-            find.widgetWithText(KezinLink, document.link),
+            find.widgetWithText(DsLink, document.link),
           );
           final code = locale.languageCode;
-          expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
+          expect(find.byType(DsBottomSheet<void>), findsOneWidget);
           expect(
             find.text(
               FakeLegalDocumentTextRemoteDataSource.titleOf(
@@ -166,7 +166,7 @@ void main() {
       );
       await tapAndSettle(
         tester,
-        find.widgetWithText(KezinLink, l10n.registrationTermsLink),
+        find.widgetWithText(DsLink, l10n.registrationTermsLink),
       );
       expect(
         find.text(l10n.registrationTermsSummary(BrandConfig.appName)),
@@ -336,9 +336,9 @@ void main() {
       final l10n = await l10nOf(layout.locale);
       await tapAndSettle(
         tester,
-        find.widgetWithText(KezinLink, l10n.registrationTermsLink),
+        find.widgetWithText(DsLink, l10n.registrationTermsLink),
       );
-      expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
+      expect(find.byType(DsBottomSheet<void>), findsOneWidget);
     });
   });
 }

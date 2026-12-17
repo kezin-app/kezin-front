@@ -20,7 +20,7 @@ abstract final class StopWordAddDialog {
   static Future<bool> show(BuildContext context) async {
     final bloc = context.read<StopWordCreateBloc>()
       ..add(const StopWordCreateResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -99,18 +99,18 @@ class _StopWordAddDialogContentState extends State<StopWordAddDialogContent> {
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.stopWordAddTitle,
             description: l10n.stopWordAddDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.stopWordAddSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -118,7 +118,7 @@ class _StopWordAddDialogContentState extends State<StopWordAddDialogContent> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 StopWordFormFields(
                   term: _term,
@@ -132,8 +132,8 @@ class _StopWordAddDialogContentState extends State<StopWordAddDialogContent> {
                       setState(() => _severity = value),
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.stopWordErrorTitle,
                     message: _failureMessage,
                   ),

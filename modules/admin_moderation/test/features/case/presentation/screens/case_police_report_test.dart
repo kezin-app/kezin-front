@@ -142,7 +142,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -172,8 +172,8 @@ void main() {
   }
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<RecordedPoliceReport>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<RecordedPoliceReport>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Future<void> openDialog(WidgetTester tester) async {
@@ -185,8 +185,8 @@ void main() {
     await tester.enterText(
       find.descendant(
         of: find.descendant(
-          of: find.byType(KezinDialog<RecordedPoliceReport>),
-          matching: find.byType(KezinTextField),
+          of: find.byType(DsDialog<RecordedPoliceReport>),
+          matching: find.byType(DsTextField),
         ),
         matching: find.byType(EditableText),
       ),
@@ -266,7 +266,7 @@ void main() {
       expect(sent.caseId, 'case-1');
       expect(sent.reference.trim(), 'KUI-2026-4471');
       expect(sent.reportedAt.isUtc, isTrue);
-      expect(find.byType(KezinDialog<RecordedPoliceReport>), findsNothing);
+      expect(find.byType(DsDialog<RecordedPoliceReport>), findsNothing);
       expect(find.text('Report KUI-2026-4471'), findsOneWidget);
       expect(find.text('Police report recorded.'), findsOneWidget);
     });
@@ -284,7 +284,7 @@ void main() {
         find.text('Enter the reference, up to 200 characters.'),
         findsOneWidget,
       );
-      expect(find.byType(KezinDialog<RecordedPoliceReport>), findsOneWidget);
+      expect(find.byType(DsDialog<RecordedPoliceReport>), findsOneWidget);
     });
 
     testWidgets('a failure stays in the dialog', (tester) async {
@@ -297,7 +297,7 @@ void main() {
       await tester.tap(dialogButton('Record report'));
       await _settle(tester);
 
-      expect(find.byType(KezinDialog<RecordedPoliceReport>), findsOneWidget);
+      expect(find.byType(DsDialog<RecordedPoliceReport>), findsOneWidget);
       expect(find.text('The report was not recorded'), findsOneWidget);
       expect(find.text('This case was not found.'), findsOneWidget);
     });

@@ -26,8 +26,8 @@ FakePrivateLink _link() =>
 Future<void> _stepUses(WidgetTester tester, int times) async {
   final increment = find
       .descendant(
-        of: find.byType(KezinNumberField),
-        matching: find.byType(KezinIconButton),
+        of: find.byType(DsNumberField),
+        matching: find.byType(DsIconButton),
       )
       .last;
   for (var i = 0; i < times; i++) {
@@ -381,13 +381,13 @@ void main() {
           FakeInvitationRemoteDataSource.getPrivateLinkOp,
         ),
       );
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(find.textContaining('example.test/i/'), findsNothing);
       FakeCallControl.instance.release(
         FakeInvitationRemoteDataSource.getPrivateLinkOp,
       );
       await settleClient(tester);
-      expect(find.byType(KezinProgress), findsNothing);
+      expect(find.byType(DsProgress), findsNothing);
       expect(find.textContaining('example.test/i/'), findsOneWidget);
     });
 

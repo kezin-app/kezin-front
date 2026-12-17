@@ -59,7 +59,7 @@ class _PendingReportsSyncState extends State<PendingReportsSync>
       if (!mounted) return;
       result.fold((_) {}, (receipts) {
         for (final receipt in receipts) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: ClientSafetyLocalizations.of(
               context,

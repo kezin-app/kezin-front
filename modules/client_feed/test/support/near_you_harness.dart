@@ -30,7 +30,7 @@ final PageInfo _page = PageInfo(
           builder: (context) => Column(
             children: [
               const NearYouSettingsBanner(),
-              KezinButton(
+              DsButton(
                 key: nearYouEntryKey,
                 label: 'Near you',
                 onPressed: () => context.read<NearYouBloc>().add(

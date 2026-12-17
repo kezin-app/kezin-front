@@ -23,18 +23,18 @@ class UserSearchByChips extends StatelessWidget {
       container: true,
       label: l10n.usersSearchByLabel,
       child: Wrap(
-        spacing: KezinSpacing.spacing8,
-        runSpacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
+        runSpacing: DsSpacing.spacing8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
             l10n.usersSearchByLabel,
-            style: context.kezinText.labelLarge?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.labelLarge?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
           for (final by in UserSearchBy.values)
-            KezinChoiceChip(
+            DsChoiceChip(
               label: by.label(l10n),
               selected: by == selected,
               onSelected: () => onChanged(by),

@@ -15,18 +15,17 @@ extension AdminUserStatusLabelX on AdminUserStatus {
   /// a suspended or banned one Warning, a deleted one Error and a deletion
   /// request Info. The icon repeats the tone, so color is never the only
   /// signal.
-  KezinStatusTone get tone => switch (this) {
-    AdminUserStatus.active => KezinStatusTone.success,
-    AdminUserStatus.suspended ||
-    AdminUserStatus.banned => KezinStatusTone.warning,
-    AdminUserStatus.deleted => KezinStatusTone.error,
-    AdminUserStatus.deletionRequested => KezinStatusTone.info,
+  DsStatusTone get tone => switch (this) {
+    AdminUserStatus.active => DsStatusTone.success,
+    AdminUserStatus.suspended || AdminUserStatus.banned => DsStatusTone.warning,
+    AdminUserStatus.deleted => DsStatusTone.error,
+    AdminUserStatus.deletionRequested => DsStatusTone.info,
   };
 
-  KezinIcons get icon => switch (tone) {
-    KezinStatusTone.success => KezinIcons.statusSuccess,
-    KezinStatusTone.warning => KezinIcons.warning,
-    KezinStatusTone.error => KezinIcons.error,
-    _ => KezinIcons.info,
+  DsIcons get icon => switch (tone) {
+    DsStatusTone.success => DsIcons.statusSuccess,
+    DsStatusTone.warning => DsIcons.warning,
+    DsStatusTone.error => DsIcons.error,
+    _ => DsIcons.info,
   };
 }

@@ -35,7 +35,7 @@ class _EventEditorAboutSheetState extends State<EventEditorAboutSheet> {
     return EventEditorSheetFrame(
       block: EventEditorBlock.about,
       title: l10n.eventPageAboutTitle,
-      child: KezinTextArea(
+      child: DsTextArea(
         label: l10n.eventEditorDescriptionLabel,
         controller: _description,
         autofocus: true,

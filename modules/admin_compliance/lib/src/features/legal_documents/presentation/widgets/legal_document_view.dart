@@ -91,7 +91,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
           draft.settle(saved.textOf(language));
         }
       }
-      KezinSnackbar.show(context, message: context.l10n.legalTextSaved);
+      DsSnackbar.show(context, message: context.l10n.legalTextSaved);
       context.read<LegalVersionBloc>().add(const LegalVersionRefreshedEvent());
     } else if (state.failure?.isLegalStale ?? false) {
       context.read<LegalVersionBloc>().add(const LegalVersionRefreshedEvent());
@@ -109,7 +109,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
     }
     if (failure != null && failure.isLegalVersionMissing) {
       return Center(
-        child: KezinStateView(
+        child: DsStateView(
           illustration: StatusIllustration.empty,
           title: l10n.legalNotFoundTitle,
           description: l10n.legalNotFoundDescription,
@@ -125,16 +125,16 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
     if (document == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinAdminPageHeader(
+          AdminPageHeader(
             onBack: () => context.router.maybePop(),
             backLabel: l10n.legalTitle,
             title: l10n.legalTitle,
           ),
           if (failure != null)
-            KezinBanner(
-              tone: KezinBannerTone.error,
+            DsBanner(
+              tone: DsBannerTone.error,
               title: l10n.complianceErrorTitle,
               message: failure.legalMessage(l10n),
               primaryActionLabel: l10n.complianceRetry,
@@ -143,7 +143,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
               ),
             )
           else
-            KezinProgress(semanticLabel: l10n.complianceLoading),
+            DsProgress(semanticLabel: l10n.complianceLoading),
         ],
       );
     }
@@ -160,9 +160,9 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
+            spacing: DsSpacing.spacing24,
             children: [
-              KezinAdminPageHeader(
+              AdminPageHeader(
                 onBack: () => context.router.maybePop(),
                 backLabel: l10n.legalTitle,
                 title: l10n.legalVersionHeading(
@@ -170,7 +170,7 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                   version.version,
                 ),
                 labels: [
-                  KezinStatusLabel(
+                  DsStatusLabel(
                     label: version.status.label(l10n),
                     tone: version.status.tone,
                   ),
@@ -178,13 +178,13 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                 actions: [
                   if (editable) ...[
                     if (document.canPublishNow)
-                      KezinButton(
+                      DsButton(
                         label: l10n.legalPublishAction,
-                        type: KezinButtonType.outlined,
+                        type: DsButtonType.outlined,
                         expand: false,
                         onPressed: () => unawaited(_publish(version)),
                       ),
-                    KezinButton(
+                    DsButton(
                       label: l10n.legalAnnounceAction,
                       expand: false,
                       onPressed: () => unawaited(_announce(version)),
@@ -192,31 +192,31 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                   ],
                 ],
               ),
-              KezinCaseFacts(
+              CaseFacts(
                 minColumnWidth: 200,
                 facts: [
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.legalFactAnnounced,
                     value: format.dateTimeOr(
                       version.announcedAt,
                       l10n.complianceNone,
                     ),
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.legalFactEffective,
                     value: format.dateTimeOr(
                       version.effectiveAt,
                       l10n.complianceNone,
                     ),
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.legalFactSuperseded,
                     value: format.dateTimeOr(
                       version.supersededAt,
                       l10n.complianceNone,
                     ),
                   ),
-                  KezinCaseFact(
+                  CaseFact(
                     label: l10n.legalColumnConsent,
                     value: version.requiresReconsent
                         ? l10n.legalConsentAsked
@@ -224,13 +224,13 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                   ),
                 ],
               ),
-              KezinBanner(
+              DsBanner(
                 title: l10n.legalAuthoritativeTitle,
                 message: l10n.legalAuthoritativeMessage,
               ),
               if (editable && !version.hasAuthoritativeTexts)
-                KezinBanner(
-                  tone: KezinBannerTone.warning,
+                DsBanner(
+                  tone: DsBannerTone.warning,
                   title: l10n.legalTextsMissingTitle,
                   message: l10n.legalTextsMissingMessage,
                 ),
@@ -238,17 +238,17 @@ class _LegalDocumentViewState extends State<LegalDocumentView> {
                 alignment: AlignmentDirectional.centerStart,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    maxWidth: KezinSize.fieldMaxWidth,
+                    maxWidth: DsSize.fieldMaxWidth,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing16,
+                    spacing: DsSpacing.spacing16,
                     children: [
-                      KezinSegmentedControl(
+                      DsSegmentedControl(
                         semanticLabel: l10n.legalLanguageSwitch,
                         segments: [
                           for (final language in LegalLanguage.values)
-                            KezinSegment(label: language.label(l10n)),
+                            DsSegment(label: language.label(l10n)),
                         ],
                         selectedIndex: LegalLanguage.values.indexOf(_language),
                         onChanged: (index) => setState(

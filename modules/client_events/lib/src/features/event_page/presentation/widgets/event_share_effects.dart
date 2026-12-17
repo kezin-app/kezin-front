@@ -28,7 +28,7 @@ class EventShareEffects extends StatelessWidget {
         listener: (context, state) {
           final failure = state.failure;
           if (failure == null) return;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.invitationMessage(context),
           );
@@ -53,19 +53,19 @@ class EventShareEffects extends StatelessWidget {
   ) async {
     final l10n = context.l10n;
     if (!needsLink.canManageLink) {
-      KezinSnackbar.show(context, message: l10n.eventShareAskOrganizer);
+      DsSnackbar.show(context, message: l10n.eventShareAskOrganizer);
       return;
     }
     final eventId = context.read<EventShareBloc>().eventId;
-    final create = await KezinAlert.show<bool>(
+    final create = await DsAlert.show<bool>(
       context,
       title: l10n.eventShareNoLinkTitle,
       description: l10n.eventShareNoLinkDescription,
-      primaryAction: KezinOverlayAction<bool>(
+      primaryAction: DsOverlayAction<bool>(
         label: l10n.eventShareCreateLink,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction<bool>(
+      secondaryAction: DsOverlayAction<bool>(
         label: l10n.privateLinkCancel,
         value: false,
       ),

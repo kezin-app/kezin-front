@@ -137,7 +137,7 @@ KzUserCountSummary kzSummary({bool exceeded = false}) => KzUserCountSummary(
 /// A page of the app under test: the localizations of the module, the design
 /// system and `shared`, in English.
 Widget analyticsApp(Widget child) => MaterialApp(
-  theme: KezinTheme.light(),
+  theme: DsTheme.light(),
   locale: const Locale('en'),
   localizationsDelegates: const [
     ...GlobalMaterialLocalizations.delegates,

@@ -29,11 +29,11 @@ final _profileStandIn = NamedRouteDef(
   builder: (context, data) => const SizedBox.shrink(),
 );
 
-Finder _dialog() => find.byType(KezinDialog<bool>);
+Finder _dialog() => find.byType(DsDialog<bool>);
 
 Finder _dialogButton(String label) => find.descendant(
   of: _dialog(),
-  matching: find.widgetWithText(KezinButton, label),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 /// Chooses a warning under rule P15 with a reason, without confirming it.
@@ -42,8 +42,7 @@ Future<void> _fillWarning(WidgetTester tester) async {
     tester,
     find.byWidgetPredicate(
       (widget) =>
-          widget is KezinSelectField &&
-          widget.label == _l10n.caseActionTypeLabel,
+          widget is DsSelectField && widget.label == _l10n.caseActionTypeLabel,
     ),
     'Warn the user',
   );
@@ -51,14 +50,13 @@ Future<void> _fillWarning(WidgetTester tester) async {
     tester,
     find.byWidgetPredicate(
       (widget) =>
-          widget is KezinSelectField &&
-          widget.label == _l10n.caseActionRuleLabel,
+          widget is DsSelectField && widget.label == _l10n.caseActionRuleLabel,
     ),
     'P15 · Spam',
   );
   await tester.enterText(
     find.descendant(
-      of: find.descendant(of: _dialog(), matching: find.byType(KezinTextArea)),
+      of: find.descendant(of: _dialog(), matching: find.byType(DsTextArea)),
       matching: find.byType(EditableText),
     ),
     'Spam in messages',

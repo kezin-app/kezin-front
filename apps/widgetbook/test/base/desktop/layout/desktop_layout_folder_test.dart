@@ -1,8 +1,8 @@
 import 'package:design_system/ui_desktop.dart';
+import 'package:design_system_widgetbook/src/base/desktop/layout/desktop_layout_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/desktop/layout/desktop_layout_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -15,7 +15,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -52,21 +52,21 @@ void main() {
         in DesktopLayoutFolder.pageVariants.entries) {
       await pumpCatalogue(tester, path('PageLayout', name));
       expect(tester.takeException(), isNull, reason: name);
-      expect(first<KezinPageLayout>(tester).container, container);
+      expect(first<DsPageLayout>(tester).container, container);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     for (final MapEntry(key: name, value: ratio)
         in DesktopLayoutFolder.splitVariants.entries) {
       await pumpCatalogue(tester, path('SplitPane', name));
       expect(tester.takeException(), isNull, reason: name);
-      expect(first<KezinSplitPane>(tester).ratio, ratio);
-      expect(find.byType(KezinResizablePanel), findsNWidgets(2));
+      expect(first<DsSplitPane>(tester).ratio, ratio);
+      expect(find.byType(DsResizablePanel), findsNWidgets(2));
       await tester.pumpWidget(const SizedBox.shrink());
     }
     for (final MapEntry(key: name, value: (expanded, edge))
         in DesktopLayoutFolder.panelVariants.entries) {
       await pumpCatalogue(tester, path('ResizablePanel', name));
-      final panel = first<KezinResizablePanel>(tester);
+      final panel = first<DsResizablePanel>(tester);
       expect(panel.expanded, expanded, reason: name);
       expect(panel.resizeEdge, edge, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -77,7 +77,7 @@ void main() {
     await pumpCatalogue(tester, path('ResizablePanel', 'Expanded'));
     await tester.tap(find.text(DesktopLayoutFolder.panelTitle));
     await tester.pumpAndSettle();
-    expect(first<KezinResizablePanel>(tester).expanded, isFalse);
+    expect(first<DsResizablePanel>(tester).expanded, isFalse);
     expect(find.text(DesktopLayoutFolder.panelContent), findsNothing);
   });
 }

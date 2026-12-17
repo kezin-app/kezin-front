@@ -21,7 +21,7 @@ abstract final class DataRequestCreateDialog {
   static Future<DataRequest?> show(
     BuildContext context, {
     required String userId,
-  }) => KezinDialog.show<DataRequest>(
+  }) => DsDialog.show<DataRequest>(
     context,
     builder: (_) => BlocProvider(
       create: (_) => sl<DataRequestCreateBloc>(),
@@ -82,22 +82,22 @@ class _DataRequestCreateDialogContentState
         final busy = state.status.isLoading;
         final failure = state.failure;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<DataRequest>(
+          child: DsDialog<DataRequest>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.dsrCreateTitle,
             description: l10n.dsrCreateDescription,
-            primaryAction: KezinOverlayAction<DataRequest>(
+            primaryAction: DsOverlayAction<DataRequest>(
               label: l10n.dsrCreateSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<DataRequest>(
+            secondaryAction: DsOverlayAction<DataRequest>(
               label: l10n.dialogCancel,
               enabled: !busy,
               closes: false,
@@ -105,9 +105,9 @@ class _DataRequestCreateDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinRadioGroup<DataRequestKind>(
+                DsRadioGroup<DataRequestKind>(
                   groupValue: _kind,
                   semanticLabel: l10n.dsrKindLabel,
                   onChanged: (value) {
@@ -115,10 +115,10 @@ class _DataRequestCreateDialogContentState
                   },
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing8,
+                    spacing: DsSpacing.spacing8,
                     children: [
                       for (final kind in DataRequestKind.values)
-                        KezinRadio<DataRequestKind>(
+                        DsRadio<DataRequestKind>(
                           value: kind,
                           label: kind.label(l10n),
                           availability: availability,
@@ -126,11 +126,11 @@ class _DataRequestCreateDialogContentState
                     ],
                   ),
                 ),
-                KezinSelectField<DataRequestChannel>(
+                DsSelectField<DataRequestChannel>(
                   label: l10n.dsrChannelLabel,
                   options: [
                     for (final channel in DataRequestChannel.values)
-                      KezinSelectOption(
+                      DsSelectOption(
                         value: channel,
                         label: channel.label(l10n),
                       ),
@@ -143,15 +143,15 @@ class _DataRequestCreateDialogContentState
                           if (value != null) setState(() => _channel = value);
                         },
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.dsrNoteLabel,
                   controller: _note,
                   maxLength: AdminUsersRules.noteMaxLength,
                   availability: availability,
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.failTitle,
                     message: failure.usersMessage(l10n),
                   ),

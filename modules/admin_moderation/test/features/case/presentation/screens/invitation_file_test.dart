@@ -108,7 +108,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -136,15 +136,15 @@ void main() {
   OpenedInvitationFile opened([InvitationFile? file, bool canAct = true]) =>
       OpenedInvitationFile(file: file ?? invitationFile(), canAct: canAct);
 
-  Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
-  Finder dialog() => find.byType(KezinDialog<bool>);
+  Finder pageButton(String label) => find.widgetWithText(DsButton, label);
+  Finder dialog() => find.byType(DsDialog<bool>);
   Finder dialogButton(String label) => find.descendant(
     of: dialog(),
-    matching: find.widgetWithText(KezinButton, label),
+    matching: find.widgetWithText(DsButton, label),
   );
   Finder selects() => find.descendant(
     of: dialog(),
-    matching: find.byType(KezinSelectField<String>),
+    matching: find.byType(DsSelectField<String>),
   );
 
   Future<void> choose(WidgetTester tester, Finder field, String option) async {
@@ -179,7 +179,7 @@ void main() {
           .descendant(
             of: find.descendant(
               of: dialog(),
-              matching: find.byType(KezinTextArea),
+              matching: find.byType(DsTextArea),
             ),
             matching: find.byType(EditableText),
           )
@@ -346,7 +346,7 @@ void main() {
       await choose(tester, selects().at(1), 'Action taken');
       final days = find.descendant(
         of: dialog(),
-        matching: find.byType(KezinTextField),
+        matching: find.byType(DsTextField),
       );
       await tester.enterText(
         find.descendant(of: days, matching: find.byType(EditableText)),
@@ -418,7 +418,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: dialog(), matching: find.byType(KezinTextField)),
+        find.descendant(of: dialog(), matching: find.byType(DsTextField)),
         findsNothing,
       );
       await fillMeasure(tester);

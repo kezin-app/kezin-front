@@ -2,7 +2,7 @@
 // real route, bloc, use cases and repositories, with the reports server, the
 // evidence upload and the gallery picker faked.
 import 'package:client_safety/client_safety.dart';
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart'
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart'
     as api;
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart' show sl;
@@ -39,7 +39,7 @@ void main() {
 
   Finder submit() => buttonLabelled(l10n.appealSubmit);
   bool enabled(WidgetTester tester) =>
-      tester.widget<KezinButton>(submit()).onPressed != null;
+      tester.widget<DsButton>(submit()).onPressed != null;
 
   group('subject kinds and account states', () {
     for (final subject in AppealSubject.values) {
@@ -65,9 +65,9 @@ void main() {
             ),
             findsNothing,
           );
-          expect(find.byType(KezinTextArea), findsOneWidget);
-          expect(find.byType(KezinCheckbox), findsNothing);
-          expect(find.byType(KezinSwitch), findsNothing);
+          expect(find.byType(DsTextArea), findsOneWidget);
+          expect(find.byType(DsCheckbox), findsNothing);
+          expect(find.byType(DsSwitch), findsNothing);
           // The text is optional: submit is enabled with an empty text.
           expect(enabled(tester), isTrue);
           await tester.tap(submit());
@@ -134,14 +134,14 @@ void main() {
         _path(AppealSubject.moderationDecision),
         size: tallPhone,
       );
-      await enterIn(tester, KezinTextArea, 'too short');
+      await enterIn(tester, DsTextArea, 'too short');
       expect(enabled(tester), isFalse);
       expect(find.text(l10n.reportFormCommentTooShort), findsOneWidget);
-      await enterIn(tester, KezinTextArea, _context);
+      await enterIn(tester, DsTextArea, _context);
       expect(enabled(tester), isTrue);
-      await enterIn(tester, KezinTextArea, '');
+      await enterIn(tester, DsTextArea, '');
       expect(enabled(tester), isTrue);
-      await enterIn(tester, KezinTextArea, longText('word ', 1000));
+      await enterIn(tester, DsTextArea, longText('word ', 1000));
       expect(enabled(tester), isTrue);
     });
 
@@ -153,7 +153,7 @@ void main() {
         _path(AppealSubject.moderationDecision),
         size: tallPhone,
       );
-      await enterIn(tester, KezinTextArea, _context);
+      await enterIn(tester, DsTextArea, _context);
       await tester.tap(submit());
       await settleClient(tester);
       expect(server.appealsFiled.single.description, _context);
@@ -247,14 +247,14 @@ void main() {
         _path(AppealSubject.moderationDecision),
         size: tallPhone,
       );
-      await enterIn(tester, KezinTextArea, _context);
+      await enterIn(tester, DsTextArea, _context);
       FakeCallControl.instance.failNextOffline(
         FakeReportsRemoteDataSource.createAppealOp,
       );
       await tester.tap(submit());
       await settleClient(tester);
       expect(find.text(l10n.appealErrorOffline), findsOneWidget);
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
       expect(enabled(tester), isTrue);
     });
 
@@ -310,7 +310,7 @@ void main() {
         appeal.dueAt.difference(appeal.createdAt),
         const Duration(days: 20),
       );
-      expect(find.byType(KezinTextArea), findsNothing);
+      expect(find.byType(DsTextArea), findsNothing);
     });
 
     testWidgets('cancel sends nothing and leaves the object unchanged', (
@@ -323,7 +323,7 @@ void main() {
         _path(AppealSubject.moderationDecision),
         size: tallPhone,
       );
-      await enterIn(tester, KezinTextArea, _context);
+      await enterIn(tester, DsTextArea, _context);
       await tester.tap(buttonLabelled(l10n.reportFormCancel));
       await settleClient(tester);
       expect(
@@ -369,7 +369,7 @@ void main() {
         operation: FakeReportsRemoteDataSource.createAppealOp,
         failWith: (statusCode: 409, errorCode: 'REPORT_APPEAL_WINDOW_CLOSED'),
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
 
     testWidgets('evidence upload is the loading of submit: success', (
@@ -394,7 +394,7 @@ void main() {
         operation: FakeEvidenceRemoteDataSource.createUploadOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
   });
 
@@ -407,7 +407,7 @@ void main() {
         routes: clientSafetyRoutes,
         path: _path(AppealSubject.automatedDecision),
       );
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
     });
   });
 }

@@ -38,9 +38,9 @@ class _PrivateLinkLimitsFormState extends State<PrivateLinkLimitsForm> {
     final last = almatyWallTime(widget.link.validUntil);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
-        KezinDateField(
+        DsDateField(
           label: l10n.privateLinkExpiryLabel,
           value: _expiresOn,
           firstDate: first,
@@ -50,16 +50,16 @@ class _PrivateLinkLimitsFormState extends State<PrivateLinkLimitsForm> {
           useRootNavigator: true,
           onChanged: (date) => setState(() => _expiresOn = date),
         ),
-        KezinNumberField(
+        DsNumberField(
           label: l10n.privateLinkMaxUsesLabel,
           value: _maxUses,
           max: 10000,
           helperText: l10n.privateLinkMaxUsesHelper,
           onChanged: (value) => setState(() => _maxUses = value),
         ),
-        KezinButton(
+        DsButton(
           label: l10n.privateLinkSaveLimits,
-          type: KezinButtonType.secondary,
+          type: DsButtonType.secondary,
           loading: widget.saving,
           onPressed: () {
             final date = _expiresOn;

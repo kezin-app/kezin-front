@@ -22,7 +22,7 @@ class FeedSearchEntry extends StatelessWidget {
         onTap: onOpen,
         child: ExcludeFocus(
           child: IgnorePointer(
-            child: KezinSearchBar(placeholder: placeholder),
+            child: DsSearchBar(placeholder: placeholder),
           ),
         ),
       ),

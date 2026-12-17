@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/profile_photos/data/api/kezin_profile_photos_api.dart';
+import 'package:client_profile/src/features/profile_photos/data/api/profile_photos_api.dart';
 import 'package:client_profile/src/features/profile_photos/domain/entities/photo_kind.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
@@ -35,7 +35,7 @@ class ProfilePhotosRemoteDataSourceImpl
     implements ProfilePhotosRemoteDataSource {
   ProfilePhotosRemoteDataSourceImpl(this._api);
 
-  final KezinProfilePhotosApi _api;
+  final ProfilePhotosApi _api;
 
   @override
   Future<MediaUploadResponse> createUpload({

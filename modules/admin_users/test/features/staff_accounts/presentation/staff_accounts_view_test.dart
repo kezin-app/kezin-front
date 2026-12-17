@@ -145,10 +145,10 @@ void main() {
     List<String> actionsOf(String name) => [
       for (final item
           in tester
-              .widget<KezinTableRowMenu>(
+              .widget<DsTableRowMenu>(
                 find.byWidgetPredicate(
                   (widget) =>
-                      widget is KezinTableRowMenu &&
+                      widget is DsTableRowMenu &&
                       widget.semanticLabel == 'Actions: $name',
                 ),
               )

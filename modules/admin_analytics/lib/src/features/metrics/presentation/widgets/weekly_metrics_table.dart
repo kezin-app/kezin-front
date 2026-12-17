@@ -33,22 +33,22 @@ class WeeklyMetricsTable extends StatelessWidget {
         container: true,
         explicitChildNodes: true,
         label: l10n.metricsWeeklyTableLabel,
-        child: KezinTable<WeeklyMetric>(
+        child: DsTable<WeeklyMetric>(
           rows: weeks,
           loading: loading,
-          empty: KezinTableMessage(
+          empty: DsTableMessage(
             title: l10n.metricsWeeklyEmptyTitle,
             description: l10n.metricsEmptyDescription,
           ),
-          header: KezinTableHeader(
+          header: DsTableHeader(
             title: l10n.metricsWeeklyTitle,
             description: l10n.metricsWeeklyDescription,
             actions: [
               if (onExport != null)
-                KezinButton(
+                DsButton(
                   label: l10n.metricsExportCsv,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   loading: exporting,
                   semanticLabel: l10n.metricsExportWeeklySemantics,
@@ -57,19 +57,19 @@ class WeeklyMetricsTable extends StatelessWidget {
             ],
           ),
           columns: [
-            KezinTableColumn<WeeklyMetric>(
+            DsTableColumn<WeeklyMetric>(
               label: l10n.metricsColumnWeek,
               width: 240,
               flex: 1,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.date(row.weekStart)),
+                  DsTableCell.text(format.date(row.weekStart)),
             ),
-            KezinTableColumn<WeeklyMetric>(
+            DsTableColumn<WeeklyMetric>(
               label: l10n.metricsColumnAttended,
               width: 240,
-              alignment: KezinTableAlignment.end,
+              alignment: DsTableAlignment.end,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.count(row.attended)),
+                  DsTableCell.text(format.count(row.attended)),
             ),
           ],
         ),

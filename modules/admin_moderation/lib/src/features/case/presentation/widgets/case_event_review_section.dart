@@ -45,22 +45,22 @@ class CaseEventReviewSection extends StatelessWidget {
         ? l10n.caseEventReviewPostTitle
         : l10n.caseEventReviewTitle;
     if (review == null) {
-      return KezinCaseSection(
+      return CaseSection(
         title: title,
         child: failure == null
-            ? KezinProgress(
-                type: KezinProgressType.circular,
+            ? DsProgress(
+                type: DsProgressType.circular,
                 semanticLabel: l10n.caseEventReviewLoading,
               )
             : failure.isForbidden
             ? Text(
                 l10n.caseEventReviewForbidden,
-                style: context.kezinText.bodyMedium?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
+                style: context.dsText.bodyMedium?.copyWith(
+                  color: context.dsColors.onSurfaceVariant,
                 ),
               )
-            : KezinBanner(
-                tone: KezinBannerTone.error,
+            : DsBanner(
+                tone: DsBannerTone.error,
                 title: l10n.caseEventReviewErrorTitle,
                 message: l10n.caseEventReviewErrorDescription,
                 primaryActionLabel: l10n.caseRetry,
@@ -80,35 +80,35 @@ class CaseEventReviewSection extends StatelessWidget {
         opened.canAct &&
         (detail.status == ReportCaseStatus.received ||
             detail.status == ReportCaseStatus.triaged);
-    return KezinCaseSection(
+    return CaseSection(
       title: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (review.postReviewFlagged)
-            KezinBanner(
-              tone: KezinBannerTone.warning,
+            DsBanner(
+              tone: DsBannerTone.warning,
               title: l10n.caseEventReviewFlaggedTitle,
               message: l10n.caseEventReviewFlaggedMessage,
             )
           else if (review.isPublished)
-            KezinBanner(
+            DsBanner(
               title: l10n.caseEventReviewPublishedTitle,
               message: l10n.caseEventReviewPublishedMessage,
             ),
           if (review.alwaysReview)
-            KezinBanner(
+            DsBanner(
               title: l10n.caseEventReviewAlwaysTitle,
               message: l10n.caseEventReviewAlwaysMessage,
             ),
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseEventReviewFactState,
                 value: review.state.label(l10n),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseEventReviewFactReasons,
                 value: review.reasons.isEmpty
                     ? l10n.caseNone
@@ -117,20 +117,20 @@ class CaseEventReviewSection extends StatelessWidget {
                           .join(', '),
               ),
               if (requestedAt != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseEventReviewFactRequested,
                   value: formatter.dateTime(requestedAt),
                 ),
               if (targetDueAt != null &&
                   targetDueAt != detail.deadlines.targetDueAt)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseEventReviewFactTarget,
                   value: detail.isFinished
                       ? formatter.dateTime(targetDueAt)
                       : formatter.deadline(targetDueAt),
                 ),
               if (dueAt != null && dueAt != detail.deadlines.legalDueAt)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseEventReviewFactMaximum,
                   value: detail.isFinished
                       ? formatter.dateTime(dueAt)
@@ -141,13 +141,13 @@ class CaseEventReviewSection extends StatelessWidget {
           ),
           if (open)
             Wrap(
-              spacing: KezinSpacing.spacing8,
-              runSpacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
+              runSpacing: DsSpacing.spacing8,
               children: [
                 if (review.isUnderReview) ...[
-                  KezinButton(
+                  DsButton(
                     label: l10n.caseEventReviewApprove,
-                    size: KezinButtonSize.small,
+                    size: DsButtonSize.small,
                     expand: false,
                     onPressed: () => unawaited(
                       CaseActionDialog.show(
@@ -158,10 +158,10 @@ class CaseEventReviewSection extends StatelessWidget {
                       ),
                     ),
                   ),
-                  KezinButton(
+                  DsButton(
                     label: l10n.caseEventReviewDecline,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
+                    type: DsButtonType.outlined,
+                    size: DsButtonSize.small,
                     expand: false,
                     onPressed: () => unawaited(
                       CaseActionDialog.show(
@@ -173,10 +173,10 @@ class CaseEventReviewSection extends StatelessWidget {
                     ),
                   ),
                 ] else if (review.isPublished)
-                  KezinButton(
+                  DsButton(
                     label: l10n.caseEventReviewKeep,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
+                    type: DsButtonType.outlined,
+                    size: DsButtonSize.small,
                     expand: false,
                     onPressed: () => unawaited(
                       CaseActionDialog.show(

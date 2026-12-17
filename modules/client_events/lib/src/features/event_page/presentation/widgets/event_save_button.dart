@@ -39,7 +39,7 @@ class EventSaveButton extends StatelessWidget {
       BlocListener<EventSaveBloc, EventSaveState>(
         listenWhen: (previous, current) =>
             previous.failureSerial != current.failureSerial,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           // The icon was reverted: still saved means the removal failed.
           message: state.isSaved
@@ -57,9 +57,9 @@ class EventSaveButton extends StatelessWidget {
         return BlocBuilder<EventSaveBloc, EventSaveState>(
           builder: (context, save) {
             final isSaved = save.isSaved;
-            return KezinIconButton(
-              icon: isSaved ? KezinIcons.bookmarkFilled : KezinIcons.bookmark,
-              type: KezinButtonType.text,
+            return DsIconButton(
+              icon: isSaved ? DsIcons.bookmarkFilled : DsIcons.bookmark,
+              type: DsButtonType.text,
               semanticLabel: isSaved
                   ? context.l10n.eventSaveRemove
                   : context.l10n.eventSaveAdd,

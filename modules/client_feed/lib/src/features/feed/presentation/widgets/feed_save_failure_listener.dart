@@ -16,7 +16,7 @@ class FeedSaveFailureListener extends StatelessWidget {
       BlocListener<FeedSaveBloc, FeedSaveState>(
         listenWhen: (previous, current) =>
             previous.failureSerial != current.failureSerial,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: state.failedToSave
               ? context.l10n.feedSaveFailedAdd

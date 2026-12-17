@@ -8,15 +8,15 @@ import '../../../../helpers/pump_users.dart';
 
 void main() {
   test('maps every status to a tone and an icon (UX-DR12)', () {
-    expect(AdminUserStatus.active.tone, KezinStatusTone.success);
-    expect(AdminUserStatus.suspended.tone, KezinStatusTone.warning);
-    expect(AdminUserStatus.banned.tone, KezinStatusTone.warning);
-    expect(AdminUserStatus.deleted.tone, KezinStatusTone.error);
-    expect(AdminUserStatus.deletionRequested.tone, KezinStatusTone.info);
-    expect(AdminUserStatus.active.icon, KezinIcons.statusSuccess);
-    expect(AdminUserStatus.suspended.icon, KezinIcons.warning);
-    expect(AdminUserStatus.deleted.icon, KezinIcons.error);
-    expect(AdminUserStatus.deletionRequested.icon, KezinIcons.info);
+    expect(AdminUserStatus.active.tone, DsStatusTone.success);
+    expect(AdminUserStatus.suspended.tone, DsStatusTone.warning);
+    expect(AdminUserStatus.banned.tone, DsStatusTone.warning);
+    expect(AdminUserStatus.deleted.tone, DsStatusTone.error);
+    expect(AdminUserStatus.deletionRequested.tone, DsStatusTone.info);
+    expect(AdminUserStatus.active.icon, DsIcons.statusSuccess);
+    expect(AdminUserStatus.suspended.icon, DsIcons.warning);
+    expect(AdminUserStatus.deleted.icon, DsIcons.error);
+    expect(AdminUserStatus.deletionRequested.icon, DsIcons.info);
   });
 
   test('only suspended and banned are blocked', () {
@@ -39,8 +39,8 @@ void main() {
     for (final entry in expected.entries) {
       await pumpUsers(tester, UserStatusChip(status: entry.key));
 
-      final label = tester.widget<KezinStatusLabel>(
-        find.byType(KezinStatusLabel),
+      final label = tester.widget<DsStatusLabel>(
+        find.byType(DsStatusLabel),
       );
       expect(label.label, entry.value);
       expect(label.tone, entry.key.tone);

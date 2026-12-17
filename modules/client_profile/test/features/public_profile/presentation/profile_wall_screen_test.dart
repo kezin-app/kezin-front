@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Register'), findsOneWidget);
     expect(find.text('Already have an account? Sign in'), findsOneWidget);
     expect(find.byType(AppBar), findsOneWidget);
-    expect(find.byType(KezinProfileHeader), findsNothing);
+    expect(find.byType(ProfileHeader), findsNothing);
     expect(find.text('u-9'), findsNothing);
   });
 

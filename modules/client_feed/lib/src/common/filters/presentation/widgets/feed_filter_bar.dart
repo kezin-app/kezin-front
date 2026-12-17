@@ -36,10 +36,10 @@ class FeedFilterBar extends StatelessWidget {
     return FilterFailureListener(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           Row(
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               Expanded(child: field),
               _FilterButton(
@@ -71,12 +71,12 @@ class _FilterButton extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        KezinIconButton(
-          icon: KezinIcons.filter,
+        DsIconButton(
+          icon: DsIcons.filter,
           semanticLabel: count == 0
               ? l10n.filtersButton
               : l10n.filtersButtonCount(count),
-          type: count == 0 ? KezinButtonType.text : KezinButtonType.primary,
+          type: count == 0 ? DsButtonType.text : DsButtonType.primary,
           onPressed: onPressed,
         ),
         if (count > 0)
@@ -84,7 +84,7 @@ class _FilterButton extends StatelessWidget {
             top: 0,
             end: 0,
             child: ExcludeSemantics(
-              child: KezinBadge.count(count, tone: KezinBadgeTone.neutral),
+              child: DsBadge.count(count, tone: DsBadgeTone.neutral),
             ),
           ),
       ],

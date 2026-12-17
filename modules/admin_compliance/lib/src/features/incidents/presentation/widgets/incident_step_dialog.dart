@@ -25,7 +25,7 @@ abstract final class IncidentStepDialog {
   }) async {
     final bloc = sl<RecordStepBloc>();
     try {
-      return await KezinDialog.show<Incident>(
+      return await DsDialog.show<Incident>(
         context,
         builder: (_) => BlocProvider.value(
           value: bloc,
@@ -146,11 +146,11 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<Incident>(
+          child: DsDialog<Incident>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: _isNote
                 ? l10n.incidentNoteDialogTitle
@@ -158,14 +158,14 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
             description: _isNote
                 ? l10n.incidentNoteDialogDescription
                 : l10n.incidentStepDialogDescription,
-            primaryAction: KezinOverlayAction<Incident>(
+            primaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentStepSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<Incident>(
+            secondaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentStepCancel,
               enabled: !busy,
               closes: false,
@@ -173,14 +173,14 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: DsSpacing.spacing16,
                   children: [
                     Expanded(
-                      child: KezinDateField(
+                      child: DsDateField(
                         label: l10n.incidentStepDoneDate,
                         value: _date,
                         firstDate: DateTime(_now.year - 2),
@@ -196,7 +196,7 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                       ),
                     ),
                     Expanded(
-                      child: KezinTimeField(
+                      child: DsTimeField(
                         label: l10n.incidentStepDoneTime,
                         value: _time,
                         confirmLabel: l10n.incidentStepConfirm,
@@ -209,7 +209,7 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                   ],
                 ),
                 if (_isAssess)
-                  KezinRadioGroup<IncidentClassification>(
+                  DsRadioGroup<IncidentClassification>(
                     groupValue: _classification,
                     semanticLabel: l10n.incidentStepClassification,
                     onChanged: (value) {
@@ -217,13 +217,13 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                     },
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: KezinSpacing.spacing8,
+                      spacing: DsSpacing.spacing8,
                       children: [
                         for (final value in const [
                           IncidentClassification.personalDataBreach,
                           IncidentClassification.notPersonalDataBreach,
                         ])
-                          KezinRadio<IncidentClassification>(
+                          DsRadio<IncidentClassification>(
                             value: value,
                             label: value.label(l10n),
                             availability: availability,
@@ -231,14 +231,14 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                         if (_errors.contains(_Field.classification))
                           Text(
                             l10n.incidentStepErrorClassification,
-                            style: context.kezinText.bodySmall?.copyWith(
-                              color: context.kezinColors.error,
+                            style: context.dsText.bodySmall?.copyWith(
+                              color: context.dsColors.error,
                             ),
                           ),
                       ],
                     ),
                   ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentStepEvidence,
                   controller: _evidence,
                   helperText: l10n.incidentStepEvidenceHelper,
@@ -248,7 +248,7 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                   maxLength: IncidentStepRules.evidenceMax,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentStepNote,
                   controller: _note,
                   required: _isNote,
@@ -259,8 +259,8 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                   availability: availability,
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.incidentStepErrorTitle,
                     message: _failureMessage,
                   ),

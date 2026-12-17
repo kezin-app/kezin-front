@@ -79,7 +79,7 @@ class ParticipationEffects extends StatelessWidget {
     final retry = failure.isRetryable
         ? _retryEvent(state.failedAction, state)
         : null;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: failure.participationMessage(context),
       actionLabel: retry == null ? null : context.l10n.eventActionRetry,
@@ -110,15 +110,15 @@ class ParticipationEffects extends StatelessWidget {
   Future<void> _askConfirmation(BuildContext context) async {
     final l10n = context.l10n;
     final bloc = context.read<ParticipationBloc>();
-    final confirmed = await KezinAlert.show<bool>(
+    final confirmed = await DsAlert.show<bool>(
       context,
       title: l10n.eventActionConfirmPromptTitle,
       description: l10n.eventActionConfirmPromptDescription,
-      primaryAction: KezinOverlayAction<bool>(
+      primaryAction: DsOverlayAction<bool>(
         label: l10n.eventActionConfirm,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction<bool>(
+      secondaryAction: DsOverlayAction<bool>(
         label: l10n.eventActionConfirmLater,
         value: false,
       ),
@@ -129,15 +129,15 @@ class ParticipationEffects extends StatelessWidget {
   Future<void> _askGender(BuildContext context) async {
     final l10n = context.l10n;
     final bloc = context.read<ParticipationBloc>();
-    final gender = await KezinAlert.show<UserGender>(
+    final gender = await DsAlert.show<UserGender>(
       context,
       title: l10n.eventActionGenderTitle,
       description: l10n.eventActionGenderDescription,
-      primaryAction: KezinOverlayAction<UserGender>(
+      primaryAction: DsOverlayAction<UserGender>(
         label: l10n.eventActionGenderFemale,
         value: UserGender.female,
       ),
-      secondaryAction: KezinOverlayAction<UserGender>(
+      secondaryAction: DsOverlayAction<UserGender>(
         label: l10n.eventActionGenderMale,
         value: UserGender.male,
       ),

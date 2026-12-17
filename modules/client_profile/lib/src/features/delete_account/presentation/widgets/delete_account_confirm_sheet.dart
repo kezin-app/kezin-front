@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 abstract final class DeleteAccountConfirmSheet {
   static Future<void> show(BuildContext context) {
     final bloc = context.read<DeleteAccountBloc>();
-    return KezinBottomSheet.show<void>(
+    return DsBottomSheet.show<void>(
       context,
       useRootNavigator: true,
       builder: (_) => BlocProvider.value(
@@ -43,12 +43,12 @@ class _Content extends StatelessWidget {
       },
       builder: (context, state) {
         final busy = state.requestStatus.isLoading;
-        return KezinBottomSheet<void>(
-          type: KezinBottomSheetType.alert,
+        return DsBottomSheet<void>(
+          type: DsBottomSheetType.alert,
           title: l10n.deleteAccountDialogTitle,
           content: l10n.deleteAccountDialogMessage,
-          tone: KezinOverlayTone.error,
-          primaryAction: KezinOverlayAction<void>(
+          tone: DsOverlayTone.error,
+          primaryAction: DsOverlayAction<void>(
             label: l10n.deleteAccountConfirm,
             destructive: true,
             closes: false,
@@ -56,7 +56,7 @@ class _Content extends StatelessWidget {
             enabled: !busy,
             onPressed: () => bloc.add(const DeleteAccountEvent.confirmed()),
           ),
-          secondaryAction: KezinOverlayAction<void>(
+          secondaryAction: DsOverlayAction<void>(
             label: l10n.dismiss,
             enabled: !busy,
           ),

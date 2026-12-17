@@ -73,7 +73,7 @@ void main() {
                   AdminStaffRole.admin,
                   AdminStaffRole.support,
                 },
-                finder: () => find.byType(KezinTable<AccountDeletion>),
+                finder: () => find.byType(DsTable<AccountDeletion>),
               ),
               ShownWhen<AdminStaffRole>(
                 'the not-available state',
@@ -116,8 +116,8 @@ void main() {
     testWidgets('the monitor is read-only for every role (R6)', (tester) async {
       await _open(tester);
       // Only Refresh: no action on a deletion job.
-      expect(find.byType(KezinButton), findsOneWidget);
-      expect(find.byType(KezinTableRowMenu), findsNothing);
+      expect(find.byType(DsButton), findsOneWidget);
+      expect(find.byType(DsTableRowMenu), findsNothing);
     });
   });
 
@@ -149,12 +149,12 @@ void main() {
           findsNWidgets(_jobs.where((j) => j.dueSoon).length),
           reason: 'only jobs the server flags and that are open',
         );
-        for (final label in tester.widgetList<KezinStatusLabel>(
-          find.widgetWithText(KezinStatusLabel, l10n.deletionDueSoon),
+        for (final label in tester.widgetList<DsStatusLabel>(
+          find.widgetWithText(DsStatusLabel, l10n.deletionDueSoon),
         )) {
           expect(
             label.tone,
-            KezinStatusTone.error,
+            DsStatusTone.error,
             reason: 'a deadline that is near is marked in red (R1)',
           );
         }
@@ -247,7 +247,7 @@ void main() {
       expect(find.text(l10n.usersErrorTitle), findsOneWidget);
       await tapAndSettle(tester, buttonLabelled(l10n.usersRetry));
       expect(find.text(l10n.usersErrorTitle), findsNothing);
-      expect(find.byType(KezinTable<AccountDeletion>), findsOneWidget);
+      expect(find.byType(DsTable<AccountDeletion>), findsOneWidget);
       expect(
         find.text(l10n.deletionUserRef(_jobs.first.userRef)),
         findsOneWidget,
@@ -299,7 +299,7 @@ void main() {
         tester,
       ) async {
         await _open(tester, locale: locale);
-        expect(find.byType(KezinTable<AccountDeletion>), findsOneWidget);
+        expect(find.byType(DsTable<AccountDeletion>), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -321,7 +321,7 @@ void main() {
               size: const Size(936, 768),
             );
             await settleAdmin(tester);
-            expect(find.byType(KezinTable<AccountDeletion>), findsOneWidget);
+            expect(find.byType(DsTable<AccountDeletion>), findsOneWidget);
             expect(tester.takeException(), isNull);
           },
         );

@@ -27,7 +27,7 @@ class PopularPlacesScreen extends StatelessWidget {
             ..add(const PlaceListEvent.started())
             ..add(PlaceListEvent.categoriesRequested(languageCode)),
       child: Scaffold(
-        appBar: KezinAppBar(
+        appBar: DsAppBar(
           title: context.l10n.eventPlacePopularTitle,
           onBack: () => unawaited(context.router.maybePop()),
         ),

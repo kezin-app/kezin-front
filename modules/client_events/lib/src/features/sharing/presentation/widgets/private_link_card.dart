@@ -24,18 +24,18 @@ class PrivateLinkCard extends StatelessWidget {
     final validUntil = almatyWallTime(link.validUntil);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Text(
           link.url,
-          style: context.kezinText.bodyLarge?.copyWith(
-            color: context.kezinColors.onSurface,
+          style: context.dsText.bodyLarge?.copyWith(
+            color: context.dsColors.onSurface,
           ),
         ),
         Text(
           l10n.privateLinkValidUntil(validUntil, validUntil),
-          style: context.kezinText.bodySmall?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodySmall?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         Text(
@@ -43,22 +43,22 @@ class PrivateLinkCard extends StatelessWidget {
             final max? => l10n.privateLinkUsesOf(link.usesCount, max),
             null => l10n.privateLinkUses(link.usesCount),
           },
-          style: context.kezinText.bodySmall?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodySmall?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         Row(
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             Expanded(
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.privateLinkCopy,
-                type: KezinButtonType.secondary,
+                type: DsButtonType.secondary,
                 onPressed: onCopy,
               ),
             ),
             Expanded(
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.privateLinkShare,
                 onPressed: onShare,
               ),

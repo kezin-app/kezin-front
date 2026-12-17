@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart';
+import 'package:client_profile/src/features/public_profile/data/api/public_profile_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class PublicProfileApiModule {
   @lazySingleton
-  KezinPublicProfileApi publicProfileApi(
+  PublicProfileApi publicProfileApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinPublicProfileApi.new);
+  ) => apiClient.createGeneratedClient(PublicProfileApi.new);
 }

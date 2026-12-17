@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart';
+import 'package:client_profile/src/features/public_profile/data/api/public_profile_api.dart';
 import 'package:client_profile/src/features/public_profile/data/datasources/public_profile_remote_data_source.dart';
 import 'package:client_profile/src/features/public_profile/data/mappers/public_profile_mapper.dart';
 import 'package:client_profile/src/features/public_profile/data/repositories/public_profile_repository_impl.dart';

@@ -22,12 +22,12 @@ class RequestItemTile extends StatelessWidget {
 
   /// The tone of the status label; a status this client does not know is
   /// neutral (S8 step 5).
-  KezinRequestStatus get _status => switch (item.status) {
-    'under_review' => KezinRequestStatus.underReview,
-    'approved' => KezinRequestStatus.approved,
-    'rejected' => KezinRequestStatus.rejected,
-    'done' => KezinRequestStatus.done,
-    _ => KezinRequestStatus.cancelled,
+  RequestStatus get _status => switch (item.status) {
+    'under_review' => RequestStatus.underReview,
+    'approved' => RequestStatus.approved,
+    'rejected' => RequestStatus.rejected,
+    'done' => RequestStatus.done,
+    _ => RequestStatus.cancelled,
   };
 
   @override
@@ -39,7 +39,7 @@ class RequestItemTile extends StatelessWidget {
       item.targetType,
       item.categoryLabel,
     );
-    return KezinRequestRow(
+    return RequestRow(
       type: l10n.requestTypeLabel(item.type),
       subject: item.subjectLabel,
       meta: about == null ? date : '$about · $date',

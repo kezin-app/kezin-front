@@ -54,8 +54,8 @@ void main() {
         await layout.pump(tester, routes: feedTestRoutes, path: feedTestPath);
         // At large text the header, chips and sections push the first card
         // below the fold: the feed scrolls to it.
-        await scrollFeedTo(tester, find.byType(KezinEventCard));
-        expect(find.byType(KezinEventCard), findsWidgets);
+        await scrollFeedTo(tester, find.byType(EventCard));
+        expect(find.byType(EventCard), findsWidgets);
       });
 
       testClientLayouts('the empty city with places', (tester, layout) async {
@@ -70,7 +70,7 @@ void main() {
           ),
         ]);
         await layout.pump(tester, routes: feedTestRoutes, path: feedTestPath);
-        expect(find.byType(KezinLocationCard), findsOneWidget);
+        expect(find.byType(LocationCard), findsOneWidget);
       });
 
       testClientLayouts('the error and the offline states', (

@@ -40,21 +40,21 @@ Future<void> signInWithoutAccountThroughTheApp(WidgetTester tester) =>
 
 Future<void> _typePhoneAndCode(WidgetTester tester) async {
   final locale = Localizations.localeOf(
-    tester.element(find.byType(KezinPhoneField)),
+    tester.element(find.byType(DsPhoneField)),
   );
   final l10n = await ClientAuthLocalizations.delegate.load(locale);
 
   final phone = find.descendant(
-    of: find.byType(KezinPhoneField),
+    of: find.byType(DsPhoneField),
     matching: find.byType(EditableText),
   );
   await tester.enterText(phone, clientAppPhoneDigits);
   await tester.pump();
-  final getCode = find.widgetWithText(KezinButton, l10n.authGetCode);
+  final getCode = find.widgetWithText(DsButton, l10n.authGetCode);
   await tapVisible(tester, getCode);
 
   final code = find.descendant(
-    of: find.byType(KezinOtpInput),
+    of: find.byType(DsOtpInput),
     matching: find.byType(EditableText),
   );
   await tester.enterText(code, FakeAuthRemoteDataSource.validCode);

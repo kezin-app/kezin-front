@@ -1,5 +1,5 @@
 import 'package:client_preferences/src/common/domain/interface_language_sync.dart';
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';

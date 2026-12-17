@@ -40,13 +40,13 @@ class _UserProfileTabsState extends State<UserProfileTabs> {
     const groups = UserProfileTabGroup.values;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinTabs(
+        DsTabs(
           semanticLabel: l10n.profileTabsLabel,
-          layout: KezinTabsLayout.scrollable,
+          layout: DsTabsLayout.scrollable,
           tabs: [
-            for (final group in groups) KezinTab(label: group.label(l10n)),
+            for (final group in groups) DsTab(label: group.label(l10n)),
           ],
           selectedIndex: _index,
           onChanged: (index) => setState(() => _index = index),

@@ -6,13 +6,13 @@ import '../../../tool/validation/check_design_tokens.dart';
 
 const _designAccessors =
     'modules/design_system/lib/src/foundation/extensions/'
-    'build_context_kezin_x.dart';
+    'build_context_ds_x.dart';
 const _designTheme =
     'modules/design_system/lib/src/foundation/theme/theme.dart';
 const _designPalette =
     'modules/design_system/lib/src/foundation/tokens/palette.dart';
 const _sharedAccessors =
-    'modules/shared/lib/src/extensions/build_context_kezin_x.dart';
+    'modules/shared/lib/src/extensions/build_context_ds_x.dart';
 
 void main() {
   late Directory workspace;
@@ -93,7 +93,7 @@ void main() {
             'final j = context.designColors;\n'
             'final k = context.designTextTheme;\n'
             'final l = Icon(Icons.add);\n'
-            'final m = KezinIcon(KezinIcons.add);\n',
+            'final m = DsIcon(DsIcons.add);\n',
       );
       final out = StringBuffer();
       final err = StringBuffer();

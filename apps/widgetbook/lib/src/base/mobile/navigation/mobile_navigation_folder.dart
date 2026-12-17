@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -49,7 +49,7 @@ abstract final class MobileNavigationFolder {
               width: ActionKnobs.width(context),
               child: SelectionValueHost<int>(
                 initialValue: index,
-                builder: (context, value, onChanged) => KezinPagination(
+                builder: (context, value, onChanged) => DsPagination(
                   currentIndex: value,
                   pageCount: pageCount,
                   onChanged: onChanged,
@@ -79,8 +79,8 @@ abstract final class MobileNavigationFolder {
           return ActionStage(
             width: ActionKnobs.width(context),
             child: SizedBox(
-              width: KezinSize.bottomNavigationCreateSlot,
-              child: KezinCreateDestination(
+              width: DsSize.bottomNavigationCreateSlot,
+              child: DsCreateDestination(
                 // The component asserts a non-empty label.
                 label: label.trim().isEmpty ? createLabel : label,
                 onPressed: () {},

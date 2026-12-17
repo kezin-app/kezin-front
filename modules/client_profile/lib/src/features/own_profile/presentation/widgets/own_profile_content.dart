@@ -57,10 +57,10 @@ class OwnProfileContent extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinProfileHeader(
-          view: KezinProfileView.own,
+        ProfileHeader(
+          view: ProfileView.own,
           refreshing: refreshing,
           name: profile.displayName,
           meta: profile.metaText(l10n),
@@ -70,7 +70,7 @@ class OwnProfileContent extends StatelessWidget {
           avatar: avatar,
           cover: cover,
           coverAlt: coverImage?.altText,
-          upload: photos?.upload ?? KezinProfileUpload.none,
+          upload: photos?.upload ?? ProfileUpload.none,
           uploadProgress: photos?.uploadProgress,
           coverActionLabel: photos?.onCoverTap == null
               ? null
@@ -94,15 +94,15 @@ class OwnProfileContent extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
+            horizontal: DsSpacing.spacing16,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
               OwnReliabilitySection(reliability: profile.reliability),
               ?requestsRow,
-              KezinProfileStats(
+              ProfileStats(
                 created: '${profile.eventsCreated}',
                 createdLabel: l10n.ownProfileEventsCreated,
                 attended: '${profile.eventsAttended}',

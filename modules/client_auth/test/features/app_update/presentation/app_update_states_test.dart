@@ -4,7 +4,7 @@
 // server's app config and the store opener are fakes. The banner and the
 // full-screen overlays that render these states are hosted and tested in
 // `apps/client_app`.
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/app_update.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_notice.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_window.dart';

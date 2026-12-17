@@ -17,7 +17,7 @@ class AdminNotFoundScreen extends StatelessWidget {
     return AdminPageTitle(
       title: l10n.pageNotFoundTitle,
       child: Center(
-        child: KezinStateView(
+        child: DsStateView(
           illustration: StatusIllustration.empty,
           title: l10n.pageNotFoundTitle,
           description: l10n.pageNotFoundDescription,

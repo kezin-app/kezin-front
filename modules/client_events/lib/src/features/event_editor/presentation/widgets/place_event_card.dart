@@ -8,7 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:shared/shared.dart';
 
-/// An event of the place page on the shared [KezinEventCard], with the same
+/// An event of the place page on the shared [EventCard], with the same
 /// facts as in the feed (BRQ-03 S1.4; BRQ-04 R24).
 class PlaceEventCard extends StatelessWidget {
   const PlaceEventCard({
@@ -36,7 +36,7 @@ class PlaceEventCard extends StatelessWidget {
     final rate = organizer?.attendanceRatePercent;
     final participants = event.participants;
     final capacity = event.capacity;
-    return KezinEventCard(
+    return EventCard(
       title: event.title,
       dateTime:
           '${DateFormat.MMMd(locale).format(start)} · '
@@ -49,7 +49,7 @@ class PlaceEventCard extends StatelessWidget {
       cover: eventImageProvider(
         context,
         event.cover,
-        logicalWidth: KezinSize.eventCardMedia.width,
+        logicalWidth: DsSize.eventCardMedia.width,
       ),
       coverAlt: event.cover?.altText,
       categoryLabel: event.categoryName,
@@ -62,7 +62,7 @@ class PlaceEventCard extends StatelessWidget {
       organizerAvatar: eventImageProvider(
         context,
         organizer?.avatar,
-        logicalWidth: KezinAvatarSize.small.dimension,
+        logicalWidth: DsAvatarSize.small.dimension,
       ),
       organizerStats: organizer == null
           ? null
@@ -86,7 +86,7 @@ class PlaceEventCard extends StatelessWidget {
 }
 
 /// What the viewer is first, then full ("Waitlist") and seats left.
-(KezinEventCardStatus, String) _status(
+(EventCardStatus, String) _status(
   ClientEventsLocalizations l10n,
   PlaceEvent event,
 ) {
@@ -94,24 +94,24 @@ class PlaceEventCard extends StatelessWidget {
   final seatsLeft = event.seatsLeft;
   return switch (event.viewerStatus) {
     PlaceEventViewerStatus.going => (
-      KezinEventCardStatus.joined,
+      EventCardStatus.joined,
       l10n.eventActionGoing,
     ),
     PlaceEventViewerStatus.pending => (
-      KezinEventCardStatus.requested,
+      EventCardStatus.requested,
       l10n.eventActionRequested,
     ),
     PlaceEventViewerStatus.waitlisted => (
-      KezinEventCardStatus.waitlisted,
+      EventCardStatus.waitlisted,
       position == null
           ? l10n.eventPlaceEventWaitlist
           : l10n.eventPlaceEventWaitlistPosition(position),
     ),
     PlaceEventViewerStatus.none
         when event.isFull || seatsLeft == null || seatsLeft == 0 =>
-      (KezinEventCardStatus.full, l10n.eventPlaceEventWaitlist),
+      (EventCardStatus.full, l10n.eventPlaceEventWaitlist),
     PlaceEventViewerStatus.none => (
-      KezinEventCardStatus.available,
+      EventCardStatus.available,
       l10n.eventPageSeatsLeft(seatsLeft ?? 0),
     ),
   };

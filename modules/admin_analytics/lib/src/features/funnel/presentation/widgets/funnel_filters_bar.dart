@@ -34,43 +34,43 @@ class FunnelFiltersBar extends StatelessWidget {
         .select<AnalyticsCategoriesBloc, List<AnalyticsCategory>>(
           (bloc) => bloc.state.categories,
         );
-    return KezinFilterRow(
+    return DsFilterRow(
       filters: [
         AnalyticsPeriodField(period: period, onChanged: onPeriodChanged),
-        KezinSelectField<AnalyticsPlatform>(
+        DsSelectField<AnalyticsPlatform>(
           label: l10n.analyticsFilterPlatform,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.platform,
           options: [
             for (final platform in AnalyticsPlatform.values)
-              KezinSelectOption(value: platform, label: platform.label(l10n)),
+              DsSelectOption(value: platform, label: platform.label(l10n)),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(platform: value, clearPlatform: value == null),
           ),
         ),
-        KezinSelectField<String>(
+        DsSelectField<String>(
           label: l10n.analyticsFilterCategory,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.categoryId,
           options: [
             for (final category in categories)
-              KezinSelectOption(value: category.id, label: category.name),
+              DsSelectOption(value: category.id, label: category.name),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(categoryId: value, clearCategory: value == null),
           ),
         ),
-        KezinSelectField<AnalyticsEventType>(
+        DsSelectField<AnalyticsEventType>(
           label: l10n.analyticsFilterEventType,
           placeholder: l10n.analyticsFilterAll,
           clearable: true,
           value: filters.eventType,
           options: [
             for (final type in AnalyticsEventType.values)
-              KezinSelectOption(value: type, label: type.label(l10n)),
+              DsSelectOption(value: type, label: type.label(l10n)),
           ],
           onChanged: (value) => onChanged(
             filters.copyWith(eventType: value, clearEventType: value == null),

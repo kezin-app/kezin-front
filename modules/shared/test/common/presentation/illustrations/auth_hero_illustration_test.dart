@@ -26,8 +26,8 @@ void main() {
   });
 
   for (final (name, theme) in [
-    ('light', KezinTheme.light()),
-    ('dark', KezinTheme.dark()),
+    ('light', DsTheme.light()),
+    ('dark', DsTheme.dark()),
   ]) {
     testWidgets('maps every role to the $name theme', (tester) async {
       late Map<int, Color> colors;
@@ -44,7 +44,7 @@ void main() {
       );
       final scheme = theme.colorScheme;
       expect(colors, {
-        0xFF5726D2: theme.extension<KezinBrandColors>()?.brand,
+        0xFF5726D2: theme.extension<DsBrandColors>()?.brand,
         0xFFFFB84D: scheme.tertiaryContainer,
         0xFF1D1D1D: scheme.onSurface,
         0xFFFAFAFA: scheme.surface,
@@ -60,7 +60,7 @@ void main() {
 
   testWidgets('dark theme paints its own role colours', (tester) async {
     final boundaryKey = GlobalKey();
-    final theme = KezinTheme.dark();
+    final theme = DsTheme.dark();
     await tester.pumpWidget(
       MaterialApp(
         theme: theme,
@@ -70,7 +70,7 @@ void main() {
             key: boundaryKey,
             child: const SizedBox(
               width: 392,
-              child: KezinAuthHeroArt(AuthHeroIllustration()),
+              child: DsAuthHeroArt(AuthHeroIllustration()),
             ),
           ),
         ),

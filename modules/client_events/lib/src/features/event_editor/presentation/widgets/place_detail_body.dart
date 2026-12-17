@@ -50,14 +50,14 @@ class PlaceDetailBody extends StatelessWidget {
           );
         }
         return Scaffold(
-          appBar: KezinAppBar(
+          appBar: DsAppBar(
             title: l10n.eventPlaceDetailTitle,
             onBack: onBack,
           ),
           body: SafeArea(
             child: state.status is ErrorStateStatus
-                ? KezinAnswerPage(
-                    status: KezinAnswerPageStatus.error,
+                ? DsAnswerPage(
+                    status: DsAnswerPageStatus.error,
                     illustration: StatusIllustration.error,
                     title: errorTitle,
                     description: errorDescription,
@@ -67,7 +67,7 @@ class PlaceDetailBody extends StatelessWidget {
                       const PlaceDetailEvent.started(),
                     ),
                   )
-                : const KezinSkeleton(type: KezinSkeletonType.card),
+                : const DsSkeleton(type: DsSkeletonType.card),
           ),
         );
       },

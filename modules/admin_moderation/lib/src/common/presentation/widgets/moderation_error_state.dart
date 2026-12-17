@@ -14,7 +14,7 @@ class ModerationErrorState extends StatelessWidget {
     super.key,
   });
 
-  final KezinIllustrationArt illustration;
+  final DsIllustrationArt illustration;
   final String title;
   final String description;
 
@@ -30,7 +30,7 @@ class ModerationErrorState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          KezinStateView(
+          DsStateView(
             illustration: illustration,
             title: title,
             description: description,
@@ -40,9 +40,9 @@ class ModerationErrorState extends StatelessWidget {
             onAction: onRetry ?? context.backToQueue,
           ),
           if (onRetry != null)
-            KezinButton(
+            DsButton(
               label: l10n.moderationBackToQueue,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               expand: false,
               onPressed: context.backToQueue,
             ),

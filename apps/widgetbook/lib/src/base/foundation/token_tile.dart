@@ -27,26 +27,26 @@ class TokenTile extends StatelessWidget {
     final sample = this.sample;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: KezinSpacing.spacing12),
+      padding: const EdgeInsets.symmetric(vertical: DsSpacing.spacing12),
       child: Row(
         children: [
           if (leading != null) ...[
             leading,
-            const SizedBox(width: KezinSpacing.spacing24),
+            const SizedBox(width: DsSpacing.spacing24),
           ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(figmaName, style: context.kezinText.titleSmall),
+                Text(figmaName, style: context.dsText.titleSmall),
                 Text(
                   value,
-                  style: context.kezinText.bodySmall?.copyWith(
-                    color: context.kezinColors.onSurfaceVariant,
+                  style: context.dsText.bodySmall?.copyWith(
+                    color: context.dsColors.onSurfaceVariant,
                   ),
                 ),
                 if (sample != null) ...[
-                  const SizedBox(height: KezinSpacing.spacing8),
+                  const SizedBox(height: DsSpacing.spacing8),
                   sample,
                 ],
               ],

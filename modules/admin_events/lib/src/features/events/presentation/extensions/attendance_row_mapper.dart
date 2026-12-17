@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// Writes the Attendance tab of an event as the rows of
-/// `KezinAttendanceTable` in the interface language (BRQ-13 S7 step 1). Pure
+/// `AttendanceTable` in the interface language (BRQ-13 S7 step 1). Pure
 /// display: the methods, authors, times and corrections are the server's.
 class AttendanceRowMapper {
   const AttendanceRowMapper({required this.l10n});
@@ -18,7 +18,7 @@ class AttendanceRowMapper {
   /// The Organizer's automatic record first (read-only, A22), then every
   /// participant in the order the server sent them. [actions] gives the
   /// controls of a participant's row (none for a read-only tab).
-  List<KezinAttendanceRow> rows(
+  List<AttendanceRow> rows(
     EventAttendance attendance, {
     List<Widget> Function(AttendanceParticipant participant)? actions,
   }) => [
@@ -35,9 +35,9 @@ class AttendanceRowMapper {
       ? kind.label(l10n)
       : l10n.attendanceActor(_personLabel(person), kind.label(l10n));
 
-  KezinAttendanceRow _authorRow(EventAttendance attendance) {
+  AttendanceRow _authorRow(EventAttendance attendance) {
     final record = attendance.authorRecord;
-    return KezinAttendanceRow(
+    return AttendanceRow(
       id: 'author:${attendance.author.userId}',
       personLabel: l10n.attendanceOrganizerRow(_personLabel(attendance.author)),
       recordLabel: l10n.attendanceRecorded,
@@ -55,12 +55,12 @@ class AttendanceRowMapper {
     );
   }
 
-  KezinAttendanceRow _participantRow(
+  AttendanceRow _participantRow(
     AttendanceParticipant participant,
     List<Widget> actions,
   ) {
     final record = participant.record;
-    return KezinAttendanceRow(
+    return AttendanceRow(
       id: participant.person.userId,
       personLabel: _personLabel(participant.person),
       recordLabel: record == null
@@ -78,7 +78,7 @@ class AttendanceRowMapper {
           : _format.dateTime(record.createdAt),
       corrections: [
         for (final correction in participant.corrections)
-          KezinAttendanceCorrectionLine(
+          AttendanceCorrectionLine(
             actionLabel: switch (correction.action) {
               AttendanceCorrectionAction.add => l10n.attendanceCorrectionAdded,
               AttendanceCorrectionAction.remove =>

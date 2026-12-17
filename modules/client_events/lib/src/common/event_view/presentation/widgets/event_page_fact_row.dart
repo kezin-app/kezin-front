@@ -17,7 +17,7 @@ class EventPageFactRow extends StatelessWidget {
     super.key,
   });
 
-  final KezinIcons icon;
+  final DsIcons icon;
   final String text;
   final bool placeholder;
   final String? error;
@@ -25,25 +25,25 @@ class EventPageFactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final error = this.error;
     final trailing = this.trailing;
     return Row(
       crossAxisAlignment: trailing == null
           ? CrossAxisAlignment.start
           : CrossAxisAlignment.center,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
-        KezinIcon(
+        DsIcon(
           icon,
-          size: KezinSize.icon,
+          size: DsSize.icon,
           color: scheme.onSurfaceVariant,
         ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing4,
+            spacing: DsSpacing.spacing4,
             children: [
               Text(
                 this.text,

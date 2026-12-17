@@ -58,7 +58,7 @@ void main() {
         queueItem('1', legalIn: const Duration(days: -2), overdue: true),
       );
       expect(row.isOverdue, isTrue);
-      expect(row.legalDeadline.tone, KezinDeadlineTone.overdue);
+      expect(row.legalDeadline.tone, DeadlineTone.overdue);
       expect(row.legalDeadline.markerLabel, 'Overdue');
       expect(row.legalDeadline.relativeLabel, '2 days overdue');
     },
@@ -66,11 +66,11 @@ void main() {
 
   test('the 80 % marker follows deadline_alerted_at, not the clock', () {
     final alerted = mapper.row(queueItem('1', alerted: true));
-    expect(alerted.legalDeadline.tone, KezinDeadlineTone.alerted);
+    expect(alerted.legalDeadline.tone, DeadlineTone.alerted);
     expect(alerted.legalDeadline.markerLabel, '80 % of the time used');
 
     final plain = mapper.row(queueItem('2'));
-    expect(plain.legalDeadline.tone, KezinDeadlineTone.normal);
+    expect(plain.legalDeadline.tone, DeadlineTone.normal);
     expect(plain.legalDeadline.markerLabel, isNull);
     expect(plain.isOverdue, isFalse);
   });

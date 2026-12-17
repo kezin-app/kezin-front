@@ -31,7 +31,7 @@ class MyRequestsScreen extends StatelessWidget implements AutoRouteWrapper {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: KezinAppBar(title: l10n.myRequestsTitle),
+      appBar: DsAppBar(title: l10n.myRequestsTitle),
       body: SafeArea(
         child: BlocBuilder<MyRequestsBloc, MyRequestsState>(
           builder: (context, state) {
@@ -41,28 +41,27 @@ class MyRequestsScreen extends StatelessWidget implements AutoRouteWrapper {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
-                    KezinSpacing.spacing16,
-                    KezinSpacing.spacing24,
-                    KezinSpacing.spacing16,
+                    DsSpacing.spacing16,
+                    DsSpacing.spacing24,
+                    DsSpacing.spacing16,
                     0,
                   ),
                   child: Text(
                     l10n.myRequestsIntro,
-                    style: context.kezinText.bodyMedium?.copyWith(
-                      color: context.kezinColors.onSurfaceVariant,
+                    style: context.dsText.bodyMedium?.copyWith(
+                      color: context.dsColors.onSurfaceVariant,
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(KezinSpacing.spacing24)
-                      .copyWith(
-                        left: KezinSpacing.spacing16,
-                        right: KezinSpacing.spacing16,
-                      ),
+                  padding: const EdgeInsets.all(DsSpacing.spacing24).copyWith(
+                    left: DsSpacing.spacing16,
+                    right: DsSpacing.spacing16,
+                  ),
                   child: Wrap(
-                    spacing: KezinSpacing.spacing8,
+                    spacing: DsSpacing.spacing8,
                     children: [
-                      KezinFilterChip(
+                      DsFilterChip(
                         label: l10n.requestsChipActive,
                         selected: state.group == RequestGroupFilter.active,
                         onSelected: (_) => bloc.add(
@@ -71,7 +70,7 @@ class MyRequestsScreen extends StatelessWidget implements AutoRouteWrapper {
                           ),
                         ),
                       ),
-                      KezinFilterChip(
+                      DsFilterChip(
                         label: l10n.requestsChipCompleted,
                         selected: state.group == RequestGroupFilter.completed,
                         onSelected: (_) => bloc.add(
@@ -119,17 +118,15 @@ class _Body extends StatelessWidget {
       // A retry keeps the last failure on screen with Retry loading.
       final shown = failure ?? (status.isLoading ? state.failure : null);
       if (shown == null) {
-        return KezinAnswerPage(
-          status: KezinAnswerPageStatus.loading,
+        return DsAnswerPage(
+          status: DsAnswerPageStatus.loading,
           title: l10n.requestsLoadingTitle,
           description: l10n.ownProfileLoadingDescription,
         );
       }
       final offline = shown is NoConnectionFailure;
-      return KezinAnswerPage(
-        status: offline
-            ? KezinAnswerPageStatus.offline
-            : KezinAnswerPageStatus.error,
+      return DsAnswerPage(
+        status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
         illustration: offline
             ? StatusIllustration.offline
             : StatusIllustration.error,
@@ -140,7 +137,7 @@ class _Body extends StatelessWidget {
         primaryActionLoading: status.isLoading,
       );
     }
-    return KezinRefreshIndicator(
+    return DsRefreshIndicator(
       onRefresh: () async {
         bloc.add(const MyRequestsEvent.started());
         await bloc.stream.firstWhere((state) => !state.status.isLoading);
@@ -151,23 +148,23 @@ class _Body extends StatelessWidget {
           if (failure != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                KezinSpacing.spacing16,
+                DsSpacing.spacing16,
                 0,
-                KezinSpacing.spacing16,
-                KezinSpacing.spacing12,
+                DsSpacing.spacing16,
+                DsSpacing.spacing12,
               ),
               child: Text(
                 l10n.requestsOfflineNote,
-                style: context.kezinText.bodyMedium?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
+                style: context.dsText.bodyMedium?.copyWith(
+                  color: context.dsColors.onSurfaceVariant,
                 ),
               ),
             ),
           if (items.isEmpty)
             SizedBox(
               height: 360,
-              child: KezinAnswerPage(
-                status: KezinAnswerPageStatus.empty,
+              child: DsAnswerPage(
+                status: DsAnswerPageStatus.empty,
                 illustration: StatusIllustration.empty,
                 title: state.group == RequestGroupFilter.active
                     ? l10n.requestsEmptyActiveTitle

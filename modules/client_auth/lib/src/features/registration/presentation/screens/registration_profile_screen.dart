@@ -98,17 +98,17 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
   }
 
   static void _showError(BuildContext context, Failure failure) =>
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.registrationMessage(context),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final bloc = context.read<RegistrationBloc>();
     return BlocConsumer<RegistrationBloc, RegistrationState>(
       listenWhen: (previous, current) =>
@@ -126,16 +126,16 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
         final categories = data?.categories ?? const <CatalogCategory>[];
         return RegistrationStepLayout(
           step: 3,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           headline: l10n.registrationProfileHeadline,
           description: l10n.registrationProfileDescription,
-          action: KezinButton(
+          action: DsButton(
             label: l10n.registrationSubmit,
             loading: submitting,
             onPressed: data == null || state.cityId == null ? null : _submit,
           ),
           children: [
-            KezinTextField(
+            DsTextField(
               label: l10n.registrationNameLabel,
               controller: _name,
               required: true,
@@ -155,7 +155,7 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
             if (categories.isNotEmpty) ...[
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: KezinSpacing.spacing4,
+                spacing: DsSpacing.spacing4,
                 children: [
                   Text(
                     l10n.registrationInterestsTitle,
@@ -170,11 +170,11 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
                 ],
               ),
               Wrap(
-                spacing: KezinSpacing.spacing8,
-                runSpacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
+                runSpacing: DsSpacing.spacing8,
                 children: [
                   for (final category in categories)
-                    KezinFilterChip(
+                    DsFilterChip(
                       label: category.name,
                       selected: state.interestIds.contains(category.id),
                       onSelected: (selected) => bloc.add(
@@ -187,14 +187,14 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
                 ],
               ),
             ],
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.registrationCityLabel,
               required: true,
               useRootNavigator: true,
               value: state.cityId,
               options: [
                 for (final city in data?.cities ?? const <CatalogCity>[])
-                  KezinSelectOption(value: city.id, label: city.name),
+                  DsSelectOption(value: city.id, label: city.name),
               ],
               onChanged: (cityId) {
                 if (cityId != null) {

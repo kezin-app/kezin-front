@@ -88,7 +88,7 @@ void main() {
   testWidgets('marks the emergency admin account', (tester) async {
     await pump(tester);
     expect(find.text('Emergency admin'), findsOneWidget);
-    expect(find.byType(KezinStatusLabel), findsOneWidget);
+    expect(find.byType(DsStatusLabel), findsOneWidget);
     expect(find.text('Emergency'), findsOneWidget);
   });
 
@@ -99,19 +99,19 @@ void main() {
     expect(find.text('Entries cannot be edited or deleted'), findsOneWidget);
     for (final label in ['Edit', 'Delete', 'Remove', 'Change']) {
       expect(
-        find.widgetWithText(KezinButton, label),
+        find.widgetWithText(DsButton, label),
         findsNothing,
         reason: label,
       );
     }
-    expect(find.byType(KezinIconButton), findsNothing);
+    expect(find.byType(DsIconButton), findsNothing);
   });
 
   testWidgets('opening an entry shows its details and chain hash', (
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Details').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Details').first);
     await settle(tester);
     verify(() => get('entry-1')).called(1);
     expect(find.text('Action entry'), findsOneWidget);
@@ -120,8 +120,8 @@ void main() {
     expect(find.textContaining('"sequence": 1'), findsOneWidget);
     expect(find.text('Repeated spam'), findsOneWidget);
     // The dialog only reads: its one action closes it.
-    expect(find.widgetWithText(KezinButton, 'Close'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Delete'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Close'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Delete'), findsNothing);
   });
 
   testWidgets('a failed read of the entry shows its message', (tester) async {
@@ -136,7 +136,7 @@ void main() {
       ),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Details').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Details').first);
     await settle(tester);
     expect(find.text('This entry no longer exists.'), findsOneWidget);
   });
@@ -145,11 +145,11 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
     await tester.tap(find.text('Emergency admin only'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
     final captured = verify(() => list(captureAny())).captured;
     final last = captured.last as ListActionLogParams;
@@ -161,24 +161,24 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
     const uuid = 'c0000000-0000-4000-8000-000000000412';
-    await tester.enterText(find.widgetWithText(KezinTextField, 'Actor'), uuid);
+    await tester.enterText(find.widgetWithText(DsTextField, 'Actor'), uuid);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Action'),
+      find.widgetWithText(DsTextField, 'Action'),
       'reports.case',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Module'),
+      find.widgetWithText(DsTextField, 'Module'),
       'reports',
     );
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Object type'),
+      find.widgetWithText(DsTextField, 'Object type'),
       'report_case',
     );
-    await tester.enterText(find.widgetWithText(KezinTextField, 'Case'), uuid);
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.enterText(find.widgetWithText(DsTextField, 'Case'), uuid);
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
     final last =
         verify(() => list(captureAny())).captured.last as ListActionLogParams;
@@ -199,10 +199,10 @@ void main() {
   ) async {
     await pump(tester);
     clearInteractions(list);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
-    await tester.enterText(find.widgetWithText(KezinTextField, 'Actor'), 'bob');
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.enterText(find.widgetWithText(DsTextField, 'Actor'), 'bob');
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
     expect(find.text('Enter a valid identifier (UUID).'), findsOneWidget);
     verifyNever(() => list(any()));
@@ -226,7 +226,7 @@ void main() {
       ),
     );
     await pump(tester);
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(find.text('Aigerim Admin, Admin'), findsNothing);
   });
 
@@ -236,7 +236,7 @@ void main() {
     );
     await pump(tester);
     expect(find.text('No connection'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Try again'), findsOneWidget);
   });
 
   testWidgets('pages through the log', (tester) async {
@@ -244,6 +244,6 @@ void main() {
       (_) async => Right(pageOf([actionEntry()], totalPages: 3)),
     );
     await pump(tester);
-    expect(find.byType(KezinDesktopPagination), findsOneWidget);
+    expect(find.byType(DsDesktopPagination), findsOneWidget);
   });
 }

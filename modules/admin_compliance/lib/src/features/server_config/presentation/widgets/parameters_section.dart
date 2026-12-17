@@ -39,9 +39,9 @@ class ParametersSection extends StatelessWidget {
     final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinBanner(
+        DsBanner(
           title: l10n.parametersReviewTitle,
           message: l10n.parametersReviewMessage,
         ),
@@ -50,16 +50,16 @@ class ParametersSection extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.parametersTableLabel,
-            child: KezinTable<ServerParameter>(
+            child: DsTable<ServerParameter>(
               rows: state.items,
               loading: loading,
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: l10n.parametersEmptyTitle,
                 description: l10n.parametersEmptyDescription,
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -70,7 +70,7 @@ class ParametersSection extends StatelessWidget {
                       onAction: () =>
                           bloc.add(const ParametersRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
+              header: DsTableHeader(
                 title: l10n.parametersTitle,
                 description: state.canWrite
                     ? l10n.parametersDescription
@@ -78,23 +78,23 @@ class ParametersSection extends StatelessWidget {
                 recordCount: failure == null ? state.totalItems : null,
               ),
               columns: [
-                KezinTableColumn<ServerParameter>(
+                DsTableColumn<ServerParameter>(
                   label: l10n.parametersColumnKey,
                   width: 264,
                   flex: 1,
-                  cellBuilder: (context, row) => KezinTableCell.text(row.key),
+                  cellBuilder: (context, row) => DsTableCell.text(row.key),
                 ),
-                KezinTableColumn<ServerParameter>(
+                DsTableColumn<ServerParameter>(
                   label: l10n.parametersColumnDescription,
                   width: 216,
                   flex: 1,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.description),
+                      DsTableCell.text(row.description),
                 ),
-                KezinTableColumn<ServerParameter>(
+                DsTableColumn<ServerParameter>(
                   label: l10n.parametersColumnValue,
                   width: 96,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     row.type == ParameterType.boolean
                         ? ((row.boolValue ?? false)
                               ? l10n.parameterOn
@@ -102,32 +102,32 @@ class ParametersSection extends StatelessWidget {
                         : format.count(row.intValue ?? 0),
                   ),
                 ),
-                KezinTableColumn<ServerParameter>(
+                DsTableColumn<ServerParameter>(
                   label: l10n.appConfigUpdated,
                   width: 184,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.updatedAt)),
+                      DsTableCell.text(format.dateTime(row.updatedAt)),
                 ),
-                KezinTableColumn<ServerParameter>(
+                DsTableColumn<ServerParameter>(
                   label: l10n.actionLogColumnActions,
                   width: 128,
                   cellBuilder: (context, row) => state.canWrite
-                      ? KezinTableCell.actions([
-                          KezinButton(
+                      ? DsTableCell.actions([
+                          DsButton(
                             label: l10n.appVersionEdit,
-                            type: KezinButtonType.text,
-                            size: KezinButtonSize.small,
+                            type: DsButtonType.text,
+                            size: DsButtonSize.small,
                             expand: false,
                             semanticLabel: l10n.parameterEditSemantics(row.key),
                             onPressed: () => unawaited(_edit(context, row)),
                           ),
                         ])
-                      : const KezinTableCell.text(''),
+                      : const DsTableCell.text(''),
                 ),
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,

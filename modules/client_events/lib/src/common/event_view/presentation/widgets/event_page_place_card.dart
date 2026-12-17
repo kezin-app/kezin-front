@@ -21,7 +21,7 @@ class EventPagePlaceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hours = place.hours;
     final upcoming = place.upcomingEvents;
-    return KezinLocationCard(
+    return LocationCard(
       title: place.name,
       kindLabel: place.kindLabel,
       cover: eventImageProvider(

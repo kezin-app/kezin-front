@@ -63,7 +63,7 @@ void main() {
     final text = find.textContaining(RegExp('^Back'));
     if (text.evaluate().isNotEmpty) return text;
     return find.byWidgetPredicate(
-      (widget) => widget is KezinIconButton && widget.semanticLabel == 'Back',
+      (widget) => widget is DsIconButton && widget.semanticLabel == 'Back',
     );
   }
 
@@ -128,7 +128,7 @@ void main() {
   /// Picks [option] in the select field of the action dialog called [label].
   Future<void> choose(WidgetTester tester, String label, String option) async {
     final field = find.byWidgetPredicate(
-      (widget) => widget is KezinSelectField && widget.label == label,
+      (widget) => widget is DsSelectField && widget.label == label,
     );
     await tester.tap(
       find.descendant(of: field, matching: find.byType(Text)).last,
@@ -161,7 +161,7 @@ void main() {
     await choose(tester, 'Rule', 'P15 · Spam');
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinTextArea),
+        of: find.byType(DsTextArea),
         matching: find.byType(EditableText),
       ),
       'Spam in messages',

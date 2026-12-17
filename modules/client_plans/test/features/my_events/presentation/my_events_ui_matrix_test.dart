@@ -266,7 +266,7 @@ String _actionText(ClientPlansLocalizations l10n, _A action) =>
     };
 
 Finder _button(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
+  (widget) => widget is DsButton && widget.label == label,
 );
 
 List<ShownWhen<_Item>> _matrix(ClientPlansLocalizations l10n) => [
@@ -289,7 +289,7 @@ List<ShownWhen<_Item>> _matrix(ClientPlansLocalizations l10n) => [
     },
     finder: () => find.byWidgetPredicate(
       (widget) =>
-          widget is KezinButton &&
+          widget is DsButton &&
           (widget.label == l10n.planChatEntry ||
               widget.label.startsWith(l10n.planChatEntryUnread('').trim())),
     ),
@@ -303,7 +303,7 @@ List<ShownWhen<_Item>> _matrix(ClientPlansLocalizations l10n) => [
     },
     finder: () => find.byWidgetPredicate(
       (widget) =>
-          widget is KezinButton &&
+          widget is DsButton &&
           widget.label.startsWith(l10n.planChatEntryUnread('').trim()),
     ),
   ),

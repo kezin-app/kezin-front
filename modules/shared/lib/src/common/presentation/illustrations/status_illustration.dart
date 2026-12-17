@@ -9,12 +9,12 @@ import 'package:shared/src/common/presentation/illustrations/illustration_colors
 /// feature module shows alone (`Blocked` and `Deleting` in `client_profile`,
 /// `Update Required` in `client_auth`) live in that module.
 ///
-/// Pass a value to `KezinStateView`, `KezinAnswerPage` or `KezinIllustration`
+/// Pass a value to `DsStateView`, `DsAnswerPage` or `DsIllustration`
 /// of the design system. The SVG files are unmodified Figma exports,
 /// referenced through the generated `Assets` (flutter_gen). Their colours are
 /// the Figma variables they are bound to ([IllustrationColors]); the design
 /// system repaints them in the current theme.
-enum StatusIllustration implements KezinIllustrationArt {
+enum StatusIllustration implements DsIllustrationArt {
   success('Success'),
   warning('Warning'),
   error('Error'),

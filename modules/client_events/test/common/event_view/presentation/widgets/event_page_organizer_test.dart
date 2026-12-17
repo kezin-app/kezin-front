@@ -16,7 +16,7 @@ const _organizer = EventOrganizerInfo(
 Future<void> _pump(WidgetTester tester, {VoidCallback? onTap}) =>
     tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientEventsLocalizations.delegate,
@@ -37,9 +37,9 @@ void main() {
       var taps = 0;
       await _pump(tester, onTap: () => taps++);
 
-      expect(find.byType(KezinPressable), findsOneWidget);
+      expect(find.byType(DsPressable), findsOneWidget);
       await tester.tap(find.text('Aida Nur · event author'));
-      await tester.tap(find.byType(KezinAvatar));
+      await tester.tap(find.byType(DsAvatar));
       expect(taps, 2);
     });
 
@@ -48,7 +48,7 @@ void main() {
     ) async {
       await _pump(tester);
 
-      expect(find.byType(KezinPressable), findsNothing);
+      expect(find.byType(DsPressable), findsNothing);
       expect(find.text('Aida Nur · event author'), findsOneWidget);
     });
   });

@@ -35,20 +35,20 @@ class InvitationFileView extends StatelessWidget {
               context.read<InvitationFileBloc>().add(
                 const InvitationFileRefreshedEvent(),
               );
-              KezinSnackbar.show(
+              DsSnackbar.show(
                 context,
                 message: l10n.inviteFileErrorAlreadyDecided,
-                tone: KezinSnackbarTone.error,
+                tone: DsSnackbarTone.error,
               );
             }
           } else if (decided != null && state.status is SuccessStateStatus) {
             context.read<InvitationFileBloc>().add(
               InvitationFileReplacedEvent(decided),
             );
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: l10n.inviteFileDecidedSnackbar,
-              tone: KezinSnackbarTone.success,
+              tone: DsSnackbarTone.success,
             );
           }
         },
@@ -57,10 +57,10 @@ class InvitationFileView extends StatelessWidget {
               previous.status != current.status &&
               current.failure != null &&
               current.opened != null,
-          listener: (context, state) => KezinSnackbar.show(
+          listener: (context, state) => DsSnackbar.show(
             context,
             message: state.failure?.messageTextOrDefault(context) ?? '',
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           ),
           builder: (context, state) {
             final l10n = context.l10n;
@@ -75,8 +75,8 @@ class InvitationFileView extends StatelessWidget {
             }
             if (failure == null) {
               return Center(
-                child: KezinProgress(
-                  type: KezinProgressType.circular,
+                child: DsProgress(
+                  type: DsProgressType.circular,
                   semanticLabel: l10n.caseLoading,
                 ),
               );

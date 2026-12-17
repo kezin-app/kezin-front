@@ -24,17 +24,17 @@ class EventEditorBlockAction extends StatelessWidget {
     final l10n = context.l10n;
     final name = editorBlockName(context, block);
     if (filled) {
-      return KezinIconButton(
-        icon: KezinIcons.pencil,
-        type: KezinButtonType.text,
+      return DsIconButton(
+        icon: DsIcons.pencil,
+        type: DsButtonType.text,
         semanticLabel: l10n.eventEditorEditBlock(name),
         onPressed: onPressed,
       );
     }
-    return KezinButton(
+    return DsButton(
       label: l10n.eventEditorAdd,
-      type: KezinButtonType.text,
-      size: KezinButtonSize.small,
+      type: DsButtonType.text,
+      size: DsButtonSize.small,
       expand: false,
       semanticLabel: l10n.eventEditorAddBlock(name),
       onPressed: onPressed,

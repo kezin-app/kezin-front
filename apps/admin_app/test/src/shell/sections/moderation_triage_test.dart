@@ -14,7 +14,7 @@ Future<void> _wait(WidgetTester tester) async {
 }
 
 Finder _radio(String code) => find.byWidgetPredicate(
-  (widget) => widget is KezinRadio && widget.label == code,
+  (widget) => widget is DsRadio && widget.label == code,
 );
 
 void main() {
@@ -95,7 +95,7 @@ void main() {
     await tester.tap(find.text('Back'));
     await _wait(tester);
 
-    expect(find.byType(KezinQueueTable), findsOneWidget);
+    expect(find.byType(QueueTable), findsOneWidget);
     expect(find.text('Triaged'), findsWidgets);
   });
 

@@ -31,14 +31,14 @@ class InvitationFileHeader extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           title: l10n.inviteFileHeading(file.sender.displayName),
           documentTitle: l10n.inviteFileDocumentTitle(
             file.groupId.split('-').first,
           ),
-          labels: [KezinStatusLabel(label: file.status.label(l10n))],
+          labels: [DsStatusLabel(label: file.status.label(l10n))],
           onBack: () => unawaited(context.router.maybePop()),
           actions: actions,
         ),

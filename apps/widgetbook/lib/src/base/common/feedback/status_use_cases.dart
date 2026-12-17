@@ -1,9 +1,9 @@
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -39,28 +39,28 @@ abstract final class StatusUseCases {
   };
 
   /// Figma `Status` of `Shared/AnswerPage`.
-  static const Map<String, KezinAnswerPageStatus> answerPageVariants = {
-    'Success': KezinAnswerPageStatus.success,
-    'Error': KezinAnswerPageStatus.error,
-    'Empty': KezinAnswerPageStatus.empty,
-    'Offline': KezinAnswerPageStatus.offline,
-    'Loading': KezinAnswerPageStatus.loading,
+  static const Map<String, DsAnswerPageStatus> answerPageVariants = {
+    'Success': DsAnswerPageStatus.success,
+    'Error': DsAnswerPageStatus.error,
+    'Empty': DsAnswerPageStatus.empty,
+    'Offline': DsAnswerPageStatus.offline,
+    'Loading': DsAnswerPageStatus.loading,
   };
 
   /// The default illustration of each `Shared/AnswerPage` status; the design
   /// system holds none, so the catalogue supplies it like a screen does.
-  static const Map<KezinAnswerPageStatus, StatusIllustration>
+  static const Map<DsAnswerPageStatus, StatusIllustration>
   answerPageIllustrations = {
-    KezinAnswerPageStatus.success: StatusIllustration.success,
-    KezinAnswerPageStatus.error: StatusIllustration.error,
-    KezinAnswerPageStatus.empty: StatusIllustration.empty,
-    KezinAnswerPageStatus.offline: StatusIllustration.offline,
+    DsAnswerPageStatus.success: StatusIllustration.success,
+    DsAnswerPageStatus.error: StatusIllustration.error,
+    DsAnswerPageStatus.empty: StatusIllustration.empty,
+    DsAnswerPageStatus.offline: StatusIllustration.offline,
   };
 
   /// Every scene of `Shared/Illustration/Status`, in the Figma order, with
   /// its Figma `Type`: 16 generic scenes of `shared` and the three that one
   /// feature module owns.
-  static const List<(String, KezinIllustrationArt)> scenes = [
+  static const List<(String, DsIllustrationArt)> scenes = [
     ('Success', StatusIllustration.success),
     ('Warning', StatusIllustration.warning),
     ('Error', StatusIllustration.error),
@@ -84,8 +84,8 @@ abstract final class StatusUseCases {
 
   /// Illustration widths: the Figma component and the StateView size.
   static const List<double> illustrationWidths = [
-    KezinSize.illustrationWidth,
-    KezinSize.stateViewIllustrationWidth,
+    DsSize.illustrationWidth,
+    DsSize.stateViewIllustrationWidth,
   ];
 
   static WidgetbookComponent stateView() => WidgetbookComponent(
@@ -99,7 +99,7 @@ abstract final class StatusUseCases {
             final long = DataDisplayKnobs.text(context, 'Short', 'Long');
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinStateView(
+              child: DsStateView(
                 illustration: scene,
                 title: long == 'Short' ? stateViewTitle : longText,
                 description: long == 'Short' ? stateViewDescription : longText,
@@ -128,7 +128,7 @@ abstract final class StatusUseCases {
         WidgetbookUseCase(
           name: variant,
           builder: (context) {
-            final loading = status == KezinAnswerPageStatus.loading;
+            final loading = status == DsAnswerPageStatus.loading;
             final long = DataDisplayKnobs.text(context, 'Short', 'Long');
             // Status=Loading has no actions: no action knobs.
             final showActions =
@@ -151,7 +151,7 @@ abstract final class StatusUseCases {
               width: ActionKnobs.width(context),
               child: SizedBox(
                 height: answerPageStageHeight,
-                child: KezinAnswerPage(
+                child: DsAnswerPage(
                   status: status,
                   illustration: answerPageIllustrations[status],
                   title: long == 'Short' ? answerTitle : longText,
@@ -179,8 +179,8 @@ abstract final class StatusUseCases {
         WidgetbookUseCase(
           name: name,
           builder: (context) => ActionStage(
-            width: KezinSize.referenceWidthMobile,
-            child: KezinIllustration(
+            width: DsSize.referenceWidthMobile,
+            child: DsIllustration(
               scene,
               width: context.knobs.object.segmented(
                 // Widgetbook knob name. hardcoded-ui-text: allow

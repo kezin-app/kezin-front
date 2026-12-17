@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/mobile/navigation/mobile_navigation_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/mobile/navigation/mobile_navigation_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -17,15 +17,15 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   const families = {
-    'Pagination': KezinPagination,
-    'CreateDestination': KezinCreateDestination,
+    'Pagination': DsPagination,
+    'CreateDestination': DsCreateDestination,
   };
 
   T first<T extends Widget>(WidgetTester tester) =>
@@ -68,7 +68,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: route,
         );
         await tester.pumpWidget(const SizedBox.shrink());
@@ -82,7 +82,7 @@ void main() {
     for (final MapEntry(key: name, value: (index, loading))
         in MobileNavigationFolder.paginationVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('Pagination', name)}');
-      final pagination = first<KezinPagination>(tester);
+      final pagination = first<DsPagination>(tester);
       expect(pagination.currentIndex, index, reason: name);
       expect(pagination.loading, loading, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -94,11 +94,11 @@ void main() {
     await tester.tap(
       find.byWidgetPredicate(
         (widget) =>
-            widget is KezinIconButton && widget.icon == KezinIcons.arrowForward,
+            widget is DsIconButton && widget.icon == DsIcons.arrowForward,
       ),
     );
     await tester.pump();
-    expect(first<KezinPagination>(tester).currentIndex, 1);
+    expect(first<DsPagination>(tester).currentIndex, 1);
   });
 
   testWidgets('create destination falls back to the default label', (
@@ -110,7 +110,7 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(
-      first<KezinCreateDestination>(tester).label,
+      first<DsCreateDestination>(tester).label,
       MobileNavigationFolder.createLabel,
     );
   });

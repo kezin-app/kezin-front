@@ -92,7 +92,7 @@ class _AppState extends State<App> {
         builder: (context, child) => DebugOverlay(
           navigatorKey: _appRouter.navigatorKey,
           environment: Env.flavor,
-          bannerColor: context.kezinColors.primary,
+          bannerColor: context.dsColors.primary,
           talkerEnabled: Env.logging.enabled,
           inspectorEnabled: false,
           child: AdminDesktopGate(
@@ -111,8 +111,8 @@ class _AppState extends State<App> {
           return _documentTitle.title;
         },
         routerConfig: _routerConfig,
-        theme: KezinTheme.light(),
-        darkTheme: KezinTheme.dark(),
+        theme: DsTheme.light(),
+        darkTheme: DsTheme.dark(),
         // Theme and language follow the system (themeMode and locale default).
         localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
         supportedLocales: AppLocalizationConfig.supportedLocales,

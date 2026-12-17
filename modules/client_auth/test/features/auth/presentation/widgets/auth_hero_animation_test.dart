@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   Future<void> pumpHero(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       home: const Scaffold(body: AuthHeroAnimation()),
     ),
   );

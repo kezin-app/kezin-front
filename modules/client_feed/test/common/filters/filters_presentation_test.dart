@@ -44,7 +44,7 @@ const _options = FeedFilterOptions(
 
 /// The filter icon button, found by its accessible name.
 Finder filtersButton(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.semanticLabel == label,
+  (widget) => widget is DsIconButton && widget.semanticLabel == label,
 );
 
 void main() {
@@ -246,7 +246,7 @@ void main() {
           ],
           child: MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientFeedLocalizations.delegate,
@@ -276,7 +276,7 @@ void main() {
       await pump(tester);
 
       expect(filtersButton('Filters'), findsOneWidget);
-      expect(find.byType(KezinInputChip), findsNothing);
+      expect(find.byType(DsInputChip), findsNothing);
     });
 
     testWidgets('two filters: the count and two removable chips', (
@@ -293,7 +293,7 @@ void main() {
       expect(filtersButton('Filters (2)'), findsOneWidget);
       expect(find.text('Running'), findsOneWidget);
       expect(find.text('Has free seats'), findsOneWidget);
-      expect(find.byType(KezinInputChip), findsNWidgets(2));
+      expect(find.byType(DsInputChip), findsNWidgets(2));
     });
 
     testWidgets('removing a chip applies the rest', (tester) async {
@@ -304,8 +304,8 @@ void main() {
           hasFreeSeats: true,
         ),
       );
-      final chip = tester.widget<KezinInputChip>(
-        find.byType(KezinInputChip).last,
+      final chip = tester.widget<DsInputChip>(
+        find.byType(DsInputChip).last,
       );
 
       chip.onRemoved?.call();
@@ -317,7 +317,7 @@ void main() {
         const FeedFilters(categoryIds: ['run']),
       );
       expect(filtersButton('Filters (1)'), findsOneWidget);
-      expect(find.byType(KezinInputChip), findsOneWidget);
+      expect(find.byType(DsInputChip), findsOneWidget);
     });
 
     testWidgets('the sheet lists the groups, no gender or age filter', (
@@ -360,13 +360,13 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(KezinIconButton).first);
+      await tester.tap(find.byType(DsIconButton).first);
       await settle(tester);
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(KezinEventFilterContent), findsOneWidget);
-      final content = tester.widget<KezinEventFilterContent>(
-        find.byType(KezinEventFilterContent),
+      expect(find.byType(EventFilterContent), findsOneWidget);
+      final content = tester.widget<EventFilterContent>(
+        find.byType(EventFilterContent),
       );
       expect(content.selectedCityId, 'almaty');
       expect(content.selectedInterestIds, {'run'});

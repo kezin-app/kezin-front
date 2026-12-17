@@ -28,7 +28,7 @@ class UserPreferencesLocaleScreen extends StatelessWidget
         }
       },
       child: Scaffold(
-        appBar: KezinAppBar(title: context.l10n.languageTitle),
+        appBar: DsAppBar(title: context.l10n.languageTitle),
         body: SafeArea(
           child: BlocBuilder<LocaleBloc, LocaleState>(
             // The selected row and every row while a change runs take no
@@ -38,13 +38,13 @@ class UserPreferencesLocaleScreen extends StatelessWidget
               final pendingCode = state.pendingLanguageCode;
               return ListView(
                 children: [
-                  KezinListView(
+                  DsListView(
                     groups: [
-                      KezinListGroup(
+                      DsListGroup(
                         children: [
-                          KezinSettingsRow(
+                          DsSettingsRow(
                             title: context.l10n.languageSystemDefault,
-                            accessory: KezinSettingsAccessory.check,
+                            accessory: DsSettingsAccessory.check,
                             selected: selectedLanguageCode == null,
                             loading: loading && pendingCode == null,
                             onTap: selectedLanguageCode == null || loading
@@ -70,10 +70,10 @@ class UserPreferencesLocaleScreen extends StatelessWidget
                               context.l10n.languageEnglish,
                             ),
                           ])
-                            KezinSettingsRow(
+                            DsSettingsRow(
                               title: title,
                               description: description,
-                              accessory: KezinSettingsAccessory.check,
+                              accessory: DsSettingsAccessory.check,
                               selected: selectedLanguageCode == code,
                               loading: loading && pendingCode == code,
                               onTap: selectedLanguageCode == code || loading

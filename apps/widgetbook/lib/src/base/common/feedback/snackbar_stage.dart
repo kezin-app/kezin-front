@@ -65,7 +65,7 @@ class _SnackbarStageState extends State<SnackbarStage> {
           builder: (context) {
             _scaffoldContext = context;
             return Center(
-              child: KezinButton(
+              child: DsButton(
                 label: widget.showLabel,
                 onPressed: _show,
                 expand: false,

@@ -33,22 +33,22 @@ class AuthProviderButtons extends StatelessWidget {
     if (!showApple && !showGoogle) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Text(
           context.l10n.authOr,
           textAlign: TextAlign.center,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         if (showApple)
           Semantics(
             container: true,
             enabled: enabled,
-            child: KezinAppleButton(onPressed: enabled ? onApple : null),
+            child: DsAppleButton(onPressed: enabled ? onApple : null),
           ),
-        if (showGoogle) KezinGoogleButton(onPressed: enabled ? onGoogle : null),
+        if (showGoogle) DsGoogleButton(onPressed: enabled ? onGoogle : null),
       ],
     );
   }

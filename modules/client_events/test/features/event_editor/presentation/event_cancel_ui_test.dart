@@ -66,13 +66,13 @@ Future<_Opened> _open(
 }
 
 Finder _submit(ClientEventsLocalizations l10n) =>
-    find.widgetWithText(KezinButton, l10n.eventCancelSubmit);
+    find.widgetWithText(DsButton, l10n.eventCancelSubmit);
 
 Finder _keep(ClientEventsLocalizations l10n) =>
-    find.widgetWithText(KezinButton, l10n.eventCancelKeep);
+    find.widgetWithText(DsButton, l10n.eventCancelKeep);
 
 bool _enabled(WidgetTester tester, Finder button) =>
-    tester.widget<KezinButton>(button).onPressed != null;
+    tester.widget<DsButton>(button).onPressed != null;
 
 String _reasonLabel(ClientEventsLocalizations l10n, int index) => [
   l10n.eventCancelReasonWeather,

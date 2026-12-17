@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/desktop/filters/desktop_filters_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/desktop/filters/desktop_filters_folder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
@@ -18,8 +18,8 @@ void main() {
     components: DesktopFiltersFolder.components,
     declared: DesktopFiltersFolder.families,
     families: const {
-      'DesktopFilterPanel': KezinDesktopFilterPanel,
-      'UserFilterContent': KezinAdminUserFilterContent,
+      'DesktopFilterPanel': DesktopFilterPanel,
+      'UserFilterContent': AdminUserFilterContent,
     },
     path: path,
   );
@@ -49,7 +49,7 @@ void main() {
         '/?path=${path('DesktopFilterPanel', name)}',
       );
       expect(
-        first<KezinAdminUserFilterContent>(tester).selectedStatusId,
+        first<AdminUserFilterContent>(tester).selectedStatusId,
         id,
         reason: name,
       );
@@ -59,6 +59,6 @@ void main() {
       tester,
       '/?path=${path('DesktopFilterPanel', 'Event filters')}',
     );
-    expect(find.byType(KezinEventFilterContent), findsOneWidget);
+    expect(find.byType(EventFilterContent), findsOneWidget);
   });
 }

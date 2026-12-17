@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 class AuthBottomAction extends StatelessWidget {
   const AuthBottomAction({
     required this.child,
-    this.bottomGap = KezinSpacing.spacing16,
+    this.bottomGap = DsSpacing.spacing16,
     super.key,
   });
 
@@ -30,10 +30,10 @@ class AuthBottomAction extends StatelessWidget {
         bottom: !open,
         child: Padding(
           padding: EdgeInsets.fromLTRB(
-            KezinSpacing.spacing16,
-            open ? KezinSpacing.spacing8 : 0,
-            KezinSpacing.spacing16,
-            open ? KezinSpacing.spacing8 : bottomGap,
+            DsSpacing.spacing16,
+            open ? DsSpacing.spacing8 : 0,
+            DsSpacing.spacing16,
+            open ? DsSpacing.spacing8 : bottomGap,
           ),
           child: child,
         ),

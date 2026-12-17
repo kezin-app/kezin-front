@@ -47,7 +47,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -70,19 +70,19 @@ void main() {
   );
 
   Future<void> fillIn(WidgetTester tester) async {
-    await tester.enterText(input(KezinTextField), ' admin@example.test ');
-    await tester.enterText(input(KezinPasswordField), 'admin-demo');
+    await tester.enterText(input(DsTextField), ' admin@example.test ');
+    await tester.enterText(input(DsPasswordField), 'admin-demo');
     await _settleBloc(tester);
   }
 
-  KezinButton button(WidgetTester tester) =>
-      tester.widget<KezinButton>(find.byType(KezinButton));
+  DsButton button(WidgetTester tester) =>
+      tester.widget<DsButton>(find.byType(DsButton));
 
   Future<void> submitWith(WidgetTester tester, Failure failure) async {
     answer(Left(failure));
     await pump(tester);
     await fillIn(tester);
-    await tester.tap(find.byType(KezinButton));
+    await tester.tap(find.byType(DsButton));
     await tester.pumpAndSettle();
   }
 
@@ -130,7 +130,7 @@ void main() {
     await pump(tester);
     await _settleBloc(tester);
 
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
   });
 
   testWidgets('submit is disabled until both fields are filled', (
@@ -139,12 +139,12 @@ void main() {
     await pump(tester);
     expect(button(tester).onPressed, isNull);
 
-    await tester.enterText(input(KezinTextField), '   ');
-    await tester.enterText(input(KezinPasswordField), 'x');
+    await tester.enterText(input(DsTextField), '   ');
+    await tester.enterText(input(DsPasswordField), 'x');
     await _settleBloc(tester);
     expect(button(tester).onPressed, isNull);
 
-    await tester.enterText(input(KezinTextField), 'admin@example.test');
+    await tester.enterText(input(DsTextField), 'admin@example.test');
     await _settleBloc(tester);
     expect(button(tester).onPressed, isNotNull);
   });
@@ -154,7 +154,7 @@ void main() {
     await pump(tester);
     await fillIn(tester);
 
-    await tester.tap(find.byType(KezinButton));
+    await tester.tap(find.byType(DsButton));
     await tester.pumpAndSettle();
 
     final params =
@@ -169,7 +169,7 @@ void main() {
     await pump(tester);
     await fillIn(tester);
 
-    await tester.showKeyboard(input(KezinPasswordField));
+    await tester.showKeyboard(input(DsPasswordField));
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
@@ -185,7 +185,7 @@ void main() {
     );
 
     expect(find.text('Wrong email or password.'), findsOneWidget);
-    expect(find.byType(KezinBanner), findsOneWidget);
+    expect(find.byType(DsBanner), findsOneWidget);
     expect(button(tester).onPressed, isNotNull);
   });
 
@@ -212,23 +212,23 @@ void main() {
         .widget<EditableText>(find.byType(EditableText).first)
         .controller
         .text;
-    await tester.enterText(find.byType(KezinTextField), 'other@example.test');
+    await tester.enterText(find.byType(DsTextField), 'other@example.test');
     await _settleBloc(tester);
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
     expect(button(tester).onPressed, isNotNull);
 
-    await tester.enterText(find.byType(KezinTextField), email);
+    await tester.enterText(find.byType(DsTextField), email);
     await _settleBloc(tester);
     expect(button(tester).onPressed, isNull);
 
     await tester.pump(const Duration(minutes: 15, seconds: 1));
     await _settleBloc(tester);
 
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
     expect(button(tester).onPressed, isNotNull);
     expect(
-      tester.widget<KezinTextField>(find.byType(KezinTextField)).availability,
-      KezinFieldAvailability.enabled,
+      tester.widget<DsTextField>(find.byType(DsTextField)).availability,
+      DsFieldAvailability.enabled,
     );
   });
 

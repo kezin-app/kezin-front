@@ -18,7 +18,7 @@ import 'package:shared/ui_desktop.dart';
 /// it completes with the registered case, or with null when cancelled.
 abstract final class CaseRegistrationDialog {
   static Future<RegisteredCase?> show(BuildContext context) =>
-      KezinDialog.show<RegisteredCase>(
+      DsDialog.show<RegisteredCase>(
         context,
         builder: (_) => BlocProvider(
           create: (_) => sl<CaseRegistrationBloc>(),
@@ -170,23 +170,23 @@ class _CaseRegistrationDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         final errors = _submitted ? _errors : const <RegistrationFieldError>{};
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<RegisteredCase>(
+          child: DsDialog<RegisteredCase>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.registerCaseTitle,
             description: l10n.registerCaseDescription,
-            primaryAction: KezinOverlayAction<RegisteredCase>(
+            primaryAction: DsOverlayAction<RegisteredCase>(
               label: l10n.registerCaseSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<RegisteredCase>(
+            secondaryAction: DsOverlayAction<RegisteredCase>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -194,15 +194,15 @@ class _CaseRegistrationDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_failureMessage case final message?)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.registerCaseErrorTitle,
                     message: message,
                   ),
-                KezinRadioGroup<CaseRegistrationKind>(
+                DsRadioGroup<CaseRegistrationKind>(
                   groupValue: _kind,
                   semanticLabel: l10n.registerCaseKindGroup,
                   onChanged: (value) {
@@ -216,13 +216,13 @@ class _CaseRegistrationDialogContentState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      KezinRadio<CaseRegistrationKind>(
+                      DsRadio<CaseRegistrationKind>(
                         value: CaseRegistrationKind.guestComplaint,
                         label: l10n.registerCaseKindGuest,
                         description: l10n.registerCaseKindGuestHint,
                         availability: availability,
                       ),
-                      KezinRadio<CaseRegistrationKind>(
+                      DsRadio<CaseRegistrationKind>(
                         value: CaseRegistrationKind.staffReport,
                         label: l10n.registerCaseKindStaff,
                         description: l10n.registerCaseKindStaffHint,
@@ -232,7 +232,7 @@ class _CaseRegistrationDialogContentState
                   ),
                 ),
                 if (_isGuest) ...[
-                  KezinTextField(
+                  DsTextField(
                     label: l10n.registerCaseEmailLabel,
                     controller: _email,
                     required: true,
@@ -244,7 +244,7 @@ class _CaseRegistrationDialogContentState
                     maxLength: CaseRegistrationRules.emailMaxLength,
                     availability: availability,
                   ),
-                  KezinDateField(
+                  DsDateField(
                     label: l10n.registerCaseReceivedDateLabel,
                     value: _receivedDate,
                     firstDate: DateTime(_now.year - 1),
@@ -262,7 +262,7 @@ class _CaseRegistrationDialogContentState
                     onCompleted: _timeFocus.requestFocus,
                     availability: availability,
                   ),
-                  KezinTimeField(
+                  DsTimeField(
                     label: l10n.registerCaseReceivedTimeLabel,
                     value: _receivedTime,
                     confirmLabel: l10n.registerCaseConfirm,
@@ -272,12 +272,12 @@ class _CaseRegistrationDialogContentState
                     availability: availability,
                   ),
                 ] else
-                  KezinBanner(title: l10n.registerCaseStaffNote),
-                KezinSelectField<ReportTargetType>(
+                  DsBanner(title: l10n.registerCaseStaffNote),
+                DsSelectField<ReportTargetType>(
                   label: l10n.registerCaseTargetTypeLabel,
                   options: [
                     for (final type in ReportTargetType.values)
-                      KezinSelectOption(value: type, label: type.label(l10n)),
+                      DsSelectOption(value: type, label: type.label(l10n)),
                   ],
                   value: _targetType,
                   required: true,
@@ -291,7 +291,7 @@ class _CaseRegistrationDialogContentState
                   availability: availability,
                 ),
                 if (_needsTarget)
-                  KezinTextField(
+                  DsTextField(
                     label: l10n.registerCaseTargetIdLabel,
                     controller: _targetId,
                     required: true,
@@ -315,12 +315,12 @@ class _CaseRegistrationDialogContentState
                       }
                     },
                   ),
-                KezinSelectField<String>(
+                DsSelectField<String>(
                   label: l10n.registerCaseCategoryLabel,
                   placeholder: l10n.registerCaseCategoryPlaceholder,
                   options: [
                     for (var i = 1; i <= 17; i++)
-                      KezinSelectOption(
+                      DsSelectOption(
                         value: 'R$i',
                         label: reportCategoryLabel(l10n, 'r$i'),
                       ),
@@ -341,7 +341,7 @@ class _CaseRegistrationDialogContentState
                         }),
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.registerCaseDescriptionLabel,
                   controller: _description,
                   required: true,

@@ -20,7 +20,7 @@ class PullToRefresh<B extends StateStreamable<S>, S> extends StatelessWidget {
   final Widget Function(ScrollPhysics physics) builder;
 
   @override
-  Widget build(BuildContext context) => KezinRefreshIndicator(
+  Widget build(BuildContext context) => DsRefreshIndicator(
     onRefresh: () {
       final bloc = context.read<B>();
       reload(bloc);

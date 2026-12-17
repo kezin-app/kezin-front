@@ -29,14 +29,14 @@ class RiskAcknowledgmentContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final organizer = kind == AcknowledgmentKind.organizer;
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           Semantics(
             header: true,
@@ -53,7 +53,7 @@ class RiskAcknowledgmentContent extends StatelessWidget {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               LegalDocumentLink(
                 label: l10n.registrationTermsLink,
@@ -78,15 +78,15 @@ class RiskAcknowledgmentContent extends StatelessWidget {
                 ),
             ],
           ),
-          KezinCheckbox(
+          DsCheckbox(
             selection: checked
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             label: l10n.riskAckCheckboxLabel,
             description: l10n.riskAckCheckboxDescription,
             availability: submitting
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
+                ? DsFieldAvailability.disabled
+                : DsFieldAvailability.enabled,
             onChanged: onCheckChanged,
           ),
         ],
@@ -116,20 +116,20 @@ class RiskAcknowledgmentActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
-          KezinButton(
+          DsButton(
             label: l10n.riskAckContinue,
             loading: submitting,
             onPressed: checked ? onContinue : null,
           ),
-          KezinButton(
+          DsButton(
             label: l10n.riskAckDecline,
-            type: KezinButtonType.text,
+            type: DsButtonType.text,
             onPressed: submitting ? null : onDecline,
           ),
         ],

@@ -22,9 +22,9 @@ final _withSession = {_member, _unverifiedPhone, _suspended, _banned};
 
 late ClientProfileLocalizations _en;
 
-Finder _contents() => find.byType(KezinListGroup);
+Finder _contents() => find.byType(DsListGroup);
 
-Finder _action() => find.byType(KezinBottomActionBar);
+Finder _action() => find.byType(DsBottomActionBar);
 
 final _viewerMatrix = <ShownWhen<ClientViewer>>[
   ShownWhen(
@@ -52,7 +52,7 @@ final _statusMatrix = <ShownWhen<_Export>>[
     'the Request a copy action',
     brq: 'BRQ-02 S6 step 1, spec-102-8 "No export yet"',
     when: {_Export.none},
-    finder: () => find.widgetWithText(KezinButton, _en.dataExportRequest),
+    finder: () => find.widgetWithText(DsButton, _en.dataExportRequest),
   ),
   ShownWhen(
     'the Preparing line',
@@ -66,7 +66,7 @@ final _statusMatrix = <ShownWhen<_Export>>[
     'the Refresh status action',
     brq: 'BRQ-02 S6 step 2 (status is shown, preparing)',
     when: {_Export.preparing},
-    finder: () => find.widgetWithText(KezinButton, _en.dataExportRefresh),
+    finder: () => find.widgetWithText(DsButton, _en.dataExportRefresh),
   ),
   ShownWhen(
     'the Ready line with the end of the link',
@@ -78,7 +78,7 @@ final _statusMatrix = <ShownWhen<_Export>>[
     'the Download action',
     brq: 'BRQ-02 S6 step 3, AC14',
     when: {_Export.ready},
-    finder: () => find.widgetWithText(KezinButton, _en.dataExportDownload),
+    finder: () => find.widgetWithText(DsButton, _en.dataExportDownload),
   ),
   ShownWhen(
     'the Expired line',
@@ -90,7 +90,7 @@ final _statusMatrix = <ShownWhen<_Export>>[
     'the Request a new copy action',
     brq: 'BRQ-02 A12, R8',
     when: {_Export.expiredWithin24h, _Export.expiredAfter24h},
-    finder: () => find.widgetWithText(KezinButton, _en.dataExportRequestNew),
+    finder: () => find.widgetWithText(DsButton, _en.dataExportRequestNew),
   ),
   ShownWhen(
     'the time a new request is possible again',
@@ -142,8 +142,8 @@ Future<ClientTestRouter> _pump(
   );
 }
 
-KezinButton _actionButton(WidgetTester tester) => tester.widget<KezinButton>(
-  find.descendant(of: _action(), matching: find.byType(KezinButton)),
+DsButton _actionButton(WidgetTester tester) => tester.widget<DsButton>(
+  find.descendant(of: _action(), matching: find.byType(DsButton)),
 );
 
 FakeCallControl get _calls => FakeCallControl.instance;
@@ -372,7 +372,7 @@ void main() {
         routes: clientProfilePublicRoutes,
         path: ClientProfilePaths.dataExport,
       );
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
       expect(_action(), findsNothing);
       _calls.release(FakeDataExportRemoteDataSource.getOp);
       await settleClient(tester);

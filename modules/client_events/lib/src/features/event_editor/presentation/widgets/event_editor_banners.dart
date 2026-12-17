@@ -20,16 +20,16 @@ class EventEditorBanners extends StatelessWidget {
     final errors = state.showAllIssues ? state.shownIssueCount : 0;
     final banners = [
       if (errors > 0)
-        KezinBanner(
+        DsBanner(
           title: l10n.eventEditorErrorsTitle(errors),
           message: l10n.eventEditorErrorsMessage,
-          tone: KezinBannerTone.error,
+          tone: DsBannerTone.error,
         ),
       if (state.offline)
-        KezinBanner(
+        DsBanner(
           title: l10n.eventEditorOfflineTitle,
           message: l10n.eventEditorOfflineMessage,
-          tone: KezinBannerTone.offline,
+          tone: DsBannerTone.offline,
           primaryActionLabel: l10n.eventEditLoadRetry,
           primaryActionLoading: state.checkingConnection,
           onPrimaryAction: () => context.read<EventEditorBloc>().add(
@@ -39,29 +39,29 @@ class EventEditorBanners extends StatelessWidget {
           ),
         ),
       if (state.contentProhibited)
-        KezinBanner(
+        DsBanner(
           title: l10n.eventEditorProhibitedTitle,
           message: l10n.eventEditorProhibitedDescription,
-          tone: KezinBannerTone.error,
+          tone: DsBannerTone.error,
           primaryActionLabel: l10n.eventEditorProhibitedOpenRule,
           onPrimaryAction: () => unawaited(
-            KezinAlert.show<void>(
+            DsAlert.show<void>(
               context,
               title: l10n.eventEditorProhibitedTitle,
               description: l10n.eventEditorRuleText,
-              primaryAction: KezinOverlayAction(
+              primaryAction: DsOverlayAction(
                 label: l10n.eventEditorRuleClose,
               ),
             ),
           ),
         ),
       if (state.review.needsModeratorReview)
-        KezinBanner(
+        DsBanner(
           title: l10n.eventEditorReviewTitle,
           message: l10n.eventEditorReviewMessage,
         ),
       if (state.duplicated && state.draft.startAt == null)
-        KezinBanner(
+        DsBanner(
           title: l10n.eventEditorDuplicatedTitle,
           message: l10n.eventEditorDuplicatedMessage,
         ),
@@ -69,7 +69,7 @@ class EventEditorBanners extends StatelessWidget {
     if (banners.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: banners,
     );
   }

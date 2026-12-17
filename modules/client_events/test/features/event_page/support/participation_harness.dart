@@ -109,7 +109,7 @@ class ParticipationHarness {
     ],
     child: MaterialApp(
       locale: Locale(locale),
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         ClientEventsLocalizations.delegate,

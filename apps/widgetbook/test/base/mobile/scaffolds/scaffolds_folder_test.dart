@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/mobile/scaffolds/scaffolds_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/mobile/scaffolds/scaffolds_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -18,7 +18,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -30,12 +30,12 @@ void main() {
     component,
     useCase,
   )) {
-    ('AppBar Compact', _) => KezinSliverAppBar,
-    ('AppBar Large', 'Collapsing') => KezinSliverLargeAppBar,
-    ('AppBar Large', _) => KezinLargeAppBar,
-    ('AppBar Modal', _) => KezinModalAppBar,
-    ('PageHeader', _) => KezinPageHeader,
-    _ => KezinBottomActionBar,
+    ('AppBar Compact', _) => DsSliverAppBar,
+    ('AppBar Large', 'Collapsing') => DsSliverLargeAppBar,
+    ('AppBar Large', _) => DsLargeAppBar,
+    ('AppBar Modal', _) => DsModalAppBar,
+    ('PageHeader', _) => DsPageHeader,
+    _ => DsBottomActionBar,
   };
 
   List<WidgetbookComponent> components() => [
@@ -84,7 +84,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: route,
         );
         await tester.pumpWidget(const SizedBox.shrink());
@@ -96,14 +96,14 @@ void main() {
     for (final MapEntry(key: name, value: (secondary, stacked))
         in ScaffoldsFolder.bottomBarVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('BottomActionBar', name)}');
-      final bar = first<KezinBottomActionBar>(tester);
+      final bar = first<DsBottomActionBar>(tester);
       expect(bar.secondary != null, secondary, reason: name);
       expect(bar.stacked, stacked, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
     for (final name in ScaffoldsFolder.bottomBarVariants.keys) {
       await pumpCatalogue(tester, '/?path=${path('BottomActionBar', name)}');
-      expect(first<KezinBottomActionBar>(tester).safeArea, isTrue);
+      expect(first<DsBottomActionBar>(tester).safeArea, isTrue);
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });

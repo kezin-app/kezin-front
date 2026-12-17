@@ -41,10 +41,10 @@ class PhoneVerificationLinkScreen extends StatelessWidget
           context.finishPhoneVerification(verified: true);
           return;
         }
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.authMessage(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
         switch (failure) {
           case LinkTokenInvalidFailure():
@@ -62,8 +62,8 @@ class PhoneVerificationLinkScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final account = link.existingAccount;
     final name = account.isDeleted
         ? l10n.phoneVerificationLinkDeletedAccount
@@ -74,13 +74,13 @@ class PhoneVerificationLinkScreen extends StatelessWidget
       builder: (context, state) {
         final linking = state.status.isLoading || state.status.isSuccess;
         return Scaffold(
-          appBar: KezinAppBar(title: l10n.phoneVerificationLinkTitle),
+          appBar: DsAppBar(title: l10n.phoneVerificationLinkTitle),
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing16,
+                spacing: DsSpacing.spacing16,
                 children: [
                   Semantics(
                     header: true,
@@ -98,15 +98,15 @@ class PhoneVerificationLinkScreen extends StatelessWidget
                     ),
                   ),
                   Row(
-                    spacing: KezinSpacing.spacing12,
+                    spacing: DsSpacing.spacing12,
                     children: [
-                      KezinAvatar(
+                      DsAvatar(
                         image: resolveMediaImage(
                           account.isDeleted ? null : account.avatarUrl,
                           baseUrl: Env.api.url,
                           maxWidth: mediaDecodeSize(
                             context,
-                            KezinAvatarSize.medium.dimension,
+                            DsAvatarSize.medium.dimension,
                           ),
                         ),
                         name: name,
@@ -124,7 +124,7 @@ class PhoneVerificationLinkScreen extends StatelessWidget
                       ),
                     ],
                   ),
-                  KezinButton(
+                  DsButton(
                     label: l10n.phoneVerificationLinkConfirm,
                     loading: state.status.isLoading,
                     onPressed: linking
@@ -133,9 +133,9 @@ class PhoneVerificationLinkScreen extends StatelessWidget
                             const PhoneVerificationLinkEvent.confirmed(),
                           ),
                   ),
-                  KezinButton(
+                  DsButton(
                     label: l10n.phoneVerificationLinkCancel,
-                    type: KezinButtonType.text,
+                    type: DsButtonType.text,
                     onPressed: linking
                         ? null
                         : () =>

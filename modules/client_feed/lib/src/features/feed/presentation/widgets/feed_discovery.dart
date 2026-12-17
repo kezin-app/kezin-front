@@ -29,7 +29,7 @@ class FeedDiscovery extends StatelessWidget {
     final places = context.watch<PopularPlacesBloc>().state.places;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (places.isNotEmpty)
           PopularPlacesSection(
@@ -39,7 +39,7 @@ class FeedDiscovery extends StatelessWidget {
           ),
         if (showNearYou)
           const Padding(
-            padding: EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
+            padding: EdgeInsets.symmetric(horizontal: DsSpacing.spacing16),
             child: FeedNearYouSection(),
           ),
       ],

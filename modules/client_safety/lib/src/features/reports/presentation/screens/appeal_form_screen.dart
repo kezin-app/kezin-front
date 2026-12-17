@@ -64,10 +64,10 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
       listener: (context, state) {
         final status = state.status;
         if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: status.failure.appealMessage(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       },
@@ -75,13 +75,13 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
         final receipt = state.receipt;
         final submitting = state.status.isLoading;
         return Scaffold(
-          appBar: KezinAppBar(title: l10n.appealTitle),
+          appBar: DsAppBar(title: l10n.appealTitle),
           body: SafeArea(
             child: ListView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
               children: [
                 if (receipt != null)
-                  KezinReportSent(
+                  ReportSent(
                     title: l10n.appealSentTitle,
                     body: l10n.appealSentBody,
                     details: l10n.reportSentDetails(
@@ -97,18 +97,18 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                 else
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing16,
+                    spacing: DsSpacing.spacing16,
                     children: [
                       Text(
                         widget._target.subject ==
                                 AppealSubject.automatedDecision
                             ? l10n.appealAutomatedIntro
                             : l10n.appealIntro,
-                        style: context.kezinText.bodyLarge?.copyWith(
-                          color: context.kezinColors.onSurface,
+                        style: context.dsText.bodyLarge?.copyWith(
+                          color: context.dsColors.onSurface,
                         ),
                       ),
-                      KezinTextArea(
+                      DsTextArea(
                         label: l10n.appealTextLabel,
                         controller: _text,
                         helperText: l10n.appealTextHelper,
@@ -117,8 +117,8 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                             : l10n.reportFormCommentTooShort,
                         maxLength: ClientSafetyConstants.maxDescription,
                         availability: submitting
-                            ? KezinFieldAvailability.disabled
-                            : KezinFieldAvailability.enabled,
+                            ? DsFieldAvailability.disabled
+                            : DsFieldAvailability.enabled,
                         onChanged: (value) => context
                             .read<AppealFormBloc>()
                             .add(AppealFormEvent.descriptionChanged(value)),
@@ -131,16 +131,16 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                         ),
                       ),
                       if (state.files.length < AppealFormBloc.maxScreenshots)
-                        KezinButton(
+                        DsButton(
                           label: l10n.reportFormScreenshots,
-                          type: KezinButtonType.outlined,
+                          type: DsButtonType.outlined,
                           onPressed: submitting
                               ? null
                               : () => context.read<AppealFormBloc>().add(
                                   const AppealFormEvent.screenshotsRequested(),
                                 ),
                         ),
-                      KezinButton(
+                      DsButton(
                         label: l10n.appealSubmit,
                         loading: submitting,
                         onPressed: state.descriptionValid
@@ -149,9 +149,9 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                               )
                             : null,
                       ),
-                      KezinButton(
+                      DsButton(
                         label: l10n.reportFormCancel,
-                        type: KezinButtonType.outlined,
+                        type: DsButtonType.outlined,
                         onPressed: submitting
                             ? null
                             : () => unawaited(context.router.maybePop()),

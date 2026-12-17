@@ -5,7 +5,7 @@ import 'package:shared/shared.dart';
 /// tab: the taps open the action sheet, or the picker when there is no photo.
 class OwnProfilePhotos {
   const OwnProfilePhotos({
-    this.upload = KezinProfileUpload.none,
+    this.upload = ProfileUpload.none,
     this.uploadProgress,
     this.hideAvatar = false,
     this.hideCover = false,
@@ -13,7 +13,7 @@ class OwnProfilePhotos {
     this.onCoverTap,
   });
 
-  final KezinProfileUpload upload;
+  final ProfileUpload upload;
   final double? uploadProgress;
 
   /// The avatar was removed: initials show at once.

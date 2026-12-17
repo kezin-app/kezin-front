@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_edit/kezin_event_edit_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_edit/event_edit_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The edit operations of the generated `/v1` client.
@@ -12,7 +12,7 @@ abstract interface class EventEditRemoteDataSource {
 class EventEditRemoteDataSourceImpl implements EventEditRemoteDataSource {
   EventEditRemoteDataSourceImpl(this._api);
 
-  final KezinEventEditApi _api;
+  final EventEditApi _api;
 
   @override
   Future<EventEditView> get(String eventId) =>

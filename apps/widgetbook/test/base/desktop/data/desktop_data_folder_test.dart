@@ -1,9 +1,9 @@
 import 'package:design_system/ui_desktop.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/desktop/data/desktop_data_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/desktop/data/desktop_data_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,17 +17,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   Type family(String component) => switch (component) {
-    'Table' => KezinTable<DesktopSampleRow>,
-    'FilterRow' => KezinFilterRow,
-    'TableRowMenu' => KezinTableRowMenu,
-    _ => KezinTableHeader,
+    'Table' => DsTable<DesktopSampleRow>,
+    'FilterRow' => DsFilterRow,
+    'TableRowMenu' => DsTableRowMenu,
+    _ => DsTableHeader,
   };
 
   List<WidgetbookComponent> components() => [
@@ -83,7 +83,7 @@ void main() {
     for (final MapEntry(key: name, value: (loading, error, empty, some))
         in DesktopDataFolder.tableVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('Table', name)}');
-      final table = first<KezinTable<DesktopSampleRow>>(tester);
+      final table = first<DsTable<DesktopSampleRow>>(tester);
       expect(table.loading, loading, reason: name);
       expect(table.error != null, error, reason: name);
       expect(table.rows.isEmpty, empty, reason: name);
@@ -97,7 +97,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Select all rows'));
     await tester.pump();
     expect(
-      first<KezinTable<DesktopSampleRow>>(tester).selected,
+      first<DsTable<DesktopSampleRow>>(tester).selected,
       hasLength(DesktopDataFolder.rows.length),
     );
   });

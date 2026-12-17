@@ -30,7 +30,7 @@ class PrivateInviteView extends StatelessWidget {
       builder: (context, state) {
         if (state.loading && state.loadFailure == null) {
           return const Center(
-            child: KezinProgress(type: KezinProgressType.circular),
+            child: DsProgress(type: DsProgressType.circular),
           );
         }
         if (state.invalid) {
@@ -69,42 +69,42 @@ class PrivateInviteView extends StatelessWidget {
         if (preview is! PrivateLinkPreviewActive) return const SizedBox();
         final start = almatyWallTime(preview.startAt);
         return ListView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          padding: const EdgeInsets.all(DsSpacing.spacing16),
           children: [
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: KezinStatusLabel(label: l10n.privateInvitePrivate),
+              child: DsStatusLabel(label: l10n.privateInvitePrivate),
             ),
-            const SizedBox(height: KezinSpacing.spacing12),
+            const SizedBox(height: DsSpacing.spacing12),
             Text(
               preview.title,
-              style: context.kezinTextEmphasized.headlineSmall.copyWith(
-                color: context.kezinColors.onSurface,
+              style: context.dsTextEmphasized.headlineSmall.copyWith(
+                color: context.dsColors.onSurface,
               ),
             ),
-            const SizedBox(height: KezinSpacing.spacing12),
+            const SizedBox(height: DsSpacing.spacing12),
             Text(
               l10n.privateInviteWhen(start, start),
-              style: context.kezinText.bodyLarge?.copyWith(
-                color: context.kezinColors.onSurface,
+              style: context.dsText.bodyLarge?.copyWith(
+                color: context.dsColors.onSurface,
               ),
             ),
-            const SizedBox(height: KezinSpacing.spacing8),
+            const SizedBox(height: DsSpacing.spacing8),
             Text(
               l10n.privateInviteOrganizer(preview.organizerName),
-              style: context.kezinText.bodyMedium?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodyMedium?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: KezinSpacing.spacing8),
+            const SizedBox(height: DsSpacing.spacing8),
             Text(
               l10n.privateInviteHidden,
-              style: context.kezinText.bodyMedium?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodyMedium?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: KezinSpacing.spacing24),
-            KezinButton(
+            const SizedBox(height: DsSpacing.spacing24),
+            DsButton(
               label: l10n.privateInviteJoin,
               loading: state.joining,
               onPressed: onJoin,

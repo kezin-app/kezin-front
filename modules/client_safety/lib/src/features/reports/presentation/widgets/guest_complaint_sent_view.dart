@@ -25,9 +25,9 @@ class GuestComplaintSentView extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat.yMMMMd(locale).format(receipt.dueAt.toLocal());
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
-        KezinReportSent(
+        ReportSent(
           title: l10n.guestComplaintSentTitle,
           body: l10n.guestComplaintSentBody(email),
           details: l10n.reportSentDetails(receipt.caseNumber, date),

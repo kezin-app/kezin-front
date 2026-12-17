@@ -9,19 +9,19 @@ abstract final class AdminLeavePrompt {
   static Future<bool> ask(BuildContext context, AdminLeaveKind kind) async {
     final l10n = context.l10n;
     final discard = kind == AdminLeaveKind.discard;
-    final go = await KezinAlert.show<bool>(
+    final go = await DsAlert.show<bool>(
       context,
       title: discard ? l10n.unsavedDiscardTitle : l10n.unsavedSwitchTitle,
       description: discard
           ? l10n.unsavedDiscardMessage
           : l10n.unsavedSwitchMessage,
-      tone: discard ? KezinOverlayTone.error : KezinOverlayTone.warning,
-      primaryAction: KezinOverlayAction(
+      tone: discard ? DsOverlayTone.error : DsOverlayTone.warning,
+      primaryAction: DsOverlayAction(
         label: discard ? l10n.unsavedDiscard : l10n.unsavedSwitch,
         value: true,
         destructive: discard,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.unsavedKeepEditing,
         value: false,
       ),

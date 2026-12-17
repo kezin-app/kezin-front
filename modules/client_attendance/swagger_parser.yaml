@@ -23,4 +23,4 @@ swagger_parser:
       schema_path: openapi/attendance.yaml
       output_directory: lib/src/common/attendance/data/api
       generation:
-        root_api_class_name: KezinAttendanceApi
+        root_api_class_name: AttendanceApi

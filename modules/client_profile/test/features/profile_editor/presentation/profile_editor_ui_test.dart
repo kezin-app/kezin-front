@@ -46,13 +46,13 @@ Future<ClientTestRouter> _pump(
 }
 
 Finder _nameInput() => find.descendant(
-  of: find.byType(KezinTextField),
+  of: find.byType(DsTextField),
   matching: find.byType(EditableText),
 );
 
 Finder _modalButton(String label) => find.descendant(
-  of: find.byType(KezinModalAppBar),
-  matching: find.widgetWithText(KezinButton, label),
+  of: find.byType(DsModalAppBar),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Finder _done() => _modalButton(_l10n.profileEditorDone);
@@ -60,8 +60,7 @@ Finder _done() => _modalButton(_l10n.profileEditorDone);
 Finder _cancel() => _modalButton(_l10n.profileEditorCancel);
 
 bool _doneEnabled(WidgetTester tester) =>
-    tester.widget<KezinModalAppBar>(find.byType(KezinModalAppBar)).onConfirm !=
-    null;
+    tester.widget<DsModalAppBar>(find.byType(DsModalAppBar)).onConfirm != null;
 
 Future<void> _enterName(WidgetTester tester, String name) async {
   await tester.enterText(_nameInput(), name);
@@ -75,15 +74,15 @@ void main() {
     ) async {
       await _pump(tester);
       expect(find.text(_l10n.profileEditTitle), findsOneWidget);
-      expect(find.byType(KezinTextField), findsOneWidget);
-      expect(find.byType(KezinMultiSelect<String>), findsNWidgets(2));
-      expect(find.byType(KezinSelectField<String>), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
+      expect(find.byType(DsMultiSelect<String>), findsNWidgets(2));
+      expect(find.byType(DsSelectField<String>), findsOneWidget);
       expect(
         tester.widget<EditableText>(_nameInput()).controller.text,
         'Aigerim',
       );
       // Avatar and cover are changed from the own profile only (R14).
-      expect(find.byType(KezinAvatar), findsNothing);
+      expect(find.byType(DsAvatar), findsNothing);
       expect(_doneEnabled(tester), isFalse);
       await _enterName(tester, 'Aigerim K');
       expect(_doneEnabled(tester), isTrue);
@@ -100,17 +99,17 @@ void main() {
       tester,
     ) async {
       await _pump(tester);
-      await tester.tap(find.byType(KezinSelectField<String>));
+      await tester.tap(find.byType(DsSelectField<String>));
       await settleClient(tester);
       expect(find.text('Astana'), findsOneWidget);
       // The editor stays under the overlay: no new page was pushed.
-      expect(find.byType(KezinModalAppBar), findsOneWidget);
+      expect(find.byType(DsModalAppBar), findsOneWidget);
       expect(find.byType(ModalBarrier), findsWidgets);
     });
 
     testWidgets('a chosen city is saved', (tester) async {
       await _pump(tester);
-      await tester.tap(find.byType(KezinSelectField<String>));
+      await tester.tap(find.byType(DsSelectField<String>));
       await settleClient(tester);
       await tester.tap(find.text('Astana'));
       await settleClient(tester);
@@ -127,7 +126,7 @@ void main() {
       await tester.tap(find.text(_l10n.ownProfileLanguageKk));
       await settleClient(tester);
       await tester.tap(
-        find.widgetWithText(KezinButton, _l10n.profileEditorDone).last,
+        find.widgetWithText(DsButton, _l10n.profileEditorDone).last,
       );
       await settleClient(tester);
       expect(_doneEnabled(tester), isTrue);
@@ -160,8 +159,8 @@ void main() {
       tester,
     ) async {
       await _pump(tester, viewer: ClientViewer.guest);
-      expect(find.byType(KezinTextField), findsNothing);
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsTextField), findsNothing);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
       expect(_doneEnabled(tester), isFalse);
     });
   });
@@ -235,7 +234,7 @@ void main() {
     testWidgets('sends the trimmed name, says Saved and the own profile '
         'reloads with it', (tester) async {
       await _pump(tester, path: OwnProfileTestPaths.host);
-      await tester.tap(find.widgetWithText(KezinButton, _l10n.ownProfileEdit));
+      await tester.tap(find.widgetWithText(DsButton, _l10n.ownProfileEdit));
       await settleClient(tester);
       await _enterName(tester, '  Aigerim Nurlankyzy  ');
       // The request takes a frame, as on the network: the editor then closes
@@ -253,7 +252,7 @@ void main() {
       );
       expect(findSnackbarText(_l10n.profileEditorSaved), findsOneWidget);
       // Back on the own profile, reloaded (S4.1 -> S1).
-      expect(find.byType(KezinModalAppBar), findsNothing);
+      expect(find.byType(DsModalAppBar), findsNothing);
       expect(find.text('Aigerim Nurlankyzy'), findsOneWidget);
       expect(
         FakeCallControl.instance.calls(FakeOwnProfileRemoteDataSource.getOp),
@@ -306,7 +305,7 @@ void main() {
   group('leaving with unsaved changes', () {
     Future<ClientTestRouter> pumpEditorOnProfile(WidgetTester tester) async {
       final shell = await _pump(tester, path: OwnProfileTestPaths.host);
-      await tester.tap(find.widgetWithText(KezinButton, _l10n.ownProfileEdit));
+      await tester.tap(find.widgetWithText(DsButton, _l10n.ownProfileEdit));
       await settleClient(tester);
       return shell;
     }
@@ -315,7 +314,7 @@ void main() {
       await pumpEditorOnProfile(tester);
       await tester.tap(_cancel());
       await settleClient(tester);
-      expect(find.byType(KezinModalAppBar), findsNothing);
+      expect(find.byType(DsModalAppBar), findsNothing);
       expect(find.text(_l10n.profileEditDiscardChangesTitle), findsNothing);
     });
 
@@ -327,7 +326,7 @@ void main() {
       expect(find.text(_l10n.profileEditDiscardChangesTitle), findsOneWidget);
       await tester.tap(find.text(_l10n.dismiss));
       await settleClient(tester);
-      expect(find.byType(KezinModalAppBar), findsOneWidget);
+      expect(find.byType(DsModalAppBar), findsOneWidget);
       expect(
         tester.widget<EditableText>(_nameInput()).controller.text,
         'Aigerim K',
@@ -341,7 +340,7 @@ void main() {
       await settleClient(tester);
       await tester.tap(find.text(_l10n.profileEditDiscardChanges));
       await settleClient(tester);
-      expect(find.byType(KezinModalAppBar), findsNothing);
+      expect(find.byType(DsModalAppBar), findsNothing);
       expect(
         FakeCallControl.instance.calls(
           FakeProfileEditorRemoteDataSource.updateOp,
@@ -363,7 +362,7 @@ void main() {
             calls.failNextOffline(FakeProfileEditorRemoteDataSource.getOp),
       );
       expect(find.text(_l10n.ownProfileOfflineTitle), findsOneWidget);
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
       expect(_doneEnabled(tester), isFalse);
     });
 
@@ -373,10 +372,10 @@ void main() {
         before: (calls) => calls.hold(FakeProfileEditorRemoteDataSource.getOp),
       );
       expect(find.text(_l10n.ownProfileLoadingTitle), findsOneWidget);
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
       FakeCallControl.instance.release(FakeProfileEditorRemoteDataSource.getOp);
       await settleClient(tester);
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
     });
 
     testWidgets('an empty city catalog is an error, not a form', (
@@ -393,8 +392,8 @@ void main() {
         routes: _routes,
         path: OwnProfileTestPaths.editor,
       );
-      expect(find.byType(KezinTextField), findsNothing);
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsTextField), findsNothing);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
   });
 
@@ -428,10 +427,10 @@ void main() {
       );
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, _l10n.ownProfileRetry),
+        button: find.widgetWithText(DsButton, _l10n.ownProfileRetry),
         operation: FakeProfileEditorRemoteDataSource.getOp,
       );
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
     });
 
     testWidgets('Retry of the first load, failing again', (tester) async {
@@ -442,11 +441,11 @@ void main() {
       );
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, _l10n.ownProfileRetry),
+        button: find.widgetWithText(DsButton, _l10n.ownProfileRetry),
         operation: FakeProfileEditorRemoteDataSource.getOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
     });
   });
 
@@ -471,7 +470,7 @@ void main() {
         routes: _routes,
         path: OwnProfileTestPaths.editor,
       );
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
     });
   });
 }

@@ -218,7 +218,7 @@ void main() {
           ],
           child: MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light().copyWith(platform: defaultTargetPlatform),
+            theme: DsTheme.light().copyWith(platform: defaultTargetPlatform),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientFeedLocalizations.delegate,
@@ -288,7 +288,7 @@ void main() {
       expect(text('Tomorrow'), findsOneWidget);
       expect(text('This weekend'), findsOneWidget);
       expect(text('Later'), findsOneWidget);
-      expect(find.byType(KezinEventCard), findsNWidgets(5));
+      expect(find.byType(EventCard), findsNWidgets(5));
       expect(
         tester.getTopLeft(text('Today')).dy,
         lessThan(tester.getTopLeft(text('Later')).dy),
@@ -433,7 +433,7 @@ void main() {
       await tester.pump();
 
       verify(() => useCase(const LoadFeedParams(page: 2))).called(1);
-      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(find.byType(EventCard), findsNWidgets(2));
       expect(text("That's all for now"), findsOneWidget);
     });
 
@@ -447,13 +447,13 @@ void main() {
       await tester.pump();
 
       expect(text("Couldn't load more events"), findsOneWidget);
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
       answer(2, Right(feedPage([feedCard(id: 'e-2')], page: 2)));
       await tester.tap(text('Try again'));
       await tester.pump();
       await tester.pump();
 
-      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(find.byType(EventCard), findsNWidgets(2));
     });
 
     testWidgets('pull to refresh reloads page 1', (tester) async {
@@ -485,7 +485,7 @@ void main() {
           () => useCase(const LoadFeedParams()),
         ).thenAnswer((_) => reload.future);
         final chips = find.byType(FeedCategoryChips);
-        final card = find.byType(KezinEventCard);
+        final card = find.byType(EventCard);
         final spinner = find.byType(RefreshProgressIndicator);
         final chipsAtRest = tester.getRect(chips);
         final cardAtRest = tester.getTopLeft(card).dy;
@@ -548,7 +548,7 @@ void main() {
       answer(1, Right(feedPage([feedCard(), feedCard(id: 'e-2')])));
       await pump(tester, canCreate: true);
 
-      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(find.byType(EventCard), findsNWidgets(2));
       expect(text('Not many events yet'), findsOneWidget);
       expect(text('Widen filters'), findsOneWidget);
       expect(text("That's all for now"), findsNothing);
@@ -567,7 +567,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       // The options could not load in this harness: the sheet is shown.
-      expect(find.byType(KezinBottomSheet<FeedFilters>), findsOneWidget);
+      expect(find.byType(DsBottomSheet<FeedFilters>), findsOneWidget);
     });
 
     testWidgets('without filters only Create an event is offered', (
@@ -615,18 +615,18 @@ void main() {
       expect(text('Central Park'), findsOneWidget);
       expect(text('No events yet'), findsNWidgets(2));
       expect(text('Be the first'), findsOneWidget);
-      expect(find.byType(KezinLocationCard), findsNWidgets(2));
+      expect(find.byType(LocationCard), findsNWidgets(2));
       // The Figma tile, with the kind, the name and the count only.
       expect(
-        tester.getSize(find.byType(KezinLocationCard).first).width,
-        KezinSize.locationCardTileWidth,
+        tester.getSize(find.byType(LocationCard).first).width,
+        DsSize.locationCardTileWidth,
       );
       // Search and filters stay above.
       expect(find.byType(FeedSearchEntry), findsOneWidget);
       expect(
         find.byWidgetPredicate(
           (widget) =>
-              widget is KezinIconButton && widget.semanticLabel == 'Filters',
+              widget is DsIconButton && widget.semanticLabel == 'Filters',
         ),
         findsOneWidget,
       );
@@ -705,7 +705,7 @@ void main() {
         text('No connection. Showing the events loaded last.'),
         findsOneWidget,
       );
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
     });
 
     testWidgets('offline without a cache shows the error with Retry', (
@@ -720,7 +720,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
     });
 
     testWidgets('Retry keeps the error on screen with its button loading', (
@@ -738,7 +738,7 @@ void main() {
       expect(text('Loading events'), findsNothing);
       expect(
         tester
-            .widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'))
+            .widget<DsButton>(find.widgetWithText(DsButton, 'Try again'))
             .loading,
         isTrue,
       );
@@ -746,7 +746,7 @@ void main() {
       reload.complete(Right(feedPage([feedCard()])));
       await tester.pump();
       await tester.pump();
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
     });
 
     testWidgets('a guest over the rate limit sees the one-minute message', (

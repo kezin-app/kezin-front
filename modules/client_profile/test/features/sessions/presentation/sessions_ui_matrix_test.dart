@@ -48,7 +48,7 @@ final _matrix = <ShownWhen<ClientViewer>>[
     'the sign out of all other devices action',
     brq: 'spec-102-6 "Sign out all other devices"',
     when: _withSession,
-    finder: () => find.byType(KezinListAction),
+    finder: () => find.byType(DsListAction),
   ),
   ShownWhen(
     'the load-failed state with Retry',
@@ -56,13 +56,13 @@ final _matrix = <ShownWhen<ClientViewer>>[
         'spec-102-6 (offline / error: answer state with Retry; no session: '
         'nothing to show)',
     when: {_guest, _deletionPending, _deleted},
-    finder: () => find.byType(KezinAnswerPage),
+    finder: () => find.byType(DsAnswerPage),
   ),
 ];
 
 Finder _rows() => find.byType(SessionListItem);
 
-Finder _revokeOthersAction() => find.byType(KezinListAction);
+Finder _revokeOthersAction() => find.byType(DsListAction);
 
 /// The swipe action "Revoke" of the row at [index].
 Finder _rowRevoke(int index, ClientProfileLocalizations l10n) => find
@@ -150,7 +150,7 @@ void main() {
       expect(find.text(l10n.sessionsOthersEmptyTitle), findsOneWidget);
       expect(_rows(), findsOneWidget);
       expect(
-        tester.widget<KezinListAction>(_revokeOthersAction()).onPressed,
+        tester.widget<DsListAction>(_revokeOthersAction()).onPressed,
         isNull,
       );
     });
@@ -160,7 +160,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       expect(find.text(l10n.sessionsOthersEmptyTitle), findsNothing);
       expect(
-        tester.widget<KezinListAction>(_revokeOthersAction()).onPressed,
+        tester.widget<DsListAction>(_revokeOthersAction()).onPressed,
         isNotNull,
       );
     });
@@ -179,7 +179,7 @@ void main() {
         FakeCallControl.instance.calls(FakeSessionsRemoteDataSource.revokeOp),
         0,
       );
-      await tester.tap(find.widgetWithText(KezinButton, l10n.revokeSession));
+      await tester.tap(find.widgetWithText(DsButton, l10n.revokeSession));
       await settleClient(tester);
       expect(
         FakeCallControl.instance.calls(FakeSessionsRemoteDataSource.revokeOp),
@@ -199,7 +199,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(_rowRevoke(1, l10n));
       await settleClient(tester);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.dismiss));
+      await tester.tap(find.widgetWithText(DsButton, l10n.dismiss));
       await settleClient(tester);
       expect(find.text(l10n.revokeSessionDialogTitle), findsNothing);
       expect(
@@ -220,7 +220,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(_rowRevoke(1, l10n));
       await settleClient(tester);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.revokeSession));
+      await tester.tap(find.widgetWithText(DsButton, l10n.revokeSession));
       await settleClient(tester);
       expect(_rows(), findsNWidgets(3));
       expect(sl<FakeSessionsRemoteDataSource>().sessions, hasLength(3));
@@ -240,7 +240,7 @@ void main() {
         expect(find.text(l10n.revokeCurrentDialogTitle), findsOneWidget);
         expect(shell.signOutRequested, isFalse);
         await tester.tap(
-          find.widgetWithText(KezinButton, l10n.profileEditLogout),
+          find.widgetWithText(DsButton, l10n.profileEditLogout),
         );
         await settleClient(tester);
         expect(shell.signOutRequested, isTrue);
@@ -257,7 +257,7 @@ void main() {
       await tester.tap(_revokeOthersAction());
       await settleClient(tester);
       expect(find.text(l10n.revokeOthersDialogTitle), findsOneWidget);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.revokeOthers));
+      await tester.tap(find.widgetWithText(DsButton, l10n.revokeOthers));
       await settleClient(tester);
       expect(
         FakeCallControl.instance.calls(FakeSessionsRemoteDataSource.revokeOp),
@@ -275,7 +275,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       await tester.tap(_revokeOthersAction());
       await settleClient(tester);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.dismiss));
+      await tester.tap(find.widgetWithText(DsButton, l10n.dismiss));
       await settleClient(tester);
       expect(
         FakeCallControl.instance.calls(FakeSessionsRemoteDataSource.revokeOp),
@@ -314,7 +314,7 @@ void main() {
       addTearDown(env.dispose);
       FakeCallControl.instance.hold(FakeSessionsRemoteDataSource.listOp);
       await pumpClientRoutes(tester, routes: _routes, path: '/devices');
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
       expect(_rows(), findsNothing);
       FakeCallControl.instance.release(FakeSessionsRemoteDataSource.listOp);
       await settleClient(tester);

@@ -187,7 +187,7 @@ class ShellHarness {
             navigatorKey: router.navigatorKey,
             child: child ?? const SizedBox.shrink(),
           ),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: locale,
           onGenerateTitle: (context) {
             documentTitle.appName = context.l10n.adminAppTitle(

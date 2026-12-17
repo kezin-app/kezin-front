@@ -42,7 +42,7 @@ void main() {
   }
 
   Future<void> chooseLanguage(WidgetTester tester, String nativeName) async {
-    await tester.tap(find.widgetWithText(KezinSettingsRow, nativeName).first);
+    await tester.tap(find.widgetWithText(DsSettingsRow, nativeName).first);
     await settleApp(tester);
   }
 

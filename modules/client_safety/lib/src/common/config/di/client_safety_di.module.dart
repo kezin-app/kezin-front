@@ -8,8 +8,8 @@ import 'dart:async' as _i687;
 
 import 'package:client_safety/src/common/blocking/domain/repositories/user_blocker.dart'
     as _i491;
-import 'package:client_safety/src/common/evidence/data/api/kezin_evidence_media_api.dart'
-    as _i924;
+import 'package:client_safety/src/common/evidence/data/api/evidence_media_api.dart'
+    as _i565;
 import 'package:client_safety/src/common/evidence/data/datasources/evidence_remote_data_source.dart'
     as _i796;
 import 'package:client_safety/src/common/evidence/data/di/evidence_api_module.dart'
@@ -18,8 +18,8 @@ import 'package:client_safety/src/common/evidence/data/repositories/evidence_rep
     as _i808;
 import 'package:client_safety/src/common/evidence/domain/repositories/evidence_repository.dart'
     as _i268;
-import 'package:client_safety/src/features/blocks/data/api/kezin_blocks_api.dart'
-    as _i397;
+import 'package:client_safety/src/features/blocks/data/api/blocks_api.dart'
+    as _i102;
 import 'package:client_safety/src/features/blocks/data/datasources/blocks_remote_data_source.dart'
     as _i10;
 import 'package:client_safety/src/features/blocks/data/di/blocks_api_module.dart'
@@ -40,8 +40,8 @@ import 'package:client_safety/src/features/blocks/presentation/blocs/block_confi
     as _i110;
 import 'package:client_safety/src/features/blocks/presentation/blocs/blocked_users/blocked_users_bloc.dart'
     as _i362;
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart'
-    as _i894;
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart'
+    as _i693;
 import 'package:client_safety/src/features/reports/data/datasources/guest_complaints_remote_data_source.dart'
     as _i923;
 import 'package:client_safety/src/features/reports/data/datasources/reports_remote_data_source.dart'
@@ -119,58 +119,107 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i163.EvidencePicker>(
       () => const _i544.ImagePickerEvidencePicker(),
     );
-    gh.lazySingleton<_i894.KezinReportsApi>(
+    gh.lazySingleton<_i693.ReportsApi>(
       () => guestReportsApiModule.guestReportsApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
       instanceName: 'guestReportsApi',
     );
-    gh.lazySingleton<_i924.KezinEvidenceMediaApi>(
+    gh.lazySingleton<_i565.EvidenceMediaApi>(
       () => evidenceApiModule.evidenceMediaApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.lazySingleton<_i397.KezinBlocksApi>(
+    gh.lazySingleton<_i102.BlocksApi>(
       () => blocksApiModule.blocksApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.lazySingleton<_i894.KezinReportsApi>(
+    gh.lazySingleton<_i693.ReportsApi>(
       () => reportsApiModule.reportsApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.singleton<_i1070.ReportsRemoteDataSource>(
-      () => _i1070.ReportsRemoteDataSourceImpl(
+    gh.singleton<_i10.BlocksRemoteDataSource>(
+      () => _i10.BlocksRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
-        gh<_i894.KezinReportsApi>(),
+        gh<_i102.BlocksApi>(),
       ),
     );
     gh.lazySingleton<_i965.PickEvidenceUseCase>(
       () => _i965.PickEvidenceUseCase(gh<_i163.EvidencePicker>()),
     );
-    gh.singleton<_i26.ReportsRepository>(
-      () => _i600.ReportsRepositoryImpl(gh<_i1070.ReportsRemoteDataSource>()),
+    gh.singleton<_i581.BlocksRepository>(
+      () => _i692.BlocksRepositoryImpl(gh<_i10.BlocksRemoteDataSource>()),
+    );
+    gh.singleton<_i796.EvidenceRemoteDataSource>(
+      () => _i796.EvidenceRemoteDataSourceImpl(gh<_i565.EvidenceMediaApi>()),
     );
     gh.singleton<_i923.GuestComplaintsRemoteDataSource>(
       () => _i923.GuestComplaintsRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
-        gh<_i894.KezinReportsApi>(instanceName: 'guestReportsApi'),
+        gh<_i693.ReportsApi>(instanceName: 'guestReportsApi'),
       ),
-    );
-    gh.singleton<_i796.EvidenceRemoteDataSource>(
-      () =>
-          _i796.EvidenceRemoteDataSourceImpl(gh<_i924.KezinEvidenceMediaApi>()),
     );
     gh.singleton<_i1029.GuestComplaintsRepository>(
       () => _i504.GuestComplaintsRepositoryImpl(
         gh<_i923.GuestComplaintsRemoteDataSource>(),
       ),
     );
-    gh.singleton<_i10.BlocksRemoteDataSource>(
-      () => _i10.BlocksRemoteDataSourceImpl(
+    gh.lazySingleton<_i995.BlockUserUseCase>(
+      () => _i995.BlockUserUseCase(gh<_i581.BlocksRepository>()),
+    );
+    gh.lazySingleton<_i1054.ListBlockedUsersUseCase>(
+      () => _i1054.ListBlockedUsersUseCase(gh<_i581.BlocksRepository>()),
+    );
+    gh.lazySingleton<_i751.UnblockUserUseCase>(
+      () => _i751.UnblockUserUseCase(gh<_i581.BlocksRepository>()),
+    );
+    gh.singleton<_i491.UserBlocker>(
+      () => _i482.UserBlockerImpl(gh<_i581.BlocksRepository>()),
+    );
+    gh.singleton<_i1070.ReportsRemoteDataSource>(
+      () => _i1070.ReportsRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
-        gh<_i397.KezinBlocksApi>(),
+        gh<_i693.ReportsApi>(),
+      ),
+    );
+    gh.factory<_i362.BlockedUsersBloc>(
+      () => _i362.BlockedUsersBloc(
+        gh<_i1054.ListBlockedUsersUseCase>(),
+        gh<_i751.UnblockUserUseCase>(),
+      ),
+    );
+    gh.singleton<_i26.ReportsRepository>(
+      () => _i600.ReportsRepositoryImpl(gh<_i1070.ReportsRemoteDataSource>()),
+    );
+    gh.singleton<_i268.EvidenceRepository>(
+      () => _i808.EvidenceRepositoryImpl(gh<_i796.EvidenceRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i438.ListGuestComplaintCategoriesUseCase>(
+      () => _i438.ListGuestComplaintCategoriesUseCase(
+        gh<_i1029.GuestComplaintsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i312.SubmitGuestComplaintUseCase>(
+      () => _i312.SubmitGuestComplaintUseCase(
+        gh<_i1029.GuestComplaintsRepository>(),
+      ),
+    );
+    gh.factoryParam<_i110.BlockConfirmationBloc, String, dynamic>(
+      (
+        userId,
+        _,
+      ) => _i110.BlockConfirmationBloc(
+        userId,
+        gh<_i995.BlockUserUseCase>(),
+        gh<_i751.UnblockUserUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i226.CreateAppealUseCase>(
+      () => _i226.CreateAppealUseCase(
+        gh<_i26.ReportsRepository>(),
+        gh<_i268.EvidenceRepository>(),
       ),
     );
     gh.lazySingleton<_i539.GetAutomatedDecisionUseCase>(
@@ -184,6 +233,16 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i716.ListReportCategoriesUseCase>(
       () => _i716.ListReportCategoriesUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.factoryParam<_i499.GuestComplaintBloc, _i168.ReportTarget, dynamic>(
+      (
+        target,
+        _,
+      ) => _i499.GuestComplaintBloc(
+        target,
+        gh<_i438.ListGuestComplaintCategoriesUseCase>(),
+        gh<_i312.SubmitGuestComplaintUseCase>(),
+      ),
     );
     gh.factoryParam<_i91.AutomatedDecisionBloc, String, dynamic>(
       (
@@ -212,56 +271,6 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i347.GetReportCaseUseCase>(),
       ),
     );
-    gh.singleton<_i581.BlocksRepository>(
-      () => _i692.BlocksRepositoryImpl(gh<_i10.BlocksRemoteDataSource>()),
-    );
-    gh.singleton<_i268.EvidenceRepository>(
-      () => _i808.EvidenceRepositoryImpl(gh<_i796.EvidenceRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i438.ListGuestComplaintCategoriesUseCase>(
-      () => _i438.ListGuestComplaintCategoriesUseCase(
-        gh<_i1029.GuestComplaintsRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i312.SubmitGuestComplaintUseCase>(
-      () => _i312.SubmitGuestComplaintUseCase(
-        gh<_i1029.GuestComplaintsRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i226.CreateAppealUseCase>(
-      () => _i226.CreateAppealUseCase(
-        gh<_i26.ReportsRepository>(),
-        gh<_i268.EvidenceRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i995.BlockUserUseCase>(
-      () => _i995.BlockUserUseCase(gh<_i581.BlocksRepository>()),
-    );
-    gh.lazySingleton<_i1054.ListBlockedUsersUseCase>(
-      () => _i1054.ListBlockedUsersUseCase(gh<_i581.BlocksRepository>()),
-    );
-    gh.lazySingleton<_i751.UnblockUserUseCase>(
-      () => _i751.UnblockUserUseCase(gh<_i581.BlocksRepository>()),
-    );
-    gh.factoryParam<_i499.GuestComplaintBloc, _i168.ReportTarget, dynamic>(
-      (
-        target,
-        _,
-      ) => _i499.GuestComplaintBloc(
-        target,
-        gh<_i438.ListGuestComplaintCategoriesUseCase>(),
-        gh<_i312.SubmitGuestComplaintUseCase>(),
-      ),
-    );
-    gh.singleton<_i491.UserBlocker>(
-      () => _i482.UserBlockerImpl(gh<_i581.BlocksRepository>()),
-    );
-    gh.factory<_i362.BlockedUsersBloc>(
-      () => _i362.BlockedUsersBloc(
-        gh<_i1054.ListBlockedUsersUseCase>(),
-        gh<_i751.UnblockUserUseCase>(),
-      ),
-    );
     gh.factoryParam<_i126.AppealFormBloc, _i726.AppealTarget, dynamic>(
       (
         target,
@@ -278,16 +287,6 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i268.EvidenceRepository>(),
         gh<_i892.PendingReportsStore>(),
         gh<_i491.UserBlocker>(),
-      ),
-    );
-    gh.factoryParam<_i110.BlockConfirmationBloc, String, dynamic>(
-      (
-        userId,
-        _,
-      ) => _i110.BlockConfirmationBloc(
-        userId,
-        gh<_i995.BlockUserUseCase>(),
-        gh<_i751.UnblockUserUseCase>(),
       ),
     );
     gh.lazySingleton<_i595.FlushPendingReportsUseCase>(

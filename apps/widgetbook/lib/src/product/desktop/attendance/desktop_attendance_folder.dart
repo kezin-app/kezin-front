@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -30,33 +30,31 @@ abstract final class DesktopAttendanceFolder {
 
   static const double tableHeight = 520;
 
-  static const KezinAttendanceTableLabels readOnlyLabels =
-      KezinAttendanceTableLabels(
-        tableLabel: 'Посещаемость встречи',
-        personColumn: 'Участник',
-        recordColumn: 'Отметка',
-        methodsColumn: 'Способы',
-        createdByColumn: 'Кто отметил',
-        correctionsColumn: 'Исправления',
-        emptyValue: '—',
-        noCorrections: 'Исправлений нет',
-      );
+  static const AttendanceTableLabels readOnlyLabels = AttendanceTableLabels(
+    tableLabel: 'Посещаемость встречи',
+    personColumn: 'Участник',
+    recordColumn: 'Отметка',
+    methodsColumn: 'Способы',
+    createdByColumn: 'Кто отметил',
+    correctionsColumn: 'Исправления',
+    emptyValue: '—',
+    noCorrections: 'Исправлений нет',
+  );
 
-  static const KezinAttendanceTableLabels editableLabels =
-      KezinAttendanceTableLabels(
-        tableLabel: 'Посещаемость встречи',
-        personColumn: 'Участник',
-        recordColumn: 'Отметка',
-        methodsColumn: 'Способы',
-        createdByColumn: 'Кто отметил',
-        correctionsColumn: 'Исправления',
-        emptyValue: '—',
-        noCorrections: 'Исправлений нет',
-        actionsColumn: 'Действия',
-      );
+  static const AttendanceTableLabels editableLabels = AttendanceTableLabels(
+    tableLabel: 'Посещаемость встречи',
+    personColumn: 'Участник',
+    recordColumn: 'Отметка',
+    methodsColumn: 'Способы',
+    createdByColumn: 'Кто отметил',
+    correctionsColumn: 'Исправления',
+    emptyValue: '—',
+    noCorrections: 'Исправлений нет',
+    actionsColumn: 'Действия',
+  );
 
-  static List<KezinAttendanceRow> sampleRows({required bool editable}) => [
-    const KezinAttendanceRow(
+  static List<AttendanceRow> sampleRows({required bool editable}) => [
+    const AttendanceRow(
       id: 'author',
       personLabel: 'Айгерим',
       recordLabel: 'Отмечено',
@@ -66,7 +64,7 @@ abstract final class DesktopAttendanceFolder {
       createdAtLabel: '1 дек., 12:00',
       lockedLabel: 'Автоматическая отметка, только чтение',
     ),
-    const KezinAttendanceRow(
+    const AttendanceRow(
       id: 'dana',
       personLabel: 'Дана',
       recordLabel: 'Отмечено',
@@ -75,12 +73,12 @@ abstract final class DesktopAttendanceFolder {
       createdByLabel: 'Организатор Айгерим',
       createdAtLabel: '1 дек., 13:10',
     ),
-    KezinAttendanceRow(
+    AttendanceRow(
       id: 'marat',
       personLabel: 'Марат',
       recordLabel: 'Нет отметки',
       corrections: const [
-        KezinAttendanceCorrectionLine(
+        AttendanceCorrectionLine(
           actionLabel: 'Удалена',
           actorLabel: 'Модератор Дамир',
           timeLabel: '3 дек., 10:00',
@@ -90,9 +88,9 @@ abstract final class DesktopAttendanceFolder {
       ],
       actions: editable
           ? [
-              KezinButton(
+              DsButton(
                 label: 'Добавить отметку',
-                size: KezinButtonSize.small,
+                size: DsButtonSize.small,
                 expand: false,
                 onPressed: () {},
               ),
@@ -125,20 +123,20 @@ abstract final class DesktopAttendanceFolder {
             width: _width(context, tableWidths),
             child: SizedBox(
               height: tableHeight,
-              child: KezinAttendanceTable(
+              child: AttendanceTable(
                 rows: switch (state) {
                   'Editable' => sampleRows(editable: true),
                   'ReadOnly' => sampleRows(editable: false),
                   _ => const [],
                 },
                 labels: state == 'Editable' ? editableLabels : readOnlyLabels,
-                empty: const KezinTableMessage(
+                empty: const DsTableMessage(
                   title: 'Участников нет',
                   description: 'На встречу никто не записался.',
                 ),
                 loading: state == 'Loading',
                 error: state == 'Error'
-                    ? KezinTableMessage(
+                    ? DsTableMessage(
                         title: 'Не удалось загрузить посещаемость',
                         description: 'Проверьте соединение и повторите.',
                         actionLabel: 'Повторить',

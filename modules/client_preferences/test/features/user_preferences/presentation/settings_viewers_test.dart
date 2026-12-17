@@ -18,11 +18,11 @@ final _deletionPending = ClientViewer.deletionPending(
 );
 const _deleted = ClientViewer.deleted();
 
-Finder _row(String title) => find.widgetWithText(KezinSettingsRow, title);
+Finder _row(String title) => find.widgetWithText(DsSettingsRow, title);
 
-Finder _checkbox(String label) => find.widgetWithText(KezinCheckbox, label);
+Finder _checkbox(String label) => find.widgetWithText(DsCheckbox, label);
 
-Finder _action(String title) => find.widgetWithText(KezinListAction, title);
+Finder _action(String title) => find.widgetWithText(DsListAction, title);
 
 /// BRQ-02 S4 and the spec of Story 102.5: settings belong to a signed-in
 /// account. A guest never opens Settings (BRQ-14 viewers table: "Guest: open
@@ -108,7 +108,7 @@ List<ShownWhen<ClientViewer>> _matrix(ClientPreferencesLocalizations l10n) {
       'Sign-in prompt instead of settings',
       brq: 'BRQ-14 viewers table; BRQ-01 S11 (the wall for guests)',
       when: {_guest},
-      finder: () => find.byType(KezinAnswerPage),
+      finder: () => find.byType(DsAnswerPage),
     ),
   ];
 }
@@ -146,8 +146,8 @@ void main() {
       expect(calls.calls(FakeSettingsRemoteDataSource.updateSettingsOp), 0);
       expect(calls.calls(FakeSettingsRemoteDataSource.recordConsentOp), 0);
       expect(env.apiRequestsWithoutFake, isEmpty);
-      expect(find.byType(KezinCheckbox), findsNothing);
-      expect(find.byType(KezinSettingsRow), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
+      expect(find.byType(DsSettingsRow), findsNothing);
     });
 
     testWidgets('is offered the sign-in wall and nothing else', (tester) async {
@@ -155,7 +155,7 @@ void main() {
       final l10n = await loadPreferencesL10n(const Locale('en'));
       expect(find.text(l10n.settingsGuestTitle), findsOneWidget);
       await tester.tap(
-        find.widgetWithText(KezinButton, l10n.settingsGuestAction),
+        find.widgetWithText(DsButton, l10n.settingsGuestAction),
       );
       await settleClient(tester);
       expect(shell.authWallRequested, isTrue);
@@ -170,7 +170,7 @@ void main() {
         await pumpPreferences(tester, viewer);
         final l10n = await loadPreferencesL10n(const Locale('en'));
         // The server revoked every session (BRQ-02 R7): it answers 401.
-        expect(find.byType(KezinCheckbox), findsNothing);
+        expect(find.byType(DsCheckbox), findsNothing);
         expect(_row(l10n.settingsFeedTitle), findsNothing);
         expect(_row(l10n.settingsDownloadData), findsNothing);
         expect(_action(l10n.settingsDeleteAccount), findsNothing);

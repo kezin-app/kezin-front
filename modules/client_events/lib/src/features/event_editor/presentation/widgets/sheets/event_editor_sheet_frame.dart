@@ -33,17 +33,17 @@ class EventEditorSheetFrame extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => KezinBottomSheet<void>(
+  Widget build(BuildContext context) => DsBottomSheet<void>(
     title: title,
     showClose: false,
-    primaryAction: KezinOverlayAction(
+    primaryAction: DsOverlayAction(
       label: context.l10n.eventEditorDone,
       closes: false,
       onPressed: () => _done(context),
     ),
     // The slot of a sheet runs edge to edge; its sides are the content's.
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
+      padding: const EdgeInsets.symmetric(horizontal: DsSpacing.spacing16),
       child: child,
     ),
   );
@@ -58,8 +58,8 @@ class EventEditorSheetLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     label,
-    style: context.kezinText.titleSmall?.copyWith(
-      color: context.kezinColors.onSurface,
+    style: context.dsText.titleSmall?.copyWith(
+      color: context.dsColors.onSurface,
     ),
   );
 }
@@ -73,10 +73,10 @@ class EventEditorSheetNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     return Text(
       text,
-      style: context.kezinText.bodySmall?.copyWith(
+      style: context.dsText.bodySmall?.copyWith(
         color: error ? scheme.error : scheme.onSurfaceVariant,
       ),
     );

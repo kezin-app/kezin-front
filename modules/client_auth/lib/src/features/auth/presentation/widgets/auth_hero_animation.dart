@@ -4,7 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The welcome art of the phone sign-in screen (BRQ-01 S3), the looping
-/// motion version of `KezinAuthHero`: the badges float, the dotted routes
+/// motion version of `AuthHero`: the badges float, the dotted routes
 /// run to the meeting point, the point pulses and the sparkles twinkle.
 ///
 /// Painted in the colours of the current theme: the animation names every
@@ -18,9 +18,9 @@ class AuthHeroAnimation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     final roles = <String, Color>{
-      'brand': context.kezinBrand.brand,
+      'brand': context.dsBrand.brand,
       'tertiaryContainer': scheme.tertiaryContainer,
       'onSurface': scheme.onSurface,
       'surface': scheme.surface,
@@ -28,10 +28,10 @@ class AuthHeroAnimation extends StatelessWidget {
     };
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: KezinSize.authHero.width),
+        constraints: BoxConstraints(maxWidth: DsSize.authHero.width),
         child: ExcludeSemantics(
           child: AspectRatio(
-            aspectRatio: KezinSize.authHero.aspectRatio,
+            aspectRatio: DsSize.authHero.aspectRatio,
             child: Lottie.asset(
               Assets.clientAuth.animations.authHero,
               animate: !MediaQuery.disableAnimationsOf(context),

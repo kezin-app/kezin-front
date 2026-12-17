@@ -30,7 +30,7 @@ void main() {
         'the Add a term button',
         brq: 'BRQ-04 S5 step 1, R11; BRQ-13 4.2',
         when: editors,
-        finder: () => find.widgetWithText(KezinButton, l10n.stopWordsAdd),
+        finder: () => find.widgetWithText(DsButton, l10n.stopWordsAdd),
       ),
       ShownWhen(
         'the Actions column',
@@ -42,13 +42,13 @@ void main() {
         'Edit buttons',
         brq: 'BRQ-04 S5, R11; BRQ-13 4.2',
         when: editors,
-        finder: () => find.widgetWithText(KezinButton, l10n.stopWordEdit),
+        finder: () => find.widgetWithText(DsButton, l10n.stopWordEdit),
       ),
       ShownWhen(
         'Remove buttons',
         brq: 'BRQ-04 S5, R11; BRQ-13 4.2',
         when: editors,
-        finder: () => find.widgetWithText(KezinButton, l10n.stopWordRemove),
+        finder: () => find.widgetWithText(DsButton, l10n.stopWordRemove),
       ),
     ];
     for (final role in AdminStaffRole.values) {
@@ -66,11 +66,11 @@ void main() {
         // Eight seeded terms, a row each with both buttons for an editor.
         if (editors.contains(role)) {
           expect(
-            find.widgetWithText(KezinButton, l10n.stopWordEdit),
+            find.widgetWithText(DsButton, l10n.stopWordEdit),
             findsNWidgets(8),
           );
           expect(
-            find.widgetWithText(KezinButton, l10n.stopWordRemove),
+            find.widgetWithText(DsButton, l10n.stopWordRemove),
             findsNWidgets(8),
           );
         }

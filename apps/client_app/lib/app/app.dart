@@ -60,8 +60,8 @@ class App extends StatelessWidget {
                           RouteEntryObserver(routeEntryGate),
                         ],
                       ),
-                      theme: KezinTheme.light(),
-                      darkTheme: KezinTheme.dark(),
+                      theme: DsTheme.light(),
+                      darkTheme: DsTheme.dark(),
                       themeMode: themeMode,
                       localizationsDelegates:
                           AppLocalizationConfig.appLocalizationsDelegates,

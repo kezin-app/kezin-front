@@ -26,49 +26,49 @@ class EventReviewSection extends StatelessWidget {
     final l10n = context.l10n;
     final review = event.review;
     final caseId = review.reviewCaseId;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.eventSectionReview,
       trailing: caseId == null
           ? null
-          : KezinButton(
+          : DsButton(
               label: l10n.eventOpenReviewCase,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: () => context.openAdminPath(
                 AdminModerationPaths.caseOf(caseId),
               ),
             ),
-      child: KezinCaseFacts(
+      child: CaseFacts(
         facts: [
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewReasons,
             value: review.reasons.isEmpty
                 ? l10n.eventsEmptyValue
                 : review.reasons.map((item) => item.label(l10n)).join(', '),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewAlways,
             value: review.alwaysReview ? l10n.eventYes : l10n.eventNo,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewRequested,
             value: formatter.dateTimeOrDash(review.requestedAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewTarget,
             value: formatter.dateTimeOrDash(review.targetDueAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewMaximum,
             value: formatter.dateTimeOrDash(review.dueAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewPostFlag,
             value: review.postReviewFlagged ? l10n.eventYes : l10n.eventNo,
             isAlert: review.postReviewFlagged,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.eventReviewRound,
             value: formatter.count(event.reviewRound),
           ),

@@ -72,7 +72,7 @@ void main() {
   group('the viewfinder', () {
     testWidgets('shows the camera frame with the hint', (tester) async {
       await pump(tester, going);
-      expect(find.byType(KezinQrScannerFrame), findsOneWidget);
+      expect(find.byType(QrScannerFrame), findsOneWidget);
       expect(find.text(l10n.scannerHint), findsOneWidget);
       expect(camera.starts, 1);
     });
@@ -187,7 +187,7 @@ void main() {
       await scan(tester, 'junk');
       await tester.tap(find.text(l10n.scannerScanAgain));
       await settleClient(tester);
-      expect(find.byType(KezinQrScannerFrame), findsOneWidget);
+      expect(find.byType(QrScannerFrame), findsOneWidget);
       await scan(tester, token());
       expect(find.text(l10n.scannerDoneTitle), findsOneWidget);
     });
@@ -374,7 +374,7 @@ void main() {
       await offer(tester);
       await tester.tap(find.text(l10n.scannerCancel));
       await settleClient(tester);
-      expect(find.byType(KezinQrScannerFrame), findsOneWidget);
+      expect(find.byType(QrScannerFrame), findsOneWidget);
       expect(server.hasRecord('e-1', 'stranger-1'), isFalse);
     });
 
@@ -519,7 +519,7 @@ void main() {
       await settleClient(tester);
       camera.emit(token());
       await settleClient(tester);
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
 
     testClientLayouts('scanner camera denied', (tester, layout) async {
@@ -535,7 +535,7 @@ void main() {
         path: ClientAttendancePaths.scannerOf('e-1'),
       );
       await settleClient(tester);
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
   });
 }

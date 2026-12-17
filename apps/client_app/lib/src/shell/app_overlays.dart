@@ -68,7 +68,7 @@ class _AppOverlaysState extends State<AppOverlays> {
   @override
   Widget build(BuildContext context) => DebugOverlay(
     navigatorKey: widget.router.navigatorKey,
-    bannerColor: context.kezinColors.primary,
+    bannerColor: context.dsColors.primary,
     environment: Env.flavor,
     child: MandatoryUpdateOverlay(
       child: MaintenanceOverlay(

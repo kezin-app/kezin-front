@@ -23,7 +23,7 @@ const _list = FakeEventRemoteDataSource.listOp;
 AdminEventsLocalizations _l10n(Locale locale) =>
     lookupAdminEventsLocalizations(locale);
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _button(String label) => find.widgetWithText(DsButton, label);
 
 /// Text and control rules of the events screens (CLAUDE.md rules 4 and
 /// Design; BRQ-13 R12, NFR-06): no forbidden words, consents and flags are
@@ -54,18 +54,18 @@ void main() {
       ) async {
         await pumpEvents(tester, role: AdminStaffRole.admin, path: listPath);
         final l10n = _l10n(const Locale('en'));
-        final before = find.byType(KezinStatusLabel).evaluate().length;
+        final before = find.byType(DsStatusLabel).evaluate().length;
         await tester.tap(_button(l10n.eventsFilters));
         await settleAdmin(tester);
         await tester.tap(
           find.widgetWithText(
-            KezinChoiceChip,
+            DsChoiceChip,
             EventLifecycle.draft.label(l10n),
           ),
         );
         await tester.pump();
         expect(FakeCallControl.instance.calls(_list), 1);
-        expect(find.byType(KezinStatusLabel).evaluate().length, before);
+        expect(find.byType(DsStatusLabel).evaluate().length, before);
       },
     );
 
@@ -76,7 +76,7 @@ void main() {
       final l10n = _l10n(const Locale('en'));
       await tester.tap(_button(l10n.eventsFilters));
       await settleAdmin(tester);
-      expect(find.byType(KezinCheckbox), findsOneWidget);
+      expect(find.byType(DsCheckbox), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
     });
 
@@ -88,7 +88,7 @@ void main() {
       await tester.tap(_button(l10n.eventsFilters));
       await settleAdmin(tester);
       await tester.tap(
-        find.widgetWithText(KezinCheckbox, l10n.eventsFilterPostReviewFlagged),
+        find.widgetWithText(DsCheckbox, l10n.eventsFilterPostReviewFlagged),
       );
       await tester.pump();
       await tester.tap(_button(l10n.eventsFiltersApply));
@@ -106,7 +106,7 @@ void main() {
       final l10n = _l10n(const Locale('en'));
       await tester.enterText(
         find.descendant(
-          of: find.byType(KezinSearchBar),
+          of: find.byType(DsSearchBar),
           matching: find.byType(EditableText),
         ),
         'x' * 81,
@@ -149,7 +149,7 @@ void main() {
         );
         tester.view.physicalSize = pageAt1440;
         await settleAdmin(tester);
-        expectNoSidewaysScroll(tester, find.byType(KezinTable<EventSummary>));
+        expectNoSidewaysScroll(tester, find.byType(DsTable<EventSummary>));
         expect(tester.takeException(), isNull);
       });
 
@@ -166,7 +166,7 @@ void main() {
         await settleAdmin(tester);
         expectNoSidewaysScroll(
           tester,
-          find.byType(KezinTable<KezinAttendanceRow>),
+          find.byType(DsTable<AttendanceRow>),
         );
         expect(tester.takeException(), isNull);
       });
@@ -183,11 +183,11 @@ void main() {
       await tester.tap(find.text('Weekend meetup 26'));
       await settleAdmin(tester);
       final l10n = _l10n(const Locale('en'));
-      expect(find.byType(KezinTabs), findsOneWidget);
+      expect(find.byType(DsTabs), findsOneWidget);
       await tester.tap(find.text(l10n.eventBack));
       await settleAdmin(tester);
-      expect(find.byType(KezinTabs), findsNothing);
-      expect(find.byType(KezinTable<EventSummary>), findsOneWidget);
+      expect(find.byType(DsTabs), findsNothing);
+      expect(find.byType(DsTable<EventSummary>), findsOneWidget);
     });
   });
 
@@ -198,11 +198,11 @@ void main() {
     final l10n = _l10n(const Locale('en'));
     await tester.tap(_button(l10n.eventsFilters));
     await settleAdmin(tester);
-    expect(find.byType(KezinDesktopFilterPanel), findsOneWidget);
+    expect(find.byType(DesktopFilterPanel), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await settleAdmin(tester);
-    expect(find.byType(KezinDesktopFilterPanel), findsNothing);
-    final button = tester.widget<KezinButton>(_button(l10n.eventsFilters));
+    expect(find.byType(DesktopFilterPanel), findsNothing);
+    final button = tester.widget<DsButton>(_button(l10n.eventsFilters));
     expect(button.focusNode?.hasFocus, isTrue);
   });
 
@@ -239,7 +239,7 @@ void main() {
       final l10n = _l10n(const Locale('en'));
       await tester.tap(_button(l10n.attendanceAdd).first);
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
       expect(find.byType(Switch), findsNothing);
       await expectMeetsWcagAa(tester);
     });

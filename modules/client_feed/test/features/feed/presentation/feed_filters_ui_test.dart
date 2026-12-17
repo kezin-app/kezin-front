@@ -18,11 +18,11 @@ const _tall = Size(360, 4000);
 FakeFeedRemoteDataSource get _feed => sl<FakeFeedRemoteDataSource>();
 
 Finder _filterButton() => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.icon == KezinIcons.filter,
+  (widget) => widget is DsIconButton && widget.icon == DsIcons.filter,
 );
 
 Finder _inSheet(Finder matching) => find.descendant(
-  of: find.byType(KezinMobileFilterPanel),
+  of: find.byType(MobileFilterPanel),
   matching: matching,
 );
 
@@ -61,10 +61,10 @@ List<FakeFeedEvent> _events() => [
 /// Whether "Reset" of the sheet can be tapped (the draft differs from none).
 bool _resetEnabled(WidgetTester tester, ClientFeedLocalizations l10n) =>
     tester
-        .widget<KezinButton>(
+        .widget<DsButton>(
           find.ancestor(
             of: find.text(l10n.filtersReset),
-            matching: find.byType(KezinButton),
+            matching: find.byType(DsButton),
           ),
         )
         .onPressed !=
@@ -148,7 +148,7 @@ void main() {
         await _openSheet(tester);
         expect(find.text(l10n.filtersApplyCount(3)), findsOneWidget);
         // Free seats on: the number goes, then the new one comes.
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await tester.pump();
         expect(find.text(l10n.filtersApply), findsOneWidget);
         expect(find.text(l10n.filtersApplyCount(3)), findsNothing);
@@ -177,14 +177,14 @@ void main() {
           'and one chip (AC12)', (tester) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await settleClient(tester);
         await _apply(tester, l10n.filtersApplyCount(2));
         expect(find.text('Open run'), findsOneWidget);
         expect(find.text('Full run'), findsNothing);
         expect(_feed.listRequests.last.hasFreeSeats, isTrue);
-        expect(find.byType(KezinInputChip), findsOneWidget);
-        expect(find.byType(KezinBadge), findsOneWidget);
+        expect(find.byType(DsInputChip), findsOneWidget);
+        expect(find.byType(DsBadge), findsOneWidget);
       });
 
       testWidgets('2 active filters: the button says 2, two removable chips '
@@ -196,7 +196,7 @@ void main() {
         await tester.tap(_inSheet(find.text(l10n.filtersLanguageEn)));
         await settleClient(tester);
         await _apply(tester, l10n.filtersApplyCount(1));
-        expect(find.byType(KezinInputChip), findsNWidgets(2));
+        expect(find.byType(DsInputChip), findsNWidgets(2));
         expect(
           find.bySemanticsLabel(l10n.filtersButtonCount(2)),
           findsOneWidget,
@@ -210,13 +210,13 @@ void main() {
         await tester.tap(
           find
               .descendant(
-                of: find.byType(KezinInputChip).first,
+                of: find.byType(DsInputChip).first,
                 matching: find.byType(GestureDetector),
               )
               .last,
         );
         await settleClient(tester);
-        expect(find.byType(KezinInputChip), findsOneWidget);
+        expect(find.byType(DsInputChip), findsOneWidget);
         expect(_feed.listRequests.length, greaterThan(before));
       });
 
@@ -251,14 +251,14 @@ void main() {
         await settleClient(tester);
         expect(find.text(l10n.filtersDateRangeTitle), findsOneWidget);
         expect(
-          find.byType(KezinMobileFilterPanel),
+          find.byType(MobileFilterPanel),
           findsOneWidget,
           reason: 'the sheet is still under the picker',
         );
         await tester.tap(find.text(l10n.filtersDateRangeCancel));
         await settleClient(tester);
         expect(find.text(l10n.filtersDateRangeTitle), findsNothing);
-        expect(find.byType(KezinMobileFilterPanel), findsOneWidget);
+        expect(find.byType(MobileFilterPanel), findsOneWidget);
       });
 
       testWidgets('Reset clears the draft; Close applies nothing', (
@@ -266,28 +266,28 @@ void main() {
       ) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await settleClient(tester);
         expect(_resetEnabled(tester, l10n), isTrue);
         await tester.tap(find.text(l10n.filtersReset));
         await settleClient(tester);
         expect(_resetEnabled(tester, l10n), isFalse);
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await settleClient(tester);
         final before = _feed.listRequests.length;
         // Close: the sheet's close button, nothing is applied.
         await tester.tap(
           find
               .descendant(
-                of: find.byType(KezinMobileFilterPanel),
-                matching: find.byType(KezinIconButton),
+                of: find.byType(MobileFilterPanel),
+                matching: find.byType(DsIconButton),
               )
               .first,
         );
         await settleClient(tester);
-        expect(find.byType(KezinMobileFilterPanel), findsNothing);
+        expect(find.byType(MobileFilterPanel), findsNothing);
         expect(_feed.listRequests.length, before, reason: 'nothing applied');
-        expect(find.byType(KezinInputChip), findsNothing);
+        expect(find.byType(DsInputChip), findsNothing);
         expect(find.text('Full run'), findsOneWidget);
       });
 
@@ -296,11 +296,11 @@ void main() {
       ) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await settleClient(tester);
         await _apply(tester, l10n.filtersApplyCount(2));
         await pumpFeed(tester, size: _tall);
-        expect(find.byType(KezinInputChip), findsOneWidget);
+        expect(find.byType(DsInputChip), findsOneWidget);
         expect(find.text('Full run'), findsNothing);
       });
 
@@ -308,14 +308,14 @@ void main() {
           'cached page that ignores it (D5)', (tester) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch).last);
+        await tester.tap(find.byType(DsSwitch).last);
         await settleClient(tester);
         FakeCallControl.instance.failNextOffline(
           FakeFeedRemoteDataSource.listOp,
         );
         await _apply(tester, l10n.filtersApplyCount(2));
         expect(find.text(l10n.feedOfflineTitle), findsOneWidget);
-        expect(find.byType(KezinEventCard), findsNothing);
+        expect(find.byType(EventCard), findsNothing);
       });
 
       testWidgets('the options that cannot load: the sheet shows the error '
@@ -333,8 +333,8 @@ void main() {
         await expectActionLoadsOnItsButton(
           tester,
           button: find.descendant(
-            of: find.byType(KezinStateView),
-            matching: find.byType(KezinButton),
+            of: find.byType(DsStateView),
+            matching: find.byType(DsButton),
           ),
           operation: FakeCatalogRemoteDataSource.categoriesOp,
         );
@@ -362,7 +362,7 @@ void main() {
       _feed.seed(_events());
       await layout.pump(tester, routes: feedTestRoutes, path: feedTestPath);
       await _openSheet(tester);
-      expect(find.byType(KezinMobileFilterPanel), findsOneWidget);
+      expect(find.byType(MobileFilterPanel), findsOneWidget);
     });
   });
 }

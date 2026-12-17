@@ -25,39 +25,39 @@ class PlaceFacts extends StatelessWidget {
     final hasHours = place.weeklyHours.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (accessRows.isNotEmpty) ...[
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPlaceAccessRules,
             description: asOf,
           ),
-          KezinListGroup(children: accessRows),
+          DsListGroup(children: accessRows),
         ],
         if (hasHours || accessRows.isEmpty)
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPlaceWeeklyHours,
             description: accessRows.isEmpty ? asOf : null,
           ),
         if (hasHours)
-          KezinListGroup(
+          DsListGroup(
             children: [
               for (final days in placeWeekGroups(place.weeklyHours))
-                KezinSettingsRow(
+                DsSettingsRow(
                   title: placeWeekdaysText(context, days),
                   value: days.intervals.isEmpty
                       ? l10n.eventPlaceDayClosed
                       : placeIntervalsText(days.intervals),
                   valueMaxLines: null,
-                  accessory: KezinSettingsAccessory.none,
+                  accessory: DsSettingsAccessory.none,
                 ),
             ],
           )
         else if (accessRows.isEmpty)
           Text(
             l10n.eventPlaceHoursUnknown,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurface,
+            style: context.dsText.bodyMedium?.copyWith(
+              color: context.dsColors.onSurface,
             ),
           ),
       ],
@@ -66,15 +66,15 @@ class PlaceFacts extends StatelessWidget {
 }
 
 /// The rows of the rules the catalog knows; an unknown rule has none.
-List<KezinSettingsRow> _accessRows(BuildContext context, PlaceAccess access) {
+List<DsSettingsRow> _accessRows(BuildContext context, PlaceAccess access) {
   final l10n = context.l10n;
   final pass = access.passRequired;
   return [
     for (final (icon, title, value) in [
-      (KezinIcons.plansOutline, l10n.eventPlaceSeason, access.seasonText),
-      (KezinIcons.person, l10n.eventPlaceEntry, access.entryText),
+      (DsIcons.plansOutline, l10n.eventPlaceSeason, access.seasonText),
+      (DsIcons.person, l10n.eventPlaceEntry, access.entryText),
       (
-        KezinIcons.info,
+        DsIcons.info,
         l10n.eventPlacePass,
         pass == null
             ? null
@@ -84,12 +84,12 @@ List<KezinSettingsRow> _accessRows(BuildContext context, PlaceAccess access) {
       ),
     ])
       if (value != null && value.isNotEmpty)
-        KezinSettingsRow(
+        DsSettingsRow(
           leadingIcon: icon,
           title: title,
           // Under the title: the rules are free text, often a sentence.
           description: value,
-          accessory: KezinSettingsAccessory.none,
+          accessory: DsSettingsAccessory.none,
         ),
   ];
 }

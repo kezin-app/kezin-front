@@ -270,7 +270,7 @@ void main() {
           ],
           child: MaterialApp.router(
             routerConfig: router.config(),
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates:
                 AppLocalizationConfig.appLocalizationsDelegates,
@@ -320,7 +320,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expectRouteShown(router, AuthWrapperRoute.name);
-    expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
+    expect(find.widgetWithText(DsAppBar, 'Sign in'), findsOneWidget);
 
     // The user signs in again: the flow closes onto the same screen.
     expect(coordinator.completeReSignIn(), isTrue);
@@ -330,7 +330,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expectRouteGone(router, AuthWrapperRoute.name);
-    expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
+    expect(find.widgetWithText(DsAppBar, 'Sign in'), findsNothing);
     expect(find.text('My meetup'), findsOneWidget);
     expect(
       tester.state(find.byType(MainNavigationScreen, skipOffstage: false)),

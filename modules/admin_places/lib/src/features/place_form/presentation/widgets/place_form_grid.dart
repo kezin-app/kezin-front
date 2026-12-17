@@ -8,13 +8,13 @@ class PlaceFormGrid extends StatelessWidget {
   const PlaceFormGrid({required this.children, super.key, this.columns = 3})
     : assert(columns > 0, 'A grid needs a column');
 
-  static const double _gap = KezinSpacing.spacing16;
+  static const double _gap = DsSpacing.spacing16;
 
   /// The readable width of the form: three fields of the default width.
-  static const double maxWidth = 3 * KezinSize.fieldDefaultWidth + 2 * _gap;
+  static const double maxWidth = 3 * DsSize.fieldDefaultWidth + 2 * _gap;
 
   /// The width of a field that takes two columns, for example the address.
-  static const double twoColumns = 2 * KezinSize.fieldDefaultWidth + _gap;
+  static const double twoColumns = 2 * DsSize.fieldDefaultWidth + _gap;
 
   final List<Widget> children;
   final int columns;
@@ -23,7 +23,7 @@ class PlaceFormGrid extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final fitting =
-          ((constraints.maxWidth + _gap) / (KezinSize.fieldMinWidth + _gap))
+          ((constraints.maxWidth + _gap) / (DsSize.fieldMinWidth + _gap))
               .floor()
               .clamp(1, columns);
       // Rounded down, so a fraction of a pixel never wraps the last column.
@@ -31,7 +31,7 @@ class PlaceFormGrid extends StatelessWidget {
           .floorToDouble();
       return Wrap(
         spacing: _gap,
-        runSpacing: KezinSpacing.spacing16,
+        runSpacing: DsSpacing.spacing16,
         children: [
           for (final child in children) SizedBox(width: width, child: child),
         ],

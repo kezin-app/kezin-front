@@ -208,7 +208,7 @@ void main() {
     answer(Right(searchPage([summary('1')])));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Refresh'));
+    await tester.tap(find.widgetWithText(DsButton, 'Refresh'));
     await settle(tester);
 
     verify(
@@ -223,7 +223,7 @@ void main() {
     await pump(tester);
 
     answer(const Left(NoConnectionFailure(source: 'test')));
-    await tester.tap(find.widgetWithText(KezinButton, 'Refresh'));
+    await tester.tap(find.widgetWithText(DsButton, 'Refresh'));
     await settle(tester);
 
     expect(find.text('Aigerim S.'), findsOneWidget);
@@ -249,11 +249,11 @@ void main() {
     answer(Right(searchPage([summary('1')])));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinChoiceChip, 'Phone'));
+    await tester.tap(find.widgetWithText(DsChoiceChip, 'Phone'));
     await settle(tester);
     await tester.enterText(find.byType(EditableText), '+77010000001');
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Search'));
+    await tester.tap(find.widgetWithText(DsButton, 'Search'));
     await settle(tester);
 
     verify(
@@ -275,7 +275,7 @@ void main() {
     await pump(tester);
 
     final chips = tester
-        .widgetList<KezinChoiceChip>(find.byType(KezinChoiceChip))
+        .widgetList<DsChoiceChip>(find.byType(DsChoiceChip))
         .toList();
     expect(chips.map((c) => c.label), [
       'Automatic',
@@ -293,17 +293,17 @@ void main() {
     answer(Right(searchPage([summary('1')])));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
-    expect(find.byType(KezinDesktopFilterPanel), findsOneWidget);
-    expect(find.byType(KezinAdminUserFilterContent), findsOneWidget);
+    expect(find.byType(DesktopFilterPanel), findsOneWidget);
+    expect(find.byType(AdminUserFilterContent), findsOneWidget);
     expect(find.text('User status'), findsOneWidget);
     expect(find.text('All statuses'), findsOneWidget);
     expect(find.text('Active'), findsWidgets);
 
     await tester.tap(find.text('Blocked'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
 
     verify(
@@ -313,7 +313,7 @@ void main() {
         ),
       ),
     ).called(1);
-    expect(find.widgetWithText(KezinButton, 'Filters (1)'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Filters (1)'), findsOneWidget);
   });
 
   testWidgets('Reset in the filter panel goes back to all statuses', (
@@ -321,20 +321,18 @@ void main() {
   ) async {
     answer(Right(searchPage([summary('1')])));
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
 
     expect(
-      tester
-          .widget<KezinButton>(find.widgetWithText(KezinButton, 'Reset'))
-          .onPressed,
+      tester.widget<DsButton>(find.widgetWithText(DsButton, 'Reset')).onPressed,
       isNull,
     );
     await tester.tap(find.text('Blocked'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Reset'));
+    await tester.tap(find.widgetWithText(DsButton, 'Reset'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
 
     verify(

@@ -21,7 +21,7 @@ void main() {
       final l10n = analyticsL10n(locale);
 
       Finder button(String label) => find.byWidgetPredicate(
-        (widget) => widget is KezinButton && widget.semanticLabel == label,
+        (widget) => widget is DsButton && widget.semanticLabel == label,
       );
 
       Future<MockCsvFileSaver> open(WidgetTester tester) async {
@@ -88,7 +88,7 @@ void main() {
         await open(tester);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.analyticsRefresh),
+          button: find.widgetWithText(DsButton, l10n.analyticsRefresh),
           operation: FakeMetricsRemoteDataSource.weeklyOp,
         );
       });
@@ -97,7 +97,7 @@ void main() {
         await open(tester);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.analyticsRefresh),
+          button: find.widgetWithText(DsButton, l10n.analyticsRefresh),
           operation: FakeMetricsRemoteDataSource.weeklyOp,
           failWith: failure,
         );

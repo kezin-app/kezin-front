@@ -7,7 +7,7 @@ import 'package:core/core.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The users list as a `KezinTable` (BRQ-13 S3 step 1): display name, masked
+/// The users list as a `DsTable` (BRQ-13 S3 step 1): display name, masked
 /// phone (the last four digits only, R7), status and registration time. A
 /// row calls [onUserTap]. Loading (skeletons without rows, a progress line
 /// while rows stay), empty and error states, the [header] and the
@@ -47,10 +47,10 @@ class UsersListView extends StatelessWidget {
     final failure = this.failure;
     final offline = failure is NoConnectionFailure;
     final refusal = failure?.searchRefusalText(l10n);
-    return KezinTable<AdminUserSummary>(
+    return DsTable<AdminUserSummary>(
       rows: users,
       loading: loading,
-      empty: KezinTableMessage(
+      empty: DsTableMessage(
         title: l10n.usersEmptyTitle,
         description: searching
             ? l10n.usersEmptyFilteredDescription
@@ -58,7 +58,7 @@ class UsersListView extends StatelessWidget {
       ),
       error: failure == null
           ? null
-          : KezinTableMessage(
+          : DsTableMessage(
               title: offline
                   ? l10n.usersOfflineTitle
                   : refusal == null
@@ -74,34 +74,34 @@ class UsersListView extends StatelessWidget {
       header: header,
       onRowTap: onUserTap,
       columns: [
-        KezinTableColumn(
+        DsTableColumn(
           label: l10n.usersColumnName,
           width: 180,
           flex: 2,
           cellBuilder: (context, user) =>
-              KezinTableCell.text(user.displayName ?? l10n.usersErasedName),
+              DsTableCell.text(user.displayName ?? l10n.usersErasedName),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: l10n.usersColumnPhone,
           width: 130,
           flex: 1,
           cellBuilder: (context, user) {
             final last4 = user.phoneLast4;
-            return KezinTableCell.text(
+            return DsTableCell.text(
               last4 == null ? l10n.usersNoPhone : l10n.usersPhoneMasked(last4),
             );
           },
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: l10n.usersColumnStatus,
           width: 180,
           cellBuilder: (context, user) =>
-              KezinTableCell.status(UserStatusChip(status: user.status)),
+              DsTableCell.status(UserStatusChip(status: user.status)),
         ),
-        KezinTableColumn(
+        DsTableColumn(
           label: l10n.usersColumnRegistered,
           width: 190,
-          cellBuilder: (context, user) => KezinTableCell.date(
+          cellBuilder: (context, user) => DsTableCell.date(
             format.dateTime(user.createdAt),
           ),
         ),

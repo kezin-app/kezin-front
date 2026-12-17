@@ -7,7 +7,7 @@ enum CoverArtRole { outlineVariant, brand }
 
 /// The colours of the unmodified Figma SVG export of the default cover
 /// art (`Mountains`, read 2026-11-20): `Outline Variant` and `Brand` of
-/// the `Light` mode. `KezinCoverArt` paints each in the colour of the
+/// the `Light` mode. `DsCoverArt` paints each in the colour of the
 /// current theme.
 abstract final class CoverArtColors {
   /// Opaque ARGB of an exported `Light` colour → its theme role.
@@ -18,8 +18,8 @@ abstract final class CoverArtColors {
 
   /// The colour each exported colour is painted in under [context].
   static Map<int, Color> resolve(BuildContext context) {
-    final scheme = context.kezinColors;
-    final brand = context.kezinBrand.brand;
+    final scheme = context.dsColors;
+    final brand = context.dsBrand.brand;
     Color paint(CoverArtRole role) => switch (role) {
       CoverArtRole.outlineVariant => scheme.outlineVariant,
       CoverArtRole.brand => brand,

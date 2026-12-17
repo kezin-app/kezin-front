@@ -5,15 +5,15 @@ import 'package:material_ui/material_ui.dart';
 
 /// Opens the country list of the phone field over the whole app; null
 /// when it was closed without a choice.
-Future<KezinCountry?> pickAuthCountry(
+Future<DsCountry?> pickAuthCountry(
   BuildContext context, {
-  required KezinCountry selected,
-}) => KezinBottomSheet.show<KezinCountry>(
+  required DsCountry selected,
+}) => DsBottomSheet.show<DsCountry>(
   context,
   useRootNavigator: true,
-  builder: (sheetContext) => KezinBottomSheet<KezinCountry>(
+  builder: (sheetContext) => DsBottomSheet<DsCountry>(
     title: context.l10n.authCountryTitle,
-    child: KezinCountryList(
+    child: DsCountryList(
       selected: selected,
       onSelected: (country) => Navigator.of(sheetContext).pop(country),
     ),

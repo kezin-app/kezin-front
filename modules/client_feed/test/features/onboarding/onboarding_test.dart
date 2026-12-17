@@ -326,7 +326,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: Locale(locale),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientFeedLocalizations.delegate,
@@ -402,7 +402,7 @@ void main() {
       expect(find.text('No connection'), findsOneWidget);
       expect(
         tester
-            .widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'))
+            .widget<DsButton>(find.widgetWithText(DsButton, 'Try again'))
             .loading,
         isTrue,
       );

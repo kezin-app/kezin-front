@@ -115,7 +115,7 @@ Future<ClientTestRouter> _pump(
 Finder _blocksBack() =>
     find.byWidgetPredicate((widget) => widget is PopScope && !widget.canPop);
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _button(String label) => find.widgetWithText(DsButton, label);
 
 final _matrix = <ShownWhen<ClientViewer>>[
   ShownWhen(
@@ -226,7 +226,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester, _suspendedWithAppeal);
-      expect(find.byType(KezinAppBar), findsNothing);
+      expect(find.byType(DsAppBar), findsNothing);
       expect(_blocksBack(), findsOneWidget);
     });
 
@@ -241,9 +241,7 @@ void main() {
     testWidgets('Sign out is the main action when there is nothing to '
         'appeal', (tester) async {
       await _pump(tester, _bannedBare);
-      final primary = tester
-          .widgetList<KezinButton>(find.byType(KezinButton))
-          .first;
+      final primary = tester.widgetList<DsButton>(find.byType(DsButton)).first;
       expect(primary.label, _en.accountRestrictedSignOut);
     });
 
@@ -481,7 +479,7 @@ void main() {
         final env = await ClientFakeEnvironment.create(viewer: viewer);
         addTearDown(env.dispose);
         await layout.pump(tester, routes: _hostRoutes, path: '/host');
-        expect(find.byType(KezinAnswerPage), findsOneWidget);
+        expect(find.byType(DsAnswerPage), findsOneWidget);
       });
     }
 
@@ -511,7 +509,7 @@ void main() {
         ],
         path: '/state',
       );
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
   });
 }

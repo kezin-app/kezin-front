@@ -241,7 +241,7 @@ void main() {
       find.text(l10n.queueDeadlineOverdue).first,
     );
     final scheme = Theme.of(
-      tester.element(find.byType(KezinStatusLabel).first),
+      tester.element(find.byType(DsStatusLabel).first),
     ).colorScheme;
     expect(marker.style?.color, scheme.error);
   });
@@ -257,7 +257,7 @@ void main() {
       find.text(l10n.caseTitle('C-2026-0431')),
     );
     final scheme = Theme.of(
-      tester.element(find.byType(KezinStatusLabel).first),
+      tester.element(find.byType(DsStatusLabel).first),
     ).colorScheme;
     expect(heading.style?.color, isNot(scheme.error));
   });
