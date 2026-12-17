@@ -454,17 +454,72 @@ void main() {
   group('modes', () {
     setUp(() => write('modules/demo/lib/a.dart', 'class AcmeA {}\n'));
 
-    test('report mode exits 0 and prints the words and the summary', () {
+    test('a brand word fails the check: summary, findings and how to fix', () {
       final result = run();
 
-      expect(result.code, 0);
+      expect(result.code, 1);
       expect(
         result.out,
         contains('Brand words (from config/brand/brand.production.json): acme'),
       );
       expect(result.out, contains('By category'));
       expect(result.out, contains('By package'));
-      expect(result.out, isNot(contains('Occurrences (file:line:column')));
+      // A failing run lists the findings without --details.
+      expect(
+        result.out,
+        contains('modules/demo/lib/a.dart:1:7 [ident] class AcmeA {}'),
+      );
+      expect(result.err, contains('1 brand word(s) found outside config/'));
+      expect(result.err, contains('BrandConfig'));
+      expect(result.err, contains('config/brand/brand.<flavor>.json'));
+      expect(result.err, contains('config/brand/allow_list.json'));
+      expect(result.err, contains('with a reason'));
+    });
+
+    test('a brand word in a string, an ARB message and a file name each '
+        'fail with a hint', () {
+      File('${root.path}/modules/demo/lib/a.dart').deleteSync();
+      for (final (path, content) in [
+        ('modules/demo/lib/s.dart', "const t = 'Welcome to Acme';\n"),
+        (
+          'modules/demo/lib/l10n/app_en.arb',
+          '{"hello": "Hello from Acme"}\n',
+        ),
+        ('modules/demo/lib/acme_card.dart', 'class Card {}\n'),
+      ]) {
+        write(path, content);
+        final result = run();
+
+        expect(result.code, 1, reason: path);
+        expect(result.out, contains(path), reason: path);
+        expect(result.err, contains('How to fix'), reason: path);
+        File('${root.path}/$path').deleteSync();
+      }
+    });
+
+    test('a clean repository passes', () {
+      File('${root.path}/modules/demo/lib/a.dart')
+          .writeAsStringSync('class A {}\n');
+
+      final result = run();
+
+      expect(result.code, 0);
+      expect(result.out, contains('No brand word found outside config/'));
+      expect(result.err, isEmpty);
+    });
+
+    test('a failing run lists 25 findings, --details lists all', () {
+      write(
+        'modules/demo/lib/many.dart',
+        '${List.generate(30, (i) => 'class Acme$i {}').join('\n')}\n',
+      );
+
+      final short = run();
+      final full = run(['--details']);
+
+      expect(short.out, contains('... 6 more (run with --details'));
+      expect(full.out, isNot(contains('more (run with --details')));
+      expect(full.code, 1);
     });
 
     test('--details lists file, line and category', () {
@@ -476,15 +531,11 @@ void main() {
       );
     });
 
-    test('--fail exits 1 when a word is found and 0 when none is', () {
-      final failing = run(['--fail']);
-      File('${root.path}/modules/demo/lib/a.dart')
-          .writeAsStringSync('class A {}\n');
-      final passing = run(['--fail']);
+    test('--fail is gone: the check always fails on a finding', () {
+      final result = run(['--fail']);
 
-      expect(failing.code, 1);
-      expect(failing.err, contains('brand word(s) found'));
-      expect(passing.code, 0);
+      expect(result.code, 64);
+      expect(result.err, contains('Unknown argument: --fail'));
     });
 
     test(
@@ -661,9 +712,11 @@ void main() {
 
       final result = run();
 
-      expect(result.out, contains('matched nothing'));
-      expect(result.out, contains('gone.acme.kz'));
-      expect(result.out, contains('modules/demo/lib/gone.dart'));
+      expect(result.code, 1);
+      expect(result.err, contains('2 allow-list entries'));
+      expect(result.err, contains('match nothing'));
+      expect(result.err, contains('gone.acme.kz'));
+      expect(result.err, contains('modules/demo/lib/gone.dart'));
     });
 
     test('the allow-list of the repository is exact: every entry has a '
@@ -692,7 +745,7 @@ void main() {
     });
   });
 
-  test('the real repository runs in report mode and exits 0', () async {
+  test('the real repository passes the check', () async {
     final result = await runDartScript(
       workspace,
       'tool/validation/check_brand.dart',
@@ -700,15 +753,128 @@ void main() {
     );
 
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
-    // With no finding left the report has no category table.
-    expect(result.stdout, contains('Brand words (from'));
+    expect(result.stdout, contains('No brand word found outside config/'));
   });
 
-  test('--fail on the real repository is the later failing mode: it is wired '
-      'but not used by make check', () {
+  test('make check runs the failing check', () {
     final makefile = File('${workspace.path}/Makefile').readAsStringSync();
 
     expect(makefile, contains('tool/validation/check_brand.dart'));
-    expect(makefile, isNot(contains('check_brand.dart --fail')));
+    expect(makefile, isNot(contains('check_brand.dart --')));
+  });
+
+  group('built output', () {
+    late Directory built;
+
+    setUp(() {
+      built = Directory('${root.path}/built')..createSync();
+      write('modules/demo/lib/a.dart', 'class A {}\n');
+    });
+
+    List<int> utf16(String text) => [
+      for (final unit in text.codeUnits) ...[unit, 0],
+    ];
+
+    _Run runBuilt(List<String> arguments) =>
+        run(['--built', built.path, ...arguments]);
+
+    test('a clean output passes and the expected text is found', () {
+      File('${built.path}/main.js').writeAsStringSync("title='Example App';");
+
+      final result = runBuilt(['--expect', 'Example App']);
+
+      expect(result.code, 0, reason: result.err);
+      expect(result.out, contains('Found expected text: "Example App"'));
+      expect(result.out, contains('No brand word in the built output'));
+    });
+
+    test('finds a word in text, in a binary file and in UTF-16', () {
+      File('${built.path}/a.js').writeAsStringSync("x='Acme';");
+      File('${built.path}/b.so').writeAsBytesSync([
+        0,
+        1,
+        2,
+        ...'libacme.so'.codeUnits,
+        0,
+        3,
+      ]);
+      File('${built.path}/AndroidManifest.xml').writeAsBytesSync([
+        0,
+        ...utf16('Acme Admin'),
+        0,
+        0,
+      ]);
+
+      final result = runBuilt([]);
+
+      expect(result.code, 1);
+      expect(result.out, contains('/a.js'));
+      expect(result.out, contains('/b.so'));
+      expect(result.out, contains('/AndroidManifest.xml'));
+      expect(result.err, contains('3 brand word hit(s) in the built output'));
+    });
+
+    test('a file name with the word is a finding', () {
+      File('${built.path}/acme_logo.png').writeAsBytesSync([1, 2, 3]);
+
+      final result = runBuilt([]);
+
+      expect(result.code, 1);
+      expect(result.out, contains('(file name)'));
+    });
+
+    test(
+      'an allow-list string is explained, any other word beside it is not',
+      () {
+        write(
+          'config/brand/allow_list.json',
+          jsonEncode({
+            'strings': [
+              {'value': 'https://api.acme.kz', 'reason': 'backend'},
+            ],
+          }),
+        );
+        File('${built.path}/a.js')
+            .writeAsStringSync("u='https://api.acme.kz';");
+        expect(runBuilt([]).code, 0);
+
+        File('${built.path}/b.js').writeAsStringSync(
+          "u='https://api.acme.kz'; n='Acme';",
+        );
+        expect(runBuilt([]).code, 1);
+      },
+    );
+
+    test(
+      'a missing expected text fails: the brand did not reach the build',
+      () {
+        File('${built.path}/main.js').writeAsStringSync("title='Other';");
+
+        final result = runBuilt(['--expect', 'Example App']);
+
+        expect(result.code, 1);
+        expect(
+          result.err,
+          contains('"Example App" is not in the built output'),
+        );
+      },
+    );
+
+    test('--ignore skips a file and its text does not count as expected', () {
+      File('${built.path}/kernel_blob.bin').writeAsStringSync("// Acme 'Seen'");
+
+      expect(runBuilt([]).code, 1);
+      expect(runBuilt(['--ignore', '/kernel_blob.bin']).code, 0);
+      expect(
+        runBuilt(['--ignore', '/kernel_blob.bin', '--expect', 'Seen']).code,
+        1,
+      );
+    });
+
+    test('--expect and --ignore need --built, and the folder must exist', () {
+      expect(run(['--expect', 'x']).code, 64);
+      expect(run(['--ignore', 'x']).code, 64);
+      expect(run(['--built', '${root.path}/none']).code, 1);
+    });
   });
 }

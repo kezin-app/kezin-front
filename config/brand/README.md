@@ -60,8 +60,11 @@ The files must hold the same keys, every required key and existing logo paths;
 `tool/generation/src/brand_files.dart`; `brand_config_test.dart` fails when
 the key sets differ.
 
-The dummy brand of the CI flavor `ci` is `test/fixtures/brand/brand.ci.json`
-(neutral values; the logo paths point at the repository's own icons).
+The dummy brand is `test/fixtures/brand/config/brand/` (both flavors, neutral
+logos and admin icons of its own; it mirrors this folder) and
+`test/fixtures/brand/brand.ci.json` for the CI flavor `ci`, which equals its
+production file. The dummy-brand CI job copies it over this folder and builds
+both apps (see "Use another brand" and `tool/README.md`).
 
 ## BrandConfig
 
@@ -300,3 +303,53 @@ the production icons. Copy them again after regenerating the production icon:
    identity file.
 4. Add the flavor to `CLIENT_FLAVORS` in the `Makefile` and to `FLAVORS` in
    both Fastlane `helpers.rb` files, then run `make client-identity`.
+
+## Use another brand
+
+What a new app changes, in order. Everything is in `config/` except the stated
+exceptions at the end. The dummy brand job does exactly steps 1 to 4 on every
+relevant pull request and proves that nothing else holds the old brand.
+
+1. `config/brand/brand.<flavor>.json`, one file per flavor, with every key (the
+   app names, the organization, the bundle id, the iOS team id, the logo and
+   admin icon paths, the web URL, the complaint address and the deep-link
+   hosts). The old brand's words must disappear from every value.
+2. The images those files point to: `config/brand/client/<flavor>/images/`
+   (`icon.png`, `icon_foreground.png`, `icon_monochrome.png`, 1024 px) and
+   `config/brand/admin/Icon-maskable-{192,512}.png`; the colors in
+   `config/brand/client/<flavor>/flutter_launcher_icons.yaml` and
+   `flutter_native_splash.yaml`.
+3. `make config`: writes the identity xcconfig, deep-link hosts, entitlements,
+   permission strings and the admin web files from steps 1 and 2.
+4. `make client-identity`: regenerates the launcher icons and splash screens of
+   both flavors from the images. Then copy the production icon over the
+   fallback icons (the two folders listed under "Launcher icon"), which this
+   command does not touch.
+5. `config/env/<app>/config.<flavor>.json`: the API URL and other environment
+   values (not brand values).
+6. `config/design/{Light,Dark}.tokens.json` (the Figma export) and run
+   `make config` again for the palette. Palette tests and goldens still hold
+   the old brand's values; the template extraction gives a new client its own
+   baseline (D28, O15), and the dummy brand job does not run them.
+7. `config/brand/allow_list.json`: delete the entries for names that no longer
+   exist (an unused entry fails `check_brand`) and add one, with a reason, only
+   for a name an outside system dictates.
+8. `make check`: `check_brand` must pass with no brand word outside `config/`.
+
+Stated exceptions, changed by hand outside `config/` (decisions D16, D31, D1):
+
+- Illustrations and animations live in the feature module that shows them (or
+  in `shared`); replace the SVG files and their hand-written role maps there.
+- The font family: change the `fonts:` block of the design-system pubspec and
+  the type scale; the font files go to `config/design/fonts/`.
+- The backend contract: `modules/*/openapi/`, the Dart clients generated from
+  it and the `kezin_staff_refresh` cookie keep the backend's names; they are
+  the allow-list entries.
+- Signing and store accounts (Fastlane, keystores, Apple team) are CI secrets,
+  not files in the repository.
+
+Found while building the dummy brand: nothing outside `config/` needed a
+change beyond these exceptions, except that the debug APK embeds the source
+text and the absolute checkout path in `kernel_blob.bin`, which the job skips
+(the source check covers it), and that the fallback icons of step 4 stay the
+old brand's until copied by hand.
