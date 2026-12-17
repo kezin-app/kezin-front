@@ -1,11 +1,11 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlays_folder.dart';
+import 'package:design_system_widgetbook/src/base/common/pickers/pickers_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlays_folder.dart';
-import 'package:kezin_widgetbook/src/base/common/pickers/pickers_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -23,7 +23,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     // Images decode outside the fake clock: let them, then rebuild.
     for (var i = 0; i < 3; i++) {
@@ -63,9 +63,9 @@ void main() {
 
   /// What each family shows inline, or after its launcher is tapped.
   const shown = {
-    'DatePicker': KezinDatePicker,
-    'DateRangePicker': KezinDateRangePicker,
-    'TimePicker': KezinTimePicker,
+    'DatePicker': DsDatePicker,
+    'DateRangePicker': DsDateRangePicker,
+    'TimePicker': DsTimePicker,
   };
 
   test('every overlay family of the catalog has its variants', () {

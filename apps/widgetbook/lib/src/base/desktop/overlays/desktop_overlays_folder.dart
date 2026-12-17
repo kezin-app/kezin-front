@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -44,51 +44,48 @@ abstract final class DesktopOverlaysFolder {
 
   /// Figma `Type` × `Tone` × `Length` of `Desktop/Dialog`; the destructive
   /// Standard dialog is a destructive primary action.
-  static const Map<
-    String,
-    (KezinDialogType, KezinOverlayTone, KezinDialogLength, bool)
-  >
+  static const Map<String, (DsDialogType, DsOverlayTone, DsDialogLength, bool)>
   dialogVariants = {
     'Standard': (
-      KezinDialogType.standard,
-      KezinOverlayTone.info,
-      KezinDialogLength.short,
+      DsDialogType.standard,
+      DsOverlayTone.info,
+      DsDialogLength.short,
       false,
     ),
     'Standard Destructive': (
-      KezinDialogType.standard,
-      KezinOverlayTone.info,
-      KezinDialogLength.short,
+      DsDialogType.standard,
+      DsOverlayTone.info,
+      DsDialogLength.short,
       true,
     ),
     'Standard Long': (
-      KezinDialogType.standard,
-      KezinOverlayTone.info,
-      KezinDialogLength.long,
+      DsDialogType.standard,
+      DsOverlayTone.info,
+      DsDialogLength.long,
       false,
     ),
     'Alert Info': (
-      KezinDialogType.alert,
-      KezinOverlayTone.info,
-      KezinDialogLength.short,
+      DsDialogType.alert,
+      DsOverlayTone.info,
+      DsDialogLength.short,
       false,
     ),
     'Alert Success': (
-      KezinDialogType.alert,
-      KezinOverlayTone.success,
-      KezinDialogLength.short,
+      DsDialogType.alert,
+      DsOverlayTone.success,
+      DsDialogLength.short,
       false,
     ),
     'Alert Warning': (
-      KezinDialogType.alert,
-      KezinOverlayTone.warning,
-      KezinDialogLength.short,
+      DsDialogType.alert,
+      DsOverlayTone.warning,
+      DsDialogLength.short,
       false,
     ),
     'Alert Error': (
-      KezinDialogType.alert,
-      KezinOverlayTone.error,
-      KezinDialogLength.short,
+      DsDialogType.alert,
+      DsOverlayTone.error,
+      DsDialogLength.short,
       true,
     ),
   };
@@ -115,16 +112,16 @@ abstract final class DesktopOverlaysFolder {
       WidgetbookUseCase(
         name: 'Tooltip',
         builder: (context) => ActionStage(
-          width: KezinSize.referenceWidthMobile,
-          child: KezinTooltip(
+          width: DsSize.referenceWidthMobile,
+          child: DsTooltip(
             message: context.knobs.string(
               label: textKnob,
               initialValue: tooltip,
             ),
-            child: KezinIconButton(
-              icon: KezinIcons.settings,
+            child: DsIconButton(
+              icon: DsIcons.settings,
               semanticLabel: tooltip,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               onPressed: () {},
             ),
           ),
@@ -145,30 +142,30 @@ abstract final class DesktopOverlaysFolder {
           name: variant,
           builder: (context) => OverlayLauncher(
             label: open,
-            onOpen: (anchor) => KezinDialog.show<bool>(
+            onOpen: (anchor) => DsDialog.show<bool>(
               anchor,
-              maxWidth: type == KezinDialogType.alert
-                  ? KezinSize.dialogAlertMaxWidth
-                  : KezinSize.dialogMaxWidth,
-              builder: (_) => KezinDialog<bool>(
+              maxWidth: type == DsDialogType.alert
+                  ? DsSize.dialogAlertMaxWidth
+                  : DsSize.dialogMaxWidth,
+              builder: (_) => DsDialog<bool>(
                 type: type,
                 tone: tone,
                 length: length,
-                title: type == KezinDialogType.alert ? alertTitle : title,
-                description: type == KezinDialogType.alert ? alertText : null,
-                primaryAction: KezinOverlayAction(
+                title: type == DsDialogType.alert ? alertTitle : title,
+                description: type == DsDialogType.alert ? alertText : null,
+                primaryAction: DsOverlayAction(
                   label: isDestructive ? destructive : primary,
                   value: true,
                   destructive: isDestructive,
                 ),
-                secondaryAction: const KezinOverlayAction(
+                secondaryAction: const DsOverlayAction(
                   label: secondary,
                   value: false,
                 ),
-                child: type == KezinDialogType.alert
+                child: type == DsDialogType.alert
                     ? null
                     : Text(
-                        length == KezinDialogLength.long ? text * 30 : text,
+                        length == DsDialogLength.long ? text * 30 : text,
                       ),
               ),
             ),
@@ -186,16 +183,16 @@ abstract final class DesktopOverlaysFolder {
           name: variant,
           builder: (context) => OverlayLauncher(
             label: open,
-            onOpen: (anchor) => KezinDrawer.show<bool>(
+            onOpen: (anchor) => DsDrawer.show<bool>(
               anchor,
-              builder: (_) => KezinDrawer<bool>(
+              builder: (_) => DsDrawer<bool>(
                 title: title,
                 loading: loading,
-                primaryAction: const KezinOverlayAction(
+                primaryAction: const DsOverlayAction(
                   label: primary,
                   value: true,
                 ),
-                secondaryAction: const KezinOverlayAction(
+                secondaryAction: const DsOverlayAction(
                   label: secondary,
                   value: false,
                 ),

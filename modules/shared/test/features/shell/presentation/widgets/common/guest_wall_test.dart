@@ -57,7 +57,7 @@ void main() {
           reselection: reselection,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
@@ -87,7 +87,7 @@ void main() {
                 description: 'Description',
                 benefits: [
                   for (final benefit in benefits)
-                    (icon: KezinIcons.person, label: benefit),
+                    (icon: DsIcons.person, label: benefit),
                 ],
                 destination: _destination,
                 showBackBar: showBackBar,

@@ -15,7 +15,7 @@ Future<void> pumpUsers(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final app = MaterialApp(
-    theme: KezinTheme.light(),
+    theme: DsTheme.light(),
     locale: const Locale('en'),
     localizationsDelegates: const [
       ...GlobalMaterialLocalizations.delegates,

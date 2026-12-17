@@ -24,19 +24,19 @@ Future<void> confirmLeave(
     (false, true) => l10n.eventLeaveNoImpact,
     _ => l10n.eventLeaveSeatFreed,
   };
-  final confirmed = await KezinAlert.show<bool>(
+  final confirmed = await DsAlert.show<bool>(
     context,
     title: l10n.eventLeaveTitle,
     description: isPrivate
         ? '$consequence ${l10n.eventLeavePrivateNote}'
         : consequence,
-    tone: KezinOverlayTone.warning,
-    primaryAction: KezinOverlayAction<bool>(
+    tone: DsOverlayTone.warning,
+    primaryAction: DsOverlayAction<bool>(
       label: l10n.eventLeaveConfirm,
       value: true,
       destructive: true,
     ),
-    secondaryAction: KezinOverlayAction<bool>(
+    secondaryAction: DsOverlayAction<bool>(
       label: l10n.eventLeaveCancel,
       value: false,
     ),

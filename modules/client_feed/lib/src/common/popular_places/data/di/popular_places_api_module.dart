@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart';
+import 'package:client_feed/src/common/popular_places/data/api/popular_places_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class PopularPlacesApiModule {
   @lazySingleton
-  KezinPopularPlacesApi popularPlacesApi(
+  PopularPlacesApi popularPlacesApi(
     @Named('publicApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinPopularPlacesApi.new);
+  ) => apiClient.createGeneratedClient(PopularPlacesApi.new);
 }

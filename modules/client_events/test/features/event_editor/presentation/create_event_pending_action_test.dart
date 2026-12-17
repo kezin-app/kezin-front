@@ -27,7 +27,7 @@ void main() {
       controller: router,
       stateHash: 0,
       child: MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientEventsLocalizations.delegate,

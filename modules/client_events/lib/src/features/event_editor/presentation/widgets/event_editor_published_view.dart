@@ -29,8 +29,8 @@ class EventEditorPublishedView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (published.underReview) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.success,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.success,
         illustration: StatusIllustration.success,
         title: l10n.eventEditorUnderReviewTitle,
         description: l10n.eventEditorUnderReviewMessage,
@@ -41,8 +41,8 @@ class EventEditorPublishedView extends StatelessWidget {
       );
     }
     final private = visibility == DraftVisibility.private;
-    return KezinAnswerPage(
-      status: KezinAnswerPageStatus.success,
+    return DsAnswerPage(
+      status: DsAnswerPageStatus.success,
       illustration: StatusIllustration.success,
       title: l10n.eventEditorPublishedTitle,
       description: private

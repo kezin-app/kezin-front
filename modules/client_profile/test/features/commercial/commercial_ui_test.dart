@@ -20,12 +20,11 @@ late ClientProfileLocalizations _l10n;
 enum _Badge { off, byUser, byModerator }
 
 Finder _row() => find.byWidgetPredicate(
-  (widget) =>
-      widget is KezinSettingsRow && widget.title == _l10n.commercialTitle,
+  (widget) => widget is DsSettingsRow && widget.title == _l10n.commercialTitle,
 );
 
-KezinSettingsRow _rowWidget(WidgetTester tester) =>
-    tester.widget<KezinSettingsRow>(_row());
+DsSettingsRow _rowWidget(WidgetTester tester) =>
+    tester.widget<DsSettingsRow>(_row());
 
 Future<ClientTestRouter> _pump(
   WidgetTester tester,

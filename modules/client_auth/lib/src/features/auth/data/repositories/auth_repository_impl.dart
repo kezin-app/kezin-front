@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/repositories/auth_session_support.dart';
 import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';

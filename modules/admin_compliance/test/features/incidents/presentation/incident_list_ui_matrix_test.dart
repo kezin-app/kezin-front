@@ -28,14 +28,14 @@ Future<void> _fillRegister(
 ) async {
   Future<void> type(String label, String text) async {
     await tester.enterText(
-      find.widgetWithText(KezinTextField, label).first,
+      find.widgetWithText(DsTextField, label).first,
       text,
     );
   }
 
   await type(l10n.incidentFieldTitle, 'Backup on a public bucket');
   await tester.enterText(
-    find.widgetWithText(KezinTextArea, l10n.incidentFieldDescription),
+    find.widgetWithText(DsTextArea, l10n.incidentFieldDescription),
     'A database backup was readable without a key.',
   );
   await type(l10n.incidentFieldResponsible, 'Aigerim Admin');
@@ -60,14 +60,14 @@ void main() {
 
         if (!_readers.contains(role)) {
           expect(find.byType(AdminNotAvailableState), findsOneWidget);
-          expect(find.byType(KezinTable<IncidentSummary>), findsNothing);
+          expect(find.byType(DsTable<IncidentSummary>), findsNothing);
           expect(pageButton(l10n.incidentsRegister), findsNothing);
           expect(calls.calls(_list), 0, reason: 'refused without a request');
           return;
         }
 
         expect(find.byType(AdminNotAvailableState), findsNothing);
-        expect(find.byType(KezinTable<IncidentSummary>), findsOneWidget);
+        expect(find.byType(DsTable<IncidentSummary>), findsOneWidget);
         expect(pageButton(l10n.incidentsRegister), findsOneWidget);
         // R6: the screen says entries cannot be changed.
         expect(find.text(l10n.incidentsImmutableTitle), findsOneWidget);
@@ -113,15 +113,15 @@ void main() {
     final l10n = textsOf(const Locale('en'));
 
     await tester.tap(
-      find.widgetWithText(KezinSelectField<int>, l10n.incidentsColumnStatus),
+      find.widgetWithText(DsSelectField<int>, l10n.incidentsColumnStatus),
     );
     await settleAdmin(tester);
     await tester.tap(find.text(IncidentStatus.closed.label(l10n)).last);
     await settleAdmin(tester);
 
     final rows = tester
-        .widget<KezinTable<IncidentSummary>>(
-          find.byType(KezinTable<IncidentSummary>),
+        .widget<DsTable<IncidentSummary>>(
+          find.byType(DsTable<IncidentSummary>),
         )
         .rows;
     expect(rows, isNotEmpty);
@@ -140,7 +140,7 @@ void main() {
     final l10n = textsOf(const Locale('en'));
 
     await tester.tap(
-      find.widgetWithText(KezinSelectField<int>, l10n.incidentsColumnStatus),
+      find.widgetWithText(DsSelectField<int>, l10n.incidentsColumnStatus),
     );
     await settleAdmin(tester);
     await tester.tap(find.text(IncidentStatus.remediated.label(l10n)).last);
@@ -161,8 +161,8 @@ void main() {
         ..failNext(_list),
     );
     final l10n = textsOf(const Locale('en'));
-    final table = find.byType(KezinTable<IncidentSummary>);
-    expect(tester.widget<KezinTable<IncidentSummary>>(table).loading, isTrue);
+    final table = find.byType(DsTable<IncidentSummary>);
+    expect(tester.widget<DsTable<IncidentSummary>>(table).loading, isTrue);
 
     FakeCallControl.instance.release(_list);
     await settleAdmin(tester);
@@ -170,13 +170,13 @@ void main() {
 
     await tester.tap(find.text(l10n.complianceRetry));
     await settleAdmin(tester);
-    expect(tester.widget<KezinTable<IncidentSummary>>(table).rows, isNotEmpty);
+    expect(tester.widget<DsTable<IncidentSummary>>(table).rows, isNotEmpty);
 
     FakeCallControl.instance.failNext(_list);
     await tester.tap(find.text(l10n.complianceRefresh));
     await settleAdmin(tester);
     expect(
-      tester.widget<KezinTable<IncidentSummary>>(table).rows,
+      tester.widget<DsTable<IncidentSummary>>(table).rows,
       isNotEmpty,
       reason: 'a failed reload keeps the incidents',
     );
@@ -252,7 +252,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.incidentRegisterCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_create), 0);
   });
 

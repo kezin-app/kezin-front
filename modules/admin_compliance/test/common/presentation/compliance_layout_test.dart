@@ -21,7 +21,7 @@ void main() {
 
   void expectNoSidewaysScroll(WidgetTester tester) {
     final scrollables = find.descendant(
-      of: find.byWidgetPredicate((widget) => widget is KezinTable),
+      of: find.byWidgetPredicate((widget) => widget is DsTable),
       matching: find.byWidgetPredicate(
         (widget) =>
             widget is Scrollable && widget.axisDirection == AxisDirection.right,

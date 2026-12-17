@@ -1,4 +1,4 @@
-import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
+import 'package:client_feed/src/features/feed/data/api/feed_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `events_list_feed` operation of the generated `/v1` client.
@@ -36,7 +36,7 @@ abstract interface class FeedRemoteDataSource {
 class FeedRemoteDataSourceImpl implements FeedRemoteDataSource {
   FeedRemoteDataSourceImpl(this._api);
 
-  final KezinFeedApi _api;
+  final FeedApi _api;
 
   @override
   Future<EventFeedResponse> listFeed({

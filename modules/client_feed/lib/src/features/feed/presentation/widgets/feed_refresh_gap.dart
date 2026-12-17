@@ -15,9 +15,9 @@ class FeedRefreshGap extends StatelessWidget {
       (bloc) => bloc.state.isRefreshing,
     );
     return AnimatedContainer(
-      duration: KezinMotion.durationMedium,
-      curve: KezinMotion.easingStandard,
-      height: refreshing ? KezinSpacing.spacing64 : KezinSpacing.spacing24,
+      duration: DsMotion.durationMedium,
+      curve: DsMotion.easingStandard,
+      height: refreshing ? DsSpacing.spacing64 : DsSpacing.spacing24,
     );
   }
 }

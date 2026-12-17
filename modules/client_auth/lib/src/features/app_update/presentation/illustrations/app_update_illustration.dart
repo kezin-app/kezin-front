@@ -7,7 +7,7 @@ import 'package:shared/shared.dart';
 /// `Shared/Illustration/Status` (Figma page `01 — Base · Shared`).
 /// Unmodified Figma export; its colours are the Figma variables it is bound
 /// to ([IllustrationColors]), repainted in the current theme.
-enum AppUpdateIllustration implements KezinIllustrationArt {
+enum AppUpdateIllustration implements DsIllustrationArt {
   updateRequired('Update Required');
 
   const AppUpdateIllustration(this.figmaType);

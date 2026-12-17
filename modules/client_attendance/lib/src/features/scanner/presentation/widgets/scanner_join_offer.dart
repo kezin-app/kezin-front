@@ -24,8 +24,8 @@ class ScannerJoinOffer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinAnswerPage(
-      status: KezinAnswerPageStatus.empty,
+    return DsAnswerPage(
+      status: DsAnswerPageStatus.empty,
       illustration: StatusIllustration.empty,
       title: l10n.scannerJoinOfferTitle,
       description: l10n.scannerJoinOfferDescription,

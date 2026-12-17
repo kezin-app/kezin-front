@@ -17,7 +17,7 @@ class PlaceAccessEditor extends StatelessWidget {
   });
 
   final PlaceFormController controller;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final String? seasonError;
   final String? entryError;
 
@@ -35,18 +35,18 @@ class PlaceAccessEditor extends StatelessWidget {
     return DateTime(_year, month, day);
   }
 
-  static String? _format(KezinDayMonth? day) => day == null
+  static String? _format(DsDayMonth? day) => day == null
       ? null
       : '${day.month.toString().padLeft(2, '0')}-'
             '${day.day.toString().padLeft(2, '0')}';
 
-  static KezinDayMonth? _dayOf(DateTime? date) =>
+  static DsDayMonth? _dayOf(DateTime? date) =>
       date == null ? null : (day: date.day, month: date.month);
 
-  void _setStart(KezinDayMonth? day) =>
+  void _setStart(DsDayMonth? day) =>
       controller.setSeason(start: _format(day), end: controller.seasonEnd);
 
-  void _setEnd(KezinDayMonth? day) =>
+  void _setEnd(DsDayMonth? day) =>
       controller.setSeason(start: controller.seasonStart, end: _format(day));
 
   @override
@@ -58,7 +58,7 @@ class PlaceAccessEditor extends StatelessWidget {
       label: l10n.placeFormSectionAccess,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           PlaceTextTrio(
             label: l10n.placeFormSeasonText,
@@ -69,7 +69,7 @@ class PlaceAccessEditor extends StatelessWidget {
           ),
           PlaceFormGrid(
             children: [
-              KezinDateField(
+              DsDateField(
                 label: l10n.placeFormSeasonStart,
                 value: _parse(controller.seasonStart),
                 firstDate: DateTime(_year),
@@ -80,7 +80,7 @@ class PlaceAccessEditor extends StatelessWidget {
                 onDayMonthChanged: _setStart,
                 onChanged: (value) => _setStart(_dayOf(value)),
               ),
-              KezinDateField(
+              DsDateField(
                 label: l10n.placeFormSeasonEnd,
                 value: _parse(controller.seasonEnd),
                 firstDate: DateTime(_year),
@@ -100,11 +100,11 @@ class PlaceAccessEditor extends StatelessWidget {
             availability: availability,
             errorText: entryError,
           ),
-          KezinCheckbox(
+          DsCheckbox(
             label: l10n.placeFormPassRequired,
             selection: controller.passRequired
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             availability: availability,
             onChanged: (value) => controller.setPassRequired(value: value),
           ),

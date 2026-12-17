@@ -29,8 +29,8 @@ class FeedGroupHeader extends StatelessWidget {
     final preset = _preset;
     final showAll = preset != null && filters.date == null;
     return Padding(
-      padding: const EdgeInsets.only(top: KezinSpacing.spacing8),
-      child: KezinSectionHeader(
+      padding: const EdgeInsets.only(top: DsSpacing.spacing8),
+      child: DsSectionHeader(
         title: timeGroupTitle(context, group),
         actionLabel: showAll ? context.l10n.feedAll : null,
         onAction: showAll

@@ -56,7 +56,7 @@ class _MockReply extends Mock implements ReplyToCaseUseCase {}
 class _MockTemplates extends Mock implements ListReplyTemplatesUseCase {}
 
 Finder _radio(String code) =>
-    find.widgetWithText(KezinRadio<ReportSeverity>, code);
+    find.widgetWithText(DsRadio<ReportSeverity>, code);
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
@@ -131,7 +131,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener(opened.add),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -214,7 +214,7 @@ void main() {
       for (final mark in ['Overdue', '2 days overdue']) {
         expect(
           tester.widget<Text>(find.text(mark)).style?.color,
-          KezinTheme.light().colorScheme.error,
+          DsTheme.light().colorScheme.error,
           reason: mark,
         );
       }
@@ -228,7 +228,7 @@ void main() {
       expect(find.text('Overdue'), findsNothing);
       expect(
         tester.widget<Text>(find.text('80 % of the time used')).style?.color,
-        KezinTheme.light().colorScheme.onSurface,
+        DsTheme.light().colorScheme.onSurface,
       );
     });
 
@@ -313,7 +313,7 @@ void main() {
 
       expect(find.text('Likes board games'), findsOneWidget);
       expect(find.text('Photos in the snapshot'), findsOneWidget);
-      expect(find.byType(KezinGallery), findsWidgets);
+      expect(find.byType(DsGallery), findsWidgets);
     });
 
     testWidgets('a removed photo says the snapshot is all that is left', (
@@ -721,8 +721,8 @@ void main() {
 
       expect(
         tester
-            .widget<KezinButton>(
-              find.widgetWithText(KezinButton, 'Assign to me'),
+            .widget<DsButton>(
+              find.widgetWithText(DsButton, 'Assign to me'),
             )
             .onPressed,
         isNull,
@@ -793,8 +793,8 @@ void main() {
       // Nothing is chosen on a received case: the button waits.
       expect(
         tester
-            .widget<KezinButton>(
-              find.widgetWithText(KezinButton, 'Set severity'),
+            .widget<DsButton>(
+              find.widgetWithText(DsButton, 'Set severity'),
             )
             .onPressed,
         isNull,
@@ -804,7 +804,7 @@ void main() {
       await tester.pump();
       await tester.enterText(
         find.descendant(
-          of: find.widgetWithText(KezinTextArea, 'Note (optional)'),
+          of: find.widgetWithText(DsTextArea, 'Note (optional)'),
           matching: find.byType(EditableText),
         ),
         '  repeat  ',
@@ -905,8 +905,8 @@ void main() {
       expect(find.text('Triage'), findsOneWidget);
       expect(
         tester
-            .widget<KezinButton>(
-              find.widgetWithText(KezinButton, 'Set severity'),
+            .widget<DsButton>(
+              find.widgetWithText(DsButton, 'Set severity'),
             )
             .onPressed,
         isNotNull,
@@ -1019,7 +1019,7 @@ void main() {
       );
       await pump(tester);
 
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       await tester.pump(const Duration(seconds: 6));
     });
 

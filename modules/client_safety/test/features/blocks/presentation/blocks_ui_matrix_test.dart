@@ -224,7 +224,7 @@ void main() {
         routes: clientSafetyRoutes,
         path: _blockPath('user-2', longText('Dana-Serikova-Zhumabekova ', 90)),
       );
-      expect(find.byType(KezinBlockConfirmation), findsOneWidget);
+      expect(find.byType(BlockConfirmation), findsOneWidget);
     });
   });
 
@@ -253,7 +253,7 @@ void main() {
         );
         expect(find.text(l.blockedUsersTitle), findsOneWidget);
         expect(buttonLabelled(l.blockedUsersUnblock), findsNWidgets(3));
-        expect(find.byType(KezinAvatar), findsNWidgets(3));
+        expect(find.byType(DsAvatar), findsNWidgets(3));
         expect(
           tester.getTopLeft(find.text('Bolat')).dy <
               tester.getTopLeft(find.text('Aigerim')).dy,
@@ -362,7 +362,7 @@ void main() {
       await tester.tap(buttonLabelled(l10n.blockedUsersUnblock).first);
       await tester.pump(const Duration(milliseconds: 100));
       final rows = tester
-          .widgetList<KezinButton>(buttonLabelled(l10n.blockedUsersUnblock))
+          .widgetList<DsButton>(buttonLabelled(l10n.blockedUsersUnblock))
           .toList();
       expect(rows.where((b) => b.loading), hasLength(1));
       expect(rows.where((b) => !b.loading && b.onPressed != null), isEmpty);
@@ -407,7 +407,7 @@ void main() {
         routes: clientSafetyRoutes,
         path: ClientSafetyPaths.blockedUsers,
       );
-      expect(find.byType(KezinAvatar), findsWidgets);
+      expect(find.byType(DsAvatar), findsWidgets);
     });
   });
 }

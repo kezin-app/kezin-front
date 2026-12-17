@@ -50,7 +50,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: Locale(locale),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientPreferencesLocalizations.delegate,
@@ -87,7 +87,7 @@ void main() {
   ) async {
     await pump(tester, loaded);
 
-    expect(find.byType(KezinCheckbox), findsNWidgets(3));
+    expect(find.byType(DsCheckbox), findsNWidgets(3));
     expect(find.text('Precise location'), findsOneWidget);
     expect(find.text('Marketing messages'), findsOneWidget);
     expect(
@@ -97,13 +97,13 @@ void main() {
     // The only switch is the feed mode; no analytics consent exists.
     expect(find.textContaining('nalytics'), findsNothing);
     final boxes = tester
-        .widgetList<KezinCheckbox>(find.byType(KezinCheckbox))
+        .widgetList<DsCheckbox>(find.byType(DsCheckbox))
         .map((box) => box.selection)
         .toList();
     expect(boxes, [
-      KezinCheckboxSelection.checked, // C1, given at registration
-      KezinCheckboxSelection.unchecked, // C2
-      KezinCheckboxSelection.checked, // C5
+      DsCheckboxSelection.checked, // C1, given at registration
+      DsCheckboxSelection.unchecked, // C2
+      DsCheckboxSelection.checked, // C5
     ]);
   });
 
@@ -165,7 +165,7 @@ void main() {
   ) async {
     await pump(tester, loaded);
 
-    await tester.tap(find.byType(KezinSwitch));
+    await tester.tap(find.byType(DsSwitch));
     await tester.pump();
 
     expect(
@@ -228,7 +228,7 @@ void main() {
     );
 
     expect(find.text('No connection'), findsOneWidget);
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
     expect(page.primaryActionLoading, isTrue);
   });
 

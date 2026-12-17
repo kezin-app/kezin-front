@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/product/common/guest_wall_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/product/common/guest_wall_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -72,13 +72,13 @@ abstract final class ProductMessagingAccount {
   static const String notificationTime = '5 минут назад';
 
   /// Figma `Type` (and the BRQ-10 groups) → the title.
-  static String notificationTitle(KezinNotificationType type) => switch (type) {
-    KezinNotificationType.reminder => 'Подтвердите участие',
-    KezinNotificationType.update => 'Место сбора изменилось',
-    KezinNotificationType.invitation => 'Вас приглашают на встречу',
-    KezinNotificationType.request => 'Заявка одобрена',
-    KezinNotificationType.chat => 'Новое сообщение в чате',
-    KezinNotificationType.account => 'Вход с нового устройства',
+  static String notificationTitle(NotificationType type) => switch (type) {
+    NotificationType.reminder => 'Подтвердите участие',
+    NotificationType.update => 'Место сбора изменилось',
+    NotificationType.invitation => 'Вас приглашают на встречу',
+    NotificationType.request => 'Заявка одобрена',
+    NotificationType.chat => 'Новое сообщение в чате',
+    NotificationType.account => 'Вход с нового устройства',
   };
 
   static const String author = 'Айдана';
@@ -176,15 +176,15 @@ abstract final class ProductMessagingAccount {
   static const String reportQuestion = 'Что произошло?';
 
   /// BRQ-11 R1 categories (catalogue sample). hardcoded-ui-text: allow
-  static const List<KezinReportReason> reportReasons = [
+  static const List<ReportReason> reportReasons = [
     // hardcoded-ui-text: allow
-    KezinReportReason(id: 'R11', label: 'Спам или реклама'),
+    ReportReason(id: 'R11', label: 'Спам или реклама'),
     // hardcoded-ui-text: allow
-    KezinReportReason(id: 'R6', label: 'Оскорбления или преследование'),
+    ReportReason(id: 'R6', label: 'Оскорбления или преследование'),
     // hardcoded-ui-text: allow
-    KezinReportReason(id: 'R1', label: 'Угроза или опасное поведение'),
+    ReportReason(id: 'R1', label: 'Угроза или опасное поведение'),
     // hardcoded-ui-text: allow
-    KezinReportReason(id: 'R16', label: 'Другая причина'),
+    ReportReason(id: 'R16', label: 'Другая причина'),
   ];
   static const String reportReasonError = 'Выберите причину обращения';
   static const String reportComment = 'Комментарий';
@@ -258,12 +258,12 @@ abstract final class ProductMessagingAccount {
   static WidgetbookComponent _notificationItem() => WidgetbookComponent(
     name: 'NotificationItem',
     useCases: [
-      for (final type in KezinNotificationType.values)
+      for (final type in NotificationType.values)
         WidgetbookUseCase(
           name: _variant(type),
           builder: (context) => ActionStage(
             width: _width(context, panelWidths),
-            child: KezinNotificationItem(
+            child: NotificationItem(
               type: type,
               title: notificationTitle(type),
               eventTitle: eventTitle,
@@ -285,8 +285,8 @@ abstract final class ProductMessagingAccount {
         name: 'Incoming',
         builder: (context) => ActionStage(
           width: _width(context, panelWidths),
-          child: KezinMessageBubble(
-            direction: KezinMessageDirection.incoming,
+          child: MessageBubble(
+            direction: MessageDirection.incoming,
             author: author,
             // Widgetbook knob name. hardcoded-ui-text: allow
             authorLabel: _flag(context, 'Organizer') ? organizerLabel : null,
@@ -300,13 +300,13 @@ abstract final class ProductMessagingAccount {
           ),
         ),
       ),
-      for (final delivery in KezinMessageDelivery.values)
+      for (final delivery in MessageDelivery.values)
         WidgetbookUseCase(
           name: 'Outgoing ${_variant(delivery)}',
           builder: (context) => ActionStage(
             width: _width(context, panelWidths),
-            child: KezinMessageBubble(
-              direction: KezinMessageDirection.outgoing,
+            child: MessageBubble(
+              direction: MessageDirection.outgoing,
               message: context.knobs.string(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Message',
@@ -323,15 +323,15 @@ abstract final class ProductMessagingAccount {
         name: 'Outgoing Retry loading',
         builder: (context) => ActionStage(
           width: _width(context, panelWidths),
-          child: KezinMessageBubble(
-            direction: KezinMessageDirection.outgoing,
+          child: MessageBubble(
+            direction: MessageDirection.outgoing,
             message: context.knobs.string(
               // Widgetbook knob name. hardcoded-ui-text: allow
               label: 'Message',
               initialValue: message,
             ),
             time: messageTime,
-            delivery: KezinMessageDelivery.sending,
+            delivery: MessageDelivery.sending,
             retryLabel: retry,
             onRetry: () {},
             retryLoading: true,
@@ -342,8 +342,8 @@ abstract final class ProductMessagingAccount {
         name: 'Removed',
         builder: (context) => ActionStage(
           width: _width(context, panelWidths),
-          child: const KezinMessageBubble(
-            direction: KezinMessageDirection.incoming,
+          child: const MessageBubble(
+            direction: MessageDirection.incoming,
             author: author,
             message: removedMessage,
             time: messageTime,
@@ -387,14 +387,14 @@ abstract final class ProductMessagingAccount {
         name: 'Signed In',
         builder: (context) => ActionStage(
           width: _width(context, menuWidths),
-          child: KezinAccountMenu.signedIn(
+          child: AccountMenu.signedIn(
             name: accountName,
             detail: accountPhone,
             // Widgetbook knob name. hardcoded-ui-text: allow
             avatar: _flag(context, 'Photo') ? DataDisplayKnobs.photo : null,
             items: [
               for (final (index, label) in accountRows.indexed)
-                KezinAccountMenuItem(
+                AccountMenuItem(
                   label: label,
                   count: index == 3 ? 3 : null,
                   onTap: () {},
@@ -409,7 +409,7 @@ abstract final class ProductMessagingAccount {
         name: 'Signed Out',
         builder: (context) => ActionStage(
           width: _width(context, menuWidths),
-          child: KezinAccountMenu.signedOut(
+          child: AccountMenu.signedOut(
             title: joinTitle,
             body: joinBody,
             signInLabel: signIn,
@@ -423,7 +423,7 @@ abstract final class ProductMessagingAccount {
   static WidgetbookComponent _otpLimitDialog() => WidgetbookComponent(
     name: 'OTPLimitDialog',
     useCases: [
-      for (final layout in KezinOtpLimitLayout.values)
+      for (final layout in OtpLimitLayout.values)
         WidgetbookUseCase(
           name: _variant(layout),
           builder: (context) {
@@ -431,8 +431,8 @@ abstract final class ProductMessagingAccount {
             final ready = _flag(context, 'Ready');
             return ActionStage(
               width: _width(context, otpWidths),
-              child: layout == KezinOtpLimitLayout.panel
-                  ? KezinOtpLimitDialog(
+              child: layout == OtpLimitLayout.panel
+                  ? OtpLimitDialog(
                       title: otpTitle,
                       message: otpMessage,
                       timer: ready ? otpReady : otpWaiting,
@@ -442,8 +442,8 @@ abstract final class ProductMessagingAccount {
                       backLabel: otpBack,
                       onBack: () {},
                     )
-                  // KezinDialog gives the title and actions.
-                  : KezinOtpLimitDialog(
+                  // DsDialog gives the title and actions.
+                  : OtpLimitDialog(
                       layout: layout,
                       message: otpMessage,
                       timer: ready ? otpReady : otpWaiting,
@@ -462,7 +462,7 @@ abstract final class ProductMessagingAccount {
         name: 'Default',
         builder: (context) => ActionStage(
           width: _width(context, otpWidths),
-          child: const KezinAuthHero(),
+          child: const AuthHero(),
         ),
       ),
     ],
@@ -475,7 +475,7 @@ abstract final class ProductMessagingAccount {
         name: 'Default',
         builder: (context) => ActionStage(
           width: _width(context, sheetWidths),
-          child: KezinLogoutOptions(
+          child: LogoutOptions(
             thisDeviceLabel: logoutHere,
             thisDeviceDescription: logoutHereNote,
             onThisDevice: () {},
@@ -499,12 +499,12 @@ abstract final class ProductMessagingAccount {
           name: name,
           builder: (context) => ActionStage(
             width: _width(context, sheetWidths),
-            child: KezinRegistrationWall(
+            child: RegistrationWall(
               title: title,
               description: description,
               benefits: [
                 for (final benefit in benefits)
-                  (icon: KezinIcons.person, label: benefit),
+                  (icon: DsIcons.person, label: benefit),
               ],
               registerLabel: register,
               onRegister: () {},
@@ -541,7 +541,7 @@ abstract final class ProductMessagingAccount {
                     description: description,
                     benefits: [
                       for (final benefit in benefits)
-                        (icon: KezinIcons.person, label: benefit),
+                        (icon: DsIcons.person, label: benefit),
                     ],
                     destination: const PendingDestination.tab(
                       ClientMainTab.myEvents,
@@ -588,7 +588,7 @@ abstract final class ProductMessagingAccount {
         name: 'Sent',
         builder: (context) => ActionStage(
           width: _width(context, panelWidths),
-          child: KezinReportSent(
+          child: ReportSent(
             title: reportSentTitle,
             body: reportSentBody,
             details: reportSentDetails,
@@ -603,14 +603,14 @@ abstract final class ProductMessagingAccount {
   static WidgetbookComponent _blockConfirmation() => WidgetbookComponent(
     name: 'BlockConfirmation',
     useCases: [
-      for (final status in KezinBlockStatus.values)
+      for (final status in BlockStatus.values)
         WidgetbookUseCase(
           name: _variant(status),
           builder: (context) {
-            final confirm = status == KezinBlockStatus.confirm;
+            final confirm = status == BlockStatus.confirm;
             return ActionStage(
               width: _width(context, blockWidths),
-              child: KezinBlockConfirmation(
+              child: BlockConfirmation(
                 status: status,
                 title: confirm ? blockConfirmTitle : blockedTitle,
                 name: blockName,
@@ -664,7 +664,7 @@ class _ComposerHostState extends State<_ComposerHost> {
   }
 
   @override
-  Widget build(BuildContext context) => KezinMessageComposer(
+  Widget build(BuildContext context) => MessageComposer(
     controller: _controller,
     placeholder: ProductMessagingAccount.composerPlaceholder,
     disabledReason: ProductMessagingAccount.chatClosed,
@@ -705,9 +705,9 @@ class _ReportFormHostState extends State<_ReportFormHost> {
   @override
   Widget build(BuildContext context) {
     final availability = widget.submitting
-        ? KezinFieldAvailability.disabled
-        : KezinFieldAvailability.enabled;
-    return KezinReportForm(
+        ? DsFieldAvailability.disabled
+        : DsFieldAvailability.enabled;
+    return ReportForm(
       title: ProductMessagingAccount.reportTitle,
       subject: ProductMessagingAccount.reportSubject,
       reasonsTitle: ProductMessagingAccount.reportQuestion,
@@ -717,7 +717,7 @@ class _ReportFormHostState extends State<_ReportFormHost> {
       reasonError: widget.reasonError
           ? ProductMessagingAccount.reportReasonError
           : null,
-      comment: KezinTextArea(
+      comment: DsTextArea(
         label: ProductMessagingAccount.reportComment,
         placeholder: ProductMessagingAccount.reportCommentHint,
         helperText: ProductMessagingAccount.reportCommentHelper,
@@ -730,7 +730,7 @@ class _ReportFormHostState extends State<_ReportFormHost> {
       offlineDescription: ProductMessagingAccount.reportOfflineNote,
       offline: _offline,
       onOfflineChanged: (value) => setState(() => _offline = value),
-      offlineDate: KezinTextField(
+      offlineDate: DsTextField(
         label: ProductMessagingAccount.reportOfflineDate,
         availability: availability,
       ),

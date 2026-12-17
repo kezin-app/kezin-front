@@ -38,12 +38,12 @@ List<FakeFeedEvent> _events() => [
 
 Finder _card(String title) => find.ancestor(
   of: find.text(title),
-  matching: find.byType(KezinEventCard),
+  matching: find.byType(EventCard),
 );
 
 Finder _saveOf(String title) => find.descendant(
   of: _card(title),
-  matching: find.byType(KezinToggleIconButton),
+  matching: find.byType(DsToggleIconButton),
 );
 
 void main() {
@@ -72,7 +72,7 @@ void main() {
         'the cards of Published Public Events',
         brq: 'BRQ-03 4.2 (a guest uses the feed), S1',
         when: _viewers.toSet(),
-        finder: () => find.byType(KezinEventCard),
+        finder: () => find.byType(EventCard),
       ),
       ShownWhen(
         'the organizer name and public stats on a card',
@@ -84,13 +84,13 @@ void main() {
         'the Save toggle of a card',
         brq: 'BRQ-03 S1.4, A5 (a guest taps it, the wall opens)',
         when: _viewers.toSet(),
-        finder: () => find.byType(KezinToggleIconButton),
+        finder: () => find.byType(DsToggleIconButton),
       ),
       ShownWhen(
         'the search bar and the filter button',
         brq: 'BRQ-03 4.2 (a guest uses filters and search), S3, S4',
         when: _viewers.toSet(),
-        finder: () => find.byType(KezinSearchBar),
+        finder: () => find.byType(DsSearchBar),
       ),
       ShownWhen(
         'the viewer status "going" on a card',
@@ -111,9 +111,9 @@ void main() {
             expectShownWhen(matrix, viewer);
           } else {
             // Same matrix, the texts looked up for the locale.
-            expect(find.byType(KezinEventCard), findsNWidgets(2));
+            expect(find.byType(EventCard), findsNWidgets(2));
             expect(find.text('Aigerim'), findsOneWidget);
-            expect(find.byType(KezinToggleIconButton), findsNWidgets(2));
+            expect(find.byType(DsToggleIconButton), findsNWidgets(2));
             expect(
               find.text(l10n.feedCardGoing),
               viewer.isSignedIn ? findsOneWidget : findsNothing,
@@ -249,7 +249,7 @@ void main() {
       final shell = await pump(tester, _guest);
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinEventCard),
+          of: find.byType(EventCard),
           matching: find.text('Board games'),
         ),
       );
@@ -307,7 +307,7 @@ void main() {
       expect(sl<FakeEventSaver>().requests, [(eventId: 'open', saved: true)]);
       expect(shell.authWallRequested, isFalse);
       expect(
-        tester.widget<KezinToggleIconButton>(_saveOf('Board games')).selected,
+        tester.widget<DsToggleIconButton>(_saveOf('Board games')).selected,
         isTrue,
       );
     });
@@ -326,7 +326,7 @@ void main() {
         ],
       );
       expect(
-        tester.widget<KezinToggleIconButton>(_saveOf('Kept')).selected,
+        tester.widget<DsToggleIconButton>(_saveOf('Kept')).selected,
         isTrue,
       );
     });
@@ -361,7 +361,7 @@ void main() {
       await tester.tap(_saveOf('Board games'));
       await settleClient(tester);
       expect(
-        tester.widget<KezinToggleIconButton>(_saveOf('Board games')).selected,
+        tester.widget<DsToggleIconButton>(_saveOf('Board games')).selected,
         isFalse,
       );
       expect(find.text(l10n.feedSaveFailedAdd), findsOneWidget);

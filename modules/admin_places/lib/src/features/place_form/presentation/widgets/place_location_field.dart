@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// The address and the map point of a place (BRQ-13 S6 step 1): the address
 /// as text, the point as coordinates, taken from a match of the address
-/// search in the `KezinDesktopLocationPicker`.
+/// search in the `DesktopLocationPicker`.
 class PlaceLocationField extends StatelessWidget {
   const PlaceLocationField({
     required this.controller,
@@ -18,7 +18,7 @@ class PlaceLocationField extends StatelessWidget {
   });
 
   final PlaceFormController controller;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final String? addressError;
   final String? pointError;
 
@@ -35,13 +35,13 @@ class PlaceLocationField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final lat = controller.latitude;
     final lng = controller.longitude;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -49,7 +49,7 @@ class PlaceLocationField extends StatelessWidget {
             constraints: const BoxConstraints(
               maxWidth: PlaceFormGrid.twoColumns,
             ),
-            child: KezinTextField(
+            child: DsTextField(
               label: l10n.placeFormAddress,
               controller: controller.address,
               maxLength: 300,
@@ -60,13 +60,13 @@ class PlaceLocationField extends StatelessWidget {
           ),
         ),
         Row(
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
-            if (availability == KezinFieldAvailability.enabled)
-              KezinButton(
+            if (availability == DsFieldAvailability.enabled)
+              DsButton(
                 label: l10n.placeFormChooseOnMap,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
+                type: DsButtonType.outlined,
+                size: DsButtonSize.small,
                 expand: false,
                 onPressed: () => _pick(context),
               ),

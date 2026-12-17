@@ -154,7 +154,7 @@ void main() {
         );
         expect(callsOf(FakeChatRemoteDataSource.listMessagesOp), 0);
         expect(callsOf(FakeChatRemoteDataSource.sendMessageOp), 0);
-        expect(find.byType(KezinStateView), findsOneWidget);
+        expect(find.byType(DsStateView), findsOneWidget);
       });
     });
   }

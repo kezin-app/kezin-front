@@ -25,16 +25,16 @@ class JoinRequestsSection extends StatelessWidget {
         final notice = state.notice;
         final failure = state.failure;
         if (failure != null) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure is JoinRequestClosedFailure
                 ? l10n.eventRequestsClosed
                 : failure.messageTextOrDefault(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         } else if (notice != null) {
           final name = notice.request.name;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: switch (notice.decision.outcome) {
               JoinRequestOutcome.waitlisted =>
@@ -42,7 +42,7 @@ class JoinRequestsSection extends StatelessWidget {
               JoinRequestOutcome.declined => l10n.eventRequestsDeclined(name),
               JoinRequestOutcome.going => l10n.eventRequestsApproved(name),
             },
-            tone: KezinSnackbarTone.success,
+            tone: DsSnackbarTone.success,
           );
         }
       },
@@ -50,10 +50,10 @@ class JoinRequestsSection extends StatelessWidget {
         final bloc = context.read<JoinRequestsBloc>();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             switch (state.status) {
-              ErrorStateStatus() => KezinCallout(
+              ErrorStateStatus() => DsCallout(
                 title: l10n.eventRequestsLoadError,
                 primaryActionLabel: l10n.eventRequestsRetry,
                 onPrimaryAction: () =>
@@ -61,14 +61,14 @@ class JoinRequestsSection extends StatelessWidget {
               ),
               SuccessStateStatus() when state.requests.isEmpty => Text(
                 l10n.eventRequestsEmpty,
-                style: context.kezinText.bodyMedium,
+                style: context.dsText.bodyMedium,
               ),
               SuccessStateStatus() => Column(
                 children: [
                   for (final request in state.requests)
-                    KezinParticipantRow(
+                    ParticipantRow(
                       key: ValueKey(request.participationId),
-                      role: KezinParticipantRole.request,
+                      role: ParticipantRole.request,
                       name: request.name,
                       avatar: resolveMediaImage(request.avatarUrl),
                       declineLabel: l10n.eventRequestsDecline,
@@ -100,7 +100,7 @@ class JoinRequestsSection extends StatelessWidget {
                     ),
                 ],
               ),
-              _ => const KezinSkeleton(),
+              _ => const DsSkeleton(),
             },
           ],
         );

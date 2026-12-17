@@ -34,7 +34,7 @@ class DataRequestsView extends StatelessWidget {
   Future<void> _create(BuildContext context) async {
     final created = await DataRequestCreateDialog.show(context, userId: userId);
     if (created == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: context.l10n.dsrCodeSent);
+    DsSnackbar.show(context, message: context.l10n.dsrCodeSent);
     context.read<DataRequestsBloc>().add(const UserListRefreshedEvent());
   }
 
@@ -45,7 +45,7 @@ class DataRequestsView extends StatelessWidget {
     // list always reloads so it shows what the server now holds.
     bloc.add(const UserListRefreshedEvent());
     if (done != null && context.mounted) {
-      KezinSnackbar.show(context, message: context.l10n.dsrVerified);
+      DsSnackbar.show(context, message: context.l10n.dsrVerified);
     }
   }
 
@@ -55,7 +55,7 @@ class DataRequestsView extends StatelessWidget {
     if (done == null) return;
     bloc.add(const UserListRefreshedEvent());
     if (context.mounted) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: done.kind == DataRequestKind.export
             ? context.l10n.dsrExportStarted
@@ -87,17 +87,17 @@ class DataRequestsView extends StatelessWidget {
         };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
-            KezinAdminPageHeader(
+            AdminPageHeader(
               title: l10n.dsrTitle,
               description: l10n.dsrSubtitle,
               recordCount: page?.totalItems,
               onBack: onBack,
               actions: [
-                KezinButton(
+                DsButton(
                   label: l10n.usersRefresh,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   loading: loading && state.refreshing,
                   onPressed: loading && !state.refreshing
                       ? null
@@ -106,7 +106,7 @@ class DataRequestsView extends StatelessWidget {
                         ),
                 ),
                 if (canManage)
-                  KezinButton(
+                  DsButton(
                     label: l10n.dsrCreate,
                     semanticLabel: l10n.dsrCreateSemantics,
                     onPressed: () => _create(context),
@@ -114,23 +114,23 @@ class DataRequestsView extends StatelessWidget {
               ],
             ),
             Flexible(
-              child: KezinTable<DataRequest>(
+              child: DsTable<DataRequest>(
                 rows: page?.requests ?? const [],
                 loading: loading && !state.refreshing,
-                empty: KezinTableMessage(
+                empty: DsTableMessage(
                   title: l10n.dsrEmptyTitle,
                   description: l10n.dsrEmptyDescription,
                 ),
                 error: failure == null || page != null
                     ? null
                     : missing
-                    ? KezinTableMessage(
+                    ? DsTableMessage(
                         title: l10n.profileNotFoundTitle,
                         description: l10n.profileNotFoundDescription,
                         actionLabel: l10n.profileBack,
                         onAction: onBack,
                       )
-                    : KezinTableMessage(
+                    : DsTableMessage(
                         title: failure is NoConnectionFailure
                             ? l10n.usersOfflineTitle
                             : l10n.usersErrorTitle,
@@ -140,77 +140,76 @@ class DataRequestsView extends StatelessWidget {
                             bloc.add(const UserListRefreshedEvent()),
                       ),
                 columns: [
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.dsrColumnType,
                     width: 160,
                     cellBuilder: (context, request) =>
-                        KezinTableCell.text(request.kind.label(l10n)),
+                        DsTableCell.text(request.kind.label(l10n)),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.dsrColumnState,
                     width: 180,
-                    cellBuilder: (context, request) => KezinTableCell.status(
-                      KezinStatusLabel(
+                    cellBuilder: (context, request) => DsTableCell.status(
+                      DsStatusLabel(
                         label: request.status.label(l10n),
                         tone: request.status.tone,
                       ),
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.dsrColumnReceived,
                     width: 180,
-                    cellBuilder: (context, request) => KezinTableCell.text(
+                    cellBuilder: (context, request) => DsTableCell.text(
                       format.dateTime(request.receivedAt),
                       secondary: request.channel.label(l10n),
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.dsrColumnDue,
                     width: 140,
-                    cellBuilder: (context, request) => KezinTableCell.date(
+                    cellBuilder: (context, request) => DsTableCell.date(
                       switch (request.dueOn) {
                         final due? => format.dateText(due),
                         _ => l10n.dsrNoDueDate,
                       },
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.dsrColumnJob,
                     flex: 2,
                     width: 240,
                     cellBuilder: (context, request) =>
-                        KezinTableCell.text(request.jobText(l10n)),
+                        DsTableCell.text(request.jobText(l10n)),
                   ),
                   if (canManage)
-                    KezinTableColumn(
+                    DsTableColumn(
                       label: l10n.dsrColumnActions,
                       width: 200,
-                      cellBuilder: (context, request) =>
-                          KezinTableCell.actions([
-                            if (request.awaitsCode)
-                              KezinButton(
-                                label: l10n.dsrEnterCode,
-                                type: KezinButtonType.outlined,
-                                size: KezinButtonSize.small,
-                                expand: false,
-                                onPressed: () => _verify(context, request),
-                              ),
-                            if (request.canExecute)
-                              KezinButton(
-                                label: request.kind == DataRequestKind.export
-                                    ? l10n.dsrExecuteExport
-                                    : l10n.dsrExecuteDeletion,
-                                type: KezinButtonType.outlined,
-                                size: KezinButtonSize.small,
-                                expand: false,
-                                onPressed: () => _execute(context, request),
-                              ),
-                          ]),
+                      cellBuilder: (context, request) => DsTableCell.actions([
+                        if (request.awaitsCode)
+                          DsButton(
+                            label: l10n.dsrEnterCode,
+                            type: DsButtonType.outlined,
+                            size: DsButtonSize.small,
+                            expand: false,
+                            onPressed: () => _verify(context, request),
+                          ),
+                        if (request.canExecute)
+                          DsButton(
+                            label: request.kind == DataRequestKind.export
+                                ? l10n.dsrExecuteExport
+                                : l10n.dsrExecuteDeletion,
+                            type: DsButtonType.outlined,
+                            size: DsButtonSize.small,
+                            expand: false,
+                            onPressed: () => _execute(context, request),
+                          ),
+                      ]),
                     ),
                 ],
                 pagination: page == null || page.totalPages <= 1
                     ? null
-                    : KezinDesktopPagination(
+                    : DsDesktopPagination(
                         currentIndex: (page.page - 1).clamp(
                           0,
                           page.totalPages - 1,
@@ -227,8 +226,8 @@ class DataRequestsView extends StatelessWidget {
             ),
             Text(
               l10n.dsrKeptNote,
-              style: context.kezinText.bodySmall?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodySmall?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
           ],

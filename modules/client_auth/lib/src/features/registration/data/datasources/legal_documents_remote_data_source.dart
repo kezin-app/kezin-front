@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart';
+import 'package:client_auth/src/features/registration/data/api/registration_api.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -15,7 +15,7 @@ class LegalDocumentsRemoteDataSourceImpl
   /// One row per document type; eight types fit one page.
   static const pageSize = 100;
 
-  final KezinRegistrationApi _api;
+  final RegistrationApi _api;
 
   @override
   Future<LegalDocumentPageResponse> listCurrent({

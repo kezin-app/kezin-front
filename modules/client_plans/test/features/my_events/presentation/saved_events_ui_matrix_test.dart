@@ -96,7 +96,7 @@ List<ShownWhen<_State>> _matrix(ClientPlansLocalizations l10n) => [
     'the Save toggle (on)',
     brq: 'Q-SAVE (every saved event can be dropped, also a cancelled one)',
     when: {..._State.values},
-    finder: () => find.byType(KezinToggleIconButton),
+    finder: () => find.byType(DsToggleIconButton),
   ),
 ];
 
@@ -144,9 +144,9 @@ void main() {
     Finder toggleOf(String title) => find.descendant(
       of: find.ancestor(
         of: find.text(title),
-        matching: find.byType(KezinEventCard),
+        matching: find.byType(EventCard),
       ),
-      matching: find.byType(KezinToggleIconButton),
+      matching: find.byType(DsToggleIconButton),
     );
 
     testWidgets('unsave removes the card at once, sends one request and '
@@ -254,9 +254,9 @@ void main() {
     'unsave shows the loading state of its button',
     () {},
     skip:
-        'The Save toggle of KezinEventCard (KezinToggleIconButton) has no '
+        'The Save toggle of EventCard (DsToggleIconButton) has no '
         'loading state, and the tab unsaves optimistically with Undo (spec '
-        '107.3): needs modules/shared KezinEventCard / design_system change '
+        '107.3): needs modules/shared EventCard / design_system change '
         'if the founder wants the loading-button rule here',
   );
 }

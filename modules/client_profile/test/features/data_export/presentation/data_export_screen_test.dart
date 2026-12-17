@@ -50,7 +50,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientProfileLocalizations.delegate,
@@ -74,7 +74,7 @@ void main() {
     export: export,
   );
 
-  Finder button(String label) => find.widgetWithText(KezinButton, label);
+  Finder button(String label) => find.widgetWithText(DsButton, label);
 
   testWidgets('with no export: explains and offers a request', (tester) async {
     await pump(tester, loaded());
@@ -129,7 +129,7 @@ void main() {
 
     expect(find.textContaining('expired'), findsOneWidget);
     expect(
-      tester.widget<KezinButton>(button('Request a new copy')).onPressed,
+      tester.widget<DsButton>(button('Request a new copy')).onPressed,
       isNull,
     );
     expect(find.textContaining('request again after'), findsOneWidget);
@@ -145,7 +145,7 @@ void main() {
     );
 
     expect(
-      tester.widget<KezinButton>(button('Request a new copy')).onPressed,
+      tester.widget<DsButton>(button('Request a new copy')).onPressed,
       isNotNull,
     );
     expect(find.textContaining('request again after'), findsNothing);
@@ -157,7 +157,7 @@ void main() {
       loaded(exportOf(DataExportStatus.ready)).copyWith(working: true),
     );
 
-    expect(tester.widget<KezinButton>(button('Download')).onPressed, isNull);
+    expect(tester.widget<DsButton>(button('Download')).onPressed, isNull);
   });
 
   testWidgets('offline shows the state with Retry', (tester) async {
@@ -189,7 +189,7 @@ void main() {
     );
 
     expect(find.text('No connection'), findsOneWidget);
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
     expect(page.primaryActionLoading, isTrue);
   });
 

@@ -36,14 +36,14 @@ PendingActionHandler joinEventPendingAction() => PendingActionHandler(
         failure.reason == ParticipationFailureReason.eventFull &&
         context.mounted) {
       final l10n = context.l10n;
-      final confirmed = await KezinAlert.show<bool>(
+      final confirmed = await DsAlert.show<bool>(
         context,
         title: l10n.pendingJoinFullTitle,
-        primaryAction: KezinOverlayAction<bool>(
+        primaryAction: DsOverlayAction<bool>(
           label: l10n.pendingJoinFullConfirm,
           value: true,
         ),
-        secondaryAction: KezinOverlayAction<bool>(
+        secondaryAction: DsOverlayAction<bool>(
           label: l10n.pendingJoinFullCancel,
           value: false,
         ),

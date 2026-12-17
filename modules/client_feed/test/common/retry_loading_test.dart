@@ -173,7 +173,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientFeedLocalizations.delegate,
@@ -187,8 +187,8 @@ void main() {
     await tester.pump();
   }
 
-  KezinButton retryButton(WidgetTester tester) =>
-      tester.widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'));
+  DsButton retryButton(WidgetTester tester) =>
+      tester.widget<DsButton>(find.widgetWithText(DsButton, 'Try again'));
 
   testWidgets('FeedLoadState: retrying keeps the error, its button loads', (
     tester,
@@ -232,7 +232,7 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pump();
 
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(retryButton(tester).loading, isTrue);
 
     reload.complete(const Right([NearYouDistrict(id: 'd1', name: 'Almaly')]));

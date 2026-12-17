@@ -28,21 +28,21 @@ class SearchIdlePanel extends StatelessWidget {
     final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing8,
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing16,
+        DsSpacing.spacing16,
+        DsSpacing.spacing8,
+        DsSpacing.spacing16,
+        DsSpacing.spacing16,
       ),
       children: [
         if (recents.isNotEmpty) ...[
-          KezinSearchQuickResults(
-            content: KezinSearchResultsContent.recent,
+          DsSearchQuickResults(
+            content: DsSearchResultsContent.recent,
             header: l10n.searchRecentTitle,
             results: [
               for (final query in recents)
-                KezinSearchResult(
+                DsSearchResult(
                   text: query,
-                  icon: KezinIcons.clock,
+                  icon: DsIcons.clock,
                   value: query,
                 ),
             ],
@@ -51,7 +51,7 @@ class SearchIdlePanel extends StatelessWidget {
             actionLabel: l10n.searchClearHistory,
             onAction: onClearHistory,
           ),
-          const SizedBox(height: KezinSpacing.spacing24),
+          const SizedBox(height: DsSpacing.spacing24),
         ],
         FrequentSearches(onSelected: onSelected),
       ],

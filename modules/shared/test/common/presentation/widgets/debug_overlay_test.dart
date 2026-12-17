@@ -40,7 +40,7 @@ void main() {
     // As on a fresh load: the app has no navigator yet, only the overlay.
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           DesignSystemLocalizations.delegate,
@@ -132,7 +132,7 @@ void main() {
   });
 }
 
-final Finder _talkerButton = find.widgetWithText(KezinButton, 'Open Talker');
+final Finder _talkerButton = find.widgetWithText(DsButton, 'Open Talker');
 final Finder _flavorBanner = find.byWidgetPredicate(
   (widget) => widget is Banner && widget.color == Colors.blue,
 );
@@ -152,7 +152,7 @@ Future<GlobalKey<NavigatorState>> _pump(
     MaterialApp(
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         DesignSystemLocalizations.delegate,

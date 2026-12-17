@@ -167,7 +167,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -205,7 +205,7 @@ void main() {
 
   /// Opens the template picker and chooses [option].
   Future<void> chooseTemplate(WidgetTester tester, String option) async {
-    final field = find.byType(KezinSelectField<String>);
+    final field = find.byType(DsSelectField<String>);
     await tester.ensureVisible(field);
     await _settle(tester);
     await tester.tap(
@@ -219,16 +219,16 @@ void main() {
   }
 
   Finder outcome(String label) =>
-      find.widgetWithText(KezinRadio<CaseOutcome>, label);
+      find.widgetWithText(DsRadio<CaseOutcome>, label);
 
   Finder textField() => find.descendant(
-    of: find.widgetWithText(KezinTextArea, 'Reply text'),
+    of: find.widgetWithText(DsTextArea, 'Reply text'),
     matching: find.byType(EditableText),
   );
 
-  Finder send() => find.widgetWithText(KezinButton, 'Send reply');
+  Finder send() => find.widgetWithText(DsButton, 'Send reply');
 
-  Finder checkbox(String label) => find.widgetWithText(KezinCheckbox, label);
+  Finder checkbox(String label) => find.widgetWithText(DsCheckbox, label);
 
   ReplyToCaseParams sent() =>
       verify(() => reply(captureAny())).captured.single as ReplyToCaseParams;
@@ -244,13 +244,13 @@ void main() {
     expect(find.text('Reply to the reporter'), findsOneWidget);
     expect(outcome('Action taken'), findsOneWidget);
     expect(outcome('No violation found'), findsOneWidget);
-    expect(find.byType(KezinRadio<CaseOutcome>), findsNWidgets(2));
+    expect(find.byType(DsRadio<CaseOutcome>), findsNWidgets(2));
     expect(send().evaluate(), isNotEmpty);
-    final button = tester.widget<KezinButton>(send());
+    final button = tester.widget<DsButton>(send());
     expect(button.onPressed, isNull);
     verify(() => templates(any())).called(1);
 
-    final field = find.byType(KezinSelectField<String>);
+    final field = find.byType(DsSelectField<String>);
     await tester.ensureVisible(field);
     await _settle(tester);
     await tester.tap(
@@ -275,11 +275,11 @@ void main() {
         tester.widget<EditableText>(textField()).controller.text,
         'Report C-case-1: no violation found.',
       );
-      final group = tester.widget<KezinRadioGroup<CaseOutcome>>(
-        find.byType(KezinRadioGroup<CaseOutcome>),
+      final group = tester.widget<DsRadioGroup<CaseOutcome>>(
+        find.byType(DsRadioGroup<CaseOutcome>),
       );
       expect(group.groupValue, CaseOutcome.noViolationFound);
-      expect(tester.widget<KezinButton>(send()).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(send()).onPressed, isNotNull);
     },
   );
 
@@ -444,8 +444,8 @@ void main() {
     final box = checkbox('Mark as bad-faith report');
     expect(box, findsOneWidget);
     expect(
-      tester.widget<KezinCheckbox>(box).selection,
-      KezinCheckboxSelection.unchecked,
+      tester.widget<DsCheckbox>(box).selection,
+      DsCheckboxSelection.unchecked,
     );
 
     await tapVisible(tester, box);
@@ -477,8 +477,8 @@ void main() {
     final box = checkbox('Send to every reporter of this target');
     expect(box, findsOneWidget);
     expect(
-      tester.widget<KezinCheckbox>(box).selection,
-      KezinCheckboxSelection.checked,
+      tester.widget<DsCheckbox>(box).selection,
+      DsCheckboxSelection.checked,
     );
     expect(find.textContaining('4 reports are in this group'), findsOneWidget);
 
@@ -628,9 +628,9 @@ void main() {
       findsOneWidget,
     );
 
-    await tapVisible(tester, find.widgetWithText(KezinButton, 'Try again'));
+    await tapVisible(tester, find.widgetWithText(DsButton, 'Try again'));
 
-    expect(find.byType(KezinSelectField<String>), findsOneWidget);
+    expect(find.byType(DsSelectField<String>), findsOneWidget);
   });
 
   testWidgets('support sees no form, and an answered case no form either', (

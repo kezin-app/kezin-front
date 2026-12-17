@@ -66,7 +66,7 @@ void main() {
   testWidgets('Set severity loads on its button', (tester) async {
     await startAs(AdminStaffRole.moderator);
     await openCase(tester, SeededCase.report, size: tallContent);
-    await tester.tap(find.widgetWithText(KezinRadio<ReportSeverity>, 'S2'));
+    await tester.tap(find.widgetWithText(DsRadio<ReportSeverity>, 'S2'));
     await tester.pump();
     await expectLoads(
       tester,
@@ -78,7 +78,7 @@ void main() {
   testWidgets('Set severity failing loads on its button', (tester) async {
     await startAs(AdminStaffRole.moderator);
     await openCase(tester, SeededCase.report, size: tallContent);
-    await tester.tap(find.widgetWithText(KezinRadio<ReportSeverity>, 'S2'));
+    await tester.tap(find.widgetWithText(DsRadio<ReportSeverity>, 'S2'));
     await tester.pump();
     await expectLoads(
       tester,

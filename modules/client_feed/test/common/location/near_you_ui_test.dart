@@ -200,7 +200,7 @@ void main() {
         await returnToApp(tester);
         expect(nearYouState(tester).location, isNull);
         expect(find.text(l10n.districtPickerTitle), findsNothing);
-        expect(find.byType(KezinStateView), findsNothing);
+        expect(find.byType(DsStateView), findsNothing);
       });
 
       testWidgets('the location service is off: the picker opens', (
@@ -325,8 +325,8 @@ void main() {
       await expectActionLoadsOnItsButton(
         tester,
         button: find.descendant(
-          of: find.byType(KezinStateView),
-          matching: find.byType(KezinButton),
+          of: find.byType(DsStateView),
+          matching: find.byType(DsButton),
         ),
         operation: FakeDistrictsRemoteDataSource.listOp,
       );
@@ -340,8 +340,8 @@ void main() {
       await expectActionLoadsOnItsButton(
         tester,
         button: find.descendant(
-          of: find.byType(KezinStateView),
-          matching: find.byType(KezinButton),
+          of: find.byType(DsStateView),
+          matching: find.byType(DsButton),
         ),
         operation: FakeDistrictsRemoteDataSource.listOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),

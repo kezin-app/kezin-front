@@ -28,7 +28,7 @@ void main() {
             locale: locale,
           );
           expect(tester.takeException(), isNull);
-          expect(find.byType(KezinSectionNavigation), findsOneWidget);
+          expect(find.byType(SectionNavigation), findsOneWidget);
           final forbidden = RegExp(
             'проверено|безопасно|checked',
             caseSensitive: false,
@@ -53,8 +53,8 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        final navigation = tester.widget<KezinSectionNavigation>(
-          find.byType(KezinSectionNavigation),
+        final navigation = tester.widget<SectionNavigation>(
+          find.byType(SectionNavigation),
         );
         expect(
           [for (final link in navigation.links) link.label],
@@ -84,8 +84,8 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        final navigation = tester.widget<KezinSectionNavigation>(
-          find.byType(KezinSectionNavigation),
+        final navigation = tester.widget<SectionNavigation>(
+          find.byType(SectionNavigation),
         );
         expect(
           [for (final link in navigation.links) link.label],
@@ -108,7 +108,7 @@ void main() {
           path: metricsPath,
           locale: locale,
         );
-        expect(find.byType(KezinSectionNavigation), findsNothing);
+        expect(find.byType(SectionNavigation), findsNothing);
       });
     }
   });

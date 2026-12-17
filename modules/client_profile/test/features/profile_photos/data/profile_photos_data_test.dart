@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/profile_photos/data/api/kezin_profile_photos_api.dart';
+import 'package:client_profile/src/features/profile_photos/data/api/profile_photos_api.dart';
 import 'package:client_profile/src/features/profile_photos/data/datasources/profile_photos_remote_data_source.dart';
 import 'package:client_profile/src/features/profile_photos/data/repositories/profile_photos_repository_impl.dart';
 import 'package:client_profile/src/features/profile_photos/domain/entities/photo_kind.dart';

@@ -10,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:shared/shared.dart';
 
-/// A card of the feed on the shared `KezinEventCard` (BRQ-03 S1.4, R9):
+/// A card of the feed on the shared `EventCard` (BRQ-03 S1.4, R9):
 /// cover, category, title, date and time, place, "(joined + 1) of capacity"
 /// (D-4), restriction label, organizer and Commercial badge. Tapping it
 /// opens the event page; tapping the organizer opens the profile route,
@@ -46,7 +46,7 @@ class FeedCardTile extends StatelessWidget {
     final saved = context.select<FeedSaveBloc, bool>(
       (bloc) => bloc.state.saved[card.eventId] ?? loadedSaved ?? false,
     );
-    return KezinEventCard(
+    return EventCard(
       title: card.title,
       dateTime: cardDateTime(context, card),
       day: DateFormat.d(locale).format(start),

@@ -51,7 +51,7 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
         listener: (context, state) {
           final failure = state.joinFailure;
           if (failure == null) return;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.invitationMessage(context),
           );
@@ -59,7 +59,7 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
     ],
     child: Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: context.l10n.privateInviteTitle,
         onBack: () => unawaited(context.router.maybePop()),
       ),

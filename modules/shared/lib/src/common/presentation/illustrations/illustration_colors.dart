@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 
 /// The colour role a paint of `Shared/Illustration/Status` is bound to in
-/// Figma. `KezinIllustration` paints each role in the colour of the current
+/// Figma. `DsIllustration` paints each role in the colour of the current
 /// theme.
 enum IllustrationRole {
   onSurface,
@@ -59,8 +59,8 @@ abstract final class IllustrationColors {
   /// stays as exported in a light theme and takes its `DT` value in a dark
   /// one.
   static Map<int, Color> resolve(BuildContext context) {
-    final scheme = context.kezinColors;
-    final brand = context.kezinBrand.brand;
+    final scheme = context.dsColors;
+    final brand = context.dsBrand.brand;
     final dark = scheme.brightness == Brightness.dark;
     Color paint(IllustrationRole role) => switch (role) {
       IllustrationRole.onSurface => scheme.onSurface,

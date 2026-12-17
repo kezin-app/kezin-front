@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart'
+import 'package:client_attendance/src/common/attendance/data/api/attendance_api.dart'
     as api;
 import 'package:client_attendance/src/common/domain/entities/event_check_in_code.dart';
 import 'package:client_attendance/src/common/domain/entities/organizer_attendance_summary.dart';

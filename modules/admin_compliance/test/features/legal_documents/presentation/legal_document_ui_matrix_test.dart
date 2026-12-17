@@ -125,7 +125,7 @@ Future<void> _typeAnnounceDate(WidgetTester tester) async {
   final later = DateTime.now().add(const Duration(days: 30));
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinDateField),
+      of: find.byType(DsDateField),
       matching: find.byType(EditableText),
     ),
     '${later.day}.${later.month}.${later.year}',
@@ -229,7 +229,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.legalCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(
       FakeCallControl.instance.calls(
         FakeLegalDocumentRemoteDataSource.announceOp,
@@ -372,12 +372,12 @@ void main() {
       ),
     );
     final l10n = textsOf(const Locale('en'));
-    expect(find.byType(KezinProgress), findsOneWidget);
+    expect(find.byType(DsProgress), findsOneWidget);
     expect(find.text(l10n.legalAuthoritativeTitle), findsNothing);
 
     FakeCallControl.instance.release(FakeLegalDocumentRemoteDataSource.getOp);
     await settleAdmin(tester);
-    expect(find.byType(KezinProgress), findsNothing);
+    expect(find.byType(DsProgress), findsNothing);
     expect(find.text(l10n.legalAuthoritativeTitle), findsOneWidget);
   });
 }

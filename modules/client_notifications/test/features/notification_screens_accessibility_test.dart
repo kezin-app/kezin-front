@@ -142,7 +142,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: locale,
-        theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+        theme: dark ? DsTheme.dark() : DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientNotificationsLocalizations.delegate,
@@ -198,9 +198,9 @@ void main() {
       final width = scale == 1 ? 700.0 : 393.0;
       await pump(tester, center, locale: const Locale('kk'), width: width);
 
-      final icon = tester.getRect(find.byType(KezinIconButton));
+      final icon = tester.getRect(find.byType(DsIconButton));
       expect(tester.takeException(), isNull);
-      expect(icon.right, greaterThanOrEqualTo(width - KezinSpacing.spacing8));
+      expect(icon.right, greaterThanOrEqualTo(width - DsSpacing.spacing8));
     });
   }
 
@@ -232,7 +232,7 @@ void main() {
         tester,
       ) async {
         await pump(tester, const _SettingsScreen(), dark: dark);
-        expect(find.byType(KezinStateView), findsNothing);
+        expect(find.byType(DsStateView), findsNothing);
 
         await expectAccessibilityGuidelines(tester);
       });

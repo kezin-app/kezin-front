@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/mappers/settings_mapper.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_kind.dart';

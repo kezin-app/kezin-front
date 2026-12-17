@@ -16,25 +16,25 @@ class CaseStaffReportSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     final description = detail.description;
     final registeredBy = detail.timeline.firstOrNull?.actor?.displayName;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionStaffReport,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (description != null)
             Text(
               description,
-              style: context.kezinText.bodyMedium?.copyWith(
+              style: context.dsText.bodyMedium?.copyWith(
                 color: scheme.onSurface,
               ),
             ),
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactRegisteredBy,
                 value: registeredBy ?? l10n.caseReporterStaff,
               ),

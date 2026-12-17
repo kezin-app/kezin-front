@@ -60,17 +60,17 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
         }
         final status = state.requestStatus;
         if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: status.failure.messageTextOrDefault(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       },
       builder: (context, state) {
         final preview = state.preview;
         return Scaffold(
-          appBar: KezinAppBar(title: l10n.deleteAccountTitle),
+          appBar: DsAppBar(title: l10n.deleteAccountTitle),
           bottomNavigationBar: preview == null
               ? null
               : _DeleteActions(
@@ -110,17 +110,15 @@ class _PreviewState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.deleteAccountLoadingTitle,
         description: l10n.ownProfileLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,
@@ -143,8 +141,8 @@ class _Consequences extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final lines = [
       l10n.deleteAccountEvents(
         preview.futureOrganizedEvents,
@@ -155,24 +153,24 @@ class _Consequences extends StatelessWidget {
       l10n.deleteAccountDeletedUser,
     ];
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Text(
           l10n.deleteAccountHeadline,
           style: text.headlineSmall?.copyWith(color: scheme.onSurface),
         ),
-        const SizedBox(height: KezinSpacing.spacing12),
+        const SizedBox(height: DsSpacing.spacing12),
         Text(
           l10n.deleteAccountIntro,
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: KezinSpacing.spacing16),
-        KezinListGroup(
+        const SizedBox(height: DsSpacing.spacing16),
+        DsListGroup(
           children: [
             for (final line in lines)
-              KezinSettingsRow(
+              DsSettingsRow(
                 title: line,
-                accessory: KezinSettingsAccessory.none,
+                accessory: DsSettingsAccessory.none,
               ),
           ],
         ),
@@ -194,17 +192,17 @@ class _DeleteActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Material(
-      color: context.kezinColors.surface,
+      color: context.dsColors.surface,
       child: SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
-            vertical: KezinSpacing.spacing12,
+            horizontal: DsSpacing.spacing16,
+            vertical: DsSpacing.spacing12,
           ),
-          child: KezinButton(
+          child: DsButton(
             label: l10n.deleteAccountAction,
-            tone: KezinActionTone.destructive,
+            tone: DsActionTone.destructive,
             onPressed: onDelete,
           ),
         ),

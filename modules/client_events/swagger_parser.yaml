@@ -48,55 +48,55 @@ swagger_parser:
       schema_path: openapi/event_page.yaml
       output_directory: lib/src/features/event_page/data/api
       generation:
-        root_api_class_name: KezinEventPageApi
+        root_api_class_name: EventPageApi
     event_requests:
       schema_path: openapi/event_requests.yaml
       output_directory: lib/src/features/event_organizer/data/api/event_requests
       generation:
-        root_api_class_name: KezinEventRequestsApi
+        root_api_class_name: EventRequestsApi
     event_cancel:
       schema_path: openapi/event_cancel.yaml
       output_directory: lib/src/features/event_editor/data/api/event_cancel
       generation:
-        root_api_class_name: KezinEventCancelApi
+        root_api_class_name: EventCancelApi
     event_edit:
       schema_path: openapi/event_edit.yaml
       output_directory: lib/src/features/event_editor/data/api/event_edit
       generation:
-        root_api_class_name: KezinEventEditApi
+        root_api_class_name: EventEditApi
     event_publish:
       schema_path: openapi/event_publish.yaml
       output_directory: lib/src/features/event_editor/data/api/event_publish
       generation:
-        root_api_class_name: KezinEventPublishApi
+        root_api_class_name: EventPublishApi
     event_media:
       schema_path: openapi/event_media.yaml
       output_directory: lib/src/features/event_editor/data/api/event_media
       generation:
-        root_api_class_name: KezinEventMediaApi
+        root_api_class_name: EventMediaApi
     event_author:
       schema_path: openapi/event_author.yaml
       output_directory: lib/src/features/event_editor/data/api/event_author
       generation:
-        root_api_class_name: KezinEventAuthorApi
+        root_api_class_name: EventAuthorApi
     event_places:
       schema_path: openapi/event_places.yaml
       output_directory: lib/src/features/event_editor/data/api/event_places
       generation:
-        root_api_class_name: KezinEventPlacesApi
+        root_api_class_name: EventPlacesApi
     participation:
       schema_path: openapi/participation.yaml
       output_directory: lib/src/common/participation/data/api
       generation:
-        root_api_class_name: KezinParticipationApi
+        root_api_class_name: ParticipationApi
     invitations:
       schema_path: openapi/invitations.yaml
       output_directory: lib/src/common/invitations/data/api
       generation:
-        root_api_class_name: KezinInvitationsApi
+        root_api_class_name: InvitationsApi
     invitation_spam_report:
       schema_path: openapi/invitation_spam_report.yaml
       output_directory: lib/src/common/invitation_reports/data/api
       generation:
-        root_api_class_name: KezinInvitationSpamReportApi
+        root_api_class_name: InvitationSpamReportApi
         response_mode: all_statuses

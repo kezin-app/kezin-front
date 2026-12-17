@@ -41,7 +41,7 @@ class AccountDeletionsView extends StatelessWidget {
         final loading = state.status.isInitial || state.status.isLoading;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
             UsersSectionHeader(
               screen: UsersSectionScreen.deletions,
@@ -49,9 +49,9 @@ class AccountDeletionsView extends StatelessWidget {
               description: l10n.deletionSubtitle,
               recordCount: page?.totalItems,
               actions: [
-                KezinButton(
+                DsButton(
                   label: l10n.usersRefresh,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   loading: loading && state.refreshing,
                   onPressed: loading && !state.refreshing
                       ? null
@@ -62,16 +62,16 @@ class AccountDeletionsView extends StatelessWidget {
               ],
             ),
             Expanded(
-              child: KezinTable<AccountDeletion>(
+              child: DsTable<AccountDeletion>(
                 rows: page?.items ?? const [],
                 loading: loading && !state.refreshing,
-                empty: KezinTableMessage(
+                empty: DsTableMessage(
                   title: l10n.deletionEmptyTitle,
                   description: l10n.deletionEmptyDescription,
                 ),
                 error: failure == null || page != null
                     ? null
-                    : KezinTableMessage(
+                    : DsTableMessage(
                         title: failure is NoConnectionFailure
                             ? l10n.usersOfflineTitle
                             : l10n.usersErrorTitle,
@@ -84,10 +84,10 @@ class AccountDeletionsView extends StatelessWidget {
                   AdminUsersPaths.profileOf(job.userId),
                 ),
                 columns: [
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.deletionColumnUser,
                     width: 140,
-                    cellBuilder: (context, job) => KezinTableCell.text(
+                    cellBuilder: (context, job) => DsTableCell.text(
                       l10n.deletionUserRef(
                         job.userId.substring(
                           job.userId.length < 8 ? 0 : job.userId.length - 8,
@@ -95,44 +95,44 @@ class AccountDeletionsView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.deletionColumnStarted,
                     width: 220,
                     flex: 1,
-                    cellBuilder: (context, job) => KezinTableCell.text(
+                    cellBuilder: (context, job) => DsTableCell.text(
                       '${job.source.label(l10n)} · ${job.reason.label(l10n)}',
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.deletionColumnStatus,
                     width: 210,
-                    cellBuilder: (context, job) => KezinTableCell.status(
-                      KezinStatusLabel(
+                    cellBuilder: (context, job) => DsTableCell.status(
+                      DsStatusLabel(
                         label: job.status.label(l10n),
                         tone: job.status.tone,
                       ),
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.deletionColumnDue,
                     width: 240,
-                    cellBuilder: (context, job) => KezinTableCell.text(
+                    cellBuilder: (context, job) => DsTableCell.text(
                       AdminUsersFormatter(l10n).dateText(job.dueOn),
                       status:
                           job.dueSoon &&
                               job.status != AccountDeletionStatus.completed
-                          ? KezinStatusLabel(
+                          ? DsStatusLabel(
                               label: l10n.deletionDueSoon,
-                              tone: KezinStatusTone.error,
+                              tone: DsStatusTone.error,
                             )
                           : null,
                     ),
                   ),
-                  KezinTableColumn(
+                  DsTableColumn(
                     label: l10n.deletionColumnHeld,
                     flex: 2,
                     width: 260,
-                    cellBuilder: (context, job) => KezinTableCell.text(
+                    cellBuilder: (context, job) => DsTableCell.text(
                       job.heldScopes.isEmpty
                           ? l10n.deletionNothingHeld
                           : job.heldScopes
@@ -143,7 +143,7 @@ class AccountDeletionsView extends StatelessWidget {
                 ],
                 pagination: page == null || page.totalPages <= 1
                     ? null
-                    : KezinDesktopPagination(
+                    : DsDesktopPagination(
                         currentIndex: (page.page - 1).clamp(
                           0,
                           page.totalPages - 1,

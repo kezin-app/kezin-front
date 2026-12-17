@@ -18,7 +18,7 @@ void main() {
   tearDown(() => harness.dispose());
 
   Finder link(String label) => find.descendant(
-    of: find.byType(KezinSectionNavigation),
+    of: find.byType(SectionNavigation),
     matching: find.text(label),
   );
 
@@ -48,13 +48,13 @@ void main() {
         for (var frame = 0; frame < 5; frame++) {
           await tester.pump(const Duration(milliseconds: 16));
           expect(
-            find.byType(KezinSectionNavigation),
+            find.byType(SectionNavigation),
             findsOneWidget,
             reason: '$label, frame $frame',
           );
           expect(places(), before, reason: '$label, frame $frame');
-          final navigation = tester.widget<KezinSectionNavigation>(
-            find.byType(KezinSectionNavigation),
+          final navigation = tester.widget<SectionNavigation>(
+            find.byType(SectionNavigation),
           );
           expect(navigation.links[navigation.selectedIndex].label, label);
           expect(
@@ -74,7 +74,7 @@ void main() {
 extension on WidgetTester {
   /// Whether the page that holds the section navigation is still animating.
   bool hasRunningTransition() {
-    final route = ModalRoute.of(element(find.byType(KezinSectionNavigation)));
+    final route = ModalRoute.of(element(find.byType(SectionNavigation)));
     return !(route?.animation?.isCompleted ?? true);
   }
 }

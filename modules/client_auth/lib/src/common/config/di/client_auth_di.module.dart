@@ -16,8 +16,8 @@ import 'package:client_auth/src/common/domain/usecases/load_legal_document_text_
     as _i65;
 import 'package:client_auth/src/common/presentation/blocs/legal_document_text_cubit.dart'
     as _i523;
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart'
-    as _i377;
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart'
+    as _i542;
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart'
     as _i392;
 import 'package:client_auth/src/features/app_update/data/di/app_config_api_module.dart'
@@ -43,7 +43,7 @@ import 'package:client_auth/src/features/app_update/domain/repositories/store_op
 import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_app_update_use_case.dart'
     as _i1071;
 import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_maintenance_banner_use_case.dart'
-    as _i1058;
+    as _i1057;
 import 'package:client_auth/src/features/app_update/domain/usecases/load_app_update_use_case.dart'
     as _i1044;
 import 'package:client_auth/src/features/app_update/domain/usecases/load_maintenance_use_case.dart'
@@ -56,8 +56,7 @@ import 'package:client_auth/src/features/app_update/presentation/blocs/app_updat
     as _i986;
 import 'package:client_auth/src/features/app_update/presentation/blocs/maintenance/maintenance_bloc.dart'
     as _i131;
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart'
-    as _i300;
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart' as _i498;
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart'
     as _i279;
 import 'package:client_auth/src/features/auth/data/datasources/phone_verification_remote_data_source.dart'
@@ -126,8 +125,8 @@ import 'package:client_auth/src/features/pending_intent/domain/usecases/resolve_
     as _i806;
 import 'package:client_auth/src/features/pending_intent/domain/usecases/save_pending_intent_use_case.dart'
     as _i517;
-import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
-    as _i1057;
+import 'package:client_auth/src/features/registration/data/api/registration_api.dart'
+    as _i336;
 import 'package:client_auth/src/features/registration/data/datasources/legal_documents_remote_data_source.dart'
     as _i124;
 import 'package:client_auth/src/features/registration/data/datasources/registration_remote_data_source.dart'
@@ -148,8 +147,8 @@ import 'package:client_auth/src/features/registration/domain/usecases/register_u
     as _i207;
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart'
     as _i262;
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart'
-    as _i12;
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart'
+    as _i703;
 import 'package:client_auth/src/features/risk_acknowledgment/data/datasources/risk_acknowledgment_remote_data_source.dart'
     as _i863;
 import 'package:client_auth/src/features/risk_acknowledgment/data/di/risk_acknowledgment_api_module.dart'
@@ -181,22 +180,22 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i811.PendingIntentStore>(
       () => _i966.LocalPendingIntentStore(gh<_i494.LocalStorage>()),
     );
-    gh.lazySingleton<_i377.KezinAppConfigApi>(
+    gh.lazySingleton<_i542.AppConfigApi>(
       () => appConfigApiModule.appConfigApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
     );
-    gh.lazySingleton<_i300.KezinAuthApi>(
+    gh.lazySingleton<_i498.AuthApi>(
       () => authApiModule.authApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
     );
-    gh.lazySingleton<_i1057.KezinRegistrationApi>(
+    gh.lazySingleton<_i336.RegistrationApi>(
       () => registrationApiModule.registrationApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
     );
-    gh.lazySingleton<_i12.KezinRiskAcknowledgmentApi>(
+    gh.lazySingleton<_i703.RiskAcknowledgmentApi>(
       () => riskAcknowledgmentApiModule.riskAcknowledgmentApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
@@ -207,19 +206,17 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i319.AppUpdateDismissalStore>(
       () => _i580.LocalAppUpdateDismissalStore(gh<_i494.LocalStorage>()),
     );
-    gh.lazySingleton<_i300.KezinAuthApi>(
+    gh.lazySingleton<_i498.AuthApi>(
       () => authApiModule.protectedAuthApiClient(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
       instanceName: 'protectedAuthApi',
     );
+    gh.singleton<_i392.AppConfigRemoteDataSource>(
+      () => _i392.AppConfigRemoteDataSourceImpl(gh<_i542.AppConfigApi>()),
+    );
     gh.singleton<_i811.RegistrationTokenHolder>(
       () => _i445.InMemoryRegistrationTokenHolder(),
-    );
-    gh.singleton<_i644.PhoneVerificationRemoteDataSource>(
-      () => _i644.PhoneVerificationRemoteDataSourceImpl(
-        gh<_i300.KezinAuthApi>(instanceName: 'protectedAuthApi'),
-      ),
     );
     gh.lazySingleton<_i664.OpenStoreUseCase>(
       () => _i664.OpenStoreUseCase(gh<_i482.StoreOpener>()),
@@ -227,8 +224,8 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i293.MaintenanceDismissalStore>(
       () => _i601.LocalMaintenanceDismissalStore(gh<_i494.LocalStorage>()),
     );
-    gh.singleton<_i392.AppConfigRemoteDataSource>(
-      () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
+    gh.singleton<_i740.RegistrationRemoteDataSource>(
+      () => _i740.RegistrationRemoteDataSourceImpl(gh<_i336.RegistrationApi>()),
     );
     gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
       () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),
@@ -239,15 +236,22 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i517.SavePendingIntentUseCase>(
       () => _i517.SavePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
     );
-    gh.singleton<_i863.RiskAcknowledgmentRemoteDataSource>(
-      () => _i863.RiskAcknowledgmentRemoteDataSourceImpl(
-        gh<_i12.KezinRiskAcknowledgmentApi>(),
-      ),
+    gh.singleton<_i279.AuthRemoteDataSource>(
+      () => _i279.AuthRemoteDataSourceImpl(gh<_i498.AuthApi>()),
     );
     gh.singleton<_i699.LegalDocumentTextRemoteDataSource>(
       () => _i699.LegalDocumentTextRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
+    );
+    gh.singleton<_i644.PhoneVerificationRemoteDataSource>(
+      () => _i644.PhoneVerificationRemoteDataSourceImpl(
+        gh<_i498.AuthApi>(instanceName: 'protectedAuthApi'),
+      ),
+    );
+    gh.singleton<_i124.LegalDocumentsRemoteDataSource>(
+      () =>
+          _i124.LegalDocumentsRemoteDataSourceImpl(gh<_i336.RegistrationApi>()),
     );
     gh.singleton<_i749.LegalDocumentTextRepository>(
       () => _i928.LegalDocumentTextRepositoryImpl(
@@ -263,12 +267,16 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i509.GoogleIdentityProvider>(
       () => _i151.GoogleSignInIdentityProvider(gh<_i927.GoogleClientIds>()),
     );
-    gh.singleton<_i279.AuthRemoteDataSource>(
-      () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
+    gh.singleton<_i961.RegistrationRepository>(
+      () => _i68.RegistrationRepositoryImpl(
+        gh<_i740.RegistrationRemoteDataSource>(),
+        gh<_i494.TokenStorage>(),
+        gh<_i494.DeviceInfoService>(),
+      ),
     );
-    gh.singleton<_i124.LegalDocumentsRemoteDataSource>(
-      () => _i124.LegalDocumentsRemoteDataSourceImpl(
-        gh<_i1057.KezinRegistrationApi>(),
+    gh.singleton<_i863.RiskAcknowledgmentRemoteDataSource>(
+      () => _i863.RiskAcknowledgmentRemoteDataSourceImpl(
+        gh<_i703.RiskAcknowledgmentApi>(),
       ),
     );
     gh.singleton<_i258.RiskAcknowledgmentRepository>(
@@ -276,18 +284,13 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i863.RiskAcknowledgmentRemoteDataSource>(),
       ),
     );
-    gh.singleton<_i740.RegistrationRemoteDataSource>(
-      () => _i740.RegistrationRemoteDataSourceImpl(
-        gh<_i1057.KezinRegistrationApi>(),
-      ),
-    );
     gh.singleton<_i293.MaintenanceRepository>(
       () => _i540.MaintenanceRepositoryImpl(
         gh<_i392.AppConfigRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i1058.DismissMaintenanceBannerUseCase>(
-      () => _i1058.DismissMaintenanceBannerUseCase(
+    gh.lazySingleton<_i1057.DismissMaintenanceBannerUseCase>(
+      () => _i1057.DismissMaintenanceBannerUseCase(
         gh<_i293.MaintenanceDismissalStore>(),
       ),
     );
@@ -304,6 +307,12 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i75.AppConfigRepository>(
       () =>
           _i755.AppConfigRepositoryImpl(gh<_i392.AppConfigRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i207.RegisterUserUseCase>(
+      () => _i207.RegisterUserUseCase(
+        gh<_i961.RegistrationRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+      ),
     );
     gh.lazySingleton<_i65.LoadLegalDocumentTextUseCase>(
       () => _i65.LoadLegalDocumentTextUseCase(
@@ -368,13 +377,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       () =>
           _i523.LegalDocumentTextCubit(gh<_i65.LoadLegalDocumentTextUseCase>()),
     );
-    gh.singleton<_i961.RegistrationRepository>(
-      () => _i68.RegistrationRepositoryImpl(
-        gh<_i740.RegistrationRemoteDataSource>(),
-        gh<_i494.TokenStorage>(),
-        gh<_i494.DeviceInfoService>(),
-      ),
-    );
     gh.lazySingleton<_i773.SignInWithGoogleUseCase>(
       () => _i773.SignInWithGoogleUseCase(
         gh<_i509.GoogleIdentityProvider>(),
@@ -425,12 +427,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i39.ResolveOutageUseCase>(
       () => _i39.ResolveOutageUseCase(gh<_i766.LoadMaintenanceUseCase>()),
     );
-    gh.lazySingleton<_i207.RegisterUserUseCase>(
-      () => _i207.RegisterUserUseCase(
-        gh<_i961.RegistrationRepository>(),
-        gh<_i811.RegistrationTokenHolder>(),
-      ),
-    );
     gh.factory<_i262.RegistrationBloc>(
       () => _i262.RegistrationBloc(
         gh<_i165.LoadRegistrationDataUseCase>(),
@@ -454,7 +450,7 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i131.MaintenanceBloc>(
       () => _i131.MaintenanceBloc(
         gh<_i766.LoadMaintenanceUseCase>(),
-        gh<_i1058.DismissMaintenanceBannerUseCase>(),
+        gh<_i1057.DismissMaintenanceBannerUseCase>(),
         gh<_i39.ResolveOutageUseCase>(),
       ),
     );

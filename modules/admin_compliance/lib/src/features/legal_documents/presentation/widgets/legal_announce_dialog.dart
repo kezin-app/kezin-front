@@ -25,7 +25,7 @@ abstract final class LegalAnnounceDialog {
   }) async {
     final bloc = context.read<LegalAnnounceBloc>()
       ..add(const SubmitResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -111,22 +111,22 @@ class _LegalAnnounceDialogContentState
         final failure = state.failure;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.legalAnnounceTitle(
               widget.version.type.label(l10n),
               widget.version.version,
             ),
             description: l10n.legalAnnounceDescription,
-            tone: KezinOverlayTone.warning,
-            primaryAction: KezinOverlayAction<bool>(
+            tone: DsOverlayTone.warning,
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.legalAnnounceAction,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: () => unawaited(_submit()),
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.legalCancel,
               enabled: !busy,
               closes: false,
@@ -134,9 +134,9 @@ class _LegalAnnounceDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinDateField(
+                DsDateField(
                   label: l10n.legalAnnounceDateLabel,
                   confirmLabel: l10n.complianceFilterSelect,
                   value: _day,
@@ -146,21 +146,21 @@ class _LegalAnnounceDialogContentState
                   errorText: _invalid ? l10n.legalAnnounceDateError : null,
                   required: true,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                   onChanged: (day) => setState(() => _day = day),
                 ),
-                KezinCheckbox(
+                DsCheckbox(
                   selection: _reconsent
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
+                      ? DsCheckboxSelection.checked
+                      : DsCheckboxSelection.unchecked,
                   label: l10n.legalReconsentLabel,
                   description: l10n.legalReconsentDescription,
                   onChanged: (value) => setState(() => _reconsent = value),
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.legalErrorTitle,
                     message: failure.legalMessage(l10n),
                   ),

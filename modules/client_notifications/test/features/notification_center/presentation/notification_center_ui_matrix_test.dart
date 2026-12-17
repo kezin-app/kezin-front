@@ -24,13 +24,13 @@ final _viewerMatrix = <ShownWhen<ClientViewer>>[
     'the notification list',
     brq: 'BRQ-10 S3 step 1, 4.2 (signed-in user)',
     when: {_member, _unverifiedPhone},
-    finder: () => find.byType(KezinNotificationItem),
+    finder: () => find.byType(NotificationItem),
   ),
   ShownWhen(
     'the load-failed state with Retry',
     brq: 'BRQ-10 AC16 (a guest is served nothing)',
     when: {_guest},
-    finder: () => find.byType(KezinStateView),
+    finder: () => find.byType(DsStateView),
   ),
 ];
 
@@ -42,20 +42,20 @@ Future<ClientNotificationsLocalizations> _l10n(String language) =>
 FakeNotificationRemoteDataSource get _server =>
     sl<FakeNotificationRemoteDataSource>();
 
-Finder get _items => find.byType(KezinNotificationItem);
+Finder get _items => find.byType(NotificationItem);
 
-Finder _item(String title) => find.widgetWithText(KezinNotificationItem, title);
+Finder _item(String title) => find.widgetWithText(NotificationItem, title);
 
 Finder _markAll(ClientNotificationsLocalizations l10n) =>
-    find.widgetWithText(KezinButton, l10n.notificationsMarkAllRead);
+    find.widgetWithText(DsButton, l10n.notificationsMarkAllRead);
 
 Finder get _retry => find.descendant(
-  of: find.byType(KezinStateView),
-  matching: find.byType(KezinButton),
+  of: find.byType(DsStateView),
+  matching: find.byType(DsButton),
 );
 
-List<KezinNotificationItem> _shown(WidgetTester tester) =>
-    tester.widgetList<KezinNotificationItem>(_items).toList();
+List<NotificationItem> _shown(WidgetTester tester) =>
+    tester.widgetList<NotificationItem>(_items).toList();
 
 void main() {
   setUpAll(() async => _en = await _l10n('en'));
@@ -174,14 +174,14 @@ void main() {
             );
             // The settings target opens a real route above the host.
             final item = find.widgetWithText(
-              KezinNotificationItem,
+              NotificationItem,
               'Title of ${type.code}',
               skipOffstage: false,
             );
             expect(item, findsOneWidget);
             expect(find.text('Message of ${type.code}'), findsOneWidget);
             expect(find.text('Event of ${type.code}'), findsOneWidget);
-            final widget = tester.widget<KezinNotificationItem>(item);
+            final widget = tester.widget<NotificationItem>(item);
             expect(widget.type, type.glyph, reason: 'glyph of ${type.key}');
             expect(widget.read, isFalse, reason: 'a new item is unread');
 
@@ -192,7 +192,7 @@ void main() {
               'n-1',
             ], reason: 'the tap marks it read');
             expect(
-              tester.widget<KezinNotificationItem>(item).read,
+              tester.widget<NotificationItem>(item).read,
               isTrue,
               reason: 'the item shows as read',
             );
@@ -249,7 +249,7 @@ void main() {
         tester,
         seed: (server) => server.add(isRead: true),
       );
-      expect(tester.widget<KezinNotificationItem>(_items).read, isTrue);
+      expect(tester.widget<NotificationItem>(_items).read, isTrue);
       await tester.tap(_items);
       await settleClient(tester);
       expect(
@@ -311,11 +311,11 @@ void main() {
           ),
       );
       expect(
-        tester.widget<KezinNotificationItem>(_item('Unread one')).read,
+        tester.widget<NotificationItem>(_item('Unread one')).read,
         isFalse,
       );
       expect(
-        tester.widget<KezinNotificationItem>(_item('Read one')).read,
+        tester.widget<NotificationItem>(_item('Read one')).read,
         isTrue,
       );
     });
@@ -482,7 +482,7 @@ void main() {
 
     testWidgets('is on while something is unread', (tester) async {
       await start(tester, seed: (server) => server.add());
-      expect(tester.widget<KezinButton>(_markAll(_en)).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(_markAll(_en)).onPressed, isNotNull);
     });
 
     testWidgets('loads on its own button and succeeds', (tester) async {
@@ -540,7 +540,7 @@ void main() {
       final shell = await start(tester, seed: (server) => server.add());
       expect(
         find.byWidgetPredicate(
-          (widget) => widget is KezinIcon && widget.icon == KezinIcons.bell,
+          (widget) => widget is DsIcon && widget.icon == DsIcons.bell,
         ),
         findsNothing,
       );
@@ -561,11 +561,11 @@ void main() {
         routes: notificationCenterHostRoutes,
         path: notificationCenterHostPath,
       );
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(_items, findsNothing);
       FakeCallControl.instance.release(FakeNotificationRemoteDataSource.listOp);
       await settleClient(tester);
-      expect(find.byType(KezinProgress), findsNothing);
+      expect(find.byType(DsProgress), findsNothing);
       expect(_items, findsOneWidget);
     });
 
@@ -607,7 +607,7 @@ void main() {
         operation: FakeNotificationRemoteDataSource.listOp,
       );
       expect(_items, findsOneWidget);
-      expect(find.byType(KezinStateView), findsNothing);
+      expect(find.byType(DsStateView), findsNothing);
     });
 
     testWidgets('error with Retry; the retry fails again', (tester) async {
@@ -675,7 +675,7 @@ void main() {
         );
         expect(find.text(_en.notificationsOfflineBanner), findsOneWidget);
         expect(_item('Kept item'), findsOneWidget);
-        expect(find.byType(KezinStateView), findsNothing);
+        expect(find.byType(DsStateView), findsNothing);
       },
     );
 
@@ -693,7 +693,7 @@ void main() {
         2,
       );
       expect(_item('Stays'), findsOneWidget);
-      expect(find.byType(KezinStateView), findsNothing);
+      expect(find.byType(DsStateView), findsNothing);
     });
 
     testWidgets('pull to refresh brings the new item', (tester) async {
@@ -709,7 +709,7 @@ void main() {
       await start(tester);
       _server.add(title: 'Arrived');
       await tester.fling(
-        find.byType(KezinStateView),
+        find.byType(DsStateView),
         const Offset(0, 400),
         1000,
       );
@@ -796,7 +796,7 @@ void main() {
         routes: notificationCenterHostRoutes,
         path: notificationCenterHostPath,
       );
-      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.byType(DsStateView), findsOneWidget);
     });
   });
 }

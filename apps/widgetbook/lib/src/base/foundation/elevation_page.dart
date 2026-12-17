@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:design_system_widgetbook/src/base/foundation/foundation_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Figma effect styles `Elevation/0`, `M3/Elevation Light|Dark/1–5`
@@ -17,7 +17,7 @@ class ElevationPage extends StatelessWidget {
   static const String _focusName = 'Focus/Indicator';
   static const String _noShadow = 'none';
 
-  static String _describe(List<KezinElevationShadow> shadows) => shadows.isEmpty
+  static String _describe(List<DsElevationShadow> shadows) => shadows.isEmpty
       ? _noShadow
       : shadows
             .map(
@@ -31,17 +31,17 @@ class ElevationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final elevations = context.kezinElevations;
-    final styles = context.kezinColors.brightness == Brightness.dark
+    final elevations = context.dsElevations;
+    final styles = context.dsColors.brightness == Brightness.dark
         ? _darkStyles
         : _lightStyles;
     final levels = [
-      (_level0Name, KezinElevation.level0, elevations.level0),
-      ('$styles/1', KezinElevation.level1, elevations.level1),
-      ('$styles/2', KezinElevation.level2, elevations.level2),
-      ('$styles/3', KezinElevation.level3, elevations.level3),
-      ('$styles/4', KezinElevation.level4, elevations.level4),
-      ('$styles/5', KezinElevation.level5, elevations.level5),
+      (_level0Name, DsElevation.level0, elevations.level0),
+      ('$styles/1', DsElevation.level1, elevations.level1),
+      ('$styles/2', DsElevation.level2, elevations.level2),
+      ('$styles/3', DsElevation.level3, elevations.level3),
+      ('$styles/4', DsElevation.level4, elevations.level4),
+      ('$styles/5', DsElevation.level5, elevations.level5),
     ];
 
     return FoundationPage(
@@ -54,8 +54,8 @@ class ElevationPage extends StatelessWidget {
             value: _describe(token),
             leading: _Surface(
               decoration: BoxDecoration(
-                color: context.kezinColors.surfaceContainerLow,
-                borderRadius: KezinShape.radiusMedium,
+                color: context.dsColors.surfaceContainerLow,
+                borderRadius: DsShape.radiusMedium,
                 boxShadow: shadows,
               ),
             ),
@@ -63,12 +63,12 @@ class ElevationPage extends StatelessWidget {
         TokenTile(
           figmaName: _focusName,
           value:
-              '${formatTokenNumber(KezinFocus.width)} dp ring · '
-              'offset ${formatTokenNumber(KezinFocus.offset)}',
+              '${formatTokenNumber(DsFocus.width)} dp ring · '
+              'offset ${formatTokenNumber(DsFocus.offset)}',
           leading: _Surface(
             decoration: ShapeDecoration(
-              color: context.kezinColors.surfaceContainerLow,
-              shape: KezinShape.shapeMedium.copyWith(
+              color: context.dsColors.surfaceContainerLow,
+              shape: DsShape.shapeMedium.copyWith(
                 side: elevations.focusIndicator,
               ),
             ),
@@ -87,10 +87,10 @@ class _Surface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(KezinSpacing.spacing12),
+    padding: const EdgeInsets.all(DsSpacing.spacing12),
     child: SizedBox(
-      width: KezinSpacing.spacing64 + KezinSpacing.spacing64,
-      height: KezinSpacing.spacing64,
+      width: DsSpacing.spacing64 + DsSpacing.spacing64,
+      height: DsSpacing.spacing64,
       child: DecoratedBox(decoration: decoration),
     ),
   );

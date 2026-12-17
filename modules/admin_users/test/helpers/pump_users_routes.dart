@@ -39,7 +39,7 @@ Future<AdminTestRouter> pumpUsersRoutes(
         RepositoryProvider.value(value: badges),
       ],
       child: MaterialApp.router(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: adminTestLocalizationsDelegates,
         supportedLocales: adminTestLocales,

@@ -62,15 +62,15 @@ class CasePage extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           CaseHeader(
             detail: detail,
             formatter: formatter,
             actions: [
-              KezinButton(
+              DsButton(
                 label: l10n.caseRefresh,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 loading: refreshing,
                 onPressed: refreshing

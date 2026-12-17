@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart';
+import 'package:client_feed/src/common/popular_places/data/api/popular_places_api.dart';
 import 'package:client_feed/src/common/popular_places/data/datasources/popular_places_remote_data_source.dart';
 import 'package:client_feed/src/common/popular_places/data/mappers/popular_places_mapper.dart';
 import 'package:client_feed/src/common/popular_places/data/repositories/popular_places_repository_impl.dart';

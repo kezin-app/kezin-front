@@ -82,7 +82,7 @@ void main() {
               'the requests table',
               brq: 'BRQ-13 4.2 Support reads; S3 step 3',
               when: readers,
-              finder: () => find.byType(KezinTable<DataRequest>),
+              finder: () => find.byType(DsTable<DataRequest>),
             ),
             ShownWhen<AdminStaffRole>(
               'the not-available state',
@@ -230,7 +230,7 @@ void main() {
       await tapAndSettle(tester, dialogButton(l10n.dsrVerifySubmit));
       expect(FakeCallControl.instance.calls(_Fake.verifyOp), 0);
       expect(
-        find.descendant(of: openDialog, matching: find.byType(KezinBanner)),
+        find.descendant(of: openDialog, matching: find.byType(DsBanner)),
         findsOneWidget,
       );
     });
@@ -246,7 +246,7 @@ void main() {
       expect(FakeCallControl.instance.calls(_Fake.verifyOp), 1);
       expect(openDialog, findsOneWidget);
       expect(
-        find.descendant(of: openDialog, matching: find.byType(KezinBanner)),
+        find.descendant(of: openDialog, matching: find.byType(DsBanner)),
         findsOneWidget,
       );
     });
@@ -259,7 +259,7 @@ void main() {
       await _register(tester, l10n, DataRequestKind.export);
       expect(openDialog, findsOneWidget);
       expect(
-        find.descendant(of: openDialog, matching: find.byType(KezinBanner)),
+        find.descendant(of: openDialog, matching: find.byType(DsBanner)),
         findsOneWidget,
       );
     });
@@ -391,7 +391,7 @@ void main() {
       await pumpUsersRoutes(tester, path: _pathOf(2));
       await settleAdmin(tester);
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
-      expect(find.byType(KezinTable<DataRequest>), findsNothing);
+      expect(find.byType(DsTable<DataRequest>), findsNothing);
     });
 
     testWidgets('an unknown user shows "User not found"', (tester) async {
@@ -413,7 +413,7 @@ void main() {
         tester,
       ) async {
         await _open(tester, locale: locale);
-        expect(find.byType(KezinTable<DataRequest>), findsOneWidget);
+        expect(find.byType(DsTable<DataRequest>), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

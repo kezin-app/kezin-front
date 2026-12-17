@@ -1,4 +1,4 @@
-import 'package:client_safety/src/features/blocks/data/api/kezin_blocks_api.dart';
+import 'package:client_safety/src/features/blocks/data/api/blocks_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class BlocksApiModule {
   @lazySingleton
-  KezinBlocksApi blocksApi(
+  BlocksApi blocksApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinBlocksApi.new);
+  ) => apiClient.createGeneratedClient(BlocksApi.new);
 }

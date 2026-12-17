@@ -103,7 +103,7 @@ void main() {
     await _openEdit(tester, l10n);
 
     await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.appVersionLatest),
+      find.widgetWithText(DsTextField, l10n.appVersionLatest),
       'one',
     );
     await tester.tap(dialogButton(l10n.appVersionSave));
@@ -113,7 +113,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.legalCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_updateVersion), 0);
   });
 
@@ -128,14 +128,14 @@ void main() {
     final l10n = textsOf(const Locale('en'));
     await _openEdit(tester, l10n);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.appVersionMinimum),
+      find.widgetWithText(DsTextField, l10n.appVersionMinimum),
       '9.0.0',
     );
     await tester.tap(dialogButton(l10n.appVersionSave));
     await settleAdmin(tester);
 
     expect(find.text(l10n.appConfigErrorVersionOrder), findsOneWidget);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsOneWidget);
   });
 
   testWidgets('first load shows progress', (tester) async {
@@ -146,11 +146,11 @@ void main() {
       prepare: (_) => FakeCallControl.instance.hold(_listVersions),
     );
     final l10n = textsOf(const Locale('en'));
-    expect(find.byType(KezinProgress), findsWidgets);
+    expect(find.byType(DsProgress), findsWidgets);
 
     FakeCallControl.instance.release(_listVersions);
     await settleAdmin(tester);
-    expect(find.byType(KezinProgress), findsNothing);
+    expect(find.byType(DsProgress), findsNothing);
     expect(find.text(l10n.appVersionsTitle), findsWidgets);
   });
 

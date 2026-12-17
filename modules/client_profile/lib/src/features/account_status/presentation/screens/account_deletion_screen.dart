@@ -33,8 +33,8 @@ class AccountDeletionScreen extends StatelessWidget {
     return PopScope(
       canPop: !signedIn,
       child: Scaffold(
-        body: KezinAnswerPage(
-          status: KezinAnswerPageStatus.error,
+        body: DsAnswerPage(
+          status: DsAnswerPageStatus.error,
           illustration: AccountStatusIllustration.deleting,
           title: isDeleted
               ? l10n.userDeletedTitle

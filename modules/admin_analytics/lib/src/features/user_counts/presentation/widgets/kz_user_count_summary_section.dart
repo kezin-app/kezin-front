@@ -28,11 +28,11 @@ class KzUserCountSummarySection extends StatelessWidget {
     final guests = summary.guestEstimate?.averageDaily;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (summary.thresholdExceeded)
-          KezinBanner(
-            tone: KezinBannerTone.warning,
+          DsBanner(
+            tone: DsBannerTone.warning,
             title: l10n.userCountsWarningTitle,
             message: l10n.userCountsWarningMessage(
               format.count(summary.alertThreshold),
@@ -43,7 +43,7 @@ class KzUserCountSummarySection extends StatelessWidget {
           description: l10n.userCountsMethod(summary.methodVersion),
           minColumnWidth: 260,
           facts: [
-            KezinCaseFact(
+            CaseFact(
               label: l10n.userCountsAverageDaily(
                 format.month(summary.lastMonth),
               ),
@@ -51,13 +51,13 @@ class KzUserCountSummarySection extends StatelessWidget {
                   ? l10n.analyticsNone
                   : format.average(averageDaily),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.userCountsAverageMonthly(summary.monthsIncluded),
               value: averageMonthly == null
                   ? l10n.analyticsNone
                   : format.average(averageMonthly),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: latestDay == null
                   ? l10n.userCountsLatestNone
                   : l10n.userCountsLatest(format.dateString(latestDay)),
@@ -65,7 +65,7 @@ class KzUserCountSummarySection extends StatelessWidget {
                   ? l10n.analyticsNone
                   : format.count(latestCount),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.userCountsGuests,
               value: guests == null
                   ? l10n.analyticsNone

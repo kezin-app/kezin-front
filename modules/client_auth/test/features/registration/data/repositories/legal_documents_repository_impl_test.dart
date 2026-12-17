@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
+import 'package:client_auth/src/features/registration/data/api/registration_api.dart'
     as api;
 import 'package:client_auth/src/features/registration/data/datasources/legal_documents_remote_data_source.dart';
 import 'package:client_auth/src/features/registration/data/repositories/legal_documents_repository_impl.dart';

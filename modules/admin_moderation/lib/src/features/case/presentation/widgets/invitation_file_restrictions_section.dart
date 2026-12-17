@@ -20,14 +20,14 @@ class InvitationFileRestrictionsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.inviteFileSectionRestrictions,
-      child: KezinCaseTimeline(
+      child: CaseTimeline(
         label: l10n.inviteFileRestrictionsLabel,
         emptyLabel: l10n.inviteFileRestrictionsEmpty,
         entries: [
           for (final action in actions)
-            KezinCaseTimelineEntry(
+            CaseTimelineEntry(
               statusLabel: l10n.caseActionLine(
                 action.type.label(l10n),
                 action.status.label(l10n),

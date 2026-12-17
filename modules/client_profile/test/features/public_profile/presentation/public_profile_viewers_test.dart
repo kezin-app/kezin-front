@@ -66,11 +66,11 @@ final _private = RegExp(
 );
 
 Finder _moreButton() => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.icon == KezinIcons.moreVert,
+  (widget) => widget is DsIconButton && widget.icon == DsIcons.moreVert,
 );
 
 Finder _backButton() => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.icon == KezinIcons.arrowBack,
+  (widget) => widget is DsIconButton && widget.icon == DsIcons.arrowBack,
 );
 
 final _matrix = <ShownWhen<_Person>>[
@@ -84,13 +84,13 @@ final _matrix = <ShownWhen<_Person>>[
     'the profile header',
     brq: 'BRQ-02 S1.1',
     when: _loaded,
-    finder: () => find.byType(KezinProfileHeader),
+    finder: () => find.byType(ProfileHeader),
   ),
   ShownWhen(
     'the stats tiles',
     brq: 'BRQ-02 S1.1',
     when: _loaded,
-    finder: () => find.byType(KezinProfileStats),
+    finder: () => find.byType(ProfileStats),
   ),
   ShownWhen(
     'the attendance rate with a percent',
@@ -150,7 +150,7 @@ final _matrix = <ShownWhen<_Person>>[
     'the reliability card (private to the owner)',
     brq: 'BRQ-02 R1, AC1',
     when: const {},
-    finder: () => find.byType(KezinReliabilityCard),
+    finder: () => find.byType(ReliabilityCard),
   ),
   ShownWhen(
     '"Profile not available"',
@@ -168,7 +168,7 @@ final _matrix = <ShownWhen<_Person>>[
     'the Back button of the unavailable and deleted states',
     brq: 'BRQ-02 A1, A2; spec 102.2 D3',
     when: {_Person.blockedViewer, _Person.unknown, _Person.deleted},
-    finder: () => find.widgetWithText(KezinButton, _l10n.publicProfileBack),
+    finder: () => find.widgetWithText(DsButton, _l10n.publicProfileBack),
   ),
 ];
 
@@ -292,12 +292,12 @@ void main() {
     ) async {
       await _pump(tester, viewer: _guest);
       expect(find.text(_name), findsNothing);
-      expect(find.byType(KezinProfileHeader), findsNothing);
-      expect(find.byType(KezinProfileStats), findsNothing);
+      expect(find.byType(ProfileHeader), findsNothing);
+      expect(find.byType(ProfileStats), findsNothing);
       expect(_moreButton(), findsNothing);
       // The module has no wall of its own: the 401 of the server is an error
       // state with Retry, never a profile.
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
     });
   });
 
@@ -336,7 +336,7 @@ void main() {
         userId: 'user-1',
         seedMore: (server) => server.seedPublic('user-1', displayName: _name),
       );
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsOneWidget);
       expect(_moreButton(), findsNothing);
     });
   });
@@ -353,19 +353,19 @@ void main() {
           avatar: FakeMedia(id: 'm-1', url: '/media/m-1.jpg', alt: 'Dana'),
         ),
       );
-      await tester.tap(find.byType(KezinAvatar));
+      await tester.tap(find.byType(DsAvatar));
       await settleClient(tester);
-      expect(find.byType(KezinBottomSheet<Object?>), findsNothing);
-      expect(find.byType(KezinListAction), findsNothing);
-      expect(find.byType(KezinImageViewer), findsOneWidget);
+      expect(find.byType(DsBottomSheet<Object?>), findsNothing);
+      expect(find.byType(DsListAction), findsNothing);
+      expect(find.byType(DsImageViewer), findsOneWidget);
     });
 
     testWidgets('a tap with no avatar opens nothing', (tester) async {
       await _pump(tester, person: _Person.noReputation);
-      await tester.tap(find.byType(KezinAvatar));
+      await tester.tap(find.byType(DsAvatar));
       await settleClient(tester);
-      expect(find.byType(KezinImageViewer), findsNothing);
-      expect(find.byType(KezinListAction), findsNothing);
+      expect(find.byType(DsImageViewer), findsNothing);
+      expect(find.byType(DsListAction), findsNothing);
     });
   });
 
@@ -390,11 +390,11 @@ void main() {
       expect(find.text(_l10n.ownProfileOfflineTitle), findsOneWidget);
       expect(find.text(_name), findsNothing);
       expect(
-        find.widgetWithText(KezinButton, _l10n.ownProfileRetry),
+        find.widgetWithText(DsButton, _l10n.ownProfileRetry),
         findsOneWidget,
       );
       expect(
-        find.widgetWithText(KezinButton, _l10n.publicProfileBack),
+        find.widgetWithText(DsButton, _l10n.publicProfileBack),
         findsOneWidget,
       );
     });
@@ -459,7 +459,7 @@ void main() {
       );
     }
 
-    Finder retry() => find.widgetWithText(KezinButton, _l10n.ownProfileRetry);
+    Finder retry() => find.widgetWithText(DsButton, _l10n.ownProfileRetry);
 
     testWidgets('a retry that succeeds', (tester) async {
       await pumpFailed(tester);
@@ -504,7 +504,7 @@ void main() {
         routes: clientProfilePublicRoutes,
         path: ClientProfilePaths.publicProfileOf(_userId),
       );
-      expect(find.byType(KezinProfileHeader), findsOneWidget);
+      expect(find.byType(ProfileHeader), findsOneWidget);
     });
   });
 }

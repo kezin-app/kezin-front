@@ -30,34 +30,34 @@ class InvitationFileOverviewSection extends StatelessWidget {
     );
     final decision = file.decision;
     final decidedAt = file.decidedAt;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.inviteFileSectionOverview,
       divider: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactSender,
                 value: file.sender.displayName,
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactOpened,
                 value: formatter.dateTime(file.openedAt),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactReports,
                 value: context.formatCount(file.reports.length),
               ),
               if (decision != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.inviteFileFactDecision,
                   value: decision.label(l10n),
                 ),
               if (decidedAt != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.inviteFileFactDecidedAt,
                   value: formatter.dateTime(decidedAt),
                 ),
@@ -65,10 +65,10 @@ class InvitationFileOverviewSection extends StatelessWidget {
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: KezinButton(
+            child: DsButton(
               label: l10n.inviteFileOpenProfile,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: () => context.openAdminPath(profilePath),
             ),

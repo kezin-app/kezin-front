@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/own_profile/data/api/kezin_own_profile_api.dart';
+import 'package:client_profile/src/features/own_profile/data/api/own_profile_api.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_appeal_status.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile_image.dart';

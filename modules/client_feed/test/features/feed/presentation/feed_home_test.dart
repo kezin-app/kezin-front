@@ -39,12 +39,12 @@ List<FakeFeedEvent> _events() => [
   ),
 ];
 
-Finder _chip(String label) => find.widgetWithText(KezinFilterChip, label);
+Finder _chip(String label) => find.widgetWithText(DsFilterChip, label);
 
-Finder _section(String title) => find.widgetWithText(KezinSectionHeader, title);
+Finder _section(String title) => find.widgetWithText(DsSectionHeader, title);
 
 bool _selected(WidgetTester tester, String label) =>
-    tester.widget<KezinFilterChip>(_chip(label)).selected;
+    tester.widget<DsFilterChip>(_chip(label)).selected;
 
 void main() {
   group('the greeting by the hour in Almaty (S1 step 6)', () {
@@ -134,18 +134,18 @@ void main() {
         final first = viewer.isSignedIn
             ? l10n.feedChipForYou
             : l10n.feedChipAll;
-        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        expect(find.byType(EventCard), findsNWidgets(2));
 
         await tester.tap(_chip('Music'));
         await settleClient(tester);
         expect(_feed.listRequests.last.categoryIds, ['cat-music']);
-        expect(find.byType(KezinEventCard), findsOneWidget);
+        expect(find.byType(EventCard), findsOneWidget);
         expect(find.text('Music night'), findsOneWidget);
         expect(_selected(tester, 'Music'), isTrue);
         expect(_selected(tester, first), isFalse);
         expect(
           find.descendant(
-            of: find.byType(KezinBadge),
+            of: find.byType(DsBadge),
             matching: find.text('1'),
           ),
           findsOneWidget,
@@ -154,9 +154,9 @@ void main() {
         await tester.tap(_chip(first));
         await settleClient(tester);
         expect(_feed.listRequests.last.categoryIds, isEmpty);
-        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        expect(find.byType(EventCard), findsNWidgets(2));
         expect(_selected(tester, first), isTrue);
-        expect(find.byType(KezinBadge), findsNothing);
+        expect(find.byType(DsBadge), findsNothing);
       });
 
       testWidgets('tapping the selected category chip clears it (AC14)', (
@@ -168,7 +168,7 @@ void main() {
         await tester.tap(_chip('Music'));
         await settleClient(tester);
         expect(_feed.listRequests.last.categoryIds, isEmpty);
-        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        expect(find.byType(EventCard), findsNWidgets(2));
       });
 
       testWidgets('"All" of the Today section applies that date and then goes '
@@ -202,7 +202,7 @@ void main() {
         expect(request.dateTo, today);
         expect(
           find.descendant(
-            of: find.byType(KezinSectionHeader),
+            of: find.byType(DsSectionHeader),
             matching: find.text(l10n.feedAll),
           ),
           findsNothing,

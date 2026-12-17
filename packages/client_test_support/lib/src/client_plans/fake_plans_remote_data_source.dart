@@ -1,8 +1,7 @@
 // The contract lives in the module's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart'
-    as api;
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart' as api;
 import 'package:client_plans/src/features/my_events/data/datasources/plans_remote_data_source.dart';
 import 'package:client_test_support/src/client_plans/fake_plan_item.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';

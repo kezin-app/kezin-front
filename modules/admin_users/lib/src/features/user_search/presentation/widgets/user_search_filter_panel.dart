@@ -6,7 +6,7 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The filter panel of the users list (BRQ-13 S3 step 1): a
-/// `KezinDesktopFilterPanel` with `KezinAdminUserFilterContent`, the status
+/// `DesktopFilterPanel` with `AdminUserFilterContent`, the status
 /// group only. The choice is kept as a draft and reaches the list on Apply.
 class UserSearchFilterPanel extends StatefulWidget {
   const UserSearchFilterPanel({
@@ -31,7 +31,7 @@ class _UserSearchFilterPanelState extends State<UserSearchFilterPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinDesktopFilterPanel(
+    return DesktopFilterPanel(
       title: l10n.usersFilters,
       subtitle: l10n.usersFiltersSubtitle,
       resetLabel: l10n.usersFiltersReset,
@@ -41,11 +41,11 @@ class _UserSearchFilterPanelState extends State<UserSearchFilterPanel> {
       applyLabel: l10n.usersFiltersApply,
       onApply: () => widget.onApply(_draft),
       onClose: widget.onClose,
-      content: KezinAdminUserFilterContent(
+      content: AdminUserFilterContent(
         statusTitle: l10n.usersFilterStatus,
         statusOptions: [
           for (final filter in UserStatusFilter.values)
-            KezinFilterOption(id: filter.name, label: filter.label(l10n)),
+            FilterOption(id: filter.name, label: filter.label(l10n)),
         ],
         selectedStatusId: _draft.name,
         onStatusChanged: (id) => setState(

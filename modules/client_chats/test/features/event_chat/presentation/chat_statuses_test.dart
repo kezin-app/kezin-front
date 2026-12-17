@@ -77,7 +77,7 @@ void main() {
           );
           expectShownWhen(matrix(), phase);
           if (_hasHistory.contains(phase)) {
-            final composerWidget = tester.widget<KezinMessageComposer>(
+            final composerWidget = tester.widget<MessageComposer>(
               composer,
             );
             expect(
@@ -85,7 +85,7 @@ void main() {
               !_readOnly.contains(phase),
               reason: 'the composer is writable exactly while the chat is open',
             );
-            final send = tester.widget<KezinIconButton>(sendButton(locale));
+            final send = tester.widget<DsIconButton>(sendButton(locale));
             expect(send.onPressed, isNull, reason: 'nothing typed yet');
           }
         });
@@ -107,7 +107,7 @@ void main() {
           expect(find.text('I am late'), findsOneWidget);
           expect(callsOf(FakeChatRemoteDataSource.sendMessageOp), 1);
           expect(
-            deliveredBubbles(KezinMessageDelivery.sent),
+            deliveredBubbles(MessageDelivery.sent),
             findsOneWidget,
             reason: 'the message shows as sent',
           );
@@ -126,7 +126,7 @@ void main() {
             );
             await tester.enterText(composerInput, 'Still there?');
             await tester.pump();
-            final send = tester.widget<KezinIconButton>(sendButton(locale));
+            final send = tester.widget<DsIconButton>(sendButton(locale));
             expect(send.onPressed, isNull);
             await tester.tap(sendButton(locale), warnIfMissed: false);
             await settle(tester);

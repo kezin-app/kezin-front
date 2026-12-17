@@ -28,16 +28,16 @@ class EventHistorySection extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinCaseSection(
+        CaseSection(
           title: l10n.eventSectionHistory,
-          child: KezinCaseTimeline(
+          child: CaseTimeline(
             label: l10n.eventSectionHistory,
             emptyLabel: l10n.eventHistoryEmpty,
             entries: [
               for (final step in event.transitions)
-                KezinCaseTimelineEntry(
+                CaseTimelineEntry(
                   statusLabel: step.toState.label(l10n),
                   timeLabel: formatter.dateTime(step.createdAt),
                   actorLabel: step.actorKind.label(l10n),
@@ -52,14 +52,14 @@ class EventHistorySection extends StatelessWidget {
             ],
           ),
         ),
-        KezinCaseSection(
+        CaseSection(
           title: l10n.eventSectionChanges,
-          child: KezinCaseTimeline(
+          child: CaseTimeline(
             label: l10n.eventSectionChanges,
             emptyLabel: l10n.eventChangesEmpty,
             entries: [
               for (final change in event.changes)
-                KezinCaseTimelineEntry(
+                CaseTimelineEntry(
                   statusLabel: l10n.eventChangeEdited,
                   timeLabel: formatter.dateTime(change.changedAt),
                   detailLabel: change.changedFields.join(', '),
@@ -90,10 +90,10 @@ class _CaseLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = caseId;
     if (id == null) return const SizedBox.shrink();
-    return KezinButton(
+    return DsButton(
       label: context.l10n.eventOpenCase,
-      type: KezinButtonType.text,
-      size: KezinButtonSize.small,
+      type: DsButtonType.text,
+      size: DsButtonSize.small,
       expand: false,
       onPressed: () => context.openAdminPath(AdminModerationPaths.caseOf(id)),
     );

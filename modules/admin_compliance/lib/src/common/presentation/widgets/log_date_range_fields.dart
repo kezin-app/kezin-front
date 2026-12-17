@@ -29,9 +29,9 @@ class LogDateRangeFields extends StatelessWidget {
     final first = DateTime(now.year - 5);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinDateField(
+        DsDateField(
           label: l10n.complianceFilterFrom,
           confirmLabel: l10n.complianceFilterSelect,
           value: from,
@@ -39,7 +39,7 @@ class LogDateRangeFields extends StatelessWidget {
           lastDate: now,
           onChanged: onFromChanged,
         ),
-        KezinDateField(
+        DsDateField(
           label: l10n.complianceFilterTo,
           confirmLabel: l10n.complianceFilterSelect,
           value: to,

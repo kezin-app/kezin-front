@@ -35,7 +35,7 @@ class FunnelView extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           AnalyticsSectionHeader(
             title: l10n.funnelTitle,
@@ -48,7 +48,7 @@ class FunnelView extends StatelessWidget {
               counters.add(const CountersRefreshedEvent());
             },
           ),
-          KezinBanner(title: l10n.funnelNoteTitle, message: l10n.funnelNote),
+          DsBanner(title: l10n.funnelNoteTitle, message: l10n.funnelNote),
           FunnelFiltersBar(
             period: state.period,
             onPeriodChanged: (period) {

@@ -51,10 +51,10 @@ class _AttendanceTabState extends State<AttendanceTab> {
             previous.status != current.status &&
             current.failure != null &&
             current.attendance != null,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: state.failure?.eventMessage(context.l10n) ?? '',
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         ),
         builder: (context, state) {
           final l10n = context.l10n;
@@ -70,8 +70,8 @@ class _AttendanceTabState extends State<AttendanceTab> {
           }
           if (failure == null) {
             return Center(
-              child: KezinProgress(
-                type: KezinProgressType.circular,
+              child: DsProgress(
+                type: DsProgressType.circular,
                 semanticLabel: l10n.attendanceLoading,
               ),
             );
@@ -82,7 +82,7 @@ class _AttendanceTabState extends State<AttendanceTab> {
           final unavailable = failure.isAttendanceUnavailable;
           final offline = failure is NoConnectionFailure;
           return Center(
-            child: KezinStateView(
+            child: DsStateView(
               illustration: unavailable
                   ? StatusIllustration.empty
                   : offline
@@ -132,7 +132,7 @@ class AttendanceContent extends StatefulWidget {
 }
 
 class _AttendanceContentState extends State<AttendanceContent> {
-  List<KezinAttendanceRow> _rows = const [];
+  List<AttendanceRow> _rows = const [];
   EventAttendance? _builtFrom;
   Locale? _builtLocale;
 
@@ -160,20 +160,20 @@ class _AttendanceContentState extends State<AttendanceContent> {
       bloc
         ..add(AttendanceReplacedEvent(saved))
         ..add(const AttendanceRefreshedEvent());
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: switch (action) {
           AttendanceCorrectionAction.add => l10n.attendanceAddedSnackbar,
           AttendanceCorrectionAction.remove => l10n.attendanceRemovedSnackbar,
         },
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
     } else if (failure != null) {
       bloc.add(const AttendanceRefreshedEvent());
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.attendanceCorrectionMessage(l10n),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
     }
   }
@@ -208,37 +208,37 @@ class _AttendanceContentState extends State<AttendanceContent> {
     final rows = _rows;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        if (refreshing) KezinProgress(semanticLabel: l10n.attendanceLoading),
+        if (refreshing) DsProgress(semanticLabel: l10n.attendanceLoading),
         if (caseId != null) _CaseBanner(caseId: caseId),
         if (reason == AttendanceReadOnlyReason.insideWindow)
-          KezinBanner(
+          DsBanner(
             title: l10n.attendanceInsideWindowTitle(
               format.dateTime(attendance.windowClosesAt),
             ),
             message: l10n.attendanceInsideWindowMessage,
           )
         else if (reason == AttendanceReadOnlyReason.roleReadOnly)
-          KezinBanner(
+          DsBanner(
             title: l10n.attendanceRoleReadOnlyTitle,
             message: l10n.attendanceRoleReadOnlyMessage,
           ),
-        KezinCaseFacts(
+        CaseFacts(
           facts: [
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventFactRecording,
               value: attendance.recordingStatus.label(l10n),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.attendanceFactWindow,
               value: format.dateTime(attendance.windowClosesAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.attendanceFactRecords,
               value: format.count(attendance.participantRecordsCount),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.attendanceFactConfirmations,
               value:
                   attendance.confirmationsCount?.toString() ??
@@ -246,9 +246,9 @@ class _AttendanceContentState extends State<AttendanceContent> {
             ),
           ],
         ),
-        KezinAttendanceTable(
+        AttendanceTable(
           rows: rows,
-          labels: KezinAttendanceTableLabels(
+          labels: AttendanceTableLabels(
             tableLabel: l10n.attendanceTableLabel,
             personColumn: l10n.attendanceColumnPerson,
             recordColumn: l10n.attendanceColumnRecord,
@@ -261,7 +261,7 @@ class _AttendanceContentState extends State<AttendanceContent> {
                 ? l10n.attendanceColumnActions
                 : null,
           ),
-          empty: KezinTableMessage(
+          empty: DsTableMessage(
             title: l10n.attendanceEmptyTitle,
             description: l10n.attendanceEmptyDescription,
           ),
@@ -283,7 +283,7 @@ class _CaseBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBanner(
+    return DsBanner(
       title: l10n.attendanceFromCaseTitle,
       message: l10n.attendanceFromCaseMessage,
       primaryActionLabel: l10n.attendanceReturnToCase,

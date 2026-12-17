@@ -21,7 +21,7 @@ abstract final class LegalPublishDialog {
   }) async {
     final bloc = context.read<LegalPublishBloc>()
       ..add(const SubmitResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -50,14 +50,14 @@ class LegalPublishDialogContent extends StatelessWidget {
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<bool>(
+        return DsDialog<bool>(
           title: l10n.legalPublishTitle(
             version.type.label(l10n),
             version.version,
           ),
           description: l10n.legalPublishDescription,
-          tone: KezinOverlayTone.warning,
-          primaryAction: KezinOverlayAction<bool>(
+          tone: DsOverlayTone.warning,
+          primaryAction: DsOverlayAction<bool>(
             label: l10n.legalPublishAction,
             closes: false,
             enabled: !busy,
@@ -66,15 +66,15 @@ class LegalPublishDialogContent extends StatelessWidget {
               SubmitRequestedEvent(version.versionId),
             ),
           ),
-          secondaryAction: KezinOverlayAction<bool>(
+          secondaryAction: DsOverlayAction<bool>(
             label: l10n.legalCancel,
             value: false,
             enabled: !busy,
           ),
           child: failure == null
               ? null
-              : KezinBanner(
-                  tone: KezinBannerTone.error,
+              : DsBanner(
+                  tone: DsBannerTone.error,
                   title: l10n.legalErrorTitle,
                   message: failure.legalMessage(l10n),
                 ),

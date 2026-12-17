@@ -33,11 +33,11 @@ void main() {
       final support = role == AdminStaffRole.support;
       expect(find.text('Open'), support ? findsWidgets : findsNothing);
       expect(
-        find.byType(KezinTableRowMenu),
+        find.byType(DsTableRowMenu),
         support ? findsNothing : findsWidgets,
       );
       if (support) return;
-      await tester.tap(find.byType(KezinTableRowMenu).first);
+      await tester.tap(find.byType(DsTableRowMenu).first);
       await ShellHarness.settle(tester);
       expect(find.text('Edit'), findsOneWidget);
       expect(find.text('Archive'), findsOneWidget);

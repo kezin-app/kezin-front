@@ -38,46 +38,46 @@ swagger_parser:
       schema_path: openapi/own_profile.yaml
       output_directory: lib/src/features/own_profile/data/api
       generation:
-        root_api_class_name: KezinOwnProfileApi
+        root_api_class_name: OwnProfileApi
     public_profile:
       schema_path: openapi/public_profile.yaml
       output_directory: lib/src/features/public_profile/data/api
       generation:
-        root_api_class_name: KezinPublicProfileApi
+        root_api_class_name: PublicProfileApi
     profile_editor:
       schema_path: openapi/profile_editor.yaml
       output_directory: lib/src/features/profile_editor/data/api
       generation:
-        root_api_class_name: KezinProfileEditorApi
+        root_api_class_name: ProfileEditorApi
     profile_photos:
       schema_path: openapi/profile_photos.yaml
       output_directory: lib/src/features/profile_photos/data/api
       generation:
-        root_api_class_name: KezinProfilePhotosApi
+        root_api_class_name: ProfilePhotosApi
     sessions:
       schema_path: openapi/sessions.yaml
       output_directory: lib/src/features/sessions/data/api
       generation:
-        root_api_class_name: KezinSessionsApi
+        root_api_class_name: SessionsApi
     account_deletion:
       schema_path: openapi/account_deletion.yaml
       output_directory: lib/src/features/delete_account/data/api
       generation:
-        root_api_class_name: KezinAccountDeletionApi
+        root_api_class_name: AccountDeletionApi
     # `users_request_data_export` is called through `ApiClient.post`: it answers
     # 200 or 202 and the generated client accepts one status (Story 102.8, D1).
     data_export:
       schema_path: openapi/data_export.yaml
       output_directory: lib/src/features/data_export/data/api
       generation:
-        root_api_class_name: KezinDataExportApi
+        root_api_class_name: DataExportApi
     commercial:
       schema_path: openapi/commercial.yaml
       output_directory: lib/src/features/commercial/data/api
       generation:
-        root_api_class_name: KezinCommercialApi
+        root_api_class_name: CommercialApi
     requests:
       schema_path: openapi/requests.yaml
       output_directory: lib/src/features/my_requests/data/api
       generation:
-        root_api_class_name: KezinRequestsApi
+        root_api_class_name: RequestsApi

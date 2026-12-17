@@ -54,7 +54,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener(opened.add),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,

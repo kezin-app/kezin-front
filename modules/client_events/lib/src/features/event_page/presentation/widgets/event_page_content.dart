@@ -39,18 +39,18 @@ class EventPageContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final description = event.description;
     final organizer = event.organizer;
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
-        horizontal: KezinSpacing.spacing16,
-        vertical: KezinSpacing.spacing24,
+        horizontal: DsSpacing.spacing16,
+        vertical: DsSpacing.spacing24,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           EventPageHeader(
             title: event.title,
@@ -75,7 +75,7 @@ class EventPageContent extends StatelessWidget {
           if (description != null && description.isNotEmpty)
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing24,
+              spacing: DsSpacing.spacing24,
               children: [
                 Semantics(
                   header: true,

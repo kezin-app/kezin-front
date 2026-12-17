@@ -30,28 +30,28 @@ class UserProfileCommercialSection extends StatelessWidget {
         : profile.commercialSetBy == UserCommercialSetBy.moderator
         ? l10n.profileCommercialSetByModerator
         : l10n.profileCommercialSetByUser;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.profileSectionCommercial,
       trailing: onChange == null
           ? null
-          : KezinButton(
+          : DsButton(
               label: profile.isCommercial
                   ? l10n.profileCommercialClear
                   : l10n.profileCommercialSet,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: () => onChange(!profile.isCommercial),
             ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
-          Text(state, style: context.kezinText.bodyMedium),
+          Text(state, style: context.dsText.bodyMedium),
           Text(
             l10n.profileCommercialHelp,
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodySmall?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
         ],

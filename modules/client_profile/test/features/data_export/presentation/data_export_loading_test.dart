@@ -38,7 +38,7 @@ Future<ClientProfileLocalizations> _pump(
   return loadProfileL10n(const Locale('en'));
 }
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _button(String label) => find.widgetWithText(DsButton, label);
 
 void main() {
   for (final failWith in [null, _fail]) {

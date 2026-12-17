@@ -95,10 +95,10 @@ class _PlaceFormViewState extends State<PlaceFormView> {
 
   void _onSaved(BuildContext context, PlaceSaveState state) {
     if (state.status is! SuccessStateStatus) return;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: context.l10n.placeFormSaved,
-      tone: KezinSnackbarTone.success,
+      tone: DsSnackbarTone.success,
     );
     _saved = true;
     widget.onClose();
@@ -107,10 +107,10 @@ class _PlaceFormViewState extends State<PlaceFormView> {
   void _onConfirmed(BuildContext context, PlaceConfirmState state) {
     if (state.status is! SuccessStateStatus) return;
     _revision = state.confirmed?.revision ?? _revision;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: context.l10n.placeFormConfirmed,
-      tone: KezinSnackbarTone.success,
+      tone: DsSnackbarTone.success,
     );
   }
 
@@ -120,8 +120,8 @@ class _PlaceFormViewState extends State<PlaceFormView> {
     final place = widget.data.place;
     final readOnly = !widget.data.canEdit || (place?.isArchived ?? false);
     final availability = readOnly
-        ? KezinFieldAvailability.readOnly
-        : KezinFieldAvailability.enabled;
+        ? DsFieldAvailability.readOnly
+        : DsFieldAvailability.enabled;
     return AdminUnsavedGuard(
       isDirty: () => _isDirty,
       child: MultiBlocListener(
@@ -159,12 +159,12 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.only(
-                                    bottom: KezinSpacing.spacing24,
+                                    bottom: DsSpacing.spacing24,
                                   ),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.stretch,
-                                    spacing: KezinSpacing.spacing24,
+                                    spacing: DsSpacing.spacing24,
                                     children: [
                                       PlaceFormHeader(
                                         place: shown,
@@ -175,24 +175,24 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                             : _confirm,
                                       ),
                                       if (confirmFailure != null)
-                                        KezinBanner(
-                                          tone: KezinBannerTone.error,
+                                        DsBanner(
+                                          tone: DsBannerTone.error,
                                           title:
                                               l10n.placeFormConfirmErrorTitle,
                                           message: confirmFailure
                                               .placeFormMessage(l10n),
                                         ),
                                       if (!widget.data.canEdit)
-                                        KezinBanner(
+                                        DsBanner(
                                           title: l10n.placeFormReadOnlyRole,
                                         )
                                       else if (place?.isArchived ?? false)
-                                        KezinBanner(
-                                          tone: KezinBannerTone.warning,
+                                        DsBanner(
+                                          tone: DsBannerTone.warning,
                                           title: l10n.placeFormArchivedNotice,
                                         )
                                       else
-                                        KezinBanner(
+                                        DsBanner(
                                           title:
                                               l10n.placeFormConfirmationNotice,
                                           message:
@@ -207,19 +207,19 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                             child: ConstrainedBox(
                                               constraints: const BoxConstraints(
                                                 maxWidth:
-                                                    KezinSize.fieldDefaultWidth,
+                                                    DsSize.fieldDefaultWidth,
                                               ),
-                                              child: KezinSegmentedControl(
+                                              child: DsSegmentedControl(
                                                 semanticLabel:
                                                     l10n.placesColumnKind,
                                                 segments: [
-                                                  KezinSegment(
+                                                  DsSegment(
                                                     label: PlaceKind.nature
                                                         .label(
                                                           l10n,
                                                         ),
                                                   ),
-                                                  KezinSegment(
+                                                  DsSegment(
                                                     label: PlaceKind.venue
                                                         .label(
                                                           l10n,
@@ -242,7 +242,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                           ),
                                           PlaceFormGrid(
                                             children: [
-                                              KezinSelectField<PlaceSubtype>(
+                                              DsSelectField<PlaceSubtype>(
                                                 label: l10n.placeFormSubtype,
                                                 required: true,
                                                 value: _controller.subtype,
@@ -252,7 +252,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                       in _controller
                                                           .kind
                                                           .subtypes)
-                                                    KezinSelectOption(
+                                                    DsSelectOption(
                                                       value: subtype,
                                                       label: subtype.label(
                                                         l10n,
@@ -267,7 +267,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                   }
                                                 },
                                               ),
-                                              KezinSelectField<String>(
+                                              DsSelectField<String>(
                                                 label: l10n.placeFormCity,
                                                 value: _controller.cityId,
                                                 availability:
@@ -278,9 +278,9 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                                 .cities
                                                                 .length <=
                                                             1
-                                                    ? KezinFieldAvailability
+                                                    ? DsFieldAvailability
                                                           .readOnly
-                                                    : KezinFieldAvailability
+                                                    : DsFieldAvailability
                                                           .enabled,
                                                 options: [
                                                   for (final city
@@ -288,7 +288,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                           .data
                                                           .catalog
                                                           .cities)
-                                                    KezinSelectOption(
+                                                    DsSelectOption(
                                                       value: city.id,
                                                       label: city.name,
                                                     ),
@@ -298,7 +298,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                   _controller.changed();
                                                 },
                                               ),
-                                              KezinSelectField<String>(
+                                              DsSelectField<String>(
                                                 label: l10n.placeFormDistrict,
                                                 helperText: l10n
                                                     .placeFormDistrictHelper,
@@ -313,7 +313,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                           .data
                                                           .catalog
                                                           .districts)
-                                                    KezinSelectOption(
+                                                    DsSelectOption(
                                                       value: district.id,
                                                       label: district.name,
                                                     ),
@@ -323,7 +323,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                               ),
                                             ],
                                           ),
-                                          KezinMultiSelect<String>(
+                                          DsMultiSelect<String>(
                                             label: l10n.placeFormCategories,
                                             addLabel:
                                                 l10n.placeFormCategoriesAdd,
@@ -337,7 +337,7 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                                       .data
                                                       .catalog
                                                       .categories)
-                                                KezinSelectOption(
+                                                DsSelectOption(
                                                   value: category.id,
                                                   label: category.name,
                                                 ),

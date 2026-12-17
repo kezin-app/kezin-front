@@ -39,14 +39,14 @@ class CaseView extends StatelessWidget {
           final failure = state.failure;
           final triaged = state.triaged;
           if (failure != null) {
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.triageMessage(l10n),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
           } else if (triaged != null && state.status is SuccessStateStatus) {
             context.read<CaseBloc>().add(CaseReplacedEvent(triaged));
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: l10n.caseTriageSaved(
                 triaged.severity?.code ?? l10n.queueNoSeverity,
@@ -71,10 +71,10 @@ class CaseView extends StatelessWidget {
             // event changed meanwhile: it closes and the case reloads.
             if (failure.isActionStateConflict) {
               context.read<CaseBloc>().add(const CaseRefreshedEvent());
-              KezinSnackbar.show(
+              DsSnackbar.show(
                 context,
                 message: l10n.caseActionErrorConflict,
-                tone: KezinSnackbarTone.error,
+                tone: DsSnackbarTone.error,
               );
             }
           } else if (applied != null && state.status is SuccessStateStatus) {
@@ -85,7 +85,7 @@ class CaseView extends StatelessWidget {
                   : CaseReplacedEvent(detail),
             );
             final followUpFailure = applied.followUpFailure;
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: followUpFailure == null
                   ? l10n.caseActionApplied(applied.action.type.label(l10n))
@@ -93,8 +93,8 @@ class CaseView extends StatelessWidget {
                       followUpFailure.actionMessage(l10n),
                     ),
               tone: followUpFailure == null
-                  ? KezinSnackbarTone.success
-                  : KezinSnackbarTone.error,
+                  ? DsSnackbarTone.success
+                  : DsSnackbarTone.error,
             );
           }
         },
@@ -110,10 +110,10 @@ class CaseView extends StatelessWidget {
             // check was decided meanwhile: it closes and the case reloads.
             if (failure.isAgeCheckStale) {
               context.read<CaseBloc>().add(const CaseRefreshedEvent());
-              KezinSnackbar.show(
+              DsSnackbar.show(
                 context,
                 message: l10n.caseAgeCheckErrorNotPending,
-                tone: KezinSnackbarTone.error,
+                tone: DsSnackbarTone.error,
               );
             }
           } else if (applied != null && state.status is SuccessStateStatus) {
@@ -124,12 +124,12 @@ class CaseView extends StatelessWidget {
                   : CaseReplacedEvent(detail),
             );
             final outcome = applied.action.ageCheckOutcome;
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: l10n.caseAgeCheckRecorded(
                 outcome == null ? '' : outcome.label(l10n),
               ),
-              tone: KezinSnackbarTone.success,
+              tone: DsSnackbarTone.success,
             );
           }
         },
@@ -148,14 +148,14 @@ class CaseView extends StatelessWidget {
             }
           } else if (replied != null && state.status is SuccessStateStatus) {
             context.read<CaseBloc>().add(CaseReplacedEvent(replied));
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: replied.kind == ReportCaseKind.guestComplaint
                   ? l10n.caseReplySentSnackbarGuest
                   : state.toGroup
                   ? l10n.caseReplySentSnackbarGroup
                   : l10n.caseReplySentSnackbar,
-              tone: KezinSnackbarTone.success,
+              tone: DsSnackbarTone.success,
             );
           }
         },
@@ -167,10 +167,10 @@ class CaseView extends StatelessWidget {
           final failure = state.failure;
           final assigned = state.assigned;
           if (failure != null) {
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.assignmentMessage(l10n),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
           } else if (assigned != null && state.status is SuccessStateStatus) {
             // The answer shows at once; the reload brings the rest of the
@@ -179,7 +179,7 @@ class CaseView extends StatelessWidget {
               ..add(CaseReplacedEvent(assigned))
               ..add(const CaseRefreshedEvent());
             final assignee = assigned.assignee;
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: assignee == null
                   ? l10n.caseUnassigned
@@ -194,10 +194,10 @@ class CaseView extends StatelessWidget {
           previous.status != current.status &&
           current.failure != null &&
           current.opened != null,
-      listener: (context, state) => KezinSnackbar.show(
+      listener: (context, state) => DsSnackbar.show(
         context,
         message: state.failure?.messageTextOrDefault(context) ?? '',
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       ),
       builder: (context, state) {
         final l10n = context.l10n;
@@ -212,8 +212,8 @@ class CaseView extends StatelessWidget {
         }
         if (failure == null) {
           return Center(
-            child: KezinProgress(
-              type: KezinProgressType.circular,
+            child: DsProgress(
+              type: DsProgressType.circular,
               semanticLabel: l10n.caseLoading,
             ),
           );

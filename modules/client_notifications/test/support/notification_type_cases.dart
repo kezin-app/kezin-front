@@ -8,7 +8,7 @@ import 'package:shared/shared.dart';
 typedef NotificationTypeCase = ({
   String code,
   String key,
-  KezinNotificationType glyph,
+  NotificationType glyph,
   String targetType,
   String? requestId,
   String? decisionId,
@@ -22,7 +22,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N1',
     key: 'join_request_received',
-    glyph: KezinNotificationType.request,
+    glyph: NotificationType.request,
     targetType: 'event_requests',
     requestId: null,
     decisionId: null,
@@ -33,7 +33,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N2',
     key: 'join_request_decided',
-    glyph: KezinNotificationType.request,
+    glyph: NotificationType.request,
     targetType: 'request',
     requestId: 'r-1',
     decisionId: null,
@@ -43,7 +43,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N3',
     key: 'waitlist_promoted',
-    glyph: KezinNotificationType.update,
+    glyph: NotificationType.update,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -53,7 +53,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N4',
     key: 'event_changed',
-    glyph: KezinNotificationType.update,
+    glyph: NotificationType.update,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -63,7 +63,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N5',
     key: 'event_cancelled',
-    glyph: KezinNotificationType.update,
+    glyph: NotificationType.update,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -73,7 +73,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N6',
     key: 'reminder_24h',
-    glyph: KezinNotificationType.reminder,
+    glyph: NotificationType.reminder,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -83,7 +83,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N7',
     key: 'reminder_2h',
-    glyph: KezinNotificationType.reminder,
+    glyph: NotificationType.reminder,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -93,7 +93,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N8',
     key: 'event_review_status',
-    glyph: KezinNotificationType.update,
+    glyph: NotificationType.update,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -103,7 +103,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N9',
     key: 'chat_message',
-    glyph: KezinNotificationType.chat,
+    glyph: NotificationType.chat,
     targetType: 'chat',
     requestId: null,
     decisionId: null,
@@ -113,7 +113,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N10',
     key: 'case_update',
-    glyph: KezinNotificationType.request,
+    glyph: NotificationType.request,
     targetType: 'request',
     requestId: 'case-1',
     decisionId: null,
@@ -123,7 +123,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N11',
     key: 'decision_applied',
-    glyph: KezinNotificationType.request,
+    glyph: NotificationType.request,
     targetType: 'decision',
     requestId: null,
     decisionId: 'd-1',
@@ -133,7 +133,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N12',
     key: 'event_invitation',
-    glyph: KezinNotificationType.invitation,
+    glyph: NotificationType.invitation,
     targetType: 'event',
     requestId: null,
     decisionId: null,
@@ -143,7 +143,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N13',
     key: 'account_security',
-    glyph: KezinNotificationType.account,
+    glyph: NotificationType.account,
     targetType: 'settings',
     requestId: null,
     decisionId: null,
@@ -155,7 +155,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N14',
     key: 'data_export',
-    glyph: KezinNotificationType.request,
+    glyph: NotificationType.request,
     targetType: 'request',
     requestId: 'x-1',
     decisionId: null,
@@ -165,7 +165,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'N15',
     key: 'check_off_reminder',
-    glyph: KezinNotificationType.reminder,
+    glyph: NotificationType.reminder,
     targetType: 'attendance_check_off',
     requestId: null,
     decisionId: null,
@@ -175,7 +175,7 @@ final List<NotificationTypeCase> notificationTypeCases = [
   (
     code: 'marketing',
     key: 'marketing_recommendation',
-    glyph: KezinNotificationType.update,
+    glyph: NotificationType.update,
     targetType: 'notification_settings',
     requestId: null,
     decisionId: null,

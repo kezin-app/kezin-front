@@ -155,7 +155,7 @@ void main() {
     await pump(tester);
     clearInteractions(getFunnel);
 
-    await tester.tap(find.byType(KezinSelectField<AnalyticsPlatform>).first);
+    await tester.tap(find.byType(DsSelectField<AnalyticsPlatform>).first);
     await settle(tester);
     await tester.tap(find.text('Web').last);
     await settle(tester);
@@ -193,8 +193,8 @@ void main() {
     await pump(tester);
 
     final labels = [
-      for (final table in tester.widgetList<KezinTable<Counter>>(
-        find.byType(KezinTable<Counter>),
+      for (final table in tester.widgetList<DsTable<Counter>>(
+        find.byType(DsTable<Counter>),
       ))
         for (final column in table.columns) column.label,
     ];

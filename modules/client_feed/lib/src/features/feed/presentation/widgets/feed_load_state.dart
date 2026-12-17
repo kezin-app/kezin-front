@@ -27,15 +27,15 @@ class FeedLoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.feedLoadingTitle,
         description: l10n.feedLoadingDescription,
       );
     }
     if (failure is FeedRateLimitedFailure) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.error,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.error,
         illustration: StatusIllustration.error,
         title: l10n.feedRateLimitedTitle,
         description: l10n.feedRateLimitedDescription,
@@ -45,10 +45,8 @@ class FeedLoadState extends StatelessWidget {
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,

@@ -21,7 +21,7 @@ class PlaceEventsSection extends StatelessWidget {
       BlocConsumer<PlaceEventsBloc, PlaceEventsState>(
         listenWhen: (previous, current) =>
             previous.saveFailureSerial != current.saveFailureSerial,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: state.failedToSave
               ? context.l10n.eventSaveFailedAdd
@@ -31,18 +31,18 @@ class PlaceEventsSection extends StatelessWidget {
           if (state.events.isEmpty) return const SizedBox.shrink();
           final l10n = context.l10n;
           return Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
+            padding: const EdgeInsets.only(top: DsSpacing.spacing24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing24,
+              spacing: DsSpacing.spacing24,
               children: [
-                KezinSectionHeader(
+                DsSectionHeader(
                   title: l10n.eventPlaceEventsTitle,
                   description: l10n.eventPlaceUpcoming(state.total),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing12,
+                  spacing: DsSpacing.spacing12,
                   children: [
                     for (final event in state.events)
                       PlaceEventCard(

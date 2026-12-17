@@ -18,29 +18,29 @@ import 'organizer_test_support.dart';
 // [_tap] opens the tab of its target first, like the organizer does.
 Finder _text(String text) => find.text(text, skipOffstage: false);
 
-Finder _rows() => find.byType(KezinParticipantRow, skipOffstage: false);
+Finder _rows() => find.byType(ParticipantRow, skipOffstage: false);
 
 Finder _row(String name) => find.widgetWithText(
-  KezinParticipantRow,
+  ParticipantRow,
   name,
   skipOffstage: false,
 );
 
 Finder _button(String label) =>
-    find.widgetWithText(KezinButton, label, skipOffstage: false);
+    find.widgetWithText(DsButton, label, skipOffstage: false);
 
 Finder _moreOf(String name) => find.descendant(
   of: _row(name),
-  matching: find.byType(KezinIconButton, skipOffstage: false),
+  matching: find.byType(DsIconButton, skipOffstage: false),
   skipOffstage: false,
 );
 
 Finder _tab(int index) => find
-    .descendant(of: find.byType(KezinTabs), matching: find.byType(Text))
+    .descendant(of: find.byType(DsTabs), matching: find.byType(Text))
     .at(index);
 
 int _selectedTab(WidgetTester tester) =>
-    tester.widget<KezinTabs>(find.byType(KezinTabs)).selectedIndex;
+    tester.widget<DsTabs>(find.byType(DsTabs)).selectedIndex;
 
 /// Whether [finder] sits on the tab that is open (or above the tabs).
 bool _isOnOpenTab(WidgetTester tester, Finder finder) =>
@@ -383,8 +383,8 @@ void main() {
         // the screen shows the current people, not the ones it read before.
         expect(_row(unconfirmedName), findsOneWidget);
         expect(
-          tester.widget<KezinParticipantRow>(_row(unconfirmedName)).role,
-          KezinParticipantRole.waitlisted,
+          tester.widget<ParticipantRow>(_row(unconfirmedName)).role,
+          ParticipantRole.waitlisted,
         );
       },
     );
@@ -449,11 +449,9 @@ void main() {
         findsOneWidget,
       );
       expect(_row(requesterName), findsOneWidget);
-      final waitlist = tester.widgetList<KezinParticipantRow>(
+      final waitlist = tester.widgetList<ParticipantRow>(
         find.byWidgetPredicate(
-          (w) =>
-              w is KezinParticipantRow &&
-              w.role == KezinParticipantRole.waitlisted,
+          (w) => w is ParticipantRow && w.role == ParticipantRole.waitlisted,
           skipOffstage: false,
         ),
       );
@@ -806,7 +804,7 @@ void main() {
       );
       unawaited(shell.root.push(EventOrganizerRoute(eventId: 'e-1')));
       await settleClient(tester);
-      expect(find.byType(KezinSkeleton, skipOffstage: false), findsWidgets);
+      expect(find.byType(DsSkeleton, skipOffstage: false), findsWidgets);
       FakeCallControl.instance.release(FakeJoinRequestRemoteDataSource.listOp);
       await settleClient(tester);
       expect(_row(requesterName), findsOneWidget);

@@ -25,7 +25,7 @@ class SearchEmptyState extends StatelessWidget {
       children: [
         Expanded(
           child: Center(
-            child: KezinStateView(
+            child: DsStateView(
               illustration: StatusIllustration.empty,
               title: l10n.searchEmptyTitle,
               description: onResetFilters == null
@@ -38,10 +38,10 @@ class SearchEmptyState extends StatelessWidget {
         ),
         if (onResetFilters != null)
           Padding(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
-            child: KezinButton(
+            padding: const EdgeInsets.all(DsSpacing.spacing16),
+            child: DsButton(
               label: l10n.feedFiltersReset,
-              type: KezinButtonType.outlined,
+              type: DsButtonType.outlined,
               onPressed: onResetFilters,
             ),
           ),

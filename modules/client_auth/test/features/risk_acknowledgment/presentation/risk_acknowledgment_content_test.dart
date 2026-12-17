@@ -29,7 +29,7 @@ void main() {
     VoidCallback? onDecline,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: Locale(locale),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -73,8 +73,8 @@ void main() {
     expect(find.text('Terms of Service'), findsOne);
     expect(find.text('Community Rules'), findsOne);
     expect(find.text('Organizer Terms'), findsNothing);
-    final button = tester.widget<KezinButton>(
-      find.widgetWithText(KezinButton, 'Continue'),
+    final button = tester.widget<DsButton>(
+      find.widgetWithText(DsButton, 'Continue'),
     );
     expect(button.onPressed, isNull);
   });
@@ -83,7 +83,7 @@ void main() {
     var continued = 0;
     await pump(tester, checked: true, onContinue: () => continued++);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Continue'));
+    await tester.tap(find.widgetWithText(DsButton, 'Continue'));
 
     expect(continued, 1);
   });
@@ -92,7 +92,7 @@ void main() {
     final changes = <bool>[];
     await pump(tester, onCheck: changes.add);
 
-    await tester.tap(find.byType(KezinCheckbox));
+    await tester.tap(find.byType(DsCheckbox));
 
     expect(changes, [true]);
   });
@@ -101,7 +101,7 @@ void main() {
     var declined = 0;
     await pump(tester, onDecline: () => declined++);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Not now'));
+    await tester.tap(find.widgetWithText(DsButton, 'Not now'));
 
     expect(declined, 1);
   });
@@ -117,8 +117,8 @@ void main() {
       onContinue: () => continued++,
     );
 
-    final continueButton = find.widgetWithText(KezinButton, 'Continue');
-    final button = tester.widget<KezinButton>(continueButton);
+    final continueButton = find.widgetWithText(DsButton, 'Continue');
+    final button = tester.widget<DsButton>(continueButton);
     expect(button.loading, isTrue);
     await tester.tap(continueButton, warnIfMissed: false);
     expect(continued, 0);

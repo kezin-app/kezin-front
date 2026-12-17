@@ -73,7 +73,7 @@ class EventPlacePickerScreen extends StatelessWidget {
               PlaceListEvent.categoriesRequested(languageCode),
             ),
       child: Scaffold(
-        appBar: KezinModalAppBar(
+        appBar: DsModalAppBar(
           title: l10n.eventPlaceTitle,
           cancelLabel: l10n.eventEditorCancel,
           onCancel: () => unawaited(context.router.maybePop()),
@@ -83,8 +83,8 @@ class EventPlacePickerScreen extends StatelessWidget {
           bottom: false,
           child: PlaceListView(onOpen: (place) => _open(context, place)),
         ),
-        bottomNavigationBar: KezinBottomActionBar(
-          primary: KezinBottomAction(
+        bottomNavigationBar: DsBottomActionBar(
+          primary: DsBottomAction(
             label: l10n.eventPlaceEnterAddress,
             onPressed: () => unawaited(
               _pick(context, const EventAddressSearchRoute()),

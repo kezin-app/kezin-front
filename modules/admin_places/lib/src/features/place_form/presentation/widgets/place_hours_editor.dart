@@ -18,14 +18,14 @@ class PlaceHoursEditor extends StatelessWidget {
   });
 
   final PlaceFormController controller;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final String? errorText;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final error = errorText;
     return Semantics(
       container: true,
@@ -33,7 +33,7 @@ class PlaceHoursEditor extends StatelessWidget {
       label: l10n.placeFormHoursTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           PlaceFormSubheading(
             title: l10n.placeFormHoursTitle,
@@ -68,19 +68,19 @@ class PlaceDayHoursRow extends StatelessWidget {
 
   final PlaceWeekday day;
   final List<PlaceIntervalEdit> intervals;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final ValueChanged<List<PlaceIntervalEdit>> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final name = day.label(l10n);
-    final add = availability == KezinFieldAvailability.enabled
-        ? KezinButton(
+    final add = availability == DsFieldAvailability.enabled
+        ? DsButton(
             label: l10n.placeFormAddInterval,
-            type: KezinButtonType.text,
+            type: DsButtonType.text,
             expand: false,
             semanticLabel: l10n.placeFormAddIntervalSemantics(name),
             onPressed: () =>
@@ -92,7 +92,7 @@ class PlaceDayHoursRow extends StatelessWidget {
       crossAxisAlignment: intervals.isEmpty
           ? CrossAxisAlignment.center
           : CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
         SizedBox(
           width: _dayWidth,
@@ -105,7 +105,7 @@ class PlaceDayHoursRow extends StatelessWidget {
           child: intervals.isEmpty
               ? Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: KezinSpacing.spacing12,
+                  spacing: DsSpacing.spacing12,
                   children: [
                     Text(
                       l10n.placeFormDayClosed,
@@ -118,7 +118,7 @@ class PlaceDayHoursRow extends StatelessWidget {
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: KezinSpacing.spacing8,
+                  spacing: DsSpacing.spacing8,
                   children: [
                     for (var i = 0; i < intervals.length; i++)
                       PlaceIntervalRow(

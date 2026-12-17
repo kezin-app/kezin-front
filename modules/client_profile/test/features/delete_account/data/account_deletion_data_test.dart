@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/delete_account/data/api/kezin_account_deletion_api.dart';
+import 'package:client_profile/src/features/delete_account/data/api/account_deletion_api.dart';
 import 'package:client_profile/src/features/delete_account/data/datasources/account_deletion_remote_data_source.dart';
 import 'package:client_profile/src/features/delete_account/data/repositories/account_deletion_repository_impl.dart';
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_reason.dart';

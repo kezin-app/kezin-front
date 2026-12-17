@@ -61,29 +61,29 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
                 retrying: state.isRetrying,
               ),
               final data => ListView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing24),
+                padding: const EdgeInsets.all(DsSpacing.spacing24),
                 children: [
                   Text(
                     l10n.onboardingTitle(BrandConfig.appName),
-                    style: context.kezinText.headlineSmall?.copyWith(
-                      color: context.kezinColors.onSurface,
+                    style: context.dsText.headlineSmall?.copyWith(
+                      color: context.dsColors.onSurface,
                     ),
                   ),
-                  const SizedBox(height: KezinSpacing.spacing12),
+                  const SizedBox(height: DsSpacing.spacing12),
                   Text(
                     l10n.onboardingDescription,
-                    style: context.kezinText.bodyLarge?.copyWith(
-                      color: context.kezinColors.onSurfaceVariant,
+                    style: context.dsText.bodyLarge?.copyWith(
+                      color: context.dsColors.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(height: KezinSpacing.spacing24),
-                  KezinSelectField<String>(
+                  const SizedBox(height: DsSpacing.spacing24),
+                  DsSelectField<String>(
                     label: l10n.onboardingCityLabel,
                     useRootNavigator: true,
                     value: state.cityId,
                     options: [
                       for (final city in data.cities)
-                        KezinSelectOption(value: city.id, label: city.name),
+                        DsSelectOption(value: city.id, label: city.name),
                     ],
                     onChanged: (cityId) {
                       if (cityId != null) {
@@ -92,20 +92,20 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
                     },
                   ),
                   if (data.categories.isNotEmpty) ...[
-                    const SizedBox(height: KezinSpacing.spacing24),
+                    const SizedBox(height: DsSpacing.spacing24),
                     Text(
                       l10n.onboardingInterestsTitle,
-                      style: context.kezinText.titleMedium?.copyWith(
-                        color: context.kezinColors.onSurface,
+                      style: context.dsText.titleMedium?.copyWith(
+                        color: context.dsColors.onSurface,
                       ),
                     ),
-                    const SizedBox(height: KezinSpacing.spacing8),
+                    const SizedBox(height: DsSpacing.spacing8),
                     Wrap(
-                      spacing: KezinSpacing.spacing8,
-                      runSpacing: KezinSpacing.spacing8,
+                      spacing: DsSpacing.spacing8,
+                      runSpacing: DsSpacing.spacing8,
                       children: [
                         for (final category in data.categories)
-                          KezinFilterChip(
+                          DsFilterChip(
                             label: category.name,
                             selected: state.interestIds.contains(category.id),
                             onSelected: (selected) => bloc.add(
@@ -118,17 +118,17 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
                       ],
                     ),
                   ],
-                  const SizedBox(height: KezinSpacing.spacing32),
-                  KezinButton(
+                  const SizedBox(height: DsSpacing.spacing32),
+                  DsButton(
                     label: l10n.onboardingContinue,
                     loading: saving,
                     onPressed: saving
                         ? null
                         : () => bloc.add(const OnboardingEvent.continued()),
                   ),
-                  const SizedBox(height: KezinSpacing.spacing8),
-                  KezinButton(
-                    type: KezinButtonType.text,
+                  const SizedBox(height: DsSpacing.spacing8),
+                  DsButton(
+                    type: DsButtonType.text,
                     label: l10n.onboardingSkip,
                     onPressed: saving
                         ? null
@@ -159,17 +159,15 @@ class _LoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.onboardingLoadingTitle,
         description: l10n.onboardingLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,

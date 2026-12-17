@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/search/search_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/search/search_query_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/search/search_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/search/search_query_host.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Search`: `Shared/SearchBar`, `Shared/SearchQuickResults`
@@ -30,13 +30,13 @@ abstract final class SearchFolder {
 
   /// `Shared/SearchPanel` variants: `Content` (null is Idle) and
   /// `Availability`.
-  static const Map<String, (KezinSearchResultsContent?, bool)> panelVariants = {
+  static const Map<String, (DsSearchResultsContent?, bool)> panelVariants = {
     'Idle': (null, true),
-    'Recent': (KezinSearchResultsContent.recent, true),
-    'Suggestions': (KezinSearchResultsContent.suggestions, true),
-    'Loading': (KezinSearchResultsContent.loading, true),
-    'Empty': (KezinSearchResultsContent.empty, true),
-    'Error': (KezinSearchResultsContent.error, true),
+    'Recent': (DsSearchResultsContent.recent, true),
+    'Suggestions': (DsSearchResultsContent.suggestions, true),
+    'Loading': (DsSearchResultsContent.loading, true),
+    'Empty': (DsSearchResultsContent.empty, true),
+    'Error': (DsSearchResultsContent.error, true),
     'Disabled': (null, false),
   };
 
@@ -64,7 +64,7 @@ abstract final class SearchFolder {
                 initialQuery: state.filled
                     ? (long ? SearchKnobs.longText : SearchKnobs.query)
                     : '',
-                builder: (context, controller) => KezinSearchBar(
+                builder: (context, controller) => DsSearchBar(
                   placeholder: long
                       ? SearchKnobs.longText
                       : SearchKnobs.placeholder,
@@ -112,17 +112,16 @@ abstract final class SearchFolder {
               width: ActionKnobs.width(context),
               child: SearchQueryHost(
                 initialQuery:
-                    content == null ||
-                        content == KezinSearchResultsContent.recent
+                    content == null || content == DsSearchResultsContent.recent
                     ? ''
                     : SearchKnobs.query,
-                builder: (context, controller) => KezinSearchPanel(
+                builder: (context, controller) => DsSearchPanel(
                   presentation: SearchKnobs.presentation(context),
-                  searchBar: KezinSearchBar(
+                  searchBar: DsSearchBar(
                     placeholder: SearchKnobs.placeholder,
                     controller: controller,
                     enabled: enabled,
-                    loading: content == KezinSearchResultsContent.loading,
+                    loading: content == DsSearchResultsContent.loading,
                   ),
                   results: content == null
                       ? null
@@ -144,8 +143,8 @@ abstract final class SearchFolder {
           width: ActionKnobs.width(context),
           child: SearchQueryHost(
             initialQuery: '',
-            builder: (context, controller) => KezinSearchHeader(
-              bar: KezinSearchBar(
+            builder: (context, controller) => DsSearchHeader(
+              bar: DsSearchBar(
                 placeholder: SearchKnobs.placeholder,
                 controller: controller,
               ),

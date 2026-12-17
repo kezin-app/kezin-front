@@ -17,8 +17,8 @@ const _member = ClientViewer.signedIn();
 final _start = DateTime.utc(2030, 6, 12, 14);
 
 Finder _stateViewButton() => find.descendant(
-  of: find.byType(KezinStateView),
-  matching: find.byType(KezinButton),
+  of: find.byType(DsStateView),
+  matching: find.byType(DsButton),
 );
 
 Future<void> _openTab(
@@ -67,13 +67,13 @@ void main() {
       fakePlans.seed('upcoming', _items());
       FakeCallControl.instance.hold(FakePlansRemoteDataSource.listOp);
       await pumpMyEvents(tester);
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(find.text('Board games'), findsNothing);
-      expect(find.byType(KezinStateView), findsNothing);
+      expect(find.byType(DsStateView), findsNothing);
       FakeCallControl.instance.release(FakePlansRemoteDataSource.listOp);
       await settleClient(tester);
       expect(find.text('Board games'), findsOneWidget);
-      expect(find.byType(KezinProgress), findsNothing);
+      expect(find.byType(DsProgress), findsNothing);
     });
 
     testWidgets('the saved tab shows a spinner while it loads', (
@@ -84,7 +84,7 @@ void main() {
       FakeCallControl.instance.hold(FakeSavedEventsRemoteDataSource.listOp);
       await pumpMyEvents(tester);
       await _openTab(tester, l10n, l10n.planTabSaved);
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       FakeCallControl.instance.release(FakeSavedEventsRemoteDataSource.listOp);
     });
   });
@@ -223,7 +223,7 @@ void main() {
       );
       await pumpMyEvents(tester);
       expect(find.text(l10n.planOfflineDescription), findsOneWidget);
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       expect(find.text('Board games'), findsNothing);
     });
 
@@ -235,7 +235,7 @@ void main() {
       addTearDown(env.dispose);
       fakePlans.seed('upcoming', _items());
       await pumpMyEvents(tester);
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       FakeCallControl.instance.failNextOffline(
         FakePlansRemoteDataSource.listOp,
       );
@@ -245,13 +245,13 @@ void main() {
       // The unread count is the last known one.
       expect(
         find.byWidgetPredicate(
-          (w) => w is KezinButton && w.label == l10n.planChatEntryUnread('1'),
+          (w) => w is DsButton && w.label == l10n.planChatEntryUnread('1'),
         ),
         findsOneWidget,
       );
       await tester.tap(find.text(l10n.planRetry));
       await settleClient(tester);
-      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.byType(DsBanner), findsNothing);
       expect(find.text('Board games'), findsOneWidget);
     });
   });
@@ -365,11 +365,11 @@ void main() {
         routes: [myEventsHostRoute],
         path: myEventsHostPath,
       );
-      expect(find.byType(KezinEventCard), findsWidgets);
+      expect(find.byType(EventCard), findsWidgets);
       final l10n = await plansL10n(layout.locale);
       await tester.tap(find.text(l10n.planTabPast));
       await settleClient(tester);
-      expect(find.byType(KezinEventCard), findsWidgets);
+      expect(find.byType(EventCard), findsWidgets);
     });
 
     testClientLayouts('saved with long texts', (tester, layout) async {
@@ -396,7 +396,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(l10n.planTabSaved));
       await settleClient(tester);
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
     });
   });
 }

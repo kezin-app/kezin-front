@@ -32,7 +32,7 @@ class ClientMainNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBottomNavigation(
+    return BottomNavigation(
       selectedIndex: selectedTab.index,
       onSelected: (index) => onTabSelected(ClientMainTab.values[index]),
       createLabel: l10n.mainNavigationCreate,
@@ -40,33 +40,33 @@ class ClientMainNavigationBar extends StatelessWidget {
       destinations: [
         for (final tab in ClientMainTab.values)
           switch (tab) {
-            ClientMainTab.feed => KezinNavigationDestination(
+            ClientMainTab.feed => DsNavigationDestination(
               label: l10n.mainNavigationFeed,
-              icon: KezinIcons.feedOutline,
-              selectedIcon: KezinIcons.feedFilled,
+              icon: DsIcons.feedOutline,
+              selectedIcon: DsIcons.feedFilled,
             ),
-            ClientMainTab.myEvents => KezinNavigationDestination(
+            ClientMainTab.myEvents => DsNavigationDestination(
               label: l10n.mainNavigationMyEvents,
-              icon: KezinIcons.plansOutline,
-              selectedIcon: KezinIcons.plansFilled,
+              icon: DsIcons.plansOutline,
+              selectedIcon: DsIcons.plansFilled,
               badge: switch (myEventsBadgeCount) {
-                final int count when count > 0 => KezinBadge.count(count),
+                final int count when count > 0 => DsBadge.count(count),
                 _ => null,
               },
             ),
-            ClientMainTab.notifications => KezinNavigationDestination(
+            ClientMainTab.notifications => DsNavigationDestination(
               label: l10n.mainNavigationNotifications,
-              icon: KezinIcons.bell,
-              selectedIcon: KezinIcons.bell,
+              icon: DsIcons.bell,
+              selectedIcon: DsIcons.bell,
               badge: switch (notificationsBadgeCount) {
-                final int count when count > 0 => KezinBadge.count(count),
+                final int count when count > 0 => DsBadge.count(count),
                 _ => null,
               },
             ),
-            ClientMainTab.profile => KezinNavigationDestination(
+            ClientMainTab.profile => DsNavigationDestination(
               label: l10n.mainNavigationProfile,
-              icon: KezinIcons.profileOutline,
-              selectedIcon: KezinIcons.profileFilled,
+              icon: DsIcons.profileOutline,
+              selectedIcon: DsIcons.profileFilled,
             ),
           },
       ],

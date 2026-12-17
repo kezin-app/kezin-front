@@ -68,8 +68,8 @@ class _MaintenanceOverlayState extends State<MaintenanceOverlay>
                 const ModalBarrier(dismissible: false),
                 PopScope(
                   canPop: false,
-                  child: KezinAnswerPage(
-                    status: KezinAnswerPageStatus.empty,
+                  child: DsAnswerPage(
+                    status: DsAnswerPageStatus.empty,
                     illustration: AppUpdateIllustration.updateRequired,
                     title: context.l10n.maintenanceBlockingTitle(
                       MaintenanceTimeFormat.dateTime(window.endsAt, locale),

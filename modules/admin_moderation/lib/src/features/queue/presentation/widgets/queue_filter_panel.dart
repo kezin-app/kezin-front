@@ -12,7 +12,7 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The filter panel of the queue (BRQ-13 S1 step 2): a
-/// `KezinDesktopFilterPanel` with the queue's filter groups. Choices are
+/// `DesktopFilterPanel` with the queue's filter groups. Choices are
 /// kept as a draft and reach the queue only on Apply. Opening the panel
 /// moves keyboard focus to its first control.
 class QueueFilterPanel extends StatefulWidget {
@@ -63,11 +63,11 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final all = KezinFilterOption(id: _all, label: l10n.queueFilterAll);
+    final all = FilterOption(id: _all, label: l10n.queueFilterAll);
     return Focus(
       focusNode: _panel,
       canRequestFocus: false,
-      child: KezinDesktopFilterPanel(
+      child: DesktopFilterPanel(
         title: l10n.queueFilters,
         subtitle: l10n.queueFiltersSubtitle,
         resetLabel: l10n.queueFiltersReset,
@@ -77,14 +77,14 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
         applyLabel: l10n.queueFiltersApply,
         onApply: () => widget.onApply(_draft),
         onClose: widget.onClose,
-        content: KezinQueueFilterContent(
+        content: QueueFilterContent(
           groups: [
-            KezinQueueFilterGroup(
+            QueueFilterGroup(
               title: l10n.queueFilterItemKind,
               options: [
                 all,
                 for (final kind in QueueItemKind.values)
-                  KezinFilterOption(id: kind.name, label: kind.label(l10n)),
+                  FilterOption(id: kind.name, label: kind.label(l10n)),
               ],
               selectedId: _draft.itemKind?.name ?? _all,
               onSelected: (id) => _change(
@@ -92,12 +92,12 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
                 clearItemKind: id == _all,
               ),
             ),
-            KezinQueueFilterGroup(
+            QueueFilterGroup(
               title: l10n.queueFilterCaseKind,
               options: [
                 all,
                 for (final kind in ReportCaseKind.values)
-                  KezinFilterOption(id: kind.name, label: kind.label(l10n)),
+                  FilterOption(id: kind.name, label: kind.label(l10n)),
               ],
               selectedId: _draft.caseKind?.name ?? _all,
               onSelected: (id) => _change(
@@ -105,12 +105,12 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
                 clearCaseKind: id == _all,
               ),
             ),
-            KezinQueueFilterGroup(
+            QueueFilterGroup(
               title: l10n.queueFilterSeverity,
               options: [
                 all,
                 for (final severity in ReportSeverity.values)
-                  KezinFilterOption(
+                  FilterOption(
                     id: severity.name,
                     label: severity.name.toUpperCase(),
                     semanticLabel: severity.spoken(l10n),
@@ -122,7 +122,7 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
                 clearSeverity: id == _all,
               ),
             ),
-            KezinQueueFilterGroup(
+            QueueFilterGroup(
               title: l10n.queueFilterStatus,
               options: [
                 all,
@@ -132,7 +132,7 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
                   ReportCaseStatus.received,
                   ReportCaseStatus.triaged,
                 ])
-                  KezinFilterOption(id: status.name, label: status.label(l10n)),
+                  FilterOption(id: status.name, label: status.label(l10n)),
               ],
               selectedId: _draft.status?.name ?? _all,
               onSelected: (id) => _change(
@@ -140,18 +140,18 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
                 clearStatus: id == _all,
               ),
             ),
-            KezinQueueFilterGroup(
+            QueueFilterGroup(
               title: l10n.queueFilterAssignee,
               options: [
-                KezinFilterOption(
+                FilterOption(
                   id: QueueAssigneeFilter.anyone.name,
                   label: l10n.queueFilterAssigneeAnyone,
                 ),
-                KezinFilterOption(
+                FilterOption(
                   id: QueueAssigneeFilter.me.name,
                   label: l10n.queueFilterAssigneeMe,
                 ),
-                KezinFilterOption(
+                FilterOption(
                   id: QueueAssigneeFilter.unassigned.name,
                   label: l10n.queueFilterAssigneeUnassigned,
                 ),

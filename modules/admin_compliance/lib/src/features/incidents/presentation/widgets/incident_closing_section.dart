@@ -23,18 +23,18 @@ class IncidentClosingSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (!incident.isClosed) {
-      return KezinCaseSection(
+      return CaseSection(
         title: l10n.incidentCloseSection,
-        trailing: KezinButton(
+        trailing: DsButton(
           label: l10n.incidentCloseButton,
-          type: KezinButtonType.outlined,
-          size: KezinButtonSize.small,
+          type: DsButtonType.outlined,
+          size: DsButtonSize.small,
           expand: false,
           onPressed: onClose,
         ),
         child: Text(
           l10n.incidentCloseSectionHint,
-          style: context.kezinText.bodyMedium,
+          style: context.dsText.bodyMedium,
         ),
       );
     }
@@ -42,32 +42,32 @@ class IncidentClosingSection extends StatelessWidget {
     final closedAt = incident.summary.closedAt;
     final closedBy = incident.closedBy;
     final dash = l10n.complianceNone;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.incidentClosedSection,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
           if (closedAt != null && closedBy != null)
-            KezinBanner(
+            DsBanner(
               title: l10n.incidentClosedTitle,
               message: l10n.incidentClosedMessage(
                 format.dateTime(closedAt),
                 closedBy.displayName,
               ),
             ),
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.incidentFactRootCause,
                 value: incident.rootCause ?? dash,
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.incidentFactFix,
                 value: incident.fix ?? dash,
               ),
               if (incident.notBreachJustification case final reason?)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.incidentFactJustification,
                   value: reason,
                 ),

@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/input_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/input_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -23,11 +23,11 @@ abstract final class SelectionFieldUseCases {
   ];
 
   /// Use-case names: Figma `Input Mode` and whether a value is set.
-  static const Map<String, (KezinFieldInputMode, bool)> variants = {
-    'Picker Empty': (KezinFieldInputMode.picker, false),
-    'Picker Filled': (KezinFieldInputMode.picker, true),
-    'Editable Empty': (KezinFieldInputMode.editable, false),
-    'Editable Filled': (KezinFieldInputMode.editable, true),
+  static const Map<String, (DsFieldInputMode, bool)> variants = {
+    'Picker Empty': (DsFieldInputMode.picker, false),
+    'Picker Filled': (DsFieldInputMode.picker, true),
+    'Editable Empty': (DsFieldInputMode.editable, false),
+    'Editable Filled': (DsFieldInputMode.editable, true),
   };
 
   /// Use-case names of the date and time fields: whether a value is set.
@@ -61,13 +61,13 @@ abstract final class SelectionFieldUseCases {
   static const String languageExchange = 'Языковой обмен';
   static const String photoWalks = 'Фотопрогулки';
 
-  static const List<KezinSelectOption<String>> options = [
-    KezinSelectOption(value: 'hike', label: hiking),
-    KezinSelectOption(value: 'board', label: boardGames),
-    KezinSelectOption(value: 'run', label: running),
-    KezinSelectOption(value: 'cinema', label: cinema),
-    KezinSelectOption(value: 'lang', label: languageExchange),
-    KezinSelectOption(value: 'photo', label: photoWalks),
+  static const List<DsSelectOption<String>> options = [
+    DsSelectOption(value: 'hike', label: hiking),
+    DsSelectOption(value: 'board', label: boardGames),
+    DsSelectOption(value: 'run', label: running),
+    DsSelectOption(value: 'cinema', label: cinema),
+    DsSelectOption(value: 'lang', label: languageExchange),
+    DsSelectOption(value: 'photo', label: photoWalks),
   ];
 
   static final DateTime first = DateTime(2026);
@@ -130,14 +130,14 @@ abstract final class SelectionFieldUseCases {
 
 /// Builds the use case of a selection field for its Figma variant.
 typedef SelectionFieldUseCaseBuilder = Widget Function(
-  KezinFieldInputMode mode,
+  DsFieldInputMode mode,
   bool filled,
 );
 
 class _SelectUseCase extends StatelessWidget {
   const _SelectUseCase(this.mode, this.filled);
 
-  final KezinFieldInputMode mode;
+  final DsFieldInputMode mode;
   final bool filled;
 
   @override
@@ -145,7 +145,7 @@ class _SelectUseCase extends StatelessWidget {
     final validation = InputKnobs.validation(context);
     return SelectionValueHost<String?>(
       initialValue: filled ? 'hike' : null,
-      builder: (context, value, onChanged) => KezinSelectField<String>(
+      builder: (context, value, onChanged) => DsSelectField<String>(
         label: InputKnobs.label(context, SelectionFieldUseCases.categoryLabel),
         options: SelectionFieldUseCases.options,
         value: value,
@@ -166,7 +166,7 @@ class _SelectUseCase extends StatelessWidget {
 class _ComboboxUseCase extends StatelessWidget {
   const _ComboboxUseCase(this.mode, this.filled);
 
-  final KezinFieldInputMode mode;
+  final DsFieldInputMode mode;
   final bool filled;
 
   @override
@@ -175,7 +175,7 @@ class _ComboboxUseCase extends StatelessWidget {
     final status = context.knobs.object.segmented(
       // Widgetbook knob name. hardcoded-ui-text: allow
       label: 'Results',
-      options: KezinComboboxStatus.values,
+      options: DsComboboxStatus.values,
       labelBuilder: (value) => value.name,
     );
     // The catalogue plays the caller: it holds the query and filters.
@@ -183,7 +183,7 @@ class _ComboboxUseCase extends StatelessWidget {
       initialValue: '',
       builder: (context, query, onQuery) => SelectionValueHost<String?>(
         initialValue: filled ? 'hike' : null,
-        builder: (context, value, onChanged) => KezinCombobox<String>(
+        builder: (context, value, onChanged) => DsCombobox<String>(
           label: InputKnobs.label(
             context,
             SelectionFieldUseCases.categoryLabel,
@@ -204,7 +204,7 @@ class _ComboboxUseCase extends StatelessWidget {
           onQueryChanged: onQuery,
           inputMode: mode,
           status: status,
-          placeholder: mode == KezinFieldInputMode.editable
+          placeholder: mode == DsFieldInputMode.editable
               ? SelectionFieldUseCases.findCategory
               : SelectionFieldUseCases.notSelected,
           searchPlaceholder: SelectionFieldUseCases.search,
@@ -224,7 +224,7 @@ class _ComboboxUseCase extends StatelessWidget {
 class _MultiSelectUseCase extends StatelessWidget {
   const _MultiSelectUseCase(this.mode, this.filled);
 
-  final KezinFieldInputMode mode;
+  final DsFieldInputMode mode;
   final bool filled;
 
   @override
@@ -232,7 +232,7 @@ class _MultiSelectUseCase extends StatelessWidget {
     final validation = InputKnobs.validation(context);
     return SelectionValueHost<List<String>>(
       initialValue: filled ? const ['hike', 'board'] : const [],
-      builder: (context, value, onChanged) => KezinMultiSelect<String>(
+      builder: (context, value, onChanged) => DsMultiSelect<String>(
         label: InputKnobs.label(context, SelectionFieldUseCases.interestsLabel),
         options: SelectionFieldUseCases.options,
         values: value,
@@ -266,7 +266,7 @@ class _DateUseCase extends StatelessWidget {
     final opensLater = InputKnobs.flag(context, 'Empty opens on March 2027');
     return SelectionValueHost<DateTime?>(
       initialValue: filled ? SelectionFieldUseCases.day : null,
-      builder: (context, value, onChanged) => KezinDateField(
+      builder: (context, value, onChanged) => DsDateField(
         label: InputKnobs.label(context, SelectionFieldUseCases.dateLabel),
         value: value,
         onChanged: onChanged,
@@ -308,7 +308,7 @@ class _RangeUseCase extends StatelessWidget {
     final validation = InputKnobs.validation(context);
     return SelectionValueHost<DateTimeRange?>(
       initialValue: filled ? SelectionFieldUseCases.period : null,
-      builder: (context, value, onChanged) => KezinDateRangeField(
+      builder: (context, value, onChanged) => DsDateRangeField(
         label: InputKnobs.label(context, SelectionFieldUseCases.periodLabel),
         value: value,
         onChanged: onChanged,
@@ -336,7 +336,7 @@ class _TimeUseCase extends StatelessWidget {
     final validation = InputKnobs.validation(context);
     return SelectionValueHost<TimeOfDay?>(
       initialValue: filled ? const TimeOfDay(hour: 8, minute: 0) : null,
-      builder: (context, value, onChanged) => KezinTimeField(
+      builder: (context, value, onChanged) => DsTimeField(
         label: InputKnobs.label(context, SelectionFieldUseCases.timeLabel),
         value: value,
         onChanged: onChanged,

@@ -9,7 +9,7 @@ class CaseNamedDeadline {
 
   /// "Legal deadline".
   final String label;
-  final KezinQueueDeadline deadline;
+  final QueueDeadline deadline;
 }
 
 /// The deadlines of a case or an invitation file under its title, as the
@@ -22,25 +22,25 @@ class CaseDeadlinesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: KezinSpacing.spacing40,
-    runSpacing: KezinSpacing.spacing16,
+    spacing: DsSpacing.spacing40,
+    runSpacing: DsSpacing.spacing16,
     children: [
       for (final CaseNamedDeadline(:label, :deadline) in deadlines)
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing4,
+          spacing: DsSpacing.spacing4,
           children: [
             // The badge reads the name itself.
             ExcludeSemantics(
               child: Text(
                 label,
-                style: context.kezinText.labelSmall?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
+                style: context.dsText.labelSmall?.copyWith(
+                  color: context.dsColors.onSurfaceVariant,
                 ),
               ),
             ),
-            KezinDeadlineBadge(
+            DeadlineBadge(
               deadlineLabel: label,
               relativeLabel: deadline.relativeLabel,
               absoluteLabel: deadline.absoluteLabel,

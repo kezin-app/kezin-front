@@ -15,7 +15,7 @@ abstract final class StaffSetupLinkDialog {
     BuildContext context, {
     required StaffSetupLink link,
     required String memberName,
-  }) => KezinDialog.show<void>(
+  }) => DsDialog.show<void>(
     context,
     dismissible: false,
     builder: (_) => StaffSetupLinkDialogContent(
@@ -41,23 +41,23 @@ class StaffSetupLinkDialogContent extends StatelessWidget {
     final expires = AdminUsersFormatter(
       l10n,
     ).dateTime(link.expiresAt);
-    return KezinDialog<void>(
+    return DsDialog<void>(
       title: l10n.staffLinkTitle,
       description: l10n.staffLinkDescription(memberName, expires),
-      primaryAction: KezinOverlayAction<void>(
+      primaryAction: DsOverlayAction<void>(
         label: l10n.staffLinkCopy,
         closes: false,
         onPressed: () async {
           await Clipboard.setData(ClipboardData(text: link.url));
           if (context.mounted) {
-            KezinSnackbar.show(context, message: l10n.staffLinkCopied);
+            DsSnackbar.show(context, message: l10n.staffLinkCopied);
           }
         },
       ),
-      secondaryAction: KezinOverlayAction<void>(label: l10n.staffLinkDone),
+      secondaryAction: DsOverlayAction<void>(label: l10n.staffLinkDone),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
           // The link is the node's value: a selectable text alone leaves the
           // field empty for assistive technology.
@@ -68,12 +68,12 @@ class StaffSetupLinkDialogContent extends StatelessWidget {
             child: ExcludeSemantics(
               child: SelectableText(
                 link.url,
-                style: context.kezinText.bodyMedium,
+                style: context.dsText.bodyMedium,
               ),
             ),
           ),
-          KezinBanner(
-            tone: KezinBannerTone.warning,
+          DsBanner(
+            tone: DsBannerTone.warning,
             title: l10n.staffLinkOnceTitle,
             message: l10n.staffLinkOnceMessage,
           ),

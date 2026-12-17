@@ -71,8 +71,7 @@ const _commercialStates = {
 };
 
 Finder _settingsRow() => find.byWidgetPredicate(
-  (widget) =>
-      widget is KezinSettingsRow && widget.title == _l10n.commercialTitle,
+  (widget) => widget is DsSettingsRow && widget.title == _l10n.commercialTitle,
 );
 
 final _matrix = <ShownWhen<_State>>[
@@ -80,7 +79,7 @@ final _matrix = <ShownWhen<_State>>[
     'the profile header with Edit and Settings',
     brq: 'BRQ-02 S1, S4.1',
     when: _State.values.toSet(),
-    finder: () => find.widgetWithText(KezinButton, _l10n.ownProfileEdit),
+    finder: () => find.widgetWithText(DsButton, _l10n.ownProfileEdit),
   ),
   ShownWhen(
     'the stats of events created and attended',
@@ -110,7 +109,7 @@ final _matrix = <ShownWhen<_State>>[
     'the reliability card, only for its owner',
     brq: 'BRQ-02 S3.1, R1, R4, AC1',
     when: _State.values.toSet(),
-    finder: () => find.byType(KezinReliabilityCard),
+    finder: () => find.byType(ReliabilityCard),
   ),
   ShownWhen(
     'the reliability title',
@@ -140,7 +139,7 @@ final _matrix = <ShownWhen<_State>>[
     'the Appeal action',
     brq: 'BRQ-02 S3.3, R5 (appeal available until one is made)',
     when: {_State.restricted},
-    finder: () => find.widgetWithText(KezinButton, _l10n.ownReliabilityAppeal),
+    finder: () => find.widgetWithText(DsButton, _l10n.ownReliabilityAppeal),
   ),
   ShownWhen(
     'the appeal status "under review"',

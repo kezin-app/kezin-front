@@ -85,10 +85,10 @@ class _FeedScrollViewState extends State<FeedScrollView> {
     final signedIn = context.read<CurrentUserReader>().userId != null;
     return MainTabScrollToTop(
       controller: _controller,
-      child: KezinRefreshIndicator(
+      child: DsRefreshIndicator(
         onRefresh: () => _refresh(context),
         edgeOffset: _topExtent,
-        displacement: KezinSpacing.spacing8,
+        displacement: DsSpacing.spacing8,
         child: NotificationListener<ScrollStartNotification>(
           onNotification: _onScrollStart,
           child: CustomScrollView(
@@ -100,7 +100,7 @@ class _FeedScrollViewState extends State<FeedScrollView> {
             ),
             slivers: [
               SliverToBoxAdapter(
-                child: KezinOverscrollPin(
+                child: OverscrollPin(
                   child: Column(
                     key: _topKey,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,7 +108,7 @@ class _FeedScrollViewState extends State<FeedScrollView> {
                       const FeedHeader(),
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: KezinSpacing.spacing16,
+                          horizontal: DsSpacing.spacing16,
                         ),
                         child: FeedIntro(
                           signedIn: signedIn,
@@ -136,7 +136,7 @@ class _FeedScrollViewState extends State<FeedScrollView> {
               SliverToBoxAdapter(
                 child: SizedBox(
                   height:
-                      KezinSpacing.spacing16 +
+                      DsSpacing.spacing16 +
                       MediaQuery.paddingOf(context).bottom,
                 ),
               ),

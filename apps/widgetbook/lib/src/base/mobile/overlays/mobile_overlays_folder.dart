@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Mobile / Overlays`: `Mobile/BottomSheet` and
@@ -45,38 +45,38 @@ abstract final class MobileOverlaysFolder {
   /// Figma `Size` × `Type` × `Tone` of `Mobile/BottomSheet`.
   static const Map<
     String,
-    (KezinBottomSheetSize, KezinBottomSheetType, KezinOverlayTone)
+    (DsBottomSheetSize, DsBottomSheetType, DsOverlayTone)
   >
   bottomSheetVariants = {
     'Medium Sheet': (
-      KezinBottomSheetSize.medium,
-      KezinBottomSheetType.sheet,
-      KezinOverlayTone.info,
+      DsBottomSheetSize.medium,
+      DsBottomSheetType.sheet,
+      DsOverlayTone.info,
     ),
     'Expanded Sheet': (
-      KezinBottomSheetSize.expanded,
-      KezinBottomSheetType.sheet,
-      KezinOverlayTone.info,
+      DsBottomSheetSize.expanded,
+      DsBottomSheetType.sheet,
+      DsOverlayTone.info,
     ),
     'Alert Info': (
-      KezinBottomSheetSize.medium,
-      KezinBottomSheetType.alert,
-      KezinOverlayTone.info,
+      DsBottomSheetSize.medium,
+      DsBottomSheetType.alert,
+      DsOverlayTone.info,
     ),
     'Alert Success': (
-      KezinBottomSheetSize.medium,
-      KezinBottomSheetType.alert,
-      KezinOverlayTone.success,
+      DsBottomSheetSize.medium,
+      DsBottomSheetType.alert,
+      DsOverlayTone.success,
     ),
     'Alert Warning': (
-      KezinBottomSheetSize.medium,
-      KezinBottomSheetType.alert,
-      KezinOverlayTone.warning,
+      DsBottomSheetSize.medium,
+      DsBottomSheetType.alert,
+      DsOverlayTone.warning,
     ),
     'Alert Error': (
-      KezinBottomSheetSize.medium,
-      KezinBottomSheetType.alert,
-      KezinOverlayTone.error,
+      DsBottomSheetSize.medium,
+      DsBottomSheetType.alert,
+      DsOverlayTone.error,
     ),
   };
 
@@ -97,19 +97,19 @@ abstract final class MobileOverlaysFolder {
           name: variant,
           builder: (context) => OverlayLauncher(
             label: open,
-            onOpen: (anchor) => KezinBottomSheet.show<bool>(
+            onOpen: (anchor) => DsBottomSheet.show<bool>(
               anchor,
-              builder: (_) => KezinBottomSheet<bool>(
+              builder: (_) => DsBottomSheet<bool>(
                 size: size,
                 type: type,
                 tone: tone,
-                title: type == KezinBottomSheetType.alert ? alertTitle : title,
-                content: type == KezinBottomSheetType.alert ? alertText : text,
-                primaryAction: const KezinOverlayAction(
+                title: type == DsBottomSheetType.alert ? alertTitle : title,
+                content: type == DsBottomSheetType.alert ? alertText : text,
+                primaryAction: const DsOverlayAction(
                   label: primary,
                   value: true,
                 ),
-                secondaryAction: const KezinOverlayAction(
+                secondaryAction: const DsOverlayAction(
                   label: secondary,
                   value: false,
                 ),
@@ -127,9 +127,9 @@ abstract final class MobileOverlaysFolder {
         name: 'PermissionDialog',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinPermissionDialog.show(
+          onOpen: (anchor) => DsPermissionDialog.show(
             anchor,
-            icon: KezinIcons.camera,
+            icon: DsIcons.camera,
             title: permissionTitle,
             description: permissionText,
             allowLabel: allow,

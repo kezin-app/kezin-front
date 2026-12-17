@@ -18,15 +18,15 @@ class WaitlistSection extends StatelessWidget {
   Future<void> _promote(BuildContext context, WaitlistEntry entry) async {
     final l10n = context.l10n;
     final bloc = context.read<WaitlistBloc>();
-    final confirmed = await KezinAlert.show<bool>(
+    final confirmed = await DsAlert.show<bool>(
       context,
       title: l10n.eventWaitlistPromoteTitle(entry.name),
       description: l10n.eventWaitlistPromoteDescription,
-      primaryAction: KezinOverlayAction(
+      primaryAction: DsOverlayAction(
         label: l10n.eventWaitlistPromote,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: l10n.eventReleaseCancel,
         value: false,
       ),
@@ -43,20 +43,20 @@ class WaitlistSection extends StatelessWidget {
       listener: (context, state) {
         final status = state.promoteStatus;
         if (status is SuccessStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.eventWaitlistPromoted(state.promotedName ?? ''),
-            tone: KezinSnackbarTone.success,
+            tone: DsSnackbarTone.success,
           );
         } else if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: switch (status.failure) {
               WaitlistEventFullFailure() => l10n.eventWaitlistFull,
               JoinRequestClosedFailure() => l10n.eventWaitlistClosed,
               final failure => failure.messageTextOrDefault(context),
             },
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       },
@@ -64,24 +64,24 @@ class WaitlistSection extends StatelessWidget {
         final bloc = context.read<WaitlistBloc>();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             switch (state.status) {
-              ErrorStateStatus() => KezinCallout(
+              ErrorStateStatus() => DsCallout(
                 title: l10n.eventRosterLoadError,
                 primaryActionLabel: l10n.eventRosterRetry,
                 onPrimaryAction: () => bloc.add(const WaitlistEvent.started()),
               ),
               SuccessStateStatus() when state.entries.isEmpty => Text(
                 l10n.eventWaitlistEmpty,
-                style: context.kezinText.bodyMedium,
+                style: context.dsText.bodyMedium,
               ),
               SuccessStateStatus() => Column(
                 children: [
                   for (final entry in state.entries)
-                    KezinParticipantRow(
+                    ParticipantRow(
                       key: ValueKey(entry.entryId),
-                      role: KezinParticipantRole.waitlisted,
+                      role: ParticipantRole.waitlisted,
                       name: entry.name,
                       position: entry.position,
                       avatar: resolveMediaImage(entry.avatarUrl),
@@ -96,7 +96,7 @@ class WaitlistSection extends StatelessWidget {
                     ),
                 ],
               ),
-              _ => const KezinSkeleton(),
+              _ => const DsSkeleton(),
             },
           ],
         );

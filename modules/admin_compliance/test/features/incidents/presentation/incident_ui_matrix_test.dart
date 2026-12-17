@@ -293,7 +293,7 @@ void main() {
         ..failNext(_get),
     );
     final l10n = textsOf(const Locale('en'));
-    expect(find.byType(KezinProgress), findsOneWidget);
+    expect(find.byType(DsProgress), findsOneWidget);
 
     FakeCallControl.instance.release(_get);
     await settleAdmin(tester);

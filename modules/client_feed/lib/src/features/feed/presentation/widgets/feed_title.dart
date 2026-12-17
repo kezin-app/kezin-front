@@ -16,8 +16,8 @@ class FeedTitle extends StatelessWidget {
       header: true,
       child: Text(
         signedIn ? l10n.feedTitleUser : l10n.feedTitleGuest,
-        style: context.kezinText.headlineSmall?.copyWith(
-          color: context.kezinColors.onSurface,
+        style: context.dsText.headlineSmall?.copyWith(
+          color: context.dsColors.onSurface,
         ),
       ),
     );

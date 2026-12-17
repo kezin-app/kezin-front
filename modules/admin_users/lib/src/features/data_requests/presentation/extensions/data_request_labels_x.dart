@@ -27,11 +27,11 @@ extension DataRequestStatusLabelX on DataRequestStatus {
     DataRequestStatus.rejected => l10n.dsrStatusRejected,
   };
 
-  KezinStatusTone get tone => switch (this) {
-    DataRequestStatus.awaitingVerification => KezinStatusTone.warning,
-    DataRequestStatus.verified => KezinStatusTone.info,
-    DataRequestStatus.executed => KezinStatusTone.success,
-    DataRequestStatus.rejected => KezinStatusTone.error,
+  DsStatusTone get tone => switch (this) {
+    DataRequestStatus.awaitingVerification => DsStatusTone.warning,
+    DataRequestStatus.verified => DsStatusTone.info,
+    DataRequestStatus.executed => DsStatusTone.success,
+    DataRequestStatus.rejected => DsStatusTone.error,
   };
 }
 

@@ -92,16 +92,16 @@ void main() {
   testWidgets('has no edit or delete control', (tester) async {
     await pump(tester);
     for (final label in ['Edit', 'Delete', 'Remove']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
   });
 
   testWidgets('filters by kind', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
     expect(find.text('Kind of access'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
     final last =
         verify(() => list(captureAny())).captured.last as ListAccessLogParams;
@@ -113,10 +113,10 @@ void main() {
   ) async {
     await pump(tester);
     clearInteractions(list);
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await settle(tester);
-    await tester.enterText(find.widgetWithText(KezinTextField, 'Actor'), 'bob');
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.enterText(find.widgetWithText(DsTextField, 'Actor'), 'bob');
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await settle(tester);
     expect(find.text('Enter a valid identifier (UUID).'), findsOneWidget);
     verifyNever(() => list(any()));
@@ -136,7 +136,7 @@ void main() {
       ),
     );
     await pump(tester);
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(find.text('Full profile view'), findsNothing);
   });
 

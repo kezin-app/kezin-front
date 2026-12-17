@@ -49,35 +49,35 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final bloc = context.read<GuestComplaintBloc>();
     final state = widget.state;
     final submitting = state.submitStatus.isLoading;
     final availability = submitting
-        ? KezinFieldAvailability.disabled
-        : KezinFieldAvailability.enabled;
+        ? DsFieldAvailability.disabled
+        : DsFieldAvailability.enabled;
     final today = DateTime.now();
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
             Text(
               l10n.guestComplaintIntro,
               style: text.bodyLarge?.copyWith(color: scheme.onSurface),
             ),
-            KezinButton(
+            DsButton(
               label: l10n.guestComplaintWrite(
                 BrandConfig.complaintEmail,
               ),
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               expand: false,
               onPressed: () => unawaited(launchUrl(_mailto)),
             ),
-            KezinTextField(
+            DsTextField(
               label: l10n.guestComplaintEmailLabel,
               controller: _email,
               required: true,
@@ -96,7 +96,7 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
               l10n.reportFormReasonsTitle,
               style: text.titleMedium?.copyWith(color: scheme.onSurface),
             ),
-            KezinRadioGroup<String>(
+            DsRadioGroup<String>(
               groupValue: state.categoryCode,
               onChanged: (code) =>
                   bloc.add(GuestComplaintEvent.categoryChosen(code)),
@@ -105,7 +105,7 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final category in state.categories)
-                    KezinRadio<String>(
+                    DsRadio<String>(
                       value: category.code,
                       label: category.label,
                       availability: availability,
@@ -113,7 +113,7 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
                 ],
               ),
             ),
-            KezinTextArea(
+            DsTextArea(
               label: l10n.reportFormCommentLabel,
               controller: _comment,
               helperText: l10n.reportFormCommentHelper,
@@ -128,17 +128,17 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
                 bloc.add(GuestComplaintEvent.descriptionChanged(value));
               },
             ),
-            KezinCheckbox(
+            DsCheckbox(
               selection: state.offline
-                  ? KezinCheckboxSelection.checked
-                  : KezinCheckboxSelection.unchecked,
+                  ? DsCheckboxSelection.checked
+                  : DsCheckboxSelection.unchecked,
               label: l10n.reportFormOffline,
               availability: availability,
               onChanged: (value) =>
                   bloc.add(GuestComplaintEvent.offlineChanged(value: value)),
             ),
             if (state.offline)
-              KezinDateField(
+              DsDateField(
                 label: l10n.reportFormOfflineDate,
                 pickerTitle: l10n.reportFormOfflineDate,
                 confirmLabel: l10n.reportFormOfflineDateConfirm,
@@ -151,7 +151,7 @@ class _GuestComplaintFormState extends State<GuestComplaintForm> {
                 onChanged: (date) =>
                     bloc.add(GuestComplaintEvent.offlineDateChanged(date)),
               ),
-            KezinButton(
+            DsButton(
               label: l10n.guestComplaintSubmit,
               loading: submitting,
               onPressed: state.canSubmit

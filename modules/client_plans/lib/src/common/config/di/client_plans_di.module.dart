@@ -6,8 +6,7 @@
 
 import 'dart:async' as _i687;
 
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart'
-    as _i569;
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart' as _i421;
 import 'package:client_plans/src/features/my_events/data/datasources/plans_remote_data_source.dart'
     as _i937;
 import 'package:client_plans/src/features/my_events/data/datasources/saved_events_remote_data_source.dart'
@@ -43,16 +42,16 @@ class ClientPlansPackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final plansApiModule = _$PlansApiModule();
-    gh.lazySingleton<_i569.KezinPlansApi>(
+    gh.lazySingleton<_i421.PlansApi>(
       () => plansApiModule.plansApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.singleton<_i557.SavedEventsRemoteDataSource>(
-      () => _i557.SavedEventsRemoteDataSourceImpl(gh<_i569.KezinPlansApi>()),
-    );
     gh.singleton<_i937.PlansRemoteDataSource>(
-      () => _i937.PlansRemoteDataSourceImpl(gh<_i569.KezinPlansApi>()),
+      () => _i937.PlansRemoteDataSourceImpl(gh<_i421.PlansApi>()),
+    );
+    gh.singleton<_i557.SavedEventsRemoteDataSource>(
+      () => _i557.SavedEventsRemoteDataSourceImpl(gh<_i421.PlansApi>()),
     );
     gh.singleton<_i312.PlansRepository>(
       () => _i726.PlansRepositoryImpl(gh<_i937.PlansRemoteDataSource>()),

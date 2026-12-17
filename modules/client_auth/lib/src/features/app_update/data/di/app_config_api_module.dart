@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class AppConfigApiModule {
   @lazySingleton
-  KezinAppConfigApi appConfigApi(
+  AppConfigApi appConfigApi(
     @Named('publicApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinAppConfigApi.new);
+  ) => apiClient.createGeneratedClient(AppConfigApi.new);
 }

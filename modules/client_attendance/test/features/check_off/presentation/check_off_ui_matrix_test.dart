@@ -14,19 +14,19 @@ final _viewerMatrix = <ShownWhen<ClientViewer>>[
     'the participant rows',
     brq: 'BRQ-06 S2 step 1',
     when: {organizer},
-    finder: () => find.byType(KezinParticipantRow),
+    finder: () => find.byType(ParticipantRow),
   ),
   ShownWhen(
     'the counter',
     brq: 'BRQ-06 S2 step 2, R11, AC14',
     when: {organizer},
-    finder: () => find.byType(KezinAttendanceSummary),
+    finder: () => find.byType(AttendanceSummary),
   ),
   ShownWhen(
     'the "Done" action',
     brq: 'BRQ-06 S2 step 2',
     when: {organizer},
-    finder: () => find.byType(KezinBottomActionBar),
+    finder: () => find.byType(DsBottomActionBar),
   ),
 ];
 
@@ -49,12 +49,12 @@ List<FakeAttendee> _people() => [
 
 Finder _box(String userId) => find.descendant(
   of: find.byKey(ValueKey(userId)),
-  matching: find.byType(KezinCheckbox),
+  matching: find.byType(DsCheckbox),
 );
 
 bool _ticked(WidgetTester tester, String userId) =>
-    tester.widget<KezinCheckbox>(_box(userId)).selection ==
-    KezinCheckboxSelection.checked;
+    tester.widget<DsCheckbox>(_box(userId)).selection ==
+    DsCheckboxSelection.checked;
 
 void main() {
   late ClientAttendanceLocalizations l10n;
@@ -111,8 +111,8 @@ void main() {
   group('the rows (BRQ-06 R3, R11, AC7, AC14)', () {
     testWidgets('the Organizer is first, ticked and locked', (tester) async {
       await pump(tester, organizer);
-      final first = tester.widget<KezinParticipantRow>(
-        find.byType(KezinParticipantRow).first,
+      final first = tester.widget<ParticipantRow>(
+        find.byType(ParticipantRow).first,
       );
       expect(first.name, 'Organizer');
       expect(first.caption, l10n.checkOffOrganizer);
@@ -124,7 +124,7 @@ void main() {
       await pump(tester, organizer);
       expect(find.text('Waitlisted Zhan'), findsNothing);
       expect(find.text('Pending Asel'), findsNothing);
-      expect(find.byType(KezinParticipantRow), findsNWidgets(4));
+      expect(find.byType(ParticipantRow), findsNWidgets(4));
     });
 
     testWidgets('ticks mirror the server records', (tester) async {
@@ -171,7 +171,7 @@ void main() {
       testWidgets('${time.name}: "Not open yet", no list (R3)', (tester) async {
         await pump(tester, organizer, time: time);
         expect(find.text(l10n.checkOffNotOpenTitle), findsOneWidget);
-        expect(find.byType(KezinParticipantRow), findsNothing);
+        expect(find.byType(ParticipantRow), findsNothing);
         expect(find.text(l10n.checkOffDone), findsNothing);
       });
     }
@@ -186,7 +186,7 @@ void main() {
         expect(find.text(l10n.checkOffReadOnlyHint), findsNothing);
         expect(
           tester
-              .widget<KezinParticipantRow>(
+              .widget<ParticipantRow>(
                 find.byKey(const ValueKey('u-4')),
               )
               .onAttendedChanged,
@@ -202,11 +202,11 @@ void main() {
       expect(find.text(l10n.checkOffCame(3, 4)), findsOneWidget);
       expect(find.text(l10n.checkOffReadOnlyHint), findsOneWidget);
       expect(find.text(l10n.checkOffDone), findsNothing);
-      expect(find.byType(KezinBottomActionBar), findsNothing);
+      expect(find.byType(DsBottomActionBar), findsNothing);
       for (final id in ['u-2', 'u-3', 'u-4']) {
         expect(
           tester
-              .widget<KezinParticipantRow>(find.byKey(ValueKey(id)))
+              .widget<ParticipantRow>(find.byKey(ValueKey(id)))
               .onAttendedChanged,
           isNull,
         );
@@ -229,7 +229,7 @@ void main() {
     testWidgets('a cancelled event: unavailable (A9)', (tester) async {
       await pump(tester, organizer, cancelled: true);
       expect(find.text(l10n.checkOffUnavailableTitle), findsOneWidget);
-      expect(find.byType(KezinParticipantRow), findsNothing);
+      expect(find.byType(ParticipantRow), findsNothing);
     });
   });
 
@@ -405,7 +405,7 @@ void main() {
     testWidgets('offline shows the offline state and no rows', (tester) async {
       await offline(tester);
       expect(find.text(l10n.checkOffOfflineTitle), findsOneWidget);
-      expect(find.byType(KezinParticipantRow), findsNothing);
+      expect(find.byType(ParticipantRow), findsNothing);
     });
 
     testWidgets('Retry that succeeds', (tester) async {
@@ -415,7 +415,7 @@ void main() {
         button: buttonLabelled(l10n.checkOffRetry),
         operation: FakeAttendanceRemoteDataSource.rosterOp,
       );
-      expect(find.byType(KezinParticipantRow), findsWidgets);
+      expect(find.byType(ParticipantRow), findsWidgets);
     });
 
     testWidgets('Retry that fails again', (tester) async {
@@ -426,7 +426,7 @@ void main() {
         operation: FakeAttendanceRemoteDataSource.rosterOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinParticipantRow), findsNothing);
+      expect(find.byType(ParticipantRow), findsNothing);
     });
   });
 
@@ -451,7 +451,7 @@ void main() {
         routes: clientAttendanceRoutes,
         path: ClientAttendancePaths.checkOffOf('e-1'),
       );
-      expect(find.byType(KezinParticipantRow), findsWidgets);
+      expect(find.byType(ParticipantRow), findsWidgets);
     });
   });
 }

@@ -33,7 +33,7 @@ void main() {
             operation: FakeChatRemoteDataSource.sendMessageOp,
           );
           expect(find.text('On my way'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.sent), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.sent), findsOneWidget);
           expect(chatWorld.chat().messages, hasLength(1));
         });
 
@@ -47,7 +47,7 @@ void main() {
             failWith: _failure,
           );
           expect(find.text('On my way'), findsOneWidget);
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
           expect(buttonLabelled(l10n.chatRetry), findsOneWidget);
         });
 
@@ -72,7 +72,7 @@ void main() {
             operation: FakeChatRemoteDataSource.sendMessageOp,
             failWith: _tooFast,
           );
-          expect(deliveredBubbles(KezinMessageDelivery.failed), findsOneWidget);
+          expect(deliveredBubbles(MessageDelivery.failed), findsOneWidget);
         });
 
         testWidgets('a second tap while sending sends no second message', (

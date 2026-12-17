@@ -38,41 +38,41 @@ class EventStatusSection extends StatelessWidget {
     final returnReason = event.returnReason;
     final hiddenReason = event.hiddenReason;
     final removedAt = event.removedAt;
-    return KezinCaseSection(
+    return CaseSection(
       divider: divider,
       title: l10n.eventSectionStatus,
-      child: KezinCaseFacts(
+      child: CaseFacts(
         facts: [
           if (returnReason != null)
-            KezinCaseFact(label: l10n.eventReturnReason, value: returnReason),
+            CaseFact(label: l10n.eventReturnReason, value: returnReason),
           if (hiddenReason != null)
-            KezinCaseFact(label: l10n.eventHiddenReason, value: hiddenReason),
+            CaseFact(label: l10n.eventHiddenReason, value: hiddenReason),
           if (removedAt != null)
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventRemovedAt,
               value: formatter.dateTime(removedAt),
             ),
           if (event.unpublishedByAccountStatus)
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventUnpublishedByAccount,
               value: l10n.eventYes,
             ),
           if (cancellation != null) ...[
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventCancelledBy,
               value: cancellation.cancelledBy.label(l10n),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventCancelledAt,
               value: formatter.dateTime(cancellation.cancelledAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.eventCancelReason,
               value: l10n.cancelReasonName(cancellation.reasonCode),
             ),
             if (cancellation.reasonText case final text?)
-              KezinCaseFact(label: l10n.eventCancelReasonText, value: text),
-            KezinCaseFact(
+              CaseFact(label: l10n.eventCancelReasonText, value: text),
+            CaseFact(
               label: l10n.eventCancelCounted,
               value: cancellation.countedInReputation
                   ? l10n.eventYes

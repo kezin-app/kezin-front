@@ -52,7 +52,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: Locale(locale),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientProfileLocalizations.delegate,
@@ -84,7 +84,7 @@ void main() {
     return bloc;
   }
 
-  Finder field(String label) => find.widgetWithText(KezinTextField, label);
+  Finder field(String label) => find.widgetWithText(DsTextField, label);
 
   testWidgets('shows the saved values, no avatar or cover control', (
     tester,
@@ -101,9 +101,7 @@ void main() {
     expect(find.textContaining('Cover'), findsNothing);
     // Nothing changed yet: Done (save) in the app bar is off.
     expect(
-      tester
-          .widget<KezinButton>(find.widgetWithText(KezinButton, 'Done'))
-          .onPressed,
+      tester.widget<DsButton>(find.widgetWithText(DsButton, 'Done')).onPressed,
       isNull,
     );
   });
@@ -120,7 +118,7 @@ void main() {
 
     await tester.enterText(field('Name'), 'A');
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Done'));
+    await tester.tap(find.widgetWithText(DsButton, 'Done'));
     await tester.pumpAndSettle();
 
     expect(find.text('The name must be at least 2 characters'), findsOneWidget);
@@ -181,7 +179,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('No connection'), findsOneWidget);
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
     expect(page.primaryActionLoading, isTrue);
 
     pending.complete(const Right(editorData));

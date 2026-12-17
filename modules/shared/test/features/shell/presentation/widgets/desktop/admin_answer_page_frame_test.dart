@@ -11,8 +11,8 @@ void main() {
   usePackageAssets();
 
   Widget page() => AdminAnswerPageFrame(
-    child: KezinAnswerPage(
-      status: KezinAnswerPageStatus.error,
+    child: DsAnswerPage(
+      status: DsAnswerPageStatus.error,
       illustration: StatusIllustration.error,
       title: 'Title',
       description: 'Description',
@@ -26,12 +26,12 @@ void main() {
   ) async {
     await pumpShell(tester, size: const Size(1440, 1200), child: page());
     final text = tester.getRect(find.text('Description'));
-    final action = tester.getRect(find.byType(KezinButton));
+    final action = tester.getRect(find.byType(DsButton));
     expect(text.center.dx, 720);
     expect(action.center.dx, 720);
     expect(action.top - text.bottom, lessThan(80));
     expect(
-      tester.getRect(find.byType(KezinAnswerPage)).center.dy,
+      tester.getRect(find.byType(DsAnswerPage)).center.dy,
       closeTo(600, 1),
     );
   });
@@ -39,6 +39,6 @@ void main() {
   testWidgets('a short window scrolls instead of overflowing', (tester) async {
     await pumpShell(tester, size: const Size(1024, 320), child: page());
     expect(tester.takeException(), isNull);
-    await tester.ensureVisible(find.byType(KezinButton));
+    await tester.ensureVisible(find.byType(DsButton));
   });
 }

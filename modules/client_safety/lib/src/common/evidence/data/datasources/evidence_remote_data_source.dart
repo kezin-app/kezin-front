@@ -1,4 +1,4 @@
-import 'package:client_safety/src/common/evidence/data/api/kezin_evidence_media_api.dart';
+import 'package:client_safety/src/common/evidence/data/api/evidence_media_api.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -25,7 +25,7 @@ abstract interface class EvidenceRemoteDataSource {
 class EvidenceRemoteDataSourceImpl implements EvidenceRemoteDataSource {
   EvidenceRemoteDataSourceImpl(this._api);
 
-  final KezinEvidenceMediaApi _api;
+  final EvidenceMediaApi _api;
 
   @override
   Future<MediaUploadResponse> createUpload({

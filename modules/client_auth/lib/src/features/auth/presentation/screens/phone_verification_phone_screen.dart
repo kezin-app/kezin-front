@@ -41,7 +41,7 @@ class PhoneVerificationPhoneScreen extends StatefulWidget
 class _PhoneVerificationPhoneScreenState
     extends State<PhoneVerificationPhoneScreen> {
   final TextEditingController _controller = TextEditingController();
-  KezinCountry _country = KezinCountry.fallback;
+  DsCountry _country = DsCountry.fallback;
 
   @override
   void dispose() {
@@ -102,10 +102,10 @@ class _PhoneVerificationPhoneScreenState
               onBack: () {},
             );
           default:
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.authMessage(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
         }
       default:
@@ -116,8 +116,8 @@ class _PhoneVerificationPhoneScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     return BlocConsumer<
       PhoneVerificationPhoneBloc,
       PhoneVerificationPhoneState
@@ -131,7 +131,7 @@ class _PhoneVerificationPhoneScreenState
           _ => false,
         };
         return Scaffold(
-          appBar: KezinAppBar(
+          appBar: DsAppBar(
             title: l10n.phoneVerificationTitle,
             showBack: true,
             onBack: () => context.finishPhoneVerification(verified: false),
@@ -139,7 +139,7 @@ class _PhoneVerificationPhoneScreenState
           // The button sits in the bottom bar, so a Snackbar about it floats
           // above it instead of hiding the button the person taps to retry.
           bottomNavigationBar: AuthBottomAction(
-            child: KezinButton(
+            child: DsButton(
               label: l10n.authGetCode,
               loading: state.status.isLoading,
               onPressed: _submit,
@@ -148,10 +148,10 @@ class _PhoneVerificationPhoneScreenState
           body: SafeArea(
             bottom: false,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing16,
+                spacing: DsSpacing.spacing16,
                 children: [
                   Semantics(
                     header: true,
@@ -168,7 +168,7 @@ class _PhoneVerificationPhoneScreenState
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
-                  KezinPhoneField(
+                  DsPhoneField(
                     label: l10n.authPhoneLabel,
                     country: _country,
                     onCountryPressed: () => unawaited(_pickCountry()),

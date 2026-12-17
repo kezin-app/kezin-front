@@ -77,7 +77,7 @@ void main() {
           value: bloc,
           child: MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientProfileLocalizations.delegate,
@@ -517,8 +517,8 @@ void main() {
       await tester.pump();
 
       expect(text('No connection'), findsOneWidget);
-      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
-      expect(page.status, KezinAnswerPageStatus.offline);
+      final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
+      expect(page.status, DsAnswerPageStatus.offline);
       expect(page.primaryActionLoading, isTrue);
 
       pending.complete(Right(profile()));

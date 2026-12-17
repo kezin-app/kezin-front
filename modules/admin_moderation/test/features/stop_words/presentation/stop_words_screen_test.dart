@@ -108,7 +108,7 @@ void main() {
     addTearDown(archived.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -134,17 +134,17 @@ void main() {
   }
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Finder dialogFields() => find.descendant(
-    of: find.byType(KezinDialog<bool>),
+    of: find.byType(DsDialog<bool>),
     matching: find.byType(EditableText),
   );
 
   Future<void> tapButton(WidgetTester tester, String label) async {
-    await tester.tap(find.widgetWithText(KezinButton, label).first);
+    await tester.tap(find.widgetWithText(DsButton, label).first);
     await _settle(tester);
   }
 
@@ -157,7 +157,7 @@ void main() {
       await pump(tester, size: const Size(952, 900), locale: locale);
 
       final scrollables = find.descendant(
-        of: find.byWidgetPredicate((widget) => widget is KezinTable),
+        of: find.byWidgetPredicate((widget) => widget is DsTable),
         matching: find.byWidgetPredicate(
           (widget) =>
               widget is Scrollable &&
@@ -170,7 +170,7 @@ void main() {
       await tester.tap(
         find.byWidgetPredicate(
           (widget) =>
-              widget is KezinIconButton &&
+              widget is DsIconButton &&
               widget.semanticLabel ==
                   l10n.stopWordActionsSemantics('знакомства'),
         ),
@@ -180,14 +180,14 @@ void main() {
       await tester.tap(find.text(l10n.stopWordRemove));
       await _settle(tester);
 
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
     });
   }
 
   testWidgets('a wide table keeps the two row buttons', (tester) async {
     await pump(tester, size: const Size(1112, 900));
 
-    expect(find.byType(KezinTableRowMenu), findsNothing);
+    expect(find.byType(DsTableRowMenu), findsNothing);
   });
 
   testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
@@ -280,7 +280,7 @@ void main() {
     await tester.enterText(dialogFields().first, '  hookup  ');
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinDialog<bool>),
+        of: find.byType(DsDialog<bool>),
         matching: find.text('Ambiguous'),
       ),
     );
@@ -294,7 +294,7 @@ void main() {
     expect(request.term, '  hookup  ');
     expect(request.language, StopWordLanguage.ru);
     expect(request.severity, StopWordSeverity.ambiguous);
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text('Stop word added.'), findsOneWidget);
     // The list is read again after the change.
     verify(() => list(any())).called(2);
@@ -309,7 +309,7 @@ void main() {
 
     verifyNever(() => create(any()));
     expect(find.text('Write a term of 1 to 100 characters.'), findsOneWidget);
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
   });
 
   testWidgets('a duplicate shows its message and keeps the dialog open', (
@@ -325,7 +325,7 @@ void main() {
     await tester.tap(dialogButton('Add'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     expect(
       find.text('This term is already on the list for this language.'),
       findsOneWidget,
@@ -340,7 +340,7 @@ void main() {
     await _settle(tester);
 
     verifyNever(() => create(any()));
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
   });
 
   testWidgets('edit sends only the changed term and the reason', (
@@ -374,7 +374,7 @@ void main() {
     await tapButton(tester, 'Edit');
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinDialog<bool>),
+        of: find.byType(DsDialog<bool>),
         matching: find.text('Ambiguous'),
       ),
     );
@@ -418,7 +418,7 @@ void main() {
     await tester.tap(dialogButton('Save'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     expect(
       find.text('This term is already on the list for this language.'),
       findsOneWidget,
@@ -438,7 +438,7 @@ void main() {
     await tester.tap(dialogButton('Save'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(
       find.text('This term was already removed. The list is reloaded.'),
       findsOneWidget,
@@ -494,7 +494,7 @@ void main() {
     await tester.tap(dialogButton('Remove'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     expect(find.text('The change was not saved'), findsOneWidget);
   });
 

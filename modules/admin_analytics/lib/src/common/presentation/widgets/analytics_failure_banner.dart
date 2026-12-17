@@ -20,8 +20,8 @@ class AnalyticsFailureBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBanner(
-      tone: failure.isOffline ? KezinBannerTone.offline : KezinBannerTone.error,
+    return DsBanner(
+      tone: failure.isOffline ? DsBannerTone.offline : DsBannerTone.error,
       title: failure.title(l10n),
       message: failure.message(l10n),
       primaryActionLabel: l10n.analyticsRetry,

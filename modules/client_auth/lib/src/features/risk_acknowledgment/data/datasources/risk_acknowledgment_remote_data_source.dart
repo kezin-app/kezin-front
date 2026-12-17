@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// `users_get_current_user` and `users_accept_risk_acknowledgment` of the
@@ -14,7 +14,7 @@ class RiskAcknowledgmentRemoteDataSourceImpl
     implements RiskAcknowledgmentRemoteDataSource {
   RiskAcknowledgmentRemoteDataSourceImpl(this._api);
 
-  final KezinRiskAcknowledgmentApi _api;
+  final RiskAcknowledgmentApi _api;
 
   @override
   Future<UserAccountResponse> getCurrentUser() =>

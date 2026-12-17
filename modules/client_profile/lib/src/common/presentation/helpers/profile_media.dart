@@ -29,11 +29,11 @@ Future<void> viewProfileAvatar(
   // Full size: the header's avatar is decoded small.
   final full = resolveMediaImage(url, baseUrl: Env.api.url);
   if (full == null) return Future<void>.value();
-  return KezinImageViewer.show(
+  return DsImageViewer.show(
     context,
     // The title names the viewer; the photo needs no second name.
     title: title,
-    images: [KezinGalleryImage(image: full, alt: alt)],
+    images: [DsGalleryImage(image: full, alt: alt)],
     errorIllustration: StatusIllustration.serverError,
   );
 }

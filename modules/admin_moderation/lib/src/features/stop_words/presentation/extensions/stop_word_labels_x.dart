@@ -25,9 +25,9 @@ extension StopWordSeverityLabelX on StopWordSeverity {
     StopWordSeverity.ambiguous => l10n.stopWordSeverityAmbiguousHint,
   };
 
-  KezinStatusTone get tone => switch (this) {
-    StopWordSeverity.clear => KezinStatusTone.error,
-    StopWordSeverity.ambiguous => KezinStatusTone.warning,
+  DsStatusTone get tone => switch (this) {
+    StopWordSeverity.clear => DsStatusTone.error,
+    StopWordSeverity.ambiguous => DsStatusTone.warning,
   };
 }
 

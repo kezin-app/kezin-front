@@ -42,10 +42,10 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
     final l10n = context.l10n;
     if (!_isSignedIn(context)) {
       return Scaffold(
-        appBar: KezinAppBar(title: l10n.settingsTitle),
+        appBar: DsAppBar(title: l10n.settingsTitle),
         body: SafeArea(
-          child: KezinAnswerPage(
-            status: KezinAnswerPageStatus.empty,
+          child: DsAnswerPage(
+            status: DsAnswerPageStatus.empty,
             illustration: StatusIllustration.empty,
             title: l10n.settingsGuestTitle,
             description: l10n.settingsGuestDescription,
@@ -61,14 +61,14 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final failure = state.saveFailure;
         if (failure == null) return;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure.messageTextOrDefault(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       },
       child: Scaffold(
-        appBar: KezinAppBar(title: l10n.settingsTitle),
+        appBar: DsAppBar(title: l10n.settingsTitle),
         body: SafeArea(
           child: SettingsContent(
             languageName: _languageName(
@@ -126,17 +126,17 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
   /// consent-withdrawn reason, and the user still confirms there.
   static Future<void> _confirmWithdrawal(BuildContext context) async {
     final l10n = context.l10n;
-    final proceed = await KezinAlert.show<bool>(
+    final proceed = await DsAlert.show<bool>(
       context,
       title: l10n.settingsWithdrawTitle,
       description: l10n.settingsWithdrawMessage,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
+      tone: DsOverlayTone.error,
+      primaryAction: DsOverlayAction(
         label: l10n.settingsWithdrawContinue,
         value: true,
         destructive: true,
       ),
-      secondaryAction: KezinOverlayAction(label: l10n.dismiss, value: false),
+      secondaryAction: DsOverlayAction(label: l10n.dismiss, value: false),
     );
     if ((proceed ?? false) && context.mounted) {
       unawaited(

@@ -5,8 +5,8 @@ import 'package:client_profile/src/features/own_profile/domain/entities/own_repu
 import 'package:shared/shared.dart';
 
 extension OwnReputationPresentationX on OwnReputation {
-  /// The reputation row of `KezinProfileStats` (BRQ-02 S2, R3, AC3).
-  KezinProfileReputation toPresentation(ClientProfileLocalizations l10n) =>
+  /// The reputation row of `ProfileStats` (BRQ-02 S2, R3, AC3).
+  ProfileReputation toPresentation(ClientProfileLocalizations l10n) =>
       profileReputation(
         l10n,
         attendanceRatePercent: attendanceRatePercent,

@@ -1,4 +1,4 @@
-import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
+import 'package:client_feed/src/features/feed/data/api/feed_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -8,6 +8,6 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class FeedApiModule {
   @lazySingleton
-  KezinFeedApi feedApi(@Named('protectedApiClient') ApiClient apiClient) =>
-      apiClient.createGeneratedClient(KezinFeedApi.new);
+  FeedApi feedApi(@Named('protectedApiClient') ApiClient apiClient) =>
+      apiClient.createGeneratedClient(FeedApi.new);
 }

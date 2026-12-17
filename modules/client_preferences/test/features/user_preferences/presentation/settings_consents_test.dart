@@ -2,7 +2,7 @@
 // BRQ-10 S2, R3, A8, AC6, AC7): what each consent shows, what a change sends,
 // what a failure leaves, the Dialog that guards the withdrawal of C1.
 import 'package:client_preferences/client_preferences.dart';
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -14,17 +14,17 @@ import '../../../support/preferences_ui_support.dart';
 
 const _member = ClientViewer.signedIn();
 
-Finder _checkbox(String label) => find.widgetWithText(KezinCheckbox, label);
+Finder _checkbox(String label) => find.widgetWithText(DsCheckbox, label);
 
 Finder _feedRow(ClientPreferencesLocalizations l10n) =>
-    find.widgetWithText(KezinSettingsRow, l10n.settingsFeedTitle);
+    find.widgetWithText(DsSettingsRow, l10n.settingsFeedTitle);
 
 bool _checked(WidgetTester tester, Finder checkbox) =>
-    tester.widget<KezinCheckbox>(checkbox).selection ==
-    KezinCheckboxSelection.checked;
+    tester.widget<DsCheckbox>(checkbox).selection ==
+    DsCheckboxSelection.checked;
 
-KezinFieldAvailability _availability(WidgetTester tester, Finder checkbox) =>
-    tester.widget<KezinCheckbox>(checkbox).availability;
+DsFieldAvailability _availability(WidgetTester tester, Finder checkbox) =>
+    tester.widget<DsCheckbox>(checkbox).availability;
 
 FakeSettingsRemoteDataSource get _server => sl<FakeSettingsRemoteDataSource>();
 
@@ -83,12 +83,12 @@ void main() {
         tester,
       ) async {
         await pumpPreferences(tester, _member);
-        expect(find.byType(KezinCheckbox), findsNWidgets(3));
-        expect(find.byType(KezinSwitch), findsOneWidget);
+        expect(find.byType(DsCheckbox), findsNWidgets(3));
+        expect(find.byType(DsSwitch), findsOneWidget);
         expect(
           find.descendant(
-            of: find.byType(KezinCheckbox),
-            matching: find.byType(KezinSwitch),
+            of: find.byType(DsCheckbox),
+            matching: find.byType(DsSwitch),
           ),
           findsNothing,
         );
@@ -97,7 +97,7 @@ void main() {
 
     testWidgets('there is no analytics consent (BRQ-02 S4.2)', (tester) async {
       await pumpPreferences(tester, _member);
-      expect(find.byType(KezinCheckbox), findsNWidgets(3));
+      expect(find.byType(DsCheckbox), findsNWidgets(3));
       expect(
         find.textContaining('analytics', findRichText: true),
         findsNothing,
@@ -226,7 +226,7 @@ void main() {
             // The control is usable again.
             expect(
               _availability(tester, _checkbox(label(l10n))),
-              KezinFieldAvailability.enabled,
+              DsFieldAvailability.enabled,
             );
           },
         );
@@ -245,7 +245,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
           expect(
             _availability(tester, _checkbox(label(l10n))),
-            KezinFieldAvailability.disabled,
+            DsFieldAvailability.disabled,
           );
           // A second tap sends no second request.
           await tester.tap(_checkbox(label(l10n)), warnIfMissed: false);
@@ -259,13 +259,13 @@ void main() {
               tester,
               _checkbox(l10n.settingsConsentPersonalDataLabel),
             ),
-            KezinFieldAvailability.enabled,
+            DsFieldAvailability.enabled,
           );
           calls.release(FakeSettingsRemoteDataSource.recordConsentOp);
           await settleClient(tester);
           expect(
             _availability(tester, _checkbox(label(l10n))),
-            KezinFieldAvailability.enabled,
+            DsFieldAvailability.enabled,
           );
           expect(_checked(tester, _checkbox(label(l10n))), isTrue);
           expect(calls.calls(FakeSettingsRemoteDataSource.recordConsentOp), 1);
@@ -302,7 +302,7 @@ void main() {
         await settleClient(tester);
         expect(find.text(l10n.settingsWithdrawTitle), findsOneWidget);
         expect(find.text(l10n.settingsWithdrawMessage), findsOneWidget);
-        await tester.tap(find.widgetWithText(KezinButton, l10n.dismiss));
+        await tester.tap(find.widgetWithText(DsButton, l10n.dismiss));
         await settleClient(tester);
         expect(find.text(l10n.settingsWithdrawTitle), findsNothing);
         expect(shell.pushedPaths, isEmpty);
@@ -330,7 +330,7 @@ void main() {
         await tester.tap(_checkbox(l10n.settingsConsentPersonalDataLabel));
         await settleClient(tester);
         await tester.tap(
-          find.widgetWithText(KezinButton, l10n.settingsWithdrawContinue),
+          find.widgetWithText(DsButton, l10n.settingsWithdrawContinue),
         );
         await settleClient(tester);
         expect(shell.pushedPaths, [
@@ -373,7 +373,7 @@ void main() {
         await pumpPreferences(tester, _member);
         final l10n = await loadPreferencesL10n(const Locale('en'));
         expect(
-          tester.widget<KezinSettingsRow>(_feedRow(l10n)).selected,
+          tester.widget<DsSettingsRow>(_feedRow(l10n)).selected,
           isFalse,
         );
       },
@@ -389,7 +389,7 @@ void main() {
         _server.settingsUpdates.single.feedMode,
         UserFeedMode.nonPersonalized,
       );
-      expect(tester.widget<KezinSettingsRow>(_feedRow(l10n)).selected, isTrue);
+      expect(tester.widget<DsSettingsRow>(_feedRow(l10n)).selected, isTrue);
     });
 
     testWidgets(
@@ -404,7 +404,7 @@ void main() {
         );
         final l10n = await loadPreferencesL10n(const Locale('en'));
         expect(
-          tester.widget<KezinSettingsRow>(_feedRow(l10n)).selected,
+          tester.widget<DsSettingsRow>(_feedRow(l10n)).selected,
           isTrue,
         );
         await tester.tap(_feedRow(l10n));
@@ -423,7 +423,7 @@ void main() {
       );
       await tester.tap(_feedRow(l10n));
       await settleClient(tester);
-      expect(tester.widget<KezinSettingsRow>(_feedRow(l10n)).selected, isFalse);
+      expect(tester.widget<DsSettingsRow>(_feedRow(l10n)).selected, isFalse);
       expect(_server.feedMode, UserFeedMode.personalized);
       expect(find.byType(SnackBar), findsOneWidget);
     });
@@ -463,7 +463,7 @@ void main() {
         final l10n = await loadPreferencesL10n(const Locale('en'));
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.settingsRetry),
+          button: find.widgetWithText(DsButton, l10n.settingsRetry),
           operation: FakeSettingsRemoteDataSource.getSettingsOp,
           failWith: failWith,
         );
@@ -486,12 +486,12 @@ void main() {
       );
       final l10n = await loadPreferencesL10n(const Locale('en'));
       expect(find.text(l10n.settingsLoadingTitle), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       FakeCallControl.instance.release(
         FakeSettingsRemoteDataSource.getConsentsOp,
       );
       await settleClient(tester);
-      expect(find.byType(KezinCheckbox), findsNWidgets(3));
+      expect(find.byType(DsCheckbox), findsNWidgets(3));
       expect(find.text(l10n.settingsLoadingTitle), findsNothing);
     });
 
@@ -511,10 +511,10 @@ void main() {
       );
       final l10n = await loadPreferencesL10n(const Locale('en'));
       expect(find.text(l10n.settingsOfflineTitle), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNothing);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.settingsRetry));
+      expect(find.byType(DsCheckbox), findsNothing);
+      await tester.tap(find.widgetWithText(DsButton, l10n.settingsRetry));
       await settleClient(tester);
-      expect(find.byType(KezinCheckbox), findsNWidgets(3));
+      expect(find.byType(DsCheckbox), findsNWidgets(3));
     });
 
     testWidgets('a server error: the error state with Retry, no consents', (
@@ -533,7 +533,7 @@ void main() {
       );
       final l10n = await loadPreferencesL10n(const Locale('en'));
       expect(find.text(l10n.settingsErrorTitle), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
     });
   });
 

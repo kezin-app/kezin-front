@@ -1,4 +1,4 @@
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart'
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart'
     as api;
 import 'package:client_safety/src/features/reports/data/datasources/reports_remote_data_source.dart';
 import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.dart';

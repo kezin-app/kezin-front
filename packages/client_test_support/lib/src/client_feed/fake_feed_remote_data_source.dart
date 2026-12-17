@@ -1,7 +1,7 @@
 // The contract of the data source lives in the module's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
+import 'package:client_feed/src/features/feed/data/api/feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_test_support/src/client_feed/fake_feed_event.dart';
 import 'package:client_test_support/src/client_feed/fake_feed_mode_remote_data_source.dart';

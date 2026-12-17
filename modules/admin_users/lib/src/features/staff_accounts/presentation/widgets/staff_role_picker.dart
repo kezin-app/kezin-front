@@ -16,11 +16,11 @@ class StaffRolePicker extends StatelessWidget {
     final l10n = context.l10n;
     return ValueListenableBuilder<AdminStaffRole>(
       valueListenable: role,
-      builder: (context, value, _) => KezinSelectField<AdminStaffRole>(
+      builder: (context, value, _) => DsSelectField<AdminStaffRole>(
         label: l10n.staffNewRoleLabel,
         options: [
           for (final option in AdminStaffRole.values)
-            KezinSelectOption(value: option, label: option.label(l10n)),
+            DsSelectOption(value: option, label: option.label(l10n)),
         ],
         value: value,
         required: true,

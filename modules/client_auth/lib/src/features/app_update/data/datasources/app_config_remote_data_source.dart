@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart';
 import 'package:clock/clock.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,7 +17,7 @@ class AppConfigRemoteDataSourceImpl implements AppConfigRemoteDataSource {
 
   static const freshness = Duration(minutes: 5);
 
-  final KezinAppConfigApi _api;
+  final AppConfigApi _api;
 
   AppConfigResponse? _cached;
   DateTime? _cachedAt;

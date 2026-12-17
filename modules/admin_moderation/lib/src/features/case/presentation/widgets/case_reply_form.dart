@@ -160,15 +160,15 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final templatesState = context.watch<ReplyTemplatesBloc>().state;
     final busy = context.select<CaseReplyBloc, bool>(
       (bloc) => bloc.state.status.isLoading,
     );
     final availability = busy
-        ? KezinFieldAvailability.disabled
-        : KezinFieldAvailability.enabled;
+        ? DsFieldAvailability.disabled
+        : DsFieldAvailability.enabled;
     final templates = templatesState.templates;
     final offered = [
       for (final template in templates)
@@ -189,25 +189,25 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
             Text(
               l10n.caseReplyIntro,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (_detail.kind == ReportCaseKind.guestComplaint)
-              KezinBanner(
+              DsBanner(
                 title: email == null
                     ? l10n.caseReplyEmailNoteNoAddress
                     : l10n.caseReplyEmailNote(email),
               ),
             if (_failureMessage case final message?)
-              KezinBanner(
-                tone: KezinBannerTone.error,
+              DsBanner(
+                tone: DsBannerTone.error,
                 title: l10n.caseReplyErrorTitle,
                 message: message,
               ),
-            KezinRadioGroup<CaseOutcome>(
+            DsRadioGroup<CaseOutcome>(
               groupValue: _outcome,
               semanticLabel: l10n.caseReplyOutcomeGroup,
               onChanged: (value) {
@@ -217,7 +217,7 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final outcome in CaseOutcome.values)
-                    KezinRadio<CaseOutcome>(
+                    DsRadio<CaseOutcome>(
                       value: outcome,
                       label: outcome.label(l10n),
                       description: switch (outcome) {
@@ -232,10 +232,10 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
               ),
             ),
             if (templatesState.status.isLoading)
-              KezinProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
+              DsProgress(semanticLabel: l10n.caseReplyTemplatesLoading)
             else if (templatesState.failure != null)
-              KezinBanner(
-                tone: KezinBannerTone.error,
+              DsBanner(
+                tone: DsBannerTone.error,
                 title: l10n.caseReplyTemplatesError,
                 primaryActionLabel: l10n.caseReplyTemplatesRetry,
                 onPrimaryAction: () => context.read<ReplyTemplatesBloc>().add(
@@ -243,12 +243,12 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
                 ),
               )
             else
-              KezinSelectField<String>(
+              DsSelectField<String>(
                 label: l10n.caseReplyTemplateLabel,
                 placeholder: l10n.caseReplyTemplatePlaceholder,
                 options: [
                   for (final template in offered)
-                    KezinSelectOption(
+                    DsSelectOption(
                       value: template.id,
                       label: template.title,
                     ),
@@ -260,7 +260,7 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
                 onChanged: busy ? null : (id) => _chooseTemplate(id, templates),
                 availability: availability,
               ),
-            KezinTextArea(
+            DsTextArea(
               label: l10n.caseReplyTextLabel,
               controller: _text,
               required: true,
@@ -279,24 +279,24 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
               availability: availability,
             ),
             if (_inTargetGroup)
-              KezinCheckbox(
+              DsCheckbox(
                 label: l10n.caseReplyGroupLabel,
                 description: l10n.caseReplyGroupHelper(
                   _detail.group?.memberCount ?? 0,
                 ),
                 selection: _toGroup
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
+                    ? DsCheckboxSelection.checked
+                    : DsCheckboxSelection.unchecked,
                 onChanged: (value) => setState(() => _toGroup = value),
                 availability: availability,
               ),
             if (_outcome == CaseOutcome.noViolationFound)
-              KezinCheckbox(
+              DsCheckbox(
                 label: l10n.caseReplyBadFaithLabel,
                 description: l10n.caseReplyBadFaithHelper,
                 selection: _badFaith
-                    ? KezinCheckboxSelection.checked
-                    : KezinCheckboxSelection.unchecked,
+                    ? DsCheckboxSelection.checked
+                    : DsCheckboxSelection.unchecked,
                 onChanged: (value) => setState(() => _badFaith = value),
                 availability: availability,
               ),
@@ -306,12 +306,12 @@ class _CaseReplyFormState extends State<CaseReplyForm> {
             ),
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.caseReplySubmit,
                 type: widget.isMainStep
-                    ? KezinButtonType.primary
-                    : KezinButtonType.outlined,
-                size: KezinButtonSize.small,
+                    ? DsButtonType.primary
+                    : DsButtonType.outlined,
+                size: DsButtonSize.small,
                 expand: false,
                 loading: busy,
                 onPressed: busy || !_complete ? null : _submit,

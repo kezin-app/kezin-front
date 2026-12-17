@@ -64,7 +64,7 @@ void main() {
           'daily counts table',
           brq: 'BRQ-13 S4 step 1',
           when: analyticsAdmins,
-          finder: () => find.byType(KezinTable<KzDailyCount>),
+          finder: () => find.byType(DsTable<KzDailyCount>),
         ),
         ShownWhen(
           'Export CSV',
@@ -72,7 +72,7 @@ void main() {
           when: analyticsAdmins,
           finder: () => find.byWidgetPredicate(
             (w) =>
-                w is KezinButton &&
+                w is DsButton &&
                 w.semanticLabel == l10n.userCountsExportSemantics,
           ),
         ),
@@ -120,7 +120,7 @@ void main() {
           final calls = FakeCallControl.instance;
           expect(calls.calls(FakeUserCountsRemoteDataSource.summaryOp), 0);
           expect(calls.calls(FakeUserCountsRemoteDataSource.listOp), 0);
-          expect(find.byType(KezinBanner), findsNothing);
+          expect(find.byType(DsBanner), findsNothing);
         });
       }
     });
@@ -291,7 +291,7 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinTable<KzDailyCount>), findsNothing);
+        expect(find.byType(DsTable<KzDailyCount>), findsNothing);
       });
     });
 
@@ -300,8 +300,7 @@ void main() {
 
       Finder exportButton() => find.byWidgetPredicate(
         (w) =>
-            w is KezinButton &&
-            w.semanticLabel == l10n.userCountsExportSemantics,
+            w is DsButton && w.semanticLabel == l10n.userCountsExportSemantics,
       );
 
       Future<MockCsvFileSaver> open(WidgetTester tester) async {
@@ -343,7 +342,7 @@ void main() {
         await open(tester);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.analyticsRefresh),
+          button: find.widgetWithText(DsButton, l10n.analyticsRefresh),
           operation: FakeUserCountsRemoteDataSource.summaryOp,
         );
       });
@@ -352,7 +351,7 @@ void main() {
         await open(tester);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.analyticsRefresh),
+          button: find.widgetWithText(DsButton, l10n.analyticsRefresh),
           operation: FakeUserCountsRemoteDataSource.summaryOp,
           failWith: failure,
         );
@@ -399,8 +398,8 @@ void main() {
         tester,
       ) async {
         await open(tester);
-        final table = tester.widget<KezinTable<KzDailyCount>>(
-          find.byType(KezinTable<KzDailyCount>),
+        final table = tester.widget<DsTable<KzDailyCount>>(
+          find.byType(DsTable<KzDailyCount>),
         );
         expect(
           [for (final c in table.columns) c.label],

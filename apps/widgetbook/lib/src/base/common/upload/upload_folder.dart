@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -29,20 +29,20 @@ abstract final class UploadFolder {
   static const String removeLabel = 'Удалить вложение';
 
   /// Figma `Type` and `Status` variants, by use case name.
-  static const Map<String, (KezinAttachmentType, KezinAttachmentStatus)>
+  static const Map<String, (DsAttachmentType, DsAttachmentStatus)>
   attachmentVariants = {
-    'File Ready': (KezinAttachmentType.file, KezinAttachmentStatus.ready),
+    'File Ready': (DsAttachmentType.file, DsAttachmentStatus.ready),
     'File Uploading': (
-      KezinAttachmentType.file,
-      KezinAttachmentStatus.uploading,
+      DsAttachmentType.file,
+      DsAttachmentStatus.uploading,
     ),
-    'File Error': (KezinAttachmentType.file, KezinAttachmentStatus.error),
-    'Image Ready': (KezinAttachmentType.image, KezinAttachmentStatus.ready),
+    'File Error': (DsAttachmentType.file, DsAttachmentStatus.error),
+    'Image Ready': (DsAttachmentType.image, DsAttachmentStatus.ready),
     'Image Uploading': (
-      KezinAttachmentType.image,
-      KezinAttachmentStatus.uploading,
+      DsAttachmentType.image,
+      DsAttachmentStatus.uploading,
     ),
-    'Image Error': (KezinAttachmentType.image, KezinAttachmentStatus.error),
+    'Image Error': (DsAttachmentType.image, DsAttachmentStatus.error),
   };
 
   static List<WidgetbookComponent> components() => [_attachmentCard()];
@@ -58,11 +58,11 @@ abstract final class UploadFolder {
         WidgetbookUseCase(
           name: variant,
           builder: (context) {
-            final image = type == KezinAttachmentType.image;
-            final uploading = status == KezinAttachmentStatus.uploading;
+            final image = type == DsAttachmentType.image;
+            final uploading = status == DsAttachmentStatus.uploading;
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinAttachmentCard(
+              child: DsAttachmentCard(
                 name: image ? imageName : fileName,
                 details: uploading ? uploadingText : size,
                 removeLabel: removeLabel,

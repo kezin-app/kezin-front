@@ -4,7 +4,7 @@
 // translated here.
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_preferences/src/common/config/constants/client_preferences_constants.dart';
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_locale_screen.dart';
 import 'package:client_test_support/client_test_support.dart';
@@ -18,10 +18,10 @@ import '../../../support/preferences_ui_support.dart';
 
 const _member = ClientViewer.signedIn();
 
-Finder _row(String title) => find.widgetWithText(KezinSettingsRow, title).first;
+Finder _row(String title) => find.widgetWithText(DsSettingsRow, title).first;
 
 bool _selected(WidgetTester tester, Finder row) =>
-    tester.widget<KezinSettingsRow>(row).selected;
+    tester.widget<DsSettingsRow>(row).selected;
 
 Future<String?> _stored() => sl<UserPreferencesLocalDataSource>()
     .getUserPreference(key: ClientPreferencesConstants.localeStorageKey);
@@ -59,7 +59,7 @@ void main() {
           );
           await startLocale(tester);
           final l10n = await loadPreferencesL10n(locale);
-          expect(find.byType(KezinSettingsRow), findsNWidgets(4));
+          expect(find.byType(DsSettingsRow), findsNWidgets(4));
           expect(_row(l10n.languageSystemDefault), findsOneWidget);
           // Each language is named in its own language, with the name in the
           // interface language under it.
@@ -111,7 +111,7 @@ void main() {
       await startLocale(tester);
       final l10n = await loadPreferencesL10n(const Locale('en'));
       expect(
-        tester.widget<KezinSettingsRow>(_row(l10n.languageSystemDefault)).onTap,
+        tester.widget<DsSettingsRow>(_row(l10n.languageSystemDefault)).onTap,
         isNull,
       );
     });
@@ -187,7 +187,7 @@ void main() {
       expect(await _stored(), 'en');
       expect(_selected(tester, _row(l10n.languageEnglishNative)), isTrue);
       expect(find.byType(SnackBar), findsNothing);
-      expect(find.byType(KezinAlert), findsNothing);
+      expect(find.byType(DsAlert), findsNothing);
     });
 
     testWidgets('a guest keeps the choice on the device', (tester) async {
@@ -287,7 +287,7 @@ void main() {
           value: bloc,
           child: BlocBuilder<LocaleBloc, LocaleState>(
             builder: (context, state) => MaterialApp(
-              theme: KezinTheme.light(),
+              theme: DsTheme.light(),
               locale: switch (state.languageCode) {
                 final String code => Locale(code),
                 null => const Locale('en'),
@@ -328,7 +328,7 @@ void main() {
         routes: preferencesTestRoutes,
         path: localePath,
       );
-      expect(find.byType(KezinSettingsRow), findsNWidgets(4));
+      expect(find.byType(DsSettingsRow), findsNWidgets(4));
     });
   });
 }

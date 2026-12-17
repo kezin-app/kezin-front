@@ -18,8 +18,8 @@ class AdminDesktopGatePage extends StatelessWidget {
         body: Semantics(
           container: true,
           label: l10n.desktopGateSemanticsLabel,
-          child: KezinAnswerPage(
-            status: KezinAnswerPageStatus.empty,
+          child: DsAnswerPage(
+            status: DsAnswerPageStatus.empty,
             illustration: StatusIllustration.info,
             title: l10n.desktopGateTitle,
             description: l10n.desktopGateDescription(

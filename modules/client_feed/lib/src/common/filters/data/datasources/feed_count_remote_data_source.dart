@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/filters/data/api/kezin_feed_count_api.dart';
+import 'package:client_feed/src/common/filters/data/api/feed_count_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `events_count_feed` operation of the generated `/v1` client.
@@ -17,7 +17,7 @@ abstract interface class FeedCountRemoteDataSource {
 class FeedCountRemoteDataSourceImpl implements FeedCountRemoteDataSource {
   FeedCountRemoteDataSourceImpl(this._api);
 
-  final KezinFeedCountApi _api;
+  final FeedCountApi _api;
 
   @override
   Future<int> count({

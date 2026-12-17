@@ -36,16 +36,16 @@ class FeedCategoryChips extends StatelessWidget {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           if (!nonPersonalized)
-            KezinFilterChip(
+            DsFilterChip(
               label: signedIn ? l10n.feedChipForYou : l10n.feedChipAll,
               selected: filters.categoryIds.isEmpty,
               onSelected: (_) => apply(const []),
             ),
           for (final category in categories)
-            KezinFilterChip(
+            DsFilterChip(
               label: category.name,
               selected:
                   filters.categoryIds.length == 1 &&

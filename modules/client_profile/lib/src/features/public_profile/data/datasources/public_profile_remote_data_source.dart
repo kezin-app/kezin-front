@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart';
+import 'package:client_profile/src/features/public_profile/data/api/public_profile_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `users_get_public_profile` operation of the generated `/v1` client.
@@ -11,7 +11,7 @@ class PublicProfileRemoteDataSourceImpl
     implements PublicProfileRemoteDataSource {
   PublicProfileRemoteDataSourceImpl(this._api);
 
-  final KezinPublicProfileApi _api;
+  final PublicProfileApi _api;
 
   @override
   Future<UserPublicProfileResponse> getPublicProfile(String userId) =>

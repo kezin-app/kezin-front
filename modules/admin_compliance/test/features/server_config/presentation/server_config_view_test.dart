@@ -157,18 +157,18 @@ void main() {
     expect(find.text('On'), findsOneWidget);
     expect(find.text('30'), findsOneWidget);
     expect(find.text('Some events always stay in review'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Change'), findsNWidgets(2));
+    expect(find.widgetWithText(DsButton, 'Change'), findsNWidgets(2));
   });
 
   testWidgets('ending the pilot review asks for a reason first', (
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await settle(tester);
     await tester.tap(find.text('Enabled'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Save value'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save value'));
     await settle(tester);
     expect(
       find.text('Write a reason of 5 to 1000 characters.'),
@@ -176,10 +176,10 @@ void main() {
     );
     verifyNever(() => repository.updateParameter(any()));
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Reason'),
+      find.widgetWithText(DsTextArea, 'Reason'),
       'Pilot is over',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save value'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save value'));
     await settle(tester);
     final sent =
         verify(() => repository.updateParameter(captureAny())).captured.single
@@ -192,14 +192,14 @@ void main() {
 
   testWidgets('an integer parameter needs a whole number', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').last);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').last);
     await settle(tester);
-    await tester.enterText(find.widgetWithText(KezinTextField, 'Value'), 'x');
+    await tester.enterText(find.widgetWithText(DsTextField, 'Value'), 'x');
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Reason'),
+      find.widgetWithText(DsTextArea, 'Reason'),
       'More room',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save value'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save value'));
     await settle(tester);
     expect(find.text('Enter a whole number.'), findsOneWidget);
     verifyNever(() => repository.updateParameter(any()));
@@ -219,13 +219,13 @@ void main() {
       ),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, 'Reason'),
+      find.widgetWithText(DsTextArea, 'Reason'),
       'Pilot is over',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save value'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save value'));
     await settle(tester);
     expect(find.text('This parameter does not exist.'), findsOneWidget);
   });
@@ -253,21 +253,21 @@ void main() {
     await pump(tester);
     await tester.tap(find.text('Working days'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Mark a day'));
+    await tester.tap(find.widgetWithText(DsButton, 'Mark a day'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Save day'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save day'));
     await settle(tester);
     expect(find.text('Enter a date.'), findsOneWidget);
     verifyNever(() => repository.updateCalendarDay(any()));
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       ),
       '31.12.2026',
     );
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Save day'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save day'));
     await settle(tester);
     final sent =
         verify(() => repository.updateCalendarDay(captureAny())).captured.single
@@ -286,11 +286,11 @@ void main() {
     when(() => session.currentStaff)
         .thenReturn(staffOf(AdminStaffRole.support));
     await pump(tester);
-    expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Change'), findsNothing);
     await tester.tap(find.text('Working days'));
     await settle(tester);
-    expect(find.widgetWithText(KezinButton, 'Mark a day'), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Mark a day'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Change'), findsNothing);
     expect(find.text('Independence Day'), findsOneWidget);
   });
 
@@ -316,6 +316,6 @@ void main() {
       ),
     ).thenAnswer((_) async => forbidden);
     await pump(tester);
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
   });
 }

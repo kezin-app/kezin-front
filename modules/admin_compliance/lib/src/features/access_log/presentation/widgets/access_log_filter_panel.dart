@@ -107,7 +107,7 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinDesktopFilterPanel(
+    return DesktopFilterPanel(
       title: l10n.complianceFiltersTitle,
       subtitle: l10n.accessLogFiltersSubtitle,
       resetLabel: l10n.complianceFilterReset,
@@ -117,15 +117,15 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
       onClose: widget.onClose,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterActor,
             controller: _actor,
             helperText: l10n.complianceFilterIdHelper,
             errorText: _idError(_actor),
           ),
-          KezinSelectField<AccessKind>(
+          DsSelectField<AccessKind>(
             label: l10n.accessLogFilterKind,
             placeholder: l10n.incidentsFilterAll,
             value: _kind,
@@ -133,15 +133,15 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
             options: [
               for (final kind in AccessKind.values)
                 if (kind != AccessKind.unknown)
-                  KezinSelectOption(value: kind, label: kind.label(l10n)),
+                  DsSelectOption(value: kind, label: kind.label(l10n)),
             ],
             onChanged: (value) => setState(() => _kind = value),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterObjectType,
             controller: _objectType,
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.actionLogFilterObjectId,
             controller: _objectId,
             helperText: l10n.complianceFilterIdHelper,

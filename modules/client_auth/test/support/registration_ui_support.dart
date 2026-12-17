@@ -44,17 +44,17 @@ Future<ClientTestRouter> openRegistration(
   return shell;
 }
 
-Finder checkboxes() => find.byType(KezinCheckbox);
+Finder checkboxes() => find.byType(DsCheckbox);
 
 /// The mandatory consent C1 (first) and the optional C5 (last).
 Finder consentC1() => checkboxes().first;
 Finder consentC5() => checkboxes().last;
 
-KezinCheckboxSelection selectionOf(WidgetTester tester, Finder checkbox) =>
-    tester.widget<KezinCheckbox>(checkbox).selection;
+DsCheckboxSelection selectionOf(WidgetTester tester, Finder checkbox) =>
+    tester.widget<DsCheckbox>(checkbox).selection;
 
 bool isEnabled(WidgetTester tester, Finder button) =>
-    tester.widget<KezinButton>(button).onPressed != null;
+    tester.widget<DsButton>(button).onPressed != null;
 
 Finder registrationContinue(ClientAuthLocalizations l10n) =>
     buttonLabelled(l10n.registrationContinue);
@@ -63,7 +63,7 @@ Finder registrationCreate(ClientAuthLocalizations l10n) =>
     buttonLabelled(l10n.registrationSubmit);
 
 Finder registrationNameField() => find.descendant(
-  of: find.byType(KezinTextField),
+  of: find.byType(DsTextField),
   matching: find.byType(EditableText),
 );
 
@@ -84,8 +84,8 @@ Future<void> goToBirthDate(
 
 /// The calendar icon of the date of birth field.
 Finder birthDateCalendar() => find.descendant(
-  of: find.byType(KezinDateField),
-  matching: find.byType(KezinIconButton),
+  of: find.byType(DsDateField),
+  matching: find.byType(DsIconButton),
 );
 
 /// Picks [date] in the calendar overlay: the year in the year grid, the day
@@ -98,12 +98,12 @@ Future<void> pickBirthDate(
   final today = almatyToday();
   expect(date.month, today.month, reason: 'the picker opens on this month');
   await tapAndSettle(tester, birthDateCalendar());
-  expect(find.byType(KezinDatePicker), findsOneWidget);
+  expect(find.byType(DsDatePicker), findsOneWidget);
   if (date.year != today.year) {
     // The month and year heading (the picker opens on the month of the
     // value, or of today).
     final title = find.descendant(
-      of: find.byType(KezinDatePicker),
+      of: find.byType(DsDatePicker),
       matching: find.textContaining(RegExp(r'\b\d{4}\b')),
     );
     final shown = int.parse(
@@ -122,7 +122,7 @@ Future<void> pickBirthDate(
       date.year < shown ? -200 : 200,
       scrollable: find
           .descendant(
-            of: find.byType(KezinDatePicker),
+            of: find.byType(DsDatePicker),
             matching: find.byType(Scrollable),
           )
           .first,
@@ -132,7 +132,7 @@ Future<void> pickBirthDate(
   await tapAndSettle(
     tester,
     find.descendant(
-      of: find.byType(KezinDatePicker),
+      of: find.byType(DsDatePicker),
       matching: find.text('${date.day}'),
     ),
   );
@@ -140,7 +140,7 @@ Future<void> pickBirthDate(
     tester,
     buttonLabelled(l10n.registrationBirthDateConfirm),
   );
-  expect(find.byType(KezinDatePicker), findsNothing);
+  expect(find.byType(DsDatePicker), findsNothing);
 }
 
 /// Ticks C1, picks [dateOfBirth] (an adult by default) and arrives on the
@@ -178,7 +178,7 @@ Future<void> fillBirthDate(
     await pickBirthDate(tester, l10n, date);
   } else {
     tester
-        .element(find.byType(KezinDateField))
+        .element(find.byType(DsDateField))
         .read<RegistrationBloc>()
         .add(RegistrationEvent.dateOfBirthChanged(date));
     await settleClient(tester);

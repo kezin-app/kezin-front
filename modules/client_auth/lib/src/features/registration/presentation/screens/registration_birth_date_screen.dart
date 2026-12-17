@@ -37,7 +37,7 @@ class RegistrationBirthDateScreen extends StatelessWidget {
           description: l10n.registrationBirthDateDescription(
             RegistrationAge.minimum,
           ),
-          action: KezinButton(
+          action: DsButton(
             label: l10n.registrationContinue,
             onPressed: valid
                 ? () => unawaited(
@@ -47,7 +47,7 @@ class RegistrationBirthDateScreen extends StatelessWidget {
                 : null,
           ),
           children: [
-            KezinDateField(
+            DsDateField(
               label: l10n.registrationBirthDateLabel,
               pickerTitle: l10n.registrationBirthDateLabel,
               // An empty field opens the calendar on the month of the

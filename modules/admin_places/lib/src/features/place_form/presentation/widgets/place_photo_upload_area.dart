@@ -9,7 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The area in which a photo is added: choose a file or drop one on it
-/// (`KezinDesktopPhotoUpload`: `onChoose` and `dragOver`). While the upload
+/// (`DsDesktopPhotoUpload`: `onChoose` and `dragOver`). While the upload
 /// runs it shows the progress; when it fails it shows why, with "Try again"
 /// for the same file (BRQ-13 S6 step 1; D-24; UX-DR7).
 class PlacePhotoUploadArea extends StatelessWidget {
@@ -25,15 +25,15 @@ class PlacePhotoUploadArea extends StatelessWidget {
     final state = context.watch<PlacePhotoUploadBloc>().state;
     final failure = state.failure;
     final status = state.status.isLoading
-        ? KezinPhotoUploadStatus.uploading
+        ? DsPhotoUploadStatus.uploading
         : failure != null
-        ? KezinPhotoUploadStatus.error
-        : KezinPhotoUploadStatus.empty;
+        ? DsPhotoUploadStatus.error
+        : DsPhotoUploadStatus.empty;
     return PlacePhotoDropZone(
       onDrop: (file) => bloc.add(
         PlacePhotoFileDroppedEvent(file: file, photoCount: photoCount),
       ),
-      builder: (context, {required dragOver}) => KezinDesktopPhotoUpload(
+      builder: (context, {required dragOver}) => DsDesktopPhotoUpload(
         label: l10n.placeFormPhotoUploadLabel,
         hint: l10n.placeFormPhotoUploadHint,
         chooseLabel: l10n.placeFormPhotoChoose,
@@ -41,8 +41,8 @@ class PlacePhotoUploadArea extends StatelessWidget {
         status: status,
         filename: state.filename,
         statusText: switch (status) {
-          KezinPhotoUploadStatus.uploading => l10n.placeFormPhotoUploading,
-          KezinPhotoUploadStatus.error => failure?.placeFormMessage(l10n),
+          DsPhotoUploadStatus.uploading => l10n.placeFormPhotoUploading,
+          DsPhotoUploadStatus.error => failure?.placeFormMessage(l10n),
           _ => null,
         },
         uploadLabel: l10n.placeFormPhotoRetry,

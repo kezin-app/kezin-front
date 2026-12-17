@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/input_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/input_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -22,11 +22,11 @@ abstract final class SliderUseCases {
 
   /// RangeField use cases: the starting value (Figma `Validation`) and
   /// the domain.
-  static const Map<String, (KezinNumberRange, int, int)> fieldVariants = {
-    'Default': (KezinNumberRange(start: 18, end: 35), ageMin, ageMax),
-    'Error': (KezinNumberRange(start: 40, end: 18), ageMin, ageMax),
+  static const Map<String, (DsNumberRange, int, int)> fieldVariants = {
+    'Default': (DsNumberRange(start: 18, end: 35), ageMin, ageMax),
+    'Error': (DsNumberRange(start: 40, end: 18), ageMin, ageMax),
     'Negative domain': (
-      KezinNumberRange(start: -5, end: 10),
+      DsNumberRange(start: -5, end: 10),
       temperatureMin,
       temperatureMax,
     ),
@@ -111,7 +111,7 @@ class _SliderUseCase extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SelectionValueHost<double>(
     initialValue: SliderUseCases.max / 2,
-    builder: (context, value, onChanged) => KezinSlider(
+    builder: (context, value, onChanged) => DsSlider(
       label: InputKnobs.label(context, SliderUseCases.valueLabel),
       value: value,
       onChanged: onChanged,
@@ -132,7 +132,7 @@ class _RangeSliderUseCase extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SelectionValueHost<RangeValues>(
     initialValue: const RangeValues(20, 80),
-    builder: (context, values, onChanged) => KezinRangeSlider(
+    builder: (context, values, onChanged) => DsRangeSlider(
       label: InputKnobs.label(context, SliderUseCases.rangeLabel),
       values: values,
       onChanged: onChanged,
@@ -152,16 +152,16 @@ class _RangeFieldUseCase extends StatelessWidget {
     required this.max,
   });
 
-  final KezinNumberRange initial;
+  final DsNumberRange initial;
   final int min;
   final int max;
 
   @override
   Widget build(BuildContext context) {
     final signed = min < 0;
-    return SelectionValueHost<KezinNumberRange>(
+    return SelectionValueHost<DsNumberRange>(
       initialValue: initial,
-      builder: (context, value, onChanged) => KezinRangeField(
+      builder: (context, value, onChanged) => DsRangeField(
         label: InputKnobs.label(
           context,
           signed ? SliderUseCases.temperatureLabel : SliderUseCases.ageLabel,

@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/my_requests/data/api/kezin_requests_api.dart';
+import 'package:client_profile/src/features/my_requests/data/api/requests_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The requests operations of the generated `/v1` client.
@@ -18,7 +18,7 @@ class RequestsRemoteDataSourceImpl implements RequestsRemoteDataSource {
   /// the newest first and drops completed ones after 12 months, R13).
   static const pageSize = 100;
 
-  final KezinRequestsApi _api;
+  final RequestsApi _api;
 
   @override
   Future<RequestSummaryResponse> summary() =>

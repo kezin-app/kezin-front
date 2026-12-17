@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -40,29 +40,29 @@ abstract final class ContainersFolder {
   static const String secondaryAction = 'Создать встречу';
 
   /// Figma `Appearance` of `Shared/Container` and `Shared/Card`.
-  static const Map<String, KezinContainerAppearance> appearanceVariants = {
-    'Filled': KezinContainerAppearance.filled,
-    'Outlined': KezinContainerAppearance.outlined,
-    'Elevated': KezinContainerAppearance.elevated,
+  static const Map<String, DsContainerAppearance> appearanceVariants = {
+    'Filled': DsContainerAppearance.filled,
+    'Outlined': DsContainerAppearance.outlined,
+    'Elevated': DsContainerAppearance.elevated,
   };
 
   /// Figma `Inset` of `Shared/Divider`.
-  static const Map<String, KezinDividerInset> dividerVariants = {
-    'None': KezinDividerInset.none,
-    'Start': KezinDividerInset.start,
-    'Both': KezinDividerInset.both,
+  static const Map<String, DsDividerInset> dividerVariants = {
+    'None': DsDividerInset.none,
+    'Start': DsDividerInset.start,
+    'Both': DsDividerInset.both,
   };
 
   /// Figma `Size` × `Appearance` of `Shared/Callout`.
-  static const Map<String, (KezinCalloutSize, KezinCalloutAppearance)>
+  static const Map<String, (DsCalloutSize, DsCalloutAppearance)>
   calloutVariants = {
-    'Compact Filled': (KezinCalloutSize.compact, KezinCalloutAppearance.filled),
+    'Compact Filled': (DsCalloutSize.compact, DsCalloutAppearance.filled),
     'Compact Outlined': (
-      KezinCalloutSize.compact,
-      KezinCalloutAppearance.outlined,
+      DsCalloutSize.compact,
+      DsCalloutAppearance.outlined,
     ),
-    'Large Filled': (KezinCalloutSize.large, KezinCalloutAppearance.filled),
-    'Large Outlined': (KezinCalloutSize.large, KezinCalloutAppearance.outlined),
+    'Large Filled': (DsCalloutSize.large, DsCalloutAppearance.filled),
+    'Large Outlined': (DsCalloutSize.large, DsCalloutAppearance.outlined),
   };
 
   static WidgetbookFolder folder() => WidgetbookFolder(
@@ -88,7 +88,7 @@ abstract final class ContainersFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinContainer(
+            child: DsContainer(
               appearance: appearance,
               title:
                   DataDisplayKnobs.flag(
@@ -120,12 +120,12 @@ abstract final class ContainersFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinCard(
+            child: DsCard(
               appearance: appearance,
               size: context.knobs.object.segmented(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Size',
-                options: KezinCardSize.values,
+                options: DsCardSize.values,
                 labelBuilder: (value) => value.name,
               ),
               title: title,
@@ -148,9 +148,9 @@ abstract final class ContainersFolder {
             width: ActionKnobs.width(context),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                vertical: KezinSpacing.spacing16,
+                vertical: DsSpacing.spacing16,
               ),
-              child: KezinDivider(inset: inset),
+              child: DsDivider(inset: inset),
             ),
           ),
         ),
@@ -164,7 +164,7 @@ abstract final class ContainersFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinSectionHeader(
+          child: DsSectionHeader(
             title: sectionTitle,
             description:
                 // Widgetbook knob name. hardcoded-ui-text: allow
@@ -201,7 +201,7 @@ abstract final class ContainersFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinCallout(
+            child: DsCallout(
               size: size,
               appearance: appearance,
               overline:

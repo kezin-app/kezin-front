@@ -37,10 +37,10 @@ class OwnReliabilitySection extends StatelessWidget {
     final percent = reliability.percent;
     final restriction = reliability.restriction;
     final appealStatus = restriction?.appealStatus;
-    return KezinReliabilityCard(
+    return ReliabilityCard(
       state: restriction == null
-          ? KezinReliabilityState.normal
-          : KezinReliabilityState.restricted,
+          ? ReliabilityState.normal
+          : ReliabilityState.restricted,
       title: l10n.ownReliabilityTitle,
       value: percent == null
           ? l10n.ownProfileValueUnavailable

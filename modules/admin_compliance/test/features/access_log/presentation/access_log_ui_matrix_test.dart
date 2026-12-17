@@ -38,14 +38,14 @@ void main() {
 
         if (!_readers.contains(role)) {
           expect(find.byType(AdminNotAvailableState), findsOneWidget);
-          expect(find.byType(KezinTable<AccessLogEntry>), findsNothing);
+          expect(find.byType(DsTable<AccessLogEntry>), findsNothing);
           expect(find.text(l10n.accessLogNoticeTitle), findsNothing);
           expect(calls.calls(_list), 0, reason: 'refused without a request');
           return;
         }
 
         expect(find.byType(AdminNotAvailableState), findsNothing);
-        expect(find.byType(KezinTable<AccessLogEntry>), findsOneWidget);
+        expect(find.byType(DsTable<AccessLogEntry>), findsOneWidget);
         expect(find.text(l10n.accessLogTitle), findsWidgets);
         // R7: the 12-month removal and the fact that reading is logged.
         expect(find.text(l10n.accessLogNoticeTitle), findsOneWidget);
@@ -104,7 +104,7 @@ void main() {
     await tester.tap(find.text(l10n.complianceFiltersTitle));
     await settleAdmin(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, l10n.actionLogFilterActor),
+      find.widgetWithText(DsTextField, l10n.actionLogFilterActor),
       '99999999-9999-4999-8999-999999999999',
     );
     await tester.tap(find.text(l10n.complianceFilterApply));
@@ -124,13 +124,13 @@ void main() {
       prepare: (_) => FakeCallControl.instance.hold(_list),
     );
 
-    final table = find.byType(KezinTable<AccessLogEntry>);
-    expect(tester.widget<KezinTable<AccessLogEntry>>(table).loading, isTrue);
+    final table = find.byType(DsTable<AccessLogEntry>);
+    expect(tester.widget<DsTable<AccessLogEntry>>(table).loading, isTrue);
 
     FakeCallControl.instance.release(_list);
     await settleAdmin(tester);
-    expect(tester.widget<KezinTable<AccessLogEntry>>(table).loading, isFalse);
-    expect(tester.widget<KezinTable<AccessLogEntry>>(table).rows, isNotEmpty);
+    expect(tester.widget<DsTable<AccessLogEntry>>(table).loading, isFalse);
+    expect(tester.widget<DsTable<AccessLogEntry>>(table).rows, isNotEmpty);
   });
 
   testWidgets('a failed first load shows the error with a retry', (
@@ -166,8 +166,8 @@ void main() {
     await tester.tap(find.text(l10n.complianceRefresh));
     await settleAdmin(tester);
 
-    final table = find.byType(KezinTable<AccessLogEntry>);
-    expect(tester.widget<KezinTable<AccessLogEntry>>(table).rows, isNotEmpty);
+    final table = find.byType(DsTable<AccessLogEntry>);
+    expect(tester.widget<DsTable<AccessLogEntry>>(table).rows, isNotEmpty);
     expect(find.byType(AdminNotAvailableState), findsNothing);
   });
 

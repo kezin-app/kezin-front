@@ -60,7 +60,7 @@ class EventMemberActions extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => KezinListGroup(
+  Widget build(BuildContext context) => DsListGroup(
     rounded: true,
     children: [
       if (_hasChat) _ChatRow(eventId: event.eventId),
@@ -106,11 +106,11 @@ class _ChatRowContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinSettingsRow(
+    return DsSettingsRow(
       title: unread > 0
           ? l10n.eventPageChatEntryUnread(unread > 99 ? '99+' : '$unread')
           : l10n.eventPageChatEntry,
-      leadingIcon: KezinIcons.chatsOutline,
+      leadingIcon: DsIcons.chatsOutline,
       onTap: () =>
           unawaited(context.router.pushPath(ClientChatsPaths.chatOf(eventId))),
     );
@@ -131,18 +131,16 @@ class _CalendarRow extends StatelessWidget {
     return BlocConsumer<EventCalendarBloc, EventCalendarState>(
       listenWhen: (previous, current) =>
           previous.outcomeSerial != current.outcomeSerial,
-      listener: (context, state) => KezinSnackbar.show(
+      listener: (context, state) => DsSnackbar.show(
         context,
         message: state.added
             ? l10n.eventCalendarAdded
             : l10n.eventCalendarNotAdded,
-        tone: state.added
-            ? KezinSnackbarTone.success
-            : KezinSnackbarTone.neutral,
+        tone: state.added ? DsSnackbarTone.success : DsSnackbarTone.neutral,
       ),
-      builder: (context, state) => KezinSettingsRow(
+      builder: (context, state) => DsSettingsRow(
         title: l10n.eventCalendarAdd,
-        leadingIcon: KezinIcons.plansOutline,
+        leadingIcon: DsIcons.plansOutline,
         loading: state.running,
         onTap: () => context.read<EventCalendarBloc>().add(
           EventCalendarEvent.pressed(

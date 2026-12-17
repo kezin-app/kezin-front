@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/desktop/places/desktop_places_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/desktop/places/desktop_places_folder.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
@@ -16,7 +16,7 @@ void main() {
   folderTests(
     components: DesktopPlacesFolder.components,
     declared: DesktopPlacesFolder.families,
-    families: const {'DesktopLocationPicker': KezinDesktopLocationPicker},
+    families: const {'DesktopLocationPicker': DesktopLocationPicker},
     path: path,
   );
 
@@ -42,9 +42,9 @@ void main() {
     await tester.tap(find.text('Медеу').last);
     await tester.pump();
     expect(
-      first<KezinDesktopLocationPicker>(tester).status,
-      KezinLocationPickerStatus.selected,
+      first<DesktopLocationPicker>(tester).status,
+      LocationPickerStatus.selected,
     );
-    expect(first<KezinDesktopLocationPicker>(tester).selectedName, 'Медеу');
+    expect(first<DesktopLocationPicker>(tester).selectedName, 'Медеу');
   });
 }

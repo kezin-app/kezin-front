@@ -30,15 +30,15 @@ FakePushTokenRemoteDataSource get _tokens =>
 FakeNotificationRemoteDataSource get _server =>
     sl<FakeNotificationRemoteDataSource>();
 
-Finder _banner() => find.byType(KezinBanner);
+Finder _banner() => find.byType(DsBanner);
 
 Finder _bannerButton(String label) => find.descendant(
   of: _banner(),
-  matching: find.widgetWithText(KezinButton, label),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Finder _bannerClose() =>
-    find.descendant(of: _banner(), matching: find.byType(KezinIconButton));
+    find.descendant(of: _banner(), matching: find.byType(DsIconButton));
 
 PushMessage _push(
   NotificationTypeCase type, {
@@ -141,7 +141,7 @@ void main() {
         'the "Turn on" and "Not now" actions',
         brq: 'BRQ-10 S1 step 3; Story 110.2 D2',
         when: {PushPermission.notAsked},
-        finder: () => find.widgetWithText(KezinButton, _en.pushExplainEnable),
+        finder: () => find.widgetWithText(DsButton, _en.pushExplainEnable),
       ),
       ShownWhen(
         'the denied banner',
@@ -153,8 +153,7 @@ void main() {
         'the way to the system settings',
         brq: 'BRQ-10 A1; Story 110.2 D3',
         when: {PushPermission.denied},
-        finder: () =>
-            find.widgetWithText(KezinButton, _en.pushDeniedOpenSettings),
+        finder: () => find.widgetWithText(DsButton, _en.pushDeniedOpenSettings),
       ),
       const ShownWhen(
         'any banner at all',
@@ -327,7 +326,7 @@ void main() {
       FakeCallControl.instance.hold(FakePushGateway.requestPermissionOp);
       await tester.tap(_bannerButton(_en.pushExplainEnable));
       await tester.pump();
-      final later = tester.widget<KezinButton>(
+      final later = tester.widget<DsButton>(
         _bannerButton(_en.pushExplainLater),
       );
       expect(later.onPressed, isNull);

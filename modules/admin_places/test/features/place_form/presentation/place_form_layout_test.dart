@@ -14,7 +14,7 @@ import '../../../helpers/places_ui_harness.dart';
 /// (project rule "Design").
 /// The select fields of the form (the type argument differs).
 final _selects = find.byWidgetPredicate(
-  (widget) => widget.runtimeType.toString().startsWith('KezinSelectField'),
+  (widget) => widget.runtimeType.toString().startsWith('DsSelectField'),
 );
 
 void main() {
@@ -99,8 +99,8 @@ void main() {
     await settleAdmin(tester);
 
     expect(
-      tester.getSize(find.byType(KezinDesktopLocationPicker)).width,
-      KezinSize.productPanelWidth,
+      tester.getSize(find.byType(DesktopLocationPicker)).width,
+      DsSize.productPanelWidth,
     );
   });
 
@@ -195,8 +195,8 @@ void main() {
         tester,
         trigger: find
             .descendant(
-              of: find.byType(KezinDateField).first,
-              matching: find.byType(KezinIconButton),
+              of: find.byType(DsDateField).first,
+              matching: find.byType(DsIconButton),
             )
             .first,
         choice: find.text(l10n.placeFormPickerConfirm),

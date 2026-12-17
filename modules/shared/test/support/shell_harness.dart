@@ -23,7 +23,7 @@ Future<void> pumpShell(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -60,30 +60,30 @@ Future<void> pressKey(WidgetTester tester, LogicalKeyboardKey key) async {
 }
 
 /// Feed · My events · Notifications · Profile (BRQ-01 R18).
-List<KezinNavigationDestination> mainDestinations({
-  KezinBadge? eventsBadge,
-  KezinBadge? notificationsBadge,
+List<DsNavigationDestination> mainDestinations({
+  DsBadge? eventsBadge,
+  DsBadge? notificationsBadge,
 }) => [
-  const KezinNavigationDestination(
+  const DsNavigationDestination(
     label: 'Лента',
-    icon: KezinIcons.feedOutline,
-    selectedIcon: KezinIcons.feedFilled,
+    icon: DsIcons.feedOutline,
+    selectedIcon: DsIcons.feedFilled,
   ),
-  KezinNavigationDestination(
+  DsNavigationDestination(
     label: 'Мои встречи',
-    icon: KezinIcons.plansOutline,
-    selectedIcon: KezinIcons.plansFilled,
+    icon: DsIcons.plansOutline,
+    selectedIcon: DsIcons.plansFilled,
     badge: eventsBadge,
   ),
-  KezinNavigationDestination(
+  DsNavigationDestination(
     label: 'Уведомления',
-    icon: KezinIcons.bell,
-    selectedIcon: KezinIcons.bell,
+    icon: DsIcons.bell,
+    selectedIcon: DsIcons.bell,
     badge: notificationsBadge,
   ),
-  const KezinNavigationDestination(
+  const DsNavigationDestination(
     label: 'Профиль',
-    icon: KezinIcons.profileOutline,
-    selectedIcon: KezinIcons.profileFilled,
+    icon: DsIcons.profileOutline,
+    selectedIcon: DsIcons.profileFilled,
   ),
 ];

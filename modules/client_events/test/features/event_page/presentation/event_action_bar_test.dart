@@ -83,7 +83,7 @@ void main() {
     ) async {
       await pumpBar(tester, eventDetail());
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
 
       expect(guestTaps, 1);
       verifyNever(() => harness.join(any()));
@@ -93,7 +93,7 @@ void main() {
       await pumpBar(tester, eventDetail(isFull: true));
 
       expect(find.text('No seats left. You can join the waitlist.'), findsOne);
-      await tester.tap(find.widgetWithText(KezinButton, 'Join waitlist'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join waitlist'));
       expect(guestTaps, 1);
     });
   });
@@ -108,16 +108,16 @@ void main() {
       when(() => harness.join(any())).thenAnswer((_) => completer.future);
       await pumpBar(tester, joinable);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
       await tester.pump();
       // A second tap while it runs is ignored: the button shows loading.
       await tester.tap(
-        find.widgetWithText(KezinButton, 'Join'),
+        find.widgetWithText(DsButton, 'Join'),
         warnIfMissed: false,
       );
       await tester.pump();
 
-      final button = tester.widget<KezinButton>(find.byType(KezinButton));
+      final button = tester.widget<DsButton>(find.byType(DsButton));
       expect(button.loading, isTrue);
       final params =
           verify(() => harness.join(captureAny())).captured.single
@@ -136,7 +136,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('You are going'), findsOne);
-      expect(find.widgetWithText(KezinButton, 'Join'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Join'), findsNothing);
     });
 
     testWidgets('a joined page reloads its counts', (tester) async {
@@ -150,7 +150,7 @@ void main() {
       );
       await pumpBar(tester, joinable);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
       await tester.pump();
       await tester.pump();
 
@@ -187,7 +187,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Cancel request'));
+      await tester.tap(find.widgetWithText(DsButton, 'Cancel request'));
       await tester.pump();
       await tester.pump();
 
@@ -224,7 +224,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('Request sent'), findsOne);
-      await tester.tap(find.widgetWithText(KezinButton, 'Appeal'));
+      await tester.tap(find.widgetWithText(DsButton, 'Appeal'));
       expect(appeals, ['d-2']);
     });
 
@@ -258,7 +258,7 @@ void main() {
         find.text('This event is not open to your profile: 18–35'),
         findsOne,
       );
-      expect(find.byType(KezinButton), findsNothing);
+      expect(find.byType(DsButton), findsNothing);
     });
 
     testWidgets('a reliability restriction shows its reason and Appeal', (
@@ -292,7 +292,7 @@ void main() {
         ),
         findsOne,
       );
-      await tester.tap(find.widgetWithText(KezinButton, 'Appeal'));
+      await tester.tap(find.widgetWithText(DsButton, 'Appeal'));
       expect(appeals, ['d-1']);
     });
 
@@ -310,7 +310,7 @@ void main() {
       ).thenAnswer((_) async => Right(eventDetail(isFull: true)));
       await pumpBar(tester, joinable);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
       await tester.pump();
       await tester.pump();
 
@@ -326,7 +326,7 @@ void main() {
       );
       await pumpBar(tester, joinable);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
       await tester.pump();
       await tester.pump();
 
@@ -372,7 +372,7 @@ void main() {
       ).thenAnswer((_) async => Right(eventDetail()));
       await pumpBar(tester, joinable);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Join'));
+      await tester.tap(find.widgetWithText(DsButton, 'Join'));
       await tester.pumpAndSettle();
       expect(find.text('Which gender should we note?'), findsOne);
       expect(

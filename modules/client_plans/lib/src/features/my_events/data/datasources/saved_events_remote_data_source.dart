@@ -1,4 +1,4 @@
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart';
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The saved-events operations of the generated `/v1` client (Q-SAVE).
@@ -12,7 +12,7 @@ abstract interface class SavedEventsRemoteDataSource {
 class SavedEventsRemoteDataSourceImpl implements SavedEventsRemoteDataSource {
   SavedEventsRemoteDataSourceImpl(this._api);
 
-  final KezinPlansApi _api;
+  final PlansApi _api;
 
   /// Newest saved first: sort by save time, descending; one page of 100.
   @override

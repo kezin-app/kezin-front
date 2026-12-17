@@ -38,7 +38,7 @@ List<FakeFeedEvent> _events() => [
   ),
 ];
 
-Finder _switchRow() => find.byType(KezinSettingsRow);
+Finder _switchRow() => find.byType(DsSettingsRow);
 
 /// Sets the stored non-personalized mode of [viewer], before the feed opens.
 Future<void> _storeNonPersonalized(ClientViewer viewer) async {
@@ -61,7 +61,7 @@ Future<void> _toEnd(WidgetTester tester) =>
     scrollFeedTo(tester, find.byType(FeedEnd));
 
 bool _on(WidgetTester tester) =>
-    tester.widget<KezinSettingsRow>(_switchRow()).selected;
+    tester.widget<DsSettingsRow>(_switchRow()).selected;
 
 void main() {
   for (final viewer in [_guest, _member]) {
@@ -157,7 +157,7 @@ void main() {
         await settleClient(tester);
         expect(_feed.listRequests.length, greaterThan(before));
         expect(find.text(l10n.feedModeBannerTitle), findsNothing);
-        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        expect(find.byType(EventCard), findsNWidgets(2));
         if (viewer.isSignedIn) {
           expect(sl<FakeFeedModeRemoteDataSource>().mode, 'personalized');
         }
@@ -167,7 +167,7 @@ void main() {
           'switch stays only for a guest', (tester) async {
         await start(tester);
         final before = _feed.listRequests.length;
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(DsSwitch));
         await settleClient(tester);
         expect(_feed.listRequests.length, greaterThan(before));
         if (viewer.isSignedIn) {
@@ -191,7 +191,7 @@ void main() {
       await _toSwitch(tester);
       final l10n = await feedL10n(const Locale('en'));
       final before = _feed.listRequests.length;
-      await tester.tap(find.byType(KezinSwitch));
+      await tester.tap(find.byType(DsSwitch));
       await settleClient(tester);
       expect(_feed.listRequests.length, greaterThan(before));
       expect(find.text(l10n.feedModeEnabled), findsOneWidget);
@@ -320,7 +320,7 @@ void main() {
       await _storeNonPersonalized(_member);
       FakeCallControl.instance.failNext(FakeFeedModeRemoteDataSource.readOp);
       await pumpFeed(tester, size: const Size(360, 1600));
-      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(find.byType(EventCard), findsNWidgets(2));
       await _toEnd(tester);
       expect(_switchRow(), findsNothing);
     });

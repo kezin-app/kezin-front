@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart';
+import 'package:client_events/src/features/event_organizer/data/api/event_requests/event_requests_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The roster and waitlist operations of the generated `/v1` client.
@@ -16,7 +16,7 @@ abstract interface class EventRosterRemoteDataSource {
 class EventRosterRemoteDataSourceImpl implements EventRosterRemoteDataSource {
   EventRosterRemoteDataSourceImpl(this._api);
 
-  final KezinEventRequestsApi _api;
+  final EventRequestsApi _api;
 
   @override
   Future<RosterPage> roster(String eventId) =>

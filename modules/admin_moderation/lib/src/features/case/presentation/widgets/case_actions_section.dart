@@ -55,15 +55,13 @@ class CaseActionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final detail = _detail;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionActions,
       trailing: _canApply
-          ? KezinButton(
+          ? DsButton(
               label: l10n.caseActionApplyButton,
-              type: isMainStep
-                  ? KezinButtonType.primary
-                  : KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: isMainStep ? DsButtonType.primary : DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               onPressed: () => unawaited(
                 CaseActionDialog.show(
@@ -74,12 +72,12 @@ class CaseActionsSection extends StatelessWidget {
               ),
             )
           : null,
-      child: KezinCaseTimeline(
+      child: CaseTimeline(
         label: l10n.caseActionsLabel,
         emptyLabel: l10n.caseNoActions,
         entries: [
           for (final action in detail.actions)
-            KezinCaseTimelineEntry(
+            CaseTimelineEntry(
               statusLabel: action.isInterim
                   ? l10n.caseActionLineInterim(
                       action.type.label(l10n),
@@ -94,10 +92,10 @@ class CaseActionsSection extends StatelessWidget {
               detailLabel: _detailOf(l10n, action),
               detailLabels: _linesOf(l10n, action),
               trailing: _canRestore && action.isAgeCheckPending
-                  ? KezinButton(
+                  ? DsButton(
                       label: l10n.caseAgeCheckButton,
-                      type: KezinButtonType.outlined,
-                      size: KezinButtonSize.small,
+                      type: DsButtonType.outlined,
+                      size: DsButtonSize.small,
                       expand: false,
                       semanticLabel: l10n.caseAgeCheckSemantics(
                         action.type.label(l10n),
@@ -111,10 +109,10 @@ class CaseActionsSection extends StatelessWidget {
                       ),
                     )
                   : _canRestore && action.isRevertible
-                  ? KezinButton(
+                  ? DsButton(
                       label: l10n.caseActionRestoreButton,
-                      type: KezinButtonType.text,
-                      size: KezinButtonSize.small,
+                      type: DsButtonType.text,
+                      size: DsButtonSize.small,
                       expand: false,
                       semanticLabel: l10n.caseActionRestoreSemantics(
                         action.type.label(l10n),

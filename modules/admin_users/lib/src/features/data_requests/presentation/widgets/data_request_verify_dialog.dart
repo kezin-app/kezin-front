@@ -23,7 +23,7 @@ abstract final class DataRequestVerifyDialog {
   static Future<DataRequest?> show(
     BuildContext context, {
     required DataRequest request,
-  }) => KezinDialog.show<DataRequest>(
+  }) => DsDialog.show<DataRequest>(
     context,
     builder: (_) => BlocProvider(
       create: (_) => sl<DataRequestVerifyBloc>(),
@@ -83,18 +83,18 @@ class _DataRequestVerifyDialogContentState
         final failure = state.failure;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<DataRequest>(
+          child: DsDialog<DataRequest>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.dsrVerifyTitle,
             description: l10n.dsrVerifyDescription,
-            primaryAction: KezinOverlayAction<DataRequest>(
+            primaryAction: DsOverlayAction<DataRequest>(
               label: l10n.dsrVerifySubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<DataRequest>(
+            secondaryAction: DsOverlayAction<DataRequest>(
               label: l10n.dialogCancel,
               enabled: !busy,
               closes: false,
@@ -102,11 +102,11 @@ class _DataRequestVerifyDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 Semantics(
                   label: l10n.dsrCodeSemantics,
-                  child: KezinTextField(
+                  child: DsTextField(
                     label: l10n.dsrCodeLabel,
                     controller: _code,
                     required: true,
@@ -122,13 +122,13 @@ class _DataRequestVerifyDialogContentState
                     ],
                     onSubmitted: (_) => busy ? null : _submit(),
                     availability: busy
-                        ? KezinFieldAvailability.disabled
-                        : KezinFieldAvailability.enabled,
+                        ? DsFieldAvailability.disabled
+                        : DsFieldAvailability.enabled,
                   ),
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.failTitle,
                     message: failure.usersMessage(l10n),
                   ),

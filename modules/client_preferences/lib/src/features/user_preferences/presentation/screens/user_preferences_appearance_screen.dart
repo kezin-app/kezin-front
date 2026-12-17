@@ -27,7 +27,7 @@ class UserPreferencesAppearanceScreen extends StatelessWidget
         }
       },
       child: Scaffold(
-        appBar: KezinAppBar(title: context.l10n.appearanceTitle),
+        appBar: DsAppBar(title: context.l10n.appearanceTitle),
         body: SafeArea(
           child: BlocBuilder<ThemeBloc, ThemeState>(
             // The selected row and every row while a change runs take no
@@ -38,18 +38,18 @@ class UserPreferencesAppearanceScreen extends StatelessWidget
                   : null;
               return ListView(
                 children: [
-                  KezinListView(
+                  DsListView(
                     groups: [
-                      KezinListGroup(
+                      DsListGroup(
                         children: [
                           for (final (theme, title) in [
                             (UserTheme.system, context.l10n.themeSystem),
                             (UserTheme.light, context.l10n.themeLight),
                             (UserTheme.dark, context.l10n.themeDark),
                           ])
-                            KezinSettingsRow(
+                            DsSettingsRow(
                               title: title,
-                              accessory: KezinSettingsAccessory.check,
+                              accessory: DsSettingsAccessory.check,
                               selected: selectedThemeMode == theme,
                               loading: loadingTheme == theme,
                               onTap:

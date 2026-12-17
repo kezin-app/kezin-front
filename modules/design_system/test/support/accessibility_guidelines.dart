@@ -11,7 +11,7 @@ Future<void> expectAccessibilityGuidelines(WidgetTester tester) async {
   try {
     // Builds the semantics tree for the current frame.
     await tester.pump();
-    await expectLater(tester, meetsGuideline(const _KezinTapTargetGuideline()));
+    await expectLater(tester, meetsGuideline(const _DsTapTargetGuideline()));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     await expectLater(tester, meetsGuideline(textContrastGuideline));
   } finally {
@@ -22,10 +22,10 @@ Future<void> expectAccessibilityGuidelines(WidgetTester tester) async {
 /// [androidTapTargetGuideline] (48 × 48), except for text inputs.
 ///
 /// The node of a text input covers only its line of text, while the whole
-/// `KezinFieldControl` around it (48 high on mobile) takes the tap that
+/// `DsFieldControl` around it (48 high on mobile) takes the tap that
 /// focuses it, so the finger target meets the guideline.
-class _KezinTapTargetGuideline extends MinimumTapTargetGuideline {
-  const _KezinTapTargetGuideline()
+class _DsTapTargetGuideline extends MinimumTapTargetGuideline {
+  const _DsTapTargetGuideline()
     : super(
         size: const Size.square(48),
         link: 'https://support.google.com/accessibility/android/answer/7101858',

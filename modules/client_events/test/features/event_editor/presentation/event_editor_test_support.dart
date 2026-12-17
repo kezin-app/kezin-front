@@ -139,13 +139,13 @@ void bindPublishGate(ClientTestRouter shell) {
   }
 }
 
-Finder buttonLabelled(String label) => find.widgetWithText(KezinButton, label);
+Finder buttonLabelled(String label) => find.widgetWithText(DsButton, label);
 
 /// The text field labelled [label]; its editable text takes the input.
 Finder fieldLabelled(String label) => find.byWidgetPredicate(
   (widget) =>
-      (widget is KezinTextField && widget.label == label) ||
-      (widget is KezinTextArea && widget.label == label),
+      (widget is DsTextField && widget.label == label) ||
+      (widget is DsTextArea && widget.label == label),
 );
 
 /// Scrolls [finder] into the middle of its list: a button at the very edge

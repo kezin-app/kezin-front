@@ -24,12 +24,12 @@ abstract final class SearchKnobs {
       '↑ ↓  Выбор     Enter  Открыть     Esc  Закрыть';
 
   /// The Figma `Content` names of the results, as use-case names.
-  static const Map<String, KezinSearchResultsContent> contents = {
-    'Recent': KezinSearchResultsContent.recent,
-    'Suggestions': KezinSearchResultsContent.suggestions,
-    'Loading': KezinSearchResultsContent.loading,
-    'Empty': KezinSearchResultsContent.empty,
-    'Error': KezinSearchResultsContent.error,
+  static const Map<String, DsSearchResultsContent> contents = {
+    'Recent': DsSearchResultsContent.recent,
+    'Suggestions': DsSearchResultsContent.suggestions,
+    'Loading': DsSearchResultsContent.loading,
+    'Empty': DsSearchResultsContent.empty,
+    'Error': DsSearchResultsContent.error,
   };
 
   /// Whether the rows use the long sample text.
@@ -41,19 +41,19 @@ abstract final class SearchKnobs {
   );
 
   /// The Figma `Result 1–3` and `Result N Meta`, short or long.
-  static List<KezinSearchResult> rows({required bool long}) => [
-    KezinSearchResult(
+  static List<DsSearchResult> rows({required bool long}) => [
+    DsSearchResult(
       text: long ? longText : 'Поход на Кок-Жайлау',
       meta: 'Встречи',
     ),
-    const KezinSearchResult(
+    const DsSearchResult(
       text: 'Походная тропа Медеу',
-      icon: KezinIcons.mapPin,
+      icon: DsIcons.mapPin,
       meta: 'Места',
     ),
-    const KezinSearchResult(
+    const DsSearchResult(
       text: 'Походы',
-      icon: KezinIcons.plansOutline,
+      icon: DsIcons.plansOutline,
       meta: 'Категория',
     ),
   ];
@@ -74,34 +74,34 @@ abstract final class SearchKnobs {
     return row == 0 ? null : row - 1;
   }
 
-  static KezinSearchPanelPresentation presentation(BuildContext context) =>
+  static DsSearchPanelPresentation presentation(BuildContext context) =>
       context.knobs.object.segmented(
         // Widgetbook knob name. hardcoded-ui-text: allow
         label: 'Presentation',
-        options: KezinSearchPanelPresentation.values,
+        options: DsSearchPanelPresentation.values,
         // Inline shows each variant's results without focusing the bar.
-        initialOption: KezinSearchPanelPresentation.inline,
+        initialOption: DsSearchPanelPresentation.inline,
         labelBuilder: (value) => value.name,
       );
 
   /// The results of one Figma `Content`, with every text filled in.
-  static KezinSearchQuickResults results(
-    KezinSearchResultsContent content, {
+  static DsSearchQuickResults results(
+    DsSearchResultsContent content, {
     required bool longRows,
     bool keyboardHints = false,
     int? highlighted,
   }) {
-    final recent = content == KezinSearchResultsContent.recent;
-    return KezinSearchQuickResults(
+    final recent = content == DsSearchResultsContent.recent;
+    return DsSearchQuickResults(
       content: content,
       header: recent ? recentHeader : suggestionsHeader,
       results: rows(long: longRows),
       onSelected: (_) {},
       onRemove: (_) {},
       actionLabel: switch (content) {
-        KezinSearchResultsContent.recent => clearHistory,
-        KezinSearchResultsContent.suggestions => showAll,
-        KezinSearchResultsContent.error => retry,
+        DsSearchResultsContent.recent => clearHistory,
+        DsSearchResultsContent.suggestions => showAll,
+        DsSearchResultsContent.error => retry,
         _ => null,
       },
       onAction: () {},

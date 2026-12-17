@@ -8,7 +8,7 @@ import '../../../tool/generation/src/palette.dart';
 import '../support/workspace_fixture.dart';
 
 const _output =
-    'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart';
+    'modules/design_system/lib/src/foundation/tokens/ds_palette.g.dart';
 
 Map<String, Object?> _object(Object? value) =>
     value is Map<String, Object?> ? value : throw StateError('not an object');
@@ -66,7 +66,7 @@ void main() {
     final content = generate();
 
     expect(content, startsWith('// GENERATED CODE - DO NOT MODIFY BY HAND'));
-    expect(content, contains("part of 'kezin_palette.dart';"));
+    expect(content, contains("part of 'ds_palette.dart';"));
     final light = content.substring(
       content.indexOf('const _lightPalette'),
       content.indexOf('const _darkPalette'),

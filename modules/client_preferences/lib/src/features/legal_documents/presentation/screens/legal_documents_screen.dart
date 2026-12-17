@@ -34,7 +34,7 @@ class LegalDocumentsScreen extends StatelessWidget implements AutoRouteWrapper {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: KezinAppBar(title: l10n.legalDocumentsTitle),
+      appBar: DsAppBar(title: l10n.legalDocumentsTitle),
       body: SafeArea(
         child: BlocBuilder<LegalDocumentsBloc, LegalDocumentsState>(
           builder: (context, state) {
@@ -48,8 +48,8 @@ class LegalDocumentsScreen extends StatelessWidget implements AutoRouteWrapper {
               );
             }
             if (list.documents.isEmpty) {
-              return KezinAnswerPage(
-                status: KezinAnswerPageStatus.empty,
+              return DsAnswerPage(
+                status: DsAnswerPageStatus.empty,
                 illustration: StatusIllustration.empty,
                 title: l10n.legalEmptyTitle,
                 description: l10n.legalEmptyDescription,

@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart';
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EventPageApiModule {
   @lazySingleton
-  KezinEventPageApi eventPageApi(
+  EventPageApi eventPageApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEventPageApi.new);
+  ) => apiClient.createGeneratedClient(EventPageApi.new);
 }

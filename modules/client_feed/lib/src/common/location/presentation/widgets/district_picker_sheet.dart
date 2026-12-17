@@ -19,7 +19,7 @@ abstract final class DistrictPickerSheet {
     required DistrictPickerBloc Function() create,
   }) {
     final languageCode = Localizations.localeOf(context).languageCode;
-    return KezinBottomSheet.show<NearYouDistrict>(
+    return DsBottomSheet.show<NearYouDistrict>(
       context,
       useRootNavigator: true,
       builder: (sheetContext) => BlocProvider<DistrictPickerBloc>(
@@ -51,12 +51,12 @@ class _DistrictPickerBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBottomSheet<String>(
+    return DsBottomSheet<String>(
       title: l10n.districtPickerTitle,
       content: l10n.districtPickerDescription,
       child: BlocBuilder<DistrictPickerBloc, DistrictPickerState>(
         builder: (context, state) => switch (state.status) {
-          ErrorStateStatus(:final failure) => KezinStateView(
+          ErrorStateStatus(:final failure) => DsStateView(
             illustration: failure is NoConnectionFailure
                 ? StatusIllustration.offline
                 : StatusIllustration.serverError,
@@ -73,12 +73,12 @@ class _DistrictPickerBody extends StatelessWidget {
               ),
             ),
           ),
-          SuccessStateStatus() when state.districts.isEmpty => KezinStateView(
+          SuccessStateStatus() when state.districts.isEmpty => DsStateView(
             illustration: StatusIllustration.empty,
             title: l10n.districtPickerEmptyTitle,
             description: l10n.districtPickerEmptyDescription,
           ),
-          SuccessStateStatus() => KezinListGroup(
+          SuccessStateStatus() => DsListGroup(
             children: [
               for (final district in state.districts)
                 _DistrictRow(district: district),
@@ -86,11 +86,11 @@ class _DistrictPickerBody extends StatelessWidget {
           ),
           _ => Padding(
             padding: const EdgeInsets.symmetric(
-              vertical: KezinSpacing.spacing24,
+              vertical: DsSpacing.spacing24,
             ),
             child: Center(
-              child: KezinProgress(
-                type: KezinProgressType.circular,
+              child: DsProgress(
+                type: DsProgressType.circular,
                 semanticLabel: l10n.districtPickerLoading,
               ),
             ),
@@ -107,9 +107,9 @@ class _DistrictRow extends StatelessWidget {
   final NearYouDistrict district;
 
   @override
-  Widget build(BuildContext context) => KezinListAction(
+  Widget build(BuildContext context) => DsListAction(
     title: district.name,
-    icon: KezinIcons.mapPin,
+    icon: DsIcons.mapPin,
     onPressed: () => Navigator.of(context).pop(district),
   );
 }

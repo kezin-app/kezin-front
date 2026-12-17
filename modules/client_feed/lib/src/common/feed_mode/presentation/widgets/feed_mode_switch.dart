@@ -16,13 +16,13 @@ class FeedModeSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final state = context.watch<FeedModeBloc>().state;
-    return KezinListGroup(
+    return DsListGroup(
       rounded: true,
       children: [
-        KezinSettingsRow(
+        DsSettingsRow(
           title: l10n.feedModeTitle,
           description: l10n.feedModeDescription,
-          accessory: KezinSettingsAccessory.toggle,
+          accessory: DsSettingsAccessory.toggle,
           selected: state.mode == FeedMode.nonPersonalized,
           loading: state.saving,
           onSwitchChanged: (on) => context.read<FeedModeBloc>().add(

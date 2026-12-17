@@ -29,7 +29,7 @@ const _generatorInputs = [
   'config/design',
   'modules/design_system/pubspec.yaml',
   'modules/design_system/assets/fonts',
-  'modules/design_system/lib/src/foundation/tokens/kezin_palette.g.dart',
+  'modules/design_system/lib/src/foundation/tokens/ds_palette.g.dart',
 ];
 
 const _acmeBrand = {
@@ -700,7 +700,8 @@ void main() {
     );
 
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
-    expect(result.stdout, contains('By category'));
+    // With no finding left the report has no category table.
+    expect(result.stdout, contains('Brand words (from'));
   });
 
   test('--fail on the real repository is the later failing mode: it is wired '

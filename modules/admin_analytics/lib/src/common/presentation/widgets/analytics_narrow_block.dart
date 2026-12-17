@@ -14,7 +14,7 @@ class AnalyticsNarrowBlock extends StatelessWidget {
     alignment: AlignmentDirectional.topStart,
     child: ConstrainedBox(
       constraints: const BoxConstraints(
-        maxWidth: KezinSize.pageContainerReading,
+        maxWidth: DsSize.pageContainerReading,
       ),
       child: child,
     ),

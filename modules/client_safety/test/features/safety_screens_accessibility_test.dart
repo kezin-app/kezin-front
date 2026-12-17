@@ -216,7 +216,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+        theme: dark ? DsTheme.dark() : DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientSafetyLocalizations.delegate,
@@ -238,8 +238,8 @@ void main() {
         testWidgets('$name meets the guidelines ($theme)', (tester) async {
           await pump(tester, build(), dark: dark);
           // The loaded content, not a load state.
-          expect(find.byType(KezinStateView), findsNothing);
-          expect(find.byType(KezinAnswerPage), findsNothing);
+          expect(find.byType(DsStateView), findsNothing);
+          expect(find.byType(DsAnswerPage), findsNothing);
 
           await expectAccessibilityGuidelines(tester);
         });

@@ -56,12 +56,12 @@ Future<PendingIntent?> _pending(WidgetTester tester) async {
 }
 
 Finder _button(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 bool _selected(WidgetTester tester, String tab) =>
-    tester.widget<KezinNavigationItem>(mainTabItem(tab)).selected;
+    tester.widget<DsNavigationItem>(mainTabItem(tab)).selected;
 
 /// Two taps with no frame in between: a double tap of a person.
 Future<void> _tapTwice(WidgetTester tester, Offset at) async {
@@ -77,14 +77,14 @@ Future<void> _back(WidgetTester tester) async {
 
 void _expectSignInShown(ClientAppHandle app) {
   expectRouteShown(app.router, AuthWrapperRoute.name);
-  expect(find.byType(KezinPhoneField), findsOneWidget);
+  expect(find.byType(DsPhoneField), findsOneWidget);
 }
 
 void _expectNoFlow(ClientAppHandle app) {
   expectRouteGone(app.router, AuthWrapperRoute.name);
   expectRouteGone(app.router, RegistrationRoute.name);
   expect(
-    find.byType(KezinPhoneField, skipOffstage: false),
+    find.byType(DsPhoneField, skipOffstage: false),
     findsNothing,
     reason: 'no sign-in screen is left, not even a covered one',
   );
@@ -345,7 +345,7 @@ void main() {
 
       await signInWithoutAccountThroughTheApp(tester);
       _expectRegistrationShown(app);
-      expect(find.byType(KezinPhoneField), findsNothing);
+      expect(find.byType(DsPhoneField), findsNothing);
 
       await _back(tester);
 
@@ -466,7 +466,7 @@ void main() {
       find.descendant(
         of: find.byWidgetPredicate(
           (widget) =>
-              widget is KezinTextField &&
+              widget is DsTextField &&
               widget.label == events.eventEditorTitleLabel,
         ),
         matching: find.byType(EditableText),
@@ -595,7 +595,7 @@ void main() {
       _expectNoFlow(app);
       expect(app.rootStack, [RootNavigationRoute.name]);
       expect(app.shows('FeedTabRoute'), isTrue);
-      expect(find.byType(KezinPhoneField, skipOffstage: false), findsNothing);
+      expect(find.byType(DsPhoneField, skipOffstage: false), findsNothing);
     });
   });
 

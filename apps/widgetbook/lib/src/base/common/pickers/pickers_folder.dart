@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -47,9 +47,9 @@ abstract final class PickersFolder {
   ];
 
   /// Figma `Layout` of `Shared/DateRangePicker`.
-  static const Map<String, KezinDateRangePickerLayout> rangeVariants = {
-    'Two Months': KezinDateRangePickerLayout.twoMonths,
-    'One Month': KezinDateRangePickerLayout.oneMonth,
+  static const Map<String, DsDateRangePickerLayout> rangeVariants = {
+    'Two Months': DsDateRangePickerLayout.twoMonths,
+    'One Month': DsDateRangePickerLayout.oneMonth,
   };
 
   /// Weekends are disabled in the `Disabled Days` date picker.
@@ -71,8 +71,8 @@ abstract final class PickersFolder {
       WidgetbookUseCase(
         name: 'DatePicker',
         builder: (context) => ActionStage(
-          width: KezinSize.datePickerWidth,
-          child: KezinDatePicker(
+          width: DsSize.datePickerWidth,
+          child: DsDatePicker(
             title: dateTitle,
             confirmLabel: done,
             firstDate: firstDate,
@@ -86,8 +86,8 @@ abstract final class PickersFolder {
       WidgetbookUseCase(
         name: 'Disabled Days',
         builder: (context) => ActionStage(
-          width: KezinSize.datePickerWidth,
-          child: KezinDatePicker(
+          width: DsSize.datePickerWidth,
+          child: DsDatePicker(
             title: dateTitle,
             confirmLabel: done,
             firstDate: DateTime(2026, 10, 5),
@@ -102,7 +102,7 @@ abstract final class PickersFolder {
         name: 'Adaptive',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinDatePicker.show(
+          onOpen: (anchor) => DsDatePicker.show(
             anchor,
             title: dateTitle,
             confirmLabel: done,
@@ -122,10 +122,10 @@ abstract final class PickersFolder {
         WidgetbookUseCase(
           name: variant,
           builder: (context) => ActionStage(
-            width: layout == KezinDateRangePickerLayout.twoMonths
-                ? KezinSize.dateRangePickerTwoMonthsWidth
-                : KezinSize.datePickerWidth,
-            child: KezinDateRangePicker(
+            width: layout == DsDateRangePickerLayout.twoMonths
+                ? DsSize.dateRangePickerTwoMonthsWidth
+                : DsSize.datePickerWidth,
+            child: DsDateRangePicker(
               title: rangeTitle,
               applyLabel: apply,
               cancelLabel: cancel,
@@ -146,7 +146,7 @@ abstract final class PickersFolder {
         name: 'Adaptive',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinDateRangePicker.show(
+          onOpen: (anchor) => DsDateRangePicker.show(
             anchor,
             title: rangeTitle,
             applyLabel: apply,
@@ -166,8 +166,8 @@ abstract final class PickersFolder {
       WidgetbookUseCase(
         name: 'TimePicker',
         builder: (context) => ActionStage(
-          width: KezinSize.timePickerWidth,
-          child: KezinTimePicker(
+          width: DsSize.timePickerWidth,
+          child: DsTimePicker(
             title: timeTitle,
             confirmLabel: done,
             initialTime: const TimeOfDay(hour: 18, minute: 30),
@@ -180,8 +180,8 @@ abstract final class PickersFolder {
       WidgetbookUseCase(
         name: 'No Quick Times',
         builder: (context) => ActionStage(
-          width: KezinSize.timePickerWidth,
-          child: KezinTimePicker(
+          width: DsSize.timePickerWidth,
+          child: DsTimePicker(
             title: timeTitle,
             confirmLabel: done,
             initialTime: const TimeOfDay(hour: 18, minute: 30),
@@ -193,7 +193,7 @@ abstract final class PickersFolder {
         name: 'Adaptive',
         builder: (context) => OverlayLauncher(
           label: open,
-          onOpen: (anchor) => KezinTimePicker.show(
+          onOpen: (anchor) => DsTimePicker.show(
             anchor,
             title: timeTitle,
             confirmLabel: done,

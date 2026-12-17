@@ -151,8 +151,8 @@ void main() {
     expect(find.text('63,250'), findsNWidgets(2));
     expect(find.text('62,900'), findsOneWidget);
     final labels = [
-      for (final table in tester.widgetList<KezinTable<KzDailyCount>>(
-        find.byType(KezinTable<KzDailyCount>),
+      for (final table in tester.widgetList<DsTable<KzDailyCount>>(
+        find.byType(DsTable<KzDailyCount>),
       ))
         for (final column in table.columns) column.label,
     ];

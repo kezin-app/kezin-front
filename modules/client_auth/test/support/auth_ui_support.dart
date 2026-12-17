@@ -85,18 +85,18 @@ Future<ClientAuthLocalizations> l10nOf(Locale locale) =>
 
 /// The text field of the phone input.
 Finder phoneInput() => find.descendant(
-  of: find.byType(KezinPhoneField),
+  of: find.byType(DsPhoneField),
   matching: find.byType(EditableText),
 );
 
 /// The code field of the OTP input.
 Finder codeInput() => find.descendant(
-  of: find.byType(KezinOtpInput),
+  of: find.byType(DsOtpInput),
   matching: find.byType(EditableText),
 );
 
 /// The button with [label] (exactly one).
-Finder buttonLabelled(String label) => find.widgetWithText(KezinButton, label);
+Finder buttonLabelled(String label) => find.widgetWithText(DsButton, label);
 
 Future<void> typeInto(WidgetTester tester, Finder field, String text) async {
   await tester.enterText(field, text);
@@ -138,7 +138,7 @@ Future<Finder> appBarBackButton(Locale locale) async {
   final label = (await DesignSystemLocalizations.delegate.load(locale))
       .appBarBack;
   return find.byWidgetPredicate(
-    (widget) => widget is KezinIconButton && widget.semanticLabel == label,
+    (widget) => widget is DsIconButton && widget.semanticLabel == label,
   );
 }
 

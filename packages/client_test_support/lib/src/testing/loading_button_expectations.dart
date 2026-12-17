@@ -9,22 +9,22 @@ import 'package:material_ui/material_ui.dart';
 /// spinner of a toggle that saves), a code input that verifies, an avatar
 /// that uploads, a search bar that searches or a pagination that loads.
 bool isLoadingAction(Widget widget) => switch (widget) {
-  KezinButton(:final loading) => loading,
-  KezinIconButton(:final loading) => loading,
-  KezinSplitButton(:final loading) => loading,
-  KezinSettingsRow(:final loading) => loading,
-  KezinOtpInput(:final loading) => loading,
-  KezinAvatar(:final loading) => loading,
-  KezinSearchBar(:final loading) => loading,
-  KezinPagination(:final loading) => loading,
+  DsButton(:final loading) => loading,
+  DsIconButton(:final loading) => loading,
+  DsSplitButton(:final loading) => loading,
+  DsSettingsRow(:final loading) => loading,
+  DsOtpInput(:final loading) => loading,
+  DsAvatar(:final loading) => loading,
+  DsSearchBar(:final loading) => loading,
+  DsPagination(:final loading) => loading,
   _ => false,
 };
 
 /// Every design-system action that shows its loading state. Floating
 /// actions, the Apple and Google buttons and toggle icon buttons have no
 /// loading state; the dialog, sheet and bottom-bar actions
-/// (`KezinOverlayAction`, `KezinBottomAction`) and `KezinStateView`'s action
-/// are built from [KezinButton], so they are found as one.
+/// (`DsOverlayAction`, `DsBottomAction`) and `DsStateView`'s action
+/// are built from [DsButton], so they are found as one.
 Finder findLoadingActions() => find.byWidgetPredicate(isLoadingAction);
 
 /// The progress widgets a screen could show next to (and so duplicate) the
@@ -33,10 +33,10 @@ Finder findLoadingActions() => find.byWidgetPredicate(isLoadingAction);
 Finder findProgressWidgets() => find.byWidgetPredicate(
   (widget) =>
       widget is ProgressIndicator ||
-      widget is KezinProgress ||
-      widget is KezinSkeleton ||
-      widget is KezinSkeletonBone ||
-      (widget is KezinGallery && widget.status == KezinGalleryStatus.loading),
+      widget is DsProgress ||
+      widget is DsSkeleton ||
+      widget is DsSkeletonBone ||
+      (widget is DsGallery && widget.status == DsGalleryStatus.loading),
 );
 
 int _progressOutside(Finder button) {

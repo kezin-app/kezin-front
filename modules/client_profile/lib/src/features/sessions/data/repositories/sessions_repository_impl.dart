@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/sessions/data/api/kezin_sessions_api.dart';
+import 'package:client_profile/src/features/sessions/data/api/sessions_api.dart';
 import 'package:client_profile/src/features/sessions/data/datasources/sessions_remote_data_source.dart';
 import 'package:client_profile/src/features/sessions/domain/entities/device_session.dart';
 import 'package:client_profile/src/features/sessions/domain/repositories/sessions_repository.dart';

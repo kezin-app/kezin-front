@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 
-/// The route of a screen listed in the `KezinSectionNavigation` of its
+/// The route of a screen listed in the `SectionNavigation` of its
 /// section (Users / Deletions / Staff).
 ///
 /// Every such screen draws the page header with the same navigation, so it

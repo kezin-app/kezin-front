@@ -2,15 +2,15 @@ import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:design_system/design_system.dart';
 // The skeleton row of the table is not exported; a test-only reach.
 // ignore: implementation_imports
-import 'package:design_system/src/desktop/data/internal/kezin_table_skeleton_row.dart';
+import 'package:design_system/src/desktop/data/internal/ds_table_skeleton_row.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether [widget] is a design-system action that is in its loading state.
 bool isLoadingAction(Widget widget) => switch (widget) {
-  KezinButton(:final loading) => loading,
-  KezinIconButton(:final loading) => loading,
-  KezinSplitButton(:final loading) => loading,
+  DsButton(:final loading) => loading,
+  DsIconButton(:final loading) => loading,
+  DsSplitButton(:final loading) => loading,
   _ => false,
 };
 
@@ -23,11 +23,11 @@ Finder findLoadingActions() => find.byWidgetPredicate(isLoadingAction);
 Finder findProgressWidgets() => find.byWidgetPredicate(
   (widget) =>
       widget is ProgressIndicator ||
-      widget is KezinProgress ||
-      widget is KezinSkeleton ||
-      widget is KezinSkeletonBone ||
+      widget is DsProgress ||
+      widget is DsSkeleton ||
+      widget is DsSkeletonBone ||
       // The loading rows of a table are internal to the design system.
-      widget is KezinTableSkeletonRow,
+      widget is DsTableSkeletonRow,
 );
 
 int _progressOutside(Finder button) {
@@ -64,8 +64,8 @@ Future<void> settleAdmin(WidgetTester tester) async {
 /// Then lets the call answer (failing with [failWith] when given) and
 /// checks that the button, if it is still on the screen, is back to normal.
 ///
-/// [button] must find exactly one `KezinButton`, `KezinIconButton` or
-/// `KezinSplitButton`, before and during the request.
+/// [button] must find exactly one `DsButton`, `DsIconButton` or
+/// `DsSplitButton`, before and during the request.
 Future<void> expectActionLoadsOnItsButton(
   WidgetTester tester, {
   required Finder button,

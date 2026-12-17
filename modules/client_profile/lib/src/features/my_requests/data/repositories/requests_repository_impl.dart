@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/my_requests/data/api/kezin_requests_api.dart'
+import 'package:client_profile/src/features/my_requests/data/api/requests_api.dart'
     as api;
 import 'package:client_profile/src/features/my_requests/data/datasources/requests_remote_data_source.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';

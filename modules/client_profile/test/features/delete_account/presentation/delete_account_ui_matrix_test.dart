@@ -35,11 +35,10 @@ final _allViewers = [
 ];
 
 Finder _deleteButton() => find.byWidgetPredicate(
-  (widget) =>
-      widget is KezinButton && widget.tone == KezinActionTone.destructive,
+  (widget) => widget is DsButton && widget.tone == DsActionTone.destructive,
 );
 
-Finder _consequences() => find.byType(KezinListGroup);
+Finder _consequences() => find.byType(DsListGroup);
 
 final _matrix = <ShownWhen<ClientViewer>>[
   ShownWhen(
@@ -58,7 +57,7 @@ final _matrix = <ShownWhen<ClientViewer>>[
     'the load-failed state with Retry',
     brq: 'spec-102-7 (offline / error: answer state with Retry; no session)',
     when: {_guest, _deletionPending, _deleted},
-    finder: () => find.byType(KezinAnswerPage),
+    finder: () => find.byType(DsAnswerPage),
   ),
 ];
 
@@ -86,12 +85,11 @@ Future<void> _openConfirmation(WidgetTester tester) async {
 }
 
 /// The confirmation sheet on top of the screen.
-Finder _sheet() =>
-    find.byWidgetPredicate((widget) => widget is KezinBottomSheet);
+Finder _sheet() => find.byWidgetPredicate((widget) => widget is DsBottomSheet);
 
 Finder _confirmButton(ClientProfileLocalizations l10n) => find.descendant(
   of: _sheet(),
-  matching: find.widgetWithText(KezinButton, l10n.deleteAccountConfirm),
+  matching: find.widgetWithText(DsButton, l10n.deleteAccountConfirm),
 );
 
 // The environment replaces the instance on every `create`.
@@ -182,7 +180,7 @@ void main() {
       final shell = await _pump(tester, _member);
       final l10n = await loadProfileL10n(const Locale('en'));
       await _openConfirmation(tester);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.dismiss));
+      await tester.tap(find.widgetWithText(DsButton, l10n.dismiss));
       await settleClient(tester);
       expect(_sheet(), findsNothing);
       expect(calls.calls(FakeAccountDeletionRemoteDataSource.requestOp), 0);
@@ -308,7 +306,7 @@ void main() {
         routes: clientProfilePublicRoutes,
         path: ClientProfilePaths.deleteAccountFor(),
       );
-      expect(find.byType(KezinAnswerPage), findsOneWidget);
+      expect(find.byType(DsAnswerPage), findsOneWidget);
       expect(_deleteButton(), findsNothing);
       calls.release(FakeAccountDeletionRemoteDataSource.previewOp);
       await settleClient(tester);

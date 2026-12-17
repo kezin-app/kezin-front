@@ -18,7 +18,7 @@ class FeedModeBanner extends StatelessWidget {
     if (state.mode != FeedMode.nonPersonalized) {
       return const SizedBox.shrink();
     }
-    return KezinBanner(
+    return DsBanner(
       title: l10n.feedModeBannerTitle,
       message: l10n.feedModeBannerMessage,
       primaryActionLabel: l10n.feedModeBannerAction,

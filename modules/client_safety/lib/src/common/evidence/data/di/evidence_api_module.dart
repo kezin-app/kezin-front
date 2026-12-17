@@ -1,4 +1,4 @@
-import 'package:client_safety/src/common/evidence/data/api/kezin_evidence_media_api.dart';
+import 'package:client_safety/src/common/evidence/data/api/evidence_media_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EvidenceApiModule {
   @lazySingleton
-  KezinEvidenceMediaApi evidenceMediaApi(
+  EvidenceMediaApi evidenceMediaApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEvidenceMediaApi.new);
+  ) => apiClient.createGeneratedClient(EvidenceMediaApi.new);
 }

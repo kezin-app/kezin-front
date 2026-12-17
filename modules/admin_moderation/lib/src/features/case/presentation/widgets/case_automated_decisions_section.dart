@@ -43,16 +43,16 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final state = context.watch<AutomatedDecisionsBloc>().state;
     final failure = state.failure;
     final decisions = state.decisions;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseAutomatedTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           Text(
             l10n.caseAutomatedIntro,
@@ -64,8 +64,8 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             )
           else if (state.status.isLoading && decisions.isEmpty)
-            KezinProgress(
-              type: KezinProgressType.circular,
+            DsProgress(
+              type: DsProgressType.circular,
               semanticLabel: l10n.caseAutomatedLoading,
             )
           else if (failure != null && decisions.isEmpty && failure.isForbidden)
@@ -74,8 +74,8 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             )
           else if (failure != null && decisions.isEmpty)
-            KezinBanner(
-              tone: KezinBannerTone.error,
+            DsBanner(
+              tone: DsBannerTone.error,
               title: l10n.caseAutomatedErrorTitle,
               message: l10n.caseAutomatedErrorDescription,
               primaryActionLabel: l10n.caseRetry,
@@ -84,12 +84,12 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
               ),
             )
           else
-            KezinCaseTimeline(
+            CaseTimeline(
               label: l10n.caseAutomatedListLabel,
               emptyLabel: l10n.caseAutomatedEmpty,
               entries: [
                 for (final decision in decisions)
-                  KezinCaseTimelineEntry(
+                  CaseTimelineEntry(
                     statusLabel: l10n.caseAutomatedLine(
                       decision.type.label(l10n),
                       decision.isLifted
@@ -100,10 +100,10 @@ class CaseAutomatedDecisionsSection extends StatelessWidget {
                     detailLabel: _metricOf(l10n, decision),
                     detailLabels: _linesOf(l10n, decision),
                     trailing: _canLift && !decision.isLifted
-                        ? KezinButton(
+                        ? DsButton(
                             label: l10n.caseAutomatedLift,
-                            type: KezinButtonType.text,
-                            size: KezinButtonSize.small,
+                            type: DsButtonType.text,
+                            size: DsButtonSize.small,
                             expand: false,
                             semanticLabel: l10n.caseAutomatedLiftSemantics(
                               decision.type.label(l10n),

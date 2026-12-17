@@ -43,7 +43,7 @@ class LegalDocumentScreen extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: KezinAppBar(title: context.l10n.legalDocumentTitle),
+      appBar: DsAppBar(title: context.l10n.legalDocumentTitle),
       body: SafeArea(
         child: BlocConsumer<LegalDocumentBloc, LegalDocumentState>(
           listenWhen: (previous, current) =>
@@ -51,10 +51,10 @@ class LegalDocumentScreen extends StatelessWidget implements AutoRouteWrapper {
           listener: (context, state) {
             final failure = state.languageFailure;
             if (failure == null) return;
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: failure.messageTextOrDefault(context),
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
           },
           builder: (context, state) {

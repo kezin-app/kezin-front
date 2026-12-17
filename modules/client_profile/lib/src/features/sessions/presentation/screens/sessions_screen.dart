@@ -47,7 +47,7 @@ class SessionsScreen extends StatelessWidget
       builder: (context, state) {
         final loaded = state.listStatus.isSuccess || state.sessions.isNotEmpty;
         return Scaffold(
-          appBar: KezinAppBar(title: context.l10n.sessionsTitle),
+          appBar: DsAppBar(title: context.l10n.sessionsTitle),
           body: loaded
               ? _SessionsList(state: state)
               : _LoadState(
@@ -98,17 +98,15 @@ class _LoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.ownProfileLoadingTitle,
         description: l10n.ownProfileLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,
@@ -136,17 +134,17 @@ class _SessionsList extends StatelessWidget {
         if (session.isCurrent) session,
     ];
     final others = state.others;
-    return KezinRefreshIndicator(
+    return DsRefreshIndicator(
       onRefresh: () async {
         bloc.add(const SessionsEvent.refreshed());
         await bloc.stream.firstWhere((state) => !state.listStatus.isLoading);
       },
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.all(DsSpacing.spacing16),
         children: [
           if (current.isNotEmpty)
-            KezinListGroup(
+            DsListGroup(
               children: [
                 for (final session in current)
                   _SessionRow(
@@ -156,14 +154,14 @@ class _SessionsList extends StatelessWidget {
                   ),
               ],
             ),
-          const SizedBox(height: KezinSpacing.spacing24),
-          KezinListGroup(
+          const SizedBox(height: DsSpacing.spacing24),
+          DsListGroup(
             children: [
               if (others.isEmpty)
-                KezinSettingsRow(
+                DsSettingsRow(
                   title: l10n.sessionsOthersEmptyTitle,
                   description: l10n.sessionsOthersEmptyDescription,
-                  accessory: KezinSettingsAccessory.none,
+                  accessory: DsSettingsAccessory.none,
                 )
               else
                 for (final session in others)
@@ -174,12 +172,12 @@ class _SessionsList extends StatelessWidget {
                   ),
             ],
           ),
-          const SizedBox(height: KezinSpacing.spacing24),
-          KezinListGroup(
+          const SizedBox(height: DsSpacing.spacing24),
+          DsListGroup(
             children: [
-              KezinListAction(
+              DsListAction(
                 title: l10n.revokeOthers,
-                tone: KezinActionTone.destructive,
+                tone: DsActionTone.destructive,
                 onPressed: others.isEmpty || state.busy
                     ? null
                     : () => unawaited(_confirmOthers(context)),
@@ -233,7 +231,7 @@ class _SessionsList extends StatelessWidget {
 }
 
 /// One device in the list; the revoke action is inert while one runs.
-class _SessionRow extends StatelessWidget implements KezinGroupedRow {
+class _SessionRow extends StatelessWidget implements DsGroupedRow {
   const _SessionRow({
     required this.session,
     required this.busy,

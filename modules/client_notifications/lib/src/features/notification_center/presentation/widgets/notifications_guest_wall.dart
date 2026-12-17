@@ -16,13 +16,13 @@ class NotificationsGuestWall extends StatelessWidget {
       title: l10n.notificationsWallTitle,
       description: l10n.notificationsWallDescription,
       benefits: [
-        (icon: KezinIcons.clock, label: l10n.notificationsWallBenefitChanges),
+        (icon: DsIcons.clock, label: l10n.notificationsWallBenefitChanges),
         (
-          icon: KezinIcons.chatsOutline,
+          icon: DsIcons.chatsOutline,
           label: l10n.notificationsWallBenefitReplies,
         ),
         (
-          icon: KezinIcons.person,
+          icon: DsIcons.person,
           label: l10n.notificationsWallBenefitInvitations,
         ),
       ],

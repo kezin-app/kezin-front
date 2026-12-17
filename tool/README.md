@@ -25,7 +25,7 @@ holds a brand value from `config/brand/brand.<flavor>.json`, and nothing else:
   notification title of `firebase-messaging-sw.js`, the two maskable icons
   copied from `config/brand/admin/`, and the rounded icons and favicon
   derived from them);
-- the design-system palette values (`kezin_palette.g.dart`, from the `Schemes`
+- the design-system palette values (`ds_palette.g.dart`, from the `Schemes`
   group of `config/design/Light.tokens.json` and `Dark.tokens.json`; the
   palette class itself is hand-written);
 - the font copies in `modules/design_system/assets/fonts/`, from

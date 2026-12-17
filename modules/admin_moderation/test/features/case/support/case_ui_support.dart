@@ -37,13 +37,13 @@ AdminModerationLocalizations l10nOf(Locale locale) =>
 
 /// A design-system button with [label].
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 /// The back action above the title of a page opened from another one.
 Finder backAction(Locale locale) => find.descendant(
-  of: find.byType(KezinAdminPageHeader),
+  of: find.byType(AdminPageHeader),
   matching: find.text(lookupSharedLocalizations(locale).adminPageBack),
 );
 
@@ -53,8 +53,8 @@ Finder dialogButton(String label) =>
 
 /// The open dialog, whatever its result type.
 Finder openDialog() => find.byWidgetPredicate(
-  (widget) => widget.runtimeType.toString().startsWith('KezinDialog<'),
-  description: 'a KezinDialog',
+  (widget) => widget.runtimeType.toString().startsWith('DsDialog<'),
+  description: 'a DsDialog',
 );
 
 /// Case ids of the fake seed (`FakeReportSeed`).
@@ -223,8 +223,8 @@ Future<void> choose(WidgetTester tester, Finder field, String option) async {
 }
 
 Finder selectField(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinSelectField && widget.label == label,
-  description: 'KezinSelectField "$label"',
+  (widget) => widget is DsSelectField && widget.label == label,
+  description: 'DsSelectField "$label"',
 );
 
 /// The text input of the open dialog that is the [index]th text area.
@@ -232,14 +232,14 @@ Finder dialogTextArea(int index) => find
     .descendant(
       of: find.descendant(
         of: openDialog(),
-        matching: find.byType(KezinTextArea),
+        matching: find.byType(DsTextArea),
       ),
       matching: find.byType(EditableText),
     )
     .at(index);
 
 bool isDisabled(WidgetTester tester, Finder button) =>
-    (tester.widget(button) as KezinButton).onPressed == null;
+    (tester.widget(button) as DsButton).onPressed == null;
 
 /// Longer than `settleAdmin`: the fakes of a decision read the case again
 /// (300 ms each) before they answer, and the page reloads after it.

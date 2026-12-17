@@ -34,12 +34,12 @@ class PlaceActionsCell extends StatelessWidget {
         ? l10n.placesRestore
         : l10n.placesArchive;
     if (canManage && compact) {
-      return KezinTableCell.actions([
-        KezinTableRowMenu(
+      return DsTableCell.actions([
+        DsTableRowMenu(
           semanticLabel: l10n.placesActionsSemantics(place.name),
           items: [
-            KezinMenuItem(label: l10n.placesEdit, onSelected: onOpen),
-            KezinMenuItem(
+            DsMenuItem(label: l10n.placesEdit, onSelected: onOpen),
+            DsMenuItem(
               label: changeLabel,
               onSelected: () => onChange(target),
             ),
@@ -47,11 +47,11 @@ class PlaceActionsCell extends StatelessWidget {
         ),
       ]);
     }
-    return KezinTableCell.actions([
-      KezinButton(
+    return DsTableCell.actions([
+      DsButton(
         label: canManage ? l10n.placesEdit : l10n.placesView,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
+        type: DsButtonType.outlined,
+        size: DsButtonSize.small,
         expand: false,
         semanticLabel: canManage
             ? l10n.placesEditSemantics(place.name)
@@ -59,10 +59,10 @@ class PlaceActionsCell extends StatelessWidget {
         onPressed: onOpen,
       ),
       if (canManage)
-        KezinButton(
+        DsButton(
           label: changeLabel,
-          type: KezinButtonType.outlined,
-          size: KezinButtonSize.small,
+          type: DsButtonType.outlined,
+          size: DsButtonSize.small,
           expand: false,
           semanticLabel: place.isArchived
               ? l10n.placesRestoreSemantics(place.name)

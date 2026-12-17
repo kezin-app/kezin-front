@@ -7,7 +7,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_list_ite
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// Turns cases of a list into the texts of `KezinCaseListRow`s. The
+/// Turns cases of a list into the texts of `CaseListRow`s. The
 /// deadline is the case's own `due_at` from the server written as a local
 /// date and time and as a distance from [now]; the list item carries no
 /// overdue flag, so no marker is drawn here (open question for the architect
@@ -18,15 +18,15 @@ class CaseRowMapper {
   final AdminModerationLocalizations l10n;
   final DateTime now;
 
-  List<KezinCaseListRow> rows(List<CaseListItem> items) => [
+  List<CaseListRow> rows(List<CaseListItem> items) => [
     for (final item in items) row(item),
   ];
 
-  KezinCaseListRow row(CaseListItem item) {
+  CaseListRow row(CaseListItem item) {
     final severity = item.severity;
     final reporter = item.reporter;
     final time = ReportTimeFormatter(l10n: l10n, now: now);
-    return KezinCaseListRow(
+    return CaseListRow(
       id: item.caseId,
       caseNumberLabel: item.caseNumber,
       caseKindLabel: item.kind.label(l10n),

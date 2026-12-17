@@ -15,7 +15,7 @@ List<EventPageHeaderLabel> eventHeaderLabels(
   final l10n = context.l10n;
   final category = event.categoryName;
   final restriction = event.restrictionLabel;
-  const neutral = KezinStatusTone.neutral;
+  const neutral = DsStatusTone.neutral;
   return [
     if (event.state == EventLifecycle.completed)
       (label: l10n.eventPageEnded, tone: neutral),
@@ -26,7 +26,7 @@ List<EventPageHeaderLabel> eventHeaderLabels(
     if (event.state == EventLifecycle.draft)
       (label: l10n.eventPageReturnedToDraft, tone: neutral),
     if (event.state == EventLifecycle.cancelled)
-      (label: l10n.eventPageCancelled, tone: KezinStatusTone.error),
+      (label: l10n.eventPageCancelled, tone: DsStatusTone.error),
     if (category != null && category.isNotEmpty)
       (label: category, tone: neutral),
     if (restriction != null && restriction.isNotEmpty)

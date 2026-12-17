@@ -43,12 +43,12 @@ void main() {
     expect(find.text('Case C-2026-0412'), findsOneWidget);
     expect(find.text('Target as it was reported'), findsOneWidget);
     expect(find.text('Sunset yoga'), findsWidgets);
-    expect(find.byType(KezinQueueTable), findsNothing);
+    expect(find.byType(QueueTable), findsNothing);
 
     await tester.tap(find.text('Back'));
     await _wait(tester);
 
-    expect(find.byType(KezinQueueTable), findsOneWidget);
+    expect(find.byType(QueueTable), findsOneWidget);
     expect(find.text('Case C-2026-0412'), findsNothing);
   });
 
@@ -97,12 +97,12 @@ void main() {
     await tester.tap(find.text('Moderation'));
     await _wait(tester);
     expect(find.text('Case C-2026-0412'), findsOneWidget);
-    expect(find.byType(KezinQueueTable), findsNothing);
+    expect(find.byType(QueueTable), findsNothing);
 
     // Selecting the section already shown goes back to its first screen.
     await tester.tap(find.text('Moderation'));
     await _wait(tester);
-    expect(find.byType(KezinQueueTable), findsOneWidget);
+    expect(find.byType(QueueTable), findsOneWidget);
     expect(find.text('Case C-2026-0412'), findsNothing);
   });
 
@@ -178,8 +178,8 @@ void main() {
     expect(find.text('Earlier cases of the reporter'), findsOneWidget);
 
     // The first earlier case listed for the reporter, never the case itself.
-    final table = tester.widget<KezinCaseListTable>(
-      find.byType(KezinCaseListTable).first,
+    final table = tester.widget<CaseListTable>(
+      find.byType(CaseListTable).first,
     );
     expect(table.rows, isNotEmpty);
     final next = table.rows.first.caseNumberLabel;

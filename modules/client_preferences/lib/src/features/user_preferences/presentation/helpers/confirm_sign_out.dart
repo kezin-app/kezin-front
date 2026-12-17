@@ -8,13 +8,13 @@ import 'package:material_ui/material_ui.dart';
 /// to the shell (BRQ-01 FR-010). Needs a [CoreNavigationBloc] above it.
 Future<void> confirmSignOut(BuildContext context) async {
   final l10n = context.l10n;
-  final accepted = await KezinAlert.show<bool>(
+  final accepted = await DsAlert.show<bool>(
     context,
     title: l10n.settingsSignOutDialogTitle,
     description: l10n.settingsSignOutDialogMessage,
-    tone: KezinOverlayTone.warning,
-    primaryAction: KezinOverlayAction(label: l10n.settingsSignOut, value: true),
-    secondaryAction: KezinOverlayAction(label: l10n.dismiss, value: false),
+    tone: DsOverlayTone.warning,
+    primaryAction: DsOverlayAction(label: l10n.settingsSignOut, value: true),
+    secondaryAction: DsOverlayAction(label: l10n.dismiss, value: false),
   );
   if ((accepted ?? false) && context.mounted) {
     context.read<CoreNavigationBloc>().add(

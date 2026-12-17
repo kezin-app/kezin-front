@@ -16,10 +16,10 @@ class PhotoAccessDeniedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: KezinAppBar(title: l10n.photoAccessTitle),
+      appBar: DsAppBar(title: l10n.photoAccessTitle),
       body: SafeArea(
-        child: KezinAnswerPage(
-          status: KezinAnswerPageStatus.empty,
+        child: DsAnswerPage(
+          status: DsAnswerPageStatus.empty,
           illustration: StatusIllustration.empty,
           title: l10n.photoAccessTitle,
           description: l10n.photoAccessDescription,

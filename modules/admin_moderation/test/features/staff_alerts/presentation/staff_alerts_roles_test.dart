@@ -77,7 +77,7 @@ void main() {
         'Open case links',
         brq: 'BRQ-13 A2, AC3',
         when: AdminStaffRole.values.toSet(),
-        finder: () => find.widgetWithText(KezinButton, l10n.staffAlertOpenCase),
+        finder: () => find.widgetWithText(DsButton, l10n.staffAlertOpenCase),
       ),
       ShownWhen(
         'Open age reviews link',
@@ -88,27 +88,27 @@ void main() {
           AdminStaffRole.moderator,
         },
         finder: () =>
-            find.widgetWithText(KezinButton, l10n.staffAlertOpenAgeReviews),
+            find.widgetWithText(DsButton, l10n.staffAlertOpenAgeReviews),
       ),
       ShownWhen(
         'Open incident link',
         brq: 'BRQ-13 4.2, A17 (incidents: admin only)',
         when: admins,
         finder: () =>
-            find.widgetWithText(KezinButton, l10n.staffAlertOpenIncident),
+            find.widgetWithText(DsButton, l10n.staffAlertOpenIncident),
       ),
       ShownWhen(
         'Open user count link',
         brq: 'BRQ-13 A13 (user counter: admin only)',
         when: admins,
         finder: () =>
-            find.widgetWithText(KezinButton, l10n.staffAlertOpenUserCount),
+            find.widgetWithText(DsButton, l10n.staffAlertOpenUserCount),
       ),
       ShownWhen(
         'the emergency admin alert (Mark as read, no link)',
         brq: 'BRQ-13 4.2, AC13 (the founder is notified)',
         when: const {AdminStaffRole.superAdmin},
-        finder: () => find.widgetWithText(KezinButton, l10n.staffAlertMarkRead),
+        finder: () => find.widgetWithText(DsButton, l10n.staffAlertMarkRead),
       ),
     ];
     for (final role in AdminStaffRole.values) {
@@ -139,15 +139,15 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.widgetWithText(KezinButton, l10n.staffAlertOpenCase),
+          find.widgetWithText(DsButton, l10n.staffAlertOpenCase),
           findsNWidgets(expected.openCase),
         );
         expect(
-          find.widgetWithText(KezinButton, l10n.staffAlertOpenAgeReviews),
+          find.widgetWithText(DsButton, l10n.staffAlertOpenAgeReviews),
           findsNWidgets(expected.openAgeReviews),
         );
         expect(
-          find.widgetWithText(KezinButton, l10n.staffAlertMarkRead),
+          find.widgetWithText(DsButton, l10n.staffAlertMarkRead),
           findsNWidgets(expected.markRead),
         );
         expect(find.byType(AdminNotAvailableState), findsNothing);

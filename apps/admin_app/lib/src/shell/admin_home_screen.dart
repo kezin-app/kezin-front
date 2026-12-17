@@ -12,7 +12,7 @@ class AdminHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: KezinStateView(
+    child: DsStateView(
       illustration: StatusIllustration.empty,
       title: context.l10n.homeEmptyTitle,
       description: context.l10n.homeEmptyDescription,

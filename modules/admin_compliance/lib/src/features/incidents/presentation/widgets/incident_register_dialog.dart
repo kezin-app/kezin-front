@@ -21,7 +21,7 @@ abstract final class IncidentRegisterDialog {
   static Future<Incident?> show(BuildContext context) async {
     final bloc = sl<RegisterIncidentBloc>();
     try {
-      return await KezinDialog.show<Incident>(
+      return await DsDialog.show<Incident>(
         context,
         builder: (_) => BlocProvider.value(
           value: bloc,
@@ -177,23 +177,23 @@ class _IncidentRegisterDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<Incident>(
+          child: DsDialog<Incident>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.incidentRegisterTitle,
             description: l10n.incidentRegisterDescription,
-            length: KezinDialogLength.long,
-            primaryAction: KezinOverlayAction<Incident>(
+            length: DsDialogLength.long,
+            primaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentRegisterSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<Incident>(
+            secondaryAction: DsOverlayAction<Incident>(
               label: l10n.incidentRegisterCancel,
               enabled: !busy,
               closes: false,
@@ -201,9 +201,9 @@ class _IncidentRegisterDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentFieldTitle,
                   controller: _title,
                   required: true,
@@ -214,7 +214,7 @@ class _IncidentRegisterDialogContentState
                   maxLength: IncidentRules.titleMax,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentFieldDescription,
                   controller: _description,
                   required: true,
@@ -227,10 +227,10 @@ class _IncidentRegisterDialogContentState
                 ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: DsSpacing.spacing16,
                   children: [
                     Expanded(
-                      child: KezinDateField(
+                      child: DsDateField(
                         label: l10n.incidentFieldDiscoveredDate,
                         value: _date,
                         firstDate: DateTime(_now.year - 2),
@@ -248,7 +248,7 @@ class _IncidentRegisterDialogContentState
                       ),
                     ),
                     Expanded(
-                      child: KezinTimeField(
+                      child: DsTimeField(
                         label: l10n.incidentFieldDiscoveredTime,
                         value: _time,
                         confirmLabel: l10n.incidentRegisterConfirm,
@@ -260,7 +260,7 @@ class _IncidentRegisterDialogContentState
                     ),
                   ],
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentFieldResponsible,
                   controller: _responsible,
                   required: true,
@@ -270,7 +270,7 @@ class _IncidentRegisterDialogContentState
                   maxLength: IncidentRules.responsibleMax,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentFieldSystems,
                   controller: _systems,
                   required: true,
@@ -280,7 +280,7 @@ class _IncidentRegisterDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentFieldCategories,
                   controller: _categories,
                   helperText: l10n.incidentFieldCategoriesHelper,
@@ -289,7 +289,7 @@ class _IncidentRegisterDialogContentState
                       : null,
                   availability: availability,
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.incidentFieldSubjects,
                   controller: _subjects,
                   helperText: l10n.incidentFieldSubjectsHelper,
@@ -299,7 +299,7 @@ class _IncidentRegisterDialogContentState
                   keyboardType: TextInputType.number,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.incidentFieldConsequences,
                   controller: _consequences,
                   errorText: _errors.contains(_Field.consequences)
@@ -309,8 +309,8 @@ class _IncidentRegisterDialogContentState
                   availability: availability,
                 ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.incidentErrorTitle,
                     message: _failureMessage,
                   ),

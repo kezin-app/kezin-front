@@ -113,7 +113,7 @@ class _EventEditorWhenSheetState extends State<EventEditorWhenSheet> {
             title: l10n.eventEditorSectionWhen,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing24,
+              spacing: DsSpacing.spacing24,
               children: [
                 EventEditorWhenRow(
                   label: l10n.eventEditorStart,
@@ -184,10 +184,10 @@ class _EventEditorWhenSheetState extends State<EventEditorWhenSheet> {
                   onTimeCompleted: _endTime.unfocus,
                 ),
                 if (schedule.startsWithinHour)
-                  KezinBanner(
+                  DsBanner(
                     title: l10n.eventEditorSoonTitle,
                     message: l10n.eventEditorSoonMessage,
-                    tone: KezinBannerTone.warning,
+                    tone: DsBannerTone.warning,
                   ),
                 const EventEditorPlaceClosedBanner(),
                 EventEditorSheetNote(l10n.eventEditorWhenCaption),
@@ -237,7 +237,7 @@ class EventEditorWhenRow extends StatelessWidget {
   final String? dateError;
   final String? timeError;
   final String timePickerTitle;
-  final ValueChanged<KezinDayMonth?> onDateTyped;
+  final ValueChanged<DsDayMonth?> onDateTyped;
   final ValueChanged<DateTime> onDatePicked;
   final ValueChanged<DraftClock?> onTime;
   final VoidCallback onDateCompleted;
@@ -251,15 +251,15 @@ class EventEditorWhenRow extends StatelessWidget {
     final time = this.time;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         EventEditorSheetLabel(label),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing12,
+          spacing: DsSpacing.spacing12,
           children: [
             Expanded(
-              child: KezinDateField(
+              child: DsDateField(
                 label: l10n.eventEditorDateLabel,
                 value: date,
                 withYear: false,
@@ -283,7 +283,7 @@ class EventEditorWhenRow extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: KezinTimeField(
+              child: DsTimeField(
                 label: l10n.eventEditorTimeLabel,
                 value: time == null
                     ? null
@@ -338,10 +338,10 @@ class EventEditorPlaceClosedBanner extends StatelessWidget {
           original.location?.placeId == closed.id &&
           original.startAt == startAt,
     );
-    return KezinBanner(
+    return DsBanner(
       title: warning.title,
       message: warning.message,
-      tone: KezinBannerTone.warning,
+      tone: DsBannerTone.warning,
     );
   }
 }

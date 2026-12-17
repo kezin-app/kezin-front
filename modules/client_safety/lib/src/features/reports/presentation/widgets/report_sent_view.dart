@@ -33,9 +33,9 @@ class ReportSentView extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat.yMMMMd(locale).format(receipt.dueAt.toLocal());
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
-        KezinReportSent(
+        ReportSent(
           title: receipt.isExisting
               ? l10n.reportSentExistingTitle
               : l10n.reportSentTitle,

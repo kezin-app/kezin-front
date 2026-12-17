@@ -28,7 +28,7 @@ void main() {
     late int contentInits;
 
     Widget host() => MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,

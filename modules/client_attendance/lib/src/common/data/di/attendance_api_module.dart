@@ -1,4 +1,4 @@
-import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart';
+import 'package:client_attendance/src/common/attendance/data/api/attendance_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class AttendanceApiModule {
   @lazySingleton
-  KezinAttendanceApi attendanceApi(
+  AttendanceApi attendanceApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinAttendanceApi.new);
+  ) => apiClient.createGeneratedClient(AttendanceApi.new);
 }

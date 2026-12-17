@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
+import 'package:client_auth/src/features/app_update/data/api/app_config_api.dart';
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart';
 import 'package:client_auth/src/features/app_update/data/repositories/app_config_repository_impl.dart';
 import 'package:client_auth/src/features/app_update/data/storage/local_app_update_dismissal_store.dart';

@@ -1,8 +1,8 @@
 import 'package:design_system/ui_desktop.dart';
+import 'package:design_system_widgetbook/src/base/desktop/upload/desktop_upload_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/desktop/upload/desktop_upload_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
@@ -15,7 +15,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -50,7 +50,7 @@ void main() {
     for (final MapEntry(key: name, value: (status, dragOver))
         in DesktopUploadFolder.fileVariants.entries) {
       await pumpCatalogue(tester, path('FileUpload', name));
-      final upload = first<KezinFileUpload>(tester);
+      final upload = first<DsFileUpload>(tester);
       expect(upload.status, status, reason: name);
       expect(upload.dragOver, dragOver, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -58,7 +58,7 @@ void main() {
     for (final MapEntry(key: name, value: status)
         in DesktopUploadFolder.photoVariants.entries) {
       await pumpCatalogue(tester, path('PhotoUpload', name));
-      expect(first<KezinDesktopPhotoUpload>(tester).status, status);
+      expect(first<DsDesktopPhotoUpload>(tester).status, status);
       await tester.pumpWidget(const SizedBox.shrink());
     }
   });

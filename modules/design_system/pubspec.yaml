@@ -30,9 +30,9 @@ dev_dependencies:
 index_generator:
   exclude:
     - "**.g.dart"
-    - "src/foundation/theme/kezin_color_scheme.dart"
-    - "src/foundation/theme/kezin_component_themes.dart"
-    - "src/foundation/theme/kezin_text_theme.dart"
+    - "src/foundation/theme/ds_color_scheme.dart"
+    - "src/foundation/theme/ds_component_themes.dart"
+    - "src/foundation/theme/ds_text_theme.dart"
     - "src/**/internal/**"
   libraries:
     - directory_path: lib
@@ -55,7 +55,7 @@ flutter:
   assets:
     - assets/brand/
     - assets/icons/country_flags/
-    - assets/icons/kezin/
+    - assets/icons/ds/
 
   fonts:
     - family: Roboto

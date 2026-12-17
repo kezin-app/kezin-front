@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/pickers/internal/kezin_calendar_day.dart';
+import 'package:design_system/src/common/pickers/internal/ds_calendar_day.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +30,7 @@ Future<void> pumpPickerApp(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         DesignSystemLocalizations.delegate,
@@ -75,24 +75,24 @@ Future<void> pumpPickerApp(
 /// The calendar day cell showing [day] (the first one when two months
 /// show it).
 Finder dayCell(int day) => find
-    .ancestor(of: find.text('$day'), matching: find.byType(KezinCalendarDay))
+    .ancestor(of: find.text('$day'), matching: find.byType(DsCalendarDay))
     .first;
 
-KezinCalendarDay dayWidget(WidgetTester tester, int day) =>
-    tester.widget<KezinCalendarDay>(dayCell(day));
+DsCalendarDay dayWidget(WidgetTester tester, int day) =>
+    tester.widget<DsCalendarDay>(dayCell(day));
 
 /// The day carrying the keyboard focus ring, or null.
 String? focusedDay(WidgetTester tester) {
-  for (final day in tester.widgetList<KezinCalendarDay>(
-    find.byType(KezinCalendarDay),
+  for (final day in tester.widgetList<DsCalendarDay>(
+    find.byType(DsCalendarDay),
   )) {
     if (day.focused) return day.label;
   }
   return null;
 }
 
-KezinButton buttonLabelled(WidgetTester tester, String label) =>
-    tester.widget<KezinButton>(find.widgetWithText(KezinButton, label));
+DsButton buttonLabelled(WidgetTester tester, String label) =>
+    tester.widget<DsButton>(find.widgetWithText(DsButton, label));
 
 /// Focuses the opener, opens the overlay, closes it with Escape and checks
 /// that focus is back on the opener.

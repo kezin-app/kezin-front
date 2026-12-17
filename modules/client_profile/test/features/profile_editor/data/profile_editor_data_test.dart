@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/profile_editor/data/api/kezin_profile_editor_api.dart';
+import 'package:client_profile/src/features/profile_editor/data/api/profile_editor_api.dart';
 import 'package:client_profile/src/features/profile_editor/data/datasources/profile_editor_remote_data_source.dart';
 import 'package:client_profile/src/features/profile_editor/data/repositories/profile_editor_repository_impl.dart';
 import 'package:client_profile/src/features/profile_editor/domain/failures/catalog_item_invalid_failure.dart';

@@ -53,15 +53,15 @@ class EventMetricsTable extends StatelessWidget {
       label: isAttendance
           ? l10n.metricsAttendanceTableLabel
           : l10n.metricsFillTableLabel,
-      child: KezinTable<EventMetric>(
+      child: DsTable<EventMetric>(
         rows: events,
         loading: loading,
-        empty: KezinTableMessage(
+        empty: DsTableMessage(
           title: l10n.metricsEventsEmptyTitle,
           description: l10n.metricsEmptyDescription,
         ),
         pagination: pagination,
-        header: KezinTableHeader(
+        header: DsTableHeader(
           title: isAttendance
               ? l10n.metricsAttendanceTitle
               : l10n.metricsFillTitle,
@@ -70,10 +70,10 @@ class EventMetricsTable extends StatelessWidget {
               : l10n.metricsFillDescription,
           actions: [
             if (onExport != null)
-              KezinButton(
+              DsButton(
                 label: l10n.metricsExportCsv,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
+                type: DsButtonType.outlined,
+                size: DsButtonSize.small,
                 expand: false,
                 loading: exporting,
                 semanticLabel: l10n.metricsExportEventsSemantics,
@@ -82,11 +82,11 @@ class EventMetricsTable extends StatelessWidget {
           ],
         ),
         columns: [
-          KezinTableColumn<EventMetric>(
+          DsTableColumn<EventMetric>(
             label: l10n.metricsColumnEvent,
             width: 320,
             flex: 1,
-            cellBuilder: (context, row) => KezinTableCell.text(
+            cellBuilder: (context, row) => DsTableCell.text(
               row.eventId,
               secondary: l10n.metricsEventDetails(
                 row.type.label(l10n),
@@ -94,68 +94,68 @@ class EventMetricsTable extends StatelessWidget {
               ),
             ),
           ),
-          KezinTableColumn<EventMetric>(
+          DsTableColumn<EventMetric>(
             label: l10n.metricsColumnStart,
             width: 152,
             cellBuilder: (context, row) =>
-                KezinTableCell.text(format.date(row.startAt.toLocal())),
+                DsTableCell.text(format.date(row.startAt.toLocal())),
           ),
-          KezinTableColumn<EventMetric>(
+          DsTableColumn<EventMetric>(
             label: l10n.metricsColumnRecording,
             width: 192,
-            cellBuilder: (context, row) => KezinTableCell.status(
-              KezinStatusLabel(label: row.recordingStatus.label(l10n)),
+            cellBuilder: (context, row) => DsTableCell.status(
+              DsStatusLabel(label: row.recordingStatus.label(l10n)),
             ),
           ),
           if (isAttendance) ...[
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnRecords,
               width: 144,
-              alignment: KezinTableAlignment.end,
-              cellBuilder: (context, row) => KezinTableCell.text(
+              alignment: DsTableAlignment.end,
+              cellBuilder: (context, row) => DsTableCell.text(
                 row.recordingStatus == MetricsRecordingStatus.recorded
                     ? format.count(row.participantRecords)
                     : l10n.analyticsNone,
               ),
             ),
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnConfirmations,
               width: 152,
-              alignment: KezinTableAlignment.end,
+              alignment: DsTableAlignment.end,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.optionalCount(row.confirmations)),
+                  DsTableCell.text(format.optionalCount(row.confirmations)),
             ),
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnAttendanceRate,
               width: 152,
-              alignment: KezinTableAlignment.end,
-              cellBuilder: (context, row) => KezinTableCell.text(
+              alignment: DsTableAlignment.end,
+              cellBuilder: (context, row) => DsTableCell.text(
                 row.recordingStatus == MetricsRecordingStatus.recorded
                     ? format.percent(row.attendanceRatePercent)
                     : l10n.analyticsNone,
               ),
             ),
           ] else ...[
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnAtStart,
               width: 152,
-              alignment: KezinTableAlignment.end,
-              cellBuilder: (context, row) => KezinTableCell.text(
+              alignment: DsTableAlignment.end,
+              cellBuilder: (context, row) => DsTableCell.text(
                 format.optionalCount(row.participantsAtStart),
               ),
             ),
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnCapacity,
               width: 144,
-              alignment: KezinTableAlignment.end,
+              alignment: DsTableAlignment.end,
               cellBuilder: (context, row) =>
-                  KezinTableCell.text(format.count(row.capacity)),
+                  DsTableCell.text(format.count(row.capacity)),
             ),
-            KezinTableColumn<EventMetric>(
+            DsTableColumn<EventMetric>(
               label: l10n.metricsColumnFillRate,
               width: 144,
-              alignment: KezinTableAlignment.end,
-              cellBuilder: (context, row) => KezinTableCell.text(
+              alignment: DsTableAlignment.end,
+              cellBuilder: (context, row) => DsTableCell.text(
                 row.recordingStatus == MetricsRecordingStatus.recorded
                     ? format.percent(row.fillRatePercent)
                     : l10n.analyticsNone,

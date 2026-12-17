@@ -4,7 +4,7 @@
 
 This is a Dart workspace. Executable targets live in
 `apps/client_app`, `apps/admin_app`, and `apps/widgetbook`; reusable packages
-live under `modules/`. `apps/widgetbook` (package `kezin_widgetbook`) is the
+live under `modules/`. `apps/widgetbook` (package `design_system_widgetbook`) is the
 web-only catalogue of the design system: every story that adds or changes a
 component registers its use case there.
 
@@ -27,7 +27,7 @@ component registers its use case there.
   brand value are generated from them by `make config`
   (`tool/generation/apply_config.dart`): `app_identity.xcconfig`, the iOS
   permission texts, the deep-link hosts, the admin web files, the palette
-  values `kezin_palette.g.dart` (from the Figma export) and the copies of the
+  values `ds_palette.g.dart` (from the Figma export) and the copies of the
   fonts in `design_system/assets/fonts/`. Never edit those by hand: edit the
   source (a brand file, the export, a font file in `config/design/fonts/`) and
   run `make config`.
@@ -87,13 +87,13 @@ hooks in `domain/contracts/`:
   (`dart run index_generator` in the package); the `shared` ones are
   written by hand.
 - Illustrations: the design system draws a scene but never owns one.
-  `KezinStateView`, `KezinAnswerPage`, `KezinIllustration`,
-  `KezinAuthHeroArt`, `KezinCoverArt` and `KezinImageViewer` take a
-  `KezinIllustrationArt` (asset bundle key plus the role map of the SVG) as a
-  parameter; `KezinRecoloredSvg` repaints the SVG in the current theme. A scene
+  `DsStateView`, `DsAnswerPage`, `DsIllustration`,
+  `DsAuthHeroArt`, `DsCoverArt` and `DsImageViewer` take a
+  `DsIllustrationArt` (asset bundle key plus the role map of the SVG) as a
+  parameter; `DsRecoloredSvg` repaints the SVG in the current theme. A scene
   lives in the module that shows it: one shown by a single feature module goes
   in that module's `assets/<module>/illustrations/` with an enum implementing
-  `KezinIllustrationArt` (`AccountStatusIllustration` in `client_profile`,
+  `DsIllustrationArt` (`AccountStatusIllustration` in `client_profile`,
   `AppUpdateIllustration` in `client_auth`); one shown by two or more modules
   goes in `modules/shared/assets/` (the generic set `StatusIllustration`, the
   auth hero art and the default cover art). The role maps (`IllustrationColors`,
@@ -197,22 +197,22 @@ members. Do not hand-edit `*.g.dart`, `*.freezed.dart`, or other generated files
 Keep user-facing text in the owning package's ARB files and access it through
 `context.l10n`; do not create handwritten localization message classes.
 When building UI, read theme-dependent values only through the public
-`BuildContext` extensions of `design_system`: `context.kezinColors`
-(`ColorScheme`), `context.kezinBrand` (`brand`, `onBrand`),
-`context.kezinText` (`TextTheme`), `context.kezinTextEmphasized` (the 15
-emphasized styles), `context.kezinElevations` (shadow lists `level0`–`level5`
-and `focusIndicator`), and `context.kezinAssets`. Read theme-independent
-values from the static token classes: `KezinSpacing.spacing16`,
-`KezinShape.medium` / `KezinShape.radiusMedium` / `KezinShape.shapeMedium`,
-`KezinSize.buttonMedium`, `KezinState.hover`, `KezinMotion.durationMedium` /
-`KezinMotion.easingStandard`, and `KezinFocus.width`. Apps build their theme
-only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
+`BuildContext` extensions of `design_system`: `context.dsColors`
+(`ColorScheme`), `context.dsBrand` (`brand`, `onBrand`),
+`context.dsText` (`TextTheme`), `context.dsTextEmphasized` (the 15
+emphasized styles), `context.dsElevations` (shadow lists `level0`–`level5`
+and `focusIndicator`), and `context.dsAssets`. Theme-independent
+values come from static classes such as `DsSpacing.spacing16`,
+`DsShape.medium` / `DsShape.radiusMedium` / `DsShape.shapeMedium`,
+`DsSize.buttonMedium`, `DsState.hover`, `DsMotion.durationMedium` /
+`DsMotion.easingStandard`, and `DsFocus.width`. Apps build their theme
+only with `DsTheme.light()` and `DsTheme.dark()`. Outside
 `modules/design_system/lib/src/foundation/{tokens,theme}` do not write `Color(0x…)`,
 `Colors.*`, `Theme.of(context)`, `ColorScheme.fromSeed`, or literal visual
 values; a role that is missing is added to Figma and to the tokens first.
 The palette values are never edited as hex: change the colors by replacing
 `config/design/Light.tokens.json` and `Dark.tokens.json` (the Figma export)
-and running `make config`; `KezinPalette` (the class) is hand-written.
+and running `make config`; `DsPalette` (the class) is hand-written.
 `dart run tool/validation/check_design_tokens.dart` (from the workspace;
 `--root <package>` or `--dependencies-of <package>` narrows it) scans the
 `lib/` of every workspace package, outside comments, for: `Color(` with a
@@ -220,7 +220,7 @@ literal argument (hex or decimal) and `Color.from…(` (allowed only in
 `modules/design_system/lib/src/foundation/tokens/`), `Colors.` (only in its
 `src/foundation/tokens/` and `src/foundation/theme/`), `Theme.of(` and
 `Theme.maybeOf(` (only in its `src/foundation/theme/` and
-`src/foundation/extensions/build_context_kezin_x.dart`),
+`src/foundation/extensions/build_context_ds_x.dart`),
 `Icons.` (anywhere), `fromSeed` and the retired names `DesignSpacingTokens`,
 `DesignRadiusTokens`, `designColors`, `designTextTheme` (nowhere). It skips
 `lib/gen/` (assets, fonts, gen-l10n output) and `*.g.dart`, `*.gr.dart`,
@@ -228,18 +228,18 @@ literal argument (hex or decimal) and `Color.from…(` (allowed only in
 deliberate exception carries `// design-tokens: allow` and a reason, on the
 line or on a comment line just above it. Other literal values are a review
 rule, not checked by the tool. `Icons.` (Material icons) is rejected everywhere.
-Icons come only from the design system: `KezinIcon(KezinIcons.arrowBack)`,
-one `KezinIcons` value per Figma `Shared/Icon/*` component. The glyph takes
+Icons come only from the design system: `DsIcon(DsIcons.arrowBack)`,
+one `DsIcons` value per Figma `Shared/Icon/*` component. The glyph takes
 its color and size from the parent `IconTheme` (or the `color` / `size`
-arguments; default size `KezinSize.icon`). Do not use Material `Icons.*`, an
+arguments; default size `DsSize.icon`). Do not use Material `Icons.*`, an
 icon font, or another icon set; a missing icon is added to Figma first, then
-exported as SVG to `modules/design_system/assets/icons/kezin/` and declared
-in `KezinIcons`.
+exported as SVG to `modules/design_system/assets/icons/ds/` and declared
+in `DsIcons`.
 Accessibility (NFR-06): an icon that is the only content of a control, or
 that carries meaning no text next to it says (a status, a warning), gets a
 `semanticLabel`; a decorative icon, or one next to a text that already says
 the same, gets none and stays out of semantics (the default). Icon-only
-actions use `KezinIconButton`, whose `semanticLabel` is required. Every
+actions use `DsIconButton`, whose `semanticLabel` is required. Every
 label comes from ARB through `context.l10n`, never a literal. An image
 passes its description as `alt` (for event photos the shared photo
 description, when present). Do not add a second tappable node for the same
@@ -257,14 +257,14 @@ Never write methods or functions that return a widget (e.g.
 `Widget _buildHeader()`); extract a widget class instead, `const` where
 possible. Strict, no exceptions except `build`, builder callbacks
 (`builder:`, `itemBuilder:`) and framework overrides.
-Pull to refresh uses one widget everywhere: `KezinRefreshIndicator` from
+Pull to refresh uses one widget everywhere: `DsRefreshIndicator` from
 `design_system`. Do not use `RefreshIndicator` (adaptive or not),
 `CupertinoSliverRefreshControl`, `CircularProgressIndicator` as a pull
 spinner, or a custom one, so every screen shows the same spinner. A screen
 whose header stays put while the page is pulled passes the header's height as
 `edgeOffset`.
-Dates and times are entered only with `KezinDateField`, `KezinDateRangeField`
-and `KezinTimeField` from `design_system`: text typed under a mask
+Dates and times are entered only with `DsDateField`, `DsDateRangeField`
+and `DsTimeField` from `design_system`: text typed under a mask
 (`ДД.ММ.ГГГГ` or `ДД.ММ`, `ЧЧ:ММ`) with the calendar or clock icon that opens
 the picker. Do not add a field that only opens a picker, or the Material
 pickers. `onChanged(null)` means the field holds no valid value, so a form

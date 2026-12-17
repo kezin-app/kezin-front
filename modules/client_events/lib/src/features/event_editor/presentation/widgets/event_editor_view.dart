@@ -51,8 +51,8 @@ class _EventEditorViewState extends State<EventEditorView> {
     if (target == null) return;
     Scrollable.ensureVisible(
       target,
-      duration: KezinMotion.durationMedium,
-      curve: KezinMotion.easingStandard,
+      duration: DsMotion.durationMedium,
+      curve: DsMotion.easingStandard,
     );
   }
 
@@ -72,12 +72,12 @@ class _EventEditorViewState extends State<EventEditorView> {
       },
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
-          horizontal: KezinSpacing.spacing16,
-          vertical: KezinSpacing.spacing24,
+          horizontal: DsSpacing.spacing16,
+          vertical: DsSpacing.spacing24,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
             EventEditorBanners(key: _top),
             EventEditorHeaderBlock(

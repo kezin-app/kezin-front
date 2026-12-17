@@ -19,7 +19,7 @@ final _l10n = l10nOf(const Locale('en'));
 FakeCallControl _calls() => FakeCallControl.instance;
 
 Finder _radio(String code) =>
-    find.widgetWithText(KezinRadio<ReportSeverity>, code);
+    find.widgetWithText(DsRadio<ReportSeverity>, code);
 
 void main() {
   group('screen states', () {
@@ -31,12 +31,12 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(_calls().calls(FakeCaseRemoteDataSource.getOp), 1);
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(find.text(_l10n.caseTitle('C-2026-0412')), findsNothing);
       _calls().release(FakeCaseRemoteDataSource.getOp);
       await settleAdmin(tester);
       expect(find.text(_l10n.caseTitle('C-2026-0412')), findsOneWidget);
-      expect(find.byType(KezinProgress), findsNothing);
+      expect(find.byType(DsProgress), findsNothing);
     });
 
     testWidgets('a missing case says so and offers Back', (tester) async {
@@ -388,7 +388,7 @@ void main() {
         'No violation found',
       );
       expect(find.text(_l10n.caseReplyBadFaithLabel), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNWidgets(2));
+      expect(find.byType(DsCheckbox), findsNWidgets(2));
       expect(find.byType(Switch), findsNothing);
     });
 

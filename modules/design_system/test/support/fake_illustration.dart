@@ -27,7 +27,7 @@ const fakeSvg = '''
 
 /// A test double for the art a module supplies: the design system holds
 /// no scene of its own.
-class FakeIllustration implements KezinIllustrationArt {
+class FakeIllustration implements DsIllustrationArt {
   const FakeIllustration([this.assetPath = fakeAssetPath]);
 
   @override
@@ -35,7 +35,7 @@ class FakeIllustration implements KezinIllustrationArt {
 
   @override
   Map<int, Color> colorsOf(BuildContext context) {
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     return {fakeInk: scheme.onSurface, fakeAccent: scheme.tertiaryContainer};
   }
 }

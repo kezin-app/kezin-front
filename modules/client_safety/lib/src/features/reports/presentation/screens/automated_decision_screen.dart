@@ -38,7 +38,7 @@ class AutomatedDecisionScreen extends StatelessWidget
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: KezinAppBar(title: context.l10n.automatedDecisionTitle),
+    appBar: DsAppBar(title: context.l10n.automatedDecisionTitle),
     body: SafeArea(
       child: BlocBuilder<AutomatedDecisionBloc, AutomatedDecisionState>(
         builder: (context, state) {
@@ -81,8 +81,8 @@ class _AutomatedDecisionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final locale = Localizations.localeOf(context).toLanguageTag();
     String day(DateTime date) =>
         DateFormat.yMMMd(locale).format(date.toLocal());
@@ -94,7 +94,7 @@ class _AutomatedDecisionView extends StatelessWidget {
     final appealStatus = value.appealStatus;
     final appealOutcome = l10n.appealOutcomeLabel(value.appealOutcome);
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Text(
           value.title,
@@ -111,7 +111,7 @@ class _AutomatedDecisionView extends StatelessWidget {
             l10n.decisionEndsOn(day(ends)),
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
-        const SizedBox(height: KezinSpacing.spacing16),
+        const SizedBox(height: DsSpacing.spacing16),
         Text(
           l10n.automatedDecisionWhatChanged,
           style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -121,7 +121,7 @@ class _AutomatedDecisionView extends StatelessWidget {
           style: text.bodyLarge?.copyWith(color: scheme.onSurface),
         ),
         if (metricLabel != null && comparison != null) ...[
-          const SizedBox(height: KezinSpacing.spacing16),
+          const SizedBox(height: DsSpacing.spacing16),
           Text(
             l10n.automatedDecisionWhy,
             style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -136,7 +136,7 @@ class _AutomatedDecisionView extends StatelessWidget {
           ),
         ],
         if (!value.isLifted) ...[
-          const SizedBox(height: KezinSpacing.spacing16),
+          const SizedBox(height: DsSpacing.spacing16),
           Text(
             l10n.automatedDecisionHowToLift,
             style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -147,7 +147,7 @@ class _AutomatedDecisionView extends StatelessWidget {
           ),
         ],
         if (appealCaseId != null) ...[
-          const SizedBox(height: KezinSpacing.spacing24),
+          const SizedBox(height: DsSpacing.spacing24),
           Text(
             l10n.automatedDecisionAppeal,
             style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -164,10 +164,10 @@ class _AutomatedDecisionView extends StatelessWidget {
               l10n.automatedDecisionReviewNote,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
-          const SizedBox(height: KezinSpacing.spacing8),
-          KezinButton(
+          const SizedBox(height: DsSpacing.spacing8),
+          DsButton(
             label: l10n.automatedDecisionOpenAppeal,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             onPressed: () => unawaited(
               context.router.pushPath(
                 ClientSafetyPaths.reportCaseOf(appealCaseId),
@@ -176,12 +176,12 @@ class _AutomatedDecisionView extends StatelessWidget {
           ),
         ] else if (value.canAppeal)
           Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
+            padding: const EdgeInsets.only(top: DsSpacing.spacing24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
-                KezinButton(
+                DsButton(
                   label: l10n.caseAppeal,
                   onPressed: () => unawaited(_appeal(context)),
                 ),

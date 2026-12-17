@@ -56,19 +56,19 @@ void main() {
   Future<void> enterNumber(WidgetTester tester) async {
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinPhoneField),
+        of: find.byType(DsPhoneField),
         matching: find.byType(EditableText),
       ),
       '7011234567',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Get code'));
+    await tester.tap(find.widgetWithText(DsButton, 'Get code'));
     await tester.pumpAndSettle();
   }
 
   Future<void> enterCode(WidgetTester tester, String code) async {
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinOtpInput),
+        of: find.byType(DsOtpInput),
         matching: find.byType(EditableText),
       ),
       code,
@@ -283,7 +283,7 @@ void main() {
       expect(find.text('Aigerim'), findsOneWidget);
       expect(find.textContaining('account of Aigerim'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.tap(find.widgetWithText(DsButton, 'Link and continue'));
       await tester.pumpAndSettle();
 
       verify(() => harness.repository.confirmLink(link.linkToken)).called(1);
@@ -300,7 +300,7 @@ void main() {
       );
       final result = await openLink(tester);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.tap(find.widgetWithText(DsButton, 'Link and continue'));
       await tester.pumpAndSettle();
 
       expect(await result, isTrue);
@@ -320,7 +320,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PhoneVerificationCodeScreen), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Continue'));
+      await tester.tap(find.widgetWithText(DsButton, 'Continue'));
       await tester.pumpAndSettle();
 
       verify(() => harness.repository.verify(any())).called(2);
@@ -330,7 +330,7 @@ void main() {
     testWidgets('Cancel: not verified, nothing linked', (tester) async {
       final result = await openLink(tester);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Cancel'));
+      await tester.tap(find.widgetWithText(DsButton, 'Cancel'));
       await tester.pumpAndSettle();
 
       expect(await result, isFalse);
@@ -346,7 +346,7 @@ void main() {
       );
       await openLink(tester);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.tap(find.widgetWithText(DsButton, 'Link and continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
 
@@ -369,7 +369,7 @@ void main() {
       );
       final result = await openLink(tester);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.tap(find.widgetWithText(DsButton, 'Link and continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
 

@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/location/data/api/kezin_catalog_districts_api.dart';
+import 'package:client_feed/src/common/location/data/api/catalog_districts_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class DistrictsApiModule {
   @lazySingleton
-  KezinCatalogDistrictsApi districtsApi(
+  CatalogDistrictsApi districtsApi(
     @Named('publicApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinCatalogDistrictsApi.new);
+  ) => apiClient.createGeneratedClient(CatalogDistrictsApi.new);
 }

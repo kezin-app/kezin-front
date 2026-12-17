@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_cancel/kezin_event_cancel_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_cancel/event_cancel_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EventCancelApiModule {
   @lazySingleton
-  KezinEventCancelApi eventCancelApi(
+  EventCancelApi eventCancelApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEventCancelApi.new);
+  ) => apiClient.createGeneratedClient(EventCancelApi.new);
 }

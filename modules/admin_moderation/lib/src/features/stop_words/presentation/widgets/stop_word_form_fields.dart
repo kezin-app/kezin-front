@@ -32,13 +32,13 @@ class StopWordFormFields extends StatelessWidget {
     final l10n = context.l10n;
     final onLanguageChanged = this.onLanguageChanged;
     final availability = busy
-        ? KezinFieldAvailability.disabled
-        : KezinFieldAvailability.enabled;
+        ? DsFieldAvailability.disabled
+        : DsFieldAvailability.enabled;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinTextField(
+        DsTextField(
           label: l10n.stopWordTermLabel,
           controller: term,
           required: true,
@@ -47,11 +47,11 @@ class StopWordFormFields extends StatelessWidget {
           maxLength: StopWordRules.termMaxLength,
           availability: availability,
         ),
-        KezinSelectField<StopWordLanguage>(
+        DsSelectField<StopWordLanguage>(
           label: l10n.stopWordLanguageLabel,
           options: [
             for (final value in StopWordLanguage.values)
-              KezinSelectOption(value: value, label: value.label(l10n)),
+              DsSelectOption(value: value, label: value.label(l10n)),
           ],
           value: language,
           required: true,
@@ -63,18 +63,18 @@ class StopWordFormFields extends StatelessWidget {
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             // The radio group carries this name for screen readers.
             ExcludeSemantics(
               child: Text(
                 l10n.stopWordSeverityLabel,
-                style: context.kezinText.titleMedium?.copyWith(
-                  color: context.kezinColors.onSurface,
+                style: context.dsText.titleMedium?.copyWith(
+                  color: context.dsColors.onSurface,
                 ),
               ),
             ),
-            KezinRadioGroup<StopWordSeverity>(
+            DsRadioGroup<StopWordSeverity>(
               groupValue: severity,
               semanticLabel: l10n.stopWordSeverityLabel,
               onChanged: (value) {
@@ -82,10 +82,10 @@ class StopWordFormFields extends StatelessWidget {
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
                 children: [
                   for (final value in StopWordSeverity.values)
-                    KezinRadio<StopWordSeverity>(
+                    DsRadio<StopWordSeverity>(
                       value: value,
                       label: value.label(l10n),
                       description: value.hint(l10n),

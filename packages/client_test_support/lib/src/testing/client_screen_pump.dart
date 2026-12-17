@@ -151,7 +151,7 @@ Future<ClientTestRouter> pumpClientRoutes(
             child: navigator ?? const SizedBox.shrink(),
           ),
           debugShowCheckedModeBanner: false,
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: locale,
           localizationsDelegates: clientTestLocalizationsDelegates,
           supportedLocales: clientTestLocales,

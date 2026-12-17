@@ -36,9 +36,9 @@ class CalendarSection extends StatelessWidget {
     final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinBanner(
+        DsBanner(
           title: l10n.calendarAppliesTitle,
           message: l10n.calendarAppliesMessage,
         ),
@@ -47,16 +47,16 @@ class CalendarSection extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.calendarTableLabel,
-            child: KezinTable<CalendarDay>(
+            child: DsTable<CalendarDay>(
               rows: state.items,
               loading: loading,
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: l10n.calendarEmptyTitle,
                 description: l10n.calendarEmptyDescription,
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -66,63 +66,63 @@ class CalendarSection extends StatelessWidget {
                       actionLabel: l10n.complianceRetry,
                       onAction: () => bloc.add(const CalendarRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
+              header: DsTableHeader(
                 title: l10n.calendarTitle,
                 description: l10n.calendarDescription,
                 recordCount: failure == null ? state.totalItems : null,
                 actions: [
                   if (state.canWrite)
-                    KezinButton(
+                    DsButton(
                       label: l10n.calendarMarkDay,
-                      size: KezinButtonSize.small,
+                      size: DsButtonSize.small,
                       expand: false,
                       onPressed: () => unawaited(_mark(context, null)),
                     ),
                 ],
               ),
               columns: [
-                KezinTableColumn<CalendarDay>(
+                DsTableColumn<CalendarDay>(
                   label: l10n.calendarColumnDay,
                   width: 152,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.date(row.day)),
+                      DsTableCell.text(format.date(row.day)),
                 ),
-                KezinTableColumn<CalendarDay>(
+                DsTableColumn<CalendarDay>(
                   label: l10n.calendarColumnState,
                   width: 192,
-                  cellBuilder: (context, row) => KezinTableCell.status(
-                    KezinStatusLabel(
+                  cellBuilder: (context, row) => DsTableCell.status(
+                    DsStatusLabel(
                       label: row.isWorkingDay
                           ? l10n.calendarWorking
                           : l10n.calendarNonWorking,
                       tone: row.isWorkingDay
-                          ? KezinStatusTone.success
-                          : KezinStatusTone.neutral,
+                          ? DsStatusTone.success
+                          : DsStatusTone.neutral,
                     ),
                   ),
                 ),
-                KezinTableColumn<CalendarDay>(
+                DsTableColumn<CalendarDay>(
                   label: l10n.calendarColumnNote,
                   width: 224,
                   flex: 1,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.note ?? l10n.complianceNone),
+                      DsTableCell.text(row.note ?? l10n.complianceNone),
                 ),
-                KezinTableColumn<CalendarDay>(
+                DsTableColumn<CalendarDay>(
                   label: l10n.appConfigUpdated,
                   width: 184,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.updatedAt)),
+                      DsTableCell.text(format.dateTime(row.updatedAt)),
                 ),
-                KezinTableColumn<CalendarDay>(
+                DsTableColumn<CalendarDay>(
                   label: l10n.actionLogColumnActions,
                   width: 128,
                   cellBuilder: (context, row) => state.canWrite
-                      ? KezinTableCell.actions([
-                          KezinButton(
+                      ? DsTableCell.actions([
+                          DsButton(
                             label: l10n.appVersionEdit,
-                            type: KezinButtonType.text,
-                            size: KezinButtonSize.small,
+                            type: DsButtonType.text,
+                            size: DsButtonSize.small,
                             expand: false,
                             semanticLabel: l10n.calendarEditSemantics(
                               format.date(row.day),
@@ -130,12 +130,12 @@ class CalendarSection extends StatelessWidget {
                             onPressed: () => unawaited(_mark(context, row)),
                           ),
                         ])
-                      : const KezinTableCell.text(''),
+                      : const DsTableCell.text(''),
                 ),
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,

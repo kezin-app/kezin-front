@@ -1,4 +1,4 @@
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart';
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -43,7 +43,7 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
   static const pageSize = 100;
 
   final ApiClient _apiClient;
-  final KezinReportsApi _api;
+  final ReportsApi _api;
 
   @override
   Future<ReportCategoryPageResponse> categories(ReportTargetType type) =>

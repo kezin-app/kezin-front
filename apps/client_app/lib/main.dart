@@ -11,7 +11,7 @@ Future<void> main() => AppErrorHandler.run(() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Parsed while the dependencies are set up; awaited before runApp so the
   // navigation and app bar icons show in the first frame.
-  final iconsPrecached = KezinIcons.precache(clientFirstFrameIcons);
+  final iconsPrecached = DsIcons.precache(clientFirstFrameIcons);
   await configureDependencies();
   final appVersion = await sl<GetAppInfoUseCase>()(const NoParams()).then(
     (result) => result.fold(

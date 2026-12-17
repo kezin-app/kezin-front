@@ -105,7 +105,7 @@ void main() {
 
   testWidgets('an admin sees New version, support does not', (tester) async {
     await pump(tester);
-    expect(find.widgetWithText(KezinButton, 'New version'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'New version'), findsOneWidget);
   });
 
   testWidgets('support reads without New version', (tester) async {
@@ -113,16 +113,14 @@ void main() {
       (_) async => Right(legalPage([legalVersion()], canWrite: false)),
     );
     await pump(tester);
-    expect(find.widgetWithText(KezinButton, 'New version'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'New version'), findsNothing);
     expect(find.textContaining('cannot change them'), findsOneWidget);
   });
 
   testWidgets('the type filter asks for that type', (tester) async {
     await pump(tester);
     await tester.tap(
-      find
-          .widgetWithText(KezinSelectField<LegalDocumentType>, 'Document')
-          .first,
+      find.widgetWithText(DsSelectField<LegalDocumentType>, 'Document').first,
     );
     await settle(tester);
     await tester.tap(find.text('Privacy policy').last);
@@ -137,13 +135,13 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'New version'));
+    await tester.tap(find.widgetWithText(DsButton, 'New version'));
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Version'),
+      find.widgetWithText(DsTextField, 'Version'),
       'one',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Create draft'));
+    await tester.tap(find.widgetWithText(DsButton, 'Create draft'));
     await settle(tester);
     expect(
       find.text('Enter the version as two numbers, for example 1.1.'),
@@ -167,19 +165,19 @@ void main() {
       ),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'New version'));
+    await tester.tap(find.widgetWithText(DsButton, 'New version'));
     await settle(tester);
     await tester.tap(
-      find.widgetWithText(KezinSelectField<LegalDocumentType>, 'Document').last,
+      find.widgetWithText(DsSelectField<LegalDocumentType>, 'Document').last,
     );
     await settle(tester);
     await tester.tap(find.text('Privacy policy').last);
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Version'),
+      find.widgetWithText(DsTextField, 'Version'),
       '0.5',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Create draft'));
+    await tester.tap(find.widgetWithText(DsButton, 'Create draft'));
     await settle(tester);
     verify(
       () => create(
@@ -197,7 +195,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.widgetWithText(KezinButton, 'Create draft'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Create draft'), findsOneWidget);
   });
 
   testWidgets('a 403 shows the not available state', (tester) async {
@@ -212,7 +210,7 @@ void main() {
       ),
     );
     await pump(tester);
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
   });
 
   testWidgets('the empty state', (tester) async {

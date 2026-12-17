@@ -28,7 +28,7 @@ Future<bool> _done() async =>
 
 Finder _button(String label) => find.ancestor(
   of: find.text(label),
-  matching: find.byType(KezinButton),
+  matching: find.byType(DsButton),
 );
 
 /// Scrolls the form until [finder] is on screen (the form is a list: Skip
@@ -70,7 +70,7 @@ void main() {
             findsOneWidget,
           );
           expect(find.text(l10n.onboardingDescription), findsOneWidget);
-          expect(find.byType(KezinSelectField<String>), findsOneWidget);
+          expect(find.byType(DsSelectField<String>), findsOneWidget);
           expect(
             find.text(_name('city-almaty', locale)),
             findsWidgets,
@@ -78,7 +78,7 @@ void main() {
           );
           expect(find.text(l10n.onboardingInterestsTitle), findsOneWidget);
           await _reveal(tester, find.text(l10n.onboardingSkip));
-          expect(find.byType(KezinFilterChip), findsNWidgets(8));
+          expect(find.byType(DsFilterChip), findsNWidgets(8));
           expect(find.text(l10n.onboardingContinue), findsOneWidget);
           expect(find.text(l10n.onboardingSkip), findsOneWidget);
           expect(env.apiRequestsWithoutFake, isEmpty);
@@ -110,7 +110,7 @@ void main() {
       await _pump(tester);
       final l10n = await feedL10n(const Locale('en'));
       expect(find.text(l10n.onboardingInterestsTitle), findsNothing);
-      expect(find.byType(KezinFilterChip), findsNothing);
+      expect(find.byType(DsFilterChip), findsNothing);
       expect(find.text(l10n.onboardingContinue), findsOneWidget);
     });
 
@@ -125,8 +125,8 @@ void main() {
       );
       await _pump(tester);
       expect(find.text('Astana'), findsWidgets);
-      final chip = tester.widget<KezinFilterChip>(
-        find.widgetWithText(KezinFilterChip, 'Music'),
+      final chip = tester.widget<DsFilterChip>(
+        find.widgetWithText(DsFilterChip, 'Music'),
       );
       expect(chip.selected, isTrue);
     });
@@ -139,9 +139,9 @@ void main() {
       addTearDown(env.dispose);
       await _pump(tester);
       final l10n = await feedL10n(const Locale('en'));
-      await tester.tap(find.widgetWithText(KezinFilterChip, 'Music'));
+      await tester.tap(find.widgetWithText(DsFilterChip, 'Music'));
       await tester.pump();
-      await tester.tap(find.widgetWithText(KezinFilterChip, 'Sport'));
+      await tester.tap(find.widgetWithText(DsFilterChip, 'Sport'));
       await tester.pump();
       await tester.tap(find.text(l10n.onboardingContinue));
       await settleClient(tester);
@@ -167,11 +167,11 @@ void main() {
       addTearDown(env.dispose);
       await _pump(tester);
       final l10n = await feedL10n(const Locale('en'));
-      await tester.tap(find.byType(KezinSelectField<String>));
+      await tester.tap(find.byType(DsSelectField<String>));
       await settleClient(tester);
       expect(find.text('Shymkent'), findsOneWidget, reason: 'the options');
       expect(
-        find.byType(KezinSelectField<String>),
+        find.byType(DsSelectField<String>),
         findsOneWidget,
         reason: 'the form stays under the overlay',
       );
@@ -187,7 +187,7 @@ void main() {
       addTearDown(env.dispose);
       await _pump(tester);
       final l10n = await feedL10n(const Locale('en'));
-      await tester.tap(find.widgetWithText(KezinFilterChip, 'Music'));
+      await tester.tap(find.widgetWithText(DsFilterChip, 'Music'));
       await tester.pump();
       await _reveal(tester, find.text(l10n.onboardingSkip));
       await tester.tap(find.text(l10n.onboardingSkip));
@@ -212,8 +212,8 @@ void main() {
 
   group('load failures (the catalog cannot be read)', () {
     Finder retry(WidgetTester tester) => find.descendant(
-      of: find.byType(KezinAnswerPage),
-      matching: find.byType(KezinButton),
+      of: find.byType(DsAnswerPage),
+      matching: find.byType(DsButton),
     );
 
     testWidgets('offline: the offline state with Retry and Skip', (
@@ -229,7 +229,7 @@ void main() {
       expect(find.text(l10n.onboardingOfflineTitle), findsOneWidget);
       expect(find.text(l10n.onboardingRetry), findsOneWidget);
       expect(find.text(l10n.onboardingSkip), findsOneWidget);
-      expect(find.byType(KezinFilterChip), findsNothing);
+      expect(find.byType(DsFilterChip), findsNothing);
     });
 
     testWidgets('Retry loads on its button and shows the form', (tester) async {

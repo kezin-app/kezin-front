@@ -1,4 +1,4 @@
-import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
+import 'package:design_system_widgetbook/src/product/common/product_filters_pickers.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Product / Mobile / Places`: `Product/Mobile/LocationPicker` of page

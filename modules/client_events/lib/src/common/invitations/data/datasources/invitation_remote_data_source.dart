@@ -1,5 +1,5 @@
-import 'package:client_events/src/common/invitation_reports/data/api/kezin_invitation_spam_report_api.dart';
-import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart';
+import 'package:client_events/src/common/invitation_reports/data/api/invitation_spam_report_api.dart';
+import 'package:client_events/src/common/invitations/data/api/invitations_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `invitations_*` operations of the generated `/v1` client.
@@ -52,8 +52,8 @@ abstract interface class InvitationRemoteDataSource {
 class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
   InvitationRemoteDataSourceImpl(this._api, this._spamReportApi);
 
-  final KezinInvitationsApi _api;
-  final KezinInvitationSpamReportApi _spamReportApi;
+  final InvitationsApi _api;
+  final InvitationSpamReportApi _spamReportApi;
 
   @override
   Future<InvitationPrivateLinkResponse> getPrivateLink(String eventId) =>

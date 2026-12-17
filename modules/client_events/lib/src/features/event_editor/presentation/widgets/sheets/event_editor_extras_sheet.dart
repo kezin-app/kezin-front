@@ -143,32 +143,32 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
       title: l10n.eventEditorSectionExtra,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (state.review.restrictionLocked)
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.eventEditRestrictionLockedLabel,
               value: l10n.eventEditRestrictionLockedValue,
-              availability: KezinFieldAvailability.readOnly,
+              availability: DsFieldAvailability.readOnly,
               helperText: l10n.eventEditRestrictionLockedHelper,
               options: [
-                KezinSelectOption(
+                DsSelectOption(
                   value: l10n.eventEditRestrictionLockedValue,
                   label: l10n.eventEditRestrictionLockedValue,
                 ),
               ],
             )
           else
-            KezinCheckbox(
+            DsCheckbox(
               selection: restriction == null
-                  ? KezinCheckboxSelection.unchecked
-                  : KezinCheckboxSelection.checked,
+                  ? DsCheckboxSelection.unchecked
+                  : DsCheckboxSelection.checked,
               label: l10n.eventEditorRestrictionCheckbox,
               description: l10n.eventEditorRestrictionDescription,
               onChanged: (checked) => _toggleRestriction(checked: checked),
             ),
           if (restriction != null && !state.review.restrictionLocked) ...[
-            KezinSelectField<_RestrictionKind>(
+            DsSelectField<_RestrictionKind>(
               label: l10n.eventEditorRestrictionWho,
               placeholder: l10n.eventEditorJustificationPlaceholder,
               value: kind,
@@ -180,15 +180,15 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
                 EventDraftField.restriction,
               ),
               options: [
-                KezinSelectOption(
+                DsSelectOption(
                   value: _RestrictionKind.women,
                   label: l10n.eventEditorRestrictionWomen,
                 ),
-                KezinSelectOption(
+                DsSelectOption(
                   value: _RestrictionKind.men,
                   label: l10n.eventEditorRestrictionMen,
                 ),
-                KezinSelectOption(
+                DsSelectOption(
                   value: _RestrictionKind.age,
                   label: l10n.eventEditorRestrictionAge,
                 ),
@@ -196,7 +196,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
               onChanged: _chooseKind,
             ),
             if (kind == _RestrictionKind.age) ...[
-              KezinTextField(
+              DsTextField(
                 label: l10n.eventEditorAgeMinLabel,
                 controller: _ageMin,
                 keyboardType: TextInputType.number,
@@ -211,7 +211,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
                   (current) => current.copyWith(ageMin: int.tryParse(value)),
                 ),
               ),
-              KezinTextField(
+              DsTextField(
                 label: l10n.eventEditorAgeMaxLabel,
                 controller: _ageMax,
                 keyboardType: TextInputType.number,
@@ -226,7 +226,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
                 ),
               ),
             ],
-            KezinSelectField<DraftJustification>(
+            DsSelectField<DraftJustification>(
               label: l10n.eventEditorJustificationLabel,
               placeholder: l10n.eventEditorJustificationPlaceholder,
               value: restriction.justification,
@@ -238,15 +238,15 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
                 EventDraftField.justification,
               ),
               options: [
-                KezinSelectOption(
+                DsSelectOption(
                   value: DraftJustification.comfortAndTrust,
                   label: l10n.eventEditorJustificationComfort,
                 ),
-                KezinSelectOption(
+                DsSelectOption(
                   value: DraftJustification.ageAppropriate,
                   label: l10n.eventEditorJustificationAge,
                 ),
-                KezinSelectOption(
+                DsSelectOption(
                   value: DraftJustification.venueOrLegal,
                   label: l10n.eventEditorJustificationVenue,
                 ),
@@ -256,26 +256,26 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
               ),
             ),
           ],
-          KezinSelectField<DraftSkillLevel>(
+          DsSelectField<DraftSkillLevel>(
             label: l10n.eventEditorSkillLabel,
             placeholder: l10n.eventEditorSkillPlaceholder,
             value: draft.skillLevel,
             clearable: true,
             useRootNavigator: true,
             options: [
-              KezinSelectOption(
+              DsSelectOption(
                 value: DraftSkillLevel.any,
                 label: l10n.eventEditorSkillAny,
               ),
-              KezinSelectOption(
+              DsSelectOption(
                 value: DraftSkillLevel.beginner,
                 label: l10n.eventEditorSkillBeginner,
               ),
-              KezinSelectOption(
+              DsSelectOption(
                 value: DraftSkillLevel.intermediate,
                 label: l10n.eventEditorSkillIntermediate,
               ),
-              KezinSelectOption(
+              DsSelectOption(
                 value: DraftSkillLevel.advanced,
                 label: l10n.eventEditorSkillAdvanced,
               ),
@@ -283,7 +283,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
             onChanged: (value) =>
                 _change((draft) => draft.copyWith(skillLevel: value)),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.eventEditorEquipmentLabel,
             controller: _equipment,
             placeholder: l10n.eventEditorEquipmentPlaceholder,
@@ -297,10 +297,10 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
             onChanged: (value) =>
                 _change((draft) => draft.copyWith(equipment: value)),
           ),
-          KezinCheckbox(
+          DsCheckbox(
             selection: cost == null
-                ? KezinCheckboxSelection.unchecked
-                : KezinCheckboxSelection.checked,
+                ? DsCheckboxSelection.unchecked
+                : DsCheckboxSelection.checked,
             label: l10n.eventEditorCostCheckbox,
             description: l10n.eventEditorCostDescription,
             onChanged: (checked) {
@@ -314,7 +314,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
             },
           ),
           if (cost != null) ...[
-            KezinTextField(
+            DsTextField(
               label: l10n.eventEditorCostAmountLabel,
               controller: _costAmount,
               required: true,
@@ -330,7 +330,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
                 (current) => current.copyWith(amountKzt: int.tryParse(value)),
               ),
             ),
-            KezinTextField(
+            DsTextField(
               label: l10n.eventEditorCostCoversLabel,
               controller: _costCovers,
               required: true,
@@ -344,7 +344,7 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
               onChanged: (value) =>
                   _cost((current) => current.copyWith(covers: value)),
             ),
-            KezinSelectField<String>(
+            DsSelectField<String>(
               label: l10n.eventEditorCostHowPaidLabel,
               placeholder: l10n.eventEditorJustificationPlaceholder,
               value: howPaid.isEmpty ? null : howPaid,
@@ -358,14 +358,14 @@ class _EventEditorExtrasSheetState extends State<EventEditorExtrasSheet> {
               options: [
                 // A way of paying written elsewhere stays choosable.
                 if (howPaid.isNotEmpty && !howPaidOptions.contains(howPaid))
-                  KezinSelectOption(value: howPaid, label: howPaid),
+                  DsSelectOption(value: howPaid, label: howPaid),
                 for (final option in howPaidOptions)
-                  KezinSelectOption(value: option, label: option),
+                  DsSelectOption(value: option, label: option),
               ],
               onChanged: (value) =>
                   _cost((current) => current.copyWith(howPaid: value ?? '')),
             ),
-            KezinBanner(title: l10n.eventEditorCostNotice),
+            DsBanner(title: l10n.eventEditorCostNotice),
           ],
         ],
       ),

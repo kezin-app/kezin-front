@@ -24,7 +24,7 @@ abstract final class ActionLogEntryDialog {
     required ActionLogEntry entry,
   }) {
     bloc.add(ActionLogEntryOpenedEvent(entry.entryId));
-    return KezinDialog.show<String>(
+    return DsDialog.show<String>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -47,24 +47,24 @@ class ActionLogEntryDialogContent extends StatelessWidget {
       builder: (context, state) {
         final entry = state.entry;
         final failure = state.failure;
-        return KezinDialog<String>(
+        return DsDialog<String>(
           title: l10n.actionLogEntryTitle,
           description: l10n.actionLogEntryDescription,
-          primaryAction: KezinOverlayAction<String>(
+          primaryAction: DsOverlayAction<String>(
             label: l10n.complianceClose,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
               if (failure != null)
-                KezinBanner(
-                  tone: KezinBannerTone.error,
+                DsBanner(
+                  tone: DsBannerTone.error,
                   title: l10n.complianceErrorTitle,
                   message: failure.complianceMessage(l10n),
                 )
               else if (entry == null)
-                KezinProgress(semanticLabel: l10n.complianceLoading)
+                DsProgress(semanticLabel: l10n.complianceLoading)
               else
                 ActionLogEntryDetails(entry: entry),
             ],
@@ -96,19 +96,19 @@ class _LogEntryLinks extends StatelessWidget {
     final casePath = logCasePath(entry.objectType, entry.caseId);
     if (object == null && casePath == null) return const SizedBox.shrink();
     return Wrap(
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         if (object != null)
-          KezinButton(
+          DsButton(
             label: l10n.logOpenObject,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             expand: false,
             onPressed: () => Navigator.of(context).pop(object),
           ),
         if (casePath != null)
-          KezinButton(
+          DsButton(
             label: l10n.logOpenCase,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             expand: false,
             onPressed: () => Navigator.of(context).pop(casePath),
           ),
@@ -131,76 +131,76 @@ class ActionLogEntryDetails extends StatelessWidget {
     final actor = entry.actor;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinCaseFacts(
+        CaseFacts(
           facts: [
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogColumnTime,
               value: format.dateTime(entry.occurredAt),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogColumnActor,
               value: actor.isEmergency
                   ? '${actor.label(l10n)} (${l10n.complianceActorEmergency})'
                   : actor.label(l10n),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogColumnAction,
               value: _withCode(l10n.logActionName(entry.action), entry.action),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogColumnModule,
               value: l10n.logModuleName(entry.module),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogColumnObject,
               value: l10n.logObjectName(entry.objectType),
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactObjectId,
               value: entry.objectId ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactCase,
               value: entry.caseId ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactRule,
               value: entry.ruleCode ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactReason,
               value: entry.reason ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactEvidence,
               value: entry.evidenceRef ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactAuthorityOrder,
               value: entry.authorityOrderRef ?? dash,
             ),
-            KezinCaseFact(
+            CaseFact(
               label: l10n.actionLogFactRequest,
               value: entry.requestId ?? dash,
             ),
           ],
         ),
         _LogEntryLinks(entry: entry),
-        KezinCaseSection(
+        CaseSection(
           title: l10n.actionLogDetailsTitle,
           child: SelectableText(
             const JsonEncoder.withIndent('  ').convert(entry.details),
-            style: context.kezinText.bodySmall,
+            style: context.dsText.bodySmall,
           ),
         ),
-        KezinCaseSection(
+        CaseSection(
           title: l10n.actionLogChainHashTitle,
           child: SelectableText(
             entry.entryHash,
             semanticsLabel: l10n.actionLogChainHashSemantics(entry.entryHash),
-            style: context.kezinText.bodySmall,
+            style: context.dsText.bodySmall,
           ),
         ),
       ],

@@ -33,7 +33,7 @@ class ReportCaseScreen extends StatelessWidget implements AutoRouteWrapper {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: KezinAppBar(title: context.l10n.caseTitle),
+    appBar: DsAppBar(title: context.l10n.caseTitle),
     body: SafeArea(
       child: BlocBuilder<ReportCaseBloc, ReportCaseState>(
         builder: (context, state) {
@@ -76,8 +76,8 @@ class _CaseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final locale = Localizations.localeOf(context).toLanguageTag();
     String when(DateTime date) =>
         DateFormat.yMMMd(locale).add_jm().format(date.toLocal());
@@ -85,7 +85,7 @@ class _CaseView extends StatelessWidget {
     final outcome = l10n.caseOutcomeLabel(reply?.outcome);
     final appealOutcome = l10n.appealOutcomeLabel(reply?.appealOutcome);
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Text(
           l10n.caseNumber(value.caseNumber),
@@ -99,7 +99,7 @@ class _CaseView extends StatelessWidget {
           value.categoryLabel,
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: KezinSpacing.spacing8),
+        const SizedBox(height: DsSpacing.spacing8),
         Text(
           l10n.caseStatusLabel(value.status),
           style: text.titleMedium?.copyWith(color: scheme.primary),
@@ -108,15 +108,15 @@ class _CaseView extends StatelessWidget {
           l10n.caseDeadline(when(value.dueAt)),
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: KezinSpacing.spacing24),
+        const SizedBox(height: DsSpacing.spacing24),
         Text(
           l10n.caseTimeline,
           style: text.titleMedium?.copyWith(color: scheme.onSurface),
         ),
-        const SizedBox(height: KezinSpacing.spacing8),
+        const SizedBox(height: DsSpacing.spacing8),
         for (final step in value.timeline)
           Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+            padding: const EdgeInsets.only(bottom: DsSpacing.spacing12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -134,7 +134,7 @@ class _CaseView extends StatelessWidget {
             ),
           ),
         if (reply != null) ...[
-          const SizedBox(height: KezinSpacing.spacing12),
+          const SizedBox(height: DsSpacing.spacing12),
           Text(
             l10n.caseReply,
             style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -156,8 +156,8 @@ class _CaseView extends StatelessWidget {
         ],
         if (value.canAppeal)
           Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
-            child: KezinButton(
+            padding: const EdgeInsets.only(top: DsSpacing.spacing24),
+            child: DsButton(
               label: l10n.caseAppeal,
               onPressed: () => unawaited(_appeal(context)),
             ),

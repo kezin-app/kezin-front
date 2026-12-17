@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart'
+import 'package:client_events/src/features/event_organizer/data/api/event_requests/event_requests_api.dart'
     as api;
 import 'package:client_events/src/features/event_organizer/data/datasources/join_request_remote_data_source.dart';
 import 'package:client_events/src/features/event_organizer/domain/entities/join_request.dart';

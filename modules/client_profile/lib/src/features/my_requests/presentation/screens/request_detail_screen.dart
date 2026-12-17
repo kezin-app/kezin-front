@@ -50,10 +50,10 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final status = state.status;
         if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.requestDetailActionFailed,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         } else if (status is SuccessStateStatus && state.requestChanged) {
           context.read<RequestDetailBloc>().add(
@@ -67,10 +67,10 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
           final status = state.status;
           if (status is ErrorStateStatus &&
               status.failure is RequestNotFoundFailure) {
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: l10n.requestDetailNotFound,
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
             // The request is gone: the list opens in its place.
             final router = context.router;
@@ -81,7 +81,7 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
         builder: (context, state) {
           final detail = state.detail;
           return Scaffold(
-            appBar: KezinAppBar(title: l10n.requestDetailTitle),
+            appBar: DsAppBar(title: l10n.requestDetailTitle),
             body: SafeArea(
               child: detail == null
                   ? _LoadState(
@@ -115,17 +115,15 @@ class _LoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null || failure is RequestNotFoundFailure) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.requestsLoadingTitle,
         description: l10n.ownProfileLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,
@@ -148,8 +146,8 @@ class _Detail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final locale = Localizations.localeOf(context).toLanguageTag();
     String when(DateTime value) =>
         DateFormat.yMMMd(locale).add_jm().format(value.toLocal());
@@ -160,18 +158,18 @@ class _Detail extends StatelessWidget {
     };
     final deadline = detail.deadlineAt;
     return ListView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       children: [
         Text(
           l10n.requestTypeLabel(detail.type),
           style: text.headlineSmall?.copyWith(color: scheme.onSurface),
         ),
-        const SizedBox(height: KezinSpacing.spacing4),
+        const SizedBox(height: DsSpacing.spacing4),
         Text(
           detail.subjectLabel,
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: KezinSpacing.spacing4),
+        const SizedBox(height: DsSpacing.spacing4),
         if (l10n.requestReportSummary(
               detail.targetType,
               detail.categoryLabel,
@@ -181,28 +179,28 @@ class _Detail extends StatelessWidget {
             about,
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
-        const SizedBox(height: KezinSpacing.spacing4),
+        const SizedBox(height: DsSpacing.spacing4),
         Text(
           l10n.requestStatusLabel(detail.statusDetail),
           style: text.titleMedium?.copyWith(color: scheme.primary),
         ),
         if (deadline != null && detail.status == 'under_review')
           Padding(
-            padding: const EdgeInsets.only(top: KezinSpacing.spacing4),
+            padding: const EdgeInsets.only(top: DsSpacing.spacing4),
             child: Text(
               l10n.requestDetailDeadline(when(deadline)),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ),
-        const SizedBox(height: KezinSpacing.spacing24),
+        const SizedBox(height: DsSpacing.spacing24),
         Text(
           l10n.requestDetailTimeline,
           style: text.titleMedium?.copyWith(color: scheme.onSurface),
         ),
-        const SizedBox(height: KezinSpacing.spacing8),
+        const SizedBox(height: DsSpacing.spacing8),
         for (final entry in detail.timeline)
           Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+            padding: const EdgeInsets.only(bottom: DsSpacing.spacing12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -227,7 +225,7 @@ class _Detail extends StatelessWidget {
             ),
           ),
         if (detail.reason case final reason?) ...[
-          const SizedBox(height: KezinSpacing.spacing12),
+          const SizedBox(height: DsSpacing.spacing12),
           Text(
             l10n.requestDetailReason,
             style: text.titleMedium?.copyWith(color: scheme.onSurface),
@@ -238,7 +236,7 @@ class _Detail extends StatelessWidget {
           ),
         ],
         if (reply != null) ...[
-          const SizedBox(height: KezinSpacing.spacing12),
+          const SizedBox(height: DsSpacing.spacing12),
           Text(
             reply,
             style: text.bodyLarge?.copyWith(color: scheme.onSurface),
@@ -341,12 +339,12 @@ class _ActionButtonState extends State<_ActionButton> {
       (RequestActionBloc bloc) => bloc.state.running == widget.kind,
     );
     return Padding(
-      padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
+      padding: const EdgeInsets.only(top: DsSpacing.spacing24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
-          KezinButton(
+          DsButton(
             label: l10n.requestActionLabel(widget.kind),
             loading: running,
             onPressed: running ? null : () => _onPressed(context),
@@ -357,8 +355,8 @@ class _ActionButtonState extends State<_ActionButton> {
                 DateFormat.yMMMd(locale).format(until.toLocal()),
               ),
               textAlign: TextAlign.center,
-              style: context.kezinText.bodySmall?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodySmall?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
         ],

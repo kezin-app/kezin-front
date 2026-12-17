@@ -42,7 +42,7 @@ class _EventsViewState extends State<EventsView> {
   Future<void> _openFilters() async {
     // The panel is built in its own route, which has no EventsBloc above it.
     final bloc = context.read<EventsBloc>();
-    await KezinDesktopFilterPanel.show(
+    await DesktopFilterPanel.show(
       context,
       semanticLabel: context.l10n.eventsFilters,
       builder: (context, close) => EventsFilterPanel(
@@ -65,10 +65,10 @@ class _EventsViewState extends State<EventsView> {
             previous.status != current.status &&
             current.failure != null &&
             current.items.isNotEmpty,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: state.failure?.eventMessage(context.l10n) ?? '',
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         ),
       ),
       BlocListener<EventsBloc, EventsState>(
@@ -87,18 +87,18 @@ class _EventsViewState extends State<EventsView> {
         final loading = state.status.isLoading;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
-            KezinAdminPageHeader(
+            AdminPageHeader(
               title: l10n.eventsTitle,
               description: l10n.eventsDescription,
               recordCount: failure == null || state.items.isNotEmpty
                   ? state.totalItems
                   : null,
               actions: [
-                KezinButton(
+                DsButton(
                   label: l10n.eventsRefresh,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   loading: loading && _refreshRequested,
                   onPressed: loading && !_refreshRequested
                       ? null
@@ -157,12 +157,12 @@ class _EventsTable extends StatelessWidget {
       container: true,
       explicitChildNodes: true,
       label: l10n.eventsTableLabel,
-      child: KezinTable<EventSummary>(
+      child: DsTable<EventSummary>(
         rows: state.items,
         loading: loading && !refreshing,
         sortColumnIndex: sortColumn,
         sortAscending: state.filter.ascending,
-        empty: KezinTableMessage(
+        empty: DsTableMessage(
           title: l10n.eventsEmptyTitle,
           description: state.filter.isActive
               ? l10n.eventsEmptyFilteredDescription
@@ -170,7 +170,7 @@ class _EventsTable extends StatelessWidget {
         ),
         error: failure == null
             ? null
-            : KezinTableMessage(
+            : DsTableMessage(
                 title: offline
                     ? l10n.eventsOfflineTitle
                     : l10n.eventsErrorTitle,
@@ -183,8 +183,8 @@ class _EventsTable extends StatelessWidget {
         onRowTap: (row) => context.openAdminPath(
           AdminEventsPaths.eventOf(row.eventId),
         ),
-        header: KezinTableHeader(
-          search: KezinSearchBar(
+        header: DsTableHeader(
+          search: DsSearchBar(
             placeholder: l10n.eventsSearchPlaceholder,
             semanticLabel: l10n.eventsSearchLabel,
             onSubmitted: (value) => bloc.add(
@@ -194,58 +194,58 @@ class _EventsTable extends StatelessWidget {
               EventsFilterChangedEvent(state.filter.copyWith(query: '')),
             ),
           ),
-          filtersAction: KezinButton(
+          filtersAction: DsButton(
             label: active == 0
                 ? l10n.eventsFilters
                 : l10n.eventsFiltersWithCount(active),
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             expand: false,
             focusNode: filtersButton,
             onPressed: onOpenFilters,
           ),
         ),
         columns: [
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnTitle,
             width: 208,
             flex: 3,
             cellBuilder: (context, row) =>
-                KezinTableCell.text(row.title, secondary: row.kind.label(l10n)),
+                DsTableCell.text(row.title, secondary: row.kind.label(l10n)),
           ),
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnState,
             width: 152,
-            cellBuilder: (context, row) => KezinTableCell.status(
-              KezinStatusLabel(
+            cellBuilder: (context, row) => DsTableCell.status(
+              DsStatusLabel(
                 label: row.state.label(l10n),
                 tone: row.state.tone,
               ),
             ),
           ),
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnStart,
             width: 184,
             onSort: () => bloc.add(
               const EventsSortChangedEvent(EventSortKey.startAt),
             ),
             cellBuilder: (context, row) =>
-                KezinTableCell.text(format.dateTime(row.startAt)),
+                DsTableCell.text(format.dateTime(row.startAt)),
           ),
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnOrganizer,
             width: 168,
             flex: 1,
-            cellBuilder: (context, row) => KezinTableCell.user(
+            cellBuilder: (context, row) => DsTableCell.user(
               row.organizerDeleted ? l10n.eventsDeletedUser : row.organizerName,
             ),
           ),
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnReviewDue,
             width: 200,
             onSort: () => bloc.add(
               const EventsSortChangedEvent(EventSortKey.reviewDueAt),
             ),
-            cellBuilder: (context, row) => KezinTableCell.text(
+            cellBuilder: (context, row) => DsTableCell.text(
               format.dateTimeOrDash(row.reviewDueAt),
               secondary: row.alwaysReview || row.postReviewFlagged
                   ? [
@@ -255,19 +255,19 @@ class _EventsTable extends StatelessWidget {
                   : null,
             ),
           ),
-          KezinTableColumn<EventSummary>(
+          DsTableColumn<EventSummary>(
             label: l10n.eventsColumnCreated,
             width: 184,
             onSort: () => bloc.add(
               const EventsSortChangedEvent(EventSortKey.createdAt),
             ),
             cellBuilder: (context, row) =>
-                KezinTableCell.text(format.dateTime(row.createdAt)),
+                DsTableCell.text(format.dateTime(row.createdAt)),
           ),
         ],
         pagination: state.totalPages <= 1
             ? null
-            : KezinDesktopPagination(
+            : DsDesktopPagination(
                 currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
                 pageCount: state.totalPages,
                 rangeLabel: l10n.eventsPagination(state.page, state.totalPages),

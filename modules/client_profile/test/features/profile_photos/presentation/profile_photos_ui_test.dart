@@ -49,13 +49,13 @@ Future<ClientTestRouter> _pump(
   );
 }
 
-KezinProfileHeader _header(WidgetTester tester) =>
-    tester.widget<KezinProfileHeader>(find.byType(KezinProfileHeader));
+ProfileHeader _header(WidgetTester tester) =>
+    tester.widget<ProfileHeader>(find.byType(ProfileHeader));
 
-Finder _avatar() => find.byType(KezinAvatar);
+Finder _avatar() => find.byType(DsAvatar);
 
 /// The cover action button: "Add cover" or "Change cover".
-Finder _coverButton(String label) => find.widgetWithText(KezinButton, label);
+Finder _coverButton(String label) => find.widgetWithText(DsButton, label);
 
 Future<void> _openAvatarSheet(WidgetTester tester) async {
   await tester.tap(_avatar());
@@ -86,7 +86,7 @@ void main() {
       await tester.tap(_avatar());
       await settleClient(tester);
       expect(sl<FakePhotoSelector>().opened, [PhotoKind.avatar]);
-      expect(find.byType(KezinBottomSheet<PhotoAction>), findsNothing);
+      expect(find.byType(DsBottomSheet<PhotoAction>), findsNothing);
     });
 
     testWidgets('with a photo opens the sheet: change, describe, remove', (
@@ -269,11 +269,11 @@ void main() {
       expect(find.text(_l10n.photoAccessTitle), findsWidgets);
       expect(find.text(_l10n.photoAccessDescription), findsOneWidget);
       await tester.tap(
-        find.widgetWithText(KezinButton, _l10n.photoAccessOpenSettings),
+        find.widgetWithText(DsButton, _l10n.photoAccessOpenSettings),
       );
       await settleClient(tester);
       expect(sl<FakeAppSettingsOpener>().opened, 1);
-      await tester.tap(find.widgetWithText(KezinButton, _l10n.dismiss));
+      await tester.tap(find.widgetWithText(DsButton, _l10n.dismiss));
       await settleClient(tester);
       expect(find.text(_l10n.photoAccessDescription), findsNothing);
       expect(_server.own.avatar, isNull);
@@ -288,12 +288,11 @@ void main() {
     }
 
     Finder field() => find.descendant(
-      of: find.byType(KezinTextField),
+      of: find.byType(DsTextField),
       matching: find.byType(EditableText),
     );
 
-    Finder save() =>
-        find.widgetWithText(KezinButton, _l10n.photoDescriptionSave);
+    Finder save() => find.widgetWithText(DsButton, _l10n.photoDescriptionSave);
 
     testWidgets('a field with the current text, the 120 character rule and '
         'Save', (tester) async {
@@ -334,7 +333,7 @@ void main() {
       await settleClient(tester);
       expect(_server.media['m-avatar']?.alt, 'Me at the lake');
       expect(findSnackbarText(_l10n.photoDescriptionSaved), findsOneWidget);
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
     });
 
     testWidgets('an empty text clears the description', (tester) async {
@@ -375,7 +374,7 @@ void main() {
       // Tap the barrier above the sheet.
       await tester.tapAt(const Offset(180, 20));
       await settleClient(tester);
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
       expect(_calls(FakeProfilePhotosRemoteDataSource.setAltTextOp), 0);
       expect(_server.media['m-avatar']?.alt, 'Me on a hike');
     });
@@ -391,7 +390,7 @@ void main() {
         button: save(),
         operation: FakeProfilePhotosRemoteDataSource.setAltTextOp,
       );
-      expect(find.byType(KezinTextField), findsNothing);
+      expect(find.byType(DsTextField), findsNothing);
       expect(_server.media['m-avatar']?.alt, 'Me at the lake');
     });
 
@@ -406,7 +405,7 @@ void main() {
         operation: FakeProfilePhotosRemoteDataSource.setAltTextOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
       expect(
         tester.widget<EditableText>(field()).controller.text,
         'Me at the lake',
@@ -437,7 +436,7 @@ void main() {
       await _openAvatarSheet(tester);
       await tester.tap(find.text(_l10n.photoRemove));
       await settleClient(tester);
-      expect(find.byType(KezinAlert), findsNothing);
+      expect(find.byType(DsAlert), findsNothing);
       expect(findSnackbarText(_l10n.photoRemoved), findsOneWidget);
       expect(find.text(_l10n.photoUndo), findsOneWidget);
       expect(_server.own.avatar, isNull);
@@ -458,7 +457,7 @@ void main() {
       await settleClient(tester);
       expect(_server.own.cover, isNull);
       expect(_header(tester).cover, isNull);
-      expect(find.byType(KezinCoverArt), findsOneWidget);
+      expect(find.byType(DsCoverArt), findsOneWidget);
       expect(_coverButton(_l10n.coverAdd), findsOneWidget);
       await tester.tap(find.text(_l10n.photoUndo));
       await settleClient(tester);
@@ -539,14 +538,14 @@ void main() {
       );
       await tester.tap(_avatar());
       await tester.pump(const Duration(milliseconds: 50));
-      final avatar = tester.widget<KezinAvatar>(_avatar());
+      final avatar = tester.widget<DsAvatar>(_avatar());
       expect(avatar.loading, isTrue);
       expect(findLoadingActions(), findsOneWidget);
       FakeCallControl.instance.release(
         FakeProfilePhotosRemoteDataSource.putBytesOp,
       );
       await settleClient(tester);
-      expect(tester.widget<KezinAvatar>(_avatar()).loading, isFalse);
+      expect(tester.widget<DsAvatar>(_avatar()).loading, isFalse);
     });
   });
 
@@ -567,12 +566,12 @@ void main() {
         routes: [ownProfileHostRoute, profileEditorHostRoute],
         path: OwnProfileTestPaths.host,
       );
-      await tester.tap(find.byType(KezinAvatar));
+      await tester.tap(find.byType(DsAvatar));
       await settleClient(tester);
-      expect(find.byType(KezinListAction), findsNWidgets(3));
-      await tester.tap(find.byType(KezinListAction).at(1));
+      expect(find.byType(DsListAction), findsNWidgets(3));
+      await tester.tap(find.byType(DsListAction).at(1));
       await settleClient(tester);
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
     });
   });
 }

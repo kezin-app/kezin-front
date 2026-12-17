@@ -24,13 +24,13 @@ void main() {
   tearDown(() => harness.dispose());
 
   List<String> sidebarLabels(WidgetTester tester) => tester
-      .widget<KezinSidebar>(find.byType(KezinSidebar))
+      .widget<Sidebar>(find.byType(Sidebar))
       .destinations
       .map((destination) => destination.label)
       .toList();
 
   int? selectedIndex(WidgetTester tester) =>
-      tester.widget<KezinSidebar>(find.byType(KezinSidebar)).selectedIndex;
+      tester.widget<Sidebar>(find.byType(Sidebar)).selectedIndex;
 
   Future<void> open(
     WidgetTester tester,
@@ -102,7 +102,7 @@ void main() {
       for (final section in AdminSection.values) {
         await tester.tap(
           find.descendant(
-            of: find.byType(KezinSidebar),
+            of: find.byType(Sidebar),
             matching: find.text(labels[section.index]),
           ),
         );
@@ -182,15 +182,15 @@ void main() {
       await open(tester, AdminStaffRole.moderator);
       // Only the moderation item has a count: the unread staff alerts
       // (Story 202.11).
-      expect(find.byType(KezinBadge), findsOneWidget);
+      expect(find.byType(DsBadge), findsOneWidget);
 
       harness.badges.setCount(AdminSection.users, 3);
       await tester.pump();
-      expect(find.byType(KezinBadge), findsNWidgets(2));
+      expect(find.byType(DsBadge), findsNWidgets(2));
 
       harness.badges.setCount(AdminSection.users, null);
       await tester.pump();
-      expect(find.byType(KezinBadge), findsOneWidget);
+      expect(find.byType(DsBadge), findsOneWidget);
     });
   });
 
@@ -226,15 +226,15 @@ void main() {
 
       await tab();
       expect(find.text('Skip to main content'), findsOneWidget);
-      expect(focusInside(find.byType(KezinSidebar)), isFalse);
+      expect(focusInside(find.byType(Sidebar)), isFalse);
 
       await tab();
-      expect(focusInside(find.byType(KezinSidebar)), isTrue);
+      expect(focusInside(find.byType(Sidebar)), isTrue);
 
-      for (var i = 0; i < 40 && focusInside(find.byType(KezinSidebar)); i++) {
+      for (var i = 0; i < 40 && focusInside(find.byType(Sidebar)); i++) {
         await tab();
       }
-      expect(focusInside(find.byType(KezinSidebar)), isFalse);
+      expect(focusInside(find.byType(Sidebar)), isFalse);
     });
 
     testWidgets('the open account popover meets them too', (tester) async {
@@ -259,8 +259,8 @@ void main() {
 
       await openMenu(tester);
 
-      expect(find.byType(KezinAccountMenu), findsOneWidget);
-      expect(find.byType(KezinPopover), findsOneWidget);
+      expect(find.byType(AccountMenu), findsOneWidget);
+      expect(find.byType(DsPopover), findsOneWidget);
       expect(find.text('Staff moderator'), findsWidgets);
       expect(find.textContaining('moderator@example.test'), findsOneWidget);
       expect(find.textContaining('Moderator'), findsWidgets);

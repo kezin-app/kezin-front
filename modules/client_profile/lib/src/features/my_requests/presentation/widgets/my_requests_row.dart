@@ -17,11 +17,11 @@ class MyRequestsRow extends StatelessWidget {
       BlocBuilder<RequestsSummaryBloc, RequestsSummaryState>(
         builder: (context, state) {
           final count = state.activeCount;
-          return KezinListGroup(
-            fill: context.kezinColors.surfaceContainer,
+          return DsListGroup(
+            fill: context.dsColors.surfaceContainer,
             rounded: true,
             children: [
-              KezinSettingsRow(
+              DsSettingsRow(
                 title: context.l10n.myRequestsTitle,
                 value: count == null || count == 0 ? null : '$count',
                 onTap: onTap,

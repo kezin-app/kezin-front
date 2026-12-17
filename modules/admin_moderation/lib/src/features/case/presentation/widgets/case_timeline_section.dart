@@ -20,14 +20,14 @@ class CaseTimelineSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionTimeline,
-      child: KezinCaseTimeline(
+      child: CaseTimeline(
         label: l10n.caseTimelineLabel,
         emptyLabel: l10n.caseNoTimeline,
         entries: [
           for (final step in detail.timeline)
-            KezinCaseTimelineEntry(
+            CaseTimelineEntry(
               statusLabel: step.status.label(l10n),
               timeLabel: formatter.dateTime(step.occurredAt),
               actorLabel: step.actor?.displayName ?? l10n.caseTimelineSystem,

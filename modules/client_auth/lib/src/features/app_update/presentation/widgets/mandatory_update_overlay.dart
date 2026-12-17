@@ -68,8 +68,8 @@ class _MandatoryUpdateOverlayState extends State<MandatoryUpdateOverlay>
                 const ModalBarrier(dismissible: false),
                 PopScope(
                   canPop: false,
-                  child: KezinAnswerPage(
-                    status: KezinAnswerPageStatus.empty,
+                  child: DsAnswerPage(
+                    status: DsAnswerPageStatus.empty,
                     illustration: AppUpdateIllustration.updateRequired,
                     title: context.l10n.appUpdateRequiredTitle,
                     description: state.storeFailed

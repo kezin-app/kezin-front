@@ -64,20 +64,20 @@ class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final status = state.submitStatus;
         if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: status.failure.reportMessage(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         } else if (state.outcome is ReportQueued) {
-          KezinSnackbar.show(context, message: l10n.reportFormQueued);
+          DsSnackbar.show(context, message: l10n.reportFormQueued);
           unawaited(context.router.maybePop());
         }
       },
       builder: (context, state) {
         final outcome = state.outcome;
         return Scaffold(
-          appBar: KezinAppBar(title: l10n.reportFormTitle),
+          appBar: DsAppBar(title: l10n.reportFormTitle),
           body: SafeArea(
             child: switch (outcome) {
               ReportDelivered(:final receipt, :final blocked) => ReportSentView(

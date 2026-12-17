@@ -24,7 +24,7 @@ abstract final class StopWordEditDialog {
   }) async {
     final bloc = context.read<StopWordUpdateBloc>()
       ..add(const StopWordUpdateResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -124,18 +124,18 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.stopWordEditTitle,
             description: l10n.stopWordEditDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.stopWordEditSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -143,7 +143,7 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 StopWordFormFields(
                   term: _term,
@@ -154,7 +154,7 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
                   onSeverityChanged: (value) =>
                       setState(() => _severity = value),
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.stopWordReasonOptionalLabel,
                   controller: _reason,
                   helperText: l10n.stopWordReasonOptionalHelper,
@@ -163,17 +163,17 @@ class _StopWordEditDialogContentState extends State<StopWordEditDialogContent> {
                       : null,
                   maxLength: StopWordRules.reasonMaxLength,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
                 if (_unchanged)
-                  KezinBanner(
-                    tone: KezinBannerTone.warning,
+                  DsBanner(
+                    tone: DsBannerTone.warning,
                     title: l10n.stopWordEditUnchanged,
                   ),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.stopWordErrorTitle,
                     message: _failureMessage,
                   ),

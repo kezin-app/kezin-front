@@ -17,13 +17,13 @@ FakeInvitationRemoteDataSource get _invitations =>
 
 /// The check box of the person [name] in the found list.
 Finder _person(String name) => find.byWidgetPredicate(
-  (widget) => widget is KezinCheckbox && widget.label == name,
+  (widget) => widget is DsCheckbox && widget.label == name,
   description: 'check box of $name',
 );
 
 bool _enabled(WidgetTester tester, String name) =>
-    tester.widget<KezinCheckbox>(_person(name)).availability ==
-    KezinFieldAvailability.enabled;
+    tester.widget<DsCheckbox>(_person(name)).availability ==
+    DsFieldAvailability.enabled;
 
 Future<void> _search(WidgetTester tester, String query) async {
   await tester.enterText(find.byType(EditableText), query);
@@ -52,7 +52,7 @@ void main() {
       expect(find.textContaining(l10n.inviteRemaining(30, 30)), findsNothing);
       expect(buttonLabelled(l10n.privateLinkRetry), findsOneWidget);
       await _search(tester, 'Ai');
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(find.text('Aigerim Sadykova'), findsNothing);
     });
   });
@@ -69,17 +69,17 @@ void main() {
     testWidgets('a phone number or an id finds nobody', (tester) async {
       await openScreen(tester, path: _path, viewer: _signedIn);
       await _search(tester, '+77011234567');
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(textOf(l10n.inviteNobodyFound), findsOneWidget);
       await _search(tester, 'u-20');
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(textOf(l10n.inviteNobodyFound), findsOneWidget);
     });
 
     testWidgets('a blank query asks nothing', (tester) async {
       await openScreen(tester, path: _path, viewer: _signedIn);
       await _search(tester, '   ');
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(textOf(l10n.inviteNobodyFound), findsNothing);
     });
 
@@ -88,8 +88,8 @@ void main() {
     ) async {
       await openScreen(tester, path: _path, viewer: _signedIn);
       await _search(tester, 'ai');
-      expect(find.byType(KezinCheckbox), findsWidgets);
-      expect(find.byType(KezinSwitch), findsNothing);
+      expect(find.byType(DsCheckbox), findsWidgets);
+      expect(find.byType(DsSwitch), findsNothing);
     });
 
     testWidgets('a member and an already invited person are listed but '
@@ -112,7 +112,7 @@ void main() {
       await openScreen(tester, path: _path, viewer: _signedIn);
       await _search(tester, 'aig');
       expect(
-        tester.widget<KezinButton>(buttonLabelled(l10n.inviteSend)).onPressed,
+        tester.widget<DsButton>(buttonLabelled(l10n.inviteSend)).onPressed,
         isNull,
       );
       await tapAndSettle(tester, _person('Aigerim Sadykova'));
@@ -168,7 +168,7 @@ void main() {
       await _search(tester, 'aig');
       expect(_enabled(tester, 'Aigerim Sadykova'), isFalse);
       expect(
-        tester.widget<KezinButton>(buttonLabelled(l10n.inviteSend)).onPressed,
+        tester.widget<DsButton>(buttonLabelled(l10n.inviteSend)).onPressed,
         isNull,
       );
     });
@@ -214,11 +214,11 @@ void main() {
       expect(textOf('Three spam reports in 30 days'), findsOneWidget);
       expect(textOf(l10n.inviteRemaining(30, 30)), findsNothing);
       expect(
-        tester.widget<KezinTextField>(find.byType(KezinTextField)).availability,
-        KezinFieldAvailability.disabled,
+        tester.widget<DsTextField>(find.byType(DsTextField)).availability,
+        DsFieldAvailability.disabled,
       );
       expect(
-        tester.widget<KezinButton>(buttonLabelled(l10n.inviteSend)).onPressed,
+        tester.widget<DsButton>(buttonLabelled(l10n.inviteSend)).onPressed,
         isNull,
       );
       await tapAndSettle(tester, buttonLabelled(l10n.eventActionAppeal));
@@ -267,7 +267,7 @@ void main() {
       );
       await _search(tester, 'aig');
       expect(textOf(l10n.privateLinkErrorGeneric), findsOneWidget);
-      expect(find.byType(KezinCheckbox), findsNothing);
+      expect(find.byType(DsCheckbox), findsNothing);
       expect(textOf(l10n.inviteRemaining(30, 30)), findsOneWidget);
     });
   });
@@ -326,7 +326,7 @@ void main() {
     await layout.pump(tester, routes: eventPageRoutes, path: _path);
     await tester.enterText(find.byType(EditableText), 'Аружан');
     await settleClient(tester);
-    await tapAndSettle(tester, find.byType(KezinCheckbox).first);
+    await tapAndSettle(tester, find.byType(DsCheckbox).first);
   });
 
   testClientLayouts('invite under a restriction with a long reason', (

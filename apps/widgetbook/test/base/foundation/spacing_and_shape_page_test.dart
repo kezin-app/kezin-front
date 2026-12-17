@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/foundation/shape_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/spacing_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/shape_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/spacing_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_page.dart';
@@ -51,7 +51,7 @@ void main() {
   testWidgets('spacing shows 12 steps and a bar as wide as each', (
     tester,
   ) async {
-    await pumpPage(tester, const SpacingPage(), KezinTheme.light());
+    await pumpPage(tester, const SpacingPage(), DsTheme.light());
 
     expect(_spacings, hasLength(12));
     expect(
@@ -74,16 +74,16 @@ void main() {
     }
   });
 
-  testWidgets('spacing lists exactly KezinSpacing.values', (tester) async {
-    await pumpPage(tester, const SpacingPage(), KezinTheme.light());
+  testWidgets('spacing lists exactly DsSpacing.values', (tester) async {
+    await pumpPage(tester, const SpacingPage(), DsTheme.light());
 
     expect(valuesOf(tester), [
-      for (final value in KezinSpacing.values) '${value.round()} dp',
+      for (final value in DsSpacing.values) '${value.round()} dp',
     ]);
   });
 
   testWidgets('shape shows 10 corners and paints each', (tester) async {
-    await pumpPage(tester, const ShapePage(), KezinTheme.light());
+    await pumpPage(tester, const ShapePage(), DsTheme.light());
 
     expect(_corners, hasLength(10));
     expect(namesOf(tester), _corners.keys.toList());

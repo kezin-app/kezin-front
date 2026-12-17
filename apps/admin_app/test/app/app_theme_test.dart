@@ -34,8 +34,8 @@ void main() {
     await tester.pumpWidget(const App());
 
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
-    expect(app.theme, KezinTheme.light());
-    expect(app.darkTheme, KezinTheme.dark());
+    expect(app.theme, DsTheme.light());
+    expect(app.darkTheme, DsTheme.dark());
     expect(app.themeMode, ThemeMode.system);
     expect(app.locale, isNull);
   });
@@ -52,8 +52,8 @@ double _contrast(Color a, Color b) {
 void _contrastTests() {
   group('colour contrast of the admin theme (WCAG 1.4.3, 1.4.11)', () {
     for (final entry in {
-      'light': KezinTheme.light().colorScheme,
-      'dark': KezinTheme.dark().colorScheme,
+      'light': DsTheme.light().colorScheme,
+      'dark': DsTheme.dark().colorScheme,
     }.entries) {
       final scheme = entry.value;
       final surfaces = {

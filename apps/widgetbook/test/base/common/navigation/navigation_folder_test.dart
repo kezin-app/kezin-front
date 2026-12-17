@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/navigation/navigation_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/navigation/navigation_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,19 +17,19 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   const families = {
-    'Tabs': KezinTabs,
-    'NavigationItem': KezinNavigationItem,
-    'Breadcrumbs': KezinBreadcrumbs,
-    'Stepper': KezinStepper,
-    'StepIndicator': KezinStepIndicator,
-    'NavigationTab': KezinNavigationTab,
+    'Tabs': DsTabs,
+    'NavigationItem': DsNavigationItem,
+    'Breadcrumbs': DsBreadcrumbs,
+    'Stepper': DsStepper,
+    'StepIndicator': DsStepIndicator,
+    'NavigationTab': DsNavigationTab,
   };
 
   List<WidgetbookComponent> components() => [
@@ -64,7 +64,7 @@ void main() {
       for (final MapEntry(key: active, value: index)
           in NavigationFolder.activeVariants.entries)
         'Tabs/$look $active': (tester, reason) {
-          final tabs = first<KezinTabs>(tester);
+          final tabs = first<DsTabs>(tester);
           expect(tabs.appearance, appearance, reason: reason);
           expect(tabs.layout, layout, reason: reason);
           expect(tabs.selectedIndex, index, reason: reason);
@@ -72,21 +72,21 @@ void main() {
     for (final MapEntry(key: name, value: (layout, selected))
         in NavigationFolder.itemVariants.entries)
       'NavigationItem/$name': (tester, reason) {
-        final item = first<KezinNavigationItem>(tester);
+        final item = first<DsNavigationItem>(tester);
         expect(item.layout, layout, reason: reason);
         expect(item.selected, selected, reason: reason);
       },
     for (final MapEntry(key: name, value: layout)
         in NavigationFolder.breadcrumbsVariants.entries)
       'Breadcrumbs/$name': (tester, reason) => expect(
-        first<KezinBreadcrumbs>(tester).layout,
+        first<DsBreadcrumbs>(tester).layout,
         layout,
         reason: reason,
       ),
     for (final MapEntry(key: name, value: (orientation, current, error))
         in NavigationFolder.stepperVariants.entries)
       'Stepper/$name': (tester, reason) {
-        final stepper = first<KezinStepper>(tester);
+        final stepper = first<DsStepper>(tester);
         expect(stepper.orientation, orientation, reason: reason);
         expect(stepper.currentIndex, current, reason: reason);
         expect(stepper.hasError, error, reason: reason);
@@ -94,14 +94,14 @@ void main() {
     for (final MapEntry(key: name, value: current)
         in NavigationFolder.indicatorVariants.entries)
       'StepIndicator/$name': (tester, reason) => expect(
-        first<KezinStepIndicator>(tester).currentIndex,
+        first<DsStepIndicator>(tester).currentIndex,
         current,
         reason: reason,
       ),
     for (final MapEntry(key: name, value: selected)
         in NavigationFolder.navigationTabVariants.entries)
       'NavigationTab/$name': (tester, reason) => expect(
-        first<KezinNavigationTab>(tester).selected,
+        first<DsNavigationTab>(tester).selected,
         selected,
         reason: reason,
       ),
@@ -123,7 +123,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: route,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, route);
@@ -140,7 +140,7 @@ void main() {
     );
     await tester.tap(find.text(NavigationFolder.tabLabels[1]));
     await tester.pump();
-    expect(first<KezinTabs>(tester).selectedIndex, 1);
+    expect(first<DsTabs>(tester).selectedIndex, 1);
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpCatalogue(
@@ -149,7 +149,7 @@ void main() {
     );
     await tester.tap(find.text(NavigationFolder.itemLabel));
     await tester.pump();
-    expect(first<KezinNavigationItem>(tester).selected, isTrue);
+    expect(first<DsNavigationItem>(tester).selected, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpCatalogue(
@@ -158,7 +158,7 @@ void main() {
     );
     await tester.tap(find.text(NavigationFolder.itemLabel));
     await tester.pump();
-    expect(first<KezinNavigationTab>(tester).selected, isTrue);
+    expect(first<DsNavigationTab>(tester).selected, isTrue);
   });
 
   testWidgets('navigation tab shows the badge and can be disabled', (
@@ -166,21 +166,21 @@ void main() {
   ) async {
     final route = path('NavigationTab', 'Selected');
     await pumpCatalogue(tester, '/?path=$route&knobs={Show%20Badge:true}');
-    expect(first<KezinNavigationTab>(tester).badge, isNotNull);
+    expect(first<DsNavigationTab>(tester).badge, isNotNull);
     expect(
       find.descendant(
-        of: find.byType(KezinNavigationTab),
-        matching: find.byType(KezinBadge),
+        of: find.byType(DsNavigationTab),
+        matching: find.byType(DsBadge),
       ),
       findsOneWidget,
     );
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpCatalogue(tester, '/?path=$route&knobs={Enabled:false}');
-    expect(first<KezinNavigationTab>(tester).badge, isNull);
-    expect(first<KezinNavigationTab>(tester).onPressed, isNull);
+    expect(first<DsNavigationTab>(tester).badge, isNull);
+    expect(first<DsNavigationTab>(tester).onPressed, isNull);
     await tester.tap(find.text(NavigationFolder.itemLabel));
     await tester.pump();
-    expect(first<KezinNavigationTab>(tester).selected, isTrue);
+    expect(first<DsNavigationTab>(tester).selected, isTrue);
   });
 }

@@ -63,7 +63,7 @@ Future<ClientTestRouter> openChat(
 Finder get snackbar => find.byType(SnackBar);
 
 /// The composer.
-Finder get composer => find.byType(KezinMessageComposer);
+Finder get composer => find.byType(MessageComposer);
 
 /// The text input of the composer.
 Finder get composerInput =>
@@ -72,16 +72,16 @@ Finder get composerInput =>
 /// The send button of the composer.
 Finder sendButton(Locale locale) => find.byWidgetPredicate(
   (widget) =>
-      widget is KezinIconButton &&
+      widget is DsIconButton &&
       widget.semanticLabel == sharedL10nOf(locale).messageSend,
   description: 'the send button',
 );
 
 /// Every bubble of the list.
-Finder get bubbles => find.byType(KezinMessageBubble);
+Finder get bubbles => find.byType(MessageBubble);
 
 /// The state view of the whole screen.
-Finder get stateView => find.byType(KezinStateView);
+Finder get stateView => find.byType(DsStateView);
 
 /// Types [text] into the composer.
 Future<void> typeMessage(WidgetTester tester, String text) async {
@@ -95,7 +95,7 @@ Future<void> settle(WidgetTester tester) => settleClient(tester);
 /// The bubble that holds [text].
 Finder bubbleWith(String text) => find.ancestor(
   of: find.text(text),
-  matching: find.byType(KezinMessageBubble),
+  matching: find.byType(MessageBubble),
 );
 
 /// Opens the actions of the message [text] by a long press, as a member does.
@@ -108,25 +108,24 @@ Future<void> longPressMessage(WidgetTester tester, String text) async {
 
 /// The menu row labelled [label].
 Finder menuRow(String label) => find.descendant(
-  of: find.byType(KezinMenu),
+  of: find.byType(DsMenu),
   matching: find.text(label),
 );
 
 /// The button of the design system labelled [label].
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 /// The outgoing bubbles in the delivery state [delivery].
-Finder deliveredBubbles(KezinMessageDelivery delivery) =>
-    find.byWidgetPredicate(
-      (widget) =>
-          widget is KezinMessageBubble &&
-          widget.direction == KezinMessageDirection.outgoing &&
-          widget.delivery == delivery,
-      description: 'outgoing bubbles in state ${delivery.name}',
-    );
+Finder deliveredBubbles(MessageDelivery delivery) => find.byWidgetPredicate(
+  (widget) =>
+      widget is MessageBubble &&
+      widget.direction == MessageDirection.outgoing &&
+      widget.delivery == delivery,
+  description: 'outgoing bubbles in state ${delivery.name}',
+);
 
 /// Opens the chat again on the same fake world (after the screen was left).
 Future<ClientTestRouter> reopenChat(

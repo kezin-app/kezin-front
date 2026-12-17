@@ -15,17 +15,17 @@ const _targetId = '11111111-1111-1111-1111-111111111111';
 
 final _l10n = moderationL10n(const Locale('en'));
 
-Finder _dialog() => find.byWidgetPredicate((widget) => widget is KezinDialog);
+Finder _dialog() => find.byWidgetPredicate((widget) => widget is DsDialog);
 
 Finder _dialogButton(String label) => find.descendant(
   of: _dialog(),
-  matching: find.widgetWithText(KezinButton, label),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Finder _field(String label) => find.descendant(
   of: find.ancestor(
     of: find.text(label),
-    matching: find.byType(KezinTextField),
+    matching: find.byType(DsTextField),
   ),
   matching: find.byType(EditableText),
 );
@@ -39,7 +39,7 @@ Future<void> _enter(WidgetTester tester, Finder target, String text) async {
 Future<void> _chooseCategory(WidgetTester tester, String option) async {
   final select = find
       .descendant(
-        of: find.byType(KezinSelectField<String>),
+        of: find.byType(DsSelectField<String>),
         matching: find.byType(Text),
       )
       .last;
@@ -61,7 +61,7 @@ Future<void> _fillStaffCase(WidgetTester tester) async {
   await _enter(
     tester,
     find.descendant(
-      of: find.byType(KezinTextArea),
+      of: find.byType(DsTextArea),
       matching: find.byType(EditableText),
     ),
     'A profile that looks like a minor.',
@@ -74,7 +74,7 @@ Future<void> _openDialog(
 }) async {
   await pumpModerationScreen(tester, role: role, path: '/home/moderation');
   await tester.tap(
-    find.widgetWithText(KezinButton, _l10n.queueRegisterCase),
+    find.widgetWithText(DsButton, _l10n.queueRegisterCase),
   );
   await settleAdmin(tester);
 }
@@ -93,7 +93,7 @@ void main() {
         locale: locale,
       );
       await tester.tap(
-        find.widgetWithText(KezinButton, l10n.queueRegisterCase),
+        find.widgetWithText(DsButton, l10n.queueRegisterCase),
       );
       await settleAdmin(tester);
       expect(find.text(l10n.registerCaseTitle), findsWidgets);
@@ -117,7 +117,7 @@ void main() {
       path: '/home/moderation',
     );
     expect(
-      find.widgetWithText(KezinButton, _l10n.queueRegisterCase),
+      find.widgetWithText(DsButton, _l10n.queueRegisterCase),
       findsNothing,
     );
     expect(FakeCallControl.instance.calls(_register), 0);
@@ -192,6 +192,6 @@ void main() {
   ) async {
     await _openDialog(tester);
     expect(find.byType(Switch), findsNothing);
-    expect(find.byType(KezinSwitch), findsNothing);
+    expect(find.byType(DsSwitch), findsNothing);
   });
 }

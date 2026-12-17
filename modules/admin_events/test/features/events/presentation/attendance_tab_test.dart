@@ -95,7 +95,7 @@ void main() {
   testWidgets('the card has a Details and an Attendance tab', (tester) async {
     await pump(tester);
 
-    expect(find.byType(KezinTabs), findsOneWidget);
+    expect(find.byType(DsTabs), findsOneWidget);
     expect(find.text('Details'), findsOneWidget);
     expect(find.text('Attendance'), findsOneWidget);
     // The tab reads nothing until it is opened.
@@ -108,7 +108,7 @@ void main() {
     );
     await pump(tester);
 
-    expect(find.byType(KezinTabs), findsNothing);
+    expect(find.byType(DsTabs), findsNothing);
     expect(find.text('Attendance'), findsNothing);
   });
 
@@ -146,9 +146,9 @@ void main() {
 
     // No add or remove, edit or delete anywhere on a read-only table.
     for (final label in ['Add record', 'Remove record', 'Edit', 'Delete']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
-    expect(find.byType(KezinAttendanceTable), findsOneWidget);
+    expect(find.byType(AttendanceTable), findsOneWidget);
   });
 
   testWidgets('earlier corrections show who, when and why', (tester) async {
@@ -250,7 +250,7 @@ void main() {
     await openTab(tester);
     expect(find.text('Attendance did not load'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Try again'));
+    await tester.tap(find.widgetWithText(DsButton, 'Try again'));
     await settle(tester);
 
     expect(find.text('Timur B.'), findsOneWidget);

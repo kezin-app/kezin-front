@@ -27,7 +27,7 @@ class PlaceListView extends StatelessWidget {
   final bool canEnterAddress;
 
   static const _inset = EdgeInsets.symmetric(
-    horizontal: KezinSpacing.spacing16,
+    horizontal: DsSpacing.spacing16,
   );
 
   @override
@@ -43,14 +43,14 @@ class PlaceListView extends StatelessWidget {
           return ListView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.only(
-              top: KezinSpacing.spacing16,
+              top: DsSpacing.spacing16,
               bottom:
-                  KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
+                  DsSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
             ),
             children: [
               Padding(
                 padding: _inset,
-                child: KezinSearchBar(
+                child: DsSearchBar(
                   placeholder: l10n.eventPlaceSearchLabel,
                   enabled: !failed,
                   onChanged: (value) =>
@@ -58,14 +58,14 @@ class PlaceListView extends StatelessWidget {
                 ),
               ),
               if (!failed) ...[
-                const SizedBox(height: KezinSpacing.spacing24),
+                const SizedBox(height: DsSpacing.spacing24),
                 const PlaceCategoryChips(),
               ],
-              const SizedBox(height: KezinSpacing.spacing24),
+              const SizedBox(height: DsSpacing.spacing24),
               Padding(
                 padding: _inset,
                 child: switch (state.status) {
-                  ErrorStateStatus() => KezinStateView(
+                  ErrorStateStatus() => DsStateView(
                     illustration: StatusIllustration.offline,
                     title: l10n.eventPlaceCatalogErrorTitle,
                     description: canEnterAddress
@@ -74,22 +74,20 @@ class PlaceListView extends StatelessWidget {
                     actionLabel: l10n.eventPlaceRetry,
                     onAction: () => bloc.add(const PlaceListEvent.started()),
                   ),
-                  SuccessStateStatus() when state.places.isEmpty =>
-                    KezinStateView(
-                      illustration: StatusIllustration.empty,
-                      title: l10n.eventPlaceEmptyTitle,
-                      description: switch ((
-                        state.isSearchResult,
-                        canEnterAddress,
-                      )) {
-                        (true, true) => l10n.eventPlaceEmptyDescription,
-                        (true, false) => l10n.eventPlaceBrowseEmptyDescription,
-                        (false, true) =>
-                          l10n.eventPlaceEmptyCategoryDescription,
-                        (false, false) =>
-                          l10n.eventPlaceBrowseEmptyCategoryDescription,
-                      },
-                    ),
+                  SuccessStateStatus() when state.places.isEmpty => DsStateView(
+                    illustration: StatusIllustration.empty,
+                    title: l10n.eventPlaceEmptyTitle,
+                    description: switch ((
+                      state.isSearchResult,
+                      canEnterAddress,
+                    )) {
+                      (true, true) => l10n.eventPlaceEmptyDescription,
+                      (true, false) => l10n.eventPlaceBrowseEmptyDescription,
+                      (false, true) => l10n.eventPlaceEmptyCategoryDescription,
+                      (false, false) =>
+                        l10n.eventPlaceBrowseEmptyCategoryDescription,
+                    },
+                  ),
                   SuccessStateStatus() when state.isSearchResult =>
                     PlaceSearchResults(
                       places: state.places,
@@ -102,7 +100,7 @@ class PlaceListView extends StatelessWidget {
                     eventAt: bloc.params.startAt,
                     onOpen: onOpen,
                   ),
-                  _ => const KezinSkeleton(type: KezinSkeletonType.card),
+                  _ => const DsSkeleton(type: DsSkeletonType.card),
                 },
               ),
             ],
@@ -135,17 +133,17 @@ class PlaceGroups extends StatelessWidget {
     final venues = places.where((place) => !place.isNature);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (nature.isNotEmpty)
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPlaceGroupNature,
             description: l10n.eventPlaceGroupNatureHint,
           ),
         for (final place in nature)
           PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
         if (venues.isNotEmpty)
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPlaceGroupVenues,
             description: l10n.eventPlaceGroupVenuesHint,
           ),
@@ -181,16 +179,16 @@ class PlaceSearchResults extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinSectionHeader(title: l10n.eventPlaceFound(places.length)),
+        DsSectionHeader(title: l10n.eventPlaceFound(places.length)),
         for (final place in places)
           PlaceTile(place: place, eventAt: eventAt, onTap: () => onOpen(place)),
         if (canEnterAddress)
           Text(
             l10n.eventPlaceNotInCatalog,
-            style: context.kezinText.bodySmall?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
+            style: context.dsText.bodySmall?.copyWith(
+              color: context.dsColors.onSurfaceVariant,
             ),
           ),
       ],

@@ -21,7 +21,7 @@ abstract final class CalendarDayDialog {
   static Future<bool> show(BuildContext context, {CalendarDay? day}) async {
     final bloc = context.read<CalendarDaySaveBloc>()
       ..add(const SubmitResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -94,22 +94,22 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
         final busy = state.status.isLoading;
         final failure = state.failure;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.calendarDialogTitle,
             description: l10n.calendarAppliesMessage,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.calendarSave,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: () => unawaited(_submit()),
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.legalCancel,
               enabled: !busy,
               closes: false,
@@ -117,9 +117,9 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinDateField(
+                DsDateField(
                   label: l10n.calendarColumnDay,
                   confirmLabel: l10n.complianceFilterSelect,
                   value: _day,
@@ -131,19 +131,19 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
                       : null,
                   availability: widget.day == null
                       ? availability
-                      : KezinFieldAvailability.disabled,
+                      : DsFieldAvailability.disabled,
                   onChanged: (day) => setState(() => _day = day),
                 ),
-                KezinSegmentedControl(
+                DsSegmentedControl(
                   semanticLabel: l10n.calendarColumnState,
                   segments: [
-                    KezinSegment(label: l10n.calendarNonWorking),
-                    KezinSegment(label: l10n.calendarWorking),
+                    DsSegment(label: l10n.calendarNonWorking),
+                    DsSegment(label: l10n.calendarWorking),
                   ],
                   selectedIndex: _working ? 1 : 0,
                   onChanged: (index) => setState(() => _working = index == 1),
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.calendarColumnNote,
                   controller: _note,
                   maxLength: ServerConfigRules.noteMaxLength,
@@ -153,8 +153,8 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
                   availability: availability,
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.legalErrorTitle,
                     message: failure.serverConfigMessage(l10n),
                   ),

@@ -82,7 +82,7 @@ class _ConsentsStep extends StatelessWidget {
       headline: l10n.registrationConsentsHeadline(BrandConfig.appName),
       description: l10n.registrationConsentsSummary,
       onBack: onClose,
-      action: KezinButton(
+      action: DsButton(
         label: l10n.registrationContinue,
         onPressed: c1Granted
             ? () => unawaited(
@@ -94,7 +94,7 @@ class _ConsentsStep extends StatelessWidget {
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             LegalDocumentLink(
               label: l10n.registrationTermsLink,
@@ -110,10 +110,10 @@ class _ConsentsStep extends StatelessWidget {
             ),
           ],
         ),
-        KezinCheckbox(
+        DsCheckbox(
           selection: c1Granted
-              ? KezinCheckboxSelection.checked
-              : KezinCheckboxSelection.unchecked,
+              ? DsCheckboxSelection.checked
+              : DsCheckboxSelection.unchecked,
           label: l10n.registrationC1Label,
           description: l10n.registrationC1Description,
           onChanged: (granted) =>
@@ -126,10 +126,10 @@ class _ConsentsStep extends StatelessWidget {
           summary: l10n.registrationPersonalDataSummary(BrandConfig.appName),
           documentType: 'personal_data_consent',
         ),
-        KezinCheckbox(
+        DsCheckbox(
           selection: c5Granted
-              ? KezinCheckboxSelection.checked
-              : KezinCheckboxSelection.unchecked,
+              ? DsCheckboxSelection.checked
+              : DsCheckboxSelection.unchecked,
           label: l10n.registrationC5Label(BrandConfig.appName),
           description: l10n.registrationC5Description,
           onChanged: (granted) =>
@@ -166,22 +166,22 @@ class _RegistrationLoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     return Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: l10n.registrationTitle,
         showBack: onClose == null ? null : true,
         onBack: onClose,
       ),
       body: SafeArea(
         child: failure == null
-            ? KezinAnswerPage(
-                status: KezinAnswerPageStatus.loading,
+            ? DsAnswerPage(
+                status: DsAnswerPageStatus.loading,
                 title: l10n.registrationLoadingTitle,
                 description: l10n.registrationLoadingDescription,
               )
-            : KezinAnswerPage(
+            : DsAnswerPage(
                 status: failure is NoConnectionFailure
-                    ? KezinAnswerPageStatus.offline
-                    : KezinAnswerPageStatus.error,
+                    ? DsAnswerPageStatus.offline
+                    : DsAnswerPageStatus.error,
                 illustration: failure is NoConnectionFailure
                     ? StatusIllustration.offline
                     : StatusIllustration.error,

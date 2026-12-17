@@ -29,7 +29,7 @@ void main() {
   final moderator = staffOf(AdminStaffRole.moderator);
 
   bool? collapsed(WidgetTester tester) =>
-      tester.widget<KezinSidebar>(find.byType(KezinSidebar)).collapsed;
+      tester.widget<Sidebar>(find.byType(Sidebar)).collapsed;
 
   /// Signs in as [admin], opens Places and collapses the sidebar.
   Future<void> openPlacesCollapsed(WidgetTester tester) async {
@@ -56,7 +56,7 @@ void main() {
       ),
     );
     // The sign-in screen covers the kept shell.
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
 
     await harness.emit(
       tester,
@@ -70,7 +70,7 @@ void main() {
       tester,
       StaffSessionState(staff: signedIn, status: const StateStatus.success()),
     );
-    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.byType(DsPasswordField), findsNothing);
   }
 
   testWidgets('signing in again after an idle end restores the screen', (
@@ -86,11 +86,11 @@ void main() {
 
   Future<void> openDialogWithText(WidgetTester tester) async {
     unawaited(
-      KezinDialog.show<void>(
+      DsDialog.show<void>(
         tester.element(find.text(_placesDescription)),
-        builder: (_) => const KezinDialog<void>(
+        builder: (_) => const DsDialog<void>(
           title: 'Draft',
-          child: KezinTextField(label: 'Reason'),
+          child: DsTextField(label: 'Reason'),
         ),
       ),
     );
@@ -125,7 +125,7 @@ void main() {
       StaffSessionState(staff: admin, status: const StateStatus.success()),
     );
 
-    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.byType(DsPasswordField), findsNothing);
     expect(find.text('Half written'), findsOneWidget);
   });
 
@@ -137,7 +137,7 @@ void main() {
 
     await endSessionAndSignIn(tester, moderator);
 
-    expect(find.byType(KezinDialog), findsNothing);
+    expect(find.byType(DsDialog), findsNothing);
   });
 
   testWidgets('another staff member signing in gets a fresh shell', (
@@ -157,7 +157,7 @@ void main() {
       tester,
       const StaffSessionState(status: StateStatus.success()),
     );
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
     await harness.emit(
       tester,
       StaffSessionState(staff: admin, status: const StateStatus.success()),

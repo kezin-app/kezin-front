@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:design_system_widgetbook/src/base/foundation/foundation_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 10 corners of the Figma collection `Shape/Corner/*`.
@@ -11,36 +11,36 @@ class ShapePage extends StatelessWidget {
   static const String _source = 'Figma collection Shape · Corner/*';
 
   static const List<(String, double, ShapeBorder)> _tokens = [
-    ('Shape/Corner/None', KezinShape.none, KezinShape.shapeNone),
+    ('Shape/Corner/None', DsShape.none, DsShape.shapeNone),
     (
       'Shape/Corner/Extra-small',
-      KezinShape.extraSmall,
-      KezinShape.shapeExtraSmall,
+      DsShape.extraSmall,
+      DsShape.shapeExtraSmall,
     ),
-    ('Shape/Corner/Small', KezinShape.small, KezinShape.shapeSmall),
-    ('Shape/Corner/Medium', KezinShape.medium, KezinShape.shapeMedium),
-    ('Shape/Corner/Large', KezinShape.large, KezinShape.shapeLarge),
+    ('Shape/Corner/Small', DsShape.small, DsShape.shapeSmall),
+    ('Shape/Corner/Medium', DsShape.medium, DsShape.shapeMedium),
+    ('Shape/Corner/Large', DsShape.large, DsShape.shapeLarge),
     (
       'Shape/Corner/Large-increased',
-      KezinShape.largeIncreased,
-      KezinShape.shapeLargeIncreased,
+      DsShape.largeIncreased,
+      DsShape.shapeLargeIncreased,
     ),
     (
       'Shape/Corner/Extra-large',
-      KezinShape.extraLarge,
-      KezinShape.shapeExtraLarge,
+      DsShape.extraLarge,
+      DsShape.shapeExtraLarge,
     ),
     (
       'Shape/Corner/Extra-large-increased',
-      KezinShape.extraLargeIncreased,
-      KezinShape.shapeExtraLargeIncreased,
+      DsShape.extraLargeIncreased,
+      DsShape.shapeExtraLargeIncreased,
     ),
     (
       'Shape/Corner/Extra-extra-large',
-      KezinShape.extraExtraLarge,
-      KezinShape.shapeExtraExtraLarge,
+      DsShape.extraExtraLarge,
+      DsShape.shapeExtraExtraLarge,
     ),
-    ('Shape/Corner/Full', KezinShape.full, KezinShape.shapeFull),
+    ('Shape/Corner/Full', DsShape.full, DsShape.shapeFull),
   ];
 
   @override
@@ -53,11 +53,11 @@ class ShapePage extends StatelessWidget {
           figmaName: figmaName,
           value: '${formatTokenNumber(value)} dp',
           leading: SizedBox(
-            width: KezinSpacing.spacing64 + KezinSpacing.spacing64,
-            height: KezinSpacing.spacing64 + KezinSpacing.spacing32,
+            width: DsSpacing.spacing64 + DsSpacing.spacing64,
+            height: DsSpacing.spacing64 + DsSpacing.spacing32,
             child: DecoratedBox(
               decoration: ShapeDecoration(
-                color: context.kezinColors.primaryContainer,
+                color: context.dsColors.primaryContainer,
                 shape: shape,
               ),
             ),

@@ -74,9 +74,9 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
       excludeFromSemantics: true,
       onTap: () => FocusScope.of(context).unfocus(),
       child: ListView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.all(DsSpacing.spacing16),
         children: [
-          KezinTextField(
+          DsTextField(
             label: l10n.profileEditorNameLabel,
             controller: _name,
             required: true,
@@ -93,15 +93,15 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
             onChanged: (name) => bloc.add(ProfileEditorEvent.nameChanged(name)),
           ),
           if (widget.data.categories.isNotEmpty) ...[
-            const SizedBox(height: KezinSpacing.spacing24),
-            KezinMultiSelect<String>(
+            const SizedBox(height: DsSpacing.spacing24),
+            DsMultiSelect<String>(
               label: l10n.profileEditorInterestsTitle,
               addLabel: l10n.profileEditorAdd,
               doneLabel: l10n.profileEditorDone,
               useRootNavigator: true,
               options: [
                 for (final category in widget.data.categories)
-                  KezinSelectOption(value: category.id, label: category.name),
+                  DsSelectOption(value: category.id, label: category.name),
               ],
               values: draft.interestIds,
               onChanged: widget.saving
@@ -117,15 +117,15 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
                     ),
             ),
           ],
-          const SizedBox(height: KezinSpacing.spacing24),
-          KezinMultiSelect<String>(
+          const SizedBox(height: DsSpacing.spacing24),
+          DsMultiSelect<String>(
             label: l10n.profileEditorLanguagesTitle,
             addLabel: l10n.profileEditorAdd,
             doneLabel: l10n.profileEditorDone,
             useRootNavigator: true,
             options: [
               for (final code in ProfileEditorForm.languageCodes)
-                KezinSelectOption(
+                DsSelectOption(
                   value: code,
                   label: languageLabels[code] ?? code,
                 ),
@@ -143,15 +143,15 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
                         ),
                   ),
           ),
-          const SizedBox(height: KezinSpacing.spacing24),
-          KezinSelectField<String>(
+          const SizedBox(height: DsSpacing.spacing24),
+          DsSelectField<String>(
             label: l10n.profileEditorCityLabel,
             required: true,
             useRootNavigator: true,
             value: draft.cityId,
             options: [
               for (final city in widget.data.cities)
-                KezinSelectOption(value: city.id, label: city.name),
+                DsSelectOption(value: city.id, label: city.name),
             ],
             onChanged: widget.saving
                 ? null

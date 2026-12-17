@@ -46,7 +46,7 @@ class FeedIntro extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         FeedTitle(signedIn: signedIn),
         FeedFilterBar(

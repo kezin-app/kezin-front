@@ -51,21 +51,21 @@ class UserTabPanel extends StatelessWidget {
         final offline = failure is NoConnectionFailure;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
             if (group.tabs.length > 1)
               Wrap(
-                spacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
                 children: [
                   for (final tab in group.tabs)
-                    KezinChoiceChip(
+                    DsChoiceChip(
                       label: tab.directionLabel(l10n) ?? '',
                       selected: tab == state.tab,
                       onSelected: () => bloc.add(UserTabChangedEvent(tab)),
                     ),
                 ],
               ),
-            KezinTable<UserTabRow>(
+            DsTable<UserTabRow>(
               rows: state.rows,
               onRowTap: _opens(state.tab)
                   ? (row) {
@@ -81,13 +81,13 @@ class UserTabPanel extends StatelessWidget {
                     }
                   : null,
               loading: state.status.isInitial || state.status.isLoading,
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: l10n.profileTabEmptyTitle,
                 description: l10n.profileTabEmptyDescription,
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: forbidden
                           ? l10n.profileTabForbiddenTitle
                           : offline
@@ -105,7 +105,7 @@ class UserTabPanel extends StatelessWidget {
                     ),
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,
@@ -119,33 +119,33 @@ class UserTabPanel extends StatelessWidget {
                           bloc.add(UserTabPageChangedEvent(index + 1)),
                     ),
               columns: [
-                KezinTableColumn(
+                DsTableColumn(
                   label: l10n.profileColumnItem,
                   width: 240,
                   flex: 2,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     state.tab == UserProfileTab.moderationHistory
                         ? row.title.valueLabel(l10n)
                         : row.title,
                   ),
                 ),
-                KezinTableColumn(
+                DsTableColumn(
                   label: l10n.profileColumnDetails,
                   width: 240,
                   flex: 2,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.subtitle ?? '-'),
+                      DsTableCell.text(row.subtitle ?? '-'),
                 ),
-                KezinTableColumn(
+                DsTableColumn(
                   label: l10n.profileColumnStatus,
                   width: 160,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     row.status?.valueLabel(l10n) ?? '-',
                   ),
                 ),
-                KezinTableColumn(
+                DsTableColumn(
                   label: l10n.profileColumnDate,
-                  cellBuilder: (context, row) => KezinTableCell.date(
+                  cellBuilder: (context, row) => DsTableCell.date(
                     format.dateTime(row.at),
                   ),
                 ),

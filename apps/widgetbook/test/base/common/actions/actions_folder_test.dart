@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/actions_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/actions_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -23,7 +23,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     // Loading spinners never settle; a few frames lay the use case out.
     await tester.pump();
@@ -32,16 +32,16 @@ void main() {
 
   /// The family components with the widget type each use case shows.
   const families = {
-    'Button': KezinButton,
-    'IconButton': KezinIconButton,
-    'SplitButton': KezinSplitButton,
-    'ButtonGroup': KezinButtonGroup,
-    'Link': KezinLink,
-    'Link/Inline': KezinLinkText,
-    'ToggleIconButton': KezinToggleIconButton,
-    'FAB': KezinFab,
-    'Button/Apple': KezinAppleButton,
-    'Button/Google': KezinGoogleButton,
+    'Button': DsButton,
+    'IconButton': DsIconButton,
+    'SplitButton': DsSplitButton,
+    'ButtonGroup': DsButtonGroup,
+    'Link': DsLink,
+    'Link/Inline': DsLinkText,
+    'ToggleIconButton': DsToggleIconButton,
+    'FAB': DsFab,
+    'Button/Apple': DsAppleButton,
+    'Button/Google': DsGoogleButton,
   };
 
   List<WidgetbookComponent> components() => [
@@ -84,22 +84,22 @@ void main() {
 
   /// Checks that each use case renders its Figma variant.
   final variants = <String, void Function(WidgetTester, String)>{
-    for (final type in KezinButtonType.values) ...{
+    for (final type in DsButtonType.values) ...{
       'Button/${title(type.name)}': (tester, reason) {
-        final button = first<KezinButton>(tester);
+        final button = first<DsButton>(tester);
         expect(button.type, type, reason: reason);
-        expect(button.size, KezinButtonSize.medium, reason: reason);
+        expect(button.size, DsButtonSize.medium, reason: reason);
         expect(button.loading, isFalse, reason: reason);
       },
       'IconButton/${title(type.name)}': (tester, reason) {
-        final button = first<KezinIconButton>(tester);
+        final button = first<DsIconButton>(tester);
         expect(button.type, type, reason: reason);
         expect(button.loading, isFalse, reason: reason);
       },
     },
     for (final (name, loading) in [('Idle', false), ('Loading', true)])
       'SplitButton/$name': (tester, reason) {
-        final split = first<KezinSplitButton>(tester);
+        final split = first<DsSplitButton>(tester);
         expect(split.loading, loading, reason: reason);
         expect(
           split.menuItems.map((item) => item.label),
@@ -108,41 +108,41 @@ void main() {
         );
         expect(split.menuSemanticLabel, ActionKnobs.menuLabel, reason: reason);
       },
-    for (final orientation in KezinButtonGroupOrientation.values)
+    for (final orientation in DsButtonGroupOrientation.values)
       'ButtonGroup/${title(orientation.name)}': (tester, reason) => expect(
-        first<KezinButtonGroup>(tester).orientation,
+        first<DsButtonGroup>(tester).orientation,
         orientation,
         reason: reason,
       ),
-    for (final size in KezinLinkSize.values)
+    for (final size in DsLinkSize.values)
       'Link/${title(size.name)}': (tester, reason) =>
-          expect(first<KezinLink>(tester).size, size, reason: reason),
-    for (final size in KezinLinkSize.values)
+          expect(first<DsLink>(tester).size, size, reason: reason),
+    for (final size in DsLinkSize.values)
       'Link/Inline/${title(size.name)}': (tester, reason) =>
-          expect(first<KezinLinkText>(tester).size, size, reason: reason),
+          expect(first<DsLinkText>(tester).size, size, reason: reason),
     for (final selected in [false, true])
       'ToggleIconButton/${selected ? 'Selected' : 'Unselected'}':
           (tester, reason) => expect(
-            first<KezinToggleIconButton>(tester).selected,
+            first<DsToggleIconButton>(tester).selected,
             selected,
             reason: reason,
           ),
-    for (final type in KezinFabType.values)
+    for (final type in DsFabType.values)
       'FAB/${title(type.name)}': (tester, reason) =>
-          expect(first<KezinFab>(tester).type, type, reason: reason),
+          expect(first<DsFab>(tester).type, type, reason: reason),
     for (final (name, style) in [
-      ('White Outline', KezinAppleButtonStyle.whiteOutline),
-      ('Black', KezinAppleButtonStyle.black),
-      ('White', KezinAppleButtonStyle.white),
+      ('White Outline', DsAppleButtonStyle.whiteOutline),
+      ('Black', DsAppleButtonStyle.black),
+      ('White', DsAppleButtonStyle.white),
     ])
       'Button/Apple/$name': (tester, reason) => expect(
-        first<KezinAppleButton>(tester).style,
+        first<DsAppleButton>(tester).style,
         style,
         reason: reason,
       ),
-    for (final theme in KezinGoogleButtonTheme.values)
+    for (final theme in DsGoogleButtonTheme.values)
       'Button/Google/${title(theme.name)}': (tester, reason) => expect(
-        first<KezinGoogleButton>(tester).theme,
+        first<DsGoogleButton>(tester).theme,
         theme,
         reason: reason,
       ),
@@ -166,7 +166,7 @@ void main() {
         final stage = tester.widget<ActionStage>(find.byType(ActionStage));
         expect(
           stage.width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: reason,
         );
         final variant = variants['${component.name}/${useCase.name}'];

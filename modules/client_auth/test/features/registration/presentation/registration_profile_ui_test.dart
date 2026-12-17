@@ -36,8 +36,8 @@ void main() {
 
   late ClientTestRouter shell;
 
-  Finder interestChips() => find.byType(KezinFilterChip);
-  Finder citySelect() => find.byType(KezinSelectField<String>);
+  Finder interestChips() => find.byType(DsFilterChip);
+  Finder citySelect() => find.byType(DsSelectField<String>);
 
   /// An adult is on the profile step, in [locale].
   Future<ClientAuthLocalizations> reachProfile(
@@ -67,14 +67,14 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
       await tapAndSettle(tester, birthDateCalendar());
-      expect(find.byType(KezinDatePicker), findsOneWidget);
+      expect(find.byType(DsDatePicker), findsOneWidget);
       // The step stays in the tree underneath.
       expect(find.text(l10n.registrationBirthDateHeadline), findsOneWidget);
       expect(find.byType(ModalBarrier), findsWidgets);
       // Dismiss it with the barrier.
       await tester.tapAt(const Offset(180, 20));
       await settleClient(tester);
-      expect(find.byType(KezinDatePicker), findsNothing);
+      expect(find.byType(DsDatePicker), findsNothing);
       expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
       expect(server().attempts, isEmpty);
     });
@@ -83,7 +83,7 @@ void main() {
       tester,
     ) async {
       await openRegistration(tester, path: '$registrationPath/birth-date');
-      final field = tester.widget<KezinDateField>(find.byType(KezinDateField));
+      final field = tester.widget<DsDateField>(find.byType(DsDateField));
       expect(field.firstDate, DateTime(1900));
       expect(field.lastDate, almatyToday());
       expect(field.required, isTrue);
@@ -130,13 +130,13 @@ void main() {
       await openRegistration(tester, path: '$registrationPath/birth-date');
       final l10n = await l10nOf(const Locale('en'));
       final input = find.descendant(
-        of: find.byType(KezinDateField),
+        of: find.byType(DsDateField),
         matching: find.byType(EditableText),
       );
       await tester.enterText(input, '05031996');
       await settleClient(tester);
       expect(
-        tester.widget<KezinDateField>(find.byType(KezinDateField)).value,
+        tester.widget<DsDateField>(find.byType(DsDateField)).value,
         DateTime(1996, 3, 5),
       );
       expect(isEnabled(tester, registrationContinue(l10n)), isTrue);
@@ -153,7 +153,7 @@ void main() {
         final date = DateTime(today.year - 25, today.month, 3);
         await pickBirthDate(tester, l10n, date);
         expect(
-          tester.widget<KezinDateField>(find.byType(KezinDateField)).value,
+          tester.widget<DsDateField>(find.byType(DsDateField)).value,
           date,
         );
       });
@@ -167,18 +167,18 @@ void main() {
         tester,
       ) async {
         final l10n = await reachProfile(tester, locale: locale);
-        expect(find.byType(KezinTextField), findsOneWidget);
+        expect(find.byType(DsTextField), findsOneWidget);
         expect(find.text(l10n.registrationInterestsTitle), findsOneWidget);
         expect(interestChips(), findsNWidgets(8));
         expect(
-          tester.widget<KezinSelectField<String>>(citySelect()).value,
+          tester.widget<DsSelectField<String>>(citySelect()).value,
           'city-almaty',
         );
         expect(registrationCreate(l10n), findsOneWidget);
         // The interface language is not asked (S5.4): the city is the only
         // choice field besides the interests.
-        expect(find.byType(KezinSelectField<String>), findsOneWidget);
-        expect(find.byType(KezinSelectField<Locale>), findsNothing);
+        expect(find.byType(DsSelectField<String>), findsOneWidget);
+        expect(find.byType(DsSelectField<Locale>), findsNothing);
       });
     }
 
@@ -214,11 +214,11 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await goToProfile(tester, l10n);
       expect(
-        tester.widget<KezinSelectField<String>>(citySelect()).value,
+        tester.widget<DsSelectField<String>>(citySelect()).value,
         'city-astana',
       );
       final selected = [
-        for (final chip in tester.widgetList<KezinFilterChip>(interestChips()))
+        for (final chip in tester.widgetList<DsFilterChip>(interestChips()))
           if (chip.selected) chip.label,
       ];
       expect(selected, unorderedEquals(['Sport', 'Board games']));
@@ -232,7 +232,7 @@ void main() {
       expect(find.text(l10n.registrationProfileHeadline), findsOneWidget);
       await tapAndSettle(tester, find.text('Shymkent'));
       expect(
-        tester.widget<KezinSelectField<String>>(citySelect()).value,
+        tester.widget<DsSelectField<String>>(citySelect()).value,
         'city-shymkent',
       );
     });
@@ -331,11 +331,11 @@ void main() {
       await typeName(tester, 'Aigerim');
       await tapAndSettle(
         tester,
-        find.widgetWithText(KezinFilterChip, 'Music'),
+        find.widgetWithText(DsFilterChip, 'Music'),
       );
       await tapAndSettle(
         tester,
-        find.widgetWithText(KezinFilterChip, 'Sport'),
+        find.widgetWithText(DsFilterChip, 'Sport'),
       );
       await tapAndSettle(tester, citySelect());
       await tapAndSettle(tester, find.text('Astana'));
@@ -440,7 +440,7 @@ void main() {
       );
       expect(
         selectionOf(tester, consentC1()),
-        KezinCheckboxSelection.unchecked,
+        DsCheckboxSelection.unchecked,
       );
       expect(authenticatedCommands(shell), 0);
     });
@@ -488,7 +488,7 @@ void main() {
       await tapAndSettle(tester, registrationCreate(l10n));
       expect(
         find.text(
-          SharedLocalizations.of(tester.element(find.byType(KezinTextField)))
+          SharedLocalizations.of(tester.element(find.byType(DsTextField)))
               .errorUnknown,
         ),
         findsOneWidget,
@@ -525,8 +525,8 @@ void main() {
         expect(sl<ClientViewerSession>().viewer.isSignedIn, isFalse);
         expect(sl<RegistrationTokenHolder>().current, isNull);
         // Nothing but the way back.
-        expect(find.byType(KezinAppBar), findsNothing);
-        expect(find.byType(KezinButton), findsOneWidget);
+        expect(find.byType(DsAppBar), findsNothing);
+        expect(find.byType(DsButton), findsOneWidget);
         await tapAndSettle(
           tester,
           buttonLabelled(l10n.registrationUnderAgeBack),
@@ -605,7 +605,7 @@ void main() {
         path: '$registrationPath/birth-date',
       );
       await tapAndSettle(tester, birthDateCalendar());
-      expect(find.byType(KezinDatePicker), findsOneWidget);
+      expect(find.byType(DsDatePicker), findsOneWidget);
     });
 
     testClientLayouts('the date of birth step', (tester, layout) async {
@@ -616,7 +616,7 @@ void main() {
         textScale: layout.textScale,
         path: '$registrationPath/birth-date',
       );
-      expect(find.byType(KezinDateField), findsOneWidget);
+      expect(find.byType(DsDateField), findsOneWidget);
     });
 
     testClientLayouts('the profile step with long names', (
@@ -649,7 +649,7 @@ void main() {
         'Айгерим Нұрсұлтанқызы Жақсыбекова-Оспанова Aigerim Nursultankyzy',
       );
       await tapAndSettle(tester, registrationCreate(l10n));
-      expect(find.byType(KezinTextField), findsOneWidget);
+      expect(find.byType(DsTextField), findsOneWidget);
     });
 
     testClientLayouts('the stop screen', (tester, layout) async {

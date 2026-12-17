@@ -104,7 +104,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+        theme: dark ? DsTheme.dark() : DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientAttendanceLocalizations.delegate,

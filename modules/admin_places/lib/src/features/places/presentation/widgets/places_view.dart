@@ -63,22 +63,22 @@ class PlacesView extends StatelessWidget {
     if (!context.mounted) return;
     final l10n = context.l10n;
     if (changed) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: target == PlaceState.archived
             ? l10n.placesArchived
             : l10n.placesRestored,
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
       return;
     }
     // Changed or removed meanwhile: the list reloaded, and says why.
     final failure = changeBloc.state.failure;
     if (failure != null && failure.isPlaceStale) {
-      KezinSnackbar.show(
+      DsSnackbar.show(
         context,
         message: failure.placeMessage(l10n),
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       );
     }
   }
@@ -117,25 +117,25 @@ class PlacesView extends StatelessWidget {
           current.items.isNotEmpty,
       // A reload that fails keeps the rows: say so, so they are not taken
       // for fresh.
-      listener: (context, state) => KezinSnackbar.show(
+      listener: (context, state) => DsSnackbar.show(
         context,
         message: state.failure is NoConnectionFailure
             ? l10n.placesOfflineTitle
             : l10n.placesErrorTitle,
-        tone: KezinSnackbarTone.error,
+        tone: DsSnackbarTone.error,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinAdminPageHeader(
+          AdminPageHeader(
             title: l10n.placesTitle,
             description: l10n.placesDescription,
             recordCount: failure == null ? state.totalItems : null,
             actions: [
-              KezinButton(
+              DsButton(
                 label: l10n.placesRefresh,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 loading: refreshing,
                 onPressed: loading
                     ? null
@@ -144,13 +144,13 @@ class PlacesView extends StatelessWidget {
                       ),
               ),
               if (state.canManage)
-                KezinButton(
+                DsButton(
                   label: l10n.placesAdd,
                   onPressed: () => _open(context, null),
                 ),
             ],
           ),
-          KezinBanner(title: l10n.placesArchiveNotice),
+          DsBanner(title: l10n.placesArchiveNotice),
           Expanded(
             child: Semantics(
               container: true,
@@ -160,18 +160,18 @@ class PlacesView extends StatelessWidget {
                 builder: (context, constraints) {
                   final compact =
                       constraints.maxWidth < _dataWidth + _buttonsWidth;
-                  return KezinTable<Place>(
+                  return DsTable<Place>(
                     rows: state.items,
                     loading: tableLoading,
                     sortColumnIndex: sortColumn,
                     sortAscending: query.ascending,
-                    empty: KezinTableMessage(
+                    empty: DsTableMessage(
                       title: l10n.placesEmptyTitle,
                       description: l10n.placesEmptyDescription,
                     ),
                     error: failure == null
                         ? null
-                        : KezinTableMessage(
+                        : DsTableMessage(
                             title: offline
                                 ? l10n.placesOfflineTitle
                                 : l10n.placesErrorTitle,
@@ -182,15 +182,15 @@ class PlacesView extends StatelessWidget {
                             onAction: () =>
                                 bloc.add(const PlacesRefreshedEvent()),
                           ),
-                    header: KezinTableHeader(
+                    header: DsTableHeader(
                       filters: [
-                        KezinFilterField(
+                        DsFilterField(
                           label: l10n.placesColumnState,
-                          child: KezinSegmentedControl(
+                          child: DsSegmentedControl(
                             segments: [
-                              KezinSegment(label: l10n.placesFilterAll),
-                              KezinSegment(label: l10n.placesFilterActive),
-                              KezinSegment(label: l10n.placesFilterArchived),
+                              DsSegment(label: l10n.placesFilterAll),
+                              DsSegment(label: l10n.placesFilterActive),
+                              DsSegment(label: l10n.placesFilterArchived),
                             ],
                             selectedIndex: _stateFilters.indexOf(query.state),
                             onChanged: (index) => bloc.add(
@@ -202,11 +202,11 @@ class PlacesView extends StatelessWidget {
                         ),
                       ],
                       toggles: [
-                        KezinCheckbox(
+                        DsCheckbox(
                           label: l10n.placesFilterNotConfirmed,
                           selection: query.notChecked90DaysOnly
-                              ? KezinCheckboxSelection.checked
-                              : KezinCheckboxSelection.unchecked,
+                              ? DsCheckboxSelection.checked
+                              : DsCheckboxSelection.unchecked,
                           onChanged: (only) => bloc.add(
                             PlacesNotConfirmedFilterChangedEvent(only: only),
                           ),
@@ -214,65 +214,65 @@ class PlacesView extends StatelessWidget {
                       ],
                     ),
                     columns: [
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnName,
                         width: 200,
                         flex: 1,
                         onSort: () => bloc.add(
                           const PlacesSortChangedEvent(PlaceSortKey.name),
                         ),
-                        cellBuilder: (context, row) => KezinTableCell.text(
+                        cellBuilder: (context, row) => DsTableCell.text(
                           row.name,
                           secondary: row.district,
                         ),
                       ),
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnKind,
                         width: 128,
-                        cellBuilder: (context, row) => KezinTableCell.text(
+                        cellBuilder: (context, row) => DsTableCell.text(
                           row.subtype.label(l10n),
                           secondary: row.kind.label(l10n),
                         ),
                       ),
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnState,
                         width: 128,
-                        cellBuilder: (context, row) => KezinTableCell.status(
-                          KezinStatusLabel(
+                        cellBuilder: (context, row) => DsTableCell.status(
+                          DsStatusLabel(
                             label: row.state.label(l10n),
                             tone: row.isArchived
-                                ? KezinStatusTone.neutral
-                                : KezinStatusTone.success,
+                                ? DsStatusTone.neutral
+                                : DsStatusTone.success,
                           ),
                         ),
                       ),
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnConfirmed,
                         width: 240,
                         onSort: () => bloc.add(
                           const PlacesSortChangedEvent(PlaceSortKey.checkedAt),
                         ),
-                        cellBuilder: (context, row) => KezinTableCell.text(
+                        cellBuilder: (context, row) => DsTableCell.text(
                           format.confirmationShort(row),
                           semanticLabel: format.confirmation(row),
                           status: row.notChecked90Days
-                              ? KezinStatusLabel(
+                              ? DsStatusLabel(
                                   label: l10n.placeNotConfirmed90Days,
-                                  tone: KezinStatusTone.warning,
+                                  tone: DsStatusTone.warning,
                                 )
                               : null,
                         ),
                       ),
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnUpdated,
                         width: 144,
                         onSort: () => bloc.add(
                           const PlacesSortChangedEvent(PlaceSortKey.updatedAt),
                         ),
                         cellBuilder: (context, row) =>
-                            KezinTableCell.text(format.date(row.updatedAt)),
+                            DsTableCell.text(format.date(row.updatedAt)),
                       ),
-                      KezinTableColumn<Place>(
+                      DsTableColumn<Place>(
                         label: l10n.placesColumnActions,
                         width: compact ? _menuWidth : _buttonsWidth,
                         cellBuilder: (context, row) => PlaceActionsCell(
@@ -286,7 +286,7 @@ class PlacesView extends StatelessWidget {
                     ],
                     pagination: state.totalPages <= 1
                         ? null
-                        : KezinDesktopPagination(
+                        : DsDesktopPagination(
                             currentIndex: (query.page - 1).clamp(
                               0,
                               state.totalPages - 1,

@@ -54,14 +54,14 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
       explicitChildNodes: true,
       label: l10n.caseFactAssignee,
       child: Wrap(
-        spacing: KezinSpacing.spacing8,
-        runSpacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
+        runSpacing: DsSpacing.spacing8,
         children: [
           if (!opened.isAssignedToMe)
-            KezinButton(
+            DsButton(
               label: l10n.caseAssignToMe,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
+              type: DsButtonType.outlined,
+              size: DsButtonSize.small,
               expand: false,
               loading: busy && _requested == _meKey,
               onPressed: busy || closed
@@ -71,21 +71,21 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
           if (opened.assignableStaff.isNotEmpty || detail.assignee != null)
             // The menu opens under its own button.
             Builder(
-              builder: (buttonContext) => KezinButton(
+              builder: (buttonContext) => DsButton(
                 label: l10n.caseChangeAssignee,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                trailingIcon: KezinIcons.expandMore,
+                type: DsButtonType.outlined,
+                size: DsButtonSize.small,
+                trailingIcon: DsIcons.expandMore,
                 expand: false,
                 loading: busy && _requested != _meKey,
                 onPressed: busy || closed
                     ? null
                     : () => unawaited(
-                        KezinMenu.show(
+                        DsMenu.show(
                           buttonContext,
                           items: [
                             for (final staff in opened.assignableStaff)
-                              KezinMenuItem(
+                              DsMenuItem(
                                 label: l10n.caseAssignTo(staff.displayName),
                                 onSelected: () => assign(
                                   CaseAssigneeStaff(staff.userId),
@@ -93,7 +93,7 @@ class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
                                 ),
                               ),
                             if (detail.assignee != null)
-                              KezinMenuItem(
+                              DsMenuItem(
                                 label: l10n.caseUnassign,
                                 separated: opened.assignableStaff.isNotEmpty,
                                 onSelected: () => assign(

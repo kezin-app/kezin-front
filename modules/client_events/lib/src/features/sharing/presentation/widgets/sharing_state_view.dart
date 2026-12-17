@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
-/// A [KezinStateView] that stays inside the screen at large text: centred
+/// A [DsStateView] that stays inside the screen at large text: centred
 /// when it fits, scrolling when it does not (the state view itself neither
 /// scrolls nor shrinks).
 class SharingStateView extends StatelessWidget {
@@ -18,7 +18,7 @@ class SharingStateView extends StatelessWidget {
 
   final String title;
   final String description;
-  final KezinIllustrationArt illustration;
+  final DsIllustrationArt illustration;
   final String? actionLabel;
   final VoidCallback? onAction;
   final bool actionLoading;
@@ -26,7 +26,7 @@ class SharingStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: SingleChildScrollView(
-      child: KezinStateView(
+      child: DsStateView(
         illustration: illustration,
         title: title,
         description: description,

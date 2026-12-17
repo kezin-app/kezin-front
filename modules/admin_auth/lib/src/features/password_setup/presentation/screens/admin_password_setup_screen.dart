@@ -97,10 +97,10 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final signInContext = router.navigatorKey.currentContext;
       if (signInContext == null || !signInContext.mounted) return;
-      KezinSnackbar.show(
+      DsSnackbar.show(
         signInContext,
         message: message,
-        tone: KezinSnackbarTone.success,
+        tone: DsSnackbarTone.success,
       );
     });
   }
@@ -118,8 +118,8 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
           title: context.l10n.passwordSetupTitle,
           child: Scaffold(
             body: AdminAnswerPageFrame(
-              child: KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
+              child: DsAnswerPage(
+                status: DsAnswerPageStatus.error,
                 illustration: StatusIllustration.error,
                 title: context.l10n.passwordSetupLinkInvalidTitle,
                 description: context.l10n.passwordSetupLinkInvalidDescription,
@@ -133,8 +133,8 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
 
       final bloc = context.read<PasswordSetupBloc>();
       final availability = state.isEditable
-          ? KezinFieldAvailability.enabled
-          : KezinFieldAvailability.disabled;
+          ? DsFieldAvailability.enabled
+          : DsFieldAvailability.disabled;
       final failure = state.failure;
       final bannerText = failure.bannerText(context);
       return AdminPageTitle(
@@ -143,10 +143,10 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
           body: SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing24),
+                padding: const EdgeInsets.all(DsSpacing.spacing24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    maxWidth: KezinSize.dialogAlertMaxWidth,
+                    maxWidth: DsSize.dialogAlertMaxWidth,
                   ),
                   child: AutofillGroup(
                     child: Column(
@@ -157,23 +157,23 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
                           header: true,
                           child: Text(
                             context.l10n.passwordSetupTitle,
-                            style: context.kezinText.headlineSmall,
+                            style: context.dsText.headlineSmall,
                           ),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing8),
+                        const SizedBox(height: DsSpacing.spacing8),
                         Text(
                           context.l10n.passwordSetupDescription,
-                          style: context.kezinText.bodyMedium,
+                          style: context.dsText.bodyMedium,
                         ),
-                        const SizedBox(height: KezinSpacing.spacing24),
+                        const SizedBox(height: DsSpacing.spacing24),
                         if (bannerText != null) ...[
-                          KezinBanner(
+                          DsBanner(
                             title: bannerText,
-                            tone: KezinBannerTone.error,
+                            tone: DsBannerTone.error,
                           ),
-                          const SizedBox(height: KezinSpacing.spacing16),
+                          const SizedBox(height: DsSpacing.spacing16),
                         ],
-                        KezinPasswordField(
+                        DsPasswordField(
                           label: context.l10n.passwordSetupPasswordLabel,
                           controller: _passwordController,
                           helperText: context.l10n.passwordSetupPasswordHelper,
@@ -188,8 +188,8 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
                           onSubmitted: (_) =>
                               _confirmationFocusNode.requestFocus(),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing16),
-                        KezinPasswordField(
+                        const SizedBox(height: DsSpacing.spacing16),
+                        DsPasswordField(
                           label: context.l10n.passwordSetupConfirmationLabel,
                           controller: _confirmationController,
                           focusNode: _confirmationFocusNode,
@@ -202,8 +202,8 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
                           ),
                           onSubmitted: (_) => _submit(),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing24),
-                        KezinButton(
+                        const SizedBox(height: DsSpacing.spacing24),
+                        DsButton(
                           label: context.l10n.passwordSetupSubmit,
                           loading: state.status.isLoading,
                           onPressed: state.canSubmit ? _submit : null,

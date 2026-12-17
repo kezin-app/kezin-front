@@ -13,10 +13,10 @@ mixin UiFailureHandlerMixin {
       case FailureType.alert:
         await _showAlert(context, message);
       case FailureType.snackbar:
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: message,
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       case FailureType.banner:
         await _showBanner(context, message);
@@ -26,22 +26,22 @@ mixin UiFailureHandlerMixin {
       case FailureType.silent:
         break;
       case null:
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: message,
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
     }
   }
 
   Future<void> _showAlert(BuildContext context, String message) {
     final l10n = context.l10n;
-    return KezinAlert.show<void>(
+    return DsAlert.show<void>(
       context,
       title: l10n.failureTitle,
       description: message,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(label: l10n.commonOk),
+      tone: DsOverlayTone.error,
+      primaryAction: DsOverlayAction(label: l10n.commonOk),
     );
   }
 
@@ -60,13 +60,13 @@ mixin UiFailureHandlerMixin {
           // The design-system banner draws the surface, icon, text and close.
           padding: EdgeInsets.zero,
           leadingPadding: EdgeInsets.zero,
-          backgroundColor: context.kezinColors.surface,
-          dividerColor: context.kezinColors.surface,
+          backgroundColor: context.dsColors.surface,
+          dividerColor: context.dsColors.surface,
           elevation: 0,
-          content: KezinBanner(
+          content: DsBanner(
             title: message,
-            tone: KezinBannerTone.error,
-            layout: KezinBannerLayout.fullWidth,
+            tone: DsBannerTone.error,
+            layout: DsBannerLayout.fullWidth,
             onClose: messenger.hideCurrentMaterialBanner,
           ),
           // MaterialBanner asserts at least one action; the banner's own
@@ -85,8 +85,8 @@ mixin UiFailureHandlerMixin {
           canPop: false,
           child: Scaffold(
             body: SafeArea(
-              child: KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
+              child: DsAnswerPage(
+                status: DsAnswerPageStatus.error,
                 illustration: StatusIllustration.error,
                 title: l10n.failureTitle,
                 description: message,

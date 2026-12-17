@@ -58,8 +58,8 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
     builder: (context, state) {
       final bloc = context.read<SignInBloc>();
       final availability = state.isEditable
-          ? KezinFieldAvailability.enabled
-          : KezinFieldAvailability.disabled;
+          ? DsFieldAvailability.enabled
+          : DsFieldAvailability.disabled;
       final failure = state.visibleFailure;
       return AdminPageTitle(
         title: context.l10n.authTitle,
@@ -67,10 +67,10 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
           body: SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing24),
+                padding: const EdgeInsets.all(DsSpacing.spacing24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
-                    maxWidth: KezinSize.dialogAlertMaxWidth,
+                    maxWidth: DsSize.dialogAlertMaxWidth,
                   ),
                   child: AutofillGroup(
                     child: Column(
@@ -81,20 +81,20 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
                           header: true,
                           child: Text(
                             context.l10n.authTitle,
-                            style: context.kezinText.headlineSmall,
+                            style: context.dsText.headlineSmall,
                           ),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing24),
+                        const SizedBox(height: DsSpacing.spacing24),
                         if (state.sessionEndReason case final reason?)
                           _SessionEndedNotice(reason: reason),
                         if (failure != null) ...[
-                          KezinBanner(
+                          DsBanner(
                             title: failure.signInMessage(context),
-                            tone: KezinBannerTone.error,
+                            tone: DsBannerTone.error,
                           ),
-                          const SizedBox(height: KezinSpacing.spacing16),
+                          const SizedBox(height: DsSpacing.spacing16),
                         ],
-                        KezinTextField(
+                        DsTextField(
                           label: context.l10n.authEmailLabel,
                           autofocus: true,
                           availability: availability,
@@ -111,8 +111,8 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
                               ? _submit()
                               : _passwordFocusNode.requestFocus(),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing16),
-                        KezinPasswordField(
+                        const SizedBox(height: DsSpacing.spacing16),
+                        DsPasswordField(
                           label: context.l10n.authPasswordLabel,
                           focusNode: _passwordFocusNode,
                           availability: availability,
@@ -121,8 +121,8 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
                               bloc.add(SignInEvent.passwordChanged(value)),
                           onSubmitted: (_) => _submit(),
                         ),
-                        const SizedBox(height: KezinSpacing.spacing24),
-                        KezinButton(
+                        const SizedBox(height: DsSpacing.spacing24),
+                        DsButton(
                           label: context.l10n.authSubmit,
                           loading: state.status.isLoading,
                           onPressed: state.canSubmit ? _submit : null,
@@ -149,7 +149,7 @@ class _SessionEndedNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
-    child: KezinBanner(title: reason.message(context)),
+    padding: const EdgeInsets.only(bottom: DsSpacing.spacing16),
+    child: DsBanner(title: reason.message(context)),
   );
 }

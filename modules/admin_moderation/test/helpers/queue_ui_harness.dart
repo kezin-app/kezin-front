@@ -58,7 +58,7 @@ Future<AdminTestRouter> pumpModerationScreen(
 
 /// The link to [label] in the section navigation of the page.
 Finder sectionLink(String label) => find.descendant(
-  of: find.byType(KezinSectionNavigation),
+  of: find.byType(SectionNavigation),
   matching: find.text(label),
 );
 
@@ -70,7 +70,7 @@ Future<void> chooseFilter(
 ) async {
   await tester.tap(
     find.byWidgetPredicate(
-      (widget) => widget is KezinSelectField && widget.label == label,
+      (widget) => widget is DsSelectField && widget.label == label,
       description: 'the filter "$label"',
     ),
   );

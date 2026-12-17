@@ -42,9 +42,9 @@ late ClientProfileLocalizations _en;
 
 FakeCallControl get _calls => FakeCallControl.instance;
 
-Finder _rows() => find.byType(KezinRequestRow);
+Finder _rows() => find.byType(RequestRow);
 
-Finder _chip(String label) => find.widgetWithText(KezinFilterChip, label);
+Finder _chip(String label) => find.widgetWithText(DsFilterChip, label);
 
 final _matrix = <ShownWhen<ClientViewer>>[
   ShownWhen(
@@ -59,7 +59,7 @@ final _matrix = <ShownWhen<ClientViewer>>[
         'BRQ-02 A17 (the list fails: error state with Retry); no session: '
         'nothing to show',
     when: {_guest, _deletionPending, _deleted},
-    finder: () => find.byType(KezinAnswerPage),
+    finder: () => find.byType(DsAnswerPage),
   ),
 ];
 

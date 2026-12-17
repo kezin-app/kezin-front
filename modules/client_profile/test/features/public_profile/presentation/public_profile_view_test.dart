@@ -79,7 +79,7 @@ void main() {
           value: bloc,
           child: MaterialApp(
             locale: Locale(locale),
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientProfileLocalizations.delegate,
@@ -153,7 +153,7 @@ void main() {
       );
       await pump(tester);
 
-      expect(find.byType(KezinReliabilityCard), findsNothing);
+      expect(find.byType(ReliabilityCard), findsNothing);
       for (final value in shownTexts(tester)) {
         expect(value, isNot(contains(_private)), reason: value);
       }
@@ -220,10 +220,10 @@ void main() {
       answer(Right(publicProfile()));
       await pump(tester);
 
-      final header = tester.widget<KezinProfileHeader>(
-        find.byType(KezinProfileHeader),
+      final header = tester.widget<ProfileHeader>(
+        find.byType(ProfileHeader),
       );
-      expect(header.view, KezinProfileView.other);
+      expect(header.view, ProfileView.other);
       expect(header.onMore, isNotNull);
       expect(header.onEdit, isNull);
       expect(header.onSettings, isNull);
@@ -238,9 +238,7 @@ void main() {
       await pump(tester);
 
       expect(
-        tester
-            .widget<KezinProfileHeader>(find.byType(KezinProfileHeader))
-            .onAvatarTap,
+        tester.widget<ProfileHeader>(find.byType(ProfileHeader)).onAvatarTap,
         isNull,
       );
     });
@@ -260,15 +258,15 @@ void main() {
       );
       await pump(tester);
 
-      final header = tester.widget<KezinProfileHeader>(
-        find.byType(KezinProfileHeader),
+      final header = tester.widget<ProfileHeader>(
+        find.byType(ProfileHeader),
       );
       expect(header.onAvatarTap, isNotNull);
       unawaited(Future<void>(() => header.onAvatarTap?.call()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.byType(KezinImageViewer), findsOneWidget);
+      expect(find.byType(DsImageViewer), findsOneWidget);
       expect(find.byType(BottomSheet), findsNothing);
     });
   });
@@ -315,7 +313,7 @@ void main() {
 
       expect(text('Deleted user'), findsOneWidget);
       expect(text('Try again'), findsNothing);
-      expect(find.byType(KezinProfileHeader), findsNothing);
+      expect(find.byType(ProfileHeader), findsNothing);
 
       await tester.tap(text('Back'));
       expect(backs, 1);
@@ -349,8 +347,8 @@ void main() {
       await tester.pump();
 
       expect(text('No connection'), findsOneWidget);
-      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
-      expect(page.status, KezinAnswerPageStatus.offline);
+      final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
+      expect(page.status, DsAnswerPageStatus.offline);
       expect(page.primaryActionLoading, isTrue);
 
       pending.complete(Right(publicProfile()));

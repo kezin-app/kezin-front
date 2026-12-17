@@ -153,12 +153,12 @@ class SessionEndCoordinator {
 
   Future<void> _showRevoked(BuildContext context) async {
     try {
-      await KezinAlert.show<void>(
+      await DsAlert.show<void>(
         context,
         title: context.l10n.sessionRevokedTitle,
         description: context.l10n.sessionRevokedDescription,
         dismissible: false,
-        primaryAction: KezinOverlayAction<void>(
+        primaryAction: DsOverlayAction<void>(
           label: context.l10n.sessionRevokedOk,
         ),
       );
@@ -173,15 +173,15 @@ class SessionEndCoordinator {
   Future<void> _showExpired(BuildContext context) async {
     bool? signIn;
     try {
-      signIn = await KezinAlert.show<bool>(
+      signIn = await DsAlert.show<bool>(
         context,
         title: context.l10n.sessionExpiredTitle,
         description: context.l10n.sessionExpiredDescription,
-        primaryAction: KezinOverlayAction<bool>(
+        primaryAction: DsOverlayAction<bool>(
           label: context.l10n.sessionExpiredSignIn,
           value: true,
         ),
-        secondaryAction: KezinOverlayAction<bool>(
+        secondaryAction: DsOverlayAction<bool>(
           label: context.l10n.sessionExpiredNotNow,
           value: false,
         ),

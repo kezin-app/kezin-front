@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart'
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart'
     as api;
 import 'package:client_auth/src/features/risk_acknowledgment/data/datasources/risk_acknowledgment_remote_data_source.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/domain/entities/acknowledgment_document.dart';

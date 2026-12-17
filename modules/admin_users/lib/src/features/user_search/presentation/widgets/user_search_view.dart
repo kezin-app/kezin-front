@@ -33,13 +33,13 @@ class UserSearchView extends StatelessWidget {
             previous.status != current.status &&
             current.failure != null &&
             current.users.isNotEmpty,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message:
               state.failure?.searchRefusalText(context.l10n) ??
               state.failure?.messageTextOrDefault(context) ??
               '',
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         ),
         child: BlocBuilder<UserSearchBloc, UserSearchState>(
           builder: (context, state) {
@@ -49,7 +49,7 @@ class UserSearchView extends StatelessWidget {
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing24,
+              spacing: DsSpacing.spacing24,
               children: [
                 _UsersHeader(state: state),
                 Expanded(
@@ -69,7 +69,7 @@ class UserSearchView extends StatelessWidget {
   void _openFilters(BuildContext context) {
     final bloc = context.read<UserSearchBloc>();
     unawaited(
-      KezinDesktopFilterPanel.show(
+      DesktopFilterPanel.show(
         context,
         semanticLabel: context.l10n.usersFilters,
         builder: (_, close) => UserSearchFilterPanel(
@@ -118,19 +118,19 @@ class _UsersTable extends StatelessWidget {
       onUserTap: onOpen,
       header: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinFilterRow(
+          DsFilterRow(
             search: UsersSearchBar(
               initialValue: query.text,
               activeSearch: query.text,
               onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
             ),
-            action: KezinButton(
+            action: DsButton(
               label: filtered
                   ? l10n.usersFiltersWithCount(1)
                   : l10n.usersFilters,
-              type: KezinButtonType.outlined,
+              type: DsButtonType.outlined,
               onPressed: onOpenFilters,
             ),
           ),
@@ -142,7 +142,7 @@ class _UsersTable extends StatelessWidget {
       ),
       pagination: state.totalPages <= 1
           ? null
-          : KezinDesktopPagination(
+          : DsDesktopPagination(
               currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
               pageCount: state.totalPages,
               rangeLabel: l10n.usersPagination(state.page, state.totalPages),
@@ -170,9 +170,9 @@ class _UsersHeader extends StatelessWidget {
       description: l10n.usersSearchHelp,
       recordCount: failed ? null : state.totalItems,
       actions: [
-        KezinButton(
+        DsButton(
           label: l10n.usersRefresh,
-          type: KezinButtonType.text,
+          type: DsButtonType.text,
           loading: loading && state.refreshing,
           onPressed: loading && !state.refreshing
               ? null

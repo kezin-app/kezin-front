@@ -25,12 +25,12 @@ class LegalTextBlock extends StatelessWidget {
       ),
       'blockquote' => Padding(
         padding: const EdgeInsetsDirectional.only(
-          start: KezinSpacing.spacing16,
+          start: DsSpacing.spacing16,
         ),
         child: _LegalFlow(nodes: children),
       ),
       'table' => _LegalTable(table: node),
-      'hr' => const KezinDivider(),
+      'hr' => const DsDivider(),
       _ => _LegalParagraph(nodes: children),
     };
   }
@@ -47,9 +47,7 @@ class _LegalHeading extends StatelessWidget {
     header: true,
     child: _LegalParagraph(
       nodes: nodes,
-      style: main
-          ? context.kezinText.titleMedium
-          : context.kezinText.titleSmall,
+      style: main ? context.dsText.titleMedium : context.dsText.titleSmall,
     ),
   );
 }
@@ -65,8 +63,8 @@ class _LegalParagraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text.rich(
     TextSpan(children: [for (final node in nodes) _span(node)]),
-    style: (style ?? context.kezinText.bodyMedium)?.copyWith(
-      color: context.kezinColors.onSurface,
+    style: (style ?? context.dsText.bodyMedium)?.copyWith(
+      color: context.dsColors.onSurface,
     ),
   );
 
@@ -151,7 +149,7 @@ class _LegalFlow extends StatelessWidget {
     closeParagraph();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: blocks,
     );
   }
@@ -171,18 +169,18 @@ class _LegalList extends StatelessWidget {
     final elements = items.whereType<md.Element>().toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         for (final (index, item) in elements.indexed)
           MergeSemantics(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
                 Text(
                   firstNumber == null ? '•' : '${firstNumber + index}.',
-                  style: context.kezinText.bodyMedium?.copyWith(
-                    color: context.kezinColors.onSurface,
+                  style: context.dsText.bodyMedium?.copyWith(
+                    color: context.dsColors.onSurface,
                   ),
                 ),
                 Expanded(child: _LegalFlow(nodes: item.children ?? const [])),
@@ -224,12 +222,12 @@ class _LegalTable extends StatelessWidget {
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         for (final row in rows.skip(1))
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing4,
+            spacing: DsSpacing.spacing4,
             children: [
               for (final (column, cell) in row.indexed)
                 if (cell.textContent.trim().isNotEmpty)

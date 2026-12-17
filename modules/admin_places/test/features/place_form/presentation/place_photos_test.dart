@@ -172,7 +172,7 @@ void main() {
     }
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -203,7 +203,7 @@ void main() {
 
   Finder altRu(int position) => find.descendant(
     of: find.byWidgetPredicate(
-      (widget) => widget is KezinTextField && widget.label == 'Alt text · RU',
+      (widget) => widget is DsTextField && widget.label == 'Alt text · RU',
     ),
     matching: find.byType(EditableText),
   );
@@ -248,10 +248,9 @@ void main() {
     // The first photo cannot move up and the last cannot move down.
     expect(
       tester
-          .widget<KezinIconButton>(
+          .widget<DsIconButton>(
             find.byWidgetPredicate(
-              (w) =>
-                  w is KezinIconButton && w.semanticLabel == 'Move photo 1 up',
+              (w) => w is DsIconButton && w.semanticLabel == 'Move photo 1 up',
             ),
           )
           .onPressed,
@@ -262,7 +261,7 @@ void main() {
     await tap(tester, find.bySemanticsLabel('Move photo 2 up'));
     expect(altRuTexts(tester), ['Фото 3', 'Фото 1', 'Фото 2']);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Save'));
+    await tap(tester, find.widgetWithText(DsButton, 'Save'));
     expect(sentUpdate().photos.map((photo) => photo.mediaId), [
       'media-3',
       'media-1',
@@ -307,7 +306,7 @@ void main() {
     await pump(tester, placeId: null);
     expect(find.text('Photo 1 of 1'), findsNothing);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
+    await tap(tester, find.widgetWithText(DsButton, 'Choose a file'));
 
     verifyInOrder([
       () => photos.reserve(contentType: 'image/jpeg', sizeBytes: 2048),
@@ -325,9 +324,9 @@ void main() {
   ) async {
     when(() => picker.pick()).thenAnswer((_) async => Right(_file()));
     await pump(tester, placeId: null);
-    await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
+    await tap(tester, find.widgetWithText(DsButton, 'Choose a file'));
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Save'));
+    await tap(tester, find.widgetWithText(DsButton, 'Save'));
 
     verifyNever(() => form.create(any()));
     expect(
@@ -344,7 +343,7 @@ void main() {
       (_) async => Right(placeDetails()),
     );
     await pump(tester);
-    await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
+    await tap(tester, find.widgetWithText(DsButton, 'Choose a file'));
     expect(find.text('Photo 4 of 4'), findsOneWidget);
     for (final entry in {
       'Alt text · RU': 'Берег озера',
@@ -355,7 +354,7 @@ void main() {
         find
             .descendant(
               of: find.byWidgetPredicate(
-                (w) => w is KezinTextField && w.label == entry.key,
+                (w) => w is DsTextField && w.label == entry.key,
               ),
               matching: find.byType(EditableText),
             )
@@ -364,7 +363,7 @@ void main() {
       );
     }
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Save'));
+    await tap(tester, find.widgetWithText(DsButton, 'Save'));
 
     final photo = sentUpdate().photos.last;
     expect(photo.mediaId, 'media-9');
@@ -389,7 +388,7 @@ void main() {
       );
       await pump(tester);
 
-      await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
+      await tap(tester, find.widgetWithText(DsButton, 'Choose a file'));
 
       expect(find.text(entry.value), findsOneWidget);
       expect(find.text('Photo 4 of 4'), findsNothing);
@@ -399,7 +398,7 @@ void main() {
           PlacePhoto(mediaId: 'media-9', imageUrl: 'https://m.test/9.jpg'),
         ),
       );
-      await tap(tester, find.widgetWithText(KezinButton, 'Try again'));
+      await tap(tester, find.widgetWithText(DsButton, 'Try again'));
       expect(find.text(entry.value), findsNothing);
       expect(find.text('Photo 4 of 4'), findsOneWidget);
       // The same file was sent again, not a new dialog.
@@ -413,7 +412,7 @@ void main() {
     );
     await pump(tester);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
+    await tap(tester, find.widgetWithText(DsButton, 'Choose a file'));
     expect(find.text('Use a JPEG, PNG or HEIC file.'), findsOneWidget);
     verifyNever(
       () => photos.reserve(
@@ -422,7 +421,7 @@ void main() {
       ),
     );
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Dismiss'));
+    await tap(tester, find.widgetWithText(DsButton, 'Dismiss'));
     expect(find.text('Use a JPEG, PNG or HEIC file.'), findsNothing);
     expect(find.text('Choose a file'), findsOneWidget);
   });
@@ -431,8 +430,8 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    KezinDesktopPhotoUpload area() => tester.widget<KezinDesktopPhotoUpload>(
-      find.byType(KezinDesktopPhotoUpload),
+    DsDesktopPhotoUpload area() => tester.widget<DsDesktopPhotoUpload>(
+      find.byType(DsDesktopPhotoUpload),
     );
     expect(area().dragOver, isFalse);
 
@@ -478,14 +477,14 @@ void main() {
     );
     await pump(tester);
 
-    expect(find.byType(KezinDesktopPhotoUpload), findsNothing);
+    expect(find.byType(DsDesktopPhotoUpload), findsNothing);
     expect(
       find.text('The place has 10 photos. Remove one to add another.'),
       findsOneWidget,
     );
 
     await tap(tester, find.bySemanticsLabel('Remove photo 10'));
-    expect(find.byType(KezinDesktopPhotoUpload), findsOneWidget);
+    expect(find.byType(DsDesktopPhotoUpload), findsOneWidget);
   });
 
   testWidgets('Support sees the photos with no way to change them', (
@@ -494,7 +493,7 @@ void main() {
     await pump(tester, role: AdminStaffRole.support);
 
     expect(altRuTexts(tester), ['Фото 1', 'Фото 2', 'Фото 3']);
-    expect(find.byType(KezinDesktopPhotoUpload), findsNothing);
+    expect(find.byType(DsDesktopPhotoUpload), findsNothing);
     expect(find.bySemanticsLabel('Remove photo 1'), findsNothing);
     expect(find.bySemanticsLabel('Move photo 2 up'), findsNothing);
     expect(find.byType(ReorderableDragStartListener), findsNothing);
@@ -511,7 +510,7 @@ void main() {
     );
     await pump(tester);
 
-    expect(find.byType(KezinDesktopPhotoUpload), findsNothing);
+    expect(find.byType(DsDesktopPhotoUpload), findsNothing);
     expect(find.bySemanticsLabel('Remove photo 1'), findsNothing);
   });
 
@@ -525,7 +524,7 @@ void main() {
       );
       await pump(tester);
 
-      await tap(tester, find.widgetWithText(KezinButton, 'Save'));
+      await tap(tester, find.widgetWithText(DsButton, 'Save'));
 
       expect(
         find.text('Every photo needs alt text in Russian, Kazakh and English.'),
@@ -542,7 +541,7 @@ void main() {
     );
     await pump(tester);
 
-    await tap(tester, find.widgetWithText(KezinButton, 'Save'));
+    await tap(tester, find.widgetWithText(DsButton, 'Save'));
 
     expect(find.text('A photo of this place is not accepted.'), findsOneWidget);
   });

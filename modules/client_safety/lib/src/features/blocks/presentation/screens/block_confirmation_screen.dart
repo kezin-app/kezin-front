@@ -48,10 +48,10 @@ class BlockConfirmationScreen extends StatelessWidget
         final status = state.status;
         if (status is ErrorStateStatus) {
           final failure = status.failure;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.blockMessage(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
             actionLabel: failure.blockRetryable ? l10n.reportFormRetry : null,
             onAction: failure.blockRetryable
                 ? () => bloc.add(
@@ -64,7 +64,7 @@ class BlockConfirmationScreen extends StatelessWidget
         } else if (state.undone) {
           unawaited(context.router.maybePop());
         } else if (state.blocked) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: l10n.blockSnackbar(name),
             actionLabel: l10n.blockUndo,
@@ -74,15 +74,15 @@ class BlockConfirmationScreen extends StatelessWidget
         }
       },
       builder: (context, state) => Scaffold(
-        appBar: KezinAppBar(title: l10n.blockScreenTitle),
+        appBar: DsAppBar(title: l10n.blockScreenTitle),
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
+            padding: const EdgeInsets.all(DsSpacing.spacing16),
             children: [
-              KezinBlockConfirmation(
+              BlockConfirmation(
                 status: state.blocked
-                    ? KezinBlockStatus.blocked
-                    : KezinBlockStatus.confirm,
+                    ? BlockStatus.blocked
+                    : BlockStatus.confirm,
                 title: state.blocked
                     ? l10n.blockedTitle
                     : l10n.blockConfirmTitle,

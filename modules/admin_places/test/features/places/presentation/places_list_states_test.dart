@@ -34,7 +34,7 @@ void main() {
       }
 
       expect(find.text(SeededPlaces.lake), findsNothing);
-      expect(find.byType(KezinTableMessage), findsNothing);
+      expect(find.byType(DsTableMessage), findsNothing);
       // The table's own skeleton rows stand in for the rows.
       expect(
         find.byWidgetPredicate(
@@ -135,7 +135,7 @@ void main() {
 
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinSegmentedControl),
+          of: find.byType(DsSegmentedControl),
           matching: find.text(l10n.placesFilterArchived),
         ),
       );
@@ -153,7 +153,7 @@ void main() {
 
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinSegmentedControl),
+          of: find.byType(DsSegmentedControl),
           matching: find.text(l10n.placesFilterActive),
         ),
       );

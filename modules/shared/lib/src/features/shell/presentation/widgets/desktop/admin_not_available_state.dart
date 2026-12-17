@@ -15,7 +15,7 @@ class AdminNotAvailableState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: KezinStateView(
+    child: DsStateView(
       illustration: StatusIllustration.locationOff,
       title: context.l10n.adminNotAvailableTitle,
       description: context.l10n.adminNotAvailableDescription,

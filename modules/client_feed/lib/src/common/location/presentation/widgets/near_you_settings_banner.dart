@@ -16,8 +16,8 @@ class NearYouSettingsBanner extends StatelessWidget {
         builder: (context, needed) {
           if (!needed) return const SizedBox.shrink();
           final l10n = context.l10n;
-          return KezinBanner(
-            tone: KezinBannerTone.warning,
+          return DsBanner(
+            tone: DsBannerTone.warning,
             title: l10n.nearYouSettingsTitle,
             message: l10n.nearYouSettingsMessage,
             primaryActionLabel: l10n.nearYouSettingsOpen,

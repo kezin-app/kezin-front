@@ -23,9 +23,9 @@ class PlanEventTile extends StatelessWidget {
     final coverUrl = item.coverUrl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
-        KezinEventCard(
+        EventCard(
           title: item.title.isEmpty ? l10n.planDraftUntitled : item.title,
           dateTime: wall == null
               ? l10n.planNoDate
@@ -54,24 +54,24 @@ class PlanEventTile extends StatelessWidget {
   static const _almatyOffset = Duration(hours: 5);
 }
 
-KezinEventCardStatus _cardStatus(PlanItem item) {
-  if (item.isCancelled) return KezinEventCardStatus.cancelled;
+EventCardStatus _cardStatus(PlanItem item) {
+  if (item.isCancelled) return EventCardStatus.cancelled;
   final checkOff = item.checkOff;
   if (item.role == PlanRole.organizer && checkOff != null) {
     return checkOff == PlanCheckOff.recorded
-        ? KezinEventCardStatus.joined
-        : KezinEventCardStatus.full;
+        ? EventCardStatus.joined
+        : EventCardStatus.full;
   }
   if (item.role == PlanRole.organizer) {
     return item.state == 'published'
-        ? KezinEventCardStatus.joined
-        : KezinEventCardStatus.requested;
+        ? EventCardStatus.joined
+        : EventCardStatus.requested;
   }
   return switch (item.status) {
-    PlanStatus.waitlisted => KezinEventCardStatus.waitlisted,
-    PlanStatus.pending => KezinEventCardStatus.requested,
-    PlanStatus.missed || PlanStatus.unrecorded => KezinEventCardStatus.full,
-    _ => KezinEventCardStatus.joined,
+    PlanStatus.waitlisted => EventCardStatus.waitlisted,
+    PlanStatus.pending => EventCardStatus.requested,
+    PlanStatus.missed || PlanStatus.unrecorded => EventCardStatus.full,
+    _ => EventCardStatus.joined,
   };
 }
 
@@ -130,14 +130,14 @@ class _TileActions extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.end,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: KezinSpacing.spacing8,
-      runSpacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
+      runSpacing: DsSpacing.spacing8,
       children: [
         if (hasChat) _ChatEntry(item: item),
         if (action != null)
-          KezinButton(
+          DsButton(
             label: action.label,
-            size: KezinButtonSize.small,
+            size: DsButtonSize.small,
             expand: false,
             onPressed: () => unawaited(context.router.pushPath(action.path)),
           ),
@@ -226,13 +226,13 @@ class _ChatButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinButton(
+    return DsButton(
       label: unread > 0
           ? l10n.planChatEntryUnread(unread > 99 ? '99+' : '$unread')
           : l10n.planChatEntry,
-      type: KezinButtonType.text,
-      size: KezinButtonSize.small,
-      leadingIcon: KezinIcons.chatsOutline,
+      type: DsButtonType.text,
+      size: DsButtonSize.small,
+      leadingIcon: DsIcons.chatsOutline,
       expand: false,
       onPressed: onPressed,
     );

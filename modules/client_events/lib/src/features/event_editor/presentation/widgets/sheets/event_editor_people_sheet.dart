@@ -59,17 +59,17 @@ class _EventEditorPeopleSheetState extends State<EventEditorPeopleSheet> {
       title: l10n.eventEditorSectionWho,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           if (belowJoined)
-            KezinBanner(
+            DsBanner(
               title: l10n.eventEditCapacityTitle,
               message: l10n.eventEditCapacityMessage(
                 EventDraftRules.capacityFloor(state.review.joinedCount),
               ),
-              tone: KezinBannerTone.error,
+              tone: DsBannerTone.error,
             ),
-          KezinNumberField(
+          DsNumberField(
             label: l10n.eventEditorCapacityLabel,
             value: capacity,
             min: 1,
@@ -84,33 +84,33 @@ class _EventEditorPeopleSheetState extends State<EventEditorPeopleSheet> {
                 _change((draft) => draft.copyWith(capacity: value)),
           ),
           if (draft.joinPolicyAdjusted)
-            KezinBanner(
+            DsBanner(
               title: l10n.eventEditorJoinAdjustedTitle,
               message: l10n.eventEditorJoinAdjusted,
             ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               EventEditorSheetLabel(l10n.eventEditorJoinPolicyLabel),
-              KezinRadioGroup<DraftJoinPolicy>(
+              DsRadioGroup<DraftJoinPolicy>(
                 groupValue: draft.joinPolicy,
                 onChanged: (value) =>
                     _change((draft) => draft.copyWith(joinPolicy: value)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KezinRadio<DraftJoinPolicy>(
+                    DsRadio<DraftJoinPolicy>(
                       value: DraftJoinPolicy.open,
                       label: l10n.eventEditorJoinOpen,
                       description: draft.joinPolicyAdjusted
                           ? l10n.eventEditorJoinOpenUnavailable
                           : l10n.eventEditorJoinOpenDescription,
                       availability: draft.joinPolicyAdjusted
-                          ? KezinFieldAvailability.disabled
-                          : KezinFieldAvailability.enabled,
+                          ? DsFieldAvailability.disabled
+                          : DsFieldAvailability.enabled,
                     ),
-                    KezinRadio<DraftJoinPolicy>(
+                    DsRadio<DraftJoinPolicy>(
                       value: DraftJoinPolicy.approval,
                       label: l10n.eventEditorJoinApproval,
                       description: l10n.eventEditorJoinApprovalDescription,
@@ -122,15 +122,15 @@ class _EventEditorPeopleSheetState extends State<EventEditorPeopleSheet> {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
             children: [
               EventEditorSheetLabel(l10n.eventEditorLanguagesLabel),
               Wrap(
-                spacing: KezinSpacing.spacing8,
-                runSpacing: KezinSpacing.spacing8,
+                spacing: DsSpacing.spacing8,
+                runSpacing: DsSpacing.spacing8,
                 children: [
                   for (final language in DraftLanguage.values)
-                    KezinFilterChip(
+                    DsFilterChip(
                       label: switch (language) {
                         DraftLanguage.ru => l10n.eventEditorLanguageRu,
                         DraftLanguage.kk => l10n.eventEditorLanguageKk,

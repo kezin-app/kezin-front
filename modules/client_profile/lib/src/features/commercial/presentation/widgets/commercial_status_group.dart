@@ -33,25 +33,25 @@ class CommercialStatusGroup extends StatelessWidget {
       listener: (context, state) {
         final failure = state.failure;
         if (failure == null) return;
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: failure is CommercialSetByModeratorFailure
               ? l10n.commercialSetByModerator
               : failure.messageTextOrDefault(context),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       },
       builder: (context, state) {
         final saving = state.saving;
-        return KezinListGroup(
+        return DsListGroup(
           rounded: true,
           children: [
-            KezinSettingsRow(
+            DsSettingsRow(
               title: l10n.commercialTitle,
               description: setByModerator
                   ? l10n.commercialSetByModerator
                   : l10n.commercialDescription,
-              accessory: KezinSettingsAccessory.toggle,
+              accessory: DsSettingsAccessory.toggle,
               selected: saving ?? isCommercial,
               loading: saving != null,
               enabled: !setByModerator,

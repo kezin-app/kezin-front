@@ -227,7 +227,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -256,18 +256,18 @@ void main() {
     await _settle(tester);
   }
 
-  Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
+  Finder pageButton(String label) => find.widgetWithText(DsButton, label);
 
-  Finder dialog() => find.byType(KezinDialog<bool>);
+  Finder dialog() => find.byType(DsDialog<bool>);
 
   Finder dialogButton(String label) => find.descendant(
     of: dialog(),
-    matching: find.widgetWithText(KezinButton, label),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Finder dialogText(int index) => find
       .descendant(
-        of: find.descendant(of: dialog(), matching: find.byType(KezinTextArea)),
+        of: find.descendant(of: dialog(), matching: find.byType(DsTextArea)),
         matching: find.byType(EditableText),
       )
       .at(index);
@@ -291,7 +291,7 @@ void main() {
 
   Finder selects() => find.descendant(
     of: dialog(),
-    matching: find.byType(KezinSelectField<String>),
+    matching: find.byType(DsSelectField<String>),
   );
 
   Future<void> fillDecision(
@@ -650,8 +650,8 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.ensureVisible(find.widgetWithText(KezinButton, 'Retry'));
-      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.ensureVisible(find.widgetWithText(DsButton, 'Retry'));
+      await tester.tap(find.widgetWithText(DsButton, 'Retry'));
       await _settle(tester);
 
       expect(pageButton('Lift'), findsOneWidget);

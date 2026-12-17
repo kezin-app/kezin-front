@@ -48,9 +48,9 @@ class LegalVersionsView extends StatelessWidget {
     final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           onBack: () => context.router.maybePop(),
           title: l10n.legalTitle,
           description: state.canWrite
@@ -58,16 +58,16 @@ class LegalVersionsView extends StatelessWidget {
               : l10n.legalDescriptionReadOnly,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.complianceRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               loading: loading && state.refreshing,
               onPressed: loading
                   ? null
                   : () => bloc.add(const LegalVersionsRefreshedEvent()),
             ),
             if (state.canWrite)
-              KezinButton(
+              DsButton(
                 label: l10n.legalNewVersion,
                 expand: false,
                 onPressed: () => unawaited(_create(context)),
@@ -79,7 +79,7 @@ class LegalVersionsView extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.legalTableLabel,
-            child: KezinTable<LegalDocumentVersion>(
+            child: DsTable<LegalDocumentVersion>(
               rows: state.items,
               loading: loading && !state.refreshing,
               onRowTap: (row) => unawaited(
@@ -87,7 +87,7 @@ class LegalVersionsView extends StatelessWidget {
                   AdminLegalDocumentRoute(versionId: row.versionId),
                 ),
               ),
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: state.filter.isActive
                     ? l10n.legalEmptyFilteredTitle
                     : l10n.legalEmptyTitle,
@@ -97,7 +97,7 @@ class LegalVersionsView extends StatelessWidget {
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -108,16 +108,16 @@ class LegalVersionsView extends StatelessWidget {
                       onAction: () =>
                           bloc.add(const LegalVersionsRefreshedEvent()),
                     ),
-              header: KezinTableHeader(
+              header: DsTableHeader(
                 filters: [
-                  KezinSelectField<LegalDocumentType>(
+                  DsSelectField<LegalDocumentType>(
                     label: l10n.legalFilterType,
                     placeholder: l10n.incidentsFilterAll,
                     value: state.filter.type,
                     clearable: true,
                     options: [
                       for (final type in LegalDocumentType.values)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: type,
                           label: type.label(l10n),
                         ),
@@ -131,14 +131,14 @@ class LegalVersionsView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  KezinSelectField<LegalDocumentStatus>(
+                  DsSelectField<LegalDocumentStatus>(
                     label: l10n.legalFilterStatus,
                     placeholder: l10n.incidentsFilterAll,
                     value: state.filter.status,
                     clearable: true,
                     options: [
                       for (final status in LegalDocumentStatus.values)
-                        KezinSelectOption(
+                        DsSelectOption(
                           value: status,
                           label: status.label(l10n),
                         ),
@@ -155,49 +155,48 @@ class LegalVersionsView extends StatelessWidget {
                 ],
               ),
               columns: [
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnType,
                   width: 216,
                   flex: 1,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.type.label(l10n)),
+                      DsTableCell.text(row.type.label(l10n)),
                 ),
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnVersion,
                   width: 88,
-                  cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.version),
+                  cellBuilder: (context, row) => DsTableCell.text(row.version),
                 ),
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnState,
                   width: 160,
-                  cellBuilder: (context, row) => KezinTableCell.status(
-                    KezinStatusLabel(
+                  cellBuilder: (context, row) => DsTableCell.status(
+                    DsStatusLabel(
                       label: row.status.label(l10n),
                       tone: row.status.tone,
                     ),
                   ),
                 ),
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnEffective,
                   width: 184,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     format.dateTimeOr(row.effectiveAt, l10n.complianceNone),
                   ),
                 ),
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnConsent,
                   width: 184,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     row.requiresReconsent
                         ? l10n.legalConsentAsked
                         : l10n.legalConsentNotAsked,
                   ),
                 ),
-                KezinTableColumn<LegalDocumentVersion>(
+                DsTableColumn<LegalDocumentVersion>(
                   label: l10n.legalColumnLanguages,
                   width: 120,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     [
                       for (final language in LegalLanguage.values)
                         if (row.languages.contains(language)) language.code,
@@ -207,7 +206,7 @@ class LegalVersionsView extends StatelessWidget {
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,

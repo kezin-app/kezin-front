@@ -47,7 +47,7 @@ class _QueueViewState extends State<QueueView> {
   Future<void> _openFilters() async {
     // The panel is built in its own route, which has no QueueBloc above it.
     final bloc = context.read<QueueBloc>();
-    await KezinDesktopFilterPanel.show(
+    await DesktopFilterPanel.show(
       context,
       semanticLabel: context.l10n.queueFilters,
       builder: (context, close) => QueueFilterPanel(
@@ -68,10 +68,10 @@ class _QueueViewState extends State<QueueView> {
         previous.status != current.status &&
         current.failure != null &&
         current.items.isNotEmpty,
-    listener: (context, state) => KezinSnackbar.show(
+    listener: (context, state) => DsSnackbar.show(
       context,
       message: state.failure?.messageTextOrDefault(context) ?? '',
-      tone: KezinSnackbarTone.error,
+      tone: DsSnackbarTone.error,
     ),
     child: BlocBuilder<QueueBloc, QueueState>(
       builder: (context, state) {
@@ -81,7 +81,7 @@ class _QueueViewState extends State<QueueView> {
         }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
+          spacing: DsSpacing.spacing24,
           children: [
             _QueueHeader(
               state: state,
@@ -107,7 +107,7 @@ class _QueueViewState extends State<QueueView> {
       context.openAdminPath(path);
       return;
     }
-    KezinSnackbar.show(context, message: context.l10n.queueOpenUnavailable);
+    DsSnackbar.show(context, message: context.l10n.queueOpenUnavailable);
   }
 
   static String? _pathOf(QueueItem item) {
@@ -146,7 +146,7 @@ class _QueueHeader extends StatelessWidget {
     if (registered == null || !context.mounted) return;
     bloc.add(const QueueRefreshedEvent());
     final l10n = context.l10n;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: l10n.registerCaseRegistered(
         registered.caseNumber,
@@ -155,7 +155,7 @@ class _QueueHeader extends StatelessWidget {
           now: DateTime.now(),
         ).dateTime(registered.dueAt),
       ),
-      tone: KezinSnackbarTone.success,
+      tone: DsSnackbarTone.success,
     );
   }
 
@@ -170,26 +170,26 @@ class _QueueHeader extends StatelessWidget {
       title: l10n.queueTitle,
       recordCount: failed ? null : state.totalItems,
       actions: [
-        KezinButton(
+        DsButton(
           label: l10n.queueRefresh,
-          type: KezinButtonType.text,
+          type: DsButtonType.text,
           expand: false,
           // A load over shown rows is a refresh; an empty table shows its
           // own progress.
           loading: state.status.isLoading && state.items.isNotEmpty,
           onPressed: () => bloc.add(const QueueRefreshedEvent()),
         ),
-        KezinButton(
+        DsButton(
           label: active == 0
               ? l10n.queueFilters
               : l10n.queueFiltersWithCount(active),
-          type: KezinButtonType.outlined,
+          type: DsButtonType.outlined,
           expand: false,
           focusNode: filtersButton,
           onPressed: onOpenFilters,
         ),
         if (state.canRegister)
-          KezinButton(
+          DsButton(
             label: l10n.queueRegisterCase,
             expand: false,
             onPressed: () => unawaited(_register(context, bloc)),
@@ -210,7 +210,7 @@ class _QueueTable extends StatefulWidget {
 }
 
 class _QueueTableState extends State<_QueueTable> {
-  List<KezinQueueRow> _rows = const [];
+  List<QueueRow> _rows = const [];
   Map<String, QueueItem> _byId = const {};
   List<QueueItem>? _builtFrom;
   Locale? _builtLocale;
@@ -268,10 +268,10 @@ class _QueueTableState extends State<_QueueTable> {
     final refreshing = loading && state.items.isNotEmpty;
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
-    return KezinQueueTable(
+    return QueueTable(
       rows: _rows,
       loading: loading && !refreshing,
-      labels: KezinQueueTableLabels(
+      labels: QueueTableLabels(
         tableLabel: l10n.queueTableLabel,
         caseColumn: l10n.queueColumnCase,
         kindColumn: l10n.queueColumnKindCategory,
@@ -282,7 +282,7 @@ class _QueueTableState extends State<_QueueTable> {
         targetDeadlineColumn: l10n.queueColumnTargetDeadline,
         emptyValue: l10n.queueEmptyValue,
       ),
-      empty: KezinTableMessage(
+      empty: DsTableMessage(
         title: l10n.queueEmptyTitle,
         description: state.filter.isActive
             ? l10n.queueEmptyFilteredDescription
@@ -290,7 +290,7 @@ class _QueueTableState extends State<_QueueTable> {
       ),
       error: failure == null
           ? null
-          : KezinTableMessage(
+          : DsTableMessage(
               title: offline ? l10n.queueOfflineTitle : l10n.queueErrorTitle,
               description: offline
                   ? l10n.queueOfflineDescription
@@ -304,7 +304,7 @@ class _QueueTableState extends State<_QueueTable> {
       },
       pagination: state.totalPages <= 1
           ? null
-          : KezinDesktopPagination(
+          : DsDesktopPagination(
               currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
               pageCount: state.totalPages,
               rangeLabel: l10n.queuePagination(state.page, state.totalPages),

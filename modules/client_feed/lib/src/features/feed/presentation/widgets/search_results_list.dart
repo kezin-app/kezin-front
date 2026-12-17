@@ -31,10 +31,10 @@ class SearchResultsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView.separated(
-    padding: const EdgeInsets.all(KezinSpacing.spacing16),
+    padding: const EdgeInsets.all(DsSpacing.spacing16),
     itemCount: events.length + 1,
     separatorBuilder: (context, index) =>
-        const SizedBox(height: KezinSpacing.spacing12),
+        const SizedBox(height: DsSpacing.spacing12),
     itemBuilder: (context, index) {
       if (index == events.length) {
         return FeedFooter(

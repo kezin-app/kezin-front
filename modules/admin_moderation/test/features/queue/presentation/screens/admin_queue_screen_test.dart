@@ -57,7 +57,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener(opened.add),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -157,7 +157,7 @@ void main() {
     expect(find.text('Overdue'), findsOneWidget);
     expect(find.text('2 days overdue'), findsOneWidget);
     expect(find.text('80 % of the time used'), findsOneWidget);
-    final scheme = KezinTheme.light().colorScheme;
+    final scheme = DsTheme.light().colorScheme;
     expect(tester.widget<Text>(find.text('C-1')).style?.color, scheme.error);
     expect(
       tester.widget<Text>(find.text('C-3')).style?.color,
@@ -218,7 +218,7 @@ void main() {
     );
     await pump(tester);
     expect(find.byType(AdminNotAvailableState), findsOneWidget);
-    expect(find.byType(KezinQueueTable), findsNothing);
+    expect(find.byType(QueueTable), findsNothing);
   });
 
   testWidgets('filters reload the queue with the chosen parameters', (
@@ -227,9 +227,9 @@ void main() {
     answer(Right(queuePage([queueItem('1')])));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await _settle(tester);
-    expect(find.byType(KezinDesktopFilterPanel), findsOneWidget);
+    expect(find.byType(DesktopFilterPanel), findsOneWidget);
 
     await tester.tap(find.text('Case group'));
     await tester.tap(find.text('S1'));
@@ -238,7 +238,7 @@ void main() {
     await tester.ensureVisible(find.text('Overdue only'));
     await tester.tap(find.text('Overdue only'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await _settle(tester);
 
     verify(
@@ -254,8 +254,8 @@ void main() {
       ),
     ).called(1);
     // Apply closes the panel, so the queue is in view again.
-    expect(find.byType(KezinDesktopFilterPanel), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Filters (4)'), findsOneWidget);
+    expect(find.byType(DesktopFilterPanel), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Filters (4)'), findsOneWidget);
   });
 
   testWidgets('opening the filters moves focus into the panel, closing '
@@ -263,9 +263,9 @@ void main() {
     answer(Right(queuePage([queueItem('1')])));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await _settle(tester);
-    final panel = find.byType(KezinDesktopFilterPanel);
+    final panel = find.byType(DesktopFilterPanel);
     final inPanel = FocusManager.instance.primaryFocus?.context;
     expect(inPanel, isNotNull);
     expect(
@@ -279,7 +279,7 @@ void main() {
     );
 
     await tester.tap(
-      find.descendant(of: panel, matching: find.byType(KezinIconButton)).first,
+      find.descendant(of: panel, matching: find.byType(DsIconButton)).first,
     );
     await _settle(tester);
     expect(panel, findsNothing);
@@ -287,7 +287,7 @@ void main() {
     expect(
       find.ancestor(
         of: find.byWidgetPredicate((widget) => widget == back?.widget),
-        matching: find.widgetWithText(KezinButton, 'Filters'),
+        matching: find.widgetWithText(DsButton, 'Filters'),
       ),
       findsOneWidget,
     );
@@ -300,7 +300,7 @@ void main() {
     // The S2 cell of the row.
     expect(find.bySemanticsLabel(RegExp('Severity level 2')), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await _settle(tester);
     for (var level = 1; level <= 4; level++) {
       expect(
@@ -316,13 +316,13 @@ void main() {
     answer(Right(queuePage([queueItem('1')])));
     await pump(tester);
     answer(Right(queuePage(const [])));
-    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await tester.tap(find.widgetWithText(DsButton, 'Filters'));
     await _settle(tester);
     await tester.ensureVisible(find.text('Overdue only'));
     await tester.pump();
     await tester.tap(find.text('Overdue only'));
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
+    await tester.tap(find.widgetWithText(DsButton, 'Apply'));
     await _settle(tester);
     expect(find.text('No items match these filters.'), findsOneWidget);
   });

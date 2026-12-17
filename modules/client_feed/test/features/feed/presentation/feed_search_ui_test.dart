@@ -21,13 +21,13 @@ const _viewers = [ClientViewer.guest, ClientViewer.signedIn()];
 FakeFeedRemoteDataSource get _feed => sl<FakeFeedRemoteDataSource>();
 
 Finder _field() => find.descendant(
-  of: find.byType(KezinSearchBar),
+  of: find.byType(DsSearchBar),
   matching: find.byType(EditableText),
 );
 
 Finder _answerButton() => find.descendant(
-  of: find.byType(KezinAnswerPage),
-  matching: find.byType(KezinButton),
+  of: find.byType(DsAnswerPage),
+  matching: find.byType(DsButton),
 );
 
 List<FakeFeedEvent> _events() => [
@@ -162,7 +162,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         await settleClient(tester);
         final l10n = await feedL10n(const Locale('en'));
-        expect(find.byType(KezinEventCard), findsNothing);
+        expect(find.byType(EventCard), findsNothing);
         expect(find.text(l10n.searchEmptyTitle), findsOneWidget);
       });
 
@@ -193,7 +193,7 @@ void main() {
         _feed.seed(_events());
         await _openSearch(tester);
         tester
-            .element(find.byType(KezinSearchBar))
+            .element(find.byType(DsSearchBar))
             .read<FeedFiltersBloc>()
             .add(
               const FeedFiltersEvent.applied(FeedFilters(languages: ['en'])),
@@ -223,7 +223,7 @@ void main() {
         _feed.seed(_events());
         await _openSearch(tester);
         tester
-            .element(find.byType(KezinSearchBar))
+            .element(find.byType(DsSearchBar))
             .read<FeedFiltersBloc>()
             .add(
               const FeedFiltersEvent.applied(
@@ -395,7 +395,7 @@ void main() {
     await _type(tester, 'chess');
     await tester.pump(const Duration(milliseconds: 400));
     await settleClient(tester);
-    await tester.tap(find.byType(KezinToggleIconButton));
+    await tester.tap(find.byType(DsToggleIconButton));
     await tester.pump();
     expect(shell.authWallRequested, isTrue);
     final intent = shell.pendingIntents.single as PendingAction;
@@ -479,7 +479,7 @@ void main() {
       await _type(tester, 'волейбол');
       await tester.pump(const Duration(milliseconds: 400));
       await settleClient(tester);
-      expect(find.byType(KezinEventCard), findsOneWidget);
+      expect(find.byType(EventCard), findsOneWidget);
     });
   });
 }

@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -8,12 +8,12 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class AuthApiModule {
   @lazySingleton
-  KezinAuthApi authApi(@Named('publicApiClient') ApiClient apiClient) =>
-      apiClient.createGeneratedClient(KezinAuthApi.new);
+  AuthApi authApi(@Named('publicApiClient') ApiClient apiClient) =>
+      apiClient.createGeneratedClient(AuthApi.new);
 
   @Named('protectedAuthApi')
   @lazySingleton
-  KezinAuthApi protectedAuthApiClient(
+  AuthApi protectedAuthApiClient(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinAuthApi.new);
+  ) => apiClient.createGeneratedClient(AuthApi.new);
 }

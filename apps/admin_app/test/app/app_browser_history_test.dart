@@ -122,7 +122,7 @@ void main() {
     await wait(tester);
     await tester.tap(find.text('Places'));
     await wait(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Add place'));
     await wait(tester);
     final formAddress = browser.address;
     await tester.enterText(find.byType(EditableText).first, 'Новое место');
@@ -130,7 +130,7 @@ void main() {
     await browser.back();
     await wait(tester);
     expect(find.text('Discard unsaved changes?'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Keep editing'));
+    await tester.tap(find.widgetWithText(DsButton, 'Keep editing'));
     await wait(tester);
 
     expect(browser.address, formAddress);
@@ -138,7 +138,7 @@ void main() {
 
     await browser.back();
     await wait(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Discard changes'));
+    await tester.tap(find.widgetWithText(DsButton, 'Discard changes'));
     await wait(tester);
 
     expect(find.text('Новое место'), findsNothing);

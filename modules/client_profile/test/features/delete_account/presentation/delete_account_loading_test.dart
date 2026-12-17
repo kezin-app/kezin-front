@@ -31,16 +31,15 @@ void main() {
       await tester.tap(
         find.byWidgetPredicate(
           (widget) =>
-              widget is KezinButton &&
-              widget.tone == KezinActionTone.destructive,
+              widget is DsButton && widget.tone == DsActionTone.destructive,
         ),
       );
       await settleClient(tester);
       await expectActionLoadsOnItsButton(
         tester,
         button: find.descendant(
-          of: find.byWidgetPredicate((widget) => widget is KezinBottomSheet),
-          matching: find.widgetWithText(KezinButton, l10n.deleteAccountConfirm),
+          of: find.byWidgetPredicate((widget) => widget is DsBottomSheet),
+          matching: find.widgetWithText(DsButton, l10n.deleteAccountConfirm),
         ),
         operation: FakeAccountDeletionRemoteDataSource.requestOp,
         failWith: failWith,
@@ -69,7 +68,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       await expectActionLoadsOnItsButton(
         tester,
-        button: find.widgetWithText(KezinButton, l10n.sessionsRetry),
+        button: find.widgetWithText(DsButton, l10n.sessionsRetry),
         operation: FakeAccountDeletionRemoteDataSource.previewOp,
         failWith: failWith,
       );

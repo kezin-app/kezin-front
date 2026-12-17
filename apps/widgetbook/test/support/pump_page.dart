@@ -1,5 +1,5 @@
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pumps a foundation page under [theme], the way a Widgetbook use case

@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart';
+import 'package:client_events/src/features/event_organizer/data/api/event_requests/event_requests_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EventRequestsApiModule {
   @lazySingleton
-  KezinEventRequestsApi eventRequestsApi(
+  EventRequestsApi eventRequestsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEventRequestsApi.new);
+  ) => apiClient.createGeneratedClient(EventRequestsApi.new);
 }

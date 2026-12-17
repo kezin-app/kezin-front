@@ -1,4 +1,4 @@
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/repositories/settings_repository_impl.dart';
 import 'package:client_preferences/src/features/user_preferences/data/services/interface_language_sync_impl.dart';

@@ -20,7 +20,7 @@ class NotificationSettingsContent extends StatelessWidget {
           final data = state.data;
           if (data == null) {
             return state.loadFailure != null
-                ? KezinStateView(
+                ? DsStateView(
                     illustration: StatusIllustration.serverError,
                     title: l10n.notificationsLoadFailedTitle,
                     description: l10n.notificationsLoadFailedDescription,
@@ -33,19 +33,19 @@ class NotificationSettingsContent extends StatelessWidget {
                         state.status == NotificationSettingsStatus.loading,
                   )
                 : const Center(
-                    child: KezinProgress(type: KezinProgressType.circular),
+                    child: DsProgress(type: DsProgressType.circular),
                   );
           }
           final optional = data.settings.where((s) => s.canDisable).toList();
           final locked = data.settings.where((s) => !s.canDisable).toList();
           final marketing = data.marketing;
           return ListView(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+            padding: const EdgeInsets.only(bottom: DsSpacing.spacing24),
             children: [
-              KezinListView(
+              DsListView(
                 groups: [
                   if (optional.isNotEmpty)
-                    KezinListGroup(
+                    DsListGroup(
                       rounded: true,
                       header: l10n.notificationSettingsOptionalHeader,
                       footer: l10n.notificationSettingsOptionalFooter,
@@ -58,16 +58,16 @@ class NotificationSettingsContent extends StatelessWidget {
                       ],
                     ),
                   if (locked.isNotEmpty)
-                    KezinListGroup(
+                    DsListGroup(
                       rounded: true,
                       header: l10n.notificationSettingsLockedHeader,
                       footer: l10n.notificationSettingsLockedFooter,
                       children: [
                         for (final setting in locked)
-                          KezinSettingsRow(
+                          DsSettingsRow(
                             title: notificationTypeLabel(l10n, setting.type),
                             value: l10n.notificationSettingsAlwaysOn,
-                            accessory: KezinSettingsAccessory.none,
+                            accessory: DsSettingsAccessory.none,
                           ),
                       ],
                     ),
@@ -91,9 +91,9 @@ class _OptionalRow extends StatelessWidget {
   final bool saving;
 
   @override
-  Widget build(BuildContext context) => KezinSettingsRow(
+  Widget build(BuildContext context) => DsSettingsRow(
     title: notificationTypeLabel(context.l10n, setting.type),
-    accessory: KezinSettingsAccessory.toggle,
+    accessory: DsSettingsAccessory.toggle,
     selected: setting.enabled,
     loading: saving,
     onSwitchChanged: (enabled) => context.read<NotificationSettingsBloc>().add(
@@ -112,27 +112,27 @@ class _MarketingConsent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      padding: const EdgeInsets.all(DsSpacing.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
           if (consent.resetForNewText && !consent.granted)
-            KezinBanner(
+            DsBanner(
               title: l10n.notificationSettingsMarketingResetTitle,
               message: l10n.notificationSettingsMarketingResetMessage,
             ),
-          KezinCheckbox(
+          DsCheckbox(
             selection: consent.granted
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             label: l10n.notificationSettingsMarketingLabel,
             description: l10n.notificationSettingsMarketingDescription(
               consent.maxPerWeek,
             ),
             availability: saving
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
+                ? DsFieldAvailability.disabled
+                : DsFieldAvailability.enabled,
             onChanged: (granted) =>
                 context.read<NotificationSettingsBloc>().add(
                   MarketingConsentToggled(granted: granted),

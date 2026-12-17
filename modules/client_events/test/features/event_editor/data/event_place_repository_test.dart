@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_places/event_places_api.dart'
     as api;
 import 'package:client_events/src/features/event_editor/data/datasources/event_place_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/repositories/event_place_repository_impl.dart';

@@ -52,8 +52,8 @@ class _LegalDocumentContentState extends State<LegalDocumentContent> {
     final details = widget.details;
     final document = details.document;
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final languages = document.languagesFor(l10n.localeName);
     final upcoming = details.upcoming;
     final summary = legalMarkdownToPlainText(document.summary);
@@ -61,11 +61,11 @@ class _LegalDocumentContentState extends State<LegalDocumentContent> {
     final parts = [
       if (languages.length > 1)
         Wrap(
-          spacing: KezinSpacing.spacing8,
-          runSpacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
+          runSpacing: DsSpacing.spacing8,
           children: [
             for (final language in languages)
-              KezinFilterChip(
+              DsFilterChip(
                 label: context.legalLanguageName(language.language),
                 selected:
                     language.language == (loadingLanguage ?? document.language),
@@ -77,20 +77,20 @@ class _LegalDocumentContentState extends State<LegalDocumentContent> {
         Semantics(
           label: l10n.legalLoadingTitle,
           liveRegion: true,
-          child: const KezinSkeleton(
-            type: KezinSkeletonType.card,
+          child: const DsSkeleton(
+            type: DsSkeletonType.card,
             shimmer: true,
           ),
         )
       else ...[
         if (details.isSaved)
-          KezinBanner(
-            tone: KezinBannerTone.offline,
+          DsBanner(
+            tone: DsBannerTone.offline,
             title: l10n.legalOfflineTitle,
             message: l10n.legalDocumentSaved(document.version),
           ),
         if (upcoming != null)
-          KezinBanner(
+          DsBanner(
             title: l10n.legalUpcomingTitle(document.title),
             message: l10n.legalUpcomingMessage(
               daysUntilEffective(upcoming.effectiveAt),
@@ -100,7 +100,7 @@ class _LegalDocumentContentState extends State<LegalDocumentContent> {
             onPrimaryAction: () => widget.onUpcoming(upcoming),
           ),
         if (summary.trim().isNotEmpty)
-          KezinCallout(
+          DsCallout(
             overline: l10n.legalSummaryOverline,
             title: l10n.legalSummaryTitle,
             description: summary,
@@ -121,14 +121,13 @@ class _LegalDocumentContentState extends State<LegalDocumentContent> {
     ];
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing24,
+        DsSpacing.spacing16,
+        DsSpacing.spacing16,
+        DsSpacing.spacing16,
+        DsSpacing.spacing24,
       ),
       itemCount: parts.length,
-      separatorBuilder: (_, _) =>
-          const SizedBox(height: KezinSpacing.spacing16),
+      separatorBuilder: (_, _) => const SizedBox(height: DsSpacing.spacing16),
       itemBuilder: (_, index) => parts[index],
     );
   }

@@ -75,13 +75,13 @@ class _AuthResendCountdownState extends State<AuthResendCountdown> {
     final remaining = _remaining;
     final errorText = widget.errorText;
     final status = widget.sending
-        ? KezinOtpResendStatus.sending
+        ? DsOtpResendStatus.sending
         : errorText != null
-        ? KezinOtpResendStatus.error
+        ? DsOtpResendStatus.error
         : widget.ready || remaining <= Duration.zero
-        ? KezinOtpResendStatus.ready
-        : KezinOtpResendStatus.cooldown;
-    return KezinOtpResend(
+        ? DsOtpResendStatus.ready
+        : DsOtpResendStatus.cooldown;
+    return DsOtpResend(
       status: status,
       label: l10n.authResend,
       cooldownLabel: l10n.authResendIn(authCountdown(remaining)),

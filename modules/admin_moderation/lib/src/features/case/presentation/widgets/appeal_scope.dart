@@ -61,12 +61,12 @@ class AppealScope extends StatelessWidget {
               } else if (decided != null &&
                   state.status is SuccessStateStatus) {
                 context.read<CaseBloc>().add(CaseReplacedEvent(decided));
-                KezinSnackbar.show(
+                DsSnackbar.show(
                   context,
                   message: decided.appealOutcome == AppealOutcome.upheld
                       ? l10n.caseAppealDecidedUpheld
                       : l10n.caseAppealDecidedRejected,
-                  tone: KezinSnackbarTone.success,
+                  tone: DsSnackbarTone.success,
                 );
               }
             },

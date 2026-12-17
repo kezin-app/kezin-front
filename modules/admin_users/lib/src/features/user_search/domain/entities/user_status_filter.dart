@@ -2,7 +2,7 @@ import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 
 /// The status group of the user filter (BRQ-13 S3 step 1): all statuses,
 /// the active ones, or the blocked ones, which are the suspended and the
-/// banned (`KezinAdminUserFilterContent`).
+/// banned (`AdminUserFilterContent`).
 enum UserStatusFilter {
   all,
   active,

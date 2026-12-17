@@ -44,12 +44,12 @@ Future<void> _done(WidgetTester tester, ClientEventsLocalizations l10n) =>
 
 /// The editable text of the [index]-th date (or time) field of «Когда».
 Finder _date(int index) => find.descendant(
-  of: find.byType(KezinDateField).at(index),
+  of: find.byType(DsDateField).at(index),
   matching: find.byType(EditableText),
 );
 
 Finder _time(int index) => find.descendant(
-  of: find.byType(KezinTimeField).at(index),
+  of: find.byType(DsTimeField).at(index),
   matching: find.byType(EditableText),
 );
 
@@ -111,12 +111,12 @@ void main() {
       await tapAndSettle(
         tester,
         find.widgetWithText(
-          KezinChoiceChip,
+          DsChoiceChip,
           l10n.eventEditorVisibilityPrivate,
         ),
       );
       await typeInto(tester, l10n.eventEditorTitleLabel, 'На Көк-Жайлау');
-      await tapAndSettle(tester, find.byType(KezinChoiceChip).at(2));
+      await tapAndSettle(tester, find.byType(DsChoiceChip).at(2));
       await _done(tester, l10n);
 
       expect(find.byType(EventEditorHeaderSheet), findsNothing);
@@ -148,8 +148,8 @@ void main() {
       );
 
       expect(find.text(l10n.eventEditorTypeLockedSheet), findsOneWidget);
-      final chip = tester.widget<KezinChoiceChip>(
-        find.widgetWithText(KezinChoiceChip, l10n.eventEditorVisibilityPublic),
+      final chip = tester.widget<DsChoiceChip>(
+        find.widgetWithText(DsChoiceChip, l10n.eventEditorVisibilityPublic),
       );
       expect(chip.enabled, isFalse);
       expect(chip.selected, isTrue);
@@ -247,7 +247,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Открыть календарь').first);
       await settleClient(tester);
 
-      expect(find.byType(KezinDatePicker), findsOneWidget);
+      expect(find.byType(DsDatePicker), findsOneWidget);
       expect(find.text(l10n.eventEditorDatePickerTitle), findsOneWidget);
       expect(
         buttonLabelled(l10n.eventEditorDatePickerConfirm),
@@ -287,12 +287,12 @@ void main() {
 
       expect(find.byType(EventEditorPeopleSheet), findsOneWidget);
       expect(
-        tester.widget<KezinNumberField>(find.byType(KezinNumberField)).value,
+        tester.widget<DsNumberField>(find.byType(DsNumberField)).value,
         8,
       );
       expect(find.text(l10n.eventEditorLanguagesHelper), findsOneWidget);
-      final chip = tester.widget<KezinFilterChip>(
-        find.widgetWithText(KezinFilterChip, l10n.eventEditorLanguageRu),
+      final chip = tester.widget<DsFilterChip>(
+        find.widgetWithText(DsFilterChip, l10n.eventEditorLanguageRu),
       );
       expect(chip.selected, isTrue);
       expect((await keptDraft())?.capacity, 8);
@@ -307,7 +307,7 @@ void main() {
 
       await tapAndSettle(
         tester,
-        find.widgetWithText(KezinFilterChip, l10n.eventEditorLanguageRu),
+        find.widgetWithText(DsFilterChip, l10n.eventEditorLanguageRu),
       );
       await _done(tester, l10n);
 
@@ -329,7 +329,7 @@ void main() {
       expect(find.text(l10n.eventEditorJoinAdjustedTitle), findsNothing);
 
       tester
-          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .widget<DsNumberField>(find.byType(DsNumberField))
           .onChanged
           ?.call(2);
       await settleClient(tester);
@@ -355,7 +355,7 @@ void main() {
       await _open(tester, l10n, l10n.eventEditorSectionWho, filled: true);
 
       tester
-          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .widget<DsNumberField>(find.byType(DsNumberField))
           .onChanged
           ?.call(3);
       await settleClient(tester);
@@ -366,14 +366,14 @@ void main() {
 
       // Four joined and the Organizer: four places are one too few (D-4).
       tester
-          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .widget<DsNumberField>(find.byType(DsNumberField))
           .onChanged
           ?.call(4);
       await settleClient(tester);
       expect(find.text(l10n.eventEditCapacityTitle), findsOneWidget);
 
       tester
-          .widget<KezinNumberField>(find.byType(KezinNumberField))
+          .widget<DsNumberField>(find.byType(DsNumberField))
           .onChanged
           ?.call(5);
       await settleClient(tester);
@@ -425,7 +425,7 @@ void main() {
       expect(find.text(l10n.eventEditorPhotoDelete), findsNothing);
       await tapAndSettle(tester, find.text(l10n.eventEditorPhotoGallery));
 
-      expect(find.byType(KezinPermissionDialog), findsOneWidget);
+      expect(find.byType(DsPermissionDialog), findsOneWidget);
       expect(find.text(l10n.eventEditorPhotosAccessTitle), findsOneWidget);
       expect(picker.lastSource, isNull);
 
@@ -441,7 +441,7 @@ void main() {
       // The second time the device is asked directly.
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPhotosAdd));
       await tapAndSettle(tester, find.text(l10n.eventEditorPhotoGallery));
-      expect(find.byType(KezinPermissionDialog), findsNothing);
+      expect(find.byType(DsPermissionDialog), findsNothing);
     });
 
     testWidgets('«Не сейчас» changes nothing', (tester) async {
@@ -488,7 +488,7 @@ void main() {
       expect(find.text(l10n.eventEditorPhotoName(2)), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(KezinAttachmentCard),
+          of: find.byType(DsAttachmentCard),
           matching: find.byType(Image),
         ),
         findsNWidgets(2),

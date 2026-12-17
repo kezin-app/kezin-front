@@ -30,9 +30,9 @@ String _dateTime(DateTime almaty, String tag) =>
     '${DateFormat.MMMd(tag).format(almaty)} '
     '${DateFormat.Hm(tag).format(almaty)}';
 
-Finder _banner() => find.byType(KezinBanner);
+Finder _banner() => find.byType(DsBanner);
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _button(String label) => find.widgetWithText(DsButton, label);
 
 /// A window that starts in [startsIn] and lasts [lasts].
 AppConfigMaintenance _window(Duration startsIn, Duration lasts) {
@@ -135,7 +135,7 @@ void main() {
 
       await tapClearOfDock(
         tester,
-        find.descendant(of: _banner(), matching: find.byType(KezinIconButton)),
+        find.descendant(of: _banner(), matching: find.byType(DsIconButton)),
       );
       expect(_banner(), findsNothing);
 
@@ -309,7 +309,7 @@ void main() {
 
       await tapClearOfDock(
         tester,
-        find.descendant(of: _banner(), matching: find.byType(KezinIconButton)),
+        find.descendant(of: _banner(), matching: find.byType(DsIconButton)),
       );
 
       expect(_banner(), findsNothing);

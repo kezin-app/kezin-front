@@ -52,7 +52,7 @@ Future<AdminTestRouter> _open(
   if (caseId == null && reason != null) {
     final l10n = usersL10n(locale);
     await tester.tap(
-      find.widgetWithText(KezinChoiceChip, reason.label(l10n)),
+      find.widgetWithText(DsChoiceChip, reason.label(l10n)),
     );
     await tester.pump();
     await tapAndSettle(tester, buttonLabelled(l10n.profileReasonOpen));
@@ -267,13 +267,13 @@ void main() {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester, reason: null);
       expect(FakeCallControl.instance.calls(_Get.getOp), 0);
-      final open = tester.widget<KezinButton>(
+      final open = tester.widget<DsButton>(
         buttonLabelled(l10n.profileReasonOpen),
       );
       expect(open.onPressed, isNull);
       for (final reason in UserAccessReason.values) {
         expect(
-          find.widgetWithText(KezinChoiceChip, reason.label(l10n)),
+          find.widgetWithText(DsChoiceChip, reason.label(l10n)),
           findsOneWidget,
         );
       }
@@ -303,7 +303,7 @@ void main() {
         ) async {
           await _open(tester, user: c.user, locale: locale);
           expect(
-            find.widgetWithText(KezinStatusLabel, c.status.label(l10n)),
+            find.widgetWithText(DsStatusLabel, c.status.label(l10n)),
             findsOneWidget,
           );
           expect(
@@ -492,8 +492,8 @@ void main() {
       for (final group in UserProfileTabGroup.values) {
         expect(find.text(group.label(l10n)), findsOneWidget);
       }
-      expect(find.byType(KezinTabs), findsOneWidget);
-      final rows = find.byType(KezinTable<UserTabRow>);
+      expect(find.byType(DsTabs), findsOneWidget);
+      final rows = find.byType(DsTable<UserTabRow>);
       expect(rows, findsOneWidget);
       expect(
         find.descendant(
@@ -519,7 +519,7 @@ void main() {
       await settleAdmin(tester);
       await tester.tap(
         find.widgetWithText(
-          KezinChoiceChip,
+          DsChoiceChip,
           UserAccessReason.userSupport.label(l10n),
         ),
       );
@@ -544,7 +544,7 @@ void main() {
       await settleAdmin(tester);
       await tester.tap(
         find.widgetWithText(
-          KezinChoiceChip,
+          DsChoiceChip,
           UserAccessReason.userSupport.label(l10n),
         ),
       );
@@ -562,7 +562,7 @@ void main() {
       FakeCallControl.instance.hold(_Get.getOp);
       await pumpUsersRoutes(tester, path: _pathOf(1, caseId: 'case-1'));
       await pumpFirstFrames(tester);
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       FakeCallControl.instance.release(_Get.getOp);
       await settleAdmin(tester);
       expect(find.text(l10n.profileSectionHolds), findsOneWidget);

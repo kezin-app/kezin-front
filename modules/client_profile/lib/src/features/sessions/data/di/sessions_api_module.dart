@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/sessions/data/api/kezin_sessions_api.dart';
+import 'package:client_profile/src/features/sessions/data/api/sessions_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class SessionsApiModule {
   @lazySingleton
-  KezinSessionsApi sessionsApi(
+  SessionsApi sessionsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinSessionsApi.new);
+  ) => apiClient.createGeneratedClient(SessionsApi.new);
 }

@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/containers/containers_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/containers/containers_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,18 +17,18 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
 
   const families = {
-    'Container': KezinContainer,
-    'Card': KezinCard,
-    'Divider': KezinDivider,
-    'Callout': KezinCallout,
-    'SectionHeader': KezinSectionHeader,
+    'Container': DsContainer,
+    'Card': DsCard,
+    'Divider': DsDivider,
+    'Callout': DsCallout,
+    'SectionHeader': DsSectionHeader,
   };
 
   List<WidgetbookComponent> components() => [
@@ -62,12 +62,12 @@ void main() {
     for (final MapEntry(key: name, value: appearance)
         in ContainersFolder.appearanceVariants.entries) ...{
       'Container/$name': (tester, reason) => expect(
-        first<KezinContainer>(tester).appearance,
+        first<DsContainer>(tester).appearance,
         appearance,
         reason: reason,
       ),
       'Card/$name': (tester, reason) => expect(
-        first<KezinCard>(tester).appearance,
+        first<DsCard>(tester).appearance,
         appearance,
         reason: reason,
       ),
@@ -75,11 +75,11 @@ void main() {
     for (final MapEntry(key: name, value: inset)
         in ContainersFolder.dividerVariants.entries)
       'Divider/$name': (tester, reason) =>
-          expect(first<KezinDivider>(tester).inset, inset, reason: reason),
+          expect(first<DsDivider>(tester).inset, inset, reason: reason),
     for (final MapEntry(key: name, value: (size, appearance))
         in ContainersFolder.calloutVariants.entries)
       'Callout/$name': (tester, reason) {
-        final callout = first<KezinCallout>(tester);
+        final callout = first<DsCallout>(tester);
         expect(callout.size, size, reason: reason);
         expect(callout.appearance, appearance, reason: reason);
       },
@@ -101,7 +101,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: path,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, path);
@@ -116,8 +116,8 @@ void main() {
       tester,
       '/?path=${CatalogueTree.route('Card', 'Filled')}',
     );
-    expect(first<KezinCard>(tester).onTap, isNotNull);
-    await tester.tap(find.byType(KezinCard));
+    expect(first<DsCard>(tester).onTap, isNotNull);
+    await tester.tap(find.byType(DsCard));
     await tester.pump();
     expect(tester.takeException(), isNull);
   });

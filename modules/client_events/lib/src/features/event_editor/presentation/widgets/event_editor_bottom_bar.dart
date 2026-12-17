@@ -35,19 +35,19 @@ class EventEditorBottomBar extends StatelessWidget {
         if (remaining > 0)
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: KezinSpacing.spacing16,
-              vertical: KezinSpacing.spacing8,
+              horizontal: DsSpacing.spacing16,
+              vertical: DsSpacing.spacing8,
             ),
             child: Text(
               l10n.eventEditorRemaining(remaining),
               textAlign: TextAlign.center,
-              style: context.kezinText.bodySmall?.copyWith(
-                color: context.kezinColors.onSurfaceVariant,
+              style: context.dsText.bodySmall?.copyWith(
+                color: context.dsColors.onSurfaceVariant,
               ),
             ),
           ),
-        KezinBottomActionBar(
-          primary: KezinBottomAction(
+        DsBottomActionBar(
+          primary: DsBottomAction(
             label: state.isEdit
                 ? l10n.eventEditorSave
                 : l10n.eventEditorPublish,

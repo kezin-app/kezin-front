@@ -24,9 +24,9 @@ const _errorMessage =
 String _runtime(String value) => value;
 
 /// The screen's place search.
-Widget _search({String? value}) => KezinCombobox<String>(
+Widget _search({String? value}) => DsCombobox<String>(
   label: 'Название или адрес',
-  options: [if (value != null) KezinSelectOption(value: value, label: value)],
+  options: [if (value != null) DsSelectOption(value: value, label: value)],
   value: value,
   placeholder: 'Найти место',
 );
@@ -36,14 +36,14 @@ Widget _results(List<String> log) => Column(
   crossAxisAlignment: CrossAxisAlignment.stretch,
   children: [
     for (final place in ['Медеу', 'Иле-Алатауский парк'])
-      KezinSettingsRow(title: place, onTap: () => log.add('result $place')),
+      DsSettingsRow(title: place, onTap: () => log.add('result $place')),
   ],
 );
 
 Widget _picker({
   required bool desktop,
-  KezinLocationPickerStatus status = KezinLocationPickerStatus.search,
-  KezinLocationPickerTarget target = KezinLocationPickerTarget.visit,
+  LocationPickerStatus status = LocationPickerStatus.search,
+  LocationPickerTarget target = LocationPickerTarget.visit,
   List<String>? log,
   bool chips = true,
   bool retry = true,
@@ -51,10 +51,10 @@ Widget _picker({
   String? selectedAddress = _address,
 }) {
   final events = log ?? <String>[];
-  final selected = status == KezinLocationPickerStatus.selected;
-  final error = status == KezinLocationPickerStatus.error;
+  final selected = status == LocationPickerStatus.selected;
+  final error = status == LocationPickerStatus.error;
   return desktop
-      ? KezinDesktopLocationPicker(
+      ? DesktopLocationPicker(
           title: _title,
           target: target,
           status: status,
@@ -77,7 +77,7 @@ Widget _picker({
           retryLabel: 'Повторить',
           onRetry: retry ? () => events.add('retry') : null,
         )
-      : KezinMobileLocationPicker(
+      : MobileLocationPicker(
           title: _title,
           target: target,
           status: status,
@@ -103,16 +103,16 @@ Widget _picker({
 }
 
 final Finder _close = find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.icon == KezinIcons.close,
+  (widget) => widget is DsIconButton && widget.icon == DsIcons.close,
 );
 
-KezinButton _button(WidgetTester tester, String label) =>
-    tester.widget<KezinButton>(find.widgetWithText(KezinButton, label));
+DsButton _button(WidgetTester tester, String label) =>
+    tester.widget<DsButton>(find.widgetWithText(DsButton, label));
 
 /// [_picker] for the platform picker tests.
 Widget samplePicker({
   required bool desktop,
-  KezinLocationPickerStatus status = KezinLocationPickerStatus.search,
+  LocationPickerStatus status = LocationPickerStatus.search,
 }) => _picker(desktop: desktop, status: status);
 
 /// The title of [samplePicker].
@@ -132,7 +132,7 @@ void locationPickerCases({required bool desktop}) {
         width: width,
       );
       expect(find.text(_title), findsOneWidget);
-      expect(find.byType(KezinCombobox<String>), findsOneWidget);
+      expect(find.byType(DsCombobox<String>), findsOneWidget);
       expect(find.text('Медеу'), findsOneWidget);
       expect(find.text(_place), findsNothing);
       expect(_button(tester, _choose).onPressed, isNull);
@@ -151,7 +151,7 @@ void locationPickerCases({required bool desktop}) {
         tester,
         _picker(
           desktop: desktop,
-          status: KezinLocationPickerStatus.selected,
+          status: LocationPickerStatus.selected,
           log: log,
         ),
         width: width,
@@ -184,7 +184,7 @@ void locationPickerCases({required bool desktop}) {
         tester,
         _picker(
           desktop: desktop,
-          status: KezinLocationPickerStatus.selected,
+          status: LocationPickerStatus.selected,
           selectedLabel: '',
           selectedAddress: '',
         ),
@@ -195,7 +195,7 @@ void locationPickerCases({required bool desktop}) {
       expect(
         find.descendant(
           of: find.byType(
-            desktop ? KezinDesktopLocationPicker : KezinMobileLocationPicker,
+            desktop ? DesktopLocationPicker : MobileLocationPicker,
           ),
           matching: find.text(_place),
         ),
@@ -211,21 +211,21 @@ void locationPickerCases({required bool desktop}) {
         tester,
         _picker(
           desktop: desktop,
-          status: KezinLocationPickerStatus.error,
+          status: LocationPickerStatus.error,
           log: log,
         ),
         width: width,
       );
-      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.byType(DsStateView), findsOneWidget);
       expect(find.text(_errorTitle), findsOneWidget);
       expect(find.text('Медеу'), findsNothing);
-      expect(find.byType(KezinCombobox<String>), findsOneWidget);
+      expect(find.byType(DsCombobox<String>), findsOneWidget);
       expect(_button(tester, _choose).onPressed, isNull);
       await tester.tap(find.text('Повторить'));
       expect(log, ['retry']);
       expect(
         find.ancestor(
-          of: find.byType(KezinStateView),
+          of: find.byType(DsStateView),
           matching: find.byWidgetPredicate(
             (widget) =>
                 widget is Semantics && (widget.properties.liveRegion ?? false),
@@ -237,7 +237,7 @@ void locationPickerCases({required bool desktop}) {
         tester,
         _picker(
           desktop: desktop,
-          status: KezinLocationPickerStatus.error,
+          status: LocationPickerStatus.error,
           retry: false,
         ),
         width: width,
@@ -254,7 +254,7 @@ void locationPickerCases({required bool desktop}) {
         tester,
         _picker(
           desktop: desktop,
-          target: KezinLocationPickerTarget.meet,
+          target: LocationPickerTarget.meet,
           log: log,
         ),
         width: width,
@@ -267,26 +267,26 @@ void locationPickerCases({required bool desktop}) {
           isInMutuallyExclusiveGroup: true,
         ),
       );
-      expect(find.byType(KezinChoiceChip), findsNWidgets(2));
+      expect(find.byType(DsChoiceChip), findsNWidgets(2));
       // A repeated tap on the selected target does nothing.
       await tester.tap(find.text(_meet));
       await tester.tap(find.text(_visit));
-      expect(log, ['target KezinLocationPickerTarget.visit']);
+      expect(log, ['target LocationPickerTarget.visit']);
       await pumpProduct(
         tester,
         _picker(desktop: desktop, chips: false),
         width: width,
       );
-      expect(find.byType(KezinChoiceChip), findsNothing);
+      expect(find.byType(DsChoiceChip), findsNothing);
       handle.dispose();
     });
 
     testWidgets('asserts: way out, selected name, error texts', (tester) async {
       expect(
-        () => KezinMobileLocationPicker(
+        () => MobileLocationPicker(
           title: _title,
-          target: KezinLocationPickerTarget.visit,
-          status: KezinLocationPickerStatus.search,
+          target: LocationPickerTarget.visit,
+          status: LocationPickerStatus.search,
           search: const SizedBox(),
           cancelLabel: _runtime(''),
           onCancel: () {},
@@ -296,10 +296,10 @@ void locationPickerCases({required bool desktop}) {
         throwsAssertionError,
       );
       expect(
-        () => KezinDesktopLocationPicker(
+        () => DesktopLocationPicker(
           title: _title,
-          target: KezinLocationPickerTarget.visit,
-          status: KezinLocationPickerStatus.selected,
+          target: LocationPickerTarget.visit,
+          status: LocationPickerStatus.selected,
           search: const SizedBox(),
           cancelLabel: _cancel,
           onCancel: () {},
@@ -310,10 +310,10 @@ void locationPickerCases({required bool desktop}) {
         throwsAssertionError,
       );
       expect(
-        () => KezinMobileLocationPicker(
+        () => MobileLocationPicker(
           title: _title,
-          target: KezinLocationPickerTarget.visit,
-          status: KezinLocationPickerStatus.error,
+          target: LocationPickerTarget.visit,
+          status: LocationPickerStatus.error,
           search: const SizedBox(),
           cancelLabel: _cancel,
           onCancel: () {},
@@ -324,10 +324,10 @@ void locationPickerCases({required bool desktop}) {
         throwsAssertionError,
       );
       expect(
-        () => KezinMobileLocationPicker(
+        () => MobileLocationPicker(
           title: _title,
-          target: KezinLocationPickerTarget.visit,
-          status: KezinLocationPickerStatus.search,
+          target: LocationPickerTarget.visit,
+          status: LocationPickerStatus.search,
           search: const SizedBox(),
           cancelLabel: _cancel,
           onCancel: () {},
@@ -349,11 +349,11 @@ void locationPickerCases({required bool desktop}) {
       expect(tester.takeException(), isNull);
       final box = tester.getRect(
         find.byType(
-          desktop ? KezinDesktopLocationPicker : KezinMobileLocationPicker,
+          desktop ? DesktopLocationPicker : MobileLocationPicker,
         ),
       );
-      final cancel = tester.getRect(find.widgetWithText(KezinButton, _cancel));
-      final choose = tester.getRect(find.widgetWithText(KezinButton, _choose));
+      final cancel = tester.getRect(find.widgetWithText(DsButton, _cancel));
+      final choose = tester.getRect(find.widgetWithText(DsButton, _choose));
       final padding = desktop ? 24.0 : 16.0;
       final lowest = desktop ? choose : cancel;
       expect(lowest.bottom, closeTo(box.bottom - padding, 1));
@@ -374,14 +374,14 @@ void locationPickerCases({required bool desktop}) {
       expect(tester.takeException(), isNull);
       final box = tester.getRect(
         find.byType(
-          desktop ? KezinDesktopLocationPicker : KezinMobileLocationPicker,
+          desktop ? DesktopLocationPicker : MobileLocationPicker,
         ),
       );
       final padding = desktop ? 24.0 : 16.0;
       expect(tester.getRect(_close).left, closeTo(box.left + padding, 1));
       await pumpProduct(
         tester,
-        _picker(desktop: desktop, status: KezinLocationPickerStatus.selected),
+        _picker(desktop: desktop, status: LocationPickerStatus.selected),
         width: 320,
         textScale: 2,
       );

@@ -39,7 +39,7 @@ class PlaceTile extends StatelessWidget {
       placeHoursText(context, place),
       placeCheckedText(context, place),
     ].whereType<String>().join(' · ');
-    return KezinLocationCard(
+    return LocationCard(
       title: place.name,
       activityLabel: context.l10n.eventPlaceMeetupsHere(place.upcomingEvents),
       kindLabel: place.kindLabel,

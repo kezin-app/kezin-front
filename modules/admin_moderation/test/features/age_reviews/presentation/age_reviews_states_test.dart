@@ -16,8 +16,8 @@ const _list = FakeAgeReviewRemoteDataSource.listOp;
 const _decide = FakeAgeReviewRemoteDataSource.decideOp;
 
 Finder _dialogButton(String label) => find.descendant(
-  of: find.byType(KezinDialog<bool>),
-  matching: find.widgetWithText(KezinButton, label),
+  of: find.byType(DsDialog<bool>),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Future<void> _openDecision(
@@ -25,14 +25,14 @@ Future<void> _openDecision(
   String buttonLabel, {
   String note = 'Same phone number as the first attempt.',
 }) async {
-  final button = find.widgetWithText(KezinButton, buttonLabel).first;
+  final button = find.widgetWithText(DsButton, buttonLabel).first;
   await tester.ensureVisible(button);
   await tester.pump();
   await tester.tap(button);
   await settleAdmin(tester);
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinDialog<bool>),
+      of: find.byType(DsDialog<bool>),
       matching: find.byType(EditableText),
     ),
     note,
@@ -134,7 +134,7 @@ void main() {
       beforePump: () => FakeCallControl.instance.failNext(_list),
     );
     expect(find.text(l10n.ageReviewsErrorTitle), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, l10n.caseRetry));
+    await tester.tap(find.widgetWithText(DsButton, l10n.caseRetry));
     await settleAdmin(tester);
     expect(find.text(l10n.ageReviewsErrorTitle), findsNothing);
     expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(3));
@@ -163,7 +163,7 @@ void main() {
       path: _path,
     );
     FakeCallControl.instance.failNext(_list);
-    await tester.tap(find.widgetWithText(KezinButton, l10n.queueRefresh));
+    await tester.tap(find.widgetWithText(DsButton, l10n.queueRefresh));
     await settleAdmin(tester);
     expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(3));
     expect(find.text(l10n.ageReviewsErrorTitle), findsNothing);
@@ -191,7 +191,7 @@ void main() {
         operation: _decide,
       );
       // The dialog closed, one review fewer is open, a snackbar says why.
-      expect(find.byType(KezinDialog<bool>), findsNothing);
+      expect(find.byType(DsDialog<bool>), findsNothing);
       expect(find.text(decision.done), findsOneWidget);
       expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(2));
     });
@@ -213,7 +213,7 @@ void main() {
       );
       // The dialog stays with the error; nothing changed behind it.
       expect(find.text(l10n.ageReviewErrorTitle), findsOneWidget);
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
     });
 
     testWidgets('"${decision.label}": a short note is refused, cancel '
@@ -230,7 +230,7 @@ void main() {
       expect(FakeCallControl.instance.calls(_decide), 0);
       await tester.tap(_dialogButton(l10n.caseActionCancel));
       await settleAdmin(tester);
-      expect(find.byType(KezinDialog<bool>), findsNothing);
+      expect(find.byType(DsDialog<bool>), findsNothing);
       expect(FakeCallControl.instance.calls(_decide), 0);
       expect(find.text(l10n.ageReviewKeepRefusal), findsNWidgets(3));
     });
@@ -251,7 +251,7 @@ void main() {
     );
     await tester.tap(_dialogButton(l10n.ageReviewKeepRefusal));
     await settleAdmin(tester);
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text(l10n.ageReviewErrorAlreadyDecided), findsOneWidget);
   });
 
@@ -263,7 +263,7 @@ void main() {
     );
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, l10n.queueRefresh),
       operation: _list,
     );
   });
@@ -276,7 +276,7 @@ void main() {
     );
     await expectActionLoadsOnItsButton(
       tester,
-      button: find.widgetWithText(KezinButton, l10n.queueRefresh),
+      button: find.widgetWithText(DsButton, l10n.queueRefresh),
       operation: _list,
       failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
     );

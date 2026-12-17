@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/location/data/api/kezin_catalog_districts_api.dart';
+import 'package:client_feed/src/common/location/data/api/catalog_districts_api.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,7 +17,7 @@ class DistrictsRemoteDataSourceImpl implements DistrictsRemoteDataSource {
   /// A city has a handful of districts (Almaty: 8); one page holds them.
   static const pageSize = 100;
 
-  final KezinCatalogDistrictsApi _api;
+  final CatalogDistrictsApi _api;
 
   @override
   Future<CatalogDistrictPageResponse> list({

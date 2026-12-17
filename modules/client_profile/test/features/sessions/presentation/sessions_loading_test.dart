@@ -53,7 +53,7 @@ void main() {
         final l10n = await loadProfileL10n(const Locale('en'));
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.sessionsRetry),
+          button: find.widgetWithText(DsButton, l10n.sessionsRetry),
           operation: FakeSessionsRemoteDataSource.listOp,
           failWith: failWith,
         );
@@ -70,7 +70,7 @@ void main() {
         await _openRowRevoke(tester, 1, l10n);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.revokeSession),
+          button: find.widgetWithText(DsButton, l10n.revokeSession),
           operation: FakeSessionsRemoteDataSource.revokeOp,
           failWith: failWith,
         );
@@ -87,7 +87,7 @@ void main() {
         await _openRowRevoke(tester, 0, l10n);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.profileEditLogout),
+          button: find.widgetWithText(DsButton, l10n.profileEditLogout),
           operation: FakeSessionsRemoteDataSource.revokeOp,
           failWith: failWith,
         );
@@ -101,11 +101,11 @@ void main() {
         tester,
       ) async {
         final l10n = await _pump(tester);
-        await tester.tap(find.byType(KezinListAction));
+        await tester.tap(find.byType(DsListAction));
         await settleClient(tester);
         await expectActionLoadsOnItsButton(
           tester,
-          button: find.widgetWithText(KezinButton, l10n.revokeOthers),
+          button: find.widgetWithText(DsButton, l10n.revokeOthers),
           operation: FakeSessionsRemoteDataSource.revokeOp,
           failWith: failWith,
         );

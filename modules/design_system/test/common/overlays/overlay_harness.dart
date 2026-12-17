@@ -18,7 +18,7 @@ Future<void> pumpOverlayHost(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         DesignSystemLocalizations.delegate,
@@ -73,7 +73,7 @@ Future<void> pumpPanel(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         DesignSystemLocalizations.delegate,

@@ -28,9 +28,9 @@ class EventEditorPhotosBlock extends StatelessWidget {
     final filled = draft.photos.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinSectionHeader(
+        DsSectionHeader(
           title: l10n.eventEditorPhotosLabel,
           actionLabel: filled ? l10n.eventEditorChange : l10n.eventEditorAdd,
           onAction: onOpen,
@@ -43,7 +43,7 @@ class EventEditorPhotosBlock extends StatelessWidget {
                 : draft.title,
           )
         else
-          KezinPhotoUpload(
+          DsPhotoUpload(
             label: l10n.eventEditorPhotosOptional,
             hint: l10n.eventEditorPhotosPrompt,
             chooseLabel: l10n.eventEditorPhotosChoose,

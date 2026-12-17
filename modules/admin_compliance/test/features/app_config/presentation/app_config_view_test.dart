@@ -87,7 +87,7 @@ void main() {
       find.text('Raising the minimum makes the update mandatory'),
       findsOneWidget,
     );
-    expect(find.widgetWithText(KezinButton, 'Change'), findsNWidgets(3));
+    expect(find.widgetWithText(DsButton, 'Change'), findsNWidgets(3));
   });
 
   testWidgets('support reads the versions and changes nothing', (
@@ -97,19 +97,19 @@ void main() {
         .thenReturn(staffOf(AdminStaffRole.support));
     await pump(tester);
     expect(find.text('1.4.0'), findsNWidgets(3));
-    expect(find.widgetWithText(KezinButton, 'Change'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Change'), findsNothing);
   });
 
   testWidgets('an admin sets the versions of a platform', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await settle(tester);
     expect(find.text('Versions of iOS'), findsOneWidget);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Minimum version'),
+      find.widgetWithText(DsTextField, 'Minimum version'),
       '1.3.0',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save versions'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save versions'));
     await settle(tester);
     verify(
       () => repository.updateVersion(
@@ -130,13 +130,13 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Minimum version'),
+      find.widgetWithText(DsTextField, 'Minimum version'),
       '1.5.0',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save versions'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save versions'));
     await settle(tester);
     expect(
       find.text('The minimum version cannot be above the latest version.'),
@@ -147,13 +147,13 @@ void main() {
 
   testWidgets('a version that is not three numbers is marked', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Change').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Change').first);
     await settle(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextField, 'Latest version'),
+      find.widgetWithText(DsTextField, 'Latest version'),
       '1.4',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Save versions'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save versions'));
     await settle(tester);
     expect(
       find.text('Enter the version as three numbers, for example 1.4.0.'),
@@ -175,7 +175,7 @@ void main() {
     );
     when(() => repository.listVersions()).thenAnswer((_) async => forbidden);
     await pump(tester);
-    expect(find.byType(KezinStateView), findsOneWidget);
+    expect(find.byType(DsStateView), findsOneWidget);
     expect(find.text('iOS'), findsNothing);
   });
 }

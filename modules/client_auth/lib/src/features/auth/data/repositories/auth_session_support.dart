@@ -1,5 +1,5 @@
 import 'package:characters/characters.dart';
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:client_auth/src/features/auth/data/mappers/auth_failure_mapper.dart';
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:core/core.dart';

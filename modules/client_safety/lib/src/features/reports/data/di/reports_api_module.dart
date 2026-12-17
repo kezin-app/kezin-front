@@ -1,4 +1,4 @@
-import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart';
+import 'package:client_safety/src/features/reports/data/api/reports_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class ReportsApiModule {
   @lazySingleton
-  KezinReportsApi reportsApi(
+  ReportsApi reportsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinReportsApi.new);
+  ) => apiClient.createGeneratedClient(ReportsApi.new);
 }

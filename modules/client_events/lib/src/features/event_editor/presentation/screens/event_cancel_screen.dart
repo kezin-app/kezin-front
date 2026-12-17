@@ -79,12 +79,12 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
       builder: (context, state) {
         final status = state.status;
         final failure = status is ErrorStateStatus ? status.failure : null;
-        return KezinBottomSheet<bool>(
-          type: KezinBottomSheetType.alert,
+        return DsBottomSheet<bool>(
+          type: DsBottomSheetType.alert,
           title: l10n.eventCancelTitle,
           content: l10n.eventCancelDescription,
-          tone: KezinOverlayTone.error,
-          primaryAction: KezinOverlayAction<bool>(
+          tone: DsOverlayTone.error,
+          primaryAction: DsOverlayAction<bool>(
             label: l10n.eventCancelSubmit,
             destructive: true,
             closes: false,
@@ -100,7 +100,7 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
           // The sheet sits in a route of the module's router, not in an
           // overlay route of the design system, so closing is the router's
           // (BRQ-04 S3: keeping the event closes with null).
-          secondaryAction: KezinOverlayAction(
+          secondaryAction: DsOverlayAction(
             label: l10n.eventCancelKeep,
             closes: false,
             enabled: !status.isLoading,
@@ -108,16 +108,16 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing12,
+            spacing: DsSpacing.spacing12,
             children: [
-              KezinRadioGroup<CancelReason>(
+              DsRadioGroup<CancelReason>(
                 groupValue: _reason,
                 onChanged: (reason) => setState(() => _reason = reason),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     for (final reason in CancelReason.values)
-                      KezinRadio<CancelReason>(
+                      DsRadio<CancelReason>(
                         value: reason,
                         label: _label(context, reason),
                       ),
@@ -125,7 +125,7 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
                 ),
               ),
               if (_reason == CancelReason.other)
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.eventCancelTextLabel,
                   maxLength: 500,
                   required: true,
@@ -140,8 +140,8 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
                       l10n.eventCancelTextLabel,
                     _ => failure.messageTextOrDefault(context),
                   },
-                  style: context.kezinText.bodyMedium?.copyWith(
-                    color: context.kezinColors.error,
+                  style: context.dsText.bodyMedium?.copyWith(
+                    color: context.dsColors.error,
                   ),
                 ),
             ],

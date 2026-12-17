@@ -44,25 +44,25 @@ void main() {
   tearDown(() => harness.dispose());
 
   final continueButton = find
-      .widgetWithText(KezinButton, 'Continue')
+      .widgetWithText(DsButton, 'Continue')
       .hitTestable();
-  final createButton = find.widgetWithText(KezinButton, 'Create account');
+  final createButton = find.widgetWithText(DsButton, 'Create account');
   final c1 = find.widgetWithText(
-    KezinCheckbox,
+    DsCheckbox,
     'I accept the Terms of Service and the Privacy Policy and consent to '
     'the processing of my personal data',
   );
   final c5 = find.widgetWithText(
-    KezinCheckbox,
+    DsCheckbox,
     'I agree to receive news and offers from ${BrandConfig.appName}',
   );
   final nameInput = find.descendant(
-    of: find.byType(KezinTextField),
+    of: find.byType(DsTextField),
     matching: find.byType(EditableText),
   );
 
   bool enabled(WidgetTester tester, Finder button) =>
-      tester.widget<KezinButton>(button).onPressed != null;
+      tester.widget<DsButton>(button).onPressed != null;
 
   RegistrationBloc bloc(WidgetTester tester) => tester
       .element(find.byType(RegistrationConsentsScreen, skipOffstage: false))
@@ -99,14 +99,14 @@ void main() {
 
       await tester.enterText(
         find.descendant(
-          of: find.byType(KezinDateField),
+          of: find.byType(DsDateField),
           matching: find.byType(EditableText),
         ),
         '10121990',
       );
       await openKeyboard(tester);
 
-      expect(gapAboveKeyboard(tester, continueButton), KezinSpacing.spacing8);
+      expect(gapAboveKeyboard(tester, continueButton), DsSpacing.spacing8);
       await tester.tap(continueButton);
       await tester.pumpAndSettle();
       expect(find.byType(RegistrationProfileScreen), findsOneWidget);
@@ -120,7 +120,7 @@ void main() {
       await tester.enterText(nameInput, 'Aigerim');
       await openKeyboard(tester);
 
-      expect(gapAboveKeyboard(tester, createButton), KezinSpacing.spacing8);
+      expect(gapAboveKeyboard(tester, createButton), DsSpacing.spacing8);
 
       expect(tester.testTextInput.isVisible, isTrue);
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -138,12 +138,12 @@ void main() {
 
       expect(find.byType(RegistrationConsentsScreen), findsOneWidget);
       expect(
-        tester.widget<KezinCheckbox>(c1).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(c1).selection,
+        DsCheckboxSelection.unchecked,
       );
       expect(
-        tester.widget<KezinCheckbox>(c5).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(c5).selection,
+        DsCheckboxSelection.unchecked,
       );
       expect(enabled(tester, continueButton), isFalse);
 
@@ -163,8 +163,8 @@ void main() {
     testWidgets('shows the step indicator at step 1 of 3', (tester) async {
       await harness.pump(tester);
 
-      final indicator = tester.widget<KezinStepIndicator>(
-        find.byType(KezinStepIndicator),
+      final indicator = tester.widget<DsStepIndicator>(
+        find.byType(DsStepIndicator),
       );
       expect(indicator.count, 3);
       expect(indicator.currentIndex, 0);
@@ -173,10 +173,10 @@ void main() {
     testWidgets('the Terms link opens its title and summary', (tester) async {
       await harness.pump(tester);
 
-      await tester.tap(find.widgetWithText(KezinLink, 'Terms of Service'));
+      await tester.tap(find.widgetWithText(DsLink, 'Terms of Service'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
+      expect(find.byType(DsBottomSheet<void>), findsOneWidget);
       expect(find.text('Title termsOfService'), findsOneWidget);
       expect(
         find.textContaining('The Terms of Service set out how the app works'),
@@ -189,7 +189,7 @@ void main() {
 
       await tester.tap(
         find.widgetWithText(
-          KezinLink,
+          DsLink,
           'Consent to the processing of personal data',
         ),
       );
@@ -206,7 +206,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(
-        find.widgetWithText(KezinLink, 'Consent to receive news and offers'),
+        find.widgetWithText(DsLink, 'Consent to receive news and offers'),
       );
       await tester.pumpAndSettle();
       expect(find.text('Title consentC5Marketing'), findsOneWidget);
@@ -217,8 +217,8 @@ void main() {
 
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinAppBar),
-          matching: find.byType(KezinIconButton),
+          of: find.byType(DsAppBar),
+          matching: find.byType(DsIconButton),
         ),
       );
       await tester.pumpAndSettle();
@@ -236,7 +236,7 @@ void main() {
       expect(c1, findsNothing);
 
       harness.stubData();
-      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.tap(find.widgetWithText(DsButton, 'Retry'));
       await tester.pumpAndSettle();
 
       expect(c1, findsOneWidget);
@@ -255,12 +255,12 @@ void main() {
       when(
         () => harness.catalogs.cities(languageCode: 'en'),
       ).thenAnswer((_) => cities.future);
-      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.tap(find.widgetWithText(DsButton, 'Retry'));
       await tester.pump();
 
       expect(find.text('Could not open the registration'), findsOneWidget);
       expect(
-        tester.widget<KezinButton>(find.byType(KezinButton)).loading,
+        tester.widget<DsButton>(find.byType(DsButton)).loading,
         isTrue,
       );
 
@@ -298,15 +298,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
-          of: find.byType(KezinDateField),
-          matching: find.byType(KezinIconButton),
+          of: find.byType(DsDateField),
+          matching: find.byType(DsIconButton),
         ),
       );
       await tester.pumpAndSettle();
 
       final today = RegistrationAge.almatyDate(DateTime.now());
-      final picker = tester.widget<KezinDatePicker>(
-        find.byType(KezinDatePicker),
+      final picker = tester.widget<DsDatePicker>(
+        find.byType(DsDatePicker),
       );
       expect(picker.initialDate, isNull);
       expect(
@@ -331,11 +331,11 @@ void main() {
       await toProfile(tester);
 
       expect(find.text('Interests'), findsNothing);
-      expect(find.byType(KezinFilterChip), findsNothing);
+      expect(find.byType(DsFilterChip), findsNothing);
       expect(
         tester
-            .widget<KezinSelectField<String>>(
-              find.byType(KezinSelectField<String>),
+            .widget<DsSelectField<String>>(
+              find.byType(DsSelectField<String>),
             )
             .value,
         almaty.id,
@@ -350,7 +350,7 @@ void main() {
       await toProfile(tester);
 
       expect(find.text('Interests'), findsOneWidget);
-      expect(find.widgetWithText(KezinFilterChip, 'Volleyball'), findsOne);
+      expect(find.widgetWithText(DsFilterChip, 'Volleyball'), findsOne);
     });
 
     testWidgets('a blank name shows an inline error and sends nothing', (
@@ -398,7 +398,7 @@ void main() {
 
       expect(
         find.descendant(
-          of: find.byType(KezinTextField),
+          of: find.byType(DsTextField),
           matching: find.text(
             'This name is not allowed by the Community Rules. '
             'Choose another one.',
@@ -574,8 +574,8 @@ void main() {
       expect(find.byType(RegistrationConsentsScreen), findsOneWidget);
       expect(find.byType(RegistrationProfileScreen), findsNothing);
       expect(
-        tester.widget<KezinCheckbox>(c1).selection,
-        KezinCheckboxSelection.unchecked,
+        tester.widget<DsCheckbox>(c1).selection,
+        DsCheckboxSelection.unchecked,
       );
       expect(enabled(tester, continueButton), isFalse);
     });

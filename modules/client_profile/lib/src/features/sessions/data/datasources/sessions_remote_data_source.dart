@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/sessions/data/api/kezin_sessions_api.dart';
+import 'package:client_profile/src/features/sessions/data/api/sessions_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The sessions operations of the generated `/v1` client.
@@ -15,7 +15,7 @@ class SessionsRemoteDataSourceImpl implements SessionsRemoteDataSource {
   /// Most people have a handful of devices; one page of this size holds them.
   static const pageSize = 100;
 
-  final KezinSessionsApi _api;
+  final SessionsApi _api;
 
   @override
   Future<AuthSessionPageResponse> list() =>

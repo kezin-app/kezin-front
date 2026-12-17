@@ -68,8 +68,8 @@ class UserProfileView extends StatelessWidget {
           final failure = state.failure;
           if (failure == null) {
             return Center(
-              child: KezinProgress(
-                type: KezinProgressType.circular,
+              child: DsProgress(
+                type: DsProgressType.circular,
                 semanticLabel: l10n.profileLoading,
               ),
             );
@@ -82,7 +82,7 @@ class UserProfileView extends StatelessWidget {
           final linkInvalid = failure.isCaseLinkInvalid;
           final offline = failure is NoConnectionFailure;
           return Center(
-            child: KezinStateView(
+            child: DsStateView(
               illustration: missing || linkInvalid
                   ? StatusIllustration.empty
                   : offline
@@ -151,7 +151,7 @@ class _Profile extends StatelessWidget {
               PlaceLegalHoldParams(userId: userId, reason: reason),
         );
     if (placed == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: l10n.profileHoldPlaced);
+    DsSnackbar.show(context, message: l10n.profileHoldPlaced);
     bloc.add(const UserProfileRefreshedEvent());
   }
 
@@ -179,7 +179,7 @@ class _Profile extends StatelessWidget {
           ),
         );
     if (released == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: l10n.profileHoldReleasedSnack);
+    DsSnackbar.show(context, message: l10n.profileHoldReleasedSnack);
     bloc.add(const UserProfileRefreshedEvent());
   }
 
@@ -213,7 +213,7 @@ class _Profile extends StatelessWidget {
           ),
         );
     if (done == null || !context.mounted) return;
-    KezinSnackbar.show(
+    DsSnackbar.show(
       context,
       message: isCommercial
           ? l10n.profileCommercialWasSet
@@ -232,10 +232,10 @@ class _Profile extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
           if (loading && !refreshing)
-            KezinProgress(semanticLabel: l10n.profileLoading),
+            DsProgress(semanticLabel: l10n.profileLoading),
           UserProfileHeader(
             profile: profile,
             loading: loading,

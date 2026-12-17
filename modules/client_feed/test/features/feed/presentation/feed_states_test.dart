@@ -22,11 +22,11 @@ const _viewers = [ClientViewer.guest, ClientViewer.signedIn()];
 const _tall = Size(360, 4000);
 
 Finder _answerButton() => find.descendant(
-  of: find.byType(KezinAnswerPage),
-  matching: find.byType(KezinButton),
+  of: find.byType(DsAnswerPage),
+  matching: find.byType(DsButton),
 );
 
-Finder _cards() => find.byType(KezinEventCard);
+Finder _cards() => find.byType(EventCard);
 
 FakeFeedRemoteDataSource get _feed => sl<FakeFeedRemoteDataSource>();
 
@@ -63,7 +63,7 @@ Future<void> _pullToRefresh(WidgetTester tester) async {
 /// the filter sheet does.
 void _applyFilters(WidgetTester tester, FeedFilters filters) {
   tester
-      .element(find.byType(KezinEventCard).first)
+      .element(find.byType(EventCard).first)
       .read<FeedFiltersBloc>()
       .add(FeedFiltersEvent.applied(filters));
 }
@@ -215,10 +215,10 @@ void main() {
           );
           // The end of page 1: the footer spinner asks for page 2, once.
           FakeCallControl.instance.hold(FakeFeedRemoteDataSource.listOp);
-          await _scrollTo(tester, find.byType(KezinProgress));
+          await _scrollTo(tester, find.byType(DsProgress));
           await tester.pump(const Duration(milliseconds: 100));
           expect(_feed.listRequests.map((r) => r.page), [1, 2]);
-          expect(find.byType(KezinProgress), findsOneWidget);
+          expect(find.byType(DsProgress), findsOneWidget);
           FakeCallControl.instance.release(FakeFeedRemoteDataSource.listOp);
           await settleClient(tester);
           await _scrollTo(tester, find.text(l10n.feedEnd));
@@ -243,7 +243,7 @@ void main() {
         FakeCallControl.instance.failNext(FakeFeedRemoteDataSource.listOp);
         await _scrollTo(tester, find.text(l10n.feedLoadMoreFailed));
         expect(find.text('Event 20'), findsOneWidget);
-        expect(find.byType(KezinProgress), findsNothing);
+        expect(find.byType(DsProgress), findsNothing);
         await tester.tap(find.text(l10n.feedRetry));
         await settleClient(tester);
         await _scrollTo(tester, find.text(l10n.feedEnd));
@@ -379,7 +379,7 @@ void main() {
             expect(find.text(l10n.feedBeFirstTitle), findsOneWidget);
             expect(_cards(), findsNothing);
             // The search and the filter stay (A12).
-            expect(find.byType(KezinSearchBar), findsOneWidget);
+            expect(find.byType(DsSearchBar), findsOneWidget);
             await tester.tap(find.text('Medeu rink'));
             await tester.pump();
             expect(shell.pushedPaths, [

@@ -4,35 +4,35 @@ import 'package:shared/ui_desktop.dart';
 
 /// Figma copy of `Product/Shared/EventFilterContent` (BRQ-03 S3 groups).
 const cityOptions = [
-  KezinFilterOption(id: 'almaty', label: 'Алматы'),
-  KezinFilterOption(id: 'astana', label: 'Астана'),
+  FilterOption(id: 'almaty', label: 'Алматы'),
+  FilterOption(id: 'astana', label: 'Астана'),
 ];
 const interestOptions = [
-  KezinFilterOption(id: 'run', label: 'Бег'),
-  KezinFilterOption(id: 'hike', label: 'Походы'),
-  KezinFilterOption(id: 'board', label: 'Настолки'),
-  KezinFilterOption(id: 'yoga', label: 'Йога'),
-  KezinFilterOption(id: 'photo', label: 'Фото'),
+  FilterOption(id: 'run', label: 'Бег'),
+  FilterOption(id: 'hike', label: 'Походы'),
+  FilterOption(id: 'board', label: 'Настолки'),
+  FilterOption(id: 'yoga', label: 'Йога'),
+  FilterOption(id: 'photo', label: 'Фото'),
 ];
 const dateOptions = [
-  KezinFilterOption(id: 'today', label: 'Сегодня'),
-  KezinFilterOption(id: 'tomorrow', label: 'Завтра'),
-  KezinFilterOption(id: 'weekend', label: 'Выходные'),
-  KezinFilterOption(id: 'range', label: 'Свои даты'),
+  FilterOption(id: 'today', label: 'Сегодня'),
+  FilterOption(id: 'tomorrow', label: 'Завтра'),
+  FilterOption(id: 'weekend', label: 'Выходные'),
+  FilterOption(id: 'range', label: 'Свои даты'),
 ];
 const languageOptions = [
-  KezinFilterOption(id: 'kk', label: 'Қазақша'),
-  KezinFilterOption(id: 'ru', label: 'Русский'),
-  KezinFilterOption(id: 'en', label: 'English'),
+  FilterOption(id: 'kk', label: 'Қазақша'),
+  FilterOption(id: 'ru', label: 'Русский'),
+  FilterOption(id: 'en', label: 'English'),
 ];
 const statusOptions = [
-  KezinFilterOption(id: 'all', label: 'Все статусы'),
-  KezinFilterOption(id: 'active', label: 'Активные'),
-  KezinFilterOption(id: 'blocked', label: 'Заблокированные'),
+  FilterOption(id: 'all', label: 'Все статусы'),
+  FilterOption(id: 'active', label: 'Активные'),
+  FilterOption(id: 'blocked', label: 'Заблокированные'),
 ];
 
 /// The event filters with Figma copy; every change is recorded in [log].
-KezinEventFilterContent eventFilters({
+EventFilterContent eventFilters({
   List<String>? log,
   String? selectedCityId = 'almaty',
   Set<String> selectedInterestIds = const {'hike'},
@@ -41,10 +41,10 @@ KezinEventFilterContent eventFilters({
   bool freeSeatsOnly = false,
   String? languageHelper = 'Можно выбрать несколько',
   String? freeSeatsDescription = 'Скроем встречи без свободных мест',
-  List<KezinFilterOption> cities = cityOptions,
-  List<KezinFilterOption> interests = interestOptions,
-  List<KezinFilterOption> languages = languageOptions,
-}) => KezinEventFilterContent(
+  List<FilterOption> cities = cityOptions,
+  List<FilterOption> interests = interestOptions,
+  List<FilterOption> languages = languageOptions,
+}) => EventFilterContent(
   cityTitle: 'Город',
   cityOptions: cities,
   selectedCityId: selectedCityId,
@@ -72,10 +72,10 @@ KezinEventFilterContent eventFilters({
 );
 
 /// The admin status filter; changes are recorded in [log].
-KezinAdminUserFilterContent statusFilter({
+AdminUserFilterContent statusFilter({
   List<String>? log,
   String selected = 'all',
-}) => KezinAdminUserFilterContent(
+}) => AdminUserFilterContent(
   statusTitle: 'Статус участника',
   statusOptions: statusOptions,
   selectedStatusId: selected,

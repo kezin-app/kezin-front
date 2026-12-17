@@ -35,7 +35,7 @@ class EventQrScreen extends StatelessWidget implements AutoRouteWrapper {
     void back() => unawaited(context.router.maybePop());
     return RaisedBrightness(
       child: Scaffold(
-        appBar: KezinAppBar(title: context.l10n.eventQrTitle, onBack: back),
+        appBar: DsAppBar(title: context.l10n.eventQrTitle, onBack: back),
         body: BlocBuilder<EventQrBloc, EventQrState>(
           builder: (context, state) {
             final view = state.view;
@@ -63,8 +63,8 @@ class EventQrScreen extends StatelessWidget implements AutoRouteWrapper {
                     child: EventQrContent(view: view),
                   ),
                 ),
-                KezinBottomActionBar(
-                  primary: KezinBottomAction(
+                DsBottomActionBar(
+                  primary: DsBottomAction(
                     label: context.l10n.eventQrMarkManually,
                     onPressed: () => unawaited(
                       context.router.pushPath(

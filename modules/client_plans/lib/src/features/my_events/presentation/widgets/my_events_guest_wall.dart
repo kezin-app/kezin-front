@@ -16,9 +16,9 @@ class MyEventsGuestWall extends StatelessWidget {
       title: l10n.myEventsWallTitle,
       description: l10n.myEventsWallDescription,
       benefits: [
-        (icon: KezinIcons.plansOutline, label: l10n.myEventsWallBenefitSignUps),
-        (icon: KezinIcons.chatsOutline, label: l10n.myEventsWallBenefitChats),
-        (icon: KezinIcons.bell, label: l10n.myEventsWallBenefitReminders),
+        (icon: DsIcons.plansOutline, label: l10n.myEventsWallBenefitSignUps),
+        (icon: DsIcons.chatsOutline, label: l10n.myEventsWallBenefitChats),
+        (icon: DsIcons.bell, label: l10n.myEventsWallBenefitReminders),
       ],
       destination: const PendingDestination.tab(ClientMainTab.myEvents),
     );

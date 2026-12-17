@@ -1,7 +1,7 @@
 // The phone step of the sign-in (BRQ-01 S3.1-S3.2, S4, A7, A10, A11, AC7) on
 // the real screen, blocs, use cases and repositories; only the remote data
 // source and the device's provider SDKs are fakes.
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart'
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart'
     show AuthSmsCodeRequest;
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_hero_animation.dart';
@@ -43,31 +43,31 @@ final _matrix = <ShownWhen<_Platform>>[
     'the phone field',
     brq: 'BRQ-01 S3.1',
     when: {_Platform.ios, _Platform.android, _Platform.noProviders},
-    finder: () => find.byType(KezinPhoneField),
+    finder: () => find.byType(DsPhoneField),
   ),
   ShownWhen(
     'the Get code button',
     brq: 'BRQ-01 S3.2',
     when: {_Platform.ios, _Platform.android, _Platform.noProviders},
-    finder: () => find.byType(KezinButton),
+    finder: () => find.byType(DsButton),
   ),
   ShownWhen(
     'the link to the legal documents',
     brq: 'BRQ-14 S2.4, AC5',
     when: {_Platform.ios, _Platform.android, _Platform.noProviders},
-    finder: () => find.byType(KezinLink),
+    finder: () => find.byType(DsLink),
   ),
   ShownWhen(
     'Continue with Apple',
     brq: 'BRQ-01 S4, 5 (Apple on iOS only)',
     when: {_Platform.ios},
-    finder: () => find.byType(KezinAppleButton),
+    finder: () => find.byType(DsAppleButton),
   ),
   ShownWhen(
     'Continue with Google',
     brq: 'BRQ-01 S4, 5',
     when: {_Platform.ios, _Platform.android},
-    finder: () => find.byType(KezinGoogleButton),
+    finder: () => find.byType(DsGoogleButton),
   ),
 ];
 
@@ -191,7 +191,7 @@ void main() {
       final server = sl<FakeAuthRemoteDataSource>();
       expect(server.requestedPhones, [kzE164]);
       expect(find.text(l10n.authCodeTitle), findsOneWidget);
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
   });
 
@@ -234,7 +234,7 @@ void main() {
         operation: FakeAuthRemoteDataSource.requestSmsCodeOp,
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
-      expect(find.byType(KezinOtpInput), findsNothing);
+      expect(find.byType(DsOtpInput), findsNothing);
     });
 
     testWidgets('offline shows a Snackbar and the button works again', (
@@ -247,9 +247,9 @@ void main() {
         FakeAuthRemoteDataSource.requestSmsCodeOp,
       );
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
-      expect(find.byType(KezinOtpInput), findsNothing);
+      expect(find.byType(DsOtpInput), findsNothing);
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
 
     testWidgets('the SMS provider is down: "we could not send the code" '
@@ -264,9 +264,9 @@ void main() {
       );
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
       expect(find.text(l10n.authDeliveryFailed), findsOneWidget);
-      expect(find.byType(KezinOtpInput), findsNothing);
-      expect(find.byType(KezinAppleButton), findsOneWidget);
-      expect(find.byType(KezinGoogleButton), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsNothing);
+      expect(find.byType(DsAppleButton), findsOneWidget);
+      expect(find.byType(DsGoogleButton), findsOneWidget);
     });
   });
 
@@ -323,14 +323,14 @@ void main() {
                 );
             expect(find.textContaining(time), findsWidgets);
             final retry = buttonLabelled(l10n.authLimitRetry);
-            expect(tester.widget<KezinButton>(retry).onPressed, isNull);
+            expect(tester.widget<DsButton>(retry).onPressed, isNull);
             // The countdown ticks down by the time that passes.
             final before = countdownSeconds(tester);
             expect(before, inInclusiveRange(29 * 60, 30 * 60));
             await tester.pump(const Duration(minutes: 1));
             expect(countdownSeconds(tester), closeTo(before - 60, 1));
             // No code step opened.
-            expect(find.byType(KezinOtpInput), findsNothing);
+            expect(find.byType(DsOtpInput), findsNothing);
           },
         );
       }
@@ -348,7 +348,7 @@ void main() {
       await tester.pump(const Duration(seconds: 31));
       expect(find.text(l10n.authLimitReady), findsOneWidget);
       final retry = buttonLabelled(l10n.authLimitRetry);
-      expect(tester.widget<KezinButton>(retry).onPressed, isNotNull);
+      expect(tester.widget<DsButton>(retry).onPressed, isNotNull);
       await tapAndSettle(tester, retry);
       expect(find.byType(AuthOtpLimitSheet), findsNothing);
       expect(
@@ -357,7 +357,7 @@ void main() {
         ),
         2,
       );
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
 
     testWidgets('Back returns to the number and sends nothing', (
@@ -371,7 +371,7 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.authLimitBack));
       expect(find.byType(AuthOtpLimitSheet), findsNothing);
-      expect(find.byType(KezinPhoneField), findsOneWidget);
+      expect(find.byType(DsPhoneField), findsOneWidget);
       expect(
         FakeCallControl.instance.calls(
           FakeAuthRemoteDataSource.requestSmsCodeOp,
@@ -397,14 +397,14 @@ void main() {
       await typeInto(tester, phoneInput(), kzDigits);
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
       expect(find.byType(AuthOtpLimitSheet), findsOneWidget);
-      expect(find.byType(KezinOtpInput), findsNothing);
+      expect(find.byType(DsOtpInput), findsNothing);
       expect(server.requestedPhones.length, 5);
     });
   });
 
   group('Apple and Google (S4)', () {
-    Finder apple() => find.byType(KezinAppleButton);
-    Finder google() => find.byType(KezinGoogleButton);
+    Finder apple() => find.byType(DsAppleButton);
+    Finder google() => find.byType(DsGoogleButton);
 
     testWidgets('a linked Google identity signs in and the flow closes '
         '(S4.2)', (tester) async {
@@ -419,7 +419,7 @@ void main() {
       );
       expect(authenticatedCommands(shell), 1);
       expect(shell.registrationRequested, isFalse);
-      expect(find.byType(KezinOtpInput), findsNothing);
+      expect(find.byType(DsOtpInput), findsNothing);
     });
 
     testWidgets('a new Apple identity opens the registration with its '
@@ -451,7 +451,7 @@ void main() {
       );
       await typeInto(tester, phoneInput(), kzDigits);
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
-      expect(find.byType(KezinOtpInput), findsOneWidget);
+      expect(find.byType(DsOtpInput), findsOneWidget);
     });
 
     testWidgets('a provider SDK failure is an error Snackbar and the '
@@ -461,10 +461,10 @@ void main() {
       final l10n = await l10nOf(const Locale('en'));
       await tapAndSettle(tester, google());
       expect(find.text(l10n.authProviderFailed('google')), findsOneWidget);
-      expect(tester.widget<KezinGoogleButton>(google()).onPressed, isNotNull);
+      expect(tester.widget<DsGoogleButton>(google()).onPressed, isNotNull);
       expect(
         tester
-            .widget<KezinButton>(
+            .widget<DsButton>(
               buttonLabelled(l10n.authGetCode),
             )
             .onPressed,
@@ -490,7 +490,7 @@ void main() {
           find.text(l10n.authProviderUnavailable('google')),
           findsOneWidget,
         );
-        expect(find.byType(KezinPhoneField), findsOneWidget);
+        expect(find.byType(DsPhoneField), findsOneWidget);
       });
     }
 
@@ -515,10 +515,10 @@ void main() {
       await tester.tap(apple());
       await tester.pump(const Duration(milliseconds: 50));
       expect(calls.calls(FakeAuthRemoteDataSource.signInWithAppleOp), 1);
-      expect(tester.widget<KezinAppleButton>(apple()).onPressed, isNull);
-      expect(tester.widget<KezinGoogleButton>(google()).onPressed, isNull);
+      expect(tester.widget<DsAppleButton>(apple()).onPressed, isNull);
+      expect(tester.widget<DsGoogleButton>(google()).onPressed, isNull);
       expect(
-        tester.widget<KezinButton>(buttonLabelled(l10n.authGetCode)).onPressed,
+        tester.widget<DsButton>(buttonLabelled(l10n.authGetCode)).onPressed,
         isNull,
       );
       await tester.tap(google(), warnIfMissed: false);
@@ -538,8 +538,8 @@ void main() {
       FakeCallControl.instance.hold(FakeAuthRemoteDataSource.requestSmsCodeOp);
       await tester.tap(buttonLabelled(l10n.authGetCode));
       await tester.pump(const Duration(milliseconds: 50));
-      expect(tester.widget<KezinAppleButton>(apple()).onPressed, isNull);
-      expect(tester.widget<KezinGoogleButton>(google()).onPressed, isNull);
+      expect(tester.widget<DsAppleButton>(apple()).onPressed, isNull);
+      expect(tester.widget<DsGoogleButton>(google()).onPressed, isNull);
       FakeCallControl.instance.release(
         FakeAuthRemoteDataSource.requestSmsCodeOp,
       );
@@ -555,7 +555,7 @@ void main() {
         IdentityProvider.google,
         viewer: ClientViewer.deletionPending(dueOn: deletionDue),
       );
-      await tapAndSettle(tester, find.byType(KezinGoogleButton));
+      await tapAndSettle(tester, find.byType(DsGoogleButton));
       expect(
         shell.pushedPaths,
         contains(
@@ -584,7 +584,7 @@ void main() {
           IdentityProvider.google,
           viewer: viewer,
         );
-        await tapAndSettle(tester, find.byType(KezinGoogleButton));
+        await tapAndSettle(tester, find.byType(DsGoogleButton));
         final held = sl<AccountRestrictionHolder>().current;
         expect(held, isNotNull);
         expect(held?.reason, viewer.restrictionReason);
@@ -601,9 +601,9 @@ void main() {
     ) async {
       await createAuthEnvironment(apple: true, google: true);
       await layout.pump(tester, routes: authUiRoutes, path: signInPath);
-      expect(find.byType(KezinPhoneField), findsOneWidget);
-      expect(find.byType(KezinAppleButton), findsOneWidget);
-      expect(find.byType(KezinGoogleButton), findsOneWidget);
+      expect(find.byType(DsPhoneField), findsOneWidget);
+      expect(find.byType(DsAppleButton), findsOneWidget);
+      expect(find.byType(DsGoogleButton), findsOneWidget);
     });
 
     testClientLayouts('the limit sheet', (tester, layout) async {

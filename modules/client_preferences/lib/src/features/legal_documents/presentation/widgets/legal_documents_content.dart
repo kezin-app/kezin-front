@@ -21,23 +21,23 @@ class LegalDocumentsContent extends StatelessWidget {
     final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing24,
+        DsSpacing.spacing16,
+        DsSpacing.spacing16,
+        DsSpacing.spacing16,
+        DsSpacing.spacing24,
       ),
       children: [
         if (list.isSaved)
           Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
-            child: KezinBanner(
-              tone: KezinBannerTone.offline,
+            padding: const EdgeInsets.only(bottom: DsSpacing.spacing16),
+            child: DsBanner(
+              tone: DsBannerTone.offline,
               title: l10n.legalOfflineTitle,
               message: l10n.legalListSaved,
             ),
           ),
         for (final document in list.documents)
-          KezinSettingsRow(
+          DsSettingsRow(
             title: document.title,
             description: l10n.legalRowVersion(
               document.version,

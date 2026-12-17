@@ -20,12 +20,12 @@ const _reason = 'The Organizer confirmed by message that this person came.';
 AdminEventsLocalizations _l10n(Locale locale) =>
     lookupAdminEventsLocalizations(locale);
 
-Finder _dialog() => find.byType(KezinDialog<bool>);
+Finder _dialog() => find.byType(DsDialog<bool>);
 
 /// A button of the open dialog (the rows have buttons with the same label).
 Finder _inDialog(String label) => find.descendant(
   of: _dialog(),
-  matching: find.widgetWithText(KezinButton, label),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 Future<void> _openDialog(
@@ -33,7 +33,7 @@ Future<void> _openDialog(
   String rowLabel, {
   int index = 0,
 }) async {
-  await tester.tap(find.widgetWithText(KezinButton, rowLabel).at(index));
+  await tester.tap(find.widgetWithText(DsButton, rowLabel).at(index));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 300));
 }
@@ -47,7 +47,7 @@ Future<void> _writeReason(WidgetTester tester, String text) async {
 }
 
 Finder _recordingStatus(String label) => find.descendant(
-  of: find.byType(KezinCaseFacts),
+  of: find.byType(CaseFacts),
   matching: find.text(label),
 );
 
@@ -67,7 +67,7 @@ void main() {
       await _openDialog(tester, l10n.attendanceAdd);
       expect(_dialog(), findsOneWidget);
       expect(find.text(l10n.attendanceAddTitle('Timur B.')), findsOneWidget);
-      expect(find.byType(KezinTextArea), findsOneWidget);
+      expect(find.byType(DsTextArea), findsOneWidget);
       expect(_inDialog(l10n.attendanceAdd), findsOneWidget);
       expect(_inDialog(l10n.attendanceCancel), findsOneWidget);
     });
@@ -104,7 +104,7 @@ void main() {
           expect(_dialog(), findsOneWidget);
           expect(FakeCallControl.instance.calls(_correct), 0);
           expect(
-            find.widgetWithText(KezinButton, l10n.attendanceRemove),
+            find.widgetWithText(DsButton, l10n.attendanceRemove),
             findsNothing,
             reason: 'nothing changed',
           );
@@ -128,7 +128,7 @@ void main() {
       expect(_dialog(), findsNothing);
       expect(FakeCallControl.instance.calls(_correct), 0);
       expect(
-        find.widgetWithText(KezinButton, l10n.attendanceAdd),
+        find.widgetWithText(DsButton, l10n.attendanceAdd),
         findsNWidgets(5),
       );
       expect(_recordingStatus(l10n.eventRecordingNotRecorded), findsOne);
@@ -173,11 +173,11 @@ void main() {
         expect(snackbarSaying(l10n.attendanceAddedSnackbar), findsOneWidget);
         expect(_recordingStatus(l10n.eventRecordingRecorded), findsOne);
         expect(
-          find.widgetWithText(KezinButton, l10n.attendanceRemove),
+          find.widgetWithText(DsButton, l10n.attendanceRemove),
           findsOneWidget,
         );
         expect(
-          find.widgetWithText(KezinButton, l10n.attendanceAdd),
+          find.widgetWithText(DsButton, l10n.attendanceAdd),
           findsNWidgets(4),
         );
         expect(find.textContaining(_reason), findsOneWidget);
@@ -204,11 +204,11 @@ void main() {
         expect(snackbarSaying(l10n.attendanceRemovedSnackbar), findsOne);
         expect(_recordingStatus(l10n.eventRecordingNotRecorded), findsOne);
         expect(
-          find.widgetWithText(KezinButton, l10n.attendanceRemove),
+          find.widgetWithText(DsButton, l10n.attendanceRemove),
           findsNothing,
         );
         expect(
-          find.widgetWithText(KezinButton, l10n.attendanceAdd),
+          find.widgetWithText(DsButton, l10n.attendanceAdd),
           findsNWidgets(3),
         );
         // A22: the Organizer's automatic record stays in place.
@@ -235,7 +235,7 @@ void main() {
       await settleAdmin(tester);
       expect(find.textContaining(l10n.attendanceCorrectionFromCase), findsOne);
       await tester.tap(
-        find.widgetWithText(KezinButton, l10n.attendanceReturnToCase),
+        find.widgetWithText(DsButton, l10n.attendanceReturnToCase),
       );
       await tester.pump();
       expect(router.openedPaths, [AdminModerationPaths.caseOf(_caseId)]);
@@ -270,7 +270,7 @@ void main() {
       await tester.tap(_inDialog(l10n.attendanceAdd));
       await settleAdmin(tester);
       expect(snackbarSaying(l10n.eventsError), findsOneWidget);
-      expect(find.byType(KezinAttendanceTable), findsOneWidget);
+      expect(find.byType(AttendanceTable), findsOneWidget);
       expect(find.text(l10n.attendanceErrorTitle), findsNothing);
     });
   });
@@ -455,7 +455,7 @@ void main() {
       FakeCallControl.instance.hold(_correct);
       await tester.tap(_inDialog(l10n.attendanceAdd));
       await tester.pump(const Duration(milliseconds: 50));
-      final cancel = tester.widget<KezinButton>(
+      final cancel = tester.widget<DsButton>(
         _inDialog(l10n.attendanceCancel),
       );
       expect(cancel.onPressed, isNull);

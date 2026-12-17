@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/mobile/places/mobile_places_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/mobile/places/mobile_places_folder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
@@ -17,7 +17,7 @@ void main() {
   folderTests(
     components: MobilePlacesFolder.components,
     declared: MobilePlacesFolder.families,
-    families: const {'MobileLocationPicker': KezinMobileLocationPicker},
+    families: const {'MobileLocationPicker': MobileLocationPicker},
     path: path,
   );
 
@@ -41,12 +41,12 @@ void main() {
       '/?path=${path('MobileLocationPicker', 'Meet Error')}',
     );
     expect(
-      first<KezinMobileLocationPicker>(tester).target,
-      KezinLocationPickerTarget.meet,
+      first<MobileLocationPicker>(tester).target,
+      LocationPickerTarget.meet,
     );
     expect(
-      first<KezinMobileLocationPicker>(tester).status,
-      KezinLocationPickerStatus.error,
+      first<MobileLocationPicker>(tester).status,
+      LocationPickerStatus.error,
     );
     await tester.pumpWidget(const SizedBox.shrink());
     await pumpCatalogue(
@@ -56,17 +56,17 @@ void main() {
     await tester.tap(find.text('Точка сбора'));
     await tester.pump();
     expect(
-      first<KezinMobileLocationPicker>(tester).target,
-      KezinLocationPickerTarget.meet,
+      first<MobileLocationPicker>(tester).target,
+      LocationPickerTarget.meet,
     );
     await tester.tap(find.text('Парковка у Медеу').last);
     await tester.pump();
     expect(
-      first<KezinMobileLocationPicker>(tester).status,
-      KezinLocationPickerStatus.selected,
+      first<MobileLocationPicker>(tester).status,
+      LocationPickerStatus.selected,
     );
     expect(
-      first<KezinMobileLocationPicker>(tester).selectedName,
+      first<MobileLocationPicker>(tester).selectedName,
       'Парковка у Медеу',
     );
   });

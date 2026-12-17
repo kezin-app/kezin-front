@@ -41,11 +41,11 @@ class _MyEventsViewState extends State<MyEventsView> {
       bottom: false,
       child: Column(
         children: [
-          KezinTabs(
+          DsTabs(
             tabs: [
-              KezinTab(label: l10n.planTabUpcoming),
-              KezinTab(label: l10n.planTabPast),
-              KezinTab(label: l10n.planTabSaved),
+              DsTab(label: l10n.planTabUpcoming),
+              DsTab(label: l10n.planTabPast),
+              DsTab(label: l10n.planTabSaved),
             ],
             selectedIndex: _tab,
             onChanged: (index) => setState(() => _tab = index),

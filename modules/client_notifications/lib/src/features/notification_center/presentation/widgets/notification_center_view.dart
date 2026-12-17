@@ -99,10 +99,10 @@ class _CenterBody extends StatelessWidget {
             (!previous.markAllFailed && current.markAllFailed),
         listener: (context, state) {
           if (state.markAllFailed) {
-            KezinSnackbar.show(
+            DsSnackbar.show(
               context,
               message: context.l10n.notificationsMarkAllFailed,
-              tone: KezinSnackbarTone.error,
+              tone: DsSnackbarTone.error,
             );
             context.read<NotificationCenterBloc>().add(
               const NotificationMarkAllNoticeShown(),
@@ -137,10 +137,10 @@ class _CenterBody extends StatelessWidget {
                         ),
                         ?banner,
                         if (state.fromCache)
-                          KezinBanner(
+                          DsBanner(
                             title: context.l10n.notificationsOfflineBanner,
-                            tone: KezinBannerTone.offline,
-                            layout: KezinBannerLayout.fullWidth,
+                            tone: DsBannerTone.offline,
+                            layout: DsBannerLayout.fullWidth,
                           ),
                       ],
                     ),
@@ -172,10 +172,10 @@ class _Header extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        KezinSpacing.spacing16,
-        KezinSpacing.spacing12,
-        KezinSpacing.spacing8,
-        KezinSpacing.spacing8,
+        DsSpacing.spacing16,
+        DsSpacing.spacing12,
+        DsSpacing.spacing8,
+        DsSpacing.spacing8,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) =>
@@ -227,16 +227,16 @@ class _Header extends StatelessWidget {
 
     final title = widthOf(
       context.l10n.notificationsTitle,
-      context.kezinText.headlineSmall,
+      context.dsText.headlineSmall,
     );
     final markAll = hasMarkAll
         ? widthOf(
                 context.l10n.notificationsMarkAllRead,
-                context.kezinText.labelLarge,
+                context.dsText.labelLarge,
               ) +
-              2 * KezinSpacing.spacing16
+              2 * DsSpacing.spacing16
         : 0;
-    return title + markAll + KezinSize.buttonMedium > maxWidth;
+    return title + markAll + DsSize.buttonMedium > maxWidth;
   }
 }
 
@@ -251,7 +251,7 @@ class _HeaderTitle extends StatelessWidget {
     header: true,
     child: Text(
       context.l10n.notificationsTitle,
-      style: context.kezinText.headlineSmall,
+      style: context.dsText.headlineSmall,
     ),
   );
 }
@@ -270,10 +270,10 @@ class _HeaderActions extends StatelessWidget {
       // overflow the line.
       if (canMarkAll || markingAll)
         Flexible(
-          child: KezinButton(
+          child: DsButton(
             label: context.l10n.notificationsMarkAllRead,
-            type: KezinButtonType.text,
-            size: KezinButtonSize.small,
+            type: DsButtonType.text,
+            size: DsButtonSize.small,
             expand: false,
             loading: markingAll,
             onPressed: () => context.read<NotificationCenterBloc>().add(
@@ -281,10 +281,10 @@ class _HeaderActions extends StatelessWidget {
             ),
           ),
         ),
-      KezinIconButton(
-        icon: KezinIcons.settings,
+      DsIconButton(
+        icon: DsIcons.settings,
         semanticLabel: context.l10n.notificationSettingsOpen,
-        type: KezinButtonType.text,
+        type: DsButtonType.text,
         onPressed: () => unawaited(
           context.router.pushPath(ClientNotificationsPaths.settings),
         ),
@@ -303,12 +303,12 @@ class _Content extends StatelessWidget {
     switch (state.status) {
       case NotificationCenterStatus.loading when state.failure == null:
         return const Center(
-          child: KezinProgress(type: KezinProgressType.circular),
+          child: DsProgress(type: DsProgressType.circular),
         );
       case NotificationCenterStatus.loading:
       case NotificationCenterStatus.failed:
         return Center(
-          child: KezinStateView(
+          child: DsStateView(
             illustration: StatusIllustration.serverError,
             title: context.l10n.notificationsLoadFailedTitle,
             description: context.l10n.notificationsLoadFailedDescription,
@@ -328,7 +328,7 @@ class _Content extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Center(
-                    child: KezinStateView(
+                    child: DsStateView(
                       illustration: StatusIllustration.empty,
                       title: context.l10n.notificationsEmptyTitle,
                       description: context.l10n.notificationsEmptyDescription,
@@ -371,7 +371,7 @@ class _Groups extends StatelessWidget {
         // The list runs under the floating main navigation; the inset lets
         // its end scroll above the bar.
         padding: EdgeInsets.only(
-          bottom: KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
+          bottom: DsSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
         ),
         children: rows,
       ),
@@ -388,7 +388,7 @@ class _PullToRefresh extends StatelessWidget {
   final Widget Function(ScrollPhysics physics) builder;
 
   @override
-  Widget build(BuildContext context) => KezinRefreshIndicator(
+  Widget build(BuildContext context) => DsRefreshIndicator(
     onRefresh: () async {
       final bloc = context.read<NotificationCenterBloc>()
         ..add(const NotificationCenterStarted());
@@ -415,17 +415,17 @@ class _GroupTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(
-      KezinSpacing.spacing16,
-      KezinSpacing.spacing12,
-      KezinSpacing.spacing16,
-      KezinSpacing.spacing4,
+      DsSpacing.spacing16,
+      DsSpacing.spacing12,
+      DsSpacing.spacing16,
+      DsSpacing.spacing4,
     ),
     child: Semantics(
       header: true,
       child: Text(
         title,
-        style: context.kezinText.labelLarge?.copyWith(
-          color: context.kezinColors.onSurfaceVariant,
+        style: context.dsText.labelLarge?.copyWith(
+          color: context.dsColors.onSurfaceVariant,
         ),
       ),
     ),
@@ -442,10 +442,10 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(
-      horizontal: KezinSpacing.spacing8,
-      vertical: KezinSpacing.spacing4,
+      horizontal: DsSpacing.spacing8,
+      vertical: DsSpacing.spacing4,
     ),
-    child: KezinNotificationItem(
+    child: NotificationItem(
       type: item.type.glyph,
       title: item.title,
       eventTitle: item.eventTitle,

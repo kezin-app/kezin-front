@@ -46,8 +46,8 @@ void main() {
     offer();
     await harness.pump(tester);
 
-    expect(find.byType(KezinAppleButton), findsOneWidget);
-    expect(find.byType(KezinGoogleButton), findsOneWidget);
+    expect(find.byType(DsAppleButton), findsOneWidget);
+    expect(find.byType(DsGoogleButton), findsOneWidget);
     expect(find.text('or'), findsOneWidget);
   });
 
@@ -55,16 +55,16 @@ void main() {
     offer(apple: false);
     await harness.pump(tester);
 
-    expect(find.byType(KezinAppleButton), findsNothing);
-    expect(find.byType(KezinGoogleButton), findsOneWidget);
+    expect(find.byType(DsAppleButton), findsNothing);
+    expect(find.byType(DsGoogleButton), findsOneWidget);
   });
 
   testWidgets('no provider offered: no buttons, no separator', (tester) async {
     offer(apple: false, google: false);
     await harness.pump(tester);
 
-    expect(find.byType(KezinAppleButton), findsNothing);
-    expect(find.byType(KezinGoogleButton), findsNothing);
+    expect(find.byType(DsAppleButton), findsNothing);
+    expect(find.byType(DsGoogleButton), findsNothing);
     expect(find.text('or'), findsNothing);
   });
 
@@ -78,7 +78,7 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tap(tester, KezinAppleButton);
+    await tap(tester, DsAppleButton);
 
     verify(() => harness.repository.signInWithApple(credential)).called(1);
     expect(
@@ -104,14 +104,14 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tap(tester, KezinAppleButton);
+    await tap(tester, DsAppleButton);
 
     expect(harness.openedPaths, [
       ClientProfilePaths.deletionNoticeDue(
         dueOn: DateTime(2026, 12, 27).toIso8601String(),
       ),
     ]);
-    expect(find.byType(KezinSnackbar), findsNothing);
+    expect(find.byType(DsSnackbar), findsNothing);
   });
 
   testWidgets('a new Google identity opens the registration with its token', (
@@ -128,14 +128,14 @@ void main() {
         .thenAnswer((_) async => Right(RegistrationRequired(token: token)));
     await harness.pump(tester);
 
-    await tap(tester, KezinGoogleButton);
+    await tap(tester, DsGoogleButton);
 
     expect(harness.openedPaths, [ClientAuthPaths.signUp]);
     expect(harness.tokenHolder.current, token);
     expect(harness.navigation.state.nextCommand, isNull);
 
     // Back from the registration the buttons work again.
-    await tap(tester, KezinGoogleButton);
+    await tap(tester, DsGoogleButton);
 
     verify(() => harness.repository.signInWithGoogle('google-token')).called(2);
   });
@@ -156,7 +156,7 @@ void main() {
         .thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
     await harness.pump(tester);
 
-    await tap(tester, KezinAppleButton);
+    await tap(tester, DsAppleButton);
 
     expect(
       find.text(
@@ -170,12 +170,12 @@ void main() {
 
     await tester.enterText(
       find.descendant(
-        of: find.byType(KezinPhoneField),
+        of: find.byType(DsPhoneField),
         matching: find.byType(EditableText),
       ),
       '7011234567',
     );
-    await tester.tap(find.widgetWithText(KezinButton, 'Get code'));
+    await tester.tap(find.widgetWithText(DsButton, 'Get code'));
     await tester.pumpAndSettle();
     expect(find.byType(AuthCodeScreen), findsOneWidget);
   });
@@ -189,7 +189,7 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tap(tester, KezinGoogleButton);
+    await tap(tester, DsGoogleButton);
 
     expect(
       find.text(
@@ -198,7 +198,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.byType(KezinGoogleButton), findsOneWidget);
+    expect(find.byType(DsGoogleButton), findsOneWidget);
   });
 
   testWidgets('PROVIDER_UNAVAILABLE: Snackbar, the buttons work again (D3)', (
@@ -217,7 +217,7 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tap(tester, KezinGoogleButton);
+    await tap(tester, DsGoogleButton);
 
     expect(
       find.text(
@@ -226,8 +226,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    final google = tester.widget<KezinGoogleButton>(
-      find.byType(KezinGoogleButton),
+    final google = tester.widget<DsGoogleButton>(
+      find.byType(DsGoogleButton),
     );
     expect(google.onPressed, isNotNull);
   });
@@ -246,7 +246,7 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tap(tester, KezinAppleButton);
+    await tap(tester, DsAppleButton);
 
     expect(
       find.text(
@@ -273,23 +273,21 @@ void main() {
     );
     await harness.pump(tester);
 
-    await tester.tap(find.byType(KezinAppleButton));
+    await tester.tap(find.byType(DsAppleButton));
     await tester.pump();
 
     expect(
-      tester.widget<KezinAppleButton>(find.byType(KezinAppleButton)).onPressed,
+      tester.widget<DsAppleButton>(find.byType(DsAppleButton)).onPressed,
       isNull,
     );
     expect(
-      tester
-          .widget<KezinGoogleButton>(find.byType(KezinGoogleButton))
-          .onPressed,
+      tester.widget<DsGoogleButton>(find.byType(DsGoogleButton)).onPressed,
       isNull,
     );
-    expect(find.byType(KezinProgress), findsNothing);
+    expect(find.byType(DsProgress), findsNothing);
     expect(
       tester
-          .widget<KezinButton>(find.widgetWithText(KezinButton, 'Get code'))
+          .widget<DsButton>(find.widgetWithText(DsButton, 'Get code'))
           .onPressed,
       isNull,
     );

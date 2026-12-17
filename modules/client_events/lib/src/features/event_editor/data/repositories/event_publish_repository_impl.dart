@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_publish/kezin_event_publish_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_publish/event_publish_api.dart';
 import 'package:client_events/src/features/event_editor/data/datasources/event_publish_remote_data_source.dart';
 import 'package:client_events/src/features/event_editor/data/mappers/event_create_request_mapper.dart';
 import 'package:client_events/src/features/event_editor/data/mappers/event_publish_failure_mapper.dart';

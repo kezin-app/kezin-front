@@ -68,7 +68,7 @@ Future<AdminTestRouter> pumpEvents(
         RepositoryProvider.value(value: badges),
       ],
       child: MaterialApp.router(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: adminTestLocalizationsDelegates,
         supportedLocales: adminTestLocales,
@@ -85,7 +85,7 @@ Future<AdminTestRouter> pumpEvents(
   return router;
 }
 
-/// A snackbar of the screen (`KezinSnackbar`) that says [message].
+/// A snackbar of the screen (`DsSnackbar`) that says [message].
 Finder snackbarSaying(String message) => find.descendant(
   of: find.byType(SnackBar),
   matching: find.text(message),

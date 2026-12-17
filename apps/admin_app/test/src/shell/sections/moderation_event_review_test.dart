@@ -13,11 +13,11 @@ Future<void> _wait(WidgetTester tester) async {
   await ShellHarness.settle(tester);
 }
 
-Finder _pageButton(String label) => find.widgetWithText(KezinButton, label);
+Finder _pageButton(String label) => find.widgetWithText(DsButton, label);
 
 Finder _dialogButton(String label) => find.descendant(
-  of: find.byType(KezinDialog<bool>),
-  matching: find.widgetWithText(KezinButton, label),
+  of: find.byType(DsDialog<bool>),
+  matching: find.widgetWithText(DsButton, label),
 );
 
 void main() {

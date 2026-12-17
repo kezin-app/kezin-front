@@ -23,7 +23,7 @@ void main() {
       final l10n = analyticsL10n(locale);
 
       bool isExport(Widget widget, String label) =>
-          widget is KezinButton && widget.semanticLabel == label;
+          widget is DsButton && widget.semanticLabel == label;
 
       final rules = <ShownWhen<AdminStaffRole>>[
         ShownWhen(
@@ -31,7 +31,7 @@ void main() {
           brq: 'BRQ-13 4.2 (view metrics), S8 step 1',
           when: analyticsReaders,
           finder: () => find.byWidgetPredicate(
-            (w) => w is KezinTable<WeeklyMetric>,
+            (w) => w is DsTable<WeeklyMetric>,
           ),
         ),
         ShownWhen(
@@ -50,7 +50,7 @@ void main() {
           'period field',
           brq: 'BRQ-13 S8 step 1',
           when: analyticsReaders,
-          finder: () => find.byType(KezinDateRangeField),
+          finder: () => find.byType(DsDateRangeField),
         ),
         ShownWhen(
           'event type, category and recording status filters',
@@ -131,8 +131,8 @@ void main() {
         final calls = FakeCallControl.instance;
         expect(calls.calls(FakeMetricsRemoteDataSource.weeklyOp), 0);
         expect(calls.calls(FakeMetricsRemoteDataSource.eventsOp), 0);
-        expect(find.byType(KezinTable<EventMetric>), findsNothing);
-        expect(find.byType(KezinBanner), findsNothing);
+        expect(find.byType(DsTable<EventMetric>), findsNothing);
+        expect(find.byType(DsBanner), findsNothing);
       });
     });
   }

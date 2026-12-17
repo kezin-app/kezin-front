@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/pending_image.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/pending_image.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -41,24 +41,24 @@ abstract final class DataDisplayFolder {
   ];
 
   /// Figma `Visible` of `Shared/AvatarStack`.
-  static const Map<String, KezinAvatarStackVisible> stackVariants = {
-    'Three': KezinAvatarStackVisible.three,
-    'Five': KezinAvatarStackVisible.five,
+  static const Map<String, DsAvatarStackVisible> stackVariants = {
+    'Three': DsAvatarStackVisible.three,
+    'Five': DsAvatarStackVisible.five,
   };
 
   /// Figma `Type` of `Shared/Badge`.
-  static const Map<String, KezinBadgeType> badgeVariants = {
-    'Dot': KezinBadgeType.dot,
-    'Count': KezinBadgeType.count,
+  static const Map<String, DsBadgeType> badgeVariants = {
+    'Dot': DsBadgeType.dot,
+    'Count': DsBadgeType.count,
   };
 
   /// Figma `Tone` of `Shared/StatusLabel` with its default icon.
-  static const Map<String, (KezinStatusTone, KezinIcons)> statusVariants = {
-    'Neutral': (KezinStatusTone.neutral, KezinIcons.info),
-    'Info': (KezinStatusTone.info, KezinIcons.info),
-    'Success': (KezinStatusTone.success, KezinIcons.statusSuccess),
-    'Warning': (KezinStatusTone.warning, KezinIcons.warning),
-    'Error': (KezinStatusTone.error, KezinIcons.error),
+  static const Map<String, (DsStatusTone, DsIcons)> statusVariants = {
+    'Neutral': (DsStatusTone.neutral, DsIcons.info),
+    'Info': (DsStatusTone.info, DsIcons.info),
+    'Success': (DsStatusTone.success, DsIcons.statusSuccess),
+    'Warning': (DsStatusTone.warning, DsIcons.warning),
+    'Error': (DsStatusTone.error, DsIcons.error),
   };
 
   /// Figma `Selection` of `Shared/ListItem`.
@@ -68,25 +68,25 @@ abstract final class DataDisplayFolder {
   };
 
   /// Figma `Accessory` of `Shared/ListItem/Settings`.
-  static const Map<String, KezinSettingsAccessory> accessoryVariants = {
-    'Chevron': KezinSettingsAccessory.chevron,
-    'Switch': KezinSettingsAccessory.toggle,
-    'Check': KezinSettingsAccessory.check,
-    'None': KezinSettingsAccessory.none,
+  static const Map<String, DsSettingsAccessory> accessoryVariants = {
+    'Chevron': DsSettingsAccessory.chevron,
+    'Switch': DsSettingsAccessory.toggle,
+    'Check': DsSettingsAccessory.check,
+    'None': DsSettingsAccessory.none,
   };
 
   /// Figma `Tone` of `Shared/ListAction`.
-  static const Map<String, KezinActionTone> actionVariants = {
-    'Primary': KezinActionTone.normal,
-    'Destructive': KezinActionTone.destructive,
+  static const Map<String, DsActionTone> actionVariants = {
+    'Primary': DsActionTone.normal,
+    'Destructive': DsActionTone.destructive,
   };
 
   /// Figma `Status` of `Shared/ListFooter`.
-  static const Map<String, KezinListFooterStatus> footerVariants = {
-    'Load More': KezinListFooterStatus.loadMore,
-    'Loading': KezinListFooterStatus.loading,
-    'Error': KezinListFooterStatus.error,
-    'End': KezinListFooterStatus.end,
+  static const Map<String, DsListFooterStatus> footerVariants = {
+    'Load More': DsListFooterStatus.loadMore,
+    'Loading': DsListFooterStatus.loading,
+    'Error': DsListFooterStatus.error,
+    'End': DsListFooterStatus.end,
   };
 
   /// Figma `Status` of `Shared/Image`.
@@ -98,14 +98,14 @@ abstract final class DataDisplayFolder {
   ];
 
   /// Figma `Layout` × `Status` of `Shared/Gallery`.
-  static const Map<String, (KezinGalleryLayout, KezinGalleryStatus)>
-  galleryVariants = {
-    'Grid': (KezinGalleryLayout.grid, KezinGalleryStatus.loaded),
-    'Carousel': (KezinGalleryLayout.carousel, KezinGalleryStatus.loaded),
-    'Loading': (KezinGalleryLayout.grid, KezinGalleryStatus.loading),
-    'Empty': (KezinGalleryLayout.grid, KezinGalleryStatus.empty),
-    'Error': (KezinGalleryLayout.grid, KezinGalleryStatus.error),
-  };
+  static const Map<String, (DsGalleryLayout, DsGalleryStatus)> galleryVariants =
+      {
+        'Grid': (DsGalleryLayout.grid, DsGalleryStatus.loaded),
+        'Carousel': (DsGalleryLayout.carousel, DsGalleryStatus.loaded),
+        'Loading': (DsGalleryLayout.grid, DsGalleryStatus.loading),
+        'Empty': (DsGalleryLayout.grid, DsGalleryStatus.empty),
+        'Error': (DsGalleryLayout.grid, DsGalleryStatus.error),
+      };
 
   /// Figma `Expansion` × `Availability` of `Shared/Accordion`.
   static const Map<String, (bool, bool)> accordionVariants = {
@@ -116,12 +116,12 @@ abstract final class DataDisplayFolder {
 
   /// Figma `Expansion` × `Availability` of `Shared/AccordionList`: mode,
   /// open items, availability.
-  static const Map<String, (KezinAccordionListMode, Set<int>, bool)>
+  static const Map<String, (DsAccordionListMode, Set<int>, bool)>
   accordionListVariants = {
-    'All Collapsed': (KezinAccordionListMode.single, {}, true),
-    'Single Open': (KezinAccordionListMode.single, {0}, true),
-    'Multiple Open': (KezinAccordionListMode.multiple, {0, 2}, true),
-    'Disabled': (KezinAccordionListMode.single, {}, false),
+    'All Collapsed': (DsAccordionListMode.single, {}, true),
+    'Single Open': (DsAccordionListMode.single, {0}, true),
+    'Multiple Open': (DsAccordionListMode.multiple, {0, 2}, true),
+    'Disabled': (DsAccordionListMode.single, {}, false),
   };
 
   static WidgetbookFolder folder() => WidgetbookFolder(
@@ -152,7 +152,7 @@ abstract final class DataDisplayFolder {
           name: content,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinAvatar(
+            child: DsAvatar(
               size: DataDisplayKnobs.avatarSize(context),
               image: content == 'Image' ? DataDisplayKnobs.photo : null,
               name: content == 'Placeholder' ? null : DataDisplayKnobs.name,
@@ -161,7 +161,7 @@ abstract final class DataDisplayFolder {
               showBorder: DataDisplayKnobs.flag(context, 'Show border'),
               // Widgetbook knob name. hardcoded-ui-text: allow
               badge: DataDisplayKnobs.flag(context, 'Show badge')
-                  ? const KezinBadge.dot()
+                  ? const DsBadge.dot()
                   : null,
               // Widgetbook knob name. hardcoded-ui-text: allow
               loading: DataDisplayKnobs.flag(context, 'Loading'),
@@ -180,14 +180,14 @@ abstract final class DataDisplayFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinAvatarStack(
+            child: DsAvatarStack(
               visible: visible,
               avatars: [
                 for (final person in DataDisplayKnobs.people.take(
                   DataDisplayKnobs.peopleCount(context),
                 ))
-                  KezinAvatar(
-                    size: KezinAvatarSize.small,
+                  DsAvatar(
+                    size: DsAvatarSize.small,
                     name: person,
                     showBorder: true,
                   ),
@@ -220,9 +220,9 @@ abstract final class DataDisplayFolder {
             final tone = DataDisplayKnobs.badgeTone(context);
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: type == KezinBadgeType.dot
-                  ? KezinBadge.dot(size: size, tone: tone)
-                  : KezinBadge.count(
+              child: type == DsBadgeType.dot
+                  ? DsBadge.dot(size: size, tone: tone)
+                  : DsBadge.count(
                       DataDisplayKnobs.badgeCount(context),
                       size: size,
                       tone: tone,
@@ -245,7 +245,7 @@ abstract final class DataDisplayFolder {
             child: _DesktopLook(
               // Widgetbook knob name. hardcoded-ui-text: allow
               enabled: DataDisplayKnobs.flag(context, 'Desktop theme'),
-              child: KezinStatusLabel(
+              child: DsStatusLabel(
                 label: DataDisplayKnobs.text(
                   context,
                   DataDisplayKnobs.statusLabel,
@@ -279,7 +279,7 @@ abstract final class DataDisplayFolder {
             width: ActionKnobs.width(context),
             child: SelectionValueHost<bool>(
               initialValue: selected,
-              builder: (context, value, onChanged) => KezinListItem(
+              builder: (context, value, onChanged) => DsListItem(
                 label: DataDisplayKnobs.text(
                   context,
                   DataDisplayKnobs.shortTitle,
@@ -289,11 +289,11 @@ abstract final class DataDisplayFolder {
                 description: DataDisplayKnobs.flag(context, 'Show description')
                     ? DataDisplayKnobs.description
                     : null,
-                icon: KezinIcons.feedOutline,
-                selectedIcon: KezinIcons.feedFilled,
+                icon: DsIcons.feedOutline,
+                selectedIcon: DsIcons.feedFilled,
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 badge: DataDisplayKnobs.flag(context, 'Show badge')
-                    ? const KezinBadge.count(3)
+                    ? const DsBadge.count(3)
                     : null,
                 trailingIcon:
                     DataDisplayKnobs.flag(
@@ -302,7 +302,7 @@ abstract final class DataDisplayFolder {
                       'Show trailing',
                       initialValue: true,
                     )
-                    ? KezinIcons.arrowForward
+                    ? DsIcons.arrowForward
                     : null,
                 selected: value,
                 enabled: ActionKnobs.enabled(context),
@@ -324,10 +324,10 @@ abstract final class DataDisplayFolder {
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
             child: SelectionValueHost<bool>(
-              initialValue: accessory == KezinSettingsAccessory.check,
-              builder: (context, value, onChanged) => KezinListGroup(
+              initialValue: accessory == DsSettingsAccessory.check,
+              builder: (context, value, onChanged) => DsListGroup(
                 children: [
-                  KezinSettingsRow(
+                  DsSettingsRow(
                     title: DataDisplayKnobs.text(
                       context,
                       DataDisplayKnobs.shortTitle,
@@ -348,7 +348,7 @@ abstract final class DataDisplayFolder {
                           'Show leading',
                           initialValue: true,
                         )
-                        ? KezinIcons.person
+                        ? DsIcons.person
                         : null,
                     // Widgetbook knob name. hardcoded-ui-text: allow
                     value: DataDisplayKnobs.flag(context, 'Show value')
@@ -356,13 +356,13 @@ abstract final class DataDisplayFolder {
                         : null,
                     // Widgetbook knob name. hardcoded-ui-text: allow
                     badge: DataDisplayKnobs.flag(context, 'Show badge')
-                        ? const KezinBadge.count(2)
+                        ? const DsBadge.count(2)
                         : null,
                     accessory: accessory,
                     tone: DataDisplayKnobs.tone(context),
                     selected: value,
                     onSwitchChanged: onChanged,
-                    onTap: accessory == KezinSettingsAccessory.toggle
+                    onTap: accessory == DsSettingsAccessory.toggle
                         ? null
                         : () => onChanged(!value),
                     enabled: ActionKnobs.enabled(context),
@@ -384,16 +384,16 @@ abstract final class DataDisplayFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinListGroup(
+            child: DsListGroup(
               children: [
-                KezinListAction(
+                DsListAction(
                   title: DataDisplayKnobs.text(
                     context,
                     // Sample action title. hardcoded-ui-text: allow
                     'Изменить фото профиля',
                     DataDisplayKnobs.longTitle,
                   ),
-                  icon: KezinIcons.camera,
+                  icon: DsIcons.camera,
                   tone: tone,
                   onPressed: ActionKnobs.enabled(context) ? () {} : null,
                 ),
@@ -418,7 +418,7 @@ abstract final class DataDisplayFolder {
           );
           return ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinListGroup(
+            child: DsListGroup(
               // Widgetbook knob name. hardcoded-ui-text: allow
               header: DataDisplayKnobs.flag(context, 'Show header')
                   ? DataDisplayKnobs.groupHeader
@@ -430,7 +430,7 @@ abstract final class DataDisplayFolder {
               children: [
                 for (final (index, (rowTitle, icon))
                     in DataDisplayKnobs.rows.take(count).indexed)
-                  KezinSettingsRow(
+                  DsSettingsRow(
                     title: index == 0 ? title : rowTitle,
                     leadingIcon: icon,
                     onTap: () {},
@@ -456,11 +456,11 @@ abstract final class DataDisplayFolder {
             child: CustomScrollView(
               shrinkWrap: true,
               slivers: [
-                KezinSliverListGroup(
+                DsSliverListGroup(
                   header: header ? DataDisplayKnobs.groupHeader : null,
                   footer: footer ? DataDisplayKnobs.groupFooter : null,
                   itemCount: rows.length,
-                  itemBuilder: (context, index) => KezinSettingsRow(
+                  itemBuilder: (context, index) => DsSettingsRow(
                     title: rows[index].$1,
                     leadingIcon: rows[index].$2,
                     onTap: () {},
@@ -483,43 +483,43 @@ abstract final class DataDisplayFolder {
           width: ActionKnobs.width(context),
           child: SelectionValueHost<bool>(
             initialValue: true,
-            builder: (context, value, onChanged) => KezinListView(
+            builder: (context, value, onChanged) => DsListView(
               groups: [
-                KezinListGroup(
+                DsListGroup(
                   children: [
-                    KezinListAction(
+                    DsListAction(
                       // Sample action title. hardcoded-ui-text: allow
                       title: 'Изменить фото профиля',
-                      icon: KezinIcons.camera,
+                      icon: DsIcons.camera,
                       onPressed: () {},
                     ),
                   ],
                 ),
-                KezinListGroup(
+                DsListGroup(
                   children: [
                     for (final (title, icon) in DataDisplayKnobs.rows.take(3))
-                      KezinSettingsRow(
+                      DsSettingsRow(
                         title: title,
                         leadingIcon: icon,
                         onTap: () {},
                       ),
                   ],
                 ),
-                KezinListGroup(
+                DsListGroup(
                   header: DataDisplayKnobs.groupHeader,
                   footer: DataDisplayKnobs.groupFooter,
                   children: [
-                    KezinSettingsRow(
+                    DsSettingsRow(
                       title: DataDisplayKnobs.shortTitle,
-                      leadingIcon: KezinIcons.bell,
-                      accessory: KezinSettingsAccessory.toggle,
+                      leadingIcon: DsIcons.bell,
+                      accessory: DsSettingsAccessory.toggle,
                       selected: value,
                       onSwitchChanged: onChanged,
                     ),
-                    KezinSettingsRow(
+                    DsSettingsRow(
                       // Sample row title. hardcoded-ui-text: allow
                       title: 'Язык',
-                      leadingIcon: KezinIcons.text,
+                      leadingIcon: DsIcons.text,
                       value: DataDisplayKnobs.value,
                       onTap: () {},
                     ),
@@ -543,19 +543,19 @@ abstract final class DataDisplayFolder {
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
             child: switch (status) {
-              KezinListFooterStatus.loadMore => KezinListFooter.loadMore(
+              DsListFooterStatus.loadMore => DsListFooter.loadMore(
                 label: DataDisplayKnobs.loadMore,
                 onPressed: () {},
               ),
-              KezinListFooterStatus.loading => const KezinListFooter.loading(
+              DsListFooterStatus.loading => const DsListFooter.loading(
                 text: DataDisplayKnobs.loading,
               ),
-              KezinListFooterStatus.error => KezinListFooter.error(
+              DsListFooterStatus.error => DsListFooter.error(
                 message: DataDisplayKnobs.error,
                 retryLabel: DataDisplayKnobs.retry,
                 onRetry: () {},
               ),
-              KezinListFooterStatus.end => const KezinListFooter.end(
+              DsListFooterStatus.end => const DsListFooter.end(
                 text: DataDisplayKnobs.end,
               ),
             },
@@ -572,7 +572,7 @@ abstract final class DataDisplayFolder {
           name: status,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinImage(
+            child: DsImage(
               image: switch (status) {
                 'Loaded' => DataDisplayKnobs.photo,
                 'Loading' => const PendingImage(),
@@ -601,12 +601,12 @@ abstract final class DataDisplayFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinGallery(
+            child: DsGallery(
               layout: layout,
               status: status,
               images: [
                 for (var i = 0; i < DataDisplayKnobs.photoCount(context); i++)
-                  KezinGalleryImage(
+                  DsGalleryImage(
                     image: DataDisplayKnobs.photo,
                     alt: DataDisplayKnobs.imageAlt,
                   ),
@@ -632,7 +632,7 @@ abstract final class DataDisplayFolder {
             width: ActionKnobs.width(context),
             child: SelectionValueHost<bool>(
               initialValue: expanded,
-              builder: (context, value, onChanged) => KezinAccordion(
+              builder: (context, value, onChanged) => DsAccordion(
                 title: DataDisplayKnobs.text(
                   context,
                   DataDisplayKnobs.accordionTitle,
@@ -657,7 +657,7 @@ abstract final class DataDisplayFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinAccordionList(
+            child: DsAccordionList(
               // A new variant starts from its own open items.
               key: ValueKey(variant),
               mode: mode,
@@ -665,7 +665,7 @@ abstract final class DataDisplayFolder {
               enabled: enabled,
               items: [
                 for (final question in DataDisplayKnobs.questions)
-                  KezinAccordionItem(
+                  DsAccordionItem(
                     title: question,
                     content: const Text(DataDisplayKnobs.accordionAnswer),
                   ),
@@ -686,5 +686,5 @@ class _DesktopLook extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      enabled ? KezinDesktopTheme(child: child) : child;
+      enabled ? DsDesktopTheme(child: child) : child;
 }

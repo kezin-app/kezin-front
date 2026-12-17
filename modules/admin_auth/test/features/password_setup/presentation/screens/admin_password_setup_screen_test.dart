@@ -85,7 +85,7 @@ void main() {
       BlocProvider(
         create: (_) => CoreNavigationBloc(),
         child: MaterialApp.router(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -134,7 +134,7 @@ void main() {
 
   Finder field(int index) => find
       .descendant(
-        of: find.byType(KezinPasswordField),
+        of: find.byType(DsPasswordField),
         matching: find.byType(EditableText),
       )
       .at(index);
@@ -150,7 +150,7 @@ void main() {
   }
 
   Future<void> submit(WidgetTester tester) async {
-    await tester.tap(find.byType(KezinButton));
+    await tester.tap(find.byType(DsButton));
     await tester.pumpAndSettle();
   }
 
@@ -163,11 +163,11 @@ void main() {
     await openWithToken(tester);
 
     expect(find.byType(AdminPasswordSetupScreen), findsOneWidget);
-    expect(find.byType(KezinPasswordField), findsNWidgets(2));
+    expect(find.byType(DsPasswordField), findsNWidgets(2));
     expect(find.text('New password'), findsOneWidget);
     expect(find.text('Repeat the password'), findsOneWidget);
     expect(
-      tester.widget<KezinButton>(find.byType(KezinButton)).onPressed,
+      tester.widget<DsButton>(find.byType(DsButton)).onPressed,
       isNull,
     );
   });
@@ -233,9 +233,9 @@ void main() {
     await fillIn(tester, _password);
     await submit(tester);
 
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
     expect(find.text('This link no longer works'), findsOneWidget);
-    expect(find.byType(KezinPasswordField), findsNothing);
+    expect(find.byType(DsPasswordField), findsNothing);
 
     await tester.tap(find.text('Go to sign-in'));
     await tester.pumpAndSettle();
@@ -247,11 +247,11 @@ void main() {
   ) async {
     await open(tester, '/sign-in/password-setup');
 
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
     // In the middle of the window, with the action under the text.
     final window = tester.getRect(find.byType(AdminPasswordSetupScreen));
     final title = tester.getRect(find.text('This link no longer works'));
-    final action = tester.getRect(find.byType(KezinButton));
+    final action = tester.getRect(find.byType(DsButton));
     expect(title.center.dx, closeTo(window.center.dx, 0.5));
     expect(action.center.dx, closeTo(window.center.dx, 0.5));
     expect(action.bottom, lessThan(window.bottom - 100));
@@ -264,7 +264,7 @@ void main() {
     await fillIn(tester, _password);
     await submit(tester);
 
-    expect(find.byType(KezinBanner), findsOneWidget);
+    expect(find.byType(DsBanner), findsOneWidget);
     expect(find.byType(AdminPasswordSetupScreen), findsOneWidget);
   });
 
@@ -293,7 +293,7 @@ void main() {
     await openWithToken(tester);
     await fillIn(tester, _password);
     // Not pumpAndSettle: it would run the snackbar's 4 s timer out.
-    await tester.tap(find.byType(KezinButton));
+    await tester.tap(find.byType(DsButton));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

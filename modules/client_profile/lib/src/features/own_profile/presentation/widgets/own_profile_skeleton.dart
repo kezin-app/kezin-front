@@ -21,19 +21,19 @@ class OwnProfileSkeleton extends StatelessWidget {
       container: true,
       label: context.l10n.ownProfileLoadingTitle,
       child: const ExcludeSemantics(
-        child: KezinShimmerScope(
+        child: DsShimmerScope(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing16,
+            spacing: DsSpacing.spacing16,
             children: [
               _HeaderBones(),
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: KezinSpacing.spacing16,
+                  horizontal: DsSpacing.spacing16,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: DsSpacing.spacing16,
                   children: [
                     _ReliabilityBones(),
                     _StatsBones(),
@@ -58,7 +58,7 @@ class _TextBone extends StatelessWidget {
   final double width;
 
   @override
-  Widget build(BuildContext context) => KezinSkeletonBone(
+  Widget build(BuildContext context) => DsSkeletonBone(
     width: width,
     paintShare: _lineShare,
     // A no-break space: the line height without any glyph.
@@ -67,48 +67,48 @@ class _TextBone extends StatelessWidget {
 }
 
 /// The cover with the avatar ring over its bottom edge, then the name and
-/// the meta line: the layout of `KezinProfileHeader`.
+/// the meta line: the layout of `ProfileHeader`.
 class _HeaderBones extends StatelessWidget {
   const _HeaderBones();
 
   @override
   Widget build(BuildContext context) {
-    final text = context.kezinText;
+    final text = context.dsText;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
             final coverHeight =
-                constraints.maxWidth / KezinSize.profileCoverAspect;
-            final overlap = coverHeight * KezinSize.profileAvatarOverlapShare;
+                constraints.maxWidth / DsSize.profileCoverAspect;
+            final overlap = coverHeight * DsSize.profileAvatarOverlapShare;
             return Stack(
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    KezinSkeletonBone(
+                    DsSkeletonBone(
                       height: coverHeight,
                       radius: BorderRadius.zero,
                     ),
-                    SizedBox(height: KezinSize.profileAvatarRing - overlap),
+                    SizedBox(height: DsSize.profileAvatarRing - overlap),
                   ],
                 ),
                 const PositionedDirectional(
                   bottom: 0,
-                  start: KezinSpacing.spacing16,
-                  end: KezinSpacing.spacing16,
+                  start: DsSpacing.spacing16,
+                  end: DsSpacing.spacing16,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       _AvatarRingBone(),
-                      KezinSkeletonBone(
+                      DsSkeletonBone(
                         width: _editButtonWidth,
-                        height: KezinSize.buttonSmall,
-                        radius: KezinShape.radiusFull,
+                        height: DsSize.buttonSmall,
+                        radius: DsShape.radiusFull,
                       ),
                     ],
                   ),
@@ -119,11 +119,11 @@ class _HeaderBones extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: KezinSpacing.spacing16,
+            horizontal: DsSpacing.spacing16,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing4,
+            spacing: DsSpacing.spacing4,
             children: [
               _TextBone(style: text.headlineMedium, width: 220),
               _TextBone(style: text.bodyMedium, width: 260),
@@ -144,15 +144,15 @@ class _AvatarRingBone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-    dimension: KezinSize.profileAvatarRing,
+    dimension: DsSize.profileAvatarRing,
     child: DecoratedBox(
       decoration: ShapeDecoration(
-        color: context.kezinColors.surface,
+        color: context.dsColors.surface,
         shape: const CircleBorder(),
       ),
       child: const Padding(
-        padding: EdgeInsets.all(KezinSpacing.spacing4),
-        child: KezinSkeletonBone(circle: true),
+        padding: EdgeInsets.all(DsSpacing.spacing4),
+        child: DsSkeletonBone(circle: true),
       ),
     ),
   );
@@ -166,7 +166,7 @@ class _StatsBones extends StatelessWidget {
   Widget build(BuildContext context) => const IntrinsicHeight(
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         Expanded(child: _StatTileBones(labelWidth: 112)),
         Expanded(child: _StatTileBones(labelWidth: 132)),
@@ -182,17 +182,17 @@ class _StatTileBones extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = context.kezinText;
+    final text = context.dsText;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: context.kezinColors.surfaceContainer,
-        borderRadius: KezinShape.radiusLarge,
+        color: context.dsColors.surfaceContainer,
+        borderRadius: DsShape.radiusLarge,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.all(DsSpacing.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing4,
+          spacing: DsSpacing.spacing4,
           children: [
             _TextBone(style: text.headlineLarge, width: 32),
             _TextBone(style: text.bodyMedium, width: labelWidth),
@@ -213,19 +213,19 @@ class _TagsBones extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: KezinSpacing.spacing8,
+    spacing: DsSpacing.spacing8,
     children: [
-      _TextBone(style: context.kezinText.titleMedium, width: titleWidth),
+      _TextBone(style: context.dsText.titleMedium, width: titleWidth),
       Wrap(
-        spacing: KezinSpacing.spacing8,
-        runSpacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
+        runSpacing: DsSpacing.spacing8,
         children: [
           for (final width in tags)
-            KezinSkeletonBone(
+            DsSkeletonBone(
               width: width,
-              radius: KezinShape.radiusFull,
+              radius: DsShape.radiusFull,
               // The real label sets the pill's height.
-              sizer: const KezinStatusLabel(label: ' '),
+              sizer: const DsStatusLabel(label: ' '),
             ),
         ],
       ),
@@ -239,18 +239,18 @@ class _ReliabilityBones extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = context.kezinText;
+    final text = context.dsText;
     return DecoratedBox(
       decoration: ShapeDecoration(
-        shape: KezinShape.shapeLarge.copyWith(
-          side: BorderSide(color: context.kezinColors.outlineVariant),
+        shape: DsShape.shapeLarge.copyWith(
+          side: BorderSide(color: context.dsColors.outlineVariant),
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.all(DsSpacing.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -265,7 +265,7 @@ class _ReliabilityBones extends StatelessWidget {
               children: [
                 SizedBox(
                   width: double.infinity,
-                  child: KezinSkeletonBone(
+                  child: DsSkeletonBone(
                     paintShare: _lineShare,
                     sizer: Text(' ', style: text.bodyMedium, maxLines: 1),
                   ),

@@ -1,11 +1,11 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/feedback/feedback_folder.dart';
+import 'package:design_system_widgetbook/src/base/common/feedback/snackbar_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/feedback/status_use_cases.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/feedback/feedback_folder.dart';
-import 'package:kezin_widgetbook/src/base/common/feedback/snackbar_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/feedback/status_use_cases.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -19,7 +19,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     // The snackbar stage shows its snackbar after the first frames; its
     // entrance takes a few more.
@@ -29,12 +29,12 @@ void main() {
   }
 
   const families = {
-    'Progress': KezinProgress,
-    'Skeleton': KezinSkeleton,
-    'Banner': KezinBanner,
-    'StateView': KezinStateView,
-    'AnswerPage': KezinAnswerPage,
-    'Illustration': KezinIllustration,
+    'Progress': DsProgress,
+    'Skeleton': DsSkeleton,
+    'Banner': DsBanner,
+    'StateView': DsStateView,
+    'AnswerPage': DsAnswerPage,
+    'Illustration': DsIllustration,
     'Snackbar': SnackbarStage,
   };
 
@@ -96,42 +96,42 @@ void main() {
     for (final MapEntry(key: name, value: (type, determinate))
         in FeedbackFolder.progressVariants.entries)
       'Progress/$name': (tester, reason) {
-        final progress = first<KezinProgress>(tester);
+        final progress = first<DsProgress>(tester);
         expect(progress.type, type, reason: reason);
         expect(progress.value != null, determinate, reason: reason);
       },
     for (final MapEntry(key: name, value: type)
         in FeedbackFolder.skeletonVariants.entries)
       'Skeleton/$name': (tester, reason) =>
-          expect(first<KezinSkeleton>(tester).type, type, reason: reason),
+          expect(first<DsSkeleton>(tester).type, type, reason: reason),
     for (final MapEntry(key: name, value: tone)
         in FeedbackFolder.bannerVariants.entries)
       'Banner/$name': (tester, reason) =>
-          expect(first<KezinBanner>(tester).tone, tone, reason: reason),
+          expect(first<DsBanner>(tester).tone, tone, reason: reason),
     for (final MapEntry(key: name, value: type)
         in StatusUseCases.stateViewVariants.entries)
       'StateView/$name': (tester, reason) => expect(
-        first<KezinStateView>(tester).illustration,
+        first<DsStateView>(tester).illustration,
         type,
         reason: reason,
       ),
     for (final MapEntry(key: name, value: status)
         in StatusUseCases.answerPageVariants.entries)
       'AnswerPage/$name': (tester, reason) {
-        final page = first<KezinAnswerPage>(tester);
+        final page = first<DsAnswerPage>(tester);
         expect(page.status, status, reason: reason);
         expect(
           page.illustration,
           StatusUseCases.answerPageIllustrations[status],
           reason: reason,
         );
-        final loading = status == KezinAnswerPageStatus.loading;
+        final loading = status == DsAnswerPageStatus.loading;
         expect(page.primaryActionLabel == null, loading, reason: reason);
         expect(page.secondaryActionLabel == null, loading, reason: reason);
       },
     for (final (name, scene) in StatusUseCases.scenes)
       'Illustration/$name': (tester, reason) => expect(
-        first<KezinIllustration>(tester).art,
+        first<DsIllustration>(tester).art,
         scene,
         reason: reason,
       ),
@@ -161,7 +161,7 @@ void main() {
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
           component.name == 'Snackbar'
               ? FeedbackFolder.snackbarWidths.first
-              : KezinSize.referenceWidthMobile,
+              : DsSize.referenceWidthMobile,
           reason: path,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, path);
@@ -176,7 +176,7 @@ void main() {
   ) async {
     var shown = 0;
     Widget stage(Object inputs) => MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       localizationsDelegates: DesignSystemLocalizations.localizationsDelegates,
       supportedLocales: DesignSystemLocalizations.supportedLocales,
       home: SnackbarStage(

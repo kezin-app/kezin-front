@@ -30,17 +30,17 @@ class NotificationSettingsScreen extends StatelessWidget
         listenWhen: (previous, current) =>
             current.failure != null && previous.failure != current.failure,
         listener: (context, state) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: context.l10n.notificationSettingsSaveFailed,
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
           context.read<NotificationSettingsBloc>().add(
             const NotificationSettingsNoticeShown(),
           );
         },
         child: Scaffold(
-          appBar: KezinAppBar(title: context.l10n.notificationSettingsTitle),
+          appBar: DsAppBar(title: context.l10n.notificationSettingsTitle),
           body: const SafeArea(child: NotificationSettingsContent()),
         ),
       );

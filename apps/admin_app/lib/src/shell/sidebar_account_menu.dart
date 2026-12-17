@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
-/// The account row in the sidebar footer (UX-DR2): a `KezinNavigationItem`
-/// with the staff member's name that opens `KezinAccountMenu` in a
-/// `KezinPopover` above it, with the name, the e-mail and the role from
+/// The account row in the sidebar footer (UX-DR2): a `DsNavigationItem`
+/// with the staff member's name that opens `AccountMenu` in a
+/// `DsPopover` above it, with the name, the e-mail and the role from
 /// `/v1/admin/auth/me` and Sign out. Sign out closes the popover and asks
 /// [onSignOut], which confirms in a dialog.
 class SidebarAccountMenu extends StatelessWidget {
@@ -32,18 +32,18 @@ class SidebarAccountMenu extends StatelessWidget {
     final name = _name(staff) ?? l10n.account;
     return Semantics(
       hint: l10n.accountMenuSemanticLabel,
-      child: KezinNavigationItem(
+      child: DsNavigationItem(
         label: name,
-        icon: KezinIcons.person,
-        selectedIcon: KezinIcons.person,
+        icon: DsIcons.person,
+        selectedIcon: DsIcons.person,
         selected: false,
         showLabel: !compact,
         onPressed: staff == null
             ? null
-            : () => KezinPopover.show<void>(
+            : () => DsPopover.show<void>(
                 context,
-                placement: KezinPopoverPlacement.top,
-                builder: (popoverContext) => KezinAccountMenu.signedIn(
+                placement: DsPopoverPlacement.top,
+                builder: (popoverContext) => AccountMenu.signedIn(
                   name: name,
                   detail: '${staff.email}\n${staff.role.label(l10n)}',
                   items: const [],

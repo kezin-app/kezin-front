@@ -1,14 +1,14 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlay_launcher.dart';
+import 'package:design_system_widgetbook/src/base/common/overlays/overlays_folder.dart';
+import 'package:design_system_widgetbook/src/base/desktop/overlays/desktop_overlays_folder.dart';
+import 'package:design_system_widgetbook/src/base/mobile/overlays/mobile_overlays_folder.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlay_launcher.dart';
-import 'package:kezin_widgetbook/src/base/common/overlays/overlays_folder.dart';
-import 'package:kezin_widgetbook/src/base/desktop/overlays/desktop_overlays_folder.dart';
-import 'package:kezin_widgetbook/src/base/mobile/overlays/mobile_overlays_folder.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -26,7 +26,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     // Images decode outside the fake clock: let them, then rebuild.
     for (var i = 0; i < 3; i++) {
@@ -66,11 +66,11 @@ void main() {
 
   /// What each family shows inline, or after its launcher is tapped.
   const shown = {
-    'Menu': KezinMenu,
-    'Popover': KezinPopover,
+    'Menu': DsMenu,
+    'Popover': DsPopover,
     // The catalogue is 1600 wide: the desktop alert.
-    'Alert': KezinDialog<bool>,
-    'ImageViewer': KezinImageViewer,
+    'Alert': DsDialog<bool>,
+    'ImageViewer': DsImageViewer,
   };
 
   test('every overlay family of the catalog has its variants', () {
@@ -104,7 +104,7 @@ void main() {
         .single;
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates:
             DesignSystemLocalizations.localizationsDelegates,
         supportedLocales: DesignSystemLocalizations.supportedLocales,
@@ -113,8 +113,8 @@ void main() {
     );
     await tester.tap(find.text(OverlaysFolder.open));
     await tester.pumpAndSettle();
-    expect(find.byType(KezinBottomSheet<bool>), findsOneWidget);
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsBottomSheet<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsNothing);
   });
 
   testWidgets('every use case renders and opens its overlay', (tester) async {
@@ -150,43 +150,42 @@ void main() {
   testWidgets('overlays open in the theme of the use case, not the app', (
     tester,
   ) async {
-    final dark = KezinTheme.dark();
+    final dark = DsTheme.dark();
     for (final open in <void Function(BuildContext)>[
-      (anchor) => KezinPopover.show<void>(
+      (anchor) => DsPopover.show<void>(
         anchor,
         builder: (_) => const Text(OverlaysFolder.text),
       ),
-      (anchor) => KezinDrawer.show<void>(
+      (anchor) => DsDrawer.show<void>(
         anchor,
-        builder: (_) => const KezinDrawer<void>(
+        builder: (_) => const DsDrawer<void>(
           title: OverlaysFolder.title,
           child: Text(OverlaysFolder.text),
         ),
       ),
-      (anchor) => KezinDialog.show<void>(
+      (anchor) => DsDialog.show<void>(
         anchor,
-        builder: (_) => const KezinDialog<void>(title: OverlaysFolder.title),
+        builder: (_) => const DsDialog<void>(title: OverlaysFolder.title),
       ),
-      (anchor) => KezinBottomSheet.show<void>(
+      (anchor) => DsBottomSheet.show<void>(
         anchor,
-        builder: (_) =>
-            const KezinBottomSheet<void>(title: OverlaysFolder.title),
+        builder: (_) => const DsBottomSheet<void>(title: OverlaysFolder.title),
       ),
-      (anchor) => KezinMenu.show(
+      (anchor) => DsMenu.show(
         anchor,
         title: OverlaysFolder.title,
         items: OverlaysFolder.menuItems(),
       ),
-      (anchor) => KezinAlert.show<void>(
+      (anchor) => DsAlert.show<void>(
         anchor,
         title: OverlaysFolder.title,
-        primaryAction: const KezinOverlayAction(
+        primaryAction: const DsOverlayAction(
           label: DesktopOverlaysFolder.primary,
         ),
       ),
-      (anchor) => KezinPermissionDialog.show(
+      (anchor) => DsPermissionDialog.show(
         anchor,
-        icon: KezinIcons.camera,
+        icon: DsIcons.camera,
         title: OverlaysFolder.title,
         description: OverlaysFolder.text,
         allowLabel: MobileOverlaysFolder.allow,
@@ -195,7 +194,7 @@ void main() {
     ]) {
       await tester.pumpWidget(
         MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates:
               DesignSystemLocalizations.localizationsDelegates,
           supportedLocales: DesignSystemLocalizations.supportedLocales,

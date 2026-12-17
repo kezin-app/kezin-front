@@ -33,11 +33,11 @@ class ActiveFilterChipsRow extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       padding: padding,
       child: Row(
-        spacing: KezinSpacing.spacing8,
+        spacing: DsSpacing.spacing8,
         children: [
           ?leading,
           for (final chip in chips)
-            KezinInputChip(
+            DsInputChip(
               label: chip.label,
               onRemoved: () => context.read<FeedFiltersBloc>().add(
                 FeedFiltersEvent.applied(chip.without),

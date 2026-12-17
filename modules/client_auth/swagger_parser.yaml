@@ -35,7 +35,7 @@ swagger_parser:
       schema_path: openapi/auth.yaml
       output_directory: lib/src/features/auth/data/api
       generation:
-        root_api_class_name: KezinAuthApi
+        root_api_class_name: AuthApi
         operation_filters:
           include_tags:
             - auth
@@ -43,14 +43,14 @@ swagger_parser:
       schema_path: openapi/registration.yaml
       output_directory: lib/src/features/registration/data/api
       generation:
-        root_api_class_name: KezinRegistrationApi
+        root_api_class_name: RegistrationApi
     app_config:
       schema_path: openapi/app_config.yaml
       output_directory: lib/src/features/app_update/data/api
       generation:
-        root_api_class_name: KezinAppConfigApi
+        root_api_class_name: AppConfigApi
     risk_acknowledgment:
       schema_path: openapi/risk_acknowledgment.yaml
       output_directory: lib/src/features/risk_acknowledgment/data/api
       generation:
-        root_api_class_name: KezinRiskAcknowledgmentApi
+        root_api_class_name: RiskAcknowledgmentApi

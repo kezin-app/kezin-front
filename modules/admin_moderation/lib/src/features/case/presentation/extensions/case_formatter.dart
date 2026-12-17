@@ -41,12 +41,12 @@ class CaseFormatter {
     return value;
   }
 
-  /// One deadline as the texts of a `KezinDeadlineBadge`.
-  KezinQueueDeadline deadlineOf(DateTime dueAt, {bool overdue = false}) =>
+  /// One deadline as the texts of a `DeadlineBadge`.
+  QueueDeadline deadlineOf(DateTime dueAt, {bool overdue = false}) =>
       _time.deadline(dueAt, overdue: overdue);
 
   /// The legal deadline of [deadlines] with the server's markers.
-  KezinQueueDeadline legalDeadline(ReportDeadlines deadlines) => _time.deadline(
+  QueueDeadline legalDeadline(ReportDeadlines deadlines) => _time.deadline(
     deadlines.legalDueAt,
     overdue: deadlines.isOverdue,
     alerted: deadlines.deadlineAlertedAt != null,

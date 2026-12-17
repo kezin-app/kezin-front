@@ -1,5 +1,5 @@
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/product/common/product_filters_pickers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
@@ -38,13 +38,13 @@ abstract final class DesktopFiltersFolder {
   static const String statusTitle = 'Статус участника';
 
   /// Figma `Status` of `Product/Desktop/FilterPanel` → option.
-  static const Map<String, KezinFilterOption> statuses = {
+  static const Map<String, FilterOption> statuses = {
     // hardcoded-ui-text: allow
-    'All': KezinFilterOption(id: 'all', label: 'Все статусы'),
+    'All': FilterOption(id: 'all', label: 'Все статусы'),
     // hardcoded-ui-text: allow
-    'Active': KezinFilterOption(id: 'active', label: 'Активные'),
+    'Active': FilterOption(id: 'active', label: 'Активные'),
     // hardcoded-ui-text: allow
-    'Blocked': KezinFilterOption(id: 'blocked', label: 'Заблокированные'),
+    'Blocked': FilterOption(id: 'blocked', label: 'Заблокированные'),
   };
 
   static double _width(BuildContext context, List<double> widths) =>
@@ -74,7 +74,7 @@ abstract final class DesktopFiltersFolder {
             width: _width(context, panelWidths),
             child: SizedBox(
               height: panelHeight,
-              child: KezinDesktopFilterPanel(
+              child: DesktopFilterPanel(
                 title: filtersTitle,
                 content: _StatusFilterHost(
                   key: ValueKey(name),
@@ -95,7 +95,7 @@ abstract final class DesktopFiltersFolder {
           width: _width(context, panelWidths),
           child: SizedBox(
             height: panelHeight,
-            child: KezinDesktopFilterPanel(
+            child: DesktopFilterPanel(
               title: filtersTitle,
               subtitle: filtersSubtitle,
               content: const EventFilterHost(),
@@ -139,7 +139,7 @@ class _StatusFilterHostState extends State<_StatusFilterHost> {
   late String _status = widget.initial;
 
   @override
-  Widget build(BuildContext context) => KezinAdminUserFilterContent(
+  Widget build(BuildContext context) => AdminUserFilterContent(
     statusTitle: DesktopFiltersFolder.statusTitle,
     statusOptions: DesktopFiltersFolder.statuses.values.toList(),
     selectedStatusId: _status,

@@ -34,7 +34,7 @@ class MainNavigationScreen extends StatelessWidget {
   );
 }
 
-/// `KezinPageLayout` with the role-aware sidebar and the section content
+/// `DsPageLayout` with the role-aware sidebar and the section content
 /// (BRQ-13 4.2, R11; UX-DR1). The layout gives the landmarks and the skip
 /// link to the main content.
 class _AdminShell extends StatefulWidget {
@@ -66,7 +66,7 @@ class _AdminShellState extends State<_AdminShell> {
       (context.router.root as AdminAppRouter).screenOrigins;
 
   void _setCollapsed(bool collapsed) {
-    final automatic = KezinSidebar.isCompact(context);
+    final automatic = Sidebar.isCompact(context);
     setState(() => _collapsed = collapsed == automatic ? null : collapsed);
   }
 
@@ -105,8 +105,8 @@ class _AdminShellState extends State<_AdminShell> {
           child: StaffAlertsBadgeSync(
             refreshKey: tabs.currentUrl,
             child: Scaffold(
-              body: KezinPageLayout(
-                container: KezinPageContainer.wide,
+              body: DsPageLayout(
+                container: DsPageContainer.wide,
                 scrollable: false,
                 navigation: AdminSidebar(
                   sections: sections,
@@ -167,18 +167,18 @@ class _AdminShellState extends State<_AdminShell> {
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {
-    final accepted = await KezinAlert.show<bool>(
+    final accepted = await DsAlert.show<bool>(
       context,
       title: context.l10n.logoutTitle,
       description: (context.read<AdminUnsavedChanges?>()?.hasUnsaved ?? false)
           ? context.l10n.logoutUnsavedMessage
           : context.l10n.logoutMessage,
-      tone: KezinOverlayTone.warning,
-      primaryAction: KezinOverlayAction(
+      tone: DsOverlayTone.warning,
+      primaryAction: DsOverlayAction(
         label: context.l10n.logout,
         value: true,
       ),
-      secondaryAction: KezinOverlayAction(
+      secondaryAction: DsOverlayAction(
         label: context.l10n.cancel,
         value: false,
       ),

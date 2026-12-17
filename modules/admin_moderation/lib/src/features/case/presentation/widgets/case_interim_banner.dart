@@ -14,8 +14,8 @@ class CaseInterimBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBanner(
-      tone: KezinBannerTone.warning,
+    return DsBanner(
+      tone: DsBannerTone.warning,
       title: l10n.caseInterimBannerTitle,
       message: l10n.caseInterimBannerMessage,
       primaryActionLabel: onApply == null ? null : l10n.caseInterimBannerAction,

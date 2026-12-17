@@ -1,4 +1,4 @@
-import 'package:design_system/src/common/selection/internal/kezin_selection_control.dart';
+import 'package:design_system/src/common/selection/internal/ds_selection_control.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,7 +16,7 @@ Widget stretched(Widget child) => Column(
 );
 
 /// The row of the only Checkbox, Radio or Switch.
-final Finder selectionControl = find.byType(KezinSelectionControl);
+final Finder selectionControl = find.byType(DsSelectionControl);
 
 /// Records the values a callback receives.
 class Calls<T> {

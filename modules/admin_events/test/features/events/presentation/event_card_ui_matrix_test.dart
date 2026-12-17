@@ -176,14 +176,14 @@ void main() {
                 'the tab bar',
                 brq: 'BRQ-13 A20',
                 when: card.hasTab ? everyRole : const {},
-                finder: () => find.byType(KezinTabs),
+                finder: () => find.byType(DsTabs),
               ),
               ShownWhen(
                 'the open-the-review-case button',
                 brq: 'BRQ-13 S1 step 3',
                 when: card.reviewCaseLink ? everyRole : const {},
                 finder: () => find.widgetWithText(
-                  KezinButton,
+                  DsButton,
                   l10n.eventOpenReviewCase,
                 ),
               ),
@@ -204,7 +204,7 @@ void main() {
                 brq: 'BRQ-13 R3, A1',
                 when: card.postReviewFlag ? everyRole : const {},
                 finder: () => find.descendant(
-                  of: find.byType(KezinStatusLabel),
+                  of: find.byType(DsStatusLabel),
                   matching: find.text(l10n.eventsFlagPostReview),
                 ),
               ),
@@ -213,7 +213,7 @@ void main() {
                 brq: 'BRQ-13 R3, A1',
                 when: card.alwaysReview ? everyRole : const {},
                 finder: () => find.descendant(
-                  of: find.byType(KezinStatusLabel),
+                  of: find.byType(DsStatusLabel),
                   matching: find.text(l10n.eventsFlagAlwaysReview),
                 ),
               ),
@@ -234,8 +234,8 @@ void main() {
               l10n.eventOpenReviewCase,
               l10n.eventOpenCase,
             };
-            for (final element in find.byType(KezinButton).evaluate()) {
-              final label = (element.widget as KezinButton).label;
+            for (final element in find.byType(DsButton).evaluate()) {
+              final label = (element.widget as DsButton).label;
               expect(
                 allowed,
                 contains(label),
@@ -285,7 +285,7 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinTabs), findsNothing);
+        expect(find.byType(DsTabs), findsNothing);
       });
     }
 
@@ -297,7 +297,7 @@ void main() {
         prepare: () => FakeCallControl.instance.hold(_get),
       );
       final l10n = _l10n(const Locale('en'));
-      expect(find.byType(KezinProgress), findsOneWidget);
+      expect(find.byType(DsProgress), findsOneWidget);
       expect(find.text(l10n.eventSectionOverview), findsNothing);
       FakeCallControl.instance.release(_get);
       await settleAdmin(tester);
@@ -339,7 +339,7 @@ void main() {
       );
       final l10n = _l10n(const Locale('en'));
       FakeCallControl.instance.failNext(_get);
-      await tester.tap(find.widgetWithText(KezinButton, l10n.eventRefresh));
+      await tester.tap(find.widgetWithText(DsButton, l10n.eventRefresh));
       await settleAdmin(tester);
       expect(snackbarSaying(l10n.eventsError), findsOneWidget);
       expect(find.text(l10n.eventSectionOverview), findsOneWidget);
@@ -363,7 +363,7 @@ void main() {
           final l10n = _l10n(const Locale('en'));
           await expectActionLoadsOnItsButton(
             tester,
-            button: find.widgetWithText(KezinButton, l10n.eventRefresh),
+            button: find.widgetWithText(DsButton, l10n.eventRefresh),
             operation: _get,
             failWith: failure,
           );
@@ -384,7 +384,7 @@ void main() {
               path: cardPath(card.id),
               locale: locale,
             );
-            expect(find.byType(KezinTabs).evaluate().isNotEmpty, card.hasTab);
+            expect(find.byType(DsTabs).evaluate().isNotEmpty, card.hasTab);
             expect(tester.takeException(), isNull);
           },
         );

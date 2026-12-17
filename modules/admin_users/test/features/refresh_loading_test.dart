@@ -37,7 +37,7 @@ Future<void> _openProfile(WidgetTester tester) async {
   await _open(tester, '/home/users/profile/${FakeUserSeed.idOf(1)}');
   await tester.tap(
     find.widgetWithText(
-      KezinChoiceChip,
+      DsChoiceChip,
       UserAccessReason.userSupport.label(l10n),
     ),
   );

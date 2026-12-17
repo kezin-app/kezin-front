@@ -70,7 +70,7 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final now = DateTime.now();
-    return KezinDesktopFilterPanel(
+    return DesktopFilterPanel(
       title: l10n.eventsFilters,
       subtitle: l10n.eventsFiltersSubtitle,
       resetLabel: l10n.eventsFiltersReset,
@@ -83,9 +83,9 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing24,
+        spacing: DsSpacing.spacing24,
         children: [
-          KezinFilterGroup(
+          DsFilterGroup(
             title: l10n.eventsFilterState,
             content: EventFilterChips(
               semanticLabel: l10n.eventsFilterState,
@@ -103,7 +103,7 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
               ),
             ),
           ),
-          KezinFilterGroup(
+          DsFilterGroup(
             title: l10n.eventsFilterKind,
             content: EventFilterChips(
               semanticLabel: l10n.eventsFilterKind,
@@ -121,16 +121,16 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
               ),
             ),
           ),
-          KezinCheckbox(
+          DsCheckbox(
             selection: _draft.postReviewFlagged
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             label: l10n.eventsFilterPostReviewFlagged,
             onChanged: (value) => setState(
               () => _draft = _draft.copyWith(postReviewFlagged: value),
             ),
           ),
-          KezinTextField(
+          DsTextField(
             label: l10n.eventsFilterOrganizer,
             controller: _organizer,
             helperText: l10n.eventsFilterOrganizerHelper,
@@ -140,7 +140,7 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
             maxLength: 36,
             onChanged: (_) => setState(() {}),
           ),
-          KezinDateRangeField(
+          DsDateRangeField(
             key: ValueKey(_resets),
             label: l10n.eventsFilterStartRange,
             firstDate: DateTime(now.year - 3),

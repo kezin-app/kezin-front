@@ -43,22 +43,22 @@ class FeedLoadedSlivers extends StatelessWidget {
     final failure = state.refreshFailure;
     final banners = [
       if (state.fromCache)
-        KezinBanner(
+        DsBanner(
           title: l10n.feedOfflineBanner,
-          tone: KezinBannerTone.offline,
+          tone: DsBannerTone.offline,
           primaryActionLabel: l10n.feedRetry,
           onPrimaryAction: () =>
               context.read<FeedBloc>().add(const FeedEvent.refreshed()),
         ),
       if (failure != null)
-        KezinBanner(
+        DsBanner(
           title: failure is FeedRateLimitedFailure
               ? l10n.feedRateLimitedTitle
               : l10n.feedRefreshFailed,
           message: failure is FeedRateLimitedFailure
               ? l10n.feedRateLimitedDescription
               : null,
-          tone: KezinBannerTone.error,
+          tone: DsBannerTone.error,
         ),
     ];
     return SliverMainAxisGroup(
@@ -70,11 +70,11 @@ class FeedLoadedSlivers extends StatelessWidget {
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          padding: const EdgeInsets.all(DsSpacing.spacing16),
           sliver: SliverList.separated(
             itemCount: banners.length + rows.length + 1,
             separatorBuilder: (context, index) =>
-                const SizedBox(height: KezinSpacing.spacing12),
+                const SizedBox(height: DsSpacing.spacing12),
             itemBuilder: (context, index) {
               if (index < banners.length) return banners[index];
               final rowIndex = index - banners.length;

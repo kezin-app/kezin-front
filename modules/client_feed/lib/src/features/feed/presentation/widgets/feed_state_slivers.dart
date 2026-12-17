@@ -57,7 +57,7 @@ class FeedStateSlivers extends StatelessWidget {
         if (!filters.isEmpty) {
           return SliverToBoxAdapter(
             child: FeedCenteredState(
-              child: KezinStateView(
+              child: DsStateView(
                 illustration: StatusIllustration.empty,
                 title: context.l10n.feedFilteredEmptyTitle,
                 description: context.l10n.feedFilteredEmptyDescription,

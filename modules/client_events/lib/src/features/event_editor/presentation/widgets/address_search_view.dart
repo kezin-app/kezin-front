@@ -24,36 +24,36 @@ class AddressSearchView extends StatelessWidget {
       builder: (context, state) {
         final typed = state.query.trim();
         return ListView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          padding: const EdgeInsets.all(DsSpacing.spacing16),
           children: [
-            KezinTextField(
+            DsTextField(
               label: l10n.eventPlaceAddressLabel,
               placeholder: l10n.eventPlaceAddressHint,
-              leadingIcon: KezinIcons.search,
+              leadingIcon: DsIcons.search,
               showClearButton: true,
               autofocus: true,
               onChanged: (value) =>
                   bloc.add(AddressSearchEvent.queryChanged(value)),
             ),
-            const SizedBox(height: KezinSpacing.spacing16),
+            const SizedBox(height: DsSpacing.spacing16),
             if (state.unavailable) ...[
-              KezinBanner(
+              DsBanner(
                 title: l10n.eventPlaceAddressUnavailableTitle,
                 message: l10n.eventPlaceAddressUnavailableDescription,
-                tone: KezinBannerTone.warning,
+                tone: DsBannerTone.warning,
               ),
-              const SizedBox(height: KezinSpacing.spacing16),
-              KezinButton(
+              const SizedBox(height: DsSpacing.spacing16),
+              DsButton(
                 label: l10n.eventPlaceUseTyped,
                 onPressed: typed.isEmpty
                     ? null
                     : () => onPicked(DraftLocation(address: typed)),
               ),
             ] else if (state.status.isLoading)
-              const KezinSkeleton()
+              const DsSkeleton()
             else if (state.status.isSuccess && state.results.isEmpty)
-              KezinAnswerPage(
-                status: KezinAnswerPageStatus.empty,
+              DsAnswerPage(
+                status: DsAnswerPageStatus.empty,
                 illustration: StatusIllustration.empty,
                 title: l10n.eventPlaceAddressNoResults,
                 description: '',
@@ -89,7 +89,7 @@ class AddressResultItem extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => KezinListItem(
+  Widget build(BuildContext context) => DsListItem(
     label: result.label,
     description: result.text == result.label ? null : result.text,
     onTap: onTap,

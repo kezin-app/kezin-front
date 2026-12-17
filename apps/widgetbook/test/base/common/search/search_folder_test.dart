@@ -1,11 +1,11 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/search/search_folder.dart';
+import 'package:design_system_widgetbook/src/base/common/search/search_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/search/search_query_host.dart';
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/design_system_widgetbook.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/search/search_folder.dart';
-import 'package:kezin_widgetbook/src/base/common/search/search_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/search/search_query_host.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -19,7 +19,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+      DesignSystemWidgetbook(initialRoute: '$initialRoute&preview'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
@@ -27,10 +27,10 @@ void main() {
 
   /// The family components with the widget type each use case shows.
   const families = {
-    'SearchBar': KezinSearchBar,
-    'SearchQuickResults': KezinSearchQuickResults,
-    'SearchPanel': KezinSearchPanel,
-    'SearchHeader': KezinSearchHeader,
+    'SearchBar': DsSearchBar,
+    'SearchQuickResults': DsSearchQuickResults,
+    'SearchPanel': DsSearchPanel,
+    'SearchHeader': DsSearchHeader,
   };
 
   List<WidgetbookComponent> components() => [
@@ -73,7 +73,7 @@ void main() {
     for (final MapEntry(key: name, value: state)
         in SearchFolder.barVariants.entries)
       'SearchBar/$name': (tester, reason) {
-        final bar = first<KezinSearchBar>(tester);
+        final bar = first<DsSearchBar>(tester);
         expect(bar.loading, state.loading, reason: reason);
         expect(bar.enabled, state.enabled, reason: reason);
         expect(bar.controller?.text.isNotEmpty, state.filled, reason: reason);
@@ -81,23 +81,23 @@ void main() {
     for (final MapEntry(key: name, value: content)
         in SearchKnobs.contents.entries)
       'SearchQuickResults/$name': (tester, reason) => expect(
-        first<KezinSearchQuickResults>(tester).content,
+        first<DsSearchQuickResults>(tester).content,
         content,
         reason: reason,
       ),
     for (final MapEntry(key: name, value: (content, enabled))
         in SearchFolder.panelVariants.entries)
       'SearchPanel/$name': (tester, reason) {
-        final panel = first<KezinSearchPanel>(tester);
+        final panel = first<DsSearchPanel>(tester);
         expect(panel.results?.content, content, reason: reason);
         expect(panel.searchBar.enabled, enabled, reason: reason);
         expect(
           panel.presentation,
-          KezinSearchPanelPresentation.inline,
+          DsSearchPanelPresentation.inline,
           reason: reason,
         );
         expect(
-          find.byType(KezinSearchQuickResults),
+          find.byType(DsSearchQuickResults),
           content == null || !enabled ? findsNothing : findsOneWidget,
           reason: reason,
         );
@@ -120,7 +120,7 @@ void main() {
         );
         expect(
           tester.widget<ActionStage>(find.byType(ActionStage)).width,
-          KezinSize.referenceWidthMobile,
+          DsSize.referenceWidthMobile,
           reason: path,
         );
         variants['${component.name}/${useCase.name}']?.call(tester, path);

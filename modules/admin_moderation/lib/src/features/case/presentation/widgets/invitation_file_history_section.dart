@@ -22,34 +22,34 @@ class InvitationFileHistorySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.inviteFileSectionHistory,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactSentTotal,
                 value: context.formatCount(history.sentTotal),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactSentMonth,
                 value: context.formatCount(history.sentLast30Days),
               ),
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.inviteFileFactReportedMonth,
                 value: context.formatCount(history.reportedLast30Days),
               ),
             ],
           ),
-          KezinCaseTimeline(
+          CaseTimeline(
             label: l10n.inviteFileCooldownsLabel,
             emptyLabel: l10n.inviteFileCooldownsEmpty,
             entries: [
               for (final cooldown in history.cooldowns)
-                KezinCaseTimelineEntry(
+                CaseTimelineEntry(
                   statusLabel: cooldown.line(l10n),
                   timeLabel: formatter.dateTime(cooldown.appliedAt),
                   detailLabel: l10n.inviteFileCooldownPeriod(

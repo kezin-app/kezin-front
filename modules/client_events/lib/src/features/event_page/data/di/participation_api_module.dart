@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart';
+import 'package:client_events/src/common/participation/data/api/participation_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class ParticipationApiModule {
   @lazySingleton
-  KezinParticipationApi participationApi(
+  ParticipationApi participationApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinParticipationApi.new);
+  ) => apiClient.createGeneratedClient(ParticipationApi.new);
 }

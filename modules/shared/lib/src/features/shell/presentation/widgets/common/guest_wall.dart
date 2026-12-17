@@ -9,10 +9,10 @@ import 'package:shared/src/common/navigation/paths/client_preferences_paths.dart
 import 'package:shared/src/common/navigation/pending_intent.dart';
 import 'package:shared/src/common/navigation/sign_in_entry_x.dart';
 import 'package:shared/src/features/shell/domain/contracts/main_tab_reselection.dart';
-import 'package:shared/src/features/shell/presentation/widgets/common/kezin_registration_wall.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/registration_wall.dart';
 
 /// The "Register first" page a guest sees on a protected main tab or on a
-/// protected full page (BRQ-01 R17, R18, S11, AC21): [KezinRegistrationWall]
+/// protected full page (BRQ-01 R17, R18, S11, AC21): [RegistrationWall]
 /// with the caller's copy, no data of the protected place.
 ///
 /// «Зарегистрироваться» and «Уже есть аккаунт? Войти» both open the sign-in
@@ -42,7 +42,7 @@ class GuestWall extends StatefulWidget {
   final String description;
 
   /// What an account unlocks; shown as static rows.
-  final List<KezinWallBenefit> benefits;
+  final List<WallBenefit> benefits;
 
   /// Resumed after signing in or registering.
   final PendingDestination destination;
@@ -68,7 +68,7 @@ class _GuestWallState extends State<GuestWall> {
     final l10n = context.l10n;
     final padding =
         MediaQuery.paddingOf(context) +
-        const EdgeInsets.all(KezinSpacing.spacing24);
+        const EdgeInsets.all(DsSpacing.spacing24);
     return Scaffold(
       appBar: widget.showBackBar ? AppBar() : null,
       body: MainTabScrollToTop(
@@ -85,7 +85,7 @@ class _GuestWallState extends State<GuestWall> {
                 ),
               ),
               child: Center(
-                child: KezinRegistrationWall(
+                child: RegistrationWall(
                   title: widget.title,
                   description: widget.description,
                   benefits: widget.benefits,

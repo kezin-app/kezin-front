@@ -28,7 +28,7 @@ class EventInvitationNotice extends StatelessWidget {
         listener: (context, state) {
           final failure = state.failure;
           if (failure == null) return;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.invitationMessage(context),
           );
@@ -40,10 +40,10 @@ class EventInvitationNotice extends StatelessWidget {
         listener: (context, state) {
           final reported = state.reportedInvitation;
           final router = context.router;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: context.l10n.invitationReported(state.caseNumber ?? ''),
-            tone: KezinSnackbarTone.success,
+            tone: DsSnackbarTone.success,
             actionLabel: reported == null
                 ? null
                 : context.l10n.invitationBlockSender,
@@ -68,32 +68,32 @@ class EventInvitationNotice extends StatelessWidget {
         final l10n = context.l10n;
         final bloc = context.read<ReceivedInvitationBloc>();
         return DecoratedBox(
-          decoration: BoxDecoration(color: context.kezinColors.surface),
+          decoration: BoxDecoration(color: context.dsColors.surface),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
-              KezinSpacing.spacing16,
-              KezinSpacing.spacing12,
-              KezinSpacing.spacing16,
+              DsSpacing.spacing16,
+              DsSpacing.spacing12,
+              DsSpacing.spacing16,
               0,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
                 Text(
                   l10n.invitationFrom(invitation.senderName),
-                  style: context.kezinTextEmphasized.titleMedium.copyWith(
-                    color: context.kezinColors.onSurface,
+                  style: context.dsTextEmphasized.titleMedium.copyWith(
+                    color: context.dsColors.onSurface,
                   ),
                 ),
                 Row(
-                  spacing: KezinSpacing.spacing8,
+                  spacing: DsSpacing.spacing8,
                   children: [
                     Expanded(
-                      child: KezinButton(
+                      child: DsButton(
                         label: l10n.invitationDecline,
-                        type: KezinButtonType.outlined,
-                        size: KezinButtonSize.small,
+                        type: DsButtonType.outlined,
+                        size: DsButtonSize.small,
                         loading:
                             state.running == ReceivedInvitationAction.decline,
                         onPressed: () => bloc.add(
@@ -102,11 +102,11 @@ class EventInvitationNotice extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: KezinButton(
+                      child: DsButton(
                         label: l10n.invitationReport,
-                        type: KezinButtonType.text,
-                        tone: KezinActionTone.destructive,
-                        size: KezinButtonSize.small,
+                        type: DsButtonType.text,
+                        tone: DsActionTone.destructive,
+                        size: DsButtonSize.small,
                         loading:
                             state.running == ReceivedInvitationAction.report,
                         onPressed: () => bloc.add(

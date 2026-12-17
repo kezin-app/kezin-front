@@ -84,11 +84,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
       body: MainTabScrollToTop(
         controller: _scrollController,
-        child: KezinRefreshIndicator(
+        child: DsRefreshIndicator(
           onRefresh: () => OwnProfileView.refresh(context),
           // The cover stays put while the page is pulled; the spinner slides
           // out of its bottom edge.
-          edgeOffset: KezinProfileHeader.coverExtent(
+          edgeOffset: ProfileHeader.coverExtent(
             MediaQuery.sizeOf(context).width,
           ),
           child: CustomScrollView(
@@ -153,15 +153,15 @@ class _SettingsFallback extends StatelessWidget {
       (bloc) => bloc.state.profile == null && bloc.state.failure != null,
     );
     if (!visible) return const SizedBox.shrink();
-    return KezinListView(
+    return DsListView(
       groups: [
-        KezinListGroup(
+        DsListGroup(
           rounded: true,
           children: [
-            KezinSettingsRow(
+            DsSettingsRow(
               title: context.l10n.profileSettings,
-              leadingIcon: KezinIcons.settings,
-              leadingTone: KezinSettingsLeadingTone.primary,
+              leadingIcon: DsIcons.settings,
+              leadingTone: DsSettingsLeadingTone.primary,
               onTap: onSettings,
             ),
           ],

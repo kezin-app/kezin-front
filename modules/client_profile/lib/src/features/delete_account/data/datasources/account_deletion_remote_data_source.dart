@@ -1,4 +1,4 @@
-import 'package:client_profile/src/features/delete_account/data/api/kezin_account_deletion_api.dart';
+import 'package:client_profile/src/features/delete_account/data/api/account_deletion_api.dart';
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_reason.dart';
 import 'package:injectable/injectable.dart';
 
@@ -14,7 +14,7 @@ class AccountDeletionRemoteDataSourceImpl
     implements AccountDeletionRemoteDataSource {
   AccountDeletionRemoteDataSourceImpl(this._api);
 
-  final KezinAccountDeletionApi _api;
+  final AccountDeletionApi _api;
 
   @override
   Future<UserDeletionPreviewResponse> preview() =>

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
-import 'package:client_feed/src/common/feed_mode/data/api/kezin_feed_mode_api.dart';
+import 'package:client_feed/src/common/feed_mode/data/api/feed_mode_api.dart';
 import 'package:client_feed/src/common/feed_mode/data/datasources/feed_mode_remote_data_source.dart';
 import 'package:client_feed/src/common/feed_mode/data/repositories/feed_mode_repository_impl.dart';
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_cache_key.dart';
@@ -376,7 +376,7 @@ void main() {
         BlocProvider.value(
           value: bloc,
           child: MaterialApp(
-            theme: KezinTheme.light(),
+            theme: DsTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
               ClientFeedLocalizations.delegate,
@@ -398,14 +398,14 @@ void main() {
       final bloc = await pump(tester);
       expect(find.text('Non-personalized feed'), findsOneWidget);
 
-      await tester.tap(find.byType(KezinSwitch));
+      await tester.tap(find.byType(DsSwitch));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
       verify(() => set(FeedMode.nonPersonalized)).called(1);
       expect(bloc.state.appliedSerial, 1);
       expect(
-        tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected,
+        tester.widget<DsSwitch>(find.byType(DsSwitch)).selected,
         isTrue,
       );
     });
@@ -418,13 +418,13 @@ void main() {
       );
       final bloc = await pump(tester);
 
-      await tester.tap(find.byType(KezinSwitch));
+      await tester.tap(find.byType(DsSwitch));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(bloc.state.appliedSerial, 0);
       expect(
-        tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected,
+        tester.widget<DsSwitch>(find.byType(DsSwitch)).selected,
         isFalse,
       );
     });

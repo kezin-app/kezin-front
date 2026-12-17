@@ -25,7 +25,7 @@ void main() {
       // The seeded fake answers after a short delay.
       await tester.pump(const Duration(seconds: 1));
       await ShellHarness.settle(tester);
-      expect(find.byType(KezinQueueTable), findsOneWidget);
+      expect(find.byType(QueueTable), findsOneWidget);
       expect(find.text('Moderation queue'), findsWidgets);
       expect(find.text('Overdue'), findsWidgets);
     });

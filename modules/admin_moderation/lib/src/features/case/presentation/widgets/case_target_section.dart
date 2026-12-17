@@ -30,8 +30,8 @@ class CaseTargetSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final target = detail.target;
     final snapshot = target.snapshot;
     final owner = target.owner;
@@ -42,30 +42,30 @@ class CaseTargetSection extends StatelessWidget {
     final eventPath = target.type == ReportTargetType.event && targetId != null
         ? AdminEventsPaths.eventOf(targetId, caseId: detail.caseId)
         : null;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseSectionTarget,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseFactTargetType,
                 value: target.type.label(l10n),
               ),
               if (snapshot != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactTargetTitle,
                   value: snapshot.title,
                 ),
               if (owner != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactTargetOwner,
                   value: owner.displayName,
                 ),
               if (snapshot != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseFactCaptured,
                   value: formatter.dateTime(snapshot.capturedAt),
                 ),
@@ -78,9 +78,9 @@ class CaseTargetSection extends StatelessWidget {
             )
           else ...[
             if (snapshot.isRemoved)
-              KezinBanner(
+              DsBanner(
                 title: l10n.caseTargetRemoved,
-                tone: KezinBannerTone.warning,
+                tone: DsBannerTone.warning,
               ),
             CaseSnapshotDetailsView(
               type: target.type,
@@ -92,7 +92,7 @@ class CaseTargetSection extends StatelessWidget {
                 header: true,
                 child: Text(
                   l10n.caseSnapshotPhotos,
-                  style: context.kezinTextEmphasized.labelLarge.copyWith(
+                  style: context.dsTextEmphasized.labelLarge.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
@@ -104,22 +104,22 @@ class CaseTargetSection extends StatelessWidget {
             ],
           ],
           Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
+            spacing: DsSpacing.spacing8,
+            runSpacing: DsSpacing.spacing8,
             children: [
               if (profilePath != null)
-                KezinButton(
+                DsButton(
                   label: l10n.caseOpenProfile,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: () => context.openAdminPath(profilePath),
                 ),
               if (eventPath != null)
-                KezinButton(
+                DsButton(
                   label: l10n.caseOpenEvent,
-                  type: KezinButtonType.outlined,
-                  size: KezinButtonSize.small,
+                  type: DsButtonType.outlined,
+                  size: DsButtonSize.small,
                   expand: false,
                   onPressed: () => context.openAdminPath(eventPath),
                 ),

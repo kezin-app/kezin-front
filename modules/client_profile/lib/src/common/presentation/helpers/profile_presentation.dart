@@ -1,7 +1,7 @@
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:shared/shared.dart';
 
-/// The attendance meter has 10 segments (`KezinAttendanceMeter`). A segment
+/// The attendance meter has 10 segments (`AttendanceMeter`). A segment
 /// fills only when its whole tenth is reached (floor), so 95 % never reads
 /// as full.
 int meterSegments(int percent) => percent.clamp(0, 100) ~/ 10;
@@ -9,11 +9,11 @@ int meterSegments(int percent) => percent.clamp(0, 100) ~/ 10;
 /// A percent from the server, kept in 0..100 for display.
 int displayPercent(int percent) => percent.clamp(0, 100);
 
-/// The reputation row of `KezinProfileStats` (BRQ-02 S2, R3, AC3), shared by
+/// The reputation row of `ProfileStats` (BRQ-02 S2, R3, AC3), shared by
 /// the own and the public profile: a dash and the note below 3 recorded
 /// events, otherwise a whole percent; the cancellations and the force majeure
 /// ones are told apart. [rateLabel] differs between the two views.
-KezinProfileReputation profileReputation(
+ProfileReputation profileReputation(
   ClientProfileLocalizations l10n, {
   required int? attendanceRatePercent,
   required int cancellations90d,
@@ -21,8 +21,8 @@ KezinProfileReputation profileReputation(
   required String rateLabel,
 }) {
   final rate = attendanceRatePercent;
-  return KezinProfileReputation(
-    rate: rate == null ? KezinRateState.pending : KezinRateState.shown,
+  return ProfileReputation(
+    rate: rate == null ? RateState.pending : RateState.shown,
     rateValue: rate == null
         ? null
         : l10n.ownProfilePercent(displayPercent(rate)),

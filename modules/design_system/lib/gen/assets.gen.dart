@@ -35,8 +35,8 @@ class $AssetsIconsGen {
   $AssetsIconsCountryFlagsGen get countryFlags =>
       const $AssetsIconsCountryFlagsGen();
 
-  /// Directory path: assets/icons/kezin
-  $AssetsIconsKezinGen get kezin => const $AssetsIconsKezinGen();
+  /// Directory path: assets/icons/ds
+  $AssetsIconsDsGen get ds => const $AssetsIconsDsGen();
 }
 
 class $AssetsIconsCountryFlagsGen {
@@ -67,172 +67,168 @@ class $AssetsIconsCountryFlagsGen {
   ];
 }
 
-class $AssetsIconsKezinGen {
-  const $AssetsIconsKezinGen();
+class $AssetsIconsDsGen {
+  const $AssetsIconsDsGen();
 
-  /// File path: assets/icons/kezin/add.svg
-  SvgGenImage get add => const SvgGenImage('assets/icons/kezin/add.svg');
+  /// File path: assets/icons/ds/add.svg
+  SvgGenImage get add => const SvgGenImage('assets/icons/ds/add.svg');
 
-  /// File path: assets/icons/kezin/arrow_back.svg
+  /// File path: assets/icons/ds/arrow_back.svg
   SvgGenImage get arrowBack =>
-      const SvgGenImage('assets/icons/kezin/arrow_back.svg');
+      const SvgGenImage('assets/icons/ds/arrow_back.svg');
 
-  /// File path: assets/icons/kezin/arrow_forward.svg
+  /// File path: assets/icons/ds/arrow_forward.svg
   SvgGenImage get arrowForward =>
-      const SvgGenImage('assets/icons/kezin/arrow_forward.svg');
+      const SvgGenImage('assets/icons/ds/arrow_forward.svg');
 
-  /// File path: assets/icons/kezin/bell.svg
-  SvgGenImage get bell => const SvgGenImage('assets/icons/kezin/bell.svg');
+  /// File path: assets/icons/ds/bell.svg
+  SvgGenImage get bell => const SvgGenImage('assets/icons/ds/bell.svg');
 
-  /// File path: assets/icons/kezin/bookmark.svg
-  SvgGenImage get bookmark =>
-      const SvgGenImage('assets/icons/kezin/bookmark.svg');
+  /// File path: assets/icons/ds/bookmark.svg
+  SvgGenImage get bookmark => const SvgGenImage('assets/icons/ds/bookmark.svg');
 
-  /// File path: assets/icons/kezin/bookmark_filled.svg
+  /// File path: assets/icons/ds/bookmark_filled.svg
   SvgGenImage get bookmarkFilled =>
-      const SvgGenImage('assets/icons/kezin/bookmark_filled.svg');
+      const SvgGenImage('assets/icons/ds/bookmark_filled.svg');
 
-  /// File path: assets/icons/kezin/camera.svg
-  SvgGenImage get camera => const SvgGenImage('assets/icons/kezin/camera.svg');
+  /// File path: assets/icons/ds/camera.svg
+  SvgGenImage get camera => const SvgGenImage('assets/icons/ds/camera.svg');
 
-  /// File path: assets/icons/kezin/chart.svg
-  SvgGenImage get chart => const SvgGenImage('assets/icons/kezin/chart.svg');
+  /// File path: assets/icons/ds/chart.svg
+  SvgGenImage get chart => const SvgGenImage('assets/icons/ds/chart.svg');
 
-  /// File path: assets/icons/kezin/chats_filled.svg
+  /// File path: assets/icons/ds/chats_filled.svg
   SvgGenImage get chatsFilled =>
-      const SvgGenImage('assets/icons/kezin/chats_filled.svg');
+      const SvgGenImage('assets/icons/ds/chats_filled.svg');
 
-  /// File path: assets/icons/kezin/chats_outline.svg
+  /// File path: assets/icons/ds/chats_outline.svg
   SvgGenImage get chatsOutline =>
-      const SvgGenImage('assets/icons/kezin/chats_outline.svg');
+      const SvgGenImage('assets/icons/ds/chats_outline.svg');
 
-  /// File path: assets/icons/kezin/check.svg
-  SvgGenImage get check => const SvgGenImage('assets/icons/kezin/check.svg');
+  /// File path: assets/icons/ds/check.svg
+  SvgGenImage get check => const SvgGenImage('assets/icons/ds/check.svg');
 
-  /// File path: assets/icons/kezin/clock.svg
-  SvgGenImage get clock => const SvgGenImage('assets/icons/kezin/clock.svg');
+  /// File path: assets/icons/ds/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/icons/ds/clock.svg');
 
-  /// File path: assets/icons/kezin/close.svg
-  SvgGenImage get close => const SvgGenImage('assets/icons/kezin/close.svg');
+  /// File path: assets/icons/ds/close.svg
+  SvgGenImage get close => const SvgGenImage('assets/icons/ds/close.svg');
 
-  /// File path: assets/icons/kezin/error.svg
-  SvgGenImage get error => const SvgGenImage('assets/icons/kezin/error.svg');
+  /// File path: assets/icons/ds/error.svg
+  SvgGenImage get error => const SvgGenImage('assets/icons/ds/error.svg');
 
-  /// File path: assets/icons/kezin/expand_less.svg
+  /// File path: assets/icons/ds/expand_less.svg
   SvgGenImage get expandLess =>
-      const SvgGenImage('assets/icons/kezin/expand_less.svg');
+      const SvgGenImage('assets/icons/ds/expand_less.svg');
 
-  /// File path: assets/icons/kezin/expand_more.svg
+  /// File path: assets/icons/ds/expand_more.svg
   SvgGenImage get expandMore =>
-      const SvgGenImage('assets/icons/kezin/expand_more.svg');
+      const SvgGenImage('assets/icons/ds/expand_more.svg');
 
-  /// File path: assets/icons/kezin/feed_filled.svg
+  /// File path: assets/icons/ds/feed_filled.svg
   SvgGenImage get feedFilled =>
-      const SvgGenImage('assets/icons/kezin/feed_filled.svg');
+      const SvgGenImage('assets/icons/ds/feed_filled.svg');
 
-  /// File path: assets/icons/kezin/feed_outline.svg
+  /// File path: assets/icons/ds/feed_outline.svg
   SvgGenImage get feedOutline =>
-      const SvgGenImage('assets/icons/kezin/feed_outline.svg');
+      const SvgGenImage('assets/icons/ds/feed_outline.svg');
 
-  /// File path: assets/icons/kezin/filter.svg
-  SvgGenImage get filter => const SvgGenImage('assets/icons/kezin/filter.svg');
+  /// File path: assets/icons/ds/filter.svg
+  SvgGenImage get filter => const SvgGenImage('assets/icons/ds/filter.svg');
 
-  /// File path: assets/icons/kezin/image.svg
-  SvgGenImage get image => const SvgGenImage('assets/icons/kezin/image.svg');
+  /// File path: assets/icons/ds/image.svg
+  SvgGenImage get image => const SvgGenImage('assets/icons/ds/image.svg');
 
-  /// File path: assets/icons/kezin/info.svg
-  SvgGenImage get info => const SvgGenImage('assets/icons/kezin/info.svg');
+  /// File path: assets/icons/ds/info.svg
+  SvgGenImage get info => const SvgGenImage('assets/icons/ds/info.svg');
 
-  /// File path: assets/icons/kezin/map_pin.svg
-  SvgGenImage get mapPin => const SvgGenImage('assets/icons/kezin/map_pin.svg');
+  /// File path: assets/icons/ds/map_pin.svg
+  SvgGenImage get mapPin => const SvgGenImage('assets/icons/ds/map_pin.svg');
 
-  /// File path: assets/icons/kezin/menu.svg
-  SvgGenImage get menu => const SvgGenImage('assets/icons/kezin/menu.svg');
+  /// File path: assets/icons/ds/menu.svg
+  SvgGenImage get menu => const SvgGenImage('assets/icons/ds/menu.svg');
 
-  /// File path: assets/icons/kezin/more_vert.svg
+  /// File path: assets/icons/ds/more_vert.svg
   SvgGenImage get moreVert =>
-      const SvgGenImage('assets/icons/kezin/more_vert.svg');
+      const SvgGenImage('assets/icons/ds/more_vert.svg');
 
-  /// File path: assets/icons/kezin/offline.svg
-  SvgGenImage get offline =>
-      const SvgGenImage('assets/icons/kezin/offline.svg');
+  /// File path: assets/icons/ds/offline.svg
+  SvgGenImage get offline => const SvgGenImage('assets/icons/ds/offline.svg');
 
-  /// File path: assets/icons/kezin/open_in_new.svg
+  /// File path: assets/icons/ds/open_in_new.svg
   SvgGenImage get openInNew =>
-      const SvgGenImage('assets/icons/kezin/open_in_new.svg');
+      const SvgGenImage('assets/icons/ds/open_in_new.svg');
 
-  /// File path: assets/icons/kezin/pencil.svg
-  SvgGenImage get pencil => const SvgGenImage('assets/icons/kezin/pencil.svg');
+  /// File path: assets/icons/ds/pencil.svg
+  SvgGenImage get pencil => const SvgGenImage('assets/icons/ds/pencil.svg');
 
-  /// File path: assets/icons/kezin/person.svg
-  SvgGenImage get person => const SvgGenImage('assets/icons/kezin/person.svg');
+  /// File path: assets/icons/ds/person.svg
+  SvgGenImage get person => const SvgGenImage('assets/icons/ds/person.svg');
 
-  /// File path: assets/icons/kezin/plans_filled.svg
+  /// File path: assets/icons/ds/plans_filled.svg
   SvgGenImage get plansFilled =>
-      const SvgGenImage('assets/icons/kezin/plans_filled.svg');
+      const SvgGenImage('assets/icons/ds/plans_filled.svg');
 
-  /// File path: assets/icons/kezin/plans_outline.svg
+  /// File path: assets/icons/ds/plans_outline.svg
   SvgGenImage get plansOutline =>
-      const SvgGenImage('assets/icons/kezin/plans_outline.svg');
+      const SvgGenImage('assets/icons/ds/plans_outline.svg');
 
-  /// File path: assets/icons/kezin/profile_filled.svg
+  /// File path: assets/icons/ds/profile_filled.svg
   SvgGenImage get profileFilled =>
-      const SvgGenImage('assets/icons/kezin/profile_filled.svg');
+      const SvgGenImage('assets/icons/ds/profile_filled.svg');
 
-  /// File path: assets/icons/kezin/profile_outline.svg
+  /// File path: assets/icons/ds/profile_outline.svg
   SvgGenImage get profileOutline =>
-      const SvgGenImage('assets/icons/kezin/profile_outline.svg');
+      const SvgGenImage('assets/icons/ds/profile_outline.svg');
 
-  /// File path: assets/icons/kezin/remove.svg
-  SvgGenImage get remove => const SvgGenImage('assets/icons/kezin/remove.svg');
+  /// File path: assets/icons/ds/remove.svg
+  SvgGenImage get remove => const SvgGenImage('assets/icons/ds/remove.svg');
 
-  /// File path: assets/icons/kezin/search.svg
-  SvgGenImage get search => const SvgGenImage('assets/icons/kezin/search.svg');
+  /// File path: assets/icons/ds/search.svg
+  SvgGenImage get search => const SvgGenImage('assets/icons/ds/search.svg');
 
-  /// File path: assets/icons/kezin/settings.svg
-  SvgGenImage get settings =>
-      const SvgGenImage('assets/icons/kezin/settings.svg');
+  /// File path: assets/icons/ds/settings.svg
+  SvgGenImage get settings => const SvgGenImage('assets/icons/ds/settings.svg');
 
-  /// File path: assets/icons/kezin/status_empty.svg
+  /// File path: assets/icons/ds/status_empty.svg
   SvgGenImage get statusEmpty =>
-      const SvgGenImage('assets/icons/kezin/status_empty.svg');
+      const SvgGenImage('assets/icons/ds/status_empty.svg');
 
-  /// File path: assets/icons/kezin/status_error.svg
+  /// File path: assets/icons/ds/status_error.svg
   SvgGenImage get statusError =>
-      const SvgGenImage('assets/icons/kezin/status_error.svg');
+      const SvgGenImage('assets/icons/ds/status_error.svg');
 
-  /// File path: assets/icons/kezin/status_loading.svg
+  /// File path: assets/icons/ds/status_loading.svg
   SvgGenImage get statusLoading =>
-      const SvgGenImage('assets/icons/kezin/status_loading.svg');
+      const SvgGenImage('assets/icons/ds/status_loading.svg');
 
-  /// File path: assets/icons/kezin/status_offline.svg
+  /// File path: assets/icons/ds/status_offline.svg
   SvgGenImage get statusOffline =>
-      const SvgGenImage('assets/icons/kezin/status_offline.svg');
+      const SvgGenImage('assets/icons/ds/status_offline.svg');
 
-  /// File path: assets/icons/kezin/status_success.svg
+  /// File path: assets/icons/ds/status_success.svg
   SvgGenImage get statusSuccess =>
-      const SvgGenImage('assets/icons/kezin/status_success.svg');
+      const SvgGenImage('assets/icons/ds/status_success.svg');
 
-  /// File path: assets/icons/kezin/text.svg
-  SvgGenImage get text => const SvgGenImage('assets/icons/kezin/text.svg');
+  /// File path: assets/icons/ds/text.svg
+  SvgGenImage get text => const SvgGenImage('assets/icons/ds/text.svg');
 
-  /// File path: assets/icons/kezin/trash.svg
-  SvgGenImage get trash => const SvgGenImage('assets/icons/kezin/trash.svg');
+  /// File path: assets/icons/ds/trash.svg
+  SvgGenImage get trash => const SvgGenImage('assets/icons/ds/trash.svg');
 
-  /// File path: assets/icons/kezin/venus.svg
-  SvgGenImage get venus => const SvgGenImage('assets/icons/kezin/venus.svg');
+  /// File path: assets/icons/ds/venus.svg
+  SvgGenImage get venus => const SvgGenImage('assets/icons/ds/venus.svg');
 
-  /// File path: assets/icons/kezin/visibility.svg
+  /// File path: assets/icons/ds/visibility.svg
   SvgGenImage get visibility =>
-      const SvgGenImage('assets/icons/kezin/visibility.svg');
+      const SvgGenImage('assets/icons/ds/visibility.svg');
 
-  /// File path: assets/icons/kezin/visibility_off.svg
+  /// File path: assets/icons/ds/visibility_off.svg
   SvgGenImage get visibilityOff =>
-      const SvgGenImage('assets/icons/kezin/visibility_off.svg');
+      const SvgGenImage('assets/icons/ds/visibility_off.svg');
 
-  /// File path: assets/icons/kezin/warning.svg
-  SvgGenImage get warning =>
-      const SvgGenImage('assets/icons/kezin/warning.svg');
+  /// File path: assets/icons/ds/warning.svg
+  SvgGenImage get warning => const SvgGenImage('assets/icons/ds/warning.svg');
 
   /// List of all assets
   List<SvgGenImage> get values => [

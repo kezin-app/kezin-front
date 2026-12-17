@@ -34,28 +34,28 @@ class CasePartyCasesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final counts = history;
-    return KezinCaseSection(
+    return CaseSection(
       title: title,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (counts != null)
-            KezinCaseFacts(
+            CaseFacts(
               facts: [
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseHistoryFiled,
                   value: context.formatCount(counts.reportsFiled),
                 ),
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseHistoryBadFaith,
                   value: context.formatCount(counts.reportsFiledBadFaith),
                 ),
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseHistoryAgainst,
                   value: context.formatCount(counts.casesAgainst),
                 ),
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseHistoryActions,
                   value: context.formatCount(counts.actionsLast12Months),
                 ),

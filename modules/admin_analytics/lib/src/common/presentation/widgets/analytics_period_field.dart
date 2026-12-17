@@ -24,7 +24,7 @@ class AnalyticsPeriodField extends StatelessWidget {
     final l10n = context.l10n;
     final last = today ?? DateTime.now();
     final lastDay = DateTime(last.year, last.month, last.day);
-    return KezinDateRangeField(
+    return DsDateRangeField(
       label: l10n.analyticsPeriodLabel,
       value: period.isValid
           ? DateTimeRange(start: period.from, end: period.to)

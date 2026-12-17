@@ -28,30 +28,30 @@ class InvitationFileDecisionSection extends StatelessWidget {
     final l10n = context.l10n;
     final file = opened.file;
     final automated = file.activeAutomatedCooldown;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.inviteFileSectionDecision,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           if (file.isOpen && automated != null)
-            KezinBanner(
-              tone: KezinBannerTone.warning,
+            DsBanner(
+              tone: DsBannerTone.warning,
               title: l10n.inviteFileAutomatedTitle,
               message: l10n.inviteFileAutomatedMessage(
                 formatter.dateTime(automated.until),
               ),
             ),
           if (!file.isOpen)
-            KezinBanner(title: l10n.inviteFileDecisionDecided)
+            DsBanner(title: l10n.inviteFileDecisionDecided)
           else if (!opened.canAct)
-            KezinBanner(title: l10n.inviteFileDecisionReadOnly),
+            DsBanner(title: l10n.inviteFileDecisionReadOnly),
           if (file.isOpen && opened.canAct)
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
+              child: DsButton(
                 label: l10n.inviteFileDecideButton,
-                size: KezinButtonSize.small,
+                size: DsButtonSize.small,
                 expand: false,
                 onPressed: () => unawaited(
                   InvitationFileDecisionDialog.show(context, file: file),

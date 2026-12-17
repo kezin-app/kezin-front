@@ -35,8 +35,8 @@ class CaseAppealSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    final text = context.kezinText;
+    final scheme = context.dsColors;
+    final text = context.dsText;
     final detail = opened.detail;
     final subject = detail.appealSubject;
     final description = detail.description;
@@ -44,11 +44,11 @@ class CaseAppealSection extends StatelessWidget {
     final originalCaseId = subject?.caseId;
     final actionId = subject?.moderationActionId;
     final decidedBy = subject?.decidedBy;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.caseAppealTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           Text(
             description ?? l10n.caseAppealNoText,
@@ -58,20 +58,20 @@ class CaseAppealSection extends StatelessWidget {
                   : scheme.onSurface,
             ),
           ),
-          KezinCaseFacts(
+          CaseFacts(
             facts: [
               if (subject != null) ...[
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseAppealFactSubject,
                   value: subject.type.label(l10n),
                 ),
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseAppealFactDecidedBy,
                   value: decidedBy?.displayName ?? l10n.caseAppealDecidedByNone,
                 ),
               ],
               if (outcome != null)
-                KezinCaseFact(
+                CaseFact(
                   label: l10n.caseAppealFactOutcome,
                   value: outcome.label(l10n),
                 ),
@@ -92,23 +92,23 @@ class CaseAppealSection extends StatelessWidget {
           if (originalCaseId != null ||
               (opened.canAct && detail.canDecideAppeal))
             Wrap(
-              spacing: KezinSpacing.spacing8,
-              runSpacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
+              runSpacing: DsSpacing.spacing8,
               children: [
                 if (opened.canAct && detail.canDecideAppeal)
-                  KezinButton(
+                  DsButton(
                     label: l10n.caseAppealDecideButton,
-                    size: KezinButtonSize.small,
+                    size: DsButtonSize.small,
                     expand: false,
                     onPressed: () => unawaited(
                       CaseAppealDialog.show(context, detail: detail),
                     ),
                   ),
                 if (originalCaseId != null)
-                  KezinButton(
+                  DsButton(
                     label: l10n.caseAppealOpenOriginal,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
+                    type: DsButtonType.outlined,
+                    size: DsButtonSize.small,
                     expand: false,
                     onPressed: () => context.openAdminPath(
                       AdminModerationPaths.caseOf(originalCaseId),

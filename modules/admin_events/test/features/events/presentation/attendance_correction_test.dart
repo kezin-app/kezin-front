@@ -112,7 +112,7 @@ void main() {
   }
 
   Finder inDialog(Finder finder) =>
-      find.descendant(of: find.byType(KezinDialog<bool>), matching: finder);
+      find.descendant(of: find.byType(DsDialog<bool>), matching: finder);
 
   Finder reasonField() => inDialog(find.byType(EditableText));
 
@@ -121,7 +121,7 @@ void main() {
           as AttendanceCorrectionRequest;
 
   Future<void> openAdd(WidgetTester tester) async {
-    await tester.tap(find.widgetWithText(KezinButton, 'Add record'));
+    await tester.tap(find.widgetWithText(DsButton, 'Add record'));
     await settle(tester);
   }
 
@@ -131,7 +131,7 @@ void main() {
     String label,
   ) async {
     await tester.enterText(reasonField(), reason);
-    await tester.tap(inDialog(find.widgetWithText(KezinButton, label)));
+    await tester.tap(inDialog(find.widgetWithText(DsButton, label)));
     await settle(tester);
   }
 
@@ -140,11 +140,11 @@ void main() {
   ) async {
     await pump(tester);
 
-    expect(find.widgetWithText(KezinButton, 'Add record'), findsOneWidget);
-    expect(find.widgetWithText(KezinButton, 'Remove record'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Add record'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Remove record'), findsOneWidget);
     expect(find.text('Actions'), findsOneWidget);
     // The Organizer's automatic record has none: two participants, two buttons.
-    expect(find.byType(KezinButton), findsNWidgets(2 + _extraButtons));
+    expect(find.byType(DsButton), findsNWidgets(2 + _extraButtons));
   });
 
   testWidgets('a read-only tab has no controls', (tester) async {
@@ -158,8 +158,8 @@ void main() {
     );
     await pump(tester);
 
-    expect(find.widgetWithText(KezinButton, 'Add record'), findsNothing);
-    expect(find.widgetWithText(KezinButton, 'Remove record'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Add record'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Remove record'), findsNothing);
     expect(find.text('Actions'), findsNothing);
   });
 
@@ -169,12 +169,12 @@ void main() {
     await pump(tester);
 
     await openAdd(tester);
-    await tester.tap(inDialog(find.widgetWithText(KezinButton, 'Add record')));
+    await tester.tap(inDialog(find.widgetWithText(DsButton, 'Add record')));
     await settle(tester);
 
     verifyNever(() => create(any()));
     expect(find.text('Write a reason of 5 to 500 characters.'), findsOneWidget);
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     // The tab is unchanged.
     expect(find.text('Record added.'), findsNothing);
     verify(() => attendance('event-1')).called(1);
@@ -200,7 +200,7 @@ void main() {
     expect(request.eventId, 'event-1');
     expect(request.reason, 'The Organizer confirmed by message.');
     expect(request.caseId, isNull);
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text('Record added.'), findsOneWidget);
   });
 
@@ -237,7 +237,7 @@ void main() {
       expect(reads, 2);
       expect(find.text('Not recorded'), findsNothing);
       expect(find.text('Recorded'), findsWidgets);
-      expect(find.widgetWithText(KezinButton, 'Add record'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Add record'), findsNothing);
     },
   );
 
@@ -247,7 +247,7 @@ void main() {
     when(() => create(any())).thenAnswer((_) async => Right(_tab()));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Remove record'));
+    await tester.tap(find.widgetWithText(DsButton, 'Remove record'));
     await settle(tester);
     expect(find.text('Remove the record of Ainur Z.'), findsOneWidget);
     await saveWith(
@@ -280,7 +280,7 @@ void main() {
   testWidgets('the moderator returns to the case from the tab', (tester) async {
     await pump(tester, caseId: 'case-77');
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Return to the case'));
+    await tester.tap(find.widgetWithText(DsButton, 'Return to the case'));
     await settle(tester);
 
     expect(openedPaths, [AdminModerationPaths.caseOf('case-77')]);
@@ -318,7 +318,7 @@ void main() {
         'Add record',
       );
 
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
       expect(find.text(entry.value.$2), findsOneWidget);
       expect(find.text('The record was not changed'), findsOneWidget);
     });
@@ -366,7 +366,7 @@ void main() {
         'Add record',
       );
 
-      expect(find.byType(KezinDialog<bool>), findsNothing);
+      expect(find.byType(DsDialog<bool>), findsNothing);
       expect(find.text(entry.value), findsOneWidget);
       verify(() => attendance('event-1')).called(2);
     });
@@ -376,11 +376,11 @@ void main() {
     await pump(tester);
 
     await openAdd(tester);
-    await tester.tap(inDialog(find.widgetWithText(KezinButton, 'Cancel')));
+    await tester.tap(inDialog(find.widgetWithText(DsButton, 'Cancel')));
     await settle(tester);
 
     verifyNever(() => create(any()));
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
   });
 
   testWidgets('a correction entry has no edit or delete control', (
@@ -403,7 +403,7 @@ void main() {
 
     expect(find.textContaining('Added · '), findsOneWidget);
     for (final label in ['Edit', 'Delete', 'Edit correction']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
   });
 }

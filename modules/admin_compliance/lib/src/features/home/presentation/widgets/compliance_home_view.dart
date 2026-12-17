@@ -27,14 +27,14 @@ class ComplianceHomeView extends StatelessWidget {
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
+            spacing: DsSpacing.spacing24,
             children: [
-              KezinAdminPageHeader(
+              AdminPageHeader(
                 title: l10n.complianceHomeTitle,
                 description: l10n.complianceHomeDescription,
               ),
               if (state.status.isSuccess && state.entries.isEmpty)
-                KezinStateView(
+                DsStateView(
                   illustration: StatusIllustration.empty,
                   title: l10n.complianceHomeEmptyTitle,
                   description: l10n.complianceHomeEmptyDescription,
@@ -59,18 +59,16 @@ class ComplianceEntryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final columns = constraints.maxWidth >= KezinSize.breakpointExpanded
-          ? 3
-          : 2;
+      final columns = constraints.maxWidth >= DsSize.breakpointExpanded ? 3 : 2;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: DsSpacing.spacing16,
         children: [
           for (var start = 0; start < entries.length; start += columns)
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing16,
+                spacing: DsSpacing.spacing16,
                 children: [
                   for (var i = start; i < start + columns; i++)
                     Expanded(
@@ -97,31 +95,31 @@ class ComplianceEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
-    return KezinCard(
-      appearance: KezinContainerAppearance.outlined,
+    final scheme = context.dsColors;
+    return DsCard(
+      appearance: DsContainerAppearance.outlined,
       semanticLabel: l10n.complianceHomeOpenSemantics(entry.title(l10n)),
       onTap: () => context.router.push(entry.route),
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing8,
+              spacing: DsSpacing.spacing8,
               children: [
-                Text(entry.title(l10n), style: context.kezinText.titleMedium),
+                Text(entry.title(l10n), style: context.dsText.titleMedium),
                 Text(
                   entry.description(l10n),
-                  style: context.kezinText.bodyMedium?.copyWith(
+                  style: context.dsText.bodyMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
               ],
             ),
           ),
-          KezinIcon(KezinIcons.arrowForward, color: scheme.onSurfaceVariant),
+          DsIcon(DsIcons.arrowForward, color: scheme.onSurfaceVariant),
         ],
       ),
     );

@@ -56,8 +56,8 @@ class AccountRestrictedScreen extends StatelessWidget {
         body: Column(
           children: [
             Expanded(
-              child: KezinAnswerPage(
-                status: KezinAnswerPageStatus.error,
+              child: DsAnswerPage(
+                status: DsAnswerPageStatus.error,
                 illustration: AccountStatusIllustration.blocked,
                 title: banned
                     ? l10n.accountRestrictedBannedTitle
@@ -85,10 +85,10 @@ class AccountRestrictedScreen extends StatelessWidget {
             SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: KezinSpacing.spacing8),
-                child: KezinButton(
+                padding: const EdgeInsets.only(bottom: DsSpacing.spacing8),
+                child: DsButton(
                   label: l10n.accountRestrictedCheckAgain,
-                  type: KezinButtonType.text,
+                  type: DsButtonType.text,
                   onPressed: () => _checkAgain(context),
                 ),
               ),

@@ -72,7 +72,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: _delegates,
         supportedLocales: AdminModerationLocalizations.supportedLocales,

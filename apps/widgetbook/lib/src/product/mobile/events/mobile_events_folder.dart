@@ -1,5 +1,5 @@
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/product/common/product_filters_pickers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_mobile.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -43,18 +43,16 @@ abstract final class MobileEventsFolder {
   static WidgetbookComponent _qrScanner() => WidgetbookComponent(
     name: 'QRScanner',
     useCases: [
-      for (final state in KezinQrScannerState.values)
+      for (final state in QrScannerState.values)
         WidgetbookUseCase(
           name: _variant(state),
           builder: (context) => ActionStage(
             width: _width(context, ProductFiltersPickers.mobileWidths),
             child: SizedBox(
               height: scannerHeight,
-              child: KezinQrScannerFrame(
+              child: QrScannerFrame(
                 state: state,
-                hint: state == KezinQrScannerState.scanning
-                    ? scanHint
-                    : checkHint,
+                hint: state == QrScannerState.scanning ? scanHint : checkHint,
               ),
             ),
           ),

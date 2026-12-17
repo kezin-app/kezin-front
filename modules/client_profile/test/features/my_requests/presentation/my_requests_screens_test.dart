@@ -45,7 +45,7 @@ Widget _app({
   List<RepositoryProvider<dynamic>> providers = const [],
 }) => MaterialApp(
   locale: Locale(locale),
-  theme: KezinTheme.light(),
+  theme: DsTheme.light(),
   localizationsDelegates: const [
     ...GlobalMaterialLocalizations.delegates,
     ClientProfileLocalizations.delegate,
@@ -253,7 +253,7 @@ void main() {
       expect(find.text('No active requests'), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(KezinAnswerPage),
+          of: find.byType(DsAnswerPage),
           matching: find.textContaining('data exports'),
         ),
         findsOneWidget,
@@ -310,7 +310,7 @@ void main() {
       );
 
       expect(find.text('No connection'), findsOneWidget);
-      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+      final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
       expect(page.primaryActionLoading, isTrue);
     });
 
@@ -450,7 +450,7 @@ void main() {
         ),
       );
 
-      expect(find.byType(KezinButton), findsNothing);
+      expect(find.byType(DsButton), findsNothing);
     });
 
     testWidgets('Download runs its use case with the export and reloads the '
@@ -471,7 +471,7 @@ void main() {
       );
 
       expect(find.textContaining('Available until'), findsOneWidget);
-      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.tap(find.widgetWithText(DsButton, 'Download'));
       await tester.pump();
       await tester.pump();
 
@@ -493,7 +493,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.tap(find.widgetWithText(DsButton, 'Download'));
       await tester.pump();
       await tester.pump();
 
@@ -512,7 +512,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.tap(find.widgetWithText(DsButton, 'Download'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
@@ -534,8 +534,8 @@ void main() {
         ),
       );
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
-      await tester.tap(find.widgetWithText(KezinButton, 'Cancel request'));
+      await tester.tap(find.widgetWithText(DsButton, 'Download'));
+      await tester.tap(find.widgetWithText(DsButton, 'Cancel request'));
       await tester.pump();
 
       verifyNever(() => download(any()));
@@ -572,7 +572,7 @@ void main() {
       );
 
       expect(find.text('No connection'), findsOneWidget);
-      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+      final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
       expect(page.primaryActionLoading, isTrue);
     });
   });

@@ -107,7 +107,7 @@ void main() {
     addTearDown(read.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: _delegates,
         supportedLocales: AdminModerationLocalizations.supportedLocales,
@@ -156,22 +156,22 @@ void main() {
   ) async {
     await pump(tester);
     // Two case alerts (one already read) lead to their case.
-    expect(find.widgetWithText(KezinButton, 'Open case'), findsNWidgets(2));
+    expect(find.widgetWithText(DsButton, 'Open case'), findsNWidgets(2));
     expect(
-      find.widgetWithText(KezinButton, 'Open user count'),
+      find.widgetWithText(DsButton, 'Open user count'),
       findsOneWidget,
     );
     // The incident alert has no link for this role: no "Open incident".
-    expect(find.widgetWithText(KezinButton, 'Open incident'), findsNothing);
+    expect(find.widgetWithText(DsButton, 'Open incident'), findsNothing);
     // It is unread, so it offers "Mark as read" instead.
-    expect(find.widgetWithText(KezinButton, 'Mark as read'), findsOneWidget);
+    expect(find.widgetWithText(DsButton, 'Mark as read'), findsOneWidget);
   });
 
   testWidgets('opening an alert marks it read and opens its link', (
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Open case').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Open case').first);
     await _settle(tester);
     verify(() => mark('alert-1')).called(1);
     expect(opened, [AdminModerationPaths.caseOf('case-C-1')]);
@@ -181,7 +181,7 @@ void main() {
 
   testWidgets('opening the user count alert opens the counter', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Open user count'));
+    await tester.tap(find.widgetWithText(DsButton, 'Open user count'));
     await _settle(tester);
     verify(() => mark('alert-2')).called(1);
     expect(opened, [AdminAnalyticsPaths.userCounts]);
@@ -189,7 +189,7 @@ void main() {
 
   testWidgets('mark as read marks without opening anything', (tester) async {
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Mark as read'));
+    await tester.tap(find.widgetWithText(DsButton, 'Mark as read'));
     await _settle(tester);
     verify(() => mark('alert-3')).called(1);
     expect(opened, isEmpty);
@@ -217,7 +217,7 @@ void main() {
       ),
     );
     await pump(tester);
-    await tester.tap(find.widgetWithText(KezinButton, 'Open case').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Open case').first);
     await _settle(tester);
     expect(find.text('This alert was not found.'), findsOneWidget);
     expect(opened, isEmpty);

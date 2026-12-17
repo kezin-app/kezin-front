@@ -30,34 +30,34 @@ class InviteUsersView extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                padding: const EdgeInsets.all(DsSpacing.spacing16),
                 children: [
                   if (cooldown != null)
                     _CooldownNotice(cooldown: cooldown, onAppeal: onAppeal)
                   else if (quota != null)
                     _QuotaNotice(quota: quota)
                   else if (state.quotaFailure != null)
-                    KezinButton(
+                    DsButton(
                       label: l10n.privateLinkRetry,
-                      type: KezinButtonType.text,
+                      type: DsButtonType.text,
                       onPressed: () => context.read<InviteUsersBloc>().add(
                         const InviteUsersEvent.started(),
                       ),
                     ),
-                  const SizedBox(height: KezinSpacing.spacing16),
-                  KezinTextField(
+                  const SizedBox(height: DsSpacing.spacing16),
+                  DsTextField(
                     label: l10n.inviteSearchLabel,
                     placeholder: l10n.inviteSearchPlaceholder,
                     helperText: l10n.inviteSearchHelper,
                     showClearButton: true,
                     availability: cooldown == null
-                        ? KezinFieldAvailability.enabled
-                        : KezinFieldAvailability.disabled,
+                        ? DsFieldAvailability.enabled
+                        : DsFieldAvailability.disabled,
                     onChanged: (value) => context.read<InviteUsersBloc>().add(
                       InviteUsersEvent.queryChanged(value),
                     ),
                   ),
-                  const SizedBox(height: KezinSpacing.spacing8),
+                  const SizedBox(height: DsSpacing.spacing8),
                   if (state.searchFailure != null)
                     Text(l10n.privateLinkErrorGeneric)
                   else if (state.query.trim().isNotEmpty &&
@@ -65,8 +65,8 @@ class InviteUsersView extends StatelessWidget {
                       state.candidates.isEmpty)
                     Text(
                       l10n.inviteNobodyFound,
-                      style: context.kezinText.bodyMedium?.copyWith(
-                        color: context.kezinColors.onSurfaceVariant,
+                      style: context.dsText.bodyMedium?.copyWith(
+                        color: context.dsColors.onSurfaceVariant,
                       ),
                     )
                   else
@@ -80,12 +80,12 @@ class InviteUsersView extends StatelessWidget {
               ),
             ),
             DecoratedBox(
-              decoration: BoxDecoration(color: context.kezinColors.surface),
+              decoration: BoxDecoration(color: context.dsColors.surface),
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                  child: KezinButton(
+                  padding: const EdgeInsets.all(DsSpacing.spacing16),
+                  child: DsButton(
                     label: state.selected.isEmpty
                         ? l10n.inviteSend
                         : l10n.inviteSendCount(state.selected.length),
@@ -116,8 +116,8 @@ class _QuotaNotice extends StatelessWidget {
     quota.remainingToday > 0
         ? context.l10n.inviteRemaining(quota.remainingToday, quota.dailyLimit)
         : context.l10n.inviteNoneLeft(quota.dailyLimit),
-    style: context.kezinText.bodyMedium?.copyWith(
-      color: context.kezinColors.onSurfaceVariant,
+    style: context.dsText.bodyMedium?.copyWith(
+      color: context.dsColors.onSurfaceVariant,
     ),
   );
 }
@@ -134,30 +134,30 @@ class _CooldownNotice extends StatelessWidget {
     final until = almatyWallTime(cooldown.until);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         Text(
           l10n.inviteRestricted,
-          style: context.kezinTextEmphasized.titleMedium.copyWith(
-            color: context.kezinColors.onSurface,
+          style: context.dsTextEmphasized.titleMedium.copyWith(
+            color: context.dsColors.onSurface,
           ),
         ),
         Text(
           cooldown.reason,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         Text(
           l10n.inviteRestrictedUntil(until),
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         if (cooldown.appealable)
-          KezinButton(
+          DsButton(
             label: l10n.eventActionAppeal,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             onPressed: () => onAppeal(cooldown.decisionId),
           ),
       ],
@@ -181,18 +181,18 @@ class _CandidateRow extends StatelessWidget {
     final l10n = context.l10n;
     final url = candidate.avatarUrl;
     return Row(
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
-        KezinAvatar(
+        DsAvatar(
           name: candidate.displayName,
           image: resolveMediaImage(url),
           excludeFromSemantics: true,
         ),
         Expanded(
-          child: KezinCheckbox(
+          child: DsCheckbox(
             selection: selected
-                ? KezinCheckboxSelection.checked
-                : KezinCheckboxSelection.unchecked,
+                ? DsCheckboxSelection.checked
+                : DsCheckboxSelection.unchecked,
             label: candidate.displayName,
             description: candidate.alreadyMember
                 ? l10n.inviteAlreadyGoing
@@ -200,8 +200,8 @@ class _CandidateRow extends StatelessWidget {
                 ? l10n.inviteAlreadyInvited
                 : null,
             availability: enabled
-                ? KezinFieldAvailability.enabled
-                : KezinFieldAvailability.disabled,
+                ? DsFieldAvailability.enabled
+                : DsFieldAvailability.disabled,
             onChanged: (_) => context.read<InviteUsersBloc>().add(
               InviteUsersEvent.toggled(candidate.userId),
             ),

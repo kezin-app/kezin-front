@@ -22,29 +22,29 @@ class FeedFewEventsBlock extends StatelessWidget {
     final onWidenFilters = this.onWidenFilters;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Semantics(
           header: true,
           child: Text(
             l10n.feedFewTitle,
             textAlign: TextAlign.center,
-            style: context.kezinText.titleMedium,
+            style: context.dsText.titleMedium,
           ),
         ),
         Text(
           l10n.feedFewDescription,
           textAlign: TextAlign.center,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+          style: context.dsText.bodyMedium?.copyWith(
+            color: context.dsColors.onSurfaceVariant,
           ),
         ),
         if (onCreateEvent != null)
-          KezinButton(label: l10n.feedCreateEvent, onPressed: onCreateEvent),
+          DsButton(label: l10n.feedCreateEvent, onPressed: onCreateEvent),
         if (onWidenFilters != null)
-          KezinButton(
+          DsButton(
             label: l10n.feedWidenFilters,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             onPressed: onWidenFilters,
           ),
       ],

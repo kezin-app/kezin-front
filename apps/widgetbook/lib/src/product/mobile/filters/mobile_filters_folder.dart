@@ -1,5 +1,5 @@
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/product/common/product_filters_pickers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_mobile.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -52,7 +52,7 @@ abstract final class MobileFiltersFolder {
           width: _width(context, ProductFiltersPickers.mobileWidths),
           child: SizedBox(
             height: panelHeight,
-            child: KezinMobileFilterPanel(
+            child: MobileFilterPanel(
               title: filtersTitle,
               subtitle: filtersSubtitle,
               content: const EventFilterHost(),

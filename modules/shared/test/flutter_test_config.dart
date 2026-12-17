@@ -4,9 +4,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/kezin_golden_comparator.dart';
+import 'support/golden_comparator.dart';
 
-/// Runs every test file of `shared` with [KezinGoldenComparator], so golden
+/// Runs every test file of `shared` with [GoldenComparator], so golden
 /// files stay next to their test.
 ///
 /// Goldens are generated and compared on Linux only, the CI platform: text
@@ -23,7 +23,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   if (comparator is LocalFileComparator) {
     final testFile = comparator.basedir.resolve('golden_test.dart');
     if (Platform.isLinux) {
-      goldenFileComparator = KezinGoldenComparator(testFile);
+      goldenFileComparator = GoldenComparator(testFile);
     } else if (autoUpdateGoldenFiles) {
       throw StateError(
         'Goldens are generated on Linux only. Run the "Update Goldens" '

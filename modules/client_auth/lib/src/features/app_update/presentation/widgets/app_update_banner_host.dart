@@ -30,9 +30,9 @@ class AppUpdateBannerHost extends StatelessWidget {
               if (showBanner)
                 SafeArea(
                   bottom: false,
-                  child: KezinBanner(
+                  child: DsBanner(
                     title: context.l10n.appUpdateBannerTitle,
-                    layout: KezinBannerLayout.fullWidth,
+                    layout: DsBannerLayout.fullWidth,
                     primaryActionLabel: state.storeFailed
                         ? context.l10n.updateAndMaintenanceRetry
                         : context.l10n.appUpdateAction,

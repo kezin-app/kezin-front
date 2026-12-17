@@ -36,27 +36,27 @@ class UserProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinAdminPageHeader(
+    return AdminPageHeader(
       title: profile.displayName ?? l10n.usersErasedName,
       documentTitle: l10n.userDocumentTitle(profile.userId.split('-').first),
       labels: [UserStatusChip(status: profile.status)],
       description: profile.level.label(l10n),
       onBack: onBack,
       actions: [
-        KezinButton(
+        DsButton(
           label: l10n.profileRefresh,
-          type: KezinButtonType.text,
+          type: DsButtonType.text,
           loading: loading && refreshing,
           onPressed: loading && !refreshing ? null : onRefresh,
         ),
         if (onOpenDataRequests != null)
-          KezinButton(
+          DsButton(
             label: l10n.profileDataRequests,
-            type: KezinButtonType.outlined,
+            type: DsButtonType.outlined,
             onPressed: onOpenDataRequests,
           ),
         if (onApplyAction != null)
-          KezinButton(
+          DsButton(
             label: l10n.profileApplyAction,
             semanticLabel: l10n.profileApplyActionSemantics,
             onPressed: onApplyAction,

@@ -1,4 +1,4 @@
-import 'package:client_feed/src/common/location/data/api/kezin_catalog_districts_api.dart';
+import 'package:client_feed/src/common/location/data/api/catalog_districts_api.dart';
 import 'package:client_feed/src/common/location/data/datasources/districts_remote_data_source.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
 import 'package:client_feed/src/common/location/domain/repositories/districts_repository.dart';

@@ -18,12 +18,12 @@ const _list = FakeEventRemoteDataSource.listOp;
 AdminEventsLocalizations _l10n(Locale locale) =>
     lookupAdminEventsLocalizations(locale);
 
-Finder _button(String label) => find.widgetWithText(KezinButton, label);
+Finder _button(String label) => find.widgetWithText(DsButton, label);
 
 Future<void> _search(WidgetTester tester, String text) async {
   await tester.enterText(
     find.descendant(
-      of: find.byType(KezinSearchBar),
+      of: find.byType(DsSearchBar),
       matching: find.byType(EditableText),
     ),
     text,
@@ -41,7 +41,7 @@ Future<void> _applyState(
     await tester.tap(_button(l10n.eventsFilters));
     await settleAdmin(tester);
   }
-  await tester.tap(find.widgetWithText(KezinChoiceChip, state.label(l10n)));
+  await tester.tap(find.widgetWithText(DsChoiceChip, state.label(l10n)));
   await tester.pump();
   await tester.tap(_button(l10n.eventsFiltersApply));
   await settleAdmin(tester);
@@ -70,7 +70,7 @@ void main() {
               'the search field',
               brq: 'BRQ-13 S3 step 1',
               when: allRoles.toSet(),
-              finder: () => find.byType(KezinSearchBar),
+              finder: () => find.byType(DsSearchBar),
             ),
             ShownWhen(
               'the filters button',
@@ -88,7 +88,7 @@ void main() {
               'the events table',
               brq: 'BRQ-13 S3 step 1',
               when: allRoles.toSet(),
-              finder: () => find.byType(KezinTable<EventSummary>),
+              finder: () => find.byType(DsTable<EventSummary>),
             ),
             ShownWhen(
               'the not-available state',
@@ -119,8 +119,8 @@ void main() {
           ),
         );
         expect(find.byType(AdminNotAvailableState), findsOneWidget);
-        expect(find.byType(KezinTable<EventSummary>), findsNothing);
-        expect(find.byType(KezinSearchBar), findsNothing);
+        expect(find.byType(DsTable<EventSummary>), findsNothing);
+        expect(find.byType(DsSearchBar), findsNothing);
       });
     }
   });
@@ -140,13 +140,13 @@ void main() {
         final l10n = _l10n(locale);
         await _applyState(tester, l10n, state);
         final rows = find.descendant(
-          of: find.byType(KezinTable<EventSummary>),
-          matching: find.byType(KezinStatusLabel),
+          of: find.byType(DsTable<EventSummary>),
+          matching: find.byType(DsStatusLabel),
         );
         expect(rows, findsWidgets, reason: '${state.name} has seeded events');
         for (final other in EventLifecycle.values) {
           final labels = find.descendant(
-            of: find.byType(KezinTable<EventSummary>),
+            of: find.byType(DsTable<EventSummary>),
             matching: find.text(other.label(l10n)),
           );
           expect(
@@ -166,7 +166,7 @@ void main() {
       );
       final l10n = _l10n(const Locale('en'));
       await _applyState(tester, l10n, EventLifecycle.underReview);
-      final table = find.byType(KezinTable<EventSummary>);
+      final table = find.byType(DsTable<EventSummary>);
       expect(
         find.descendant(
           of: table,
@@ -207,8 +207,8 @@ void main() {
         prepare: () => FakeCallControl.instance.hold(_list),
       );
       final l10n = _l10n(const Locale('en'));
-      final table = tester.widget<KezinTable<EventSummary>>(
-        find.byType(KezinTable<EventSummary>),
+      final table = tester.widget<DsTable<EventSummary>>(
+        find.byType(DsTable<EventSummary>),
       );
       expect(table.loading, isTrue);
       expect(table.rows, isEmpty);
@@ -217,13 +217,13 @@ void main() {
       await settleAdmin(tester);
       expect(
         tester
-            .widget<KezinTable<EventSummary>>(
-              find.byType(KezinTable<EventSummary>),
+            .widget<DsTable<EventSummary>>(
+              find.byType(DsTable<EventSummary>),
             )
             .loading,
         isFalse,
       );
-      expect(find.byType(KezinStatusLabel), findsWidgets);
+      expect(find.byType(DsStatusLabel), findsWidgets);
     });
 
     testWidgets('no match shows the empty state for the search', (
@@ -248,8 +248,8 @@ void main() {
       await tester.tap(find.text(l10n.eventsRetry));
       await settleAdmin(tester);
       expect(find.text(l10n.eventsErrorTitle), findsNothing);
-      expect(find.byType(KezinTable<EventSummary>), findsOneWidget);
-      expect(find.byType(KezinStatusLabel), findsWidgets);
+      expect(find.byType(DsTable<EventSummary>), findsOneWidget);
+      expect(find.byType(DsStatusLabel), findsWidgets);
     });
 
     testWidgets('a failed reload keeps the rows and tells in a snackbar', (
@@ -257,12 +257,12 @@ void main() {
     ) async {
       await pumpEvents(tester, role: AdminStaffRole.admin, path: listPath);
       final l10n = _l10n(const Locale('en'));
-      final before = find.byType(KezinStatusLabel).evaluate().length;
+      final before = find.byType(DsStatusLabel).evaluate().length;
       FakeCallControl.instance.failNext(_list);
       await tester.tap(_button(l10n.eventsRefresh));
       await settleAdmin(tester);
       expect(snackbarSaying(l10n.eventsError), findsOneWidget);
-      expect(find.byType(KezinStatusLabel).evaluate().length, before);
+      expect(find.byType(DsStatusLabel).evaluate().length, before);
       expect(find.text(l10n.eventsErrorTitle), findsNothing);
     });
   });
@@ -305,12 +305,12 @@ void main() {
       const Locale('en'),
     ).appBarClose;
     Finder closeButton() => find.byWidgetPredicate(
-      (widget) => widget is KezinIconButton && widget.semanticLabel == close,
+      (widget) => widget is DsIconButton && widget.semanticLabel == close,
       description: 'the panel Close button',
     );
 
     Finder listedStates(EventLifecycle state) => find.descendant(
-      of: find.byType(KezinTable<EventSummary>),
+      of: find.byType(DsTable<EventSummary>),
       matching: find.text(state.label(l10n)),
     );
 
@@ -318,7 +318,7 @@ void main() {
       await pumpEvents(tester, role: AdminStaffRole.moderator, path: listPath);
       await tester.tap(_button(l10n.eventsFilters));
       await settleAdmin(tester);
-      await tester.tap(find.widgetWithText(KezinChoiceChip, draft.label(l10n)));
+      await tester.tap(find.widgetWithText(DsChoiceChip, draft.label(l10n)));
       await tester.pump();
     }
 
@@ -344,8 +344,8 @@ void main() {
       await tester.pump();
       expect(
         find.descendant(
-          of: find.byType(KezinTable<EventSummary>),
-          matching: find.byType(KezinProgress),
+          of: find.byType(DsTable<EventSummary>),
+          matching: find.byType(DsProgress),
         ),
         findsWidgets,
         reason: "a new query shows the list's own loading state",
@@ -372,7 +372,7 @@ void main() {
       final before = FakeCallControl.instance.calls(_list);
       await tester.tap(closeButton());
       await settleAdmin(tester);
-      expect(find.byType(KezinDesktopFilterPanel), findsNothing);
+      expect(find.byType(DesktopFilterPanel), findsNothing);
       expect(FakeCallControl.instance.calls(_list), before);
       expect(listedStates(EventLifecycle.published), findsWidgets);
     });
@@ -392,7 +392,7 @@ void main() {
         await tester.tap(_button(_l10n(locale).eventsFilters));
         await settleAdmin(tester);
         await settleAdmin(tester);
-        expect(find.byType(KezinTable<EventSummary>), findsOneWidget);
+        expect(find.byType(DsTable<EventSummary>), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

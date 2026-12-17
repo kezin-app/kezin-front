@@ -30,7 +30,7 @@ List<ShownWhen<AdminStaffRole>> _rules(AdminPlacesLocalizations l10n) => [
     'the state filter',
     brq: 'BRQ-13 S6 step 2',
     when: placesRoles.toSet(),
-    finder: () => find.byType(KezinSegmentedControl),
+    finder: () => find.byType(DsSegmentedControl),
   ),
   ShownWhen(
     'the 90-day filter',

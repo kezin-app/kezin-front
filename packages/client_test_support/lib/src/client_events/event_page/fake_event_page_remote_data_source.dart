@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart';
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart';
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart';
 import 'package:client_test_support/src/client_events/event_page/fake_event_world.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';

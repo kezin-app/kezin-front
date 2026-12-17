@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -73,16 +73,16 @@ abstract final class ScaffoldsFolder {
 
   /// Figma `Action 1` (Add) and `Action 2` (More).
   static final List<Widget> _allActions = [
-    KezinIconButton(
-      icon: KezinIcons.add,
+    DsIconButton(
+      icon: DsIcons.add,
       semanticLabel: addLabel,
-      type: KezinButtonType.text,
+      type: DsButtonType.text,
       onPressed: () {},
     ),
-    KezinIconButton(
-      icon: KezinIcons.moreVert,
+    DsIconButton(
+      icon: DsIcons.moreVert,
       semanticLabel: moreLabel,
-      type: KezinButtonType.text,
+      type: DsButtonType.text,
       onPressed: () {},
     ),
   ];
@@ -120,7 +120,7 @@ abstract final class ScaffoldsFolder {
               child: _Page(
                 child: _ScrolledPage(
                   offset: scrolled ? pageHeight / 2 : 0,
-                  appBar: KezinSliverAppBar(
+                  appBar: DsSliverAppBar(
                     title: title,
                     showBack: showBack,
                     onBack: () {},
@@ -149,7 +149,7 @@ abstract final class ScaffoldsFolder {
                 child: collapsing
                     ? CustomScrollView(
                         slivers: [
-                          KezinSliverLargeAppBar(
+                          DsSliverLargeAppBar(
                             title: title,
                             actions: actions,
                           ),
@@ -157,7 +157,7 @@ abstract final class ScaffoldsFolder {
                         ],
                       )
                     : Scaffold(
-                        appBar: KezinLargeAppBar(
+                        appBar: DsLargeAppBar(
                           title: title,
                           actions: actions,
                         ),
@@ -188,7 +188,7 @@ abstract final class ScaffoldsFolder {
             width: ActionKnobs.width(context),
             child: _Page(
               child: Scaffold(
-                appBar: KezinModalAppBar(
+                appBar: DsModalAppBar(
                   title: title,
                   cancelLabel: cancelLabel,
                   onCancel: () {},
@@ -221,17 +221,17 @@ abstract final class ScaffoldsFolder {
             final actions = _allActions.take(_actionCount(context)).toList();
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinPageHeader(
+              child: DsPageHeader(
                 appBar: large
-                    ? KezinLargeAppBar(title: title, actions: actions)
-                    : KezinAppBar(
+                    ? DsLargeAppBar(title: title, actions: actions)
+                    : DsAppBar(
                         title: title,
                         showBack: true,
                         onBack: () {},
                         actions: actions,
                       ),
                 search: showSearch
-                    ? const KezinSearchBar(placeholder: searchPlaceholder)
+                    ? const DsSearchBar(placeholder: searchPlaceholder)
                     : null,
               ),
             );
@@ -266,17 +266,17 @@ abstract final class ScaffoldsFolder {
               child: MediaQuery(
                 data: media.copyWith(
                   padding: media.padding.copyWith(
-                    bottom: KezinSpacing.spacing32,
+                    bottom: DsSpacing.spacing32,
                   ),
                 ),
-                child: KezinBottomActionBar(
-                  primary: KezinBottomAction(
+                child: DsBottomActionBar(
+                  primary: DsBottomAction(
                     label: long ? longPrimaryLabel : primaryLabel,
                     onPressed: onPressed,
                     loading: loading,
                   ),
                   secondary: secondary
-                      ? KezinBottomAction(
+                      ? DsBottomAction(
                           label: long
                               ? longSecondaryLabel
                               : stacked
@@ -305,7 +305,7 @@ class _Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     height: ScaffoldsFolder.pageHeight,
-    child: Material(color: context.kezinColors.surface, child: child),
+    child: Material(color: context.dsColors.surface, child: child),
   );
 }
 
@@ -318,7 +318,7 @@ class _Rows extends StatelessWidget {
     children: [
       for (var i = 1; i <= 30; i++)
         Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          padding: const EdgeInsets.all(DsSpacing.spacing16),
           child: Text('${ScaffoldsFolder.rowLabel} $i'),
         ),
     ],

@@ -113,7 +113,7 @@ void main() {
     addTearDown(changes.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -137,12 +137,12 @@ void main() {
   }
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Finder reasonField() => find.descendant(
-    of: find.byType(KezinDialog<bool>),
+    of: find.byType(DsDialog<bool>),
     matching: find.byType(EditableText),
   );
 
@@ -236,7 +236,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(KezinSegmentedControl),
+        of: find.byType(DsSegmentedControl),
         matching: find.text('Archived'),
       ),
     );
@@ -256,7 +256,7 @@ void main() {
     when(() => change(any())).thenAnswer((_) async => const Right(unit));
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Archive').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Archive').first);
     await _settle(tester);
     expect(find.text('Archive this place?'), findsOneWidget);
     expect(
@@ -271,7 +271,7 @@ void main() {
     expect(request.placeId, 'place-1');
     expect(request.target, PlaceState.archived);
     expect(request.reason, 'Closed for repairs.');
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text('Place archived'), findsOneWidget);
     // The list is read again after the change.
     verify(() => list(any())).called(2);
@@ -284,8 +284,8 @@ void main() {
     await pump(tester);
 
     // Only the archived place offers Restore, and it offers no Archive.
-    expect(find.widgetWithText(KezinButton, 'Restore'), findsOneWidget);
-    await tester.tap(find.widgetWithText(KezinButton, 'Restore'));
+    expect(find.widgetWithText(DsButton, 'Restore'), findsOneWidget);
+    await tester.tap(find.widgetWithText(DsButton, 'Restore'));
     await _settle(tester);
     expect(find.text('Restore this place?'), findsOneWidget);
     await tester.enterText(reasonField(), 'Open again after repairs.');
@@ -303,7 +303,7 @@ void main() {
   ) async {
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Archive').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Archive').first);
     await _settle(tester);
     await tester.enterText(reasonField(), 'no');
     await tester.tap(dialogButton('Archive'));
@@ -311,19 +311,19 @@ void main() {
 
     verifyNever(() => change(any()));
     expect(find.text('Enter 5 to 1000 characters.'), findsOneWidget);
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
   });
 
   testWidgets('cancel closes the dialog with no request', (tester) async {
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Archive').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Archive').first);
     await _settle(tester);
     await tester.tap(dialogButton('Cancel'));
     await _settle(tester);
 
     verifyNever(() => change(any()));
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
   });
 
   testWidgets('PLACE_ARCHIVED closes the dialog, reloads and says why', (
@@ -334,13 +334,13 @@ void main() {
     );
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Archive').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Archive').first);
     await _settle(tester);
     await tester.enterText(reasonField(), 'Closed for repairs.');
     await tester.tap(dialogButton('Archive'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsNothing);
+    expect(find.byType(DsDialog<bool>), findsNothing);
     expect(find.text('This place is already archived.'), findsOneWidget);
     verify(() => list(any())).called(2);
   });
@@ -351,7 +351,7 @@ void main() {
     );
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Restore'));
+    await tester.tap(find.widgetWithText(DsButton, 'Restore'));
     await _settle(tester);
     await tester.enterText(reasonField(), 'Open again after repairs.');
     await tester.tap(dialogButton('Restore'));
@@ -366,13 +366,13 @@ void main() {
     );
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Archive').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Archive').first);
     await _settle(tester);
     await tester.enterText(reasonField(), 'Closed for repairs.');
     await tester.tap(dialogButton('Archive'));
     await _settle(tester);
 
-    expect(find.byType(KezinDialog<bool>), findsOneWidget);
+    expect(find.byType(DsDialog<bool>), findsOneWidget);
     expect(find.text('The change was not saved'), findsOneWidget);
   });
 
@@ -395,7 +395,7 @@ void main() {
     expect(find.text('Add place'), findsNothing);
     // Support can still open a place to read it.
     expect(find.text('Open'), findsNWidgets(2));
-    await tester.tap(find.widgetWithText(KezinButton, 'Open').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Open').first);
     await _settle(tester);
     expect(opened, ['place-1']);
   });
@@ -405,10 +405,10 @@ void main() {
   ) async {
     await pump(tester);
 
-    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await tester.tap(find.widgetWithText(DsButton, 'Add place'));
     await _settle(tester);
     expect(opened, [null]);
-    await tester.tap(find.widgetWithText(KezinButton, 'Edit').first);
+    await tester.tap(find.widgetWithText(DsButton, 'Edit').first);
     await _settle(tester);
     expect(opened, [null, 'place-1']);
     // The list is read again each time the form is left.

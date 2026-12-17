@@ -1,6 +1,6 @@
+import 'package:design_system_widgetbook/src/catalogue_tree.dart';
+import 'package:design_system_widgetbook/src/product/mobile/shell/mobile_shell_folder.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/catalogue_tree.dart';
-import 'package:kezin_widgetbook/src/product/mobile/shell/mobile_shell_folder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_mobile.dart';
 
@@ -17,9 +17,9 @@ void main() {
     components: MobileShellFolder.components,
     declared: MobileShellFolder.families,
     families: const {
-      'BottomNavigation': KezinBottomNavigation,
-      'MobileHeader': KezinMobileHeader,
-      'MobileFooter': KezinMobileFooter,
+      'BottomNavigation': BottomNavigation,
+      'MobileHeader': MobileHeader,
+      'MobileFooter': MobileFooter,
     },
     path: path,
   );
@@ -38,7 +38,7 @@ void main() {
     for (final MapEntry(key: name, value: index)
         in MobileShellFolder.bottomVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('BottomNavigation', name)}');
-      final bar = first<KezinBottomNavigation>(tester);
+      final bar = first<BottomNavigation>(tester);
       expect(bar.selectedIndex, index, reason: name);
       expect(bar.createLabel, MobileShellFolder.createLabel, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -47,7 +47,7 @@ void main() {
         in MobileShellFolder.headerVariants.entries) {
       await pumpCatalogue(tester, '/?path=${path('MobileHeader', name)}');
       expect(
-        first<KezinMobileHeader>(tester).greeting != null,
+        first<MobileHeader>(tester).greeting != null,
         greeting,
         reason: name,
       );
@@ -61,6 +61,6 @@ void main() {
     await pumpCatalogue(tester, '/?path=${path('BottomNavigation', 'Feed')}');
     await tester.tap(find.text('Профиль'));
     await tester.pump();
-    expect(first<KezinBottomNavigation>(tester).selectedIndex, 3);
+    expect(first<BottomNavigation>(tester).selectedIndex, 3);
   });
 }

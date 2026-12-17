@@ -35,7 +35,7 @@ abstract final class AttendanceCorrectionDialog {
   }) async {
     final bloc = context.read<AttendanceCorrectionBloc>()
       ..add(const AttendanceCorrectionResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -149,7 +149,7 @@ class _AttendanceCorrectionDialogContentState
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: adding
                 ? l10n.attendanceAddTitle(name)
@@ -157,7 +157,7 @@ class _AttendanceCorrectionDialogContentState
             description: adding
                 ? l10n.attendanceAddDescription
                 : l10n.attendanceRemoveDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
               closes: false,
               destructive: !adding,
@@ -165,7 +165,7 @@ class _AttendanceCorrectionDialogContentState
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.attendanceCancel,
               enabled: !busy,
               closes: false,
@@ -173,9 +173,9 @@ class _AttendanceCorrectionDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.attendanceReasonLabel,
                   controller: _reason,
                   helperText: l10n.attendanceReasonHelper,
@@ -183,14 +183,14 @@ class _AttendanceCorrectionDialogContentState
                   maxLength: AttendanceRules.reasonMaxLength,
                   required: true,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
                 if (widget.caseId != null)
-                  KezinBanner(title: l10n.attendanceLinkedToCase),
+                  DsBanner(title: l10n.attendanceLinkedToCase),
                 if (_failureMessage != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.attendanceCorrectionErrorTitle,
                     message: _failureMessage,
                   ),

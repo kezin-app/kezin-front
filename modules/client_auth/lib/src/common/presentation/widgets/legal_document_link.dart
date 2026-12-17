@@ -9,7 +9,7 @@ import 'package:shared/shared.dart';
 
 /// A link to a legal document (BRQ-01 S5.1, S6.1; `Shared/Link` with the
 /// external icon): opens the document in a
-/// `KezinBottomSheet`. The sheet shows [title] and the local [summary]
+/// `DsBottomSheet`. The sheet shows [title] and the local [summary]
 /// first and swaps in the server text (`legal_documents_get_document`,
 /// summary then full text, in the interface language) once it is loaded;
 /// if it cannot be loaded the local summary stays.
@@ -31,7 +31,7 @@ class LegalDocumentLink extends StatelessWidget {
   final String documentType;
 
   @override
-  Widget build(BuildContext context) => KezinLink(
+  Widget build(BuildContext context) => DsLink(
     label: label,
     showExternalIcon: true,
     onPressed: () => unawaited(
@@ -45,7 +45,7 @@ class LegalDocumentLink extends StatelessWidget {
   );
 }
 
-/// Opens the legal document [documentType] in a `KezinBottomSheet` (see
+/// Opens the legal document [documentType] in a `DsBottomSheet` (see
 /// [LegalDocumentLink]).
 Future<void> showLegalDocumentSheet(
   BuildContext context, {
@@ -54,7 +54,7 @@ Future<void> showLegalDocumentSheet(
   required String documentType,
 }) {
   final languageCode = Localizations.localeOf(context).languageCode;
-  return KezinBottomSheet.show<void>(
+  return DsBottomSheet.show<void>(
     context,
     useRootNavigator: true,
     builder: (_) => BlocProvider(
@@ -82,7 +82,7 @@ class _LegalDocumentSheet extends StatelessWidget {
         builder: (context, state) {
           final text = state.text;
           final loadedTitle = text?.title ?? '';
-          return KezinBottomSheet<void>(
+          return DsBottomSheet<void>(
             title: loadedTitle.isEmpty ? title : loadedTitle,
             content: text == null
                 ? summary

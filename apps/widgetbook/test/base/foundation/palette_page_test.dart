@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system_widgetbook/src/base/foundation/palette_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/base/foundation/palette_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/pump_page.dart';
@@ -84,7 +84,7 @@ void main() {
   });
 
   testWidgets('lists the 51 names in order', (tester) async {
-    await pumpPage(tester, const PalettePage(), KezinTheme.light());
+    await pumpPage(tester, const PalettePage(), DsTheme.light());
 
     final names = tester
         .widgetList<TokenTile>(find.byType(TokenTile))
@@ -94,7 +94,7 @@ void main() {
   });
 
   testWidgets('every row shows and paints its light value', (tester) async {
-    await pumpPage(tester, const PalettePage(), KezinTheme.light());
+    await pumpPage(tester, const PalettePage(), DsTheme.light());
 
     expect(find.byType(TokenTile), findsNWidgets(51));
     for (final MapEntry(key: name, value: (light, _)) in _expected.entries) {
@@ -104,7 +104,7 @@ void main() {
   });
 
   testWidgets('every row shows and paints its dark value', (tester) async {
-    await pumpPage(tester, const PalettePage(), KezinTheme.dark());
+    await pumpPage(tester, const PalettePage(), DsTheme.dark());
 
     expect(find.byType(TokenTile), findsNWidgets(51));
     for (final MapEntry(key: name, value: (_, dark)) in _expected.entries) {

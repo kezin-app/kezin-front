@@ -10,24 +10,24 @@ class AppVersionsRule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: KezinSize.fieldMaxWidth),
+        constraints: const BoxConstraints(maxWidth: DsSize.fieldMaxWidth),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: KezinSpacing.spacing4,
+          spacing: DsSpacing.spacing4,
           children: [
             Text(
               l10n.appVersionsMandatoryTitle,
-              style: context.kezinTextEmphasized.bodyMedium.copyWith(
+              style: context.dsTextEmphasized.bodyMedium.copyWith(
                 color: scheme.onSurface,
               ),
             ),
             Text(
               l10n.appVersionsMandatoryMessage,
-              style: context.kezinText.bodyMedium?.copyWith(
+              style: context.dsText.bodyMedium?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
             ),

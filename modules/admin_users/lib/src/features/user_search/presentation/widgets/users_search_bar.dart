@@ -75,10 +75,10 @@ class _UsersSearchBarState extends State<UsersSearchBar> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Row(
-      spacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
       children: [
         Expanded(
-          child: KezinSearchBar(
+          child: DsSearchBar(
             placeholder: l10n.usersSearchHint,
             controller: _controller,
             focusNode: _focusNode,
@@ -92,9 +92,9 @@ class _UsersSearchBarState extends State<UsersSearchBar> {
           builder: (context, value, _) {
             final search = value.text.trim();
             final disabled = search.isEmpty || search == widget.activeSearch;
-            return KezinButton(
+            return DsButton(
               label: l10n.usersSearch,
-              type: KezinButtonType.outlined,
+              type: DsButtonType.outlined,
               expand: false,
               onPressed: disabled ? null : _submit,
             );

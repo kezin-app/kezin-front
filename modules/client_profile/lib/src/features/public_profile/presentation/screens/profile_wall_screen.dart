@@ -25,13 +25,13 @@ class ProfileWallScreen extends StatelessWidget {
       title: l10n.otherProfileWallTitle,
       description: l10n.otherProfileWallDescription,
       benefits: [
-        (icon: KezinIcons.person, label: l10n.otherProfileWallBenefitProfiles),
+        (icon: DsIcons.person, label: l10n.otherProfileWallBenefitProfiles),
         (
-          icon: KezinIcons.plansOutline,
+          icon: DsIcons.plansOutline,
           label: l10n.otherProfileWallBenefitJoin,
         ),
         (
-          icon: KezinIcons.chatsOutline,
+          icon: DsIcons.chatsOutline,
           label: l10n.otherProfileWallBenefitChats,
         ),
       ],

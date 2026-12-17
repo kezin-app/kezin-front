@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_publish/kezin_event_publish_api.dart'
+import 'package:client_events/src/features/event_editor/data/api/event_publish/event_publish_api.dart'
     as api;
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 

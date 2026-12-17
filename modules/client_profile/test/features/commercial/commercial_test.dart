@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/common/domain/own_profile_changes.dart';
-import 'package:client_profile/src/features/commercial/data/api/kezin_commercial_api.dart';
+import 'package:client_profile/src/features/commercial/data/api/commercial_api.dart';
 import 'package:client_profile/src/features/commercial/data/datasources/commercial_remote_data_source.dart';
 import 'package:client_profile/src/features/commercial/data/repositories/commercial_repository_impl.dart';
 import 'package:client_profile/src/features/commercial/domain/failures/commercial_set_by_moderator_failure.dart';
@@ -203,7 +203,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           locale: Locale(locale),
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             ClientProfileLocalizations.delegate,
@@ -253,7 +253,7 @@ void main() {
     testWidgets('turning it on asks to save it', (tester) async {
       await pump(tester, isCommercial: false, setByModerator: false);
 
-      await tester.tap(find.byType(KezinSwitch));
+      await tester.tap(find.byType(DsSwitch));
       await tester.pump();
 
       expect(
@@ -271,7 +271,7 @@ void main() {
         find.textContaining('A moderator set the Commercial label'),
         findsOneWidget,
       );
-      await tester.tap(find.byType(KezinSwitch), warnIfMissed: false);
+      await tester.tap(find.byType(DsSwitch), warnIfMissed: false);
       await tester.pump();
       verifyNever(() => bloc.add(any()));
     });

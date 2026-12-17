@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/risk_acknowledgment_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class RiskAcknowledgmentApiModule {
   @lazySingleton
-  KezinRiskAcknowledgmentApi riskAcknowledgmentApi(
+  RiskAcknowledgmentApi riskAcknowledgmentApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinRiskAcknowledgmentApi.new);
+  ) => apiClient.createGeneratedClient(RiskAcknowledgmentApi.new);
 }

@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -34,7 +34,7 @@ abstract final class ProductEventsPlaces {
   static const List<double> placeWidths = [
     320,
     408,
-    KezinSize.locationCardTileWidth,
+    DsSize.locationCardTileWidth,
   ];
 
   /// PlaceRoute: 560 and the narrowest 320.
@@ -52,31 +52,30 @@ abstract final class ProductEventsPlaces {
   static const String coverAlt = 'Горное озеро';
 
   /// Figma `Status` (and the BRQ-05 join states) → the stub label.
-  static String eventStatusLabel(KezinEventCardStatus status) =>
-      switch (status) {
-        KezinEventCardStatus.available => 'Осталось 4 места',
-        KezinEventCardStatus.joined => 'Вы идёте',
-        KezinEventCardStatus.requested => 'Заявка отправлена',
-        KezinEventCardStatus.waitlisted => 'Лист ожидания: 2',
-        KezinEventCardStatus.full => 'Лист ожидания',
-        KezinEventCardStatus.cancelled => 'Встреча отменена',
-      };
+  static String eventStatusLabel(EventCardStatus status) => switch (status) {
+    EventCardStatus.available => 'Осталось 4 места',
+    EventCardStatus.joined => 'Вы идёте',
+    EventCardStatus.requested => 'Заявка отправлена',
+    EventCardStatus.waitlisted => 'Лист ожидания: 2',
+    EventCardStatus.full => 'Лист ожидания',
+    EventCardStatus.cancelled => 'Встреча отменена',
+  };
 
   /// Figma `Status` → (title, body, action).
   static (String, String, String) attendanceCopy(
-    KezinAttendanceStatus status,
+    AttendanceStatus status,
   ) => switch (status) {
-    KezinAttendanceStatus.pending => (
+    AttendanceStatus.pending => (
       'Встреча через 60 минут',
       'Подтвердите участие, чтобы организатор знал, кого ждать.',
       'Да, я иду',
     ),
-    KezinAttendanceStatus.confirmed => (
+    AttendanceStatus.confirmed => (
       'Вы идёте на встречу',
       'Организатор получил подтверждение. До встречи у Медеу!',
       'Открыть встречу',
     ),
-    KezinAttendanceStatus.expired => (
+    AttendanceStatus.expired => (
       'Время ответа истекло',
       'Подтвердить участие уже нельзя.',
       'Открыть встречу',
@@ -125,7 +124,7 @@ abstract final class ProductEventsPlaces {
   static WidgetbookComponent _eventCard() => WidgetbookComponent(
     name: 'EventCard',
     useCases: [
-      for (final status in KezinEventCardStatus.values)
+      for (final status in EventCardStatus.values)
         WidgetbookUseCase(
           name: _variant(status),
           builder: (context) {
@@ -148,7 +147,7 @@ abstract final class ProductEventsPlaces {
               child: SelectionValueHost<bool>(
                 key: ValueKey(status),
                 initialValue: false,
-                builder: (context, saved, onSaved) => KezinEventCard(
+                builder: (context, saved, onSaved) => EventCard(
                   title: context.knobs.string(
                     // Widgetbook knob name. hardcoded-ui-text: allow
                     label: 'Title',
@@ -185,14 +184,14 @@ abstract final class ProductEventsPlaces {
   static WidgetbookComponent _attendanceConfirmation() => WidgetbookComponent(
     name: 'AttendanceConfirmation',
     useCases: [
-      for (final status in KezinAttendanceStatus.values)
+      for (final status in AttendanceStatus.values)
         WidgetbookUseCase(
           name: _variant(status),
           builder: (context) {
             final (title, body, action) = attendanceCopy(status);
             return ActionStage(
               width: _width(context, cardWidths),
-              child: KezinAttendanceConfirmation(
+              child: AttendanceConfirmation(
                 status: status,
                 title: title,
                 eventTitle: eventTitle,
@@ -212,12 +211,12 @@ abstract final class ProductEventsPlaces {
   static WidgetbookComponent _qrCode() => WidgetbookComponent(
     name: 'QRCode',
     useCases: [
-      for (final state in KezinQrCodeState.values)
+      for (final state in QrCodeState.values)
         WidgetbookUseCase(
           name: _variant(state),
           builder: (context) => ActionStage(
             width: _width(context, codeWidths),
-            child: KezinEventQrCode(
+            child: EventQrCode(
               data: context.knobs.string(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Data',
@@ -253,7 +252,7 @@ abstract final class ProductEventsPlaces {
             final kind = _flag(context, 'Show Kind');
             return ActionStage(
               width: _width(context, placeWidths),
-              child: KezinLocationCard(
+              child: LocationCard(
                 title: placeTitle,
                 kindLabel: kind ? placeKind : null,
                 activityLabel: placeActivity,
@@ -287,7 +286,7 @@ abstract final class ProductEventsPlaces {
             final routeCallback = _flag(context, 'Route callback');
             return ActionStage(
               width: _width(context, routeWidths),
-              child: KezinPlaceRoute(
+              child: PlaceRoute(
                 meetLabel: meet ? meetLabel : null,
                 visitLabel: visit ? visitLabel : null,
                 routeLabel: route,

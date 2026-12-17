@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_author/kezin_event_author_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_author/event_author_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +7,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class EventAuthorApiModule {
   @lazySingleton
-  KezinEventAuthorApi eventAuthorApi(
+  EventAuthorApi eventAuthorApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinEventAuthorApi.new);
+  ) => apiClient.createGeneratedClient(EventAuthorApi.new);
 }

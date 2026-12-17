@@ -1,4 +1,4 @@
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 @module
 abstract class SettingsApiModule {
   @lazySingleton
-  KezinSettingsApi settingsApi(
+  SettingsApi settingsApi(
     @Named('protectedApiClient') ApiClient apiClient,
-  ) => apiClient.createGeneratedClient(KezinSettingsApi.new);
+  ) => apiClient.createGeneratedClient(SettingsApi.new);
 }

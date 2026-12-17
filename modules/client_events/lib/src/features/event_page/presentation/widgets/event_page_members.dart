@@ -20,8 +20,8 @@ class EventPageMembers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     return BlocBuilder<EventMembersBloc, EventMembersState>(
       builder: (context, state) {
         final failure = switch (state.status) {
@@ -30,7 +30,7 @@ class EventPageMembers extends StatelessWidget {
         };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             Semantics(
               header: true,
@@ -40,16 +40,16 @@ class EventPageMembers extends StatelessWidget {
               ),
             ),
             for (final member in state.members)
-              KezinParticipantRow(
+              ParticipantRow(
                 role: member.isOrganizer
-                    ? KezinParticipantRole.organizer
-                    : KezinParticipantRole.joined,
+                    ? ParticipantRole.organizer
+                    : ParticipantRole.joined,
                 name: member.name,
                 caption: member.isOrganizer ? l10n.eventMembersOrganizer : null,
                 avatar: eventImageProvider(
                   context,
                   member.avatar,
-                  logicalWidth: KezinAvatarSize.medium.dimension,
+                  logicalWidth: DsAvatarSize.medium.dimension,
                 ),
                 onTap: member.isDeleted
                     ? null
@@ -71,9 +71,9 @@ class EventPageMembers extends StatelessWidget {
                 failure.messageTextOrDefault(context),
                 style: text.bodyMedium?.copyWith(color: scheme.error),
               ),
-              KezinButton(
+              DsButton(
                 label: l10n.eventPageRetry,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 onPressed: () => context.read<EventMembersBloc>().add(
                   state.members.isEmpty
@@ -83,9 +83,9 @@ class EventPageMembers extends StatelessWidget {
               ),
             ],
             if (state.hasNext && !state.status.isLoading && failure == null)
-              KezinButton(
+              DsButton(
                 label: l10n.eventMembersShowMore,
-                type: KezinButtonType.text,
+                type: DsButtonType.text,
                 expand: false,
                 onPressed: () => context.read<EventMembersBloc>().add(
                   const EventMembersEvent.moreRequested(),

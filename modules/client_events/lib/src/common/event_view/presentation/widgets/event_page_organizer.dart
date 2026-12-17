@@ -17,8 +17,8 @@ class EventPageOrganizer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final rate = organizer.attendanceRatePercent;
     final attendance = l10n.eventPageOrganizerAttendance(
       rate == null
@@ -32,14 +32,14 @@ class EventPageOrganizer extends StatelessWidget {
     ].join(' · ');
     final onTap = this.onTap;
     final content = Row(
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinAvatar(
-          size: KezinAvatarSize.large,
+        DsAvatar(
+          size: DsAvatarSize.large,
           image: eventImageProvider(
             context,
             organizer.avatar,
-            logicalWidth: KezinAvatarSize.large.dimension,
+            logicalWidth: DsAvatarSize.large.dimension,
           ),
           name: organizer.name,
           excludeFromSemantics: true,
@@ -47,7 +47,7 @@ class EventPageOrganizer extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: KezinSpacing.spacing4,
+            spacing: DsSpacing.spacing4,
             children: [
               Text(
                 l10n.eventPageOrganizerNameRole(organizer.name),
@@ -60,7 +60,7 @@ class EventPageOrganizer extends StatelessWidget {
                 ),
               ),
               if (organizer.isCommercial)
-                KezinStatusLabel(label: l10n.eventPageCommercial),
+                DsStatusLabel(label: l10n.eventPageCommercial),
             ],
           ),
         ),
@@ -70,6 +70,6 @@ class EventPageOrganizer extends StatelessWidget {
     // block is one plain semantics node.
     return onTap == null
         ? Semantics(container: true, child: content)
-        : KezinPressable(onPressed: onTap, child: content);
+        : DsPressable(onPressed: onTap, child: content);
   }
 }

@@ -29,7 +29,7 @@ List<ShownWhen<AdminStaffRole>> _parameters(
     'the parameters table',
     brq: 'BRQ-04 A14; decision 207-4',
     when: const {...AdminStaffRole.values},
-    finder: () => find.byType(KezinTable<ServerParameter>),
+    finder: () => find.byType(DsTable<ServerParameter>),
   ),
   ShownWhen(
     'the note that some events always stay in review',
@@ -63,7 +63,7 @@ List<ShownWhen<AdminStaffRole>> _calendar(AdminComplianceLocalizations l10n) =>
         'the calendar table',
         brq: 'BRQ-13 R2, AC2; decision 207-4',
         when: const {...AdminStaffRole.values},
-        finder: () => find.byType(KezinTable<CalendarDay>),
+        finder: () => find.byType(DsTable<CalendarDay>),
       ),
       ShownWhen(
         'the Mark a day button',
@@ -128,7 +128,7 @@ void main() {
     await tester.tap(pageButton(l10n.appVersionEdit).first);
     await settleAdmin(tester);
     await tester.enterText(
-      find.widgetWithText(KezinTextArea, l10n.parameterReason),
+      find.widgetWithText(DsTextArea, l10n.parameterReason),
       'Tuning for the pilot',
     );
     await tester.pump();
@@ -144,7 +144,7 @@ void main() {
       button: dialogButton(l10n.parameterSave),
       operation: _updateParameter,
     );
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
   });
 
   testWidgets('a parameter needs a reason; cancel changes nothing', (
@@ -167,7 +167,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.legalCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_updateParameter), 0);
   });
 
@@ -217,7 +217,7 @@ void main() {
 
     await tester.tap(dialogButton(l10n.legalCancel));
     await settleAdmin(tester);
-    expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
+    expect(find.byWidgetPredicate((w) => w is DsDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_updateDay), 0);
   });
 
@@ -233,9 +233,9 @@ void main() {
         ..failNext(_listParameters),
     );
     final l10n = textsOf(const Locale('en'));
-    final table = find.byType(KezinTable<ServerParameter>);
+    final table = find.byType(DsTable<ServerParameter>);
     expect(
-      tester.widget<KezinTable<ServerParameter>>(table).loading,
+      tester.widget<DsTable<ServerParameter>>(table).loading,
       isTrue,
     );
 
@@ -246,7 +246,7 @@ void main() {
     await tester.tap(find.text(l10n.complianceRetry));
     await settleAdmin(tester);
     expect(find.text(l10n.complianceErrorTitle), findsNothing);
-    expect(tester.widget<KezinTable<ServerParameter>>(table).rows, isNotEmpty);
+    expect(tester.widget<DsTable<ServerParameter>>(table).rows, isNotEmpty);
   });
 
   testWidgets('a 403 on both views is the not-available state', (

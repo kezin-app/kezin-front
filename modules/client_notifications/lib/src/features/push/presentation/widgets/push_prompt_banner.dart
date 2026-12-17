@@ -59,19 +59,19 @@ class _PromptBodyState extends State<_PromptBody> with WidgetsBindingObserver {
           final l10n = context.l10n;
           final bloc = context.read<PushPromptBloc>();
           const padding = EdgeInsets.fromLTRB(
-            KezinSpacing.spacing16,
+            DsSpacing.spacing16,
             0,
-            KezinSpacing.spacing16,
-            KezinSpacing.spacing8,
+            DsSpacing.spacing16,
+            DsSpacing.spacing8,
           );
           return switch (state.prompt) {
             PushPrompt.none => const SizedBox.shrink(),
             PushPrompt.explain => Padding(
               padding: padding,
-              child: KezinBanner(
+              child: DsBanner(
                 title: l10n.pushExplainTitle,
                 message: l10n.pushExplainMessage,
-                icon: KezinIcons.bell,
+                icon: DsIcons.bell,
                 primaryActionLabel: l10n.pushExplainEnable,
                 primaryActionLoading: state.busy,
                 onPrimaryAction: () => bloc.add(const PushEnablePressed()),
@@ -83,10 +83,10 @@ class _PromptBodyState extends State<_PromptBody> with WidgetsBindingObserver {
             ),
             PushPrompt.denied => Padding(
               padding: padding,
-              child: KezinBanner(
+              child: DsBanner(
                 title: l10n.pushDeniedTitle,
                 message: l10n.pushDeniedMessage,
-                tone: KezinBannerTone.warning,
+                tone: DsBannerTone.warning,
                 primaryActionLabel: l10n.pushDeniedOpenSettings,
                 primaryActionLoading: state.busy,
                 onPrimaryAction: () => bloc.add(const PushSettingsPressed()),

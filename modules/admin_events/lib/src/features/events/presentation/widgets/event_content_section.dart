@@ -16,36 +16,36 @@ class EventContentSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = context.kezinColors;
+    final scheme = context.dsColors;
     final photos = [
       for (final photo in event.photos)
         if (resolveMediaImage(photo.url) case final provider?)
-          KezinGalleryImage(image: provider, alt: photo.altText),
+          DsGalleryImage(image: provider, alt: photo.altText),
     ];
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.eventSectionContent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
+        spacing: DsSpacing.spacing12,
         children: [
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
-                maxWidth: KezinSize.pageContainerReading,
+                maxWidth: DsSize.pageContainerReading,
               ),
               child: Text(
                 event.description,
-                style: context.kezinText.bodyMedium?.copyWith(
+                style: context.dsText.bodyMedium?.copyWith(
                   color: scheme.onSurface,
                 ),
               ),
             ),
           ),
           if (photos.isNotEmpty)
-            KezinGallery(
+            DsGallery(
               images: photos,
-              onImageTap: (index) => KezinImageViewer.show(
+              onImageTap: (index) => DsImageViewer.show(
                 context,
                 errorIllustration: StatusIllustration.serverError,
                 images: photos,

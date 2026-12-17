@@ -91,7 +91,7 @@ class SettingsContent extends StatelessWidget {
           // account rows stay reachable below it.
           return CustomScrollView(
             slivers: [
-              SliverToBoxAdapter(child: KezinListView(groups: [preferences])),
+              SliverToBoxAdapter(child: DsListView(groups: [preferences])),
               SliverFillRemaining(
                 child: _LoadState(
                   failure: switch (state.loadStatus) {
@@ -105,13 +105,13 @@ class SettingsContent extends StatelessWidget {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(child: KezinListView(groups: account)),
+              SliverToBoxAdapter(child: DsListView(groups: account)),
             ],
           );
         }
         return SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
-          child: KezinListView(
+          padding: const EdgeInsets.only(bottom: DsSpacing.spacing16),
+          child: DsListView(
             groups: [
               preferences,
               _FeedGroup(
@@ -149,25 +149,25 @@ class _PreferencesGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinListGroup(
+    return DsListGroup(
       rounded: true,
       children: [
-        KezinSettingsRow(
+        DsSettingsRow(
           title: l10n.notificationsTitle,
-          leadingIcon: KezinIcons.bell,
-          leadingTone: KezinSettingsLeadingTone.primary,
+          leadingIcon: DsIcons.bell,
+          leadingTone: DsSettingsLeadingTone.primary,
           onTap: onNotificationsTap,
         ),
-        KezinSettingsRow(
+        DsSettingsRow(
           title: l10n.appearanceTitle,
-          leadingIcon: KezinIcons.visibility,
-          leadingTone: KezinSettingsLeadingTone.primary,
+          leadingIcon: DsIcons.visibility,
+          leadingTone: DsSettingsLeadingTone.primary,
           onTap: onAppearanceTap,
         ),
-        KezinSettingsRow(
+        DsSettingsRow(
           title: l10n.languageTitle,
-          leadingIcon: KezinIcons.text,
-          leadingTone: KezinSettingsLeadingTone.primary,
+          leadingIcon: DsIcons.text,
+          leadingTone: DsSettingsLeadingTone.primary,
           value: languageName,
           onTap: onLanguageTap,
         ),
@@ -186,13 +186,13 @@ class _FeedGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinListGroup(
+    return DsListGroup(
       rounded: true,
       children: [
-        KezinSettingsRow(
+        DsSettingsRow(
           title: l10n.settingsFeedTitle,
           description: l10n.settingsFeedDescription,
-          accessory: KezinSettingsAccessory.toggle,
+          accessory: DsSettingsAccessory.toggle,
           selected: !personalized,
           loading: saving,
           onSwitchChanged: (off) => context.read<SettingsBloc>().add(
@@ -216,14 +216,13 @@ class _ConsentsSection extends StatelessWidget {
   final Set<SettingsChange> saving;
   final VoidCallback onWithdrawPersonalData;
 
-  static KezinCheckboxSelection _selection({required bool granted}) => granted
-      ? KezinCheckboxSelection.checked
-      : KezinCheckboxSelection.unchecked;
+  static DsCheckboxSelection _selection({required bool granted}) =>
+      granted ? DsCheckboxSelection.checked : DsCheckboxSelection.unchecked;
 
-  KezinFieldAvailability _availability(SettingsChange change) =>
+  DsFieldAvailability _availability(SettingsChange change) =>
       saving.contains(change)
-      ? KezinFieldAvailability.disabled
-      : KezinFieldAvailability.enabled;
+      ? DsFieldAvailability.disabled
+      : DsFieldAvailability.enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -231,15 +230,15 @@ class _ConsentsSection extends StatelessWidget {
     final bloc = context.read<SettingsBloc>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         Text(
           l10n.settingsConsentsTitle,
-          style: context.kezinText.titleMedium?.copyWith(
-            color: context.kezinColors.onSurface,
+          style: context.dsText.titleMedium?.copyWith(
+            color: context.dsColors.onSurface,
           ),
         ),
-        KezinCheckbox(
+        DsCheckbox(
           selection: _selection(granted: data.personalData.granted),
           label: l10n.settingsConsentPersonalDataLabel,
           description: l10n.settingsConsentPersonalDataDescription,
@@ -249,7 +248,7 @@ class _ConsentsSection extends StatelessWidget {
             if (!granted) onWithdrawPersonalData();
           },
         ),
-        KezinCheckbox(
+        DsCheckbox(
           selection: _selection(granted: data.location.granted),
           label: l10n.settingsConsentLocationLabel,
           description: l10n.settingsConsentLocationDescription,
@@ -261,7 +260,7 @@ class _ConsentsSection extends StatelessWidget {
             ),
           ),
         ),
-        KezinCheckbox(
+        DsCheckbox(
           selection: _selection(granted: data.marketing.granted),
           label: l10n.settingsConsentMarketingLabel,
           description: [
@@ -305,27 +304,27 @@ class _AccountGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinListGroup(
+    return DsListGroup(
       rounded: true,
       children: [
         if (onCommercial case final onCommercial?)
-          KezinSettingsRow(
+          DsSettingsRow(
             title: l10n.settingsCommercial,
             description: l10n.settingsCommercialDescription,
             onTap: onCommercial,
           ),
         if (onDevices case final onDevices?)
-          KezinSettingsRow(title: l10n.settingsDevices, onTap: onDevices),
+          DsSettingsRow(title: l10n.settingsDevices, onTap: onDevices),
         if (onBlockedUsers case final onBlocked?)
-          KezinSettingsRow(title: l10n.settingsBlockedUsers, onTap: onBlocked),
-        KezinSettingsRow(
+          DsSettingsRow(title: l10n.settingsBlockedUsers, onTap: onBlocked),
+        DsSettingsRow(
           title: l10n.settingsDownloadData,
           onTap: onDownloadData,
         ),
         if (onDocuments case final onDocuments?)
-          KezinSettingsRow(title: l10n.settingsDocuments, onTap: onDocuments),
+          DsSettingsRow(title: l10n.settingsDocuments, onTap: onDocuments),
         if (onReportProblem case final onReport?)
-          KezinSettingsRow(title: l10n.settingsReportProblem, onTap: onReport),
+          DsSettingsRow(title: l10n.settingsReportProblem, onTap: onReport),
       ],
     );
   }
@@ -341,14 +340,14 @@ class _LeaveGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinListGroup(
+    return DsListGroup(
       rounded: true,
       children: [
         if (onSignOut case final onSignOut?)
-          KezinListAction(title: l10n.settingsSignOut, onPressed: onSignOut),
-        KezinListAction(
+          DsListAction(title: l10n.settingsSignOut, onPressed: onSignOut),
+        DsListAction(
           title: l10n.settingsDeleteAccount,
-          tone: KezinActionTone.destructive,
+          tone: DsActionTone.destructive,
           onPressed: onDeleteAccount,
         ),
       ],
@@ -375,17 +374,15 @@ class _LoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
+      return DsAnswerPage(
+        status: DsAnswerPageStatus.loading,
         title: l10n.settingsLoadingTitle,
         description: l10n.settingsLoadingDescription,
       );
     }
     final offline = failure is NoConnectionFailure;
-    return KezinAnswerPage(
-      status: offline
-          ? KezinAnswerPageStatus.offline
-          : KezinAnswerPageStatus.error,
+    return DsAnswerPage(
+      status: offline ? DsAnswerPageStatus.offline : DsAnswerPageStatus.error,
       illustration: offline
           ? StatusIllustration.offline
           : StatusIllustration.error,

@@ -20,7 +20,7 @@ abstract final class CasePoliceReportDialog {
   static Future<RecordedPoliceReport?> show(
     BuildContext context, {
     required String caseId,
-  }) => KezinDialog.show<RecordedPoliceReport>(
+  }) => DsDialog.show<RecordedPoliceReport>(
     context,
     builder: (_) => BlocProvider(
       create: (_) => sl<PoliceReportBloc>(),
@@ -129,22 +129,22 @@ class _CasePoliceReportDialogContentState
       builder: (context, state) {
         final busy = state.status.isLoading;
         final availability = busy
-            ? KezinFieldAvailability.disabled
-            : KezinFieldAvailability.enabled;
+            ? DsFieldAvailability.disabled
+            : DsFieldAvailability.enabled;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<RecordedPoliceReport>(
+          child: DsDialog<RecordedPoliceReport>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.casePoliceDialogTitle,
             description: l10n.casePoliceDialogDescription,
-            primaryAction: KezinOverlayAction<RecordedPoliceReport>(
+            primaryAction: DsOverlayAction<RecordedPoliceReport>(
               label: l10n.casePoliceSubmit,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<RecordedPoliceReport>(
+            secondaryAction: DsOverlayAction<RecordedPoliceReport>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
@@ -152,15 +152,15 @@ class _CasePoliceReportDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
                 if (_failureMessage case final message?)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.casePoliceErrorTitle,
                     message: message,
                   ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.casePoliceRefLabel,
                   controller: _reference,
                   required: true,
@@ -171,7 +171,7 @@ class _CasePoliceReportDialogContentState
                   maxLength: PoliceReportRules.referenceMaxLength,
                   availability: availability,
                 ),
-                KezinDateField(
+                DsDateField(
                   label: l10n.casePoliceDateLabel,
                   value: _date,
                   firstDate: DateTime(_now.year - 1),
@@ -187,7 +187,7 @@ class _CasePoliceReportDialogContentState
                   onCompleted: _timeFocus.requestFocus,
                   availability: availability,
                 ),
-                KezinTimeField(
+                DsTimeField(
                   label: l10n.casePoliceTimeLabel,
                   value: _time,
                   confirmLabel: l10n.casePoliceConfirm,
@@ -196,7 +196,7 @@ class _CasePoliceReportDialogContentState
                   focusNode: _timeFocus,
                   availability: availability,
                 ),
-                KezinTextArea(
+                DsTextArea(
                   label: l10n.casePoliceNoteLabel,
                   controller: _note,
                   helperText: l10n.casePoliceNoteHelper,

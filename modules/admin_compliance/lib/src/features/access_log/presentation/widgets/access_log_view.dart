@@ -27,7 +27,7 @@ class AccessLogView extends StatelessWidget {
 
   Future<void> _openFilters(BuildContext context) {
     final bloc = context.read<AccessLogBloc>();
-    return KezinDesktopFilterPanel.show(
+    return DesktopFilterPanel.show(
       context,
       semanticLabel: context.l10n.complianceFiltersTitle,
       builder: (context, close) => AccessLogFilterPanel(
@@ -76,33 +76,33 @@ class _AccessLogTable extends StatelessWidget {
     final loading = state.status.isInitial || state.status.isLoading;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
-        KezinAdminPageHeader(
+        AdminPageHeader(
           onBack: () => context.router.maybePop(),
           title: l10n.accessLogTitle,
           description: l10n.accessLogDescription,
           recordCount: failure == null ? state.totalItems : null,
           actions: [
-            KezinButton(
+            DsButton(
               label: l10n.complianceRefresh,
-              type: KezinButtonType.text,
+              type: DsButtonType.text,
               loading: loading && state.refreshing,
               onPressed: loading
                   ? null
                   : () => bloc.add(const AccessLogRefreshedEvent()),
             ),
-            KezinButton(
+            DsButton(
               label: state.filter.isActive
                   ? l10n.complianceFiltersActive
                   : l10n.complianceFiltersTitle,
-              type: KezinButtonType.outlined,
+              type: DsButtonType.outlined,
               expand: false,
               onPressed: onOpenFilters,
             ),
           ],
         ),
-        KezinBanner(
+        DsBanner(
           title: l10n.accessLogNoticeTitle,
           message: l10n.accessLogNoticeMessage,
         ),
@@ -111,7 +111,7 @@ class _AccessLogTable extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: l10n.accessLogTableLabel,
-            child: KezinTable<AccessLogEntry>(
+            child: DsTable<AccessLogEntry>(
               rows: state.items,
               loading: loading && !state.refreshing,
               // A row opens what was looked at, else its case, where the
@@ -126,7 +126,7 @@ class _AccessLogTable extends StatelessWidget {
                     logCasePath(entry.objectType, entry.caseId);
                 if (path != null) context.openAdminPath(path);
               },
-              empty: KezinTableMessage(
+              empty: DsTableMessage(
                 title: state.filter.isActive
                     ? l10n.accessLogEmptyFilteredTitle
                     : l10n.accessLogEmptyTitle,
@@ -136,7 +136,7 @@ class _AccessLogTable extends StatelessWidget {
               ),
               error: failure == null
                   ? null
-                  : KezinTableMessage(
+                  : DsTableMessage(
                       title: offline
                           ? l10n.complianceOfflineTitle
                           : l10n.complianceErrorTitle,
@@ -147,52 +147,52 @@ class _AccessLogTable extends StatelessWidget {
                       onAction: () => bloc.add(const AccessLogRefreshedEvent()),
                     ),
               columns: [
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnTime,
                   width: 184,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateTime(row.occurredAt)),
+                      DsTableCell.text(format.dateTime(row.occurredAt)),
                 ),
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnActor,
                   width: 176,
                   flex: 1,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     row.actor.name(l10n),
                     secondary: row.actor.roleUnderName(l10n),
                   ),
                 ),
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnKind,
                   width: 168,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.kind.label(l10n)),
+                      DsTableCell.text(row.kind.label(l10n)),
                 ),
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnObject,
                   width: 272,
-                  cellBuilder: (context, row) => KezinTableCell.text(
+                  cellBuilder: (context, row) => DsTableCell.text(
                     l10n.logObjectName(row.objectType),
                     secondary: row.objectId,
                   ),
                 ),
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnReason,
                   width: 168,
                   flex: 1,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(row.reason ?? l10n.complianceNone),
+                      DsTableCell.text(row.reason ?? l10n.complianceNone),
                 ),
-                KezinTableColumn<AccessLogEntry>(
+                DsTableColumn<AccessLogEntry>(
                   label: l10n.accessLogColumnRemoved,
                   width: 144,
                   cellBuilder: (context, row) =>
-                      KezinTableCell.text(format.dateText(row.purgeAfter)),
+                      DsTableCell.text(format.dateText(row.purgeAfter)),
                 ),
               ],
               pagination: state.totalPages <= 1
                   ? null
-                  : KezinDesktopPagination(
+                  : DsDesktopPagination(
                       currentIndex: (state.page - 1).clamp(
                         0,
                         state.totalPages - 1,

@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/foundation/foundation_page.dart';
-import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:design_system_widgetbook/src/base/foundation/foundation_page.dart';
+import 'package:design_system_widgetbook/src/base/foundation/token_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 12 steps of the Figma collection `Spacing`.
@@ -11,18 +11,18 @@ class SpacingPage extends StatelessWidget {
   static const String _source = 'Figma collection Spacing';
 
   static const List<(String, double)> _tokens = [
-    ('spacing/0', KezinSpacing.spacing0),
-    ('spacing/2', KezinSpacing.spacing2),
-    ('spacing/4', KezinSpacing.spacing4),
-    ('spacing/8', KezinSpacing.spacing8),
-    ('spacing/12', KezinSpacing.spacing12),
-    ('spacing/16', KezinSpacing.spacing16),
-    ('spacing/20', KezinSpacing.spacing20),
-    ('spacing/24', KezinSpacing.spacing24),
-    ('spacing/32', KezinSpacing.spacing32),
-    ('spacing/40', KezinSpacing.spacing40),
-    ('spacing/48', KezinSpacing.spacing48),
-    ('spacing/64', KezinSpacing.spacing64),
+    ('spacing/0', DsSpacing.spacing0),
+    ('spacing/2', DsSpacing.spacing2),
+    ('spacing/4', DsSpacing.spacing4),
+    ('spacing/8', DsSpacing.spacing8),
+    ('spacing/12', DsSpacing.spacing12),
+    ('spacing/16', DsSpacing.spacing16),
+    ('spacing/20', DsSpacing.spacing20),
+    ('spacing/24', DsSpacing.spacing24),
+    ('spacing/32', DsSpacing.spacing32),
+    ('spacing/40', DsSpacing.spacing40),
+    ('spacing/48', DsSpacing.spacing48),
+    ('spacing/64', DsSpacing.spacing64),
   ];
 
   @override
@@ -49,14 +49,14 @@ class _Bar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: KezinSpacing.spacing64,
-    height: KezinSpacing.spacing24,
+    width: DsSpacing.spacing64,
+    height: DsSpacing.spacing24,
     child: Align(
       alignment: Alignment.centerLeft,
       child: SizedBox(
         width: width,
-        height: KezinSpacing.spacing24,
-        child: ColoredBox(color: context.kezinBrand.brand),
+        height: DsSpacing.spacing24,
+        child: ColoredBox(color: context.dsBrand.brand),
       ),
     ),
   );

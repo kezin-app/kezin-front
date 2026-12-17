@@ -1,5 +1,5 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The stage of an overlay use case: a button that opens the overlay with
@@ -17,9 +17,9 @@ class OverlayLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ActionStage(
-    width: KezinSize.referenceWidthMobile,
+    width: DsSize.referenceWidthMobile,
     child: Builder(
-      builder: (anchorContext) => KezinButton(
+      builder: (anchorContext) => DsButton(
         label: label,
         expand: false,
         onPressed: () => onOpen(anchorContext),

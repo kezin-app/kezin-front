@@ -31,7 +31,7 @@ abstract final class CaseAgeCheckDialog {
   }) async {
     final bloc = context.read<CaseAgeCheckBloc>()
       ..add(const CaseAgeCheckResetEvent());
-    final done = await KezinDialog.show<bool>(
+    final done = await DsDialog.show<bool>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -147,29 +147,29 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
         final busy = state.status.isLoading;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<bool>(
+          child: DsDialog<bool>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.caseAgeCheckDialogTitle,
             description: l10n.caseAgeCheckDialogDescription,
-            primaryAction: KezinOverlayAction<bool>(
+            primaryAction: DsOverlayAction<bool>(
               label: l10n.caseAgeCheckSubmit,
               closes: false,
               enabled: _resolution != null && !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<bool>(
+            secondaryAction: DsOverlayAction<bool>(
               label: l10n.caseActionCancel,
               enabled: !busy,
               closes: false,
               onPressed: () => AdminUnsavedGuard.leave(context),
             ),
-            child: KezinModerationActionForm<AgeCheckResolution>(
+            child: ModerationActionForm<AgeCheckResolution>(
               typeLabel: l10n.caseAgeCheckOutcomeLabel,
               typePlaceholder: l10n.caseAgeCheckOutcomePlaceholder,
               typeOptions: [
                 for (final resolution in AgeCheckResolution.values)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: resolution,
                     label: resolution.label(l10n),
                   ),
@@ -183,7 +183,7 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
               rulePlaceholder: l10n.caseActionRulePlaceholder,
               ruleOptions: [
                 for (final rule in ModerationRule.all)
-                  KezinSelectOption(
+                  DsSelectOption(
                     value: rule.code,
                     label: rule.optionLabel(l10n),
                   ),
@@ -200,7 +200,7 @@ class _CaseAgeCheckDialogContentState extends State<CaseAgeCheckDialogContent> {
               reasonHelperText: l10n.caseActionReasonHelper,
               reasonError: _reasonMissing ? l10n.caseActionErrorReason : null,
               reasonMaxLength: ActionRules.reasonMaxLength,
-              evidence: KezinActionTextInput(
+              evidence: ActionTextInput(
                 label: l10n.caseActionEvidenceLabel,
                 controller: _evidence,
                 helperText: l10n.caseActionEvidenceHelper,

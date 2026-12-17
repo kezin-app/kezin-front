@@ -41,14 +41,14 @@ class _QueueCaseSearchState extends State<QueueCaseSearch> {
         final failure = state.failure;
         final caseId = state.caseId;
         if (failure != null) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.messageTextOrDefault(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         } else if (state.status is SuccessStateStatus) {
           if (caseId == null) {
-            KezinSnackbar.show(context, message: l10n.queueCaseNotFound);
+            DsSnackbar.show(context, message: l10n.queueCaseNotFound);
           } else {
             _controller.clear();
             context.openAdminPath(AdminModerationPaths.caseOf(caseId));
@@ -58,10 +58,10 @@ class _QueueCaseSearchState extends State<QueueCaseSearch> {
       builder: (context, state) {
         final busy = state.status.isLoading;
         return Row(
-          spacing: KezinSpacing.spacing8,
+          spacing: DsSpacing.spacing8,
           children: [
             Expanded(
-              child: KezinSearchBar(
+              child: DsSearchBar(
                 placeholder: l10n.queueCaseSearchHint,
                 controller: _controller,
                 onSubmitted: (_) => _submit(),
@@ -69,9 +69,9 @@ class _QueueCaseSearchState extends State<QueueCaseSearch> {
             ),
             ValueListenableBuilder(
               valueListenable: _controller,
-              builder: (context, value, _) => KezinButton(
+              builder: (context, value, _) => DsButton(
                 label: l10n.queueCaseSearchSubmit,
-                type: KezinButtonType.outlined,
+                type: DsButtonType.outlined,
                 expand: false,
                 loading: busy,
                 onPressed: busy || value.text.trim().isEmpty ? null : _submit,

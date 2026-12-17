@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
@@ -46,34 +46,33 @@ abstract final class DesktopModerationFolder {
     'Error',
   ];
 
-  static const KezinCaseListTableLabels caseListLabels =
-      KezinCaseListTableLabels(
-        tableLabel: 'Обращения группы',
-        caseColumn: 'Обращение',
-        targetColumn: 'Объект',
-        reporterColumn: 'Автор жалобы',
-        statusColumn: 'Статус',
-        severityColumn: 'Серьёзность',
-        deadlineColumn: 'Юридический срок',
-      );
+  static const CaseListTableLabels caseListLabels = CaseListTableLabels(
+    tableLabel: 'Обращения группы',
+    caseColumn: 'Обращение',
+    targetColumn: 'Объект',
+    reporterColumn: 'Автор жалобы',
+    statusColumn: 'Статус',
+    severityColumn: 'Серьёзность',
+    deadlineColumn: 'Юридический срок',
+  );
 
-  static const List<KezinCaseFact> sampleFacts = [
-    KezinCaseFact(label: 'Категория', value: 'Спам'),
-    KezinCaseFact(label: 'Серьёзность', value: 'S2'),
-    KezinCaseFact(label: 'Исполнитель', value: 'Не назначено'),
-    KezinCaseFact(
+  static const List<CaseFact> sampleFacts = [
+    CaseFact(label: 'Категория', value: 'Спам'),
+    CaseFact(label: 'Серьёзность', value: 'S2'),
+    CaseFact(label: 'Исполнитель', value: 'Не назначено'),
+    CaseFact(
       label: 'Юридический срок',
       value: 'Просрочено на 2 дня',
       isAlert: true,
     ),
   ];
 
-  static const List<KezinCaseTimelineEntry> sampleTimeline = [
-    KezinCaseTimelineEntry(
+  static const List<CaseTimelineEntry> sampleTimeline = [
+    CaseTimelineEntry(
       statusLabel: 'Получено',
       timeLabel: '1 нояб., 10:00',
     ),
-    KezinCaseTimelineEntry(
+    CaseTimelineEntry(
       statusLabel: 'Рассмотрено',
       timeLabel: '2 нояб., 12:30',
       actorLabel: 'Модератор',
@@ -82,9 +81,9 @@ abstract final class DesktopModerationFolder {
 
   static const List<String> listStates = ['Default', 'Loading', 'Empty'];
 
-  static List<KezinCaseListRow> sampleCases() => [
+  static List<CaseListRow> sampleCases() => [
     for (final (index, name) in ['Айгерим', 'Дамир', 'Марат'].indexed)
-      KezinCaseListRow(
+      CaseListRow(
         id: 'case-$index',
         caseNumberLabel: 'C-2026-04${index + 10}',
         caseKindLabel: 'Жалоба',
@@ -92,7 +91,7 @@ abstract final class DesktopModerationFolder {
         severityLabel: 'S2',
         targetLabel: 'Пикник на крыше',
         reporterLabel: name,
-        deadline: KezinQueueDeadline(
+        deadline: QueueDeadline(
           relativeLabel: 'через ${index + 2} дня',
           absoluteLabel: '${index + 5} дек., 10:00',
         ),
@@ -106,16 +105,16 @@ abstract final class DesktopModerationFolder {
   static const String alertedMarker = 'Использовано 80 % времени';
 
   /// Figma `State` of `Product/Desktop/Moderation/DeadlineBadge`.
-  static const Map<String, KezinDeadlineTone> badgeStates = {
+  static const Map<String, DeadlineTone> badgeStates = {
     // hardcoded-ui-text: allow
-    'Normal': KezinDeadlineTone.normal,
+    'Normal': DeadlineTone.normal,
     // hardcoded-ui-text: allow
-    'Alerted': KezinDeadlineTone.alerted,
+    'Alerted': DeadlineTone.alerted,
     // hardcoded-ui-text: allow
-    'Overdue': KezinDeadlineTone.overdue,
+    'Overdue': DeadlineTone.overdue,
   };
 
-  static const KezinQueueTableLabels tableLabels = KezinQueueTableLabels(
+  static const QueueTableLabels tableLabels = QueueTableLabels(
     tableLabel: 'Очередь модерации',
     caseColumn: 'Обращение',
     kindColumn: 'Тип и категория',
@@ -127,20 +126,20 @@ abstract final class DesktopModerationFolder {
     emptyValue: '—',
   );
 
-  static const KezinTableMessage emptyMessage = KezinTableMessage(
+  static const DsTableMessage emptyMessage = DsTableMessage(
     title: 'Очередь пуста',
     description: 'Открытых обращений нет.',
   );
 
-  static KezinQueueRow _row(
+  static QueueRow _row(
     String id, {
     required String number,
     required String title,
-    required KezinDeadlineTone tone,
+    required DeadlineTone tone,
     String itemKind = 'Обращение',
     String caseKind = 'Жалоба',
     String? reports,
-  }) => KezinQueueRow(
+  }) => QueueRow(
     id: id,
     itemKindLabel: itemKind,
     caseNumberLabel: number,
@@ -152,45 +151,45 @@ abstract final class DesktopModerationFolder {
     statusLabel: 'Получено',
     reportsLabel: reports,
     assigneeLabel: 'Не назначено',
-    isOverdue: tone == KezinDeadlineTone.overdue,
-    legalDeadline: KezinQueueDeadline(
-      relativeLabel: tone == KezinDeadlineTone.overdue
+    isOverdue: tone == DeadlineTone.overdue,
+    legalDeadline: QueueDeadline(
+      relativeLabel: tone == DeadlineTone.overdue
           ? 'просрочено на 2 дня'
           : 'через 4 дня',
       absoluteLabel: '1 дек., 10:00',
       tone: tone,
       markerLabel: switch (tone) {
-        KezinDeadlineTone.overdue => overdueMarker,
-        KezinDeadlineTone.alerted => alertedMarker,
-        KezinDeadlineTone.normal => null,
+        DeadlineTone.overdue => overdueMarker,
+        DeadlineTone.alerted => alertedMarker,
+        DeadlineTone.normal => null,
       },
     ),
-    targetDeadline: const KezinQueueDeadline(
+    targetDeadline: const QueueDeadline(
       relativeLabel: 'через 1 день',
       absoluteLabel: '28 нояб., 18:00',
     ),
   );
 
   /// Overdue first, as the server sorts by the legal deadline.
-  static final List<KezinQueueRow> sampleRows = [
+  static final List<QueueRow> sampleRows = [
     _row(
       '1',
       number: 'C-2026-0412',
       title: 'Йога на закате',
-      tone: KezinDeadlineTone.overdue,
+      tone: DeadlineTone.overdue,
     ),
     _row(
       '2',
       number: 'C-2026-0418',
       title: 'Настольные игры',
-      tone: KezinDeadlineTone.alerted,
+      tone: DeadlineTone.alerted,
       caseKind: 'Апелляция',
     ),
     _row(
       '3',
       number: '—',
       title: 'Дубли жалоб на встречу',
-      tone: KezinDeadlineTone.normal,
+      tone: DeadlineTone.normal,
       itemKind: 'Группа обращений',
       reports: '4 жалобы',
     ),
@@ -204,16 +203,16 @@ abstract final class DesktopModerationFolder {
     'Error',
   ];
 
-  static const List<KezinFilterOption> severityOptions = [
-    KezinFilterOption(id: 'all', label: 'Все'),
-    KezinFilterOption(id: 's1', label: 'S1'),
-    KezinFilterOption(id: 's2', label: 'S2'),
+  static const List<FilterOption> severityOptions = [
+    FilterOption(id: 'all', label: 'Все'),
+    FilterOption(id: 's1', label: 'S1'),
+    FilterOption(id: 's2', label: 'S2'),
   ];
 
-  static const List<KezinFilterOption> statusOptions = [
-    KezinFilterOption(id: 'all', label: 'Все'),
-    KezinFilterOption(id: 'received', label: 'Получено'),
-    KezinFilterOption(id: 'triaged', label: 'Рассмотрено'),
+  static const List<FilterOption> statusOptions = [
+    FilterOption(id: 'all', label: 'Все'),
+    FilterOption(id: 'received', label: 'Получено'),
+    FilterOption(id: 'triaged', label: 'Рассмотрено'),
   ];
 
   static double _width(BuildContext context, List<double> widths) =>
@@ -248,18 +247,18 @@ abstract final class DesktopModerationFolder {
           builder: (context) => ActionStage(
             width: _width(context, badgeWidths),
             child: Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
-              child: KezinDeadlineBadge(
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
+              child: DeadlineBadge(
                 deadlineLabel: legalDeadline,
-                relativeLabel: tone == KezinDeadlineTone.overdue
+                relativeLabel: tone == DeadlineTone.overdue
                     ? 'просрочено на 2 дня'
                     : 'через 4 дня',
                 absoluteLabel: '1 дек., 10:00',
                 tone: tone,
                 markerLabel: switch (tone) {
-                  KezinDeadlineTone.overdue => overdueMarker,
-                  KezinDeadlineTone.alerted => alertedMarker,
-                  KezinDeadlineTone.normal => null,
+                  DeadlineTone.overdue => overdueMarker,
+                  DeadlineTone.alerted => alertedMarker,
+                  DeadlineTone.normal => null,
                 },
               ),
             ),
@@ -278,13 +277,13 @@ abstract final class DesktopModerationFolder {
             width: _width(context, tableWidths),
             child: SizedBox(
               height: tableHeight,
-              child: KezinQueueTable(
+              child: QueueTable(
                 rows: state == 'Default' ? sampleRows : const [],
                 labels: tableLabels,
                 empty: emptyMessage,
                 loading: state == 'Loading',
                 error: state == 'Error'
-                    ? KezinTableMessage(
+                    ? DsTableMessage(
                         title: 'Не удалось загрузить очередь',
                         description: 'Проверьте соединение и повторите.',
                         actionLabel: 'Повторить',
@@ -320,8 +319,8 @@ abstract final class DesktopModerationFolder {
         builder: (context) => ActionStage(
           width: _width(context, caseWidths),
           child: const Padding(
-            padding: EdgeInsets.all(KezinSpacing.spacing16),
-            child: KezinCaseSection(
+            padding: EdgeInsets.all(DsSpacing.spacing16),
+            child: CaseSection(
               title: 'Автор жалобы',
               child: Text('Айгерим, 3 жалобы за последний год.'),
             ),
@@ -339,8 +338,8 @@ abstract final class DesktopModerationFolder {
         builder: (context) => ActionStage(
           width: _width(context, caseWidths),
           child: const Padding(
-            padding: EdgeInsets.all(KezinSpacing.spacing16),
-            child: KezinCaseFacts(facts: sampleFacts),
+            padding: EdgeInsets.all(DsSpacing.spacing16),
+            child: CaseFacts(facts: sampleFacts),
           ),
         ),
       ),
@@ -355,8 +354,8 @@ abstract final class DesktopModerationFolder {
         builder: (context) => ActionStage(
           width: _width(context, caseWidths),
           child: const Padding(
-            padding: EdgeInsets.all(KezinSpacing.spacing16),
-            child: KezinCaseTimeline(
+            padding: EdgeInsets.all(DsSpacing.spacing16),
+            child: CaseTimeline(
               label: 'История обращения',
               entries: sampleTimeline,
             ),
@@ -368,8 +367,8 @@ abstract final class DesktopModerationFolder {
         builder: (context) => ActionStage(
           width: _width(context, caseWidths),
           child: const Padding(
-            padding: EdgeInsets.all(KezinSpacing.spacing16),
-            child: KezinCaseTimeline(
+            padding: EdgeInsets.all(DsSpacing.spacing16),
+            child: CaseTimeline(
               label: 'История обращения',
               entries: [],
               emptyLabel: 'Шагов пока нет.',
@@ -390,10 +389,10 @@ abstract final class DesktopModerationFolder {
             width: _width(context, tableWidths),
             child: SizedBox(
               height: tableHeight,
-              child: KezinCaseListTable(
+              child: CaseListTable(
                 rows: state == 'Default' ? sampleCases() : const [],
                 labels: caseListLabels,
-                empty: const KezinTableMessage(
+                empty: const DsTableMessage(
                   title: 'Обращений нет',
                   description: 'В этой группе пока нет обращений.',
                 ),
@@ -415,7 +414,7 @@ abstract final class DesktopModerationFolder {
           builder: (context) => ActionStage(
             width: _width(context, caseWidths),
             child: Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.all(DsSpacing.spacing16),
               child: _ActionFormHost(state: state),
             ),
           ),
@@ -464,19 +463,19 @@ class _ActionFormHostState extends State<_ActionFormHost> {
     final suspend = widget.state == 'Suspend';
     final restore = widget.state == 'Restore';
     final failed = widget.state == 'Error';
-    return KezinModerationActionForm<Object>(
+    return ModerationActionForm<Object>(
       typeLabel: 'Действие',
       typeOptions: const [
-        KezinSelectOption(value: 'warn', label: 'Предупредить'),
-        KezinSelectOption(value: 'suspend', label: 'Приостановить аккаунт'),
-        KezinSelectOption(value: 'restore', label: 'Восстановить'),
+        DsSelectOption(value: 'warn', label: 'Предупредить'),
+        DsSelectOption(value: 'suspend', label: 'Приостановить аккаунт'),
+        DsSelectOption(value: 'restore', label: 'Восстановить'),
       ],
       type: _type,
       onTypeChanged: restore ? null : (value) => setState(() => _type = value),
       ruleLabel: 'Правило',
       ruleOptions: const [
-        KezinSelectOption(value: 'P6', label: 'P6 · Мошенничество и обман'),
-        KezinSelectOption(value: 'P12', label: 'P12 · Травля и угрозы'),
+        DsSelectOption(value: 'P6', label: 'P6 · Мошенничество и обман'),
+        DsSelectOption(value: 'P12', label: 'P12 · Травля и угрозы'),
       ],
       rule: _rule,
       onRuleChanged: (value) => setState(() => _rule = value),
@@ -488,7 +487,7 @@ class _ActionFormHostState extends State<_ActionFormHost> {
       reasonError: failed ? 'Опишите основание' : null,
       reasonMaxLength: 1000,
       duration: suspend
-          ? KezinActionTextInput(
+          ? ActionTextInput(
               label: 'Срок, дней',
               controller: _days,
               helperText: 'От 7 до 90 дней.',
@@ -496,7 +495,7 @@ class _ActionFormHostState extends State<_ActionFormHost> {
             )
           : null,
       flag: suspend
-          ? KezinActionFlag(
+          ? ActionFlag(
               label: 'Подозрение на несовершеннолетнего',
               helperText: 'Запускает проверку возраста на 7 дней.',
               value: _minor,
@@ -528,15 +527,15 @@ class _QueueFilterHostState extends State<_QueueFilterHost> {
   bool _overdueOnly = false;
 
   @override
-  Widget build(BuildContext context) => KezinQueueFilterContent(
+  Widget build(BuildContext context) => QueueFilterContent(
     groups: [
-      KezinQueueFilterGroup(
+      QueueFilterGroup(
         title: 'Серьёзность',
         options: DesktopModerationFolder.severityOptions,
         selectedId: _severity,
         onSelected: (id) => setState(() => _severity = id),
       ),
-      KezinQueueFilterGroup(
+      QueueFilterGroup(
         title: 'Статус',
         options: DesktopModerationFolder.statusOptions,
         selectedId: _status,

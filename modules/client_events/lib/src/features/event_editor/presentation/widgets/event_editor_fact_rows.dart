@@ -37,12 +37,12 @@ class EventEditorFactRows extends StatelessWidget {
     final extras = editorExtrasText(context, draft);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: DsSpacing.spacing12,
       children: [
         EventEditorFactRow(
           key: blockKeys[EventEditorBlock.when],
           block: EventEditorBlock.when,
-          icon: KezinIcons.clock,
+          icon: DsIcons.clock,
           value: start == null || end == null
               ? null
               : editorWhenText(context, start, end),
@@ -55,7 +55,7 @@ class EventEditorFactRows extends StatelessWidget {
         EventEditorFactRow(
           key: blockKeys[EventEditorBlock.where],
           block: EventEditorBlock.where,
-          icon: KezinIcons.mapPin,
+          icon: DsIcons.mapPin,
           value: location == null ? null : editorWhereText(location),
           placeholder: l10n.eventEditorWherePlaceholder,
           error:
@@ -66,7 +66,7 @@ class EventEditorFactRows extends StatelessWidget {
         EventEditorFactRow(
           key: blockKeys[EventEditorBlock.people],
           block: EventEditorBlock.people,
-          icon: KezinIcons.person,
+          icon: DsIcons.person,
           value: draft.capacity == null
               ? null
               : editorPeopleText(context, draft),
@@ -76,7 +76,7 @@ class EventEditorFactRows extends StatelessWidget {
         ),
         EventEditorFactRow(
           block: EventEditorBlock.people,
-          icon: KezinIcons.info,
+          icon: DsIcons.info,
           value: draft.languages.isEmpty
               ? null
               : editorLanguagesText(context, draft.languages),
@@ -87,7 +87,7 @@ class EventEditorFactRows extends StatelessWidget {
         EventEditorFactRow(
           key: blockKeys[EventEditorBlock.extras],
           block: EventEditorBlock.extras,
-          icon: KezinIcons.settings,
+          icon: DsIcons.settings,
           value: extras,
           placeholder: l10n.eventEditorExtrasPlaceholder,
           error: [
@@ -115,7 +115,7 @@ class EventEditorFactRow extends StatelessWidget {
   });
 
   final EventEditorBlock block;
-  final KezinIcons icon;
+  final DsIcons icon;
   final String? value;
   final String placeholder;
   final String? error;

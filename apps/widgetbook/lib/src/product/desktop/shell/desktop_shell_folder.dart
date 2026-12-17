@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
@@ -81,13 +81,13 @@ abstract final class DesktopShellFolder {
     'Инциденты',
   ];
 
-  static const List<KezinIcons> adminIcons = [
-    KezinIcons.warning,
-    KezinIcons.person,
-    KezinIcons.plansOutline,
-    KezinIcons.mapPin,
-    KezinIcons.chart,
-    KezinIcons.error,
+  static const List<DsIcons> adminIcons = [
+    DsIcons.warning,
+    DsIcons.person,
+    DsIcons.plansOutline,
+    DsIcons.mapPin,
+    DsIcons.chart,
+    DsIcons.error,
   ];
 
   /// Figma `Show Sign In` of `Product/Desktop/Header`: a guest (BRQ-12 S5)
@@ -140,37 +140,37 @@ abstract final class DesktopShellFolder {
     'Пользователи из Казахстана',
   ];
 
-  static const KezinBadge _dot = KezinBadge.dot(
-    size: KezinBadgeSize.small,
-    tone: KezinBadgeTone.error,
+  static const DsBadge _dot = DsBadge.dot(
+    size: DsBadgeSize.small,
+    tone: DsBadgeTone.error,
     semanticLabel: badgeLabel,
   );
 
   /// Feed · My events · Notifications · Profile with the Figma icons.
-  static List<KezinNavigationDestination> mainDestinations({
+  static List<DsNavigationDestination> mainDestinations({
     required bool badges,
   }) => [
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[0],
-      icon: KezinIcons.feedOutline,
-      selectedIcon: KezinIcons.feedFilled,
+      icon: DsIcons.feedOutline,
+      selectedIcon: DsIcons.feedFilled,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[1],
-      icon: KezinIcons.plansOutline,
-      selectedIcon: KezinIcons.plansFilled,
+      icon: DsIcons.plansOutline,
+      selectedIcon: DsIcons.plansFilled,
       badge: badges ? _dot : null,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[2],
-      icon: KezinIcons.bell,
-      selectedIcon: KezinIcons.bell,
+      icon: DsIcons.bell,
+      selectedIcon: DsIcons.bell,
       badge: badges ? _dot : null,
     ),
-    KezinNavigationDestination(
+    DsNavigationDestination(
       label: mainLabels[3],
-      icon: KezinIcons.profileOutline,
-      selectedIcon: KezinIcons.profileFilled,
+      icon: DsIcons.profileOutline,
+      selectedIcon: DsIcons.profileFilled,
     ),
   ];
 
@@ -213,15 +213,15 @@ abstract final class DesktopShellFolder {
                     builder: (context, collapsed, onCollapsedChanged) =>
                         SelectionValueHost<int>(
                           initialValue: 0,
-                          builder: (context, value, onChanged) => KezinSidebar(
+                          builder: (context, value, onChanged) => Sidebar(
                             destinations: [
                               for (final (i, label) in adminLabels.indexed)
-                                KezinNavigationDestination(
+                                DsNavigationDestination(
                                   label: label,
                                   icon: adminIcons[i],
                                   selectedIcon: adminIcons[i],
                                   badge: i == 0
-                                      ? const KezinBadge.count(
+                                      ? const DsBadge.count(
                                           3,
                                           semanticLabel: queueBadgeLabel,
                                         )
@@ -235,10 +235,10 @@ abstract final class DesktopShellFolder {
                             collapsed: collapsed,
                             onCollapsedChanged: onCollapsedChanged,
                             footerBuilder: (context, compact) =>
-                                KezinNavigationItem(
+                                DsNavigationItem(
                                   label: accountLabel,
-                                  icon: KezinIcons.settings,
-                                  selectedIcon: KezinIcons.settings,
+                                  icon: DsIcons.settings,
+                                  selectedIcon: DsIcons.settings,
                                   selected: false,
                                   showLabel: !compact,
                                   onPressed: () {},
@@ -254,15 +254,15 @@ abstract final class DesktopShellFolder {
     ],
   );
 
-  static KezinSectionNavigation _screens(
+  static SectionNavigation _screens(
     int selected,
     ValueChanged<int> onChanged,
-  ) => KezinSectionNavigation(
+  ) => SectionNavigation(
     semanticLabel: screensLabel,
     selectedIndex: selected,
     links: [
       for (final (i, label) in screenLabels.indexed)
-        KezinSectionLink(label: label, onPressed: () => onChanged(i)),
+        SectionLink(label: label, onPressed: () => onChanged(i)),
     ],
   );
 
@@ -277,29 +277,29 @@ abstract final class DesktopShellFolder {
             width: _width(context, desktopWidths),
             child: SelectionValueHost<int>(
               initialValue: 0,
-              builder: (context, value, onChanged) => KezinAdminPageHeader(
+              builder: (context, value, onChanged) => AdminPageHeader(
                 title: pageTitle,
                 description: pageDescription,
                 note: child ? null : pageNote,
                 recordCount: child ? 3 : null,
                 labels: [
-                  if (child) const KezinStatusLabel(label: draftLabel),
+                  if (child) const DsStatusLabel(label: draftLabel),
                 ],
                 onBack: child ? () {} : null,
                 backLabel: child ? backLabel : null,
                 navigation: child ? null : _screens(value, onChanged),
                 actions: [
-                  KezinButton(
+                  DsButton(
                     label: refreshLabel,
-                    type: KezinButtonType.text,
+                    type: DsButtonType.text,
                     onPressed: () {},
                   ),
-                  KezinButton(
+                  DsButton(
                     label: exportLabel,
-                    type: KezinButtonType.outlined,
+                    type: DsButtonType.outlined,
                     onPressed: () {},
                   ),
-                  KezinButton(label: addLabel, onPressed: () {}),
+                  DsButton(label: addLabel, onPressed: () {}),
                 ],
               ),
             ),
@@ -355,40 +355,39 @@ abstract final class DesktopShellFolder {
                 builder: (context, value, onChanged) => SelectionValueHost<int>(
                   key: ValueKey('$variant language'),
                   initialValue: 0,
-                  builder: (context, language, onLanguage) =>
-                      KezinDesktopHeader(
-                        destinations: [
-                          all[0],
-                          all[1],
-                          KezinNavigationDestination(
-                            label: all[2].label,
-                            icon: all[2].icon,
-                            selectedIcon: all[2].selectedIcon,
-                            badge: badge
-                                ? const KezinBadge.count(
-                                    3,
-                                    semanticLabel: unreadLabel,
-                                  )
-                                : null,
-                          ),
-                          if (!guest) all[3],
-                        ],
-                        selectedIndex: value,
-                        onSelected: onChanged,
-                        createLabel: create ? createLabel : null,
-                        onCreate: create ? () {} : null,
-                        languageLabel: languageCodes[language],
-                        languages: [
-                          for (final (i, name) in languageNames.indexed)
-                            KezinMenuItem(
-                              label: name,
-                              selected: i == language,
-                              onSelected: () => onLanguage(i),
-                            ),
-                        ],
-                        signInLabel: guest ? signInLabel : null,
-                        onSignIn: guest ? () {} : null,
+                  builder: (context, language, onLanguage) => DesktopHeader(
+                    destinations: [
+                      all[0],
+                      all[1],
+                      DsNavigationDestination(
+                        label: all[2].label,
+                        icon: all[2].icon,
+                        selectedIcon: all[2].selectedIcon,
+                        badge: badge
+                            ? const DsBadge.count(
+                                3,
+                                semanticLabel: unreadLabel,
+                              )
+                            : null,
                       ),
+                      if (!guest) all[3],
+                    ],
+                    selectedIndex: value,
+                    onSelected: onChanged,
+                    createLabel: create ? createLabel : null,
+                    onCreate: create ? () {} : null,
+                    languageLabel: languageCodes[language],
+                    languages: [
+                      for (final (i, name) in languageNames.indexed)
+                        DsMenuItem(
+                          label: name,
+                          selected: i == language,
+                          onSelected: () => onLanguage(i),
+                        ),
+                    ],
+                    signInLabel: guest ? signInLabel : null,
+                    onSignIn: guest ? () {} : null,
+                  ),
                 ),
               ),
             );
@@ -397,9 +396,8 @@ abstract final class DesktopShellFolder {
     ],
   );
 
-  static List<KezinFooterLink> _footerLinks() => [
-    for (final label in footerLinks)
-      KezinFooterLink(label: label, onPressed: () {}),
+  static List<FooterLink> _footerLinks() => [
+    for (final label in footerLinks) FooterLink(label: label, onPressed: () {}),
   ];
 
   static WidgetbookComponent _desktopFooter() => WidgetbookComponent(
@@ -410,7 +408,7 @@ abstract final class DesktopShellFolder {
           name: variant,
           builder: (context) => ActionStage(
             width: _width(context, webWidths),
-            child: KezinDesktopFooter(
+            child: DesktopFooter(
               tagline: tagline,
               links: _footerLinks(),
               copyright: copyright,

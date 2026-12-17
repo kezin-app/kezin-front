@@ -102,13 +102,13 @@ class ProfilePhotosHost extends StatelessWidget {
             logicalWidth: 128,
           )?.evict().ignore();
         }
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.photoUpdated,
-          tone: KezinSnackbarTone.success,
+          tone: DsSnackbarTone.success,
         );
       case PhotoRemoved(:final kind, :final mediaId):
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.photoRemoved,
           actionLabel: mediaId == null ? null : l10n.photoUndo,
@@ -123,10 +123,10 @@ class ProfilePhotosHost extends StatelessWidget {
                 ),
         );
       case PhotoDescribed():
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: l10n.photoDescriptionSaved,
-          tone: KezinSnackbarTone.success,
+          tone: DsSnackbarTone.success,
         );
       case PhotoAccessDenied():
         Navigator.of(context, rootNavigator: true).push<void>(
@@ -140,10 +140,10 @@ class ProfilePhotosHost extends StatelessWidget {
           ),
         );
       case PhotoFailed(:final failure):
-        KezinSnackbar.show(
+        DsSnackbar.show(
           context,
           message: _failureText(context, failure),
-          tone: KezinSnackbarTone.error,
+          tone: DsSnackbarTone.error,
         );
       case null:
         break;
@@ -170,9 +170,9 @@ class ProfilePhotosHost extends StatelessWidget {
           context,
           OwnProfilePhotos(
             upload: switch (uploading) {
-              PhotoKind.avatar => KezinProfileUpload.avatar,
-              PhotoKind.cover => KezinProfileUpload.cover,
-              null => KezinProfileUpload.none,
+              PhotoKind.avatar => ProfileUpload.avatar,
+              PhotoKind.cover => ProfileUpload.cover,
+              null => ProfileUpload.none,
             },
             uploadProgress: state.progress,
             hideAvatar: state.hidden.contains(PhotoKind.avatar),

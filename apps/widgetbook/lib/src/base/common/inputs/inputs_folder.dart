@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/input_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/selection_field_use_cases.dart';
-import 'package:kezin_widgetbook/src/base/common/inputs/slider_use_cases.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/input_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/selection_field_use_cases.dart';
+import 'package:design_system_widgetbook/src/base/common/inputs/slider_use_cases.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Inputs`: the input components of page
@@ -31,23 +31,23 @@ abstract final class InputsFolder {
   ];
 
   /// Figma sets of `Shared/TextField/*` as use-case names.
-  static const Map<String, (KezinTextFieldAppearance, KezinTextFieldSize)>
+  static const Map<String, (DsTextFieldAppearance, DsTextFieldSize)>
   textFieldVariants = {
     'Filled Medium': (
-      KezinTextFieldAppearance.filled,
-      KezinTextFieldSize.medium,
+      DsTextFieldAppearance.filled,
+      DsTextFieldSize.medium,
     ),
     'Filled Compact': (
-      KezinTextFieldAppearance.filled,
-      KezinTextFieldSize.compact,
+      DsTextFieldAppearance.filled,
+      DsTextFieldSize.compact,
     ),
     'Outlined Medium': (
-      KezinTextFieldAppearance.outlined,
-      KezinTextFieldSize.medium,
+      DsTextFieldAppearance.outlined,
+      DsTextFieldSize.medium,
     ),
     'Outlined Compact': (
-      KezinTextFieldAppearance.outlined,
-      KezinTextFieldSize.compact,
+      DsTextFieldAppearance.outlined,
+      DsTextFieldSize.compact,
     ),
   };
 
@@ -80,7 +80,7 @@ abstract final class InputsFolder {
             final validation = InputKnobs.validation(context);
             return ActionStage(
               width: ActionKnobs.width(context),
-              child: KezinTextField(
+              child: DsTextField(
                 appearance: appearance,
                 size: size,
                 label: InputKnobs.label(context),
@@ -115,12 +115,12 @@ abstract final class InputsFolder {
           final validation = InputKnobs.validation(context);
           return ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinPhoneField(
+            child: DsPhoneField(
               label: InputKnobs.label(context, InputKnobs.phoneLabel),
               country: context.knobs.object.dropdown(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Country',
-                options: KezinCountry.values,
+                options: DsCountry.values,
                 labelBuilder: (value) => value.isoCode,
               ),
               placeholder: InputKnobs.phonePlaceholder,
@@ -146,7 +146,7 @@ abstract final class InputsFolder {
           final validation = InputKnobs.validation(context);
           return ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinPasswordField(
+            child: DsPasswordField(
               label: InputKnobs.label(context, InputKnobs.passwordLabel),
               helperText: InputKnobs.passwordHelper,
               errorText: InputKnobs.errorOf(validation),
@@ -167,7 +167,7 @@ abstract final class InputsFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinNumberField(
+          child: DsNumberField(
             label: InputKnobs.label(context, InputKnobs.numberLabel),
             value: context.knobs.int.slider(
               // Widgetbook knob name. hardcoded-ui-text: allow
@@ -198,7 +198,7 @@ abstract final class InputsFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinTextArea(
+          child: DsTextArea(
             label: InputKnobs.label(context, InputKnobs.areaLabel),
             placeholder: InputKnobs.areaPlaceholder,
             helperText: InputKnobs.helper,
@@ -221,7 +221,7 @@ abstract final class InputsFolder {
           name: 'Length $length',
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinOtpInput(
+            child: DsOtpInput(
               length: length,
               label: InputKnobs.label(context, InputKnobs.otpLabel),
               helperText: InputKnobs.otpHelper,
@@ -239,12 +239,12 @@ abstract final class InputsFolder {
   static WidgetbookComponent _otpResend() => WidgetbookComponent(
     name: 'OTP/Resend',
     useCases: [
-      for (final status in KezinOtpResendStatus.values)
+      for (final status in DsOtpResendStatus.values)
         WidgetbookUseCase(
           name: _title(status.name),
           builder: (context) => ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinOtpResend(
+            child: DsOtpResend(
               status: status,
               label: InputKnobs.label(context, InputKnobs.resendLabel),
               cooldownLabel: InputKnobs.resendCooldown,
@@ -266,16 +266,16 @@ abstract final class InputsFolder {
           final availability = InputKnobs.availability(context);
           return ActionStage(
             width: ActionKnobs.width(context),
-            child: KezinFormField(
+            child: DsFormField(
               label: InputKnobs.label(context),
               supportingText: InputKnobs.helper,
               errorText: InputKnobs.errorOf(validation),
               successText: InputKnobs.successOf(validation),
               required: InputKnobs.required(context),
               availability: availability,
-              control: KezinTextField(
+              control: DsTextField(
                 label: InputKnobs.shortLabel,
-                size: KezinTextFieldSize.compact,
+                size: DsTextFieldSize.compact,
                 placeholder: InputKnobs.placeholder,
                 showSupporting: false,
                 availability: availability,
@@ -294,7 +294,7 @@ abstract final class InputsFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinFormGroup(
+          child: DsFormGroup(
             title: InputKnobs.label(context, InputKnobs.groupTitle),
             description: InputKnobs.groupDescription,
             errorText: InputKnobs.validation(context) == InputValidation.error
@@ -302,11 +302,11 @@ abstract final class InputsFolder {
                 : null,
             enabled: ActionKnobs.enabled(context),
             children: const [
-              KezinTextField(
+              DsTextField(
                 label: InputKnobs.shortLabel,
                 placeholder: InputKnobs.placeholder,
               ),
-              KezinPhoneField(
+              DsPhoneField(
                 label: InputKnobs.phoneLabel,
                 placeholder: InputKnobs.phonePlaceholder,
               ),
@@ -324,11 +324,11 @@ abstract final class InputsFolder {
         name: 'Default',
         builder: (context) => ActionStage(
           width: ActionKnobs.width(context),
-          child: KezinCountryList(
-            selected: context.knobs.object.dropdown<KezinCountry>(
+          child: DsCountryList(
+            selected: context.knobs.object.dropdown<DsCountry>(
               // Widgetbook knob name. hardcoded-ui-text: allow
               label: 'Selected',
-              options: KezinCountry.values,
+              options: DsCountry.values,
               labelBuilder: (value) => value.isoCode,
             ),
             onSelected: (_) {},

@@ -1,6 +1,6 @@
-import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
+import 'package:client_events/src/common/participation/data/api/participation_api.dart'
     as api;
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart'
     as page_api;
 import 'package:client_events/src/features/event_page/data/datasources/participation_remote_data_source.dart';
 import 'package:client_events/src/features/event_page/data/mappers/event_page_mapper.dart';

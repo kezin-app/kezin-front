@@ -77,7 +77,7 @@ void main() {
           RepositoryProvider(create: (_) => AdminSectionBadges()),
         ],
         child: MaterialApp.router(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates:
               AppLocalizationConfig.appLocalizationsDelegates,
@@ -123,7 +123,7 @@ void main() {
     await open(tester, '/sign-in/password-setup?token=$_token');
 
     expect(find.text('Set your password'), findsOneWidget);
-    expect(find.byType(KezinPasswordField), findsNWidgets(2));
+    expect(find.byType(DsPasswordField), findsNWidgets(2));
   });
 
   testWidgets('without a deep link a signed-out admin sees sign-in', (
@@ -132,7 +132,7 @@ void main() {
     await open(tester, '/');
 
     expect(find.text('Set your password'), findsNothing);
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
   });
 
   testWidgets('the deep link is dropped after a sign-in and sign-out', (
@@ -148,7 +148,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Set your password'), findsNothing);
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
   });
 
   testWidgets('the deep link is dropped after a session re-check', (
@@ -164,7 +164,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Set your password'), findsNothing);
-    expect(find.byType(KezinPasswordField), findsOneWidget);
+    expect(find.byType(DsPasswordField), findsOneWidget);
   });
 
   testWidgets('a failed session check shows the failure page and retries', (
@@ -181,7 +181,7 @@ void main() {
     // The splash spinner under the failure page never settles.
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    expect(find.byType(DsAnswerPage), findsOneWidget);
     await tester.tap(find.text('Try again'));
     await tester.pump();
 

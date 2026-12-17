@@ -19,7 +19,7 @@ abstract final class LegalVersionCreateDialog {
   static Future<LegalDocument?> show(BuildContext context) {
     final bloc = context.read<LegalVersionCreateBloc>()
       ..add(const SubmitResetEvent());
-    return KezinDialog.show<LegalDocument>(
+    return DsDialog.show<LegalDocument>(
       context,
       builder: (_) => BlocProvider.value(
         value: bloc,
@@ -94,18 +94,18 @@ class _LegalVersionCreateDialogContentState
         final failure = state.failure;
         return AdminUnsavedGuard(
           isDirty: () => _isDirty,
-          child: KezinDialog<LegalDocument>(
+          child: DsDialog<LegalDocument>(
             onClose: () => AdminUnsavedGuard.leave(context),
             title: l10n.legalCreateTitle,
             description: l10n.legalCreateDescription,
-            primaryAction: KezinOverlayAction<LegalDocument>(
+            primaryAction: DsOverlayAction<LegalDocument>(
               label: l10n.legalCreateAction,
               closes: false,
               enabled: !busy,
               loading: busy,
               onPressed: _submit,
             ),
-            secondaryAction: KezinOverlayAction<LegalDocument>(
+            secondaryAction: DsOverlayAction<LegalDocument>(
               label: l10n.legalCancel,
               enabled: !busy,
               closes: false,
@@ -113,9 +113,9 @@ class _LegalVersionCreateDialogContentState
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
+              spacing: DsSpacing.spacing16,
               children: [
-                KezinSelectField<LegalDocumentType>(
+                DsSelectField<LegalDocumentType>(
                   label: l10n.legalFilterType,
                   value: _type,
                   required: true,
@@ -124,13 +124,13 @@ class _LegalVersionCreateDialogContentState
                       : null,
                   options: [
                     for (final type in LegalDocumentType.values)
-                      KezinSelectOption(value: type, label: type.label(l10n)),
+                      DsSelectOption(value: type, label: type.label(l10n)),
                   ],
                   onChanged: busy
                       ? null
                       : (type) => setState(() => _type = type),
                 ),
-                KezinTextField(
+                DsTextField(
                   label: l10n.legalCreateVersionLabel,
                   controller: _version,
                   helperText: l10n.legalCreateVersionHelper,
@@ -143,20 +143,20 @@ class _LegalVersionCreateDialogContentState
                       ? l10n.legalCreateVersionError
                       : null,
                   availability: busy
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
+                      ? DsFieldAvailability.disabled
+                      : DsFieldAvailability.enabled,
                 ),
-                KezinCheckbox(
+                DsCheckbox(
                   selection: _reconsent
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
+                      ? DsCheckboxSelection.checked
+                      : DsCheckboxSelection.unchecked,
                   label: l10n.legalReconsentLabel,
                   description: l10n.legalReconsentDescription,
                   onChanged: (value) => setState(() => _reconsent = value),
                 ),
                 if (failure != null)
-                  KezinBanner(
-                    tone: KezinBannerTone.error,
+                  DsBanner(
+                    tone: DsBannerTone.error,
                     title: l10n.legalErrorTitle,
                     message: failure.legalMessage(l10n),
                   ),

@@ -8,7 +8,7 @@ import 'package:design_system/ui_mobile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The OTP-limit state in a `KezinBottomSheet` (BRQ-01 R8, A11, AC7): the
+/// The OTP-limit state in a `DsBottomSheet` (BRQ-01 R8, A11, AC7): the
 /// exact retry time and a countdown to it; Retry is enabled once it
 /// passes, Back returns to the phone number.
 class AuthOtpLimitSheet extends StatefulWidget {
@@ -33,10 +33,10 @@ class AuthOtpLimitSheet extends StatefulWidget {
     required OtpLimitFailure failure,
     required VoidCallback onRetry,
     required VoidCallback onBack,
-  }) => KezinBottomSheet.show<void>(
+  }) => DsBottomSheet.show<void>(
     context,
     useRootNavigator: true,
-    builder: (_) => KezinBottomSheet<void>(
+    builder: (_) => DsBottomSheet<void>(
       showClose: false,
       child: AuthOtpLimitSheet(
         failure: failure,
@@ -84,7 +84,7 @@ class _AuthOtpLimitSheetState extends State<AuthOtpLimitSheet> {
     final time = authClockTime(context, failure.retryAt);
     final remaining = _remaining;
     final ready = remaining <= Duration.zero;
-    return KezinOtpLimitDialog(
+    return OtpLimitDialog(
       title: l10n.authLimitTitle,
       message: switch (failure) {
         OtpNumberLimitReachedFailure() => l10n.authLimitNumberMessage(time),

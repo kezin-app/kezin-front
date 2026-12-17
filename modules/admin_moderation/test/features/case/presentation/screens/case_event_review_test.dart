@@ -155,7 +155,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -184,24 +184,24 @@ void main() {
     await _settle(tester);
   }
 
-  Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
+  Finder pageButton(String label) => find.widgetWithText(DsButton, label);
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Finder dialogReason() => find.descendant(
     of: find.descendant(
-      of: find.byType(KezinDialog<bool>),
-      matching: find.byType(KezinTextArea),
+      of: find.byType(DsDialog<bool>),
+      matching: find.byType(DsTextArea),
     ),
     matching: find.byType(EditableText),
   );
 
   Finder dialogRule() => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.byType(KezinSelectField<String>),
+    of: find.byType(DsDialog<bool>),
+    matching: find.byType(DsSelectField<String>),
   );
 
   Future<void> chooseRule(WidgetTester tester, String option) async {
@@ -404,8 +404,8 @@ void main() {
       );
       expect(pageButton('Approve event'), findsNothing);
 
-      await tester.ensureVisible(find.widgetWithText(KezinButton, 'Retry'));
-      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.ensureVisible(find.widgetWithText(DsButton, 'Retry'));
+      await tester.tap(find.widgetWithText(DsButton, 'Retry'));
       await _settle(tester);
 
       expect(pageButton('Approve event'), findsOneWidget);
@@ -514,7 +514,7 @@ void main() {
       await tester.tap(dialogButton('Approve event'));
       await _settle(tester);
 
-      expect(find.byType(KezinDialog<bool>), findsNothing);
+      expect(find.byType(DsDialog<bool>), findsNothing);
       expect(
         find.textContaining('The event changed meanwhile.'),
         findsOneWidget,
@@ -572,7 +572,7 @@ void main() {
         await tester.tap(
           find
               .descendant(
-                of: find.byType(KezinSelectField<CaseActionType>),
+                of: find.byType(DsSelectField<CaseActionType>),
                 matching: find.byType(Text),
               )
               .last,

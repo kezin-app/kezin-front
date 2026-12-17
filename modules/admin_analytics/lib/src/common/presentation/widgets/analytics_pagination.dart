@@ -20,7 +20,7 @@ class AnalyticsPagination extends StatelessWidget {
   final ValueChanged<int> onChanged;
 
   @override
-  Widget build(BuildContext context) => KezinDesktopPagination(
+  Widget build(BuildContext context) => DsDesktopPagination(
     currentIndex: (page - 1).clamp(0, totalPages - 1),
     pageCount: totalPages,
     rangeLabel: context.l10n.analyticsPagination(page, totalPages),

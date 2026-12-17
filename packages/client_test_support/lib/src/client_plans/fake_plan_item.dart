@@ -1,8 +1,7 @@
 // The contract lives in the module's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_plans/src/common/plans/data/api/kezin_plans_api.dart'
-    as api;
+import 'package:client_plans/src/common/plans/data/api/plans_api.dart' as api;
 
 /// How the viewer stands to an event of My events (BRQ-08 S1 step 1).
 enum FakePlanRelation {

@@ -50,10 +50,10 @@ class EventPageWhere extends StatelessWidget {
     final note = meeting?.note;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing24,
+      spacing: DsSpacing.spacing24,
       children: [
         if (place != null) ...[
-          KezinSectionHeader(
+          DsSectionHeader(
             title: l10n.eventPagePlaceTitle,
             actionLabel: actionLabel,
             onAction: onAction,
@@ -61,14 +61,14 @@ class EventPageWhere extends StatelessWidget {
           EventPagePlaceCard(place: place, address: location),
         ],
         if (destination != null) ...[
-          KezinSectionHeader(
+          DsSectionHeader(
             title: meeting == null
                 ? l10n.eventPageWhereTitle
                 : l10n.eventPageMeetingPointTitle,
             actionLabel: actionLabel,
             onAction: onAction,
           ),
-          KezinPlaceRoute(
+          PlaceRoute(
             meetLabel: meeting == null
                 ? null
                 : note == null || note.isEmpty

@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/event_editor/data/api/event_media/kezin_event_media_api.dart';
+import 'package:client_events/src/features/event_editor/data/api/event_media/event_media_api.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -25,7 +25,7 @@ abstract interface class EventPhotoRemoteDataSource {
 class EventPhotoRemoteDataSourceImpl implements EventPhotoRemoteDataSource {
   EventPhotoRemoteDataSourceImpl(this._api);
 
-  final KezinEventMediaApi _api;
+  final EventMediaApi _api;
 
   @override
   Future<MediaUploadResponse> createUpload({

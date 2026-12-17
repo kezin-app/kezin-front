@@ -1,7 +1,7 @@
-import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
-import 'package:kezin_widgetbook/src/base/common/data_display/data_display_knobs.dart';
-import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
-import 'package:kezin_widgetbook/src/product/common/product_events_places.dart';
+import 'package:design_system_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:design_system_widgetbook/src/base/common/data_display/data_display_knobs.dart';
+import 'package:design_system_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:design_system_widgetbook/src/product/common/product_events_places.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -44,14 +44,14 @@ abstract final class ProductFolder {
   static const String approve = 'Одобрить';
 
   /// Figma `Role` → a gender-neutral caption.
-  static const Map<KezinParticipantRole, String> participantCaptions = {
-    KezinParticipantRole.organizer: 'Организатор встречи',
-    KezinParticipantRole.joined: 'В списке участников',
-    KezinParticipantRole.confirmed: 'Участие подтверждено',
-    KezinParticipantRole.waitlisted: 'Лист ожидания',
-    KezinParticipantRole.cancelled: 'Участие отменено',
-    KezinParticipantRole.request: 'Заявка на участие',
-    KezinParticipantRole.attendance: 'Отмечено по QR-коду',
+  static const Map<ParticipantRole, String> participantCaptions = {
+    ParticipantRole.organizer: 'Организатор встречи',
+    ParticipantRole.joined: 'В списке участников',
+    ParticipantRole.confirmed: 'Участие подтверждено',
+    ParticipantRole.waitlisted: 'Лист ожидания',
+    ParticipantRole.cancelled: 'Участие отменено',
+    ParticipantRole.request: 'Заявка на участие',
+    ParticipantRole.attendance: 'Отмечено по QR-коду',
   };
 
   static const String requestType = 'Апелляция · KZ-2026-000123';
@@ -59,12 +59,12 @@ abstract final class ProductFolder {
   static const String requestMeta = 'Подана 9 нояб. · ответ до 12 нояб.';
 
   /// Figma `Status` → status label text.
-  static String requestLabel(KezinRequestStatus status) => switch (status) {
-    KezinRequestStatus.underReview => 'На рассмотрении',
-    KezinRequestStatus.approved => 'Одобрена',
-    KezinRequestStatus.rejected => 'Отклонена',
-    KezinRequestStatus.cancelled => 'Отозвана',
-    KezinRequestStatus.done => 'Завершена',
+  static String requestLabel(RequestStatus status) => switch (status) {
+    RequestStatus.underReview => 'На рассмотрении',
+    RequestStatus.approved => 'Одобрена',
+    RequestStatus.rejected => 'Отклонена',
+    RequestStatus.cancelled => 'Отозвана',
+    RequestStatus.done => 'Завершена',
   };
 
   static const String reliabilityTitle = 'Ваша надёжность';
@@ -72,9 +72,9 @@ abstract final class ProductFolder {
       'Видна только вам. Вы пришли на 9 из 10 подтверждённых встреч.';
 
   /// Figma `State` → the action label.
-  static const Map<KezinReliabilityState, String> reliabilityActions = {
-    KezinReliabilityState.normal: 'Как считается',
-    KezinReliabilityState.restricted: 'Подробнее и обжаловать',
+  static const Map<ReliabilityState, String> reliabilityActions = {
+    ReliabilityState.normal: 'Как считается',
+    ReliabilityState.restricted: 'Подробнее и обжаловать',
   };
 
   static const String statsCreated = '24';
@@ -128,7 +128,7 @@ abstract final class ProductFolder {
   static WidgetbookComponent _participantRow() => WidgetbookComponent(
     name: 'ParticipantRow',
     useCases: [
-      for (final role in KezinParticipantRole.values)
+      for (final role in ParticipantRole.values)
         WidgetbookUseCase(
           name: _variant(role),
           builder: (context) {
@@ -159,7 +159,7 @@ abstract final class ProductFolder {
               child: SelectionValueHost<bool>(
                 key: ValueKey(role),
                 initialValue: false,
-                builder: (context, attended, onAttended) => KezinParticipantRow(
+                builder: (context, attended, onAttended) => ParticipantRow(
                   role: role,
                   name: person,
                   caption: caption.isEmpty ? null : caption,
@@ -188,12 +188,12 @@ abstract final class ProductFolder {
   static WidgetbookComponent _requestRow() => WidgetbookComponent(
     name: 'RequestRow',
     useCases: [
-      for (final status in KezinRequestStatus.values)
+      for (final status in RequestStatus.values)
         WidgetbookUseCase(
           name: _variant(status),
           builder: (context) => ActionStage(
             width: _width(context, widths),
-            child: KezinRequestRow(
+            child: RequestRow(
               type: context.knobs.string(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Type',
@@ -226,14 +226,14 @@ abstract final class ProductFolder {
   static WidgetbookComponent _reliabilityCard() => WidgetbookComponent(
     name: 'ReliabilityCard',
     useCases: [
-      for (final state in KezinReliabilityState.values)
+      for (final state in ReliabilityState.values)
         WidgetbookUseCase(
           name: _variant(state),
           builder: (context) {
-            final restricted = state == KezinReliabilityState.restricted;
+            final restricted = state == ReliabilityState.restricted;
             return ActionStage(
               width: _width(context, cardWidths),
-              child: KezinReliabilityCard(
+              child: ReliabilityCard(
                 state: state,
                 title: reliabilityTitle,
                 value: context.knobs.string(
@@ -264,7 +264,7 @@ abstract final class ProductFolder {
   static WidgetbookComponent _profileStats() => WidgetbookComponent(
     name: 'ProfileStats',
     useCases: [
-      for (final rate in KezinRateState.values)
+      for (final rate in RateState.values)
         WidgetbookUseCase(
           name: _variant(rate),
           builder: (context) {
@@ -280,18 +280,18 @@ abstract final class ProductFolder {
             );
             return ActionStage(
               width: _width(context, widths),
-              child: KezinProfileStats(
+              child: ProfileStats(
                 created: statsCreated,
                 createdLabel: statsCreatedLabel,
                 attended: statsAttended,
                 attendedLabel: statsAttendedLabel,
                 reputation: reputation
-                    ? KezinProfileReputation(
+                    ? ProfileReputation(
                         rate: rate,
                         rateValue: statsRate,
                         rateMeterValue: statsRateMeter,
                         rateLabel: statsRateLabel,
-                        rateNote: rate == KezinRateState.pending
+                        rateNote: rate == RateState.pending
                             ? statsPendingNote
                             : null,
                         cancellations: statsCancellations,
@@ -311,11 +311,11 @@ abstract final class ProductFolder {
   static WidgetbookComponent _profileHeader() => WidgetbookComponent(
     name: 'ProfileHeader',
     useCases: [
-      for (final view in KezinProfileView.values)
+      for (final view in ProfileView.values)
         WidgetbookUseCase(
           name: _variant(view),
           builder: (context) {
-            final own = view == KezinProfileView.own;
+            final own = view == ProfileView.own;
             final photo = context.knobs.boolean(
               // Widgetbook knob name. hardcoded-ui-text: allow
               label: 'Cover Photo',
@@ -324,11 +324,11 @@ abstract final class ProductFolder {
                 ? context.knobs.object.segmented(
                     // Widgetbook knob name. hardcoded-ui-text: allow
                     label: 'Upload',
-                    options: KezinProfileUpload.values,
-                    initialOption: KezinProfileUpload.none,
+                    options: ProfileUpload.values,
+                    initialOption: ProfileUpload.none,
                     labelBuilder: _variant,
                   )
-                : KezinProfileUpload.none;
+                : ProfileUpload.none;
             final showCommercial = context.knobs.boolean(
               // Widgetbook knob name. hardcoded-ui-text: allow
               label: 'Show Commercial',
@@ -336,7 +336,7 @@ abstract final class ProductFolder {
             );
             return ActionStage(
               width: _width(context, headerWidths),
-              child: KezinProfileHeader(
+              child: ProfileHeader(
                 view: view,
                 name: context.knobs.string(
                   // Widgetbook knob name. hardcoded-ui-text: allow
@@ -380,7 +380,7 @@ abstract final class ProductFolder {
           );
           return ActionStage(
             width: _width(context, widths),
-            child: KezinAttendanceSummary(
+            child: AttendanceSummary(
               title: context.knobs.string(
                 // Widgetbook knob name. hardcoded-ui-text: allow
                 label: 'Title',

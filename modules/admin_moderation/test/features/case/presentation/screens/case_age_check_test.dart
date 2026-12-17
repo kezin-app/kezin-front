@@ -156,7 +156,7 @@ void main() {
       RepositoryProvider.value(
         value: AdminPathOpener((_) {}),
         child: MaterialApp(
-          theme: KezinTheme.light(),
+          theme: DsTheme.light(),
           locale: const Locale('en'),
           localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
@@ -197,8 +197,8 @@ void main() {
   }
 
   Finder dialogButton(String label) => find.descendant(
-    of: find.byType(KezinDialog<bool>),
-    matching: find.widgetWithText(KezinButton, label),
+    of: find.byType(DsDialog<bool>),
+    matching: find.widgetWithText(DsButton, label),
   );
 
   Future<void> fillAndSubmit(
@@ -209,19 +209,19 @@ void main() {
     await _settle(tester);
     await choose(
       tester,
-      find.byType(KezinSelectField<AgeCheckResolution>),
+      find.byType(DsSelectField<AgeCheckResolution>),
       outcome,
     );
     await choose(
       tester,
-      find.byType(KezinSelectField<String>).last,
+      find.byType(DsSelectField<String>).last,
       'P15 · Spam',
     );
     await tester.enterText(
       find.descendant(
         of: find.descendant(
-          of: find.byType(KezinDialog<bool>),
-          matching: find.byType(KezinTextArea),
+          of: find.byType(DsDialog<bool>),
+          matching: find.byType(DsTextArea),
         ),
         matching: find.byType(EditableText),
       ),
@@ -372,7 +372,7 @@ void main() {
       await pump(tester, openedCase(_case([_suspension()])));
       await fillAndSubmit(tester, outcome: 'Refuted');
 
-      expect(find.byType(KezinDialog<bool>), findsNothing);
+      expect(find.byType(DsDialog<bool>), findsNothing);
       expect(
         find.textContaining('already decided or has ended'),
         findsOneWidget,
@@ -388,7 +388,7 @@ void main() {
       await pump(tester, openedCase(_case([_suspension()])));
       await fillAndSubmit(tester, outcome: 'Refuted');
 
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
       expect(find.text('The outcome was not recorded'), findsOneWidget);
     });
 
@@ -400,14 +400,14 @@ void main() {
       await _settle(tester);
       await choose(
         tester,
-        find.byType(KezinSelectField<AgeCheckResolution>),
+        find.byType(DsSelectField<AgeCheckResolution>),
         'Refuted',
       );
       await tester.tap(dialogButton('Record outcome'));
       await _settle(tester);
 
       verifyNever(() => resolve(any()));
-      expect(find.byType(KezinDialog<bool>), findsOneWidget);
+      expect(find.byType(DsDialog<bool>), findsOneWidget);
     });
   });
 }

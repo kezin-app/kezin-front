@@ -63,10 +63,10 @@ void main() {
 
       expect(find.text('Incident not found'), findsOneWidget);
       expect(
-        find.widgetWithText(KezinButton, 'Back to incidents'),
+        find.widgetWithText(DsButton, 'Back to incidents'),
         findsOneWidget,
       );
-      expect(find.widgetWithText(KezinButton, 'Try again'), findsNothing);
+      expect(find.widgetWithText(DsButton, 'Try again'), findsNothing);
     });
   }
 
@@ -80,7 +80,7 @@ void main() {
     expect(find.text('120'), findsOneWidget);
     expect(find.text('Authority deadline'), findsOneWidget);
     expect(find.text('Customer e-mails could be read.'), findsOneWidget);
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
   });
 
   testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
@@ -105,8 +105,8 @@ void main() {
     );
     expect(find.text('The authority deadline has passed'), findsOneWidget);
     expect(
-      tester.widget<KezinBanner>(find.byType(KezinBanner)).tone,
-      KezinBannerTone.error,
+      tester.widget<DsBanner>(find.byType(DsBanner)).tone,
+      DsBannerTone.error,
     );
   });
 
@@ -119,8 +119,8 @@ void main() {
     );
     expect(find.text('Over 75 % of the time has passed'), findsOneWidget);
     expect(
-      tester.widget<KezinBanner>(find.byType(KezinBanner)).tone,
-      KezinBannerTone.warning,
+      tester.widget<DsBanner>(find.byType(DsBanner)).tone,
+      DsBannerTone.warning,
     );
   });
 
@@ -132,13 +132,13 @@ void main() {
         authorityNotifiedAt: DateTime.utc(2026, 12, 1, 9),
       ),
     );
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
   });
 
   testWidgets('has no edit, reopen or delete control', (tester) async {
     await pump(tester, incident());
     for (final label in ['Edit', 'Reopen', 'Delete', 'Remove']) {
-      expect(find.widgetWithText(KezinButton, label), findsNothing);
+      expect(find.widgetWithText(DsButton, label), findsNothing);
     }
   });
 }

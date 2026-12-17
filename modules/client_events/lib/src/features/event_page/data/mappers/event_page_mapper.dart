@@ -3,7 +3,7 @@ import 'package:client_events/src/common/event_view/domain/entities/event_image.
 import 'package:client_events/src/common/event_view/domain/entities/event_map_point.dart';
 import 'package:client_events/src/common/event_view/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/common/event_view/domain/entities/event_place_hours.dart';
-import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
+import 'package:client_events/src/features/event_page/data/api/event_page_api.dart'
     as api;
 import 'package:client_events/src/features/event_page/domain/entities/event_author_action.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_cost_outside.dart';

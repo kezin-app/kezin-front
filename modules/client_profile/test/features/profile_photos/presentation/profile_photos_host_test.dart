@@ -53,7 +53,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           ClientProfileLocalizations.delegate,
@@ -192,7 +192,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Me'), findsOneWidget);
     await tester.enterText(find.byType(EditableText), 'New text');
-    await tester.tap(find.widgetWithText(KezinButton, 'Save'));
+    await tester.tap(find.widgetWithText(DsButton, 'Save'));
     await tester.pumpAndSettle();
 
     expect(
@@ -218,7 +218,7 @@ void main() {
       ),
     );
 
-    expect(photos?.upload, KezinProfileUpload.cover);
+    expect(photos?.upload, ProfileUpload.cover);
     expect(photos?.uploadProgress, 0.4);
     expect(photos?.hideAvatar, isTrue);
     expect(photos?.hideCover, isFalse);

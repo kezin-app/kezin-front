@@ -1,4 +1,4 @@
-import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
+import 'package:client_preferences/src/features/user_preferences/data/api/settings_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The settings and consents operations of the generated `/v1` client.
@@ -18,7 +18,7 @@ abstract interface class SettingsRemoteDataSource {
 class SettingsRemoteDataSourceImpl implements SettingsRemoteDataSource {
   SettingsRemoteDataSourceImpl(this._api);
 
-  final KezinSettingsApi _api;
+  final SettingsApi _api;
 
   @override
   Future<UserSettingsResponse> getSettings() => _api.users.usersGetSettings();

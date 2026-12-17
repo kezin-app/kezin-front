@@ -34,10 +34,10 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
       BlocListener<InviteUsersBloc, InviteUsersState>(
         listenWhen: (previous, current) =>
             previous.sentSerial != current.sentSerial,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: context.l10n.inviteSent,
-          tone: KezinSnackbarTone.success,
+          tone: DsSnackbarTone.success,
         ),
       ),
       BlocListener<InviteUsersBloc, InviteUsersState>(
@@ -46,7 +46,7 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
         listener: (context, state) {
           final failure = state.failure;
           if (failure == null) return;
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: failure.invitationMessage(context),
           );
@@ -55,7 +55,7 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
       BlocListener<InviteUsersBloc, InviteUsersState>(
         listenWhen: (previous, current) =>
             previous.limitSerial != current.limitSerial,
-        listener: (context, state) => KezinSnackbar.show(
+        listener: (context, state) => DsSnackbar.show(
           context,
           message: context.l10n.inviteLimitReached(
             state.quota?.dailyLimit ?? 0,
@@ -64,7 +64,7 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
     ],
     child: Scaffold(
-      appBar: KezinAppBar(
+      appBar: DsAppBar(
         title: context.l10n.inviteTitle,
         onBack: () => unawaited(context.router.maybePop()),
       ),

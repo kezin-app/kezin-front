@@ -42,17 +42,17 @@ Future<PendingIntent?> _pending(WidgetTester tester) async {
 }
 
 Finder _button(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinButton && widget.label == label,
-  description: 'KezinButton "$label"',
+  (widget) => widget is DsButton && widget.label == label,
+  description: 'DsButton "$label"',
 );
 
 Finder _iconButton(String label) => find.byWidgetPredicate(
-  (widget) => widget is KezinIconButton && widget.semanticLabel == label,
-  description: 'KezinIconButton "$label"',
+  (widget) => widget is DsIconButton && widget.semanticLabel == label,
+  description: 'DsIconButton "$label"',
 );
 
 /// The first screen of the sign-in flow, on screen.
-Finder get _signInFlow => find.byType(KezinPhoneField);
+Finder get _signInFlow => find.byType(DsPhoneField);
 
 int _routeCount(ClientAppHandle app, String name) =>
     app.rootStack.where((route) => route == name).length;

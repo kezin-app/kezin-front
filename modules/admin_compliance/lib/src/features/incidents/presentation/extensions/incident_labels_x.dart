@@ -16,13 +16,13 @@ extension IncidentStatusLabelX on IncidentStatus {
 
   /// A closed incident is calm, the others still ask for work; the label
   /// carries the meaning, the tone never does alone.
-  KezinStatusTone get tone => switch (this) {
-    IncidentStatus.open => KezinStatusTone.warning,
+  DsStatusTone get tone => switch (this) {
+    IncidentStatus.open => DsStatusTone.warning,
     IncidentStatus.contained ||
     IncidentStatus.authorityNotified ||
-    IncidentStatus.usersNotified => KezinStatusTone.info,
-    IncidentStatus.remediated => KezinStatusTone.success,
-    IncidentStatus.closed => KezinStatusTone.neutral,
+    IncidentStatus.usersNotified => DsStatusTone.info,
+    IncidentStatus.remediated => DsStatusTone.success,
+    IncidentStatus.closed => DsStatusTone.neutral,
   };
 }
 

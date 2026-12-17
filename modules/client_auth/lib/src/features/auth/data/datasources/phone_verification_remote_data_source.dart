@@ -1,4 +1,4 @@
-import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
+import 'package:client_auth/src/features/auth/data/api/auth_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The bearer `auth` operations of the phone verification (BRQ-01 R6,
@@ -19,7 +19,7 @@ class PhoneVerificationRemoteDataSourceImpl
     implements PhoneVerificationRemoteDataSource {
   PhoneVerificationRemoteDataSourceImpl(@Named('protectedAuthApi') this._api);
 
-  final KezinAuthApi _api;
+  final AuthApi _api;
 
   @override
   Future<AuthSmsCodeResponse> requestCode(AuthSmsCodeRequest body) =>

@@ -1,4 +1,4 @@
-import 'package:client_safety/src/features/blocks/data/api/kezin_blocks_api.dart';
+import 'package:client_safety/src/features/blocks/data/api/blocks_api.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
@@ -24,7 +24,7 @@ class BlocksRemoteDataSourceImpl implements BlocksRemoteDataSource {
   static const pageSize = 100;
 
   final ApiClient _apiClient;
-  final KezinBlocksApi _api;
+  final BlocksApi _api;
 
   @override
   Future<BlockEntryPageResponse> list() =>

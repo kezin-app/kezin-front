@@ -31,7 +31,7 @@ Future<void> pumpEventsScreen(
     RepositoryProvider<AdminPathOpener>.value(
       value: opener ?? AdminPathOpener((_) {}),
       child: MaterialApp(
-        theme: KezinTheme.light(),
+        theme: DsTheme.light(),
         locale: locale,
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,

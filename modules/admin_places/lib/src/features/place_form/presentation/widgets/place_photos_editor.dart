@@ -23,16 +23,16 @@ class PlacePhotosEditor extends StatelessWidget {
   });
 
   final PlaceFormController controller;
-  final KezinFieldAvailability availability;
+  final DsFieldAvailability availability;
   final List<PlaceFormIssue> issues;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
+    final text = context.dsText;
+    final scheme = context.dsColors;
     final photos = controller.photos;
-    final editable = availability == KezinFieldAvailability.enabled;
+    final editable = availability == DsFieldAvailability.enabled;
     final full = photos.length >= PlaceFormRules.maxPhotos;
     return BlocListener<PlacePhotoUploadBloc, PlacePhotoUploadState>(
       listenWhen: (previous, current) =>
@@ -51,7 +51,7 @@ class PlacePhotosEditor extends StatelessWidget {
         label: l10n.placeFormSectionPhotos,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing16,
+          spacing: DsSpacing.spacing16,
           children: [
             Text(
               l10n.placeFormPhotosHelper,
@@ -69,7 +69,7 @@ class PlacePhotosEditor extends StatelessWidget {
                   return Padding(
                     key: ValueKey(photo.mediaId),
                     padding: const EdgeInsets.only(
-                      bottom: KezinSpacing.spacing24,
+                      bottom: DsSpacing.spacing24,
                     ),
                     child: PlacePhotoRow(
                       photo: photo,
@@ -88,9 +88,9 @@ class PlacePhotosEditor extends StatelessWidget {
                                   cursor: SystemMouseCursors.grab,
                                   child: Padding(
                                     padding: EdgeInsets.only(
-                                      top: KezinSpacing.spacing8,
+                                      top: DsSpacing.spacing8,
                                     ),
-                                    child: KezinIcon(KezinIcons.menu),
+                                    child: DsIcon(DsIcons.menu),
                                   ),
                                 ),
                               ),

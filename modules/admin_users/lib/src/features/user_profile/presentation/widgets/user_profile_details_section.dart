@@ -23,22 +23,22 @@ class UserProfileDetailsSection extends StatelessWidget {
     final until = profile.statusUntil;
     final reason = profile.statusReason;
     final due = profile.deletionDueOn;
-    return KezinCaseSection(
+    return CaseSection(
       title: l10n.profileSectionDetails,
-      child: KezinCaseFacts(
+      child: CaseFacts(
         facts: [
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileFactStatus,
             value: profile.status.label(l10n),
           ),
           if (until != null)
-            KezinCaseFact(
+            CaseFact(
               label: l10n.profileFactStatusUntil,
               value: format.dateTime(until),
             ),
           if (reason != null && reason.isNotEmpty)
-            KezinCaseFact(label: l10n.profileFactStatusReason, value: reason),
-          KezinCaseFact(
+            CaseFact(label: l10n.profileFactStatusReason, value: reason),
+          CaseFact(
             label: l10n.profileFactPhone,
             value:
                 phone ??
@@ -46,28 +46,28 @@ class UserProfileDetailsSection extends StatelessWidget {
                     ? l10n.usersNoPhone
                     : l10n.usersPhoneMasked(last4)),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileFactPhoneState,
             value: profile.phoneVerified
                 ? l10n.profilePhoneConfirmed
                 : l10n.profilePhoneNotConfirmed,
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileFactSignIn,
             value: profile.signInMethods.isEmpty
                 ? '-'
                 : profile.signInMethods.map((m) => m.label(l10n)).join(', '),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileFactRegistered,
             value: format.dateTime(profile.createdAt),
           ),
-          KezinCaseFact(
+          CaseFact(
             label: l10n.profileFactCommercial,
             value: profile.isCommercial ? l10n.profileYes : l10n.profileNo,
           ),
           if (due != null)
-            KezinCaseFact(
+            CaseFact(
               label: l10n.profileFactDeletionDue,
               value: format.dateText(due),
             ),

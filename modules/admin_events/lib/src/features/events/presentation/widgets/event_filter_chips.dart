@@ -32,11 +32,11 @@ class EventFilterChips extends StatelessWidget {
     explicitChildNodes: true,
     label: semanticLabel,
     child: Wrap(
-      spacing: KezinSpacing.spacing8,
-      runSpacing: KezinSpacing.spacing8,
+      spacing: DsSpacing.spacing8,
+      runSpacing: DsSpacing.spacing8,
       children: [
         for (final choice in choices)
-          KezinChoiceChip(
+          DsChoiceChip(
             label: choice.label,
             selected: choice.id == selectedId,
             onSelected: () => onSelected(choice.id),

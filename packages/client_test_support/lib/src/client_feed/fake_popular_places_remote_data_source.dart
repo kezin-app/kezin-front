@@ -1,7 +1,7 @@
 // The contract of the data source lives in the module's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart';
+import 'package:client_feed/src/common/popular_places/data/api/popular_places_api.dart';
 import 'package:client_feed/src/common/popular_places/data/datasources/popular_places_remote_data_source.dart';
 import 'package:client_test_support/src/testing/fake_call_control.dart';
 

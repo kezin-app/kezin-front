@@ -55,13 +55,13 @@ void main() {
               'the users table',
               brq: 'BRQ-13 S3 step 1; list_users roles: all four',
               when: {...AdminStaffRole.values},
-              finder: () => find.byType(KezinTable<AdminUserSummary>),
+              finder: () => find.byType(DsTable<AdminUserSummary>),
             ),
             ShownWhen<AdminStaffRole>(
               'the search field',
               brq: 'BRQ-13 S3 step 1',
               when: {...AdminStaffRole.values},
-              finder: () => find.byType(KezinSearchBar),
+              finder: () => find.byType(DsSearchBar),
             ),
             ShownWhen<AdminStaffRole>(
               'the deletions link',
@@ -117,7 +117,7 @@ void main() {
       await pumpUsersRoutes(tester, path: _path);
       await settleAdmin(tester);
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
-      expect(find.byType(KezinTable<AdminUserSummary>), findsNothing);
+      expect(find.byType(DsTable<AdminUserSummary>), findsNothing);
     });
   });
 
@@ -134,7 +134,7 @@ void main() {
           AdminUserStatus.deletionRequested,
         ]) {
           expect(
-            find.widgetWithText(KezinStatusLabel, status.label(l10n)),
+            find.widgetWithText(DsStatusLabel, status.label(l10n)),
             findsWidgets,
             reason: '${status.name} chip on page one',
           );
@@ -162,7 +162,7 @@ void main() {
       expect(find.text(l10n.usersNoPhone), findsOneWidget);
       expect(
         find.widgetWithText(
-          KezinStatusLabel,
+          DsStatusLabel,
           AdminUserStatus.deleted.label(l10n),
         ),
         findsOneWidget,
@@ -173,8 +173,8 @@ void main() {
       tester,
     ) async {
       await _open(tester);
-      for (final chip in tester.widgetList<KezinStatusLabel>(
-        find.byType(KezinStatusLabel),
+      for (final chip in tester.widgetList<DsStatusLabel>(
+        find.byType(DsStatusLabel),
       )) {
         expect(chip.icon, isNotNull, reason: 'UX-DR12: icon with the colour');
       }
@@ -222,7 +222,7 @@ void main() {
       final l10n = usersL10n(const Locale('en'));
       await _open(tester);
       await tester.tap(
-        find.widgetWithText(KezinChoiceChip, l10n.usersSearchByPhone),
+        find.widgetWithText(DsChoiceChip, l10n.usersSearchByPhone),
       );
       await tester.pump();
       final before = FakeCallControl.instance.calls(_searchOp);
@@ -244,7 +244,7 @@ void main() {
       expect(find.text('Aigerim S.'), findsNothing);
       expect(
         find.widgetWithText(
-          KezinStatusLabel,
+          DsStatusLabel,
           AdminUserStatus.active.label(l10n),
         ),
         findsNothing,
@@ -254,8 +254,8 @@ void main() {
 
     testWidgets('the search type chips are choice chips', (tester) async {
       await _open(tester);
-      expect(find.byType(KezinChoiceChip), findsNWidgets(5));
-      expect(find.byType(KezinSwitch), findsNothing);
+      expect(find.byType(DsChoiceChip), findsNWidgets(5));
+      expect(find.byType(DsSwitch), findsNothing);
     });
   });
 
@@ -298,7 +298,7 @@ void main() {
 
     testWidgets('the second page is reachable', (tester) async {
       await _open(tester);
-      expect(find.byType(KezinDesktopPagination), findsOneWidget);
+      expect(find.byType(DsDesktopPagination), findsOneWidget);
     });
   });
 
@@ -308,7 +308,7 @@ void main() {
         tester,
       ) async {
         await _open(tester, locale: locale);
-        expect(find.byType(KezinTable<AdminUserSummary>), findsOneWidget);
+        expect(find.byType(DsTable<AdminUserSummary>), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

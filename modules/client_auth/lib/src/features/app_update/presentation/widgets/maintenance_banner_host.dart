@@ -33,9 +33,9 @@ class MaintenanceBannerHost extends StatelessWidget {
               if (window != null)
                 SafeArea(
                   bottom: false,
-                  child: KezinBanner(
+                  child: DsBanner(
                     title: _title(context, window),
-                    layout: KezinBannerLayout.fullWidth,
+                    layout: DsBannerLayout.fullWidth,
                     onClose: () => context.read<MaintenanceBloc>().add(
                       const MaintenanceEvent.dismissed(),
                     ),

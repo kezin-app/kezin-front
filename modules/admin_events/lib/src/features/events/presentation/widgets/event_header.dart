@@ -25,30 +25,30 @@ class EventHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinAdminPageHeader(
+    return AdminPageHeader(
       title: event.title,
       documentTitle: l10n.eventDocumentTitle(event.eventId.split('-').first),
       description: l10n.eventIdValue(event.eventId),
       onBack: onBack,
       backLabel: l10n.eventBack,
       labels: [
-        KezinStatusLabel(
+        DsStatusLabel(
           label: event.state.label(l10n),
           tone: event.state.tone,
         ),
-        KezinStatusLabel(label: event.kind.label(l10n)),
+        DsStatusLabel(label: event.kind.label(l10n)),
         if (event.review.alwaysReview)
-          KezinStatusLabel(label: l10n.eventsFlagAlwaysReview),
+          DsStatusLabel(label: l10n.eventsFlagAlwaysReview),
         if (event.review.postReviewFlagged)
-          KezinStatusLabel(
+          DsStatusLabel(
             label: l10n.eventsFlagPostReview,
-            tone: KezinStatusTone.warning,
+            tone: DsStatusTone.warning,
           ),
       ],
       actions: [
-        KezinButton(
+        DsButton(
           label: l10n.eventRefresh,
-          type: KezinButtonType.text,
+          type: DsButtonType.text,
           loading: refreshing,
           onPressed: onRefresh,
         ),

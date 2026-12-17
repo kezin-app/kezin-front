@@ -23,7 +23,7 @@ Future<void> _pumpAndHandle(WidgetTester tester, FailureType? type) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: KezinTheme.light(),
+      theme: DsTheme.light(),
       locale: const Locale('en'),
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
@@ -59,7 +59,7 @@ void main() {
       expect(find.text(_message), findsOneWidget);
       expect(
         find.byWidgetPredicate(
-          (w) => w is KezinIcon && w.icon == KezinSnackbarTone.error.icon,
+          (w) => w is DsIcon && w.icon == DsSnackbarTone.error.icon,
         ),
         findsOneWidget,
       );
@@ -71,7 +71,7 @@ void main() {
   ) async {
     await _pumpAndHandle(tester, FailureType.alert);
     await tester.pumpAndSettle();
-    final sheet = find.byType(KezinBottomSheet<void>);
+    final sheet = find.byType(DsBottomSheet<void>);
     expect(sheet, findsOneWidget);
     // A fixed title; the server message is the description.
     expect(find.text('Something went wrong'), findsOneWidget);
@@ -81,15 +81,15 @@ void main() {
     expect(sheet, findsNothing);
   });
 
-  testWidgets('banner shows an error KezinBanner that closes', (tester) async {
+  testWidgets('banner shows an error DsBanner that closes', (tester) async {
     await _pumpAndHandle(tester, FailureType.banner);
     await tester.pumpAndSettle();
-    final banner = tester.widget<KezinBanner>(find.byType(KezinBanner));
+    final banner = tester.widget<DsBanner>(find.byType(DsBanner));
     expect(banner.title, _message);
-    expect(banner.tone, KezinBannerTone.error);
+    expect(banner.tone, DsBannerTone.error);
     await tester.tap(find.bySemanticsLabel('Close'));
     await tester.pumpAndSettle();
-    expect(find.byType(KezinBanner), findsNothing);
+    expect(find.byType(DsBanner), findsNothing);
   });
 
   testWidgets('banner without a ScaffoldMessenger falls back to an alert', (
@@ -98,7 +98,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final theme = KezinTheme.light();
+    final theme = DsTheme.light();
     // A WidgetsApp: unlike MaterialApp it adds no ScaffoldMessenger.
     await tester.pumpWidget(
       WidgetsApp(
@@ -141,12 +141,12 @@ void main() {
   ) async {
     await _pumpAndHandle(tester, FailureType.fullScreen);
     await tester.pumpAndSettle();
-    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
-    expect(page.status, KezinAnswerPageStatus.error);
+    final page = tester.widget<DsAnswerPage>(find.byType(DsAnswerPage));
+    expect(page.status, DsAnswerPageStatus.error);
     expect(page.title, 'Something went wrong');
     expect(page.description, _message);
     await tester.tap(find.text('Dismiss'));
     await tester.pumpAndSettle();
-    expect(find.byType(KezinAnswerPage), findsNothing);
+    expect(find.byType(DsAnswerPage), findsNothing);
   });
 }

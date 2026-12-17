@@ -61,19 +61,19 @@ class GuestComplaintScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final status = state.submitStatus;
         if (status is ErrorStateStatus) {
-          KezinSnackbar.show(
+          DsSnackbar.show(
             context,
             message: status.failure is NoConnectionFailure
                 ? l10n.guestComplaintOffline
                 : status.failure.reportMessage(context),
-            tone: KezinSnackbarTone.error,
+            tone: DsSnackbarTone.error,
           );
         }
       },
       builder: (context, state) {
         final receipt = state.receipt;
         return Scaffold(
-          appBar: KezinAppBar(title: l10n.guestComplaintTitle),
+          appBar: DsAppBar(title: l10n.guestComplaintTitle),
           body: SafeArea(
             child: receipt != null
                 ? GuestComplaintSentView(

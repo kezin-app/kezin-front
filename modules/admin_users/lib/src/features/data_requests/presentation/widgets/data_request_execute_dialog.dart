@@ -18,7 +18,7 @@ abstract final class DataRequestExecuteDialog {
   static Future<DataRequest?> show(
     BuildContext context, {
     required DataRequest request,
-  }) => KezinDialog.show<DataRequest>(
+  }) => DsDialog.show<DataRequest>(
     context,
     builder: (_) => BlocProvider(
       create: (_) => sl<DataRequestExecuteBloc>(),
@@ -46,14 +46,14 @@ class DataRequestExecuteDialogContent extends StatelessWidget {
       builder: (context, state) {
         final busy = state.status.isLoading;
         final failure = state.failure;
-        return KezinDialog<DataRequest>(
+        return DsDialog<DataRequest>(
           title: deletion
               ? l10n.dsrExecuteDeletionTitle
               : l10n.dsrExecuteExportTitle,
           description: deletion
               ? l10n.dsrExecuteDeletionDescription
               : l10n.dsrExecuteExportDescription,
-          primaryAction: KezinOverlayAction<DataRequest>(
+          primaryAction: DsOverlayAction<DataRequest>(
             label: deletion ? l10n.dsrExecuteDeletion : l10n.dsrExecuteExport,
             destructive: deletion,
             closes: false,
@@ -68,14 +68,14 @@ class DataRequestExecuteDialogContent extends StatelessWidget {
               ),
             ),
           ),
-          secondaryAction: KezinOverlayAction<DataRequest>(
+          secondaryAction: DsOverlayAction<DataRequest>(
             label: l10n.dialogCancel,
             enabled: !busy,
           ),
           child: failure == null
               ? const SizedBox.shrink()
-              : KezinBanner(
-                  tone: KezinBannerTone.error,
+              : DsBanner(
+                  tone: DsBannerTone.error,
                   title: l10n.failTitle,
                   message: failure.usersMessage(l10n),
                 ),

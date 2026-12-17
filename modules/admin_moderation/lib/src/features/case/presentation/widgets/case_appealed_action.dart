@@ -33,8 +33,8 @@ class CaseAppealedAction extends StatelessWidget {
     final state = context.watch<AppealedActionBloc>().state;
     final action = state.action;
     if (state.failure != null) {
-      return KezinBanner(
-        tone: KezinBannerTone.error,
+      return DsBanner(
+        tone: DsBannerTone.error,
         title: l10n.caseAppealActionError,
         primaryActionLabel: l10n.caseRetry,
         onPrimaryAction: () => context.read<AppealedActionBloc>().add(
@@ -43,39 +43,39 @@ class CaseAppealedAction extends StatelessWidget {
       );
     }
     if (action == null) {
-      return KezinProgress(semanticLabel: l10n.caseAppealActionLoading);
+      return DsProgress(semanticLabel: l10n.caseAppealActionLoading);
     }
     final rule = ModerationRule.byCode(action.ruleCode);
     final reason = action.reason;
     final caseId = action.caseId;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing16,
+      spacing: DsSpacing.spacing16,
       children: [
-        KezinCaseFacts(
+        CaseFacts(
           facts: [
-            KezinCaseFact(
+            CaseFact(
               label: l10n.caseAppealFactAction,
               value: action.type.label(l10n),
             ),
             if (rule != null)
-              KezinCaseFact(
+              CaseFact(
                 label: l10n.caseAppealFactRule,
                 value: rule.optionLabel(l10n),
               ),
             if (reason != null)
-              KezinCaseFact(label: l10n.caseAppealFactReason, value: reason),
-            KezinCaseFact(
+              CaseFact(label: l10n.caseAppealFactReason, value: reason),
+            CaseFact(
               label: l10n.caseAppealFactActionDate,
               value: formatter.dateTime(action.createdAt),
             ),
           ],
         ),
         if (linksCase && caseId != null)
-          KezinButton(
+          DsButton(
             label: l10n.caseAppealOpenOriginal,
-            type: KezinButtonType.outlined,
-            size: KezinButtonSize.small,
+            type: DsButtonType.outlined,
+            size: DsButtonSize.small,
             expand: false,
             onPressed: () =>
                 context.openAdminPath(AdminModerationPaths.caseOf(caseId)),

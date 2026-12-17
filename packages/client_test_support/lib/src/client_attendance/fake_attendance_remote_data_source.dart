@@ -1,7 +1,7 @@
 // Test fakes implement contracts that live in another package's src/.
 // ignore_for_file: implementation_imports
 
-import 'package:client_attendance/src/common/attendance/data/api/kezin_attendance_api.dart';
+import 'package:client_attendance/src/common/attendance/data/api/attendance_api.dart';
 import 'package:client_attendance/src/common/data/datasources/attendance_remote_data_source.dart';
 import 'package:client_test_support/src/client_attendance/fake_attendance_event.dart';
 import 'package:client_test_support/src/testing/client_api_error.dart';

@@ -1,4 +1,4 @@
-import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart';
+import 'package:client_events/src/common/participation/data/api/participation_api.dart';
 import 'package:injectable/injectable.dart';
 
 /// The `participations_*` operations (and the gender update) of the
@@ -29,7 +29,7 @@ class ParticipationRemoteDataSourceImpl
     implements ParticipationRemoteDataSource {
   ParticipationRemoteDataSourceImpl(this._api);
 
-  final KezinParticipationApi _api;
+  final ParticipationApi _api;
 
   @override
   Future<ParticipationMeResponse> getMine(String eventId) =>
