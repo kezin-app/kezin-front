@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Public `Kezin*` widgets of the six barrels that have no use case of their
-/// own, with the reason. Every other public `Kezin*` widget must be named in
-/// a `.dart` file under `apps/widgetbook/lib` (CAP-14).
+/// Public widgets of the six barrels that have no use case of their own,
+/// with the reason. Every other public widget (see [_unprefixedWidgets]) must
+/// be named in a `.dart` file under `apps/widgetbook/lib` (CAP-14).
 const _notInCatalogue = <String, String>{
   'KezinArrowFocusGroup':
       'Keyboard-focus helper without a look of its own; shown through the '
@@ -34,16 +34,43 @@ const _notInCatalogue = <String, String>{
       'Animation scope of the skeletons; shown in the Skeleton use case.',
 };
 
+/// Public widgets of the six barrels that were never part of the catalogue
+/// check: the infrastructure widgets (listeners, scopes, guards, route
+/// blockers) and the admin page helpers. They never carried the design-system
+/// or product prefix, so the former prefix filter skipped them. The check
+/// selects widgets by the package that declares them, so they are excluded
+/// here by name, with no catalogue page. A name that is no longer a public
+/// widget of the barrels fails the test.
+const _unprefixedWidgets = <String, String>{
+  'AdminAnswerPageFrame': 'Admin page helper; not a catalogue component.',
+  'AdminNotAvailableState': 'Admin page helper; not a catalogue component.',
+  'AdminPageTitle': 'Admin page helper; not a catalogue component.',
+  'AdminUnsavedGuard': 'Navigation guard without a look of its own.',
+  'CoreNavigationListener': 'Listener without a look of its own.',
+  'CurrentViewerScope': 'Inherited scope without a look of its own.',
+  'DebugOverlay': 'Debug tooling; not a catalogue component.',
+  'GuestWall': 'Gate wrapper without a look of its own.',
+  'InterfaceLanguageListener': 'Listener without a look of its own.',
+  'MainTabReselectionScope': 'Scope without a look of its own.',
+  'MainTabScrollToTop': 'Scroll helper without a look of its own.',
+  'MainTabTickerMode': 'Ticker helper without a look of its own.',
+  'RouteEntryInputBlocker': 'Input blocker without a look of its own.',
+  'ScreenReturnListener': 'Listener without a look of its own.',
+  'SystemBrightnessObserver': 'Observer without a look of its own.',
+  'ViewerChangeListener': 'Listener without a look of its own.',
+};
+
 void main() {
-  test('every public Kezin widget of the six barrels is in the catalogue', () {
+  test('every public widget of the six barrels is in the catalogue', () {
     final workspace = _workspaceRoot();
-    final widgets = {
+    final allPublic = {
       for (final MapEntry(key: package, value: barrels) in _barrels.entries)
-        ..._publicKezinWidgets(package, [
+        ..._publicWidgets(package, [
           for (final barrel in barrels)
             File('${workspace.path}/modules/$package/lib/$barrel'),
         ]),
     };
+    final widgets = allPublic.difference(_unprefixedWidgets.keys.toSet());
     final catalogue = _catalogueSource(
       Directory('${workspace.path}/apps/widgetbook/lib'),
     );
@@ -52,6 +79,10 @@ void main() {
 
     expect(widgets, isNotEmpty, reason: 'the barrels were not parsed');
 
+    final stale = [
+      for (final name in _unprefixedWidgets.keys)
+        if (!allPublic.contains(name)) name,
+    ]..sort();
     final missing = [
       for (final name in widgets)
         if (!_notInCatalogue.containsKey(name) && !referenced(name)) name,
@@ -67,6 +98,11 @@ void main() {
       reason:
           'Add a Widgetbook use case for these widgets, or list them in '
           '_notInCatalogue with a reason.',
+    );
+    expect(
+      stale,
+      isEmpty,
+      reason: 'These _unprefixedWidgets entries are no longer public widgets.',
     );
     expect(
       staleAllowed,
@@ -109,11 +145,11 @@ final _classDeclaration = RegExp(
   r'(\w+)\b[^{;=]*?\bextends\s+(\w+)',
 );
 
-/// Every public `Kezin*` widget exported by the [barrels] of [package],
+/// Every public widget exported by the [barrels] of [package],
 /// following nested re-exports inside the package and applying `show` /
 /// `hide`. A widget is a class whose superclass, directly or through other
 /// classes of the package, is a `…Widget` or an `Inherited…` class.
-Set<String> _publicKezinWidgets(String package, List<File> barrels) {
+Set<String> _publicWidgets(String package, List<File> barrels) {
   final superclassOf = <String, String>{};
   final exported = <String>{};
   for (final barrel in barrels) {
@@ -145,7 +181,7 @@ Set<String> _publicKezinWidgets(String package, List<File> barrels) {
 
   return {
     for (final name in exported)
-      if (name.startsWith('Kezin') && isWidget(name, const {})) name,
+      if (!name.startsWith('_') && isWidget(name, const {})) name,
   };
 }
 
