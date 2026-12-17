@@ -90,6 +90,11 @@
       "value": "/opt/kezin-back-development/admin",
       "path": ".github/workflows/admin-deploy-vm.yml",
       "reason": "The real server path of the deployment, set up by the backend repository."
+    },
+    {
+      "value": "kezin_admin_push_prompted",
+      "path": "apps/admin_app/web/staff_push.js",
+      "reason": "The localStorage key that browsers of existing staff already hold; it is read once so nobody is asked about notifications again after the key was renamed."
     }
   ],
   "paths": [
