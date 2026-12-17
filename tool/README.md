@@ -67,11 +67,13 @@ case-insensitive and finds a word inside identifiers (`<Brand>Button`,
 `@description` metadata, native files, workflows, docs and tests. The Kazakh
 word «кезін» is Cyrillic and never matches.
 
-It is a report for now: it prints counts by category (class prefix and
+The check fails (exit 1) on any brand word and on any allow-list entry that
+matches nothing, so the list cannot rot. It prints counts by category (class prefix and
 identifiers, file names, strings and URLs, ARB, comments, native, workflows,
-docs, tests, generated code) and by package, and exits 0. `--details` lists
-file, line and category of every occurrence, `--fail` exits 1 when anything is
-found (the failing mode comes with step 9 of the brand-free plan). Files that
+docs, tests, generated code) and by package, the first 25 findings (`--details`
+lists all) and how to fix them: take the value from `BrandConfig` and put it into
+`config/brand/`, or, only for a name that exists outside this repository, add an
+allow-list entry with a reason. There is no report mode. Files that
 `apply_config.dart` writes hold brand values by design: the check asks the
 generator for its output list and ignores the brand values on a line of those
 files, but still reports any other brand word there (a comment). Generated
@@ -93,3 +95,29 @@ the same line is still reported. What the list covers is printed as "Allowed"
 with its own count, and an entry that matches nothing is listed so it can be
 removed. Add an entry only for a name an outside system depends on, as
 narrow as possible.
+
+### Dummy brand
+
+The Pull Request Validation job "Dummy Brand" (`.github/workflows/dummy-brand-check.yml`)
+proves that the brand lives in `config/` only. In a clean checkout it copies
+`test/fixtures/brand/config/brand/` over `config/brand/` (both flavors, neutral
+logos and admin icons), runs `make DART=dart config client-identity`, runs
+`check_brand` with the real brand's words over the sources, builds the admin web
+app and the client Android debug APK, and then runs
+`check_brand --built <dir> [--ignore <suffix>] [--expect <text>]` over the web
+build and the unpacked APK. `--built` reads every file as ASCII and UTF-16 text runs (binary files included),
+applies the allow-list strings (an entry bound to a source file also covers the
+web file copied from it) and fails on any other hit. `--build-root <dir>` blanks
+the checkout path, which compiled code embeds, out of the text. `--expect`
+fails unless the dummy name is in the output. `--forbid-images <dir>` fails when
+an image (1 KB or larger) of the build is byte for byte identical to an image of
+the real brand (the job saves them from `HEAD` before the dummy brand is
+applied); `--ignore <suffix>` skips files. The APK is a release build, so the
+compiled Dart code (`libapp.so`) is scanned; it needs no secrets because
+Gradle signs with the debug key when there is no `key.properties`. The job runs only when the
+scope job sees a change in `config/`, `tool/`, `test/fixtures/brand/`, the
+Makefile, `pubspec.*`, `.github/`, `apps/`, `modules/shared/` or an
+`android/`, `ios/` or `web/` folder; the gate accepts the skip only then.
+To run the steps locally, copy the fixture over `config/brand/`, run
+`make config client-identity`, build, and restore with
+`git checkout config apps && git clean -fd apps config`.

@@ -175,13 +175,18 @@ validation paths required to complete the request.
   message. `make check` runs it with the other validators.
 - `dart run tool/validation/check_design_tokens.dart`: reject colour
   literals and theme lookups outside the design system tokens and theme.
-- `dart run tool/validation/check_brand.dart [--details] [--fail]
-  [--brand-file <path>]`: find the brand words (derived from
-  `config/brand/brand.production.json`) outside `config/`. Report mode only
-  for now: it prints counts by category and package and exits 0; `--fail` is
-  for the later failing mode. `config/brand/allow_list.json` lists the few
-  brand words an outside system holds (backend contract, real repository and
-  deployment names), each with a reason; they are counted as "allowed".
+- `dart run tool/validation/check_brand.dart [--details] [--brand-file <path>]`:
+  fails when a brand word (derived from `config/brand/brand.production.json`)
+  appears in any tracked file outside `config/`, and when an allow-list entry
+  matches nothing. `make check` and the Repository Checks workflow run it.
+  Rule: no brand word outside `config/`, in code, strings, ARB messages,
+  comments, file names, native files, workflows or docs. Take the value from
+  `BrandConfig` and put it into `config/brand/`; add an entry to
+  `config/brand/allow_list.json` (with a reason, as narrow as possible) only
+  for a name that exists outside this repository (the backend contract and
+  its generated clients, a real repository or deployment name).
+  With `--built <dir>` it scans a build output instead (see the dummy-brand
+  job in `tool/README.md`).
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:
   regenerate package code, then run `dart format` on the regenerated files
   (the injectable output is not in the formatter's style, and CI checks

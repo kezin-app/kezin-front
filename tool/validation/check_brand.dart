@@ -6,7 +6,7 @@ import '../generation/src/brand_files.dart' show loadBrandFiles;
 import '../generation/src/outputs.dart' show ConfigException;
 
 const _usage = '''
-Find every brand word in the tracked files outside config/.
+Fail when a brand word appears in the tracked files outside config/.
 
 Usage:
   dart run tool/validation/check_brand.dart [options]
@@ -14,8 +14,8 @@ Usage:
 The brand words come from the brand file (the app names, the organization,
 the bundle id and the hosts), not from this script. Matching is
 case-insensitive and finds a word inside identifiers, file names, strings,
-comments, ARB messages, native files, workflows and docs. The default mode is
-a report: it prints counts by category and by package and exits 0.
+comments, ARB messages, native files, workflows and docs. Any word found, and
+any allow-list entry that matches nothing, makes the check exit 1.
 
 The allow-list `config/brand/allow_list.json` names the few brand words that
 cannot move because something outside this repository holds them (the backend
@@ -24,10 +24,35 @@ Every entry states its reason and is an exact file path or an exact string;
 what it covers is counted as "allowed", never as a finding.
 
 Options:
-  --details            List every occurrence (file, line, category).
-  --fail               Exit 1 when any brand word is found.
+  --details            List every occurrence (file, line, category). Without
+                       it a failing run lists the first 25.
   --brand-file <path>  Brand file to take the words from. Defaults to
                        config/brand/brand.production.json.
+  --built <dir>        Scan a build output instead of the sources: every file
+                       under <dir> (an unpacked APK, a web build), binary
+                       files included, as text runs in ASCII and UTF-16. The
+                       allow-list strings apply (an entry bound to a source
+                       file also covers the web file copied from it); a hit
+                       fails. Repeatable.
+  --ignore <suffix>    With --built: skip the files whose path ends with
+                       <suffix>, such as /kernel_blob.bin, the debug Dart
+                       snapshot that embeds the source text and the absolute
+                       path of the checkout; the source scan covers it.
+                       Repeatable.
+  --forbid-images <dir>
+                       With --built: fail when an image file of the build
+                       (png, jpg, webp, ico, 1 KB or larger) is byte for byte
+                       identical to an image under <dir>, a copy of the real
+                       brand's icons, logos and splash images. Images carry no
+                       searchable word, so this finds a leftover picture.
+                       Repeatable.
+  --build-root <dir>   With --built: the folder the build ran in. Its path is
+                       blanked out of the text, because compiled code embeds
+                       the absolute path of the checkout (a runner's checkout
+                       folder carries the repository name), which names where
+                       the build ran and not the app. Repeatable.
+  --expect <text>      With --built: fail unless <text> appears in the output
+                       (for example the name of the dummy brand). Repeatable.
   --root <path>        Repository root. Defaults to auto-detection.
   -h, --help           Show this help.
 ''';
@@ -251,24 +276,51 @@ Future<void> main(List<String> arguments) async {
   exitCode = checkBrand(arguments, out: stdout, err: stderr);
 }
 
-/// Runs the check and returns the exit code: 0 (report mode, always), 1 with
-/// `--fail` when a word is found or the brand file is unusable, 64 on a
-/// usage error.
+/// Runs the check and returns the exit code: 0 when no brand word is found
+/// and every allow-list entry is used, 1 when a word is found, an entry is
+/// unused or the brand file is unusable, 64 on a usage error.
 int checkBrand(
   List<String> arguments, {
   required StringSink out,
   required StringSink err,
 }) {
   var details = false;
-  var fail = false;
+  final builtDirs = <String>[];
+  final expected = <String>[];
+  final ignored = <String>[];
+  final forbiddenImages = <String>[];
+  final buildRoots = <String>[];
   String? brandPath;
   String? rootPath;
   for (var i = 0; i < arguments.length; i++) {
     switch (arguments[i]) {
       case '--details':
         details = true;
-      case '--fail':
-        fail = true;
+      case '--built':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --built.');
+        }
+        builtDirs.add(arguments[++i]);
+      case '--ignore':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --ignore.');
+        }
+        ignored.add(arguments[++i]);
+      case '--build-root':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --build-root.');
+        }
+        buildRoots.add(Directory(arguments[++i]).absolute.path);
+      case '--forbid-images':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --forbid-images.');
+        }
+        forbiddenImages.add(arguments[++i]);
+      case '--expect':
+        if (i + 1 >= arguments.length) {
+          return _usageError(err, 'Missing value after --expect.');
+        }
+        expected.add(arguments[++i]);
       case '--brand-file':
         if (i + 1 >= arguments.length) {
           return _usageError(err, 'Missing value after --brand-file.');
@@ -322,6 +374,30 @@ int checkBrand(
     return 1;
   }
 
+  if ((expected.isNotEmpty ||
+          ignored.isNotEmpty ||
+          forbiddenImages.isNotEmpty ||
+          buildRoots.isNotEmpty) &&
+      builtDirs.isEmpty) {
+    return _usageError(
+      err,
+      '--expect, --ignore, --forbid-images and --build-root need --built.',
+    );
+  }
+  if (builtDirs.isNotEmpty) {
+    return _checkBuilt(
+      builtDirs,
+      expected,
+      ignored,
+      forbiddenImages,
+      buildRoots,
+      words: words,
+      allowList: allowList,
+      out: out,
+      err: err,
+    );
+  }
+
   final tracked = _trackedFiles(root);
   if (tracked == null) {
     err.writeln('check_brand: `git ls-files` failed in ${root.path}.');
@@ -346,14 +422,239 @@ int checkBrand(
   );
   if (details) _printDetails(out, result.occurrences);
 
-  if (result.occurrences.isNotEmpty && fail) {
-    err.writeln(
-      'check_brand: ${result.occurrences.length} brand word(s) found outside '
-      'config/.',
+  final unused = _unusedEntries(scanner.allowList);
+  if (result.occurrences.isEmpty && unused.isEmpty) return 0;
+
+  if (!details && result.occurrences.isNotEmpty) {
+    _printDetails(
+      out,
+      result.occurrences.take(_listedFindings).toList(),
+      omitted: result.occurrences.length - _listedFindings,
     );
-    return 1;
   }
-  return 0;
+  if (result.occurrences.isNotEmpty) {
+    err
+      ..writeln(
+        'check_brand: ${result.occurrences.length} brand word(s) found '
+        'outside config/ (brand words: ${(words.toList()..sort()).join(', ')}).',
+      )
+      ..writeln(_howToFix);
+  }
+  if (unused.isNotEmpty) {
+    err.writeln(
+      'check_brand: ${unused.length} allow-list '
+      '${unused.length == 1 ? 'entry' : 'entries'} '
+      'in $_allowListPath match nothing. Delete '
+      '${unused.length == 1 ? 'it' : 'them'} so the list cannot rot: '
+      '${unused.join(', ')}.',
+    );
+  }
+  return 1;
+}
+
+/// How many findings a failing run lists without `--details`.
+const _listedFindings = 25;
+
+const _howToFix = '''
+How to fix a brand word outside config/:
+  1. A name, URL, address or text the app shows or sends: read it from
+     BrandConfig (config/brand/lib), and add the key to
+     config/brand/brand.<flavor>.json and BrandConfig if it is missing.
+  2. A localized message: write the placeholder from BrandConfig, not the
+     name (decision D35); the brand-free strings are in the ARB files.
+  3. A native file, an icon or an admin web file: it is written by
+     `make config` from the brand files; fix the source in config/.
+  4. A class, file or folder name: rename it without the brand word.
+  5. Only a name that exists outside this repository (the backend contract and
+     the clients generated from it, a real repository or deployment name): add
+     an entry with a reason to config/brand/allow_list.json, as narrow as
+     possible (an exact string, in one exact file when it can be).''';
+
+List<String> _unusedEntries(AllowList list) => [
+  for (final entry in list.strings)
+    if (entry.uses == 0) 'string "${entry.value}"',
+  for (final entry in list.paths)
+    if (entry.uses == 0) 'path ${entry.path}',
+];
+
+/// Scans build outputs (an unpacked APK, a web build) for the brand words.
+///
+/// Every file is read as bytes and cut into text runs of at least four
+/// printable characters, in ASCII (which covers UTF-8 and the Dart snapshot
+/// strings) and in UTF-16 little endian (Android binary XML and resource
+/// tables). The allow-list strings are blanked out of a run; a brand word in
+/// what is left is a finding. File names are checked too.
+int _checkBuilt(
+  List<String> directories,
+  List<String> expected,
+  List<String> ignored,
+  List<String> forbiddenImages,
+  List<String> buildRoots, {
+  required Set<String> words,
+  required AllowList allowList,
+  required StringSink out,
+  required StringSink err,
+}) {
+  final pattern = RegExp(
+    words.map(RegExp.escape).join('|'),
+    caseSensitive: false,
+  );
+  final findings = <String>[];
+  final found = <String>{};
+  var files = 0;
+  var allowed = 0;
+  final forbidden = <int, List<List<int>>>{};
+  for (final directory in forbiddenImages) {
+    final dir = Directory(directory);
+    if (!dir.existsSync()) {
+      err.writeln(
+        'check_brand: --forbid-images folder does not exist: $directory',
+      );
+      return 1;
+    }
+    for (final entity in dir.listSync(recursive: true, followLinks: false)) {
+      if (entity is! File || !_isImage(entity.path)) continue;
+      final bytes = entity.readAsBytesSync();
+      if (bytes.length >= _minImageBytes) {
+        forbidden.putIfAbsent(bytes.length, () => []).add(bytes);
+      }
+    }
+  }
+
+  for (final directory in directories) {
+    final dir = Directory(directory);
+    if (!dir.existsSync()) {
+      err.writeln('check_brand: --built folder does not exist: $directory');
+      return 1;
+    }
+    for (final entity in dir.listSync(recursive: true, followLinks: false)) {
+      if (entity is! File) continue;
+      final name = entity.path.substring(dir.path.length);
+      if (ignored.any(name.endsWith)) continue;
+      files++;
+      if (_isImage(name)) {
+        final bytes = entity.readAsBytesSync();
+        final same = forbidden[bytes.length] ?? const <List<int>>[];
+        if (same.any((candidate) => _sameBytes(candidate, bytes))) {
+          findings.add(
+            "$name  (image identical to one of the real brand's images)",
+          );
+        }
+      }
+      if (pattern.hasMatch(name)) findings.add('$name  (file name)');
+      // An entry bound to a source file also covers the build output file
+      // that copies it unchanged (a web file under `web/`).
+      final entries = [
+        for (final entry in allowList.strings)
+          if (entry.path == null || '/${entry.path}'.endsWith(name)) entry,
+      ];
+      for (final run in _textRuns(entity.readAsBytesSync())) {
+        for (final text in expected) {
+          if (run.contains(text)) found.add(text);
+        }
+        var rest = run;
+        for (final buildRoot in buildRoots) {
+          rest = rest.replaceAll(buildRoot, ' ' * buildRoot.length);
+        }
+        for (final entry in entries) {
+          if (!rest.contains(entry.value)) continue;
+          rest = rest.replaceAll(entry.value, ' ' * entry.value.length);
+          entry.uses++;
+          allowed++;
+        }
+        final match = pattern.firstMatch(rest);
+        if (match == null) continue;
+        final from = match.start > 40 ? match.start - 40 : 0;
+        final to = match.end + 40 < run.length ? match.end + 40 : run.length;
+        findings.add('$name  ...${run.substring(from, to)}...');
+      }
+    }
+  }
+
+  out
+    ..writeln('Brand words: ${(words.toList()..sort()).join(', ')}')
+    ..writeln(
+      'Scanned $files built file(s); $allowed run(s) covered by the '
+      'allow-list.',
+    );
+  final missing = [
+    for (final text in expected)
+      if (!found.contains(text)) text,
+  ];
+  for (final text in expected) {
+    if (found.contains(text)) out.writeln('Found expected text: "$text"');
+  }
+  if (findings.isEmpty && missing.isEmpty) {
+    out.writeln('No brand word in the built output.');
+    return 0;
+  }
+  final unique = findings.toSet().toList();
+  for (final finding in unique.take(_listedFindings)) {
+    out.writeln(finding);
+  }
+  if (unique.length > _listedFindings) {
+    out.writeln('... ${unique.length - _listedFindings} more');
+  }
+  if (unique.isNotEmpty) {
+    err.writeln(
+      'check_brand: ${unique.length} brand word hit(s) in the built output. '
+      'Find the source that put the word there (a file outside config/, a '
+      'dependency, a generated file) and fix it at the source; add an '
+      'allow-list entry only for a string an outside system dictates.',
+    );
+  }
+  for (final text in missing) {
+    err.writeln(
+      'check_brand: the expected text "$text" is not in the built output; '
+      'the brand did not reach the build.',
+    );
+  }
+  return 1;
+}
+
+const _minImageBytes = 1024;
+
+bool _isImage(String path) => RegExp(
+  r'\.(png|jpe?g|webp|ico)$',
+  caseSensitive: false,
+).hasMatch(path);
+
+bool _sameBytes(List<int> first, List<int> second) {
+  if (first.length != second.length) return false;
+  for (var i = 0; i < first.length; i++) {
+    if (first[i] != second[i]) return false;
+  }
+  return true;
+}
+
+/// Printable text runs of [bytes], ASCII and UTF-16LE, at least four long.
+Iterable<String> _textRuns(List<int> bytes) sync* {
+  bool printable(int b) => (b >= 0x20 && b < 0x7f) || b == 0x09;
+  var start = -1;
+  for (var i = 0; i <= bytes.length; i++) {
+    if (i < bytes.length && printable(bytes[i])) {
+      if (start < 0) start = i;
+      continue;
+    }
+    if (start >= 0 && i - start >= 4) {
+      yield String.fromCharCodes(bytes.sublist(start, i));
+    }
+    start = -1;
+  }
+  // UTF-16LE: a printable byte followed by a zero byte, repeated.
+  final buffer = StringBuffer();
+  var i = 0;
+  while (i + 1 < bytes.length) {
+    if (printable(bytes[i]) && bytes[i + 1] == 0) {
+      buffer.writeCharCode(bytes[i]);
+      i += 2;
+      continue;
+    }
+    if (buffer.length >= 4) yield buffer.toString();
+    i += buffer.isEmpty ? 1 : 2;
+    buffer.clear();
+  }
+  if (buffer.length >= 4) yield buffer.toString();
 }
 
 Map<String, String> _readBrandValues(File file) {
@@ -398,8 +699,9 @@ final class _GeneratorOwned {
 
   final Set<String> paths;
 
-  /// Brand values of every flavor and of the selected brand file, longest
-  /// first.
+  /// Brand values of every flavor in `config/brand/`, longest first. The
+  /// words of another brand file (`--brand-file`) are never owned: a word of
+  /// the old brand left in a generated file is a finding.
   final List<String> values;
 }
 
@@ -419,7 +721,6 @@ _GeneratorOwned _generatorOwned(Directory root, Map<String, String> selected) {
     }
   }
 
-  addValues(selected);
   try {
     for (final output in generateOutputs(root)) {
       paths.add(output.path);
@@ -433,6 +734,7 @@ _GeneratorOwned _generatorOwned(Directory root, Map<String, String> selected) {
     // brand file); `apply_config.dart --check` reports that. Nothing is
     // treated as generator-owned then.
     paths.clear();
+    addValues(selected);
   }
   final sorted = values.toList()
     ..sort((first, second) => second.length.compareTo(first.length));
@@ -927,20 +1229,8 @@ void _printSummary(
       '${scanner.allowList.paths.length} path entries of $_allowListPath): '
       '${result.allowedOccurrences} brand word(s) in '
       '${result.allowedFiles} file(s).',
-    );
-  final unused = [
-    for (final entry in scanner.allowList.strings)
-      if (entry.uses == 0) 'string "${entry.value}"',
-    for (final entry in scanner.allowList.paths)
-      if (entry.uses == 0) 'path ${entry.path}',
-  ];
-  if (unused.isNotEmpty) {
-    out.writeln(
-      'Allow-list entries that matched nothing (remove them): '
-      '${unused.join(', ')}',
-    );
-  }
-  out.writeln();
+    )
+    ..writeln();
 
   if (occurrences.isEmpty) {
     out.writeln('No brand word found outside config/.');
@@ -1061,7 +1351,11 @@ final class _GeneratedGroup {
   final Set<String> files = {};
 }
 
-void _printDetails(StringSink out, List<Occurrence> occurrences) {
+void _printDetails(
+  StringSink out,
+  List<Occurrence> occurrences, {
+  int omitted = 0,
+}) {
   out
     ..writeln()
     ..writeln('Occurrences (file:line:column [category] text):');
@@ -1073,6 +1367,9 @@ void _printDetails(StringSink out, List<Occurrence> occurrences) {
       '${occurrence.path}:${occurrence.line}:${occurrence.column} '
       '[${occurrence.category.short}] $text',
     );
+  }
+  if (omitted > 0) {
+    out.writeln('... $omitted more (run with --details to list all)');
   }
 }
 

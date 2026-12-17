@@ -7,6 +7,9 @@
 	admin-dev admin-prod \
 	widgetbook
 
+# The Dart runner; CI runs `make DART=dart ...` because it has no fvm.
+DART ?= fvm dart
+
 .DEFAULT_GOAL := help
 
 CLIENT_APP := apps/client_app
@@ -28,7 +31,7 @@ BRAND_PRODUCTION := ../../config/brand/brand.production.json
 # Run and build targets only warn when the generated native files are older
 # than the brand files; they never regenerate (`make config` does).
 define WARN_IF_CONFIG_STALE
--@fvm dart run tool/generation/apply_config.dart --check >/dev/null || echo "WARNING: generated native config is stale (a brand file was edited without 'make config'); builds use the old values. Run 'make config'."
+-@$(DART) run tool/generation/apply_config.dart --check >/dev/null || echo "WARNING: generated native config is stale (a brand file was edited without 'make config'); builds use the old values. Run 'make config'."
 endef
 
 help:
@@ -37,7 +40,7 @@ help:
 	@echo "Config and quality"
 	@echo "  make config           Write the native files that hold a brand value from config/brand/brand.<flavor>.json"
 	@echo "  make check            Run every validator: config freshness, ARB completeness and banned"
-	@echo "                        words, hardcoded UI strings, design tokens, brand words (report only)"
+	@echo "                        words, hardcoded UI strings, design tokens, brand words"
 	@echo "                        (release builds run it first)"
 	@echo ""
 	@echo "Client"
@@ -63,14 +66,14 @@ help:
 	@echo "  make widgetbook       Run the Widgetbook catalogue in Chrome"
 
 config:
-	fvm dart run tool/generation/apply_config.dart
+	$(DART) run tool/generation/apply_config.dart
 
 check:
-	fvm dart run tool/generation/apply_config.dart --check
-	fvm dart run tool/validation/check_arb_completeness.dart
-	fvm dart run tool/validation/check_hardcoded_ui_strings.dart
-	fvm dart run tool/validation/check_design_tokens.dart
-	fvm dart run tool/validation/check_brand.dart
+	$(DART) run tool/generation/apply_config.dart --check
+	$(DART) run tool/validation/check_arb_completeness.dart
+	$(DART) run tool/validation/check_hardcoded_ui_strings.dart
+	$(DART) run tool/validation/check_design_tokens.dart
+	$(DART) run tool/validation/check_brand.dart
 
 client-dev:
 	$(WARN_IF_CONFIG_STALE)
@@ -116,11 +119,11 @@ client-icons:
 	cp $(CLIENT_PBXPROJ) $(CLIENT_PBXPROJ).icons-backup && \
 	trap 'mv -f $(CLIENT_PBXPROJ).icons-backup $(CLIENT_PBXPROJ); rm -f $(addprefix flutter_launcher_icons-,$(addsuffix .yaml,$(CLIENT_FLAVORS)))' EXIT && \
 	$(foreach flavor,$(CLIENT_FLAVORS),cp ../../config/brand/client/$(flavor)/flutter_launcher_icons.yaml flutter_launcher_icons-$(flavor).yaml && ) \
-	fvm dart run flutter_launcher_icons
+	$(DART) run flutter_launcher_icons
 
 client-splash:
 	cd $(CLIENT_APP) && \
-	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=../../config/brand/client/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
+	$(foreach flavor,$(CLIENT_FLAVORS),$(DART) run flutter_native_splash:create --path=../../config/brand/client/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
 	true
 
 client-android-deploy-dev: check
