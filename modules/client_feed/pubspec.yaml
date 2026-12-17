@@ -16,6 +16,7 @@ dependencies:
 
   brand:
     path: ../../config/brand
+  clock: ^1.1.2
   core:
     path: ../core
   design_system:
