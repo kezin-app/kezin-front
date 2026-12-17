@@ -50,7 +50,7 @@ flutter build web \
 
 `web/favicon.png` and the four files in `web/icons/` are exports of the `Admin`
 variant of the Figma component set `Brand/AppIcon` (file
-`7l2e5xOni22SaMrFMbhnQ5`, section `07 · App Icon`, node `61982:56`), in the
+`7l2e5xOni22SaMrFMbhnQ5`, section `07 · App Icon`, node `61982:65`), in the
 `Light` mode of the `M3` variable collection.
 
 | File | Size |
