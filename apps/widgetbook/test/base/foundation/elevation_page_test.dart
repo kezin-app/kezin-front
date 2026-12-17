@@ -21,7 +21,10 @@ void main() {
     await pumpPage(tester, const ElevationPage(), KezinTheme.light());
 
     expect(find.byType(TokenTile), findsNWidgets(7));
-    expect(find.textContaining('/Elevation'), findsNWidgets(6));
+    expect(
+      find.textContaining(RegExp(r'Elevation( Light| Dark)?/')),
+      findsNWidgets(6),
+    );
     expectToken('Elevation/0', 'none');
     expectToken(
       'M3/Elevation Light/1',
